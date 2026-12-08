@@ -27,10 +27,11 @@ The lock is failing. The players find the first journal and follow the trail.
 Each chapter has three strands, and the Relic needs all of them:
 
 1. **Explore:** follow the journal to a place in the world (a structure, a biome, a dimension) and recover what the
-   engineer left there.
+   engineer left there, including the chapter's **Meridian Schematic**.
 2. **Build:** build something from one of the pack's mods that players will keep using: a power setup, an ore
    processing line, a reactor, a rocket. It is the thing the Relic recipe needs, not a tour of the mod.
-3. **Forge:** craft the Relic from what the first two strands produced.
+3. **Forge:** craft the Relic from the Schematic and what the build strand produced (see
+   [The Relic recipes](#the-relic-recipes)).
 
 Finishing a chapter gives:
 - **The Relic:** a Curios accessory with a perk that is useful at once, often for the next chapter's environment.
@@ -63,6 +64,41 @@ Iron Vault grows with the story: a Vault Chest in chapter 1, Pattern Providers d
 autocrafting in chapter 3, wireless with the Magnet card in chapter 5, a cross-dimension Advanced Wireless link in
 chapter 8, and the Advanced Autocrafter running the Eternium Blend job in chapter 9.
 
+## The Relic recipes
+
+Each Relic is crafted in a crafting table from its chapter's **Meridian Schematic** plus materials from the chapter's
+build strand. The Schematic comes back after crafting, the way a bucket does, so exploration is only ever needed
+once. Every other ingredient is something the chapter teaches players to produce.
+
+| Relic | Recipe (9 slots) |
+|---|---|
+| Tidewalker's Astrolabe | Schematic, Compass, 2 Nautilus Shells, 2 Prismarine Crystals, 2 Ferrite Ingots, Vault Circuit |
+| Ember Core | Schematic, 2 Blaze Rods, 2 Magma Cream, 2 Infused Alloy, Basic Control Circuit, Netherite Scrap |
+| Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Amethyst Shard, Advanced Control Circuit |
+| Last Breath Locket | Schematic, 2 Totems of Undying, 2 Gold Ingots, 2 Emeralds, Golden Apple, Advanced Control Circuit |
+| Skyward Gyroscope | Schematic, Mekanism Jetpack, 2 Aether II materials, 2 Phantom Membranes, 2 Reinforced Alloy, Niotic Crystal |
+| Wyrmscale Anchor | Schematic, 2 Dragon Scales, 2 Dragonsteel Ingots, 2 Refined Obsidian Ingots, Anvil, Elite Control Circuit |
+| Leadheart Filter | Schematic, 2 Lead Ingots, 2 HDPE Sheets, Plutonium Pellet, Wither Rose, Fermented Spider Eye, Elite Control Circuit |
+| Starbreath Regulator | Schematic, 2 Stellaris off-world metals, Scuba Mask, Electrolytic Core, 2 Blue Ice, Ultimate Control Circuit, Dimensional Upgrade |
+| Dynamo Heart | Schematic, Antimatter Pellet, Nether Star, 2 Teleportation Cores, 2 Ultimate Control Circuits, 2 Energy Tablets |
+
+Mekanism item names are upstream Mekanism's; the Aether II, Stellaris and Ice and Fire items still need confirming
+in JEI.
+
+### Two sets of Relics
+
+The finale needs **two sets**:
+
+- **The set players wore through the chapters** is fused into the Eternal Crown.
+- **A second set** is mounted in the Eternal Forge for good. It is the Forge's key and is never used up.
+
+Players make the second set at the very end, when the materials are already automated, so it is a production goal
+rather than a repeat of the story. Because the Schematics are kept, nobody has to explore anything twice. And while
+the Forge runs, players keep wearing their first set, so they don't lose creative flight or the other perks.
+
+The one ingredient that needs another fight is Ice and Fire's dragon parts: a team should keep enough scales and
+dragonsteel from its first dragon for both Anchors.
+
 ## The endgame gear
 
 All power figures below are drafts, written against a reference plant of **1M FE/t** (1.2 billion FE a minute)
@@ -78,16 +114,14 @@ the way an item frame shows an item. It works like a powered furnace:
 - **Items in through the top**, so pipes and Iron Vault Exporters can feed it.
 - **Items out on the right**, next to a control panel with a **Forge** button.
 
-It does two jobs:
+It only works with a full set of Relics in its mounts. Mounted Relics are never used up (see
+[Two sets of Relics](#two-sets-of-relics)). It does two jobs:
 
-1. **Eternium:** while all nine Relics are mounted, it turns one **Eternium Blend** and one **Netherite Ingot** into
-   one **Eternium Ingot**, for **1.2 billion FE** each (a minute of the reference plant).
-2. **The Eternal Crown:** with all nine Relics mounted and five Eternium Ingots in the input, pressing Forge fuses
-   them into the Crown. That takes **24 billion FE** (about 20 minutes of the reference plant). The Relics are used
-   up; the Crown keeps all nine perks.
-
-Once a Forge has made a Crown it stays **attuned** and keeps making Eternium without the Relics. Otherwise forging
-the Crown would leave players unable to make any more Eternium.
+1. **Eternium:** it turns one **Eternium Blend** and one **Netherite Ingot** into one **Eternium Ingot**, for
+   **1.2 billion FE** each (a minute of the reference plant).
+2. **The Eternal Crown:** with the other set of nine Relics and five Eternium Ingots in the input, pressing Forge
+   fuses them into the Crown. That takes **24 billion FE** (about 20 minutes of the reference plant). The Relics in the
+   input are used up; the Crown keeps all nine perks.
 
 ### Eternium
 
@@ -124,8 +158,8 @@ ingots instead of one.
 | Eternal Leggings | 7 |
 | Eternal Boots | 4 |
 | Eternal Blade | 2 |
-| Fold Gate (16 frame blocks, 2 ingots each) | 32 |
-| **Total** | **58**, about an hour of the reference plant |
+| Fold Gate (14 frame blocks, 2 ingots each) | 28 |
+| **Total** | **54**, just under an hour of the reference plant |
 
 One option for the armor recipes: each Eternal piece takes the matching **MekaSuit** piece as an ingredient, which
 fits the armor inheriting every MekaSuit perk.
@@ -155,9 +189,9 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 
 **Getting in:** the players build the **Fold Gate**:
 
-- **The frame:** 16 **Eternium Frame** blocks in a 5×5 ring around a 3×3 opening. One of them is the **Gate
-  Controller**, with a power input and a slot for the **Fold Coordinates**, a data card from Ada's workshop in
-  chapter 9.
+- **The frame:** 14 **Eternium Frame** blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners
+  included, around a 2×3 opening. One of them is the **Gate Controller**, with a power input and a slot for the
+  **Fold Coordinates**, a data card from Ada's workshop in chapter 9.
 - **Opening it:** a charge of **6 billion FE** (5 minutes of the reference plant).
 - **Keeping it open:** **250,000 FE per tick**, the whole time. If the power runs short, the Gate closes. Anyone in
   the Fold stays there until Entropy falls (Ada opens a way home) or until they die and respawn at home. Reopening
@@ -230,7 +264,7 @@ from the same list of mods.
 
 1. **Power figures:** measure real outputs in Modern Mekanism (fusion, turbines) and Powah, then set the Forge, Crown,
    Gate, shield and Arc Blade costs from them.
-2. **The Blend's components:** confirm the exact Aether II and Stellaris items, and whether one Antimatter Pellet per
-   Blend is too much.
+2. **The Blend's components and the Relic recipes:** confirm the exact Aether II, Stellaris and Ice and Fire items,
+   and whether one Antimatter Pellet per Blend is too much.
 3. **MekaSuit pieces in the armor recipes:** yes or no.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
