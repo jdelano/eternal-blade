@@ -1,0 +1,9 @@
+# Built packs
+*.zip
+*.mrpack
+# Never commit mod jars; mods are .pw.toml metadata
+*.jar
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,13 @@
+name = "Euphoria Patches"
+filename = "EuphoriaPatcher-1.11.6-r5.10.1-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "dd514c74859bb7eaddf0ccc21a5828ba758c8654"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10119825
+project-id = 915902

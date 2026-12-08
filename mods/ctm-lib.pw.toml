@@ -1,0 +1,13 @@
+name = "CTM Lib"
+filename = "ctm-26.1.2.14.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "eaf77fbef827e1a3ed626d839db6cca559a65130"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9517231
+project-id = 1568397

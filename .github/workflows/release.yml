@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@latest
+
+      - name: Build the CurseForge zip
+        run: |
+          packwiz refresh --build
+          packwiz curseforge export -o "the-eternal-blade-${GITHUB_REF_NAME}.zip"
+
+      - name: Publish a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "the-eternal-blade-${GITHUB_REF_NAME}.zip" --generate-notes

@@ -1,0 +1,13 @@
+name = "MezzConfig"
+filename = "mezz_config-26.1.2-neoforge-0.7.1-standalone.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fdbae88213202f6985bf5d677108057ebd2d3782"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9527941
+project-id = 1689768

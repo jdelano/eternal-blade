@@ -1,0 +1,13 @@
+name = "Drippy Loading Screen"
+filename = "drippyloadingscreen_neoforge_3.2.0_MC_26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "96615d5b638d562770742d9a80655d32fc4195be"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10090179
+project-id = 511770

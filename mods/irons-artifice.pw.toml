@@ -1,0 +1,13 @@
+name = "Iron's Arms 'n Artifice"
+filename = "irons_artifice-26.1.2-1.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f2cb475c8e2c7487c8fb5f21b60c842003683000"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9618960
+project-id = 1650193

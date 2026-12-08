@@ -1,0 +1,13 @@
+name = "Refined Flow Analytics"
+filename = "refinedflowanalytics-neoforge-26.1.2-2.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ecc5211f2ce884a607049904a9de4dd343b86ce9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9716242
+project-id = 1733948

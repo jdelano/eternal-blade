@@ -1,0 +1,13 @@
+name = "Refined Construction Sticks"
+filename = "refinedsticks-26.1.2-2.0.7.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7e1b2e432c161f9b71c95e3c9e0a720ed7b6cff3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8642524
+project-id = 1460013

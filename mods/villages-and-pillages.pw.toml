@@ -1,0 +1,13 @@
+name = "Villages&Pillages"
+filename = "villagesandpillages-neoforge-2.0.0+mc26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6d499ea3e1065556671298b618eaf1e24108216a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9028269
+project-id = 915531

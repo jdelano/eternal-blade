@@ -1,0 +1,13 @@
+name = "Applied Flow Analytics"
+filename = "appliedflowanalytics-26.1.2-2.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f4368c1b208d0e0338b46dcac773eeeafc35eaa5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9716244
+project-id = 1739441

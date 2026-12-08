@@ -1,0 +1,13 @@
+name = "Chisel 3"
+filename = "chisel-26.1.2.21.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "801cdb36f132149de63a7891b0df403c3517f9d3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9582874
+project-id = 225236

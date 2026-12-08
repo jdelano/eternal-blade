@@ -1,0 +1,13 @@
+name = "Wither Skeleton Tweaks"
+filename = "WitherSkeletonTweaks-26.1.2-11.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3469c27f9109a999df47d8af12b42180b36eb38a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8309233
+project-id = 255902

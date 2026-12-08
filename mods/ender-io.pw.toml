@@ -1,0 +1,13 @@
+name = "Ender IO"
+filename = "enderio-9.0.7-alpha.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "07a17cc122697d1bee5431b6752ece95d07742ec"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9613342
+project-id = 64578

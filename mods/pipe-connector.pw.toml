@@ -1,0 +1,13 @@
+name = "Pipe Connector"
+filename = "pipe_connector-neoforge-0.6.12.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "38cd924d6c53e285b8f81e1dfef60b12a465b2ad"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9731547
+project-id = 846168

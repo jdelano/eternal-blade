@@ -1,0 +1,13 @@
+name = "Oritech"
+filename = "oritech-2.0.0-exp16.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b1d3a4427b92af986bf59dd06a9df0e2f5d7899b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9954661
+project-id = 1030830

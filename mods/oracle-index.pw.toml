@@ -1,0 +1,13 @@
+name = "Oracle Index"
+filename = "oracle_index-neoforge-2.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8e419eab72d8e251449f7e7b30f1e6ca3cb8c288"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9506812
+project-id = 1206582

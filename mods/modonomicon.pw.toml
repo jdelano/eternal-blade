@@ -1,0 +1,13 @@
+name = "Modonomicon"
+filename = "modonomicon-26.1.2-neoforge-2.25.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a15fafe1477b4eee72eb961e23578e46d50df27d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10120571
+project-id = 538392

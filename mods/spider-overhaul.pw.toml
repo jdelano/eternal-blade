@@ -1,0 +1,13 @@
+name = "Spider Overhaul"
+filename = "SpiderOverhaul-0.1.0-NeoForge-v26.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "68fee25d9c7dc2d6b84b5c0917f3abd566b9a2dc"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9310182
+project-id = 1619127

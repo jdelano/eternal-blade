@@ -1,0 +1,13 @@
+name = "KeyBind Bundles"
+filename = "keybindbundles-2.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "999eb15bf9147bea64162307e1011fadc09e538b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9426935
+project-id = 1172594

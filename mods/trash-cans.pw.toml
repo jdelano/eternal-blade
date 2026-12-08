@@ -1,0 +1,13 @@
+name = "Trash Cans"
+filename = "trashcans-1.1.2a-neoforge-mc26.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e0e7481b6b0c0b60a0d7e6887dcd364103324528"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9389493
+project-id = 394535

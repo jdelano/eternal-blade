@@ -1,0 +1,13 @@
+name = "Deimos Lib"
+filename = "deimos-26.1.2-neoforge-2.9.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b083aa0776ab4b3e575c562a72e141c5ee19d174"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10042923
+project-id = 1158094

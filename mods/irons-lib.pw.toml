@@ -1,0 +1,13 @@
+name = "Iron's Lib"
+filename = "irons_lib-26.1.2-2.4.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "581076d46a89da5aed075613dcd375419c51681b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9687940
+project-id = 1492763

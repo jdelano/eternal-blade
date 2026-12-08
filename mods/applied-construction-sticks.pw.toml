@@ -1,0 +1,13 @@
+name = "Applied Construction Sticks"
+filename = "appliedsticks-26.1.2-2.0.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c1cb6973876881caaa50e342c707de518149e688"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8642543
+project-id = 1452253
