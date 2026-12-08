@@ -1,55 +1,52 @@
 # Mod list
 
 The pack starts from **All the Mods 11** (26.1.2), keeps its tech, storage, exploration, building and quality-of-life
-mods, and leaves out every magic mod. Every mod here resolved to a NeoForge 26.1.2 file on CurseForge when it was
-added. The full list is the `mods/` folder; this page explains the choices.
+mods, and leaves out every magic mod and anything that would let players skip the intended weapons and armor. Every
+mod here resolved to a NeoForge 26.1.2 file on CurseForge, and a check of every jar's own metadata found each
+required dependency in the pack. The full list is the `mods/` folder; this page explains the choices.
 
 ## Added (not in ATM 11)
 
 | Mod | Why |
 |---|---|
 | Iron Vault | Storage and autocrafting; it grows with the story from chapter 1 to chapter 9 |
-| Modern Mekanism | Unofficial 26.1.2 port of Mekanism (ATM 11 has no Mekanism) |
+| Modern Mekanism | Unofficial 26.1.2 port of Mekanism. ATM 11 has no Mekanism. |
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 2, 7 and 9 |
+
+**Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
+ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
+upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so watch it closely in play testing.
 
 ## Left out of ATM 11
 
 | Mod | Reason |
 |---|---|
-| Applied Thaumaturge | magic (AE2 addon for Thaumaturge) |
-| Ars Magica: Legacy | magic |
-| Auroral | magic-flavored (Liquid Aura) |
-| EvilCraft | dark magic |
-| Forbidden and Arcanus | magic |
-| ForceCraft | semi-magical (Force) |
-| Just Another Witchery Remake | magic |
-| Mahou Tsukai | magic |
-| Neo Vitae | magic (Blood Magic successor) |
-| Occultism | magic |
-| Potions Master | potion/alchemy |
-| Pylons | magic blocks |
-| Reliquary Reincarnations | magic relics |
-| Roots Classic | nature magic |
-| Thaumaturge | magic |
-| Theurgy | alchemy magic |
-| All The Tweaks | ATM-specific (ATM Star) |
-| ATM: Compat | ATM-specific compat |
-| Mystical Customization | ATM-specific |
-| No Chat Reports | No NeoForge 26.1.2 file that packwiz can find on CurseForge |
-| Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
+| Ars Magica: Legacy, EvilCraft, Forbidden and Arcanus, ForceCraft, Just Another Witchery Remake, Mahou Tsukai, Neo Vitae, Occultism, Pylons, Reliquary Reincarnations, Roots Classic, Thaumaturge, Theurgy, Applied Thaumaturge, Auroral | Magic, or magic-flavored |
+| Potions Master | Potions and alchemy |
+| Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor. (Apothic Attributes stays: Gateways to Eternity requires it, and on its own it adds no gear.) |
+| Iron's Gems 'n Jewelry, Iron's Arms 'n Artifice (and Iron's Lib) | Removed by choice |
+| Artifacts | About 40 accessories from chests (a snorkel, night-vision goggles, a double-jump bottle, fire immunity) that duplicate the Relics' perks and add power outside the intended gear |
+| Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
+| All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
+| No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
 | Shaders and resource packs | Players can add their own; Iris and Sodium are still in |
 
-## Borderline (kept for now)
+## Pinned versions
 
-None of these is a spell or magic system, but each has a fantasy flavor. See "Decisions to make" in
-[DESIGN.md](DESIGN.md).
+| Mod | Pinned at | Why |
+|---|---|---|
+| Sodium | 0.9.2 | Sodium 0.9.4 refuses to load with Iris older than 1.11.5, and the newest Iris on CurseForge is 1.11.4 |
+| Sodium Extra | 0.9.5 | The release built for Sodium 0.9.2 |
 
-- **Mystical Agriculture** (and Agradditions, Tiered Crystals, Automation): essence farming with an "infusion
-  altar". Iron Vault adds a Ferrite crop to it.
-- **Apotheosis** (and Apothic Attributes, Enchanting, Spawners): affix loot, gems, deeper enchanting.
-- **Iron's Gems 'n Jewelry**: jewelcrafting with gems.
-- **Iron's Arms 'n Artifice**: historical-fantasy firearms.
-- **Artifacts**: accessories whose perks overlap with the Relics.
+When Iris 1.11.5 or newer reaches CurseForge, unpin both (`packwiz unpin sodium`, `packwiz unpin sodium-extra`),
+update, and run the dependency check (see the README).
+
+**Kept despite the name:** ATO (All the Ores) and AllTheCompressed come from the ATM team but are general
+utilities (shared ores for mods that don't add their own, and compressed blocks) that work in any pack.
+
+**Gear to keep an eye on:** Silent Gear, Hephaestus, Ice and Fire's dragonsteel and Baubley Heart Canisters still make
+players stronger during the chapters. That's fine for the story, and Entropy ignores all of it: only the Eternal
+Blade hurts it and only the Eternal Armor's shield stops its attacks.
 
 ## Everything in the pack
 
@@ -60,11 +57,7 @@ None of these is a spell or magic system, but each has a fantasy flavor. See "De
 - AEInfinityBooster
 - Agritech: Evolved (ATE)
 - AllTheCompressed
-- Allthemodium
-- Apotheosis
 - Apothic Attributes
-- Apothic Enchanting
-- Apothic Spawners
 - AppleSkin
 - Applied Construction Sticks
 - Applied Energistics 2
@@ -72,7 +65,6 @@ None of these is a spell or magic system, but each has a fantasy flavor. See "De
 - Applied Flow Analytics
 - Aquaculture 2
 - Architectury API
-- Artifacts
 - Athena
 - Atlas API
 - ATO - All the Ores
@@ -184,9 +176,6 @@ None of these is a spell or magic system, but each has a fantasy flavor. See "De
 - Iron Furnaces
 - Iron Jetpacks
 - Iron Vault
-- Iron's Arms 'n Artifice
-- Iron's Gems 'n Jewelry
-- Iron's Lib
 - Item Collectors
 - Jade 🔍
 - JEI Stuff

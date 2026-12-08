@@ -41,28 +41,8 @@ hash = "265c0155c958e6462bfee3d6b9685e28fb4e167a0beddc9af59efd3eb6483e93"
 metafile = true
 
 [[files]]
-file = "mods/allthemodium.pw.toml"
-hash = "6d0c47a119c18ad652255f5c37958ad1f4fe9114110d3fb9f4d041b1163a2619"
-metafile = true
-
-[[files]]
-file = "mods/apotheosis.pw.toml"
-hash = "98ca55f1f029d0a928204f3d77f7744f937fcfb44eb915cefd69d24f906be0f6"
-metafile = true
-
-[[files]]
 file = "mods/apothic-attributes.pw.toml"
 hash = "5556b128d5ef06c28784f2a894898ae779ea56bcaf3cc8c13caedcf371844fc3"
-metafile = true
-
-[[files]]
-file = "mods/apothic-enchanting.pw.toml"
-hash = "a0ddde344b4777590000f05005189896264bc6de5ff5210e926c05564ffd2b67"
-metafile = true
-
-[[files]]
-file = "mods/apothic-spawners.pw.toml"
-hash = "f3513000e89ed4d14428db2e163187106edea859edd423be7b4f3d043ac33ce1"
 metafile = true
 
 [[files]]
@@ -98,11 +78,6 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "b99049c4923ebcf3a74663f2ba7261a914259186d5f481948cddcfa0f55f18ba"
-metafile = true
-
-[[files]]
-file = "mods/artifacts.pw.toml"
-hash = "c263ea32f8bfc2d5be468c1e45ed7fa1b813e9a18c0ea42c8d504d983945f7c6"
 metafile = true
 
 [[files]]
@@ -661,21 +636,6 @@ hash = "d17356e0a713b314f3e6812464954cd9bb197e621432a8106deafb021847c88b"
 metafile = true
 
 [[files]]
-file = "mods/irons-artifice.pw.toml"
-hash = "c73ba60c37eb6aea815c32ee792603dea646e19ce777037ecf2d07e1633ae5e2"
-metafile = true
-
-[[files]]
-file = "mods/irons-jewelry.pw.toml"
-hash = "e3f52f4182fcae603952ee705b58d1a8cd9ff79c8860b9a8843e74e2da628a7d"
-metafile = true
-
-[[files]]
-file = "mods/irons-lib.pw.toml"
-hash = "2943a7d5805fb01491a2824f082f7c667cd383b7413d7710c8fe68e167e29d8d"
-metafile = true
-
-[[files]]
 file = "mods/item-collectors.pw.toml"
 hash = "7496a3b68d5ff6ced6b71609f7219d385a32d8ce6698fd1b24a765130baf811a"
 metafile = true
@@ -1157,12 +1117,12 @@ metafile = true
 
 [[files]]
 file = "mods/sodium-extra.pw.toml"
-hash = "e4b740ed059b7bcf5bd79506c905ace7478541eaee98eb60ab259f6a007440b6"
+hash = "76cc0a572f3717fd02f4301ff0c67782128ed90f995ba57cd2b2e0c3e2839219"
 metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
-hash = "1f677c8cfe414ca2405d6435d2bedd3195e2134c146041c380b63ffc3f4ec707"
+hash = "f4cccbe3eb0baff067bf4910cffac54bd33b7280c513f7f8dcae1fa7fa67b140"
 metafile = true
 
 [[files]]

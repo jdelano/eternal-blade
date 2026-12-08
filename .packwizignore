@@ -8,3 +8,5 @@ LICENSE
 .gitattributes
 .packwizignore
 *.zip
+tools/
+report.json

@@ -59,6 +59,23 @@ After editing configs or quests by hand, refresh the index:
 packwiz refresh
 ```
 
+`packwiz update --all` skips pinned mods. Sodium and Sodium Extra are pinned for now; [MODS.md](MODS.md) says why
+and when to unpin them.
+
+## Checking that the mods work together
+
+After adding or updating mods, and before a release, run the dependency check. It downloads each mod's jar (one at a
+time, deleting each after reading it), reads the jar's own metadata, and reports any required mod that is missing or
+the wrong version, conflicts between mods, and mods that don't declare support for this Minecraft or NeoForge
+version. The first run downloads every jar (about 1 GB in total); later runs only fetch mods that changed.
+
+```bash
+python3 -I tools/check_deps.py . ../eternal-blade-cache report.json
+```
+
+It needs Python 3.11 or newer, exits with status 1 if it finds a problem, and writes the full report to
+`report.json`. It doesn't replace starting the game: it can't see crashes or mods that clash at runtime.
+
 ## Testing in the CurseForge app
 
 Build the CurseForge zip:
