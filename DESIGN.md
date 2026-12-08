@@ -12,9 +12,9 @@ Long ago **the Meridian**, nine engineers of a vanished civilization, built a ma
 to unmake anything it touched, and they came to call it **Entropy**. They couldn't destroy it, so they sealed it in
 **the Fold**, a pocket dimension, and locked the way in.
 
-Each engineer built one **Relic**, a device made to survive one of Entropy's weapons, and hid it somewhere in the
-world with a journal. Each journal also holds one piece of the recipe for **Eternium**, the only alloy Entropy
-can't unmake.
+Each engineer built one **Relic**, a device made to survive one of Entropy's weapons, and hid it with a journal.
+They hid each Relic where only the previous one would get you through, so the trail can only be followed in order.
+Each journal also holds one piece of the recipe for **Eternium**, the only alloy Entropy can't unmake.
 
 The ninth engineer, **Ada Vane**, never left. She stayed inside the Fold to hold the lock shut, and time doesn't pass
 there. Hers is the last journal the players find: she is still alive, still holding the door, and the only way to free
@@ -34,7 +34,7 @@ Each chapter has three strands, and the Relic needs all of them:
    [The Relic recipes](#the-relic-recipes)).
 
 Finishing a chapter gives:
-- **The Relic:** a Curios accessory with a perk that is useful at once, often for the next chapter's environment.
+- **The Relic:** a Curios accessory whose perk gets players through the next chapter's danger.
 - **A Codex page:** the Meridian Codex (a Patchouli book) reveals one more square of the Eternium Blend recipe (see
   [Eternium](#eternium)). The final recipes are hidden in JEI, so the Codex is the only way to learn them.
 - **The next journal:** the next chapter's quests stay hidden until then (`hide_until_deps_complete`), so the story
@@ -42,27 +42,43 @@ Finishing a chapter gives:
 
 ## The nine chapters
 
-Each Relic counters one of Entropy's nine weapons. In the final fight Entropy cycles through all nine, which is why
-the Relics end up fused into the Eternal Crown.
+**Each Relic gets players through the next chapter.** The first chapter teaches the basics in safe ground; after
+that, every chapter's main danger is the one the previous Relic handles.
 
-| # | Chapter | Explore | Build (mods) | Relic | Perk | Counters |
-|---|---|---|---|---|---|---|
-| 1 | Salt and Iron | Shipwrecks, a buried treasure map, an ocean monument | First Iron Vault network (Vault Chest, Power Cell, Terminal, Disk Drive), Iron Furnaces | Tidewalker's Astrolabe | Water breathing, fast swimming, full mining speed underwater | **Flood** |
-| 2 | Ember and Steam | Nether fortress, bastion, Nether Trials & Chambers | First real power (Mekanism heat generators or Powah), Mekanism ore doubling fed by an Iron Vault Pattern Provider | Ember Core | Immune to fire and lava, clear view in lava | **Inferno** |
-| 3 | The Deep Archive | An Ancient City in the Deep Dark, the Undergarden | Mekanism ore tripling, Iron Vault autocrafting | Lumen Lens | Night vision, immune to Darkness and Blindness, sculk can't hear you | **Blackout** |
-| 4 | The Shrouded Manor | A Woodland Mansion, found with a cartographer's explorer map | Hostile Neural Networks: an Evoker data model that makes totems | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
-| 5 | Skyfall | The Aether II | Iron Jetpacks or a Mekanism jetpack, Powah energizing | Skyward Gyroscope | **Creative flight**, no fall damage | **Gravity Well** (pulls flyers down as the floor falls away) |
-| 6 | The Wyrm's Hoard | Ice and Fire dragons, When Dungeons Arise structures | Dragonsteel gear with Silent Gear or Hephaestus, Gateways to Eternity | Wyrmscale Anchor | Immune to knockback, half damage from explosions | **Shockwave** |
-| 7 | Half-Life | A sealed Meridian bunker at the bottom of a Dungeon Crawl dungeon | Mekanism fission reactor, turbine, waste reprocessing | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
-| 8 | Beyond the Sky | Stellaris: a crashed observatory on the Moon or Mars | A rocket, and an off-world base joined to home with an Iron Vault Advanced Wireless Hub | Starbreath Regulator | Breathe without air, immune to freezing | **Vacuum** |
-| 9 | The Ninth Engine | Ada Vane's workshop beyond the End gateways (The End, Nullscape) | Mekanism fusion reactor and antimatter (SPS), Iron Vault Advanced Autocrafter and Stellar disks | Dynamo Heart | Wireless power: draws FE from an Uplink into worn armor and held items, in any dimension | **Siphon** (drains the Eternal Armor's shield) |
+| # | Chapter | Explore | Its danger, and the Relic that handles it | Build (mods) | Relic earned |
+|---|---|---|---|---|---|
+| 1 | The First Page | Trail ruins and desert ruins: archaeology with a brush | None; this chapter teaches the basics | First Iron Vault network (Vault Chest, Power Cell, Terminal, Disk Drive), Iron Furnaces | Tidewalker's Astrolabe |
+| 2 | Salt and Iron | Shipwrecks, a buried treasure map, an ocean monument, an Underwater Village | Drowning and the monument's Mining Fatigue: **Astrolabe** | First Mekanism power, an Electrolytic Separator for oxygen, ore doubling fed by an Iron Vault Pattern Provider | Ember Core |
+| 3 | Ember and Steam | Nether fortress, bastion, Nether Trials & Chambers | Fire and lava: **Ember Core** | Mekanism ore tripling (with chapter 2's oxygen), Powah's first generators | Lumen Lens |
+| 4 | The Deep Archive | An Ancient City in the Deep Dark, the Undergarden | Darkness and the Warden: **Lumen Lens** | Iron Vault autocrafting | Last Breath Locket |
+| 5 | The Shrouded Manor | A Woodland Mansion, found with a cartographer's explorer map | Evokers and vindicators that hit hard: **Last Breath Locket** | Hostile Neural Networks: an Evoker data model that makes totems | Void Tether |
+| 6 | Skyfall | The Aether II | Long falls between floating islands, and the void: **Void Tether** | Iron Jetpacks or a Mekanism jetpack, Powah energizing | Skyward Gyroscope |
+| 7 | The Wyrm's Hoard | The End and its cities, Ice and Fire dragons | Fighting dragons in the air, wing buffets: **Skyward Gyroscope** | Dragonsteel gear with Silent Gear or Hephaestus, Gateways to Eternity, Mekanism plastics | Leadheart Filter |
+| 8 | Half-Life | A sealed Meridian bunker at the bottom of a Dungeon Crawl dungeon; summoning the Wither | Reactor radiation and the Wither: **Leadheart Filter** | Mekanism fission reactor, turbine, waste reprocessing | Starbreath Regulator |
+| 9 | Beyond the Sky | Stellaris: Ada Vane's workshop on a distant world | Vacuum and cold: **Starbreath Regulator** | A rocket, an off-world base joined to home with an Iron Vault Advanced Wireless Hub, a fusion reactor and antimatter (SPS) | Dynamo Heart |
+| | The finale | The Fold | Entropy, and keeping the Eternal Armor's shield charged: **Dynamo Heart** | The Eternal Forge, Eternium, the Fold Gate | |
 
-Creative flight arrives at the end of chapter 5, in time for dragons and space. A fully upgraded MekaSuit is a second
-way to get it.
+Each Relic also counters one of Entropy's nine weapons. In the final fight Entropy uses all nine, which is why the
+Relics end up fused into the Eternal Crown.
+
+| Relic | Perk | Counters in the fight |
+|---|---|---|
+| Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
+| Ember Core | Immune to fire and lava, clear view in lava | **Inferno** |
+| Lumen Lens | Night vision, immune to Darkness and Blindness, sculk can't hear you | **Blackout** |
+| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
+| Void Tether | No fall damage, slow fall while sneaking, pulled back up from the void | **Gravity Well** (opens the floor to the void) |
+| Skyward Gyroscope | **Creative flight**, immune to knockback | **Shockwave** |
+| Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
+| Starbreath Regulator | Breathe without air, immune to freezing | **Vacuum** |
+| Dynamo Heart | Wireless power: draws FE from an Uplink into worn armor and held items, in any dimension | **Siphon** (drains the Eternal Armor's shield) |
+
+Creative flight arrives at the end of chapter 6, just before the dragons and space. A fully upgraded MekaSuit is a
+second way to get it.
 
 Iron Vault grows with the story: a Vault Chest in chapter 1, Pattern Providers driving Mekanism in chapter 2,
-autocrafting in chapter 3, wireless with the Magnet card in chapter 5, a cross-dimension Advanced Wireless link in
-chapter 8, and the Advanced Autocrafter running the Eternium Blend job in chapter 9.
+autocrafting in chapter 4, wireless with the Magnet card in chapter 6, a cross-dimension Advanced Wireless link in
+chapter 9, and the Advanced Autocrafter running the Eternium Blend job in the finale.
 
 ## The Relic recipes
 
@@ -70,17 +86,20 @@ Each Relic is crafted in a crafting table from its chapter's **Meridian Schemati
 build strand. The Schematic comes back after crafting, the way a bucket does, so exploration is only ever needed
 once. Every other ingredient is something the chapter teaches players to produce.
 
-| Relic | Recipe (9 slots) |
-|---|---|
-| Tidewalker's Astrolabe | Schematic, Compass, 2 Nautilus Shells, 2 Prismarine Crystals, 2 Ferrite Ingots, Vault Circuit |
-| Ember Core | Schematic, 2 Blaze Rods, 2 Magma Cream, 2 Infused Alloy, Basic Control Circuit, Netherite Scrap |
-| Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Amethyst Shard, Advanced Control Circuit |
-| Last Breath Locket | Schematic, 2 Totems of Undying, 2 Gold Ingots, 2 Emeralds, Golden Apple, Advanced Control Circuit |
-| Skyward Gyroscope | Schematic, Mekanism Jetpack, 2 Aether II materials, 2 Phantom Membranes, 2 Reinforced Alloy, Niotic Crystal |
-| Wyrmscale Anchor | Schematic, 2 Dragon Scales, 2 Dragonsteel Ingots, 2 Refined Obsidian Ingots, Anvil, Elite Control Circuit |
-| Leadheart Filter | Schematic, 2 Lead Ingots, 2 HDPE Sheets, Plutonium Pellet, Wither Rose, Fermented Spider Eye, Elite Control Circuit |
-| Starbreath Regulator | Schematic, 2 Stellaris off-world metals, Scuba Mask, Electrolytic Core, 2 Blue Ice, Ultimate Control Circuit, Dimensional Upgrade |
-| Dynamo Heart | Schematic, Antimatter Pellet, Nether Star, 2 Teleportation Cores, 2 Ultimate Control Circuits, 2 Energy Tablets |
+| Chapter | Relic | Recipe (9 slots) |
+|---|---|---|
+| 1 | Tidewalker's Astrolabe | Schematic, Compass, Spyglass, Clock, 2 Copper Ingots, 2 Ferrite Ingots, Vault Circuit |
+| 2 | Ember Core | Schematic, 2 Magma Blocks, 2 Prismarine Crystals, 2 Steel Ingots, Lava Bucket, Basic Control Circuit |
+| 3 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Nether Quartz, Blaze Rod, Advanced Control Circuit |
+| 4 | Last Breath Locket | Schematic, Sculk Catalyst, Echo Shard, 2 Gold Ingots, 2 Sculk Sensors, Golden Apple, Advanced Control Circuit |
+| 5 | Void Tether | Schematic, Totem of Undying, 2 Phantom Membranes, 2 Ender Pearls, 2 Reinforced Alloy, Lead |
+| 6 | Skyward Gyroscope | Schematic, Mekanism Jetpack, 2 Aether II materials, 2 Energized Steel, Niotic Crystal, Breeze Rod, Elite Control Circuit |
+| 7 | Leadheart Filter | Schematic, 2 Lead Ingots, 2 HDPE Sheets, 2 Dragonsteel Ingots, Shulker Shell, Elite Control Circuit |
+| 8 | Starbreath Regulator | Schematic, Scuba Mask, Electrolytic Core, 2 Blue Ice, Plutonium Pellet, Nether Star, 2 Ultimate Control Circuits |
+| 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Stellaris off-world metals, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade |
+
+The Lava Bucket gives its bucket back. Every ingredient can be made or farmed except two: the Echo Shard (Ancient
+City chests) and the Dragonsteel (dragon blood).
 
 Mekanism item names are upstream Mekanism's; the Aether II, Stellaris and Ice and Fire items still need confirming
 in JEI.
@@ -96,8 +115,8 @@ Players make the second set at the very end, when the materials are already auto
 rather than a repeat of the story. Because the Schematics are kept, nobody has to explore anything twice. And while
 the Forge runs, players keep wearing their first set, so they don't lose creative flight or the other perks.
 
-The one ingredient that needs another fight is Ice and Fire's dragon parts: a team should keep enough scales and
-dragonsteel from its first dragon for both Anchors.
+Two ingredients need some foresight: a team should keep a second Echo Shard from the Ancient City and enough
+dragonsteel from its first dragon for both Leadheart Filters.
 
 ## The endgame gear
 
@@ -135,15 +154,15 @@ scavenged. A first draft (exact items to confirm in JEI):
 
 | Square | Chapter | Component |
 |---|---|---|
-| 1 | Salt and Iron | Prismarine crystals (a guardian farm) |
-| 2 | Ember and Steam | Blaze powder |
-| 3 | The Deep Archive | Sculk, from a sculk catalyst farm |
-| 4 | The Shrouded Manor | Totem of Undying (the chapter's Evoker data model) |
-| 5 | Skyfall | An Aether II material |
-| 6 | The Wyrm's Hoard | Dragonsteel ingot |
-| 7 | Half-Life | Polonium pellet (fission waste) |
-| 8 | Beyond the Sky | A Stellaris off-world metal |
-| 9 | The Ninth Engine | Antimatter pellet (SPS) |
+| 1 | The First Page | Block of Ferrite |
+| 2 | Salt and Iron | Prismarine Crystals (a guardian farm) |
+| 3 | Ember and Steam | Blaze Powder |
+| 4 | The Deep Archive | Sculk, from a sculk catalyst farm |
+| 5 | The Shrouded Manor | Totem of Undying (the chapter's Evoker data model) |
+| 6 | Skyfall | An Aether II material |
+| 7 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
+| 8 | Half-Life | Polonium Pellet (fission waste) |
+| 9 | Beyond the Sky | Antimatter Pellet (SPS) |
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
 recipe puts the whole cost on power. The Blend adds a cost from every chapter, keeps the Codex reveal meaningful,
@@ -195,8 +214,15 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   **Fold Coordinates**, a data card from Ada's workshop in chapter 9.
 - **Opening it:** a charge of **90 billion FE** (5 minutes of the reference plant).
 - **Keeping it open:** **4 million FE per tick**, the whole time (about a quarter of the reference plant). If the
-  power runs short, the Gate closes. Anyone in the Fold stays there until Entropy falls (Ada opens a way home) or
-  until they die and respawn at home. Reopening takes a full charge again.
+  power runs short, the Gate collapses: everyone inside is thrown back out through it, and Entropy reseals at full
+  health. Reopening takes a full charge again.
+
+**The Fold is sealed.** The Gate is the only way in or out. The companion mod cancels every other dimension change
+into or out of the Fold: Mekanism teleporters, Waystones, FTB Essentials' `/home` and `/back`, and anything else.
+Otherwise players could build a teleporter inside on their first visit and never need the Gate again, or step out
+mid-fight and come back to a weakened Entropy. Teleporting within the Fold (ender pearls, chorus fruit) still works,
+and players who die respawn at home as usual. Each teleport mod needs a test, to confirm it goes through the event
+the companion mod cancels.
 
 During the fight the base's power plant has to feed the Gate and the Uplink at the same time, which makes the power
 build part of the finale.
@@ -236,7 +262,7 @@ All the numbers above are config values, tuned in play testing.
 
 - **Clues across journals:** a journal gives half a set of coordinates or a cipher keyed to an earlier page, so the
   team has to read the story, not just tick boxes.
-- **Two places at once:** chapter 8's link and the shield pylons reward a team that splits up.
+- **Two places at once:** chapter 9's off-world link and the shield pylons reward a team that splits up.
 - **Big production goals:** the Eternium Blend and powering the Forge, the Gate and the Uplink reward teams that
   split the work.
 - **Fair loot:** Lootr gives each player their own copy of a chest, so teammates never take each other's clues.
