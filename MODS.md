@@ -12,6 +12,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 | Iron Vault | Storage and autocrafting; it grows with the story from chapter 1 to chapter 9 |
 | Modern Mekanism | Unofficial 26.1.2 port of Mekanism. ATM 11 has no Mekanism. |
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 2, 7 and 9 |
+| Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
 ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
@@ -138,6 +139,7 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - FerriteCore ((Neo)Forge)
 - Fireproof Boats
 - FlickerFix
+- Flux Network Recreated
 - Forge Config API Port
 - FramedBlocks
 - Framework

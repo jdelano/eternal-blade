@@ -441,6 +441,11 @@ hash = "1f88bf927bddef860335b26082d2ec502091d6f45fc2c64962eccfa014cd6630"
 metafile = true
 
 [[files]]
+file = "mods/flux-network-recreated.pw.toml"
+hash = "5913d7259a1fb1549944c033897df1590d9de3d0dbae88daa55c398edb728a53"
+metafile = true
+
+[[files]]
 file = "mods/forge-config-api-port.pw.toml"
 hash = "0f228fa05acc386df7d28627e21cc6d0ea65e2c1668b39a542ebeb6f615cd996"
 metafile = true

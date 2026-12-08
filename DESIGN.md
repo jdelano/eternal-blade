@@ -101,9 +101,10 @@ dragonsteel from its first dragon for both Anchors.
 
 ## The endgame gear
 
-All power figures below are drafts, written against a reference plant of **1M FE/t** (1.2 billion FE a minute)
-standing in for a strong chapter 9 setup. Once we measure what fusion and turbines really produce in Modern
-Mekanism, the figures scale together.
+All power figures below are drafts, written against a reference plant of **15M FE/t** (18 billion FE a minute):
+what a straightforward Mekanism fusion reactor makes. A well-designed one can approach 100M FE/t, and then everything
+below runs about seven times faster, which rewards a better build. If Modern Mekanism's numbers turn out different,
+the figures scale together.
 
 ### The Eternal Forge
 
@@ -118,9 +119,9 @@ It only works with a full set of Relics in its mounts. Mounted Relics are never 
 [Two sets of Relics](#two-sets-of-relics)). It does two jobs:
 
 1. **Eternium:** it turns one **Eternium Blend** and one **Netherite Ingot** into one **Eternium Ingot**, for
-   **1.2 billion FE** each (a minute of the reference plant).
+   **18 billion FE** each (a minute of the reference plant).
 2. **The Eternal Crown:** with the other set of nine Relics and five Eternium Ingots in the input, pressing Forge
-   fuses them into the Crown. That takes **24 billion FE** (about 20 minutes of the reference plant). The Relics in the
+   fuses them into the Crown. That takes **360 billion FE** (20 minutes of the reference plant). The Relics in the
    input are used up; the Crown keeps all nine perks.
 
 ### Eternium
@@ -159,7 +160,7 @@ ingots instead of one.
 | Eternal Boots | 4 |
 | Eternal Blade | 2 |
 | Fold Gate (14 frame blocks, 2 ingots each) | 28 |
-| **Total** | **54**, just under an hour of the reference plant |
+| **Total** | **54**, just under an hour of the reference plant (about 8 minutes at 100M FE/t) |
 
 One option for the armor recipes: each Eternal piece takes the matching **MekaSuit** piece as an ingredient, which
 fits the armor inheriting every MekaSuit perk.
@@ -192,10 +193,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 - **The frame:** 14 **Eternium Frame** blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners
   included, around a 2×3 opening. One of them is the **Gate Controller**, with a power input and a slot for the
   **Fold Coordinates**, a data card from Ada's workshop in chapter 9.
-- **Opening it:** a charge of **6 billion FE** (5 minutes of the reference plant).
-- **Keeping it open:** **250,000 FE per tick**, the whole time. If the power runs short, the Gate closes. Anyone in
-  the Fold stays there until Entropy falls (Ada opens a way home) or until they die and respawn at home. Reopening
-  takes a full charge again.
+- **Opening it:** a charge of **90 billion FE** (5 minutes of the reference plant).
+- **Keeping it open:** **4 million FE per tick**, the whole time (about a quarter of the reference plant). If the
+  power runs short, the Gate closes. Anyone in the Fold stays there until Entropy falls (Ada opens a way home) or
+  until they die and respawn at home. Reopening takes a full charge again.
 
 During the fight the base's power plant has to feed the Gate and the Uplink at the same time, which makes the power
 build part of the finale.
@@ -252,6 +253,12 @@ All the numbers above are config values, tuned in play testing.
 **Big energy numbers:** NeoForge's energy API counts FE in 32-bit integers (about 2.1 billion at most), so the
 Forge, Gate and Uplink keep their own progress in 64-bit counters and take power in whatever amount arrives each tick.
 
+**Moving the power:** the Forge, the Gate and the Uplink take power on any face with no cap, so the simplest setup
+puts each one right against an Induction Matrix port. Over distance and between dimensions, the pack has **Flux
+Network Recreated**, a port of Flux Networks whose Plugs and Points can be set to "Unlimited". It is new, so testing
+it at 15 to 100M FE/t is the first thing to do. If it can't keep up, the companion mod can add its own uncapped link,
+since the Uplink already sends power wirelessly.
+
 **Why a companion mod:** KubeJS has no 26.1.2 release (ATM 11 uses KubeGroovy instead), and a script can't
 reasonably make a boss with its own AI, a dimension, a multiblock or armor with this much behavior. A small Java mod
 on the same toolchain as Iron Vault can. It has to be published on CurseForge, because CurseForge packs can only use
@@ -262,8 +269,8 @@ from the same list of mods.
 
 ## Still to decide
 
-1. **Power figures:** measure real outputs in Modern Mekanism (fusion, turbines) and Powah, then set the Forge, Crown,
-   Gate, shield and Arc Blade costs from them.
+1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
+   well built), then set the shield and Arc Blade costs to match.
 2. **The Blend's components and the Relic recipes:** confirm the exact Aether II, Stellaris and Ice and Fire items,
    and whether one Antimatter Pellet per Blend is too much.
 3. **MekaSuit pieces in the armor recipes:** yes or no.
