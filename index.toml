@@ -9,6 +9,14 @@ file = "config/explorerscompass-common.toml"
 hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
 
 [[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
+hash = "9026fbaa823ae12722d7859af5931545bb61de9e229930cdb9061eef6481bb32"
+
+[[files]]
 file = "config/fancymenu/options.txt"
 hash = "01384dc21b2674b9da92596efdefb1da87e0edf160ce97e8e815f0e065f93acf"
 
@@ -131,6 +139,10 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
 hash = "964f2d6ac68c480fa0cd1255507f8b7b686a413bd161cd82e7717d639eedc879"
+
+[[files]]
+file = "config/iceandfire/iaf-client.json"
+hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"

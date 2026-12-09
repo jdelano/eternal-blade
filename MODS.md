@@ -70,7 +70,8 @@ Checked in game: `/recipe give` reports each of these recipes as unknown.
 |---|---|---|
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 | Energized Power | `config/energizedpower/common.conf` | `block.teleporter.dimension_blacklist = [eternalblade:fold]` keeps its Teleporter out of the Fold, as a backup to the companion mod's seal. The mod fills in its other settings, with their defaults, on the first launch |
-| FancyMenu | `config/fancymenu/options.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. Everything else is the default |
+| FancyMenu | `config/fancymenu/options.txt`, `customizablemenus.txt`, `customization/eternal_blade_title_screen.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. The title screen layout puts the pack's art (the loading screen's image) behind the menu and hides the Minecraft logo and splash text, so the art's own title shows. `customizablemenus.txt` turns customization on for the title screen, which a layout needs |
+| Ice and Fire | `config/iceandfire/iaf-client.json` | `customMainMenu = false` turns off Ice and Fire's book-style title screen, so the pack's own shows |
 | NeoForge loading screen | `config/fml/theme-default.json`, `theme-darkmode.json`, `eternal-blade-loading.png` | The pack's art as the background of the early loading screen, with the Mojang logo hidden so the Blade shows. The theme extends NeoForge's built-in one, so the progress bars and memory readout stay. The image must be a PNG |
 
 ## Bugs the pack fixes
