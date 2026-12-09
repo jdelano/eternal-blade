@@ -39,7 +39,8 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
-| Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out. (Starcatcher carries its own copy of the tooltips library.) |
+| Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out |
+| Starcatcher | Removed by choice. Its fishing minigame isn't part of the story, it gave every player a guidebook and rod on first join, and Aquaculture 2 covers fishing |
 | The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
@@ -296,7 +297,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - spark
 - Spice of Life: Carrot Edition
 - Spider Overhaul
-- Starcatcher
 - Stellaris
 - Super Factory Manager ( SFM )
 - SuperMartijn642's Config Lib

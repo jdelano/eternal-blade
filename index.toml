@@ -10,7 +10,7 @@ hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
 
 [[files]]
 file = "config/fancymenu/options.txt"
-hash = "872936bf675c3872c0262dd705aa35dd9ce2c8ca1fb6df099c1b46f1693cf75f"
+hash = "01384dc21b2674b9da92596efdefb1da87e0edf160ce97e8e815f0e065f93acf"
 
 [[files]]
 file = "config/fml/eternal-blade-loading.png"
@@ -1052,11 +1052,6 @@ metafile = true
 [[files]]
 file = "mods/spider-overhaul.pw.toml"
 hash = "6ee3d0a1acb71dd3da738aaea378c60fd849a4f97fbab953ffe512832c67d0e5"
-metafile = true
-
-[[files]]
-file = "mods/starcatcher.pw.toml"
-hash = "bc3c1041fc573246c44fc9e5272cb974340478ecbea981d5385c2a365c815175"
 metafile = true
 
 [[files]]
