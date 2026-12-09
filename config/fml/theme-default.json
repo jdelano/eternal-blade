@@ -26,6 +26,12 @@
       "centerVertically": false,
       "font": "default"
     },
+    "performance": {
+      "top": 120.0
+    },
+    "progressBars": {
+      "top": 174.0
+    },
     "mojangLogo": {
       "visible": false
     }

@@ -14,7 +14,7 @@ hash = "01384dc21b2674b9da92596efdefb1da87e0edf160ce97e8e815f0e065f93acf"
 
 [[files]]
 file = "config/fml/eternal-blade-loading.png"
-hash = "496211a8a8da38bf5a6dcddd09c058a6490311d140139b72d170b62dd3e9273c"
+hash = "571619f16f9981d412d2551d1fbb4b8ba203eaedb97d98d3446e31d98ec007e2"
 
 [[files]]
 file = "config/fml/theme-darkmode.json"
@@ -22,7 +22,7 @@ hash = "638c07e9f6925f07dfde2ae8ccb036a5d4da5b5d59af3e409060128add9ca15f"
 
 [[files]]
 file = "config/fml/theme-default.json"
-hash = "a4beb91bad195b6ea048736008fd82c3d73d165e5dec125b2c1d9c27bb9f4496"
+hash = "e96a076098de9eb9cec8ce3e5c3274b65b8b010ba49d13c92a1e134c23c56806"
 
 [[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
