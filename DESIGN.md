@@ -140,8 +140,9 @@ Meridian towns.
 **Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
 tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
 calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the assumed IDs) in
-Storms' `dimensions` setting. Its frequencies are still Storms' defaults. They apply to the Fold too, so Halcyon
-storms more once Storms can scale natural weather per dimension (see below); tune it once Halcyon can be played.
+Storms' `dimensions` setting. Its `dimensionFrequencies` setting brings natural weather to Halcyon three times as often
+as Storms' defaults and never to the Fold, where Entropy calls up its own. Three is a first guess; tune it once Halcyon
+can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 5's
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
@@ -160,6 +161,12 @@ chunk for a charged enderman farm.
 
 **The core:** the Maelstrom, a storm that never ends over the ruins of the engine that became Entropy. Its vault
 needs the **Stormeye Anchor**: wherever its wearer stands is the eye of the storm.
+
+The Maelstrom's hurricane and supercells are Storms' **pinned storms**, placed with `/storms ... pinned <radius>`: they
+stay over the ruins, never weaken and never end. Its supercells are given a lowest rating, so they put down strong
+tornadoes, up to EF5, one after another. Pinned storms put out no tornado watch and sleeping doesn't clear them, so players
+can still sleep near the Maelstrom, except while one of its tornadoes is on the ground within 900 blocks (Storms'
+tornado warning, which `alertsPreventSleep` keeps on).
 
 ### The Breach
 
@@ -469,22 +476,36 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
 | Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
-| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Still needs the changes below |
+| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
 
-**What Storms needs for the pack:** done in 1.9.0: the `dimensions` list (see [Halcyon](#halcyon)); wind on flying
-players (`affectFlyingPlayers`, on by default, so the wind pushes and floods sweep survival players who fly with the
-Skyward Gyroscope); and Shaken Sand, which goes into the Storm Core. Still needed (the spec, "Storms: changes for The
-Eternal Blade", gives the details and tests):
+**What Storms gives the pack:**
 
-1. **Storm shelter attributes** `storms:wind_resistance`, `storms:quake_resistance` and `storms:storm_sight`, read on
-   both sides, which the Stormeye Anchor sets to 1. The `storms:wind_immune` tag works only by entity type.
-2. **A tag on storm lightning bolts,** so the Anchor can cancel the strike itself and not only its damage (vanilla's
-   `thunderHit` still sets the player alight).
-3. **Pinned storms** that stay near where they were called and never end until released: the Maelstrom's hurricane
-   and supercells, and the eyewall in Entropy's Tempest.
-4. **Natural-weather frequency per dimension,** so the Fold has no natural storms (it must stay on the list for
-   Entropy's commands) while Halcyon has many.
-5. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
+- **1.9.0:** the `dimensions` list (see [Halcyon](#halcyon)); wind on flying players (`affectFlyingPlayers`, on by
+  default, so the wind pushes and floods sweep survival players who fly with the Skyward Gyroscope); and Shaken Sand,
+  which goes into the Storm Core.
+- **1.10.0:** tornado watches (a supercell that will make a tornado is within 1200 blocks) and warnings (a tornado is
+  on the ground within 900 blocks). With `alertsPreventSleep` on, as it is, nobody can sleep through either, and
+  sleeping clears the storms that aren't pinned.
+- **1.11.0,** from the spec "Storms: changes for The Eternal Blade", which gives the details and tests:
+  1. **Storm shelter attributes** `storms:wind_resistance`, `storms:quake_resistance` and `storms:storm_sight` (0 to
+     1, read on both sides), for the Stormeye Anchor to set to 1. The `storms:wind_immune` tag works only by entity
+     type.
+  2. **The `storms.storm_lightning` tag on storm lightning bolts,** so the Anchor can cancel the strike itself and not
+     only its damage (vanilla's `thunderHit` still sets the player alight). A Weather Controller's strikes don't carry
+     it.
+  3. **Pinned storms:** `/storms supercell|hurricane|rainstorm|blizzard|sandstorm ... pinned <radius>` keeps a storm
+     within `radius` blocks of where it was placed until `/storms unpin <id>` or `/storms clear`; a pinned supercell
+     given a lowest rating makes tornadoes of at least that rating one after another. Pinned storms stay when nobody
+     is near, put out no tornado watch, survive sleeping and don't count toward natural storm limits. They make the
+     Maelstrom and the eyewall in Entropy's Tempest.
+  4. **`dimensionFrequencies`,** natural weather per dimension (see [Halcyon](#halcyon)).
+
+**Still needed from Storms:**
+
+1. **The Weather Controller's storm limit leaves out pinned storms.** In 1.11.0 the controller refuses to call a storm
+   once a dimension holds `maxStormsPerDimension` (2) storms, pinned ones included, so the Maelstrom would keep every
+   controller in Halcyon busy. Natural spawning already leaves them out.
+2. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
 
 Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. They work
 only in dimensions on the `dimensions` list, so the Fold must stay on it. A dimension named there in full counts
@@ -520,7 +541,8 @@ from the same list of mods.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
 - **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Stormeye Anchor's
-  wind, earthquake and storm-sight parts (they wait on Storms' per-player shelter, above) and the Dynamo Heart (it
+  wind, earthquake and storm-sight parts (Storms 1.11.0's shelter attributes, above, which the Anchor doesn't set
+  yet) and the Dynamo Heart (it
   waits on the Uplink). The Anchor already blocks hail, storm lightning, tornado and debris damage, and pulls players
   out of the void.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one

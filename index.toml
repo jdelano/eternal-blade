@@ -166,7 +166,7 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/storms-server.toml"
-hash = "2ce5ea612f95e300565b89457b26530f0484cb731c19accd7b2d1c5021d3c7b7"
+hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
