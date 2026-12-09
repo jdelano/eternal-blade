@@ -22,6 +22,7 @@ config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
                  mods' data files, such as recipes the pack turns off (see MODS.md)
 mod/             the companion mod's source (see "The companion mod" below); not part of the pack's files
+update-profile.sh  brings an imported CurseForge profile up to date (see "Testing in the CurseForge app")
 ```
 
 ## Setup
@@ -94,6 +95,20 @@ In the CurseForge app, choose **Create Custom Profile → Import** and pick the 
 (quest edits, configs) back into the repo, copy the changed files from the profile folder into this repo and run
 `packwiz refresh`.
 
+You only need to import once. After that, close the game and bring the profile up to date with:
+
+```bash
+./update-profile.sh
+```
+
+It pulls the latest pack, builds the companion mod and copies its jar in, downloads the mods and shader packs that
+changed (from CurseForge's download server, checking each file's hash), moves mods that left the pack into the
+profile's `mods-removed/` folder, and copies the pack's configs and scripts. A config you changed in game stays
+until the pack changes that same file. Mods you disabled in CurseForge stay disabled. It expects the profile at
+`~/Documents/curseforge/minecraft/Instances/The Eternal Blade`; give another folder as an argument, and see
+`./update-profile.sh --help` for the options. When `pack.toml` changes the Minecraft or NeoForge version, import
+again instead: the script warns you.
+
 ## The companion mod
 
 `mod/` holds the source of the pack's own mod, **The Eternal Blade** (mod ID `eternalblade`): the Relics, the
@@ -118,8 +133,8 @@ Start a test game with only this mod loaded:
 cd mod && ./gradlew runClient
 ```
 
-To try it in the pack before it's published, copy the jar into the `mods` folder of the CurseForge profile you
-imported. For a release, the jar goes up to the mod's own CurseForge project (CurseForge only accepts packs whose mods
+To try it in the pack before it's published, run `./update-profile.sh`, which builds it and copies the jar into the
+CurseForge profile you imported. For a release, the jar goes up to the mod's own CurseForge project (CurseForge only accepts packs whose mods
 it hosts), then `packwiz cf add` adds it like any other mod. The **Mod** workflow builds the jar on every push that
 changes `mod/`, and keeps it as a download on the workflow run.
 
