@@ -50,7 +50,8 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 ## Turned off in the pack
 
 Files in `kubegroovy/data/` override the mods' own data files. Each one below turns a recipe off with a
-`neoforge:conditions` entry that never passes. Creative flight is the Skyward Gyroscope's perk, so nothing else gives
+`neoforge:conditions` entry of type `neoforge:never` (NeoForge 26.1 renamed `neoforge:false`, and a file with the old
+name fails to load). Creative flight is the Skyward Gyroscope's perk, so nothing else gives
 it during the chapters, and weather control is a Storms reward.
 
 | What | File |
@@ -59,7 +60,7 @@ it during the chapters, and weather control is a Storms reward.
 | Advanced AE's Flight Card | `kubegroovy/data/advanced_ae/recipe/flight_card.json` |
 | Energized Power's Weather Controller, and its two advancements | `kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json`, `kubegroovy/data/energizedpower/advancement/**/weather_controller.json` |
 
-Check in game, on the first launch, that JEI no longer shows these recipes.
+Checked in game: `/recipe give` reports each of these recipes as unknown.
 
 ## Set in the pack's configs
 
@@ -70,11 +71,12 @@ Check in game, on the first launch, that JEI no longer shows these recipes.
 | FancyMenu | `config/fancymenu/options.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. Everything else is the default |
 | NeoForge loading screen | `config/fml/theme-default.json`, `theme-darkmode.json`, `eternal-blade-loading.png` | The pack's art as the background of the early loading screen, with the Mojang logo hidden so the Blade shows. The theme extends NeoForge's built-in one, so the progress bars and memory readout stay. The image must be a PNG |
 
-## Bugs the companion mod fixes
+## Bugs the pack fixes
 
 | Mod | Bug | Fix |
 |---|---|---|
 | ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
+| Railcraft Reborn 1.4.13 | Its guide book recipe (`railcraft:patchouli_book_crafting`) has no result item. Sophisticated Storage's JEI support reads every crafting recipe's result, so JEI's startup throws, and the screen that started JEI (the first one opened after joining a world) is left half built. Opening the Integrated Dynamics book that way crashed the game (`buttonNextPage` is null in Cyclops Core's `ScreenInfoBook`) | `kubegroovy/data/railcraft/recipe/patchouli_book_crafting.json` replaces it with a plain shapeless recipe (a book and an iron crowbar) that makes the same guide book |
 
 ## Pinned versions
 
