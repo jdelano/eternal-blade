@@ -23,5 +23,13 @@ Eternal Blade and Armor.
     ordering="NONE"
     side="BOTH"
 
+# The Relics are Curios accessories.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="required"
+    versionRange="[15.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
 [[mixins]]
 config="eternalblade.mixins.json"

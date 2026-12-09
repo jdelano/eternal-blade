@@ -20,6 +20,62 @@ sourceSets.main.resources {
     exclude('**/*.bbmodel')
 }
 
+// Mods the companion mod compiles against, downloaded from CurseForge's file CDN at exactly the version the pack ships.
+// Each one is read from its file in ../mods (file name, CurseForge file ID and SHA-1), so updating the mod in the pack
+// with packwiz updates it here too. Their own mavens (and CurseMaven) aren't reachable from every machine this is built
+// on; the CDN is, because the pack's downloads come from it.
+abstract class PackModJar extends DefaultTask {
+    @Input abstract Property<String> getFileName()
+    @Input abstract Property<Long> getFileId()
+    @Input abstract Property<String> getSha1()
+    @OutputFile abstract RegularFileProperty getJar()
+
+    @TaskAction
+    void download() {
+        File out = jar.get().asFile
+        if (out.exists() && sha1Of(out) == sha1.get()) return
+        long id = fileId.get()
+        String url = "https://edge.forgecdn.net/files/${id.intdiv(1000)}/${id % 1000}/" +
+                URLEncoder.encode(fileName.get(), 'UTF-8').replace('+', '%20')
+        out.parentFile.mkdirs()
+        new URI(url).toURL().withInputStream { input -> out.withOutputStream { it << input } }
+        String got = sha1Of(out)
+        if (got != sha1.get()) {
+            out.delete()
+            throw new GradleException("${fileName.get()}: expected SHA-1 ${sha1.get()}, got ${got}")
+        }
+    }
+
+    static String sha1Of(File f) {
+        java.security.MessageDigest.getInstance('SHA-1').digest(f.bytes).encodeHex().toString()
+    }
+}
+
+def packModJar(String pwToml) {
+    String toml = file("../mods/${pwToml}").text
+    def field = { String key -> (toml =~ /(?m)^${key} = "?([^"\n]+)"?$/)[0][1] }
+    String name = field('filename')
+    var task = tasks.register("download_${pwToml.replace('.pw.toml', '').replace('-', '_')}", PackModJar) {
+        fileName = name
+        fileId = field('file-id') as long
+        sha1 = field('hash')
+        jar = layout.buildDirectory.file("packMods/${name}")
+    }
+    return files(task.flatMap { it.jar })
+}
+
+// Mods that are only loaded in this mod's own test runs (./gradlew runClient), not published as dependencies.
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+dependencies {
+    // Curios API: the Relics are Curios accessories.
+    var curios = packModJar('curios.pw.toml')
+    compileOnly curios
+    localRuntime curios
+}
+
 neoForge {
     version = project.neo_version
 
