@@ -140,8 +140,8 @@ Meridian towns.
 **Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
 tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
 calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the assumed IDs) in
-Storms' `dimensions` setting. Its frequencies are still Storms' defaults, and since no other dimension has storms,
-raising them makes Halcyon storm more; tune them once Halcyon can be played.
+Storms' `dimensions` setting. Its frequencies are still Storms' defaults. They apply to the Fold too, so Halcyon
+storms more once Storms can scale natural weather per dimension (see below); tune it once Halcyon can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 5's
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
@@ -469,21 +469,22 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
 | Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
-| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Still needs two of the changes below |
+| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Still needs the changes below |
 
-**What Storms needs for the pack:**
+**What Storms needs for the pack:** done in 1.9.0: the `dimensions` list (see [Halcyon](#halcyon)); wind on flying
+players (`affectFlyingPlayers`, on by default, so the wind pushes and floods sweep survival players who fly with the
+Skyward Gyroscope); and Shaken Sand, which goes into the Storm Core. Still needed (the spec, "Storms: changes for The
+Eternal Blade", gives the details and tests):
 
-1. **Per-dimension settings.** Done in 1.9.0: the `dimensions` list (see [Halcyon](#halcyon)). Its frequencies are
-   the same in every dimension on it, which is enough while the list holds only Halcyon and the Fold. If the Fold
-   should be calmer than Halcyon between Entropy's storms, it needs frequencies of its own.
-2. **Wind on flying players.** Done in 1.9.0: with `affectFlyingPlayers`, on by default, the wind pushes survival
-   players who fly with another mod's flight, such as the Skyward Gyroscope's, and floods sweep them along, so they
-   can't hover over Halcyon's storms and Entropy's Tempest.
-3. **A way to shelter one player.** Still needed. The `storms:wind_immune` tag works by entity type. The Anchor needs
-   a check another mod can answer for one player, such as a cancellable event, covering wind, hail, storm lightning
-   and being thrown by an earthquake.
-4. **Shaken Sand.** Done in 1.9.0, and it goes into the Storm Core.
-5. **A CurseForge project,** still needed, since a CurseForge pack can only include mods hosted there.
+1. **Storm shelter attributes** `storms:wind_resistance`, `storms:quake_resistance` and `storms:storm_sight`, read on
+   both sides, which the Stormeye Anchor sets to 1. The `storms:wind_immune` tag works only by entity type.
+2. **A tag on storm lightning bolts,** so the Anchor can cancel the strike itself and not only its damage (vanilla's
+   `thunderHit` still sets the player alight).
+3. **Pinned storms** that stay near where they were called and never end until released: the Maelstrom's hurricane
+   and supercells, and the eyewall in Entropy's Tempest.
+4. **Natural-weather frequency per dimension,** so the Fold has no natural storms (it must stay on the list for
+   Entropy's commands) while Halcyon has many.
+5. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
 
 Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. They work
 only in dimensions on the `dimensions` list, so the Fold must stay on it. A dimension named there in full counts
