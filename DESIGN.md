@@ -139,7 +139,9 @@ Meridian towns.
 
 **Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
 tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
-calm.
+calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the assumed IDs) in
+Storms' `dimensions` setting. Its frequencies are still Storms' defaults, and since no other dimension has storms,
+raising them makes Halcyon storm more; tune them once Halcyon can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 5's
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
@@ -150,7 +152,7 @@ behind that can't be found anywhere else, and players collect them to build Stor
 - **Lightning in a Bottle** from a charged creeper.
 - **Charged Ender Pearls** from charged endermen, which roam in thunderstorms.
 - **Twisted Planks** from wood a tornado has twisted.
-- **Shaken Sand** from earthquakes, once Storms adds it.
+- **Shaken Sand,** which an earthquake settles out of the sand around players who feel it.
 
 The Weather Radar and Tornado Siren warn players of what's coming, and the Weather Controller is a reward in its own
 right: back home it sets a chunk's weather, so it can keep the base clear, water the crops, or make a thunderstorm
@@ -190,10 +192,9 @@ needed once.
 | 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Desh Ingots | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
 
 The Lava and Milk Buckets give their buckets back. The Storm Core is Storms' own recipe, the first step of the Weather
-Controller. When Storms adds Shaken Sand, it can take one of the Anchor's Hailstone slots, so every kind of storm
-counts. No recipe needs a drop from the danger it protects against. Totems, blaze rods, echo shards and dragonsteel
-all come from chapter cores, so players get them only after the Relic that makes them safe to get, and no Relic needs
-them.
+Controller. It takes two Shaken Sand, so earthquakes count toward the Anchor along with every other kind of storm. No
+recipe needs a drop from the danger it protects against. Totems, blaze rods, echo shards and dragonsteel all come from
+chapter cores, so players get them only after the Relic that makes them safe to get, and no Relic needs them.
 
 Mekanism item names are upstream Mekanism's. Stellaris on 26.1.2 has one off-world metal, Desh, whose ore is only on
 the Moon, so the Dynamo Heart's two off-world metals are Desh Ingots.
@@ -468,25 +469,25 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
 | Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
-| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
+| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Still needs two of the changes below |
 
 **What Storms needs for the pack:**
 
-1. **Per-dimension settings.** Today storms form in every dimension with a sky and no ceiling (the overworld and
-   Stellaris's worlds, for example) and earthquakes strike anywhere. The pack needs a list of dimensions with natural
-   storms and earthquakes, each with its own frequency, so Halcyon storms constantly and home not at all.
-2. **Wind on flying players.** Today the wind skips any player who is flying or gliding on an elytra, and floods skip
-   flying players. With the Skyward Gyroscope's creative flight, players could just hover over Halcyon's storms and
-   Entropy's Tempest. A setting that lets the wind push players who fly in survival (creative mode can stay exempt)
-   keeps the storms dangerous, and makes the Stormeye Anchor matter.
-3. **A way to shelter one player.** The `storms:wind_immune` tag works by entity type. The Anchor needs a check
-   another mod can answer for one player, such as a cancellable event, covering wind, hail, storm lightning and
-   being thrown by an earthquake.
-4. **Shaken Sand,** as planned.
-5. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
+1. **Per-dimension settings.** Done in 1.9.0: the `dimensions` list (see [Halcyon](#halcyon)). Its frequencies are
+   the same in every dimension on it, which is enough while the list holds only Halcyon and the Fold. If the Fold
+   should be calmer than Halcyon between Entropy's storms, it needs frequencies of its own.
+2. **Wind on flying players.** Done in 1.9.0: with `affectFlyingPlayers`, on by default, the wind pushes survival
+   players who fly with another mod's flight, such as the Skyward Gyroscope's, and floods sweep them along, so they
+   can't hover over Halcyon's storms and Entropy's Tempest.
+3. **A way to shelter one player.** Still needed. The `storms:wind_immune` tag works by entity type. The Anchor needs
+   a check another mod can answer for one player, such as a cancellable event, covering wind, hail, storm lightning
+   and being thrown by an earthquake.
+4. **Shaken Sand.** Done in 1.9.0, and it goes into the Storm Core.
+5. **A CurseForge project,** still needed, since a CurseForge pack can only include mods hosted there.
 
-Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. Halcyon and
-the Fold must both have a sky and no ceiling, which Storms already requires.
+Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. They work
+only in dimensions on the `dimensions` list, so the Fold must stay on it. A dimension named there in full counts
+whatever its sky; only the wildcards need a sky and no ceiling.
 
 **Big energy numbers:** NeoForge's energy API counts FE in 32-bit integers (about 2.1 billion at most), so the
 Forge, Gate and Uplink keep their own progress in 64-bit counters and take power in whatever amount arrives each tick.
@@ -518,9 +519,9 @@ from the same list of mods.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
 - **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Stormeye Anchor's
-  wind, earthquake and storm-sight parts (they wait on the Storms changes above) and the Dynamo Heart (it waits on the
-  Uplink). The Anchor already blocks hail, storm lightning, tornado and debris damage, and pulls players out of the
-  void.
+  wind, earthquake and storm-sight parts (they wait on Storms' per-player shelter, above) and the Dynamo Heart (it
+  waits on the Uplink). The Anchor already blocks hail, storm lightning, tornado and debris damage, and pulls players
+  out of the void.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

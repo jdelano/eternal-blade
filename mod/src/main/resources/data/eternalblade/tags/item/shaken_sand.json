@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "storms:shaken_sand",
+      "required": false
+    },
+    {
+      "id": "storms:shaken_red_sand",
+      "required": false
+    }
+  ]
+}

@@ -1,7 +1,3 @@
-# Explorer's Compass, set up for The Eternal Blade. Everything is the mod's default except structureBlacklist,
-# which hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns) so
-# players find them through the story. If the companion mod's ID changes, change the pattern to match.
-
 [General]
 	#Allows a player to teleport to a located structure when in creative mode, opped, or in cheat mode.
 	allowTeleport = true
@@ -31,3 +27,9 @@
 	# Default: 0
 	# Range: 0 ~ 10000
 	compassDurability = 0
+
+# Explorer's Compass, set up for The Eternal Blade. Everything is the mod's default except structureBlacklist,
+# which hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns) so
+# players find them through the story. If the companion mod's ID changes, change the pattern to match.
+# It sits at the end because NeoForge reads a comment above a section as that section's own comment, and rewrites
+# the file (keeping a backup) when one doesn't match the mod's.

@@ -1,0 +1,243 @@
+#The dimensions with storms, earthquakes, tsunamis and floods, by their IDs, like "minecraft:overworld".
+#"somemod:*" takes in every dimension a mod adds, and "*" every dimension, but these two only take in
+#dimensions with an open sky: not the Nether or the End. A dimension named in full always counts.
+dimensions = ["eternalblade:halcyon", "eternalblade:fold"]
+
+#Storm spawning and behaviour
+[storms]
+	#Whether supercell thunderstorms form naturally near players.
+	naturalStorms = true
+	#Maximum simultaneous storms per dimension.
+	# Default: 2
+	# Range: 0 ~ 16
+	maxStormsPerDimension = 2
+	#Chance, checked every 30 seconds, that a supercell forms while it is thundering.
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	spawnChanceThunder = 0.35
+	#Same, while it is raining.
+	# Default: 0.06
+	# Range: 0.0 ~ 1.0
+	spawnChanceRain = 0.06
+	#Same, in clear weather (supercells can erupt out of a clear sky).
+	# Default: 0.008
+	# Range: 0.0 ~ 1.0
+	spawnChanceClear = 0.008
+	#Likelihood that a mature supercell produces a tornado (0 = never, 1 = almost always).
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	tornadoChance = 0.75
+	#Multiplier on storm forward speed (real storms move 5-15 m/s).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	speedMultiplier = 1.0
+	#Multiplier on how long storms and tornadoes last.
+	# Default: 1.0
+	# Range: 0.1 ~ 10.0
+	lifetimeMultiplier = 1.0
+	#Multiplier on tornado width.
+	# Default: 1.0
+	# Range: 0.3 ~ 3.0
+	sizeMultiplier = 1.0
+	#Relative likelihood of each peak rating EF0..EF5. Real-world climatology is roughly [55, 30, 10, 3.5, 1, 0.1];
+	#the default leans toward bigger tornadoes because they are more fun.
+	efWeights = [20.0, 26.0, 24.0, 16.0, 10.0, 4.0]
+	#Strongest rating natural tornadoes may reach.
+	# Default: 5
+	# Range: 0 ~ 5
+	maxEF = 5
+	#Send a chat warning to nearby players when a tornado touches down.
+	tornadoWarnings = true
+	#Whether blizzards form naturally near players in snowy places. They use the same spawn chances
+	#as supercells, which form in warmer places instead.
+	naturalBlizzards = true
+	#Whether sand storms form naturally near players in deserts and badlands. They use the same spawn
+	#chances as supercells, which form in greener places instead.
+	naturalSandstorms = true
+	#Whether ordinary rain storms form naturally near players: rain, some thunder and lightning, gusty
+	#wind, but no hail or tornadoes. They form on top of the supercells and don't count toward their maximum, so
+	#tornadoes come just as often either way.
+	naturalRainstorms = true
+	#How often rain storms form, relative to supercells: the supercell spawn chances above times this.
+	#Up to maxStormsPerDimension rain storms can be about at once.
+	# Default: 3.0
+	# Range: 0.0 ~ 50.0
+	rainstormFrequency = 3.0
+	#Whether hurricanes form naturally out at sea and come ashore near players on coasts and islands, or
+	#anywhere else with a large body of open ocean within about 500 blocks. One at a time; they don't count toward
+	#maxStormsPerDimension.
+	naturalHurricanes = true
+	#How often hurricanes form near the sea, relative to supercells: the supercell spawn chances above
+	#times this.
+	# Default: 0.25
+	# Range: 0.0 ~ 10.0
+	hurricaneFrequency = 0.25
+	#How deep snow drifts pile up under a blizzard, in snow layers (8 layers make a full block; 0 = no
+	#more than ordinary snowfall leaves). The gamerule maxSnowAccumulationHeight still applies to ordinary snow.
+	# Default: 3
+	# Range: 0 ~ 8
+	blizzardSnowDepth = 3
+
+#Damage to the world
+[damage]
+	#Tornadoes damage blocks according to wind speed versus block strength and exposure.
+	blockDamage = true
+	#Block positions examined per tornado per tick (performance vs. thoroughness).
+	# Default: 260
+	# Range: 0 ~ 4000
+	blockSamplesPerTick = 260
+	#Allow blocks with block entities (chests, furnaces, beds, signs...) to be destroyed.
+	damageBlockEntities = false
+	#Maximum flying block debris entities per dimension. Excess damaged blocks break apart instead.
+	# Default: 180
+	# Range: 0 ~ 2000
+	maxDebrisEntities = 180
+	#Chance that a landing debris block is deposited as a block (creating debris fields).
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	debrisPlaceChance = 0.35
+	#Chance that debris that does not land as a block drops as an item.
+	# Default: 0.12
+	# Range: 0.0 ~ 1.0
+	debrisDropChance = 0.12
+	#The most dropped items tornadoes may leave lying around a dimension at once. Blocks they
+	#break beyond that, and the torches, flowers and crops on them, leave nothing behind, so tornadoes can't
+	#flood the world with items and make it lag. The items they do drop despawn after two minutes instead of five.
+	#What spills out of a chest or other container a tornado destroys is never thrown away. 0 = no drops at all.
+	# Default: 50
+	# Range: 0 ~ 2000
+	maxTornadoDrops = 50
+	#When a tornado tears away a wooden block, the chance that each log or planks block it was
+	#attached to is twisted where it stands, into a twisted log or twisted timber.
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	twistChance = 0.3
+	#A hurricane's wind strips the leaves off trees, flattens tall grass and flowers and breaks glass
+	#around players in it, most of all in its eyewall. It never touches crops, saplings, leaves placed by players or
+	#anything sturdier than glass.
+	hurricaneDamage = true
+
+#Effects on entities
+[entities]
+	#Mobs, items and other entities are pushed, lifted and thrown by the wind.
+	affectEntities = true
+	#Players are pushed, lifted and thrown by the wind.
+	affectPlayers = true
+	#Also affect players in creative mode (never while flying).
+	affectCreativePlayers = false
+	#Players in survival or adventure mode who fly the way creative players do, with an item or power from
+	#another mod, are pushed by the wind and swept along by floods while they fly.
+	affectFlyingPlayers = true
+	#Flying debris injures entities it hits, based on its kinetic energy.
+	debrisHurts = true
+	#Mobs slammed into walls by the wind take impact damage.
+	impactDamage = true
+
+#Lightning and hail
+[weather]
+	#Storms produce lightning strikes.
+	lightning = true
+	#Lightning strikes can start fires (follows vanilla fire rules).
+	lightningFire = true
+	#Large hail in the storm's hail core occasionally hurts exposed mobs and players.
+	hailDamage = true
+	#Hailstones fall around players in a storm's hail core and can be picked up before they melt.
+	hailstones = true
+
+#Weather controllers
+[controller]
+	#A weather controller set to clear skies shields its chunk from tornado damage, hail and storm lightning.
+	controllerShield = true
+	#A weather controller set to thunderstorm calls down lightning in its chunk (lightning rods attract it).
+	controllerLightning = true
+	#A weather controller can call a tornado. It touches down well away from the controller and passes by.
+	controllerTornadoes = true
+	#Strongest tornado a weather controller can call: 0 to 5, for EF0 to EF5.
+	# Default: 5
+	# Range: 0 ~ 5
+	controllerMaxEF = 5
+	#A weather controller can call supercells, rain storms, blizzards, sand storms and hurricanes,
+	#each only where the climate suits it: blizzards where it snows, hurricanes near warm sea.
+	controllerStorms = true
+	#A weather controller can set off earthquakes, and send tsunamis near the ocean.
+	controllerQuakes = true
+	#Strongest earthquake a weather controller can set off, from 5 to 10.
+	# Default: 10.0
+	# Range: 5.0 ~ 10.0
+	controllerMaxMagnitude = 10.0
+
+#Weather radars and tornado sirens
+[radar]
+	#A weather radar warns of tornadoes within this many blocks: its front turns red and it gives off a
+	#redstone signal, from 1 at this distance up to 15 when the tornado is on top of it.
+	# Default: 320
+	# Range: 16 ~ 2048
+	radarWarningRange = 320
+	#A tornado siren wails while a tornado is within this many blocks. It is heard about 190 blocks away.
+	# Default: 320
+	# Range: 16 ~ 2048
+	sirenRange = 320
+
+#Earthquakes
+[earthquakes]
+	#Whether earthquakes strike naturally near players. Most are small enough only to rattle things.
+	naturalEarthquakes = true
+	#How many earthquakes of magnitude 3 or more strike near each player in an average Minecraft day.
+	#Bigger ones are rarer, as in the real world: each step up in magnitude is about eight times rarer.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	earthquakeFrequency = 1.0
+	#The biggest earthquake that strikes naturally. From 6.5 the ground splits open along the fault, and
+	#a quake near the sea sends a tsunami ashore. /storms earthquake can make any magnitude up to 10.
+	# Default: 7.0
+	# Range: 1.0 ~ 10.0
+	maxNaturalMagnitude = 7.0
+	#Earthquakes of magnitude 6.5 and up tear the ground open along their fault: a crack at 7, a chasm at 8,
+	#a gorge at 9 and a bottomless abyss at 10. The blocks along it fall in.
+	faultRupture = true
+	#Strong shaking near players brings down blocks with nothing under them (ceilings, roofs, bridges,
+	#overhangs and cave roofs) and breaks glass. Wood gives way from about intensity VIII, stone from IX. Blocks
+	#with block entities (chests, furnaces, signs...) are never shaken down.
+	earthquakeDamage = true
+	#Earthquakes of magnitude 5 and up are followed by a few smaller aftershocks along the same fault.
+	aftershocks = true
+	#The most blocks an opening chasm removes per tick (performance vs. how fast it deepens).
+	# Default: 6000
+	# Range: 100 ~ 100000
+	quakeBlocksPerTick = 6000
+
+#Tsunamis and storm surge
+[flooding]
+	#Earthquakes in or near the sea send a tsunami ashore: the sea rises over the land, pours inland, holds,
+	#and drains back out, twice.
+	tsunamis = true
+	#The smallest earthquake that makes a tsunami.
+	# Default: 6.5
+	# Range: 5.0 ~ 10.0
+	tsunamiMinMagnitude = 6.5
+	#A tsunami's water pushes on what it floods, harder the deeper the water over a block: plants, leaves
+	#and glass go in a block or two of water, wooden walls in two or three, tree trunks in four, a lone stone
+	#wall in five or six. What stood on a block that gave way comes down with it. A wall or hill higher
+	#than the water stops it.
+	tsunamiDamage = true
+	#A hurricane coming ashore piles the sea up over low-lying coasts: a couple of blocks for a category 1,
+	#six or seven for a category 5, highest on its right-hand side.
+	stormSurge = true
+	#Storm surge water pushes on what it floods as a tsunami's does, but less hard for its depth.
+	surgeDamage = true
+	#Tsunamis and storm surge flood the land this many blocks around each player. The water drains away
+	#again afterwards, or when players leave.
+	# Default: 80
+	# Range: 16 ~ 256
+	floodRadius = 80
+	#The most water blocks flooding places or drains per tick (performance vs. how fast the water moves).
+	# Default: 2500
+	# Range: 50 ~ 50000
+	floodBlocksPerTick = 2500
+
+# The Eternal Blade: everything here is Storms 1.9.0's default except dimensions. Storms, earthquakes, tsunamis and
+# floods happen only in Halcyon and the Fold (the companion mod's dimensions), so home stays calm. A Weather
+# Controller can still set a chunk's weather at home, but can't call storms or earthquakes there.
+# This file is the default for every world. A world's own serverconfig/storms-server.toml, if it has one, wins.
+# These notes sit at the end because NeoForge reads a comment above a setting as that setting's own comment, and
+# rewrites the file (keeping a backup) when one doesn't match the mod's.

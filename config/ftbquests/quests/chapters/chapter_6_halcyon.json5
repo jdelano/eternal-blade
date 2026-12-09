@@ -300,6 +300,57 @@
 			]
 		},
 		{
+			id: "0260E80934C03622",
+			x: 6.5,
+			y: -4,
+			dependencies: ["5C607AC54842AB07"],
+			optional: true,
+			icon: {
+				id: "storms:shaken_sand",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5FF8171E10721DBE",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(eternalblade:shaken_sand)"
+						}
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "46B332A77253AFE1",
+					type: "item",
+					item: {
+						id: "storms:shaken_sand",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "00C46A47E4762906",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "3EE8EF12EEF23E0E",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "408C502DEC8578C7",
 			x: 8.5,
 			y: -1,

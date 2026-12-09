@@ -6,7 +6,7 @@ hash = "29cc0d26cb5a161b1f6c11b26b0209d3da329a6b547ab3fa8bfa51c731ce583a"
 
 [[files]]
 file = "config/explorerscompass-common.toml"
-hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
+hash = "819ed2fea0bd870da3f440a6f644eab771f2ff09f333e2c522ff477d2d765cb1"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
@@ -58,7 +58,7 @@ hash = "e27aeaa0492edaad651ae06993242aadeccbf2d933a18c57a496a3b9331a8b2b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
-hash = "1919143b1e09fef803ffc2ce48f45bbf6f69c65abdcbedf4c28b547c36327f3b"
+hash = "3459c7e95ae8360d1c622351fb21f21cb95ed60333990352fafd84372471633d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_deep_archive.json5"
@@ -114,7 +114,7 @@ hash = "2cf22bf782eb611894dda0cb38d05d6b033f46a2df1c07efe63cdeb83ba9f0ef"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
-hash = "9642aeec0723a83de8052b6809f300453009b8cb6dd6164b8187108d74a8fd66"
+hash = "2670c84400859f184207d9e25e7fb1f421733e3d120061460b7c4a8a1b8b1437"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_deep_archive.json5"
@@ -163,6 +163,10 @@ hash = "d878f732e004e1ed15982c0181559bfef5e965ca0dd4d601b94d6134e9698ada"
 [[files]]
 file = "config/iceandfire/iaf-client.json"
 hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
+
+[[files]]
+file = "config/storms-server.toml"
+hash = "2ce5ea612f95e300565b89457b26530f0484cb731c19accd7b2d1c5021d3c7b7"
 
 [[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"

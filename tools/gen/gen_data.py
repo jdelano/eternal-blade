@@ -262,6 +262,8 @@ write("data/c/tags/item/ingots/eternium.json", {"values": [f"{NS}:eternium_ingot
 write(f"data/{NS}/tags/item/relics.json", {"values": [f"{NS}:{r[1]}" for r in RELICS]})
 write(f"data/{NS}/tags/item/schematics.json", {"values": [f"{NS}:{r[2]}" for r in RELICS]})
 write(f"data/{NS}/tags/item/journals.json", {"values": [f"{NS}:journal_{i}" for i in range(1, 10)] + [f"{NS}:final_journal"]})
+# Either colour of Shaken Sand, for chapter 6's quest: the Storm Core takes both.
+write(f"data/{NS}/tags/item/shaken_sand.json", {"values": [opt("storms:shaken_sand"), opt("storms:shaken_red_sand")]})
 # Structures the quests point at.
 write(f"data/{NS}/tags/worldgen/structure/dragon_roosts.json",
       {"values": [opt(f"iceandfire:{k}_dragon_roost") for k in ("fire", "ice", "lightning")]})

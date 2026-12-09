@@ -1,4 +1,6 @@
 {
+	"quest.0260E80934C03622.quest_desc": ["Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Home is calm: only Halcyon's earthquakes make it. The Storm Core takes two."],
+	"quest.0260E80934C03622.title": "Shaken Sand",
 	"quest.09BAE4F7B53F0C12.quest_desc": ["The Schematic, a storm core, two charged ender pearls, two hailstones, lightning in a bottle, a weather radar and an ultimate control circuit.", "", "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
 	"quest.09BAE4F7B53F0C12.title": "Stormeye Anchor",
 	"quest.0A2CB2BF2D746721.quest_desc": ["Wood a tornado has twisted makes Twisted Planks."],
@@ -15,7 +17,7 @@
 	"quest.1825F5666AECC0FF.title": "Halcyon",
 	"quest.1D605AFA7631E3F7.quest_desc": ["The radar shows what's coming; the siren warns everyone nearby."],
 	"quest.1D605AFA7631E3F7.title": "Weather Radar",
-	"quest.408C502DEC8578C7.quest_desc": ["The Storm Core is the first step. The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
+	"quest.408C502DEC8578C7.quest_desc": ["The Storm Core is the first step: two hailstones, bottled rain, two twisted planks, a nether star, lightning in a bottle and two shaken sand. The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
 	"quest.408C502DEC8578C7.title": "Weather Controller",
 	"quest.52D37F1B35CBA1D2.quest_desc": ["The Meridian crossed into this world through a Waygate. Rebuild it, and power it from your fission plant."],
 	"quest.52D37F1B35CBA1D2.title": "The Waygate",
@@ -24,5 +26,6 @@
 	"quest.7DE3B45C459ACEC4.quest_desc": ["Walk into the Maelstrom. Ilse's vault is at its eye.", "", "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."],
 	"quest.7DE3B45C459ACEC4.title": "The Maelstrom",
 	"task.14AC735C8899E810.title": "Enter Halcyon",
-	"task.5D0E5E6FA6DA3F58.title": "Reach the Maelstrom's vault"
+	"task.5D0E5E6FA6DA3F58.title": "Reach the Maelstrom's vault",
+	"task.5FF8171E10721DBE.title": "Shaken sand"
 }

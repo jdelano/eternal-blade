@@ -472,8 +472,11 @@ c.q("remnants", 6.5, -2, "Storm Remnants", [
     deps=["halcyon"], rewards=[levels(5)])
 c.q("twisted", 8.5, -3, "Twisted Planks", ["Wood a tornado has twisted makes Twisted Planks."],
     [item("storms:twisted_planks", 4)], deps=["remnants"], optional=True, rewards=[levels(2)])
+c.q("shaken", 6.5, -4, "Shaken Sand", [
+    "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Home is calm: only Halcyon's earthquakes make it. The Storm Core takes two."],
+    [tag(EB + "shaken_sand", 2, "Shaken sand")], deps=["remnants"], optional=True, rewards=[levels(2)], icon="storms:shaken_sand")
 c.q("controller", 8.5, -1, "Weather Controller", [
-    "The Storm Core is the first step. The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
+    "The Storm Core is the first step: two hailstones, bottled rain, two twisted planks, a nether star, lightning in a bottle and two shaken sand. The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
     [item("storms:storm_core"), item("storms:weather_controller")], deps=["remnants"], rewards=[levels(5)])
 c.q("cellar", 6.5, 0.5, "The Storm Cellar", ["Ilse's Schematic is in a storm cellar under a ruined Meridian town."],
     [item(EB + "schematic_stormeye")], deps=["halcyon"], rewards=[levels(3)], shape="diamond")
@@ -795,7 +798,7 @@ REWARDS = {
     "chapter_6_halcyon": {
         "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),
         "halcyon": (5, "minecraft:totem_of_undying"), "radar": (4, "storms:tornado_siren"), "remnants": (5, ("storms:hailstone", 4)),
-        "twisted": (3, ("storms:twisted_planks", 8)), "controller": (5, "storms:lightning_in_a_bottle"),
+        "twisted": (3, ("storms:twisted_planks", 8)), "shaken": (3, ("storms:shaken_sand", 4)), "controller": (5, "storms:lightning_in_a_bottle"),
         "cellar": (5, ("storms:charged_ender_pearl", 2)), "circuit": (4, "mekanism:ultimate_control_circuit"),
         "relic": (20, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})), "vault": (25,),
         "charged_farm": (5, "minecraft:ender_chest"),
