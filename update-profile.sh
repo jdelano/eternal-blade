@@ -4,7 +4,8 @@
 #
 #   ./update-profile.sh [--no-pull] [--no-build] [profile folder]
 #
-# The profile folder defaults to ~/Documents/curseforge/minecraft/Instances/The Eternal Blade.
+# The profile folder defaults to ~/Documents/curseforge/minecraft/Instances/The Eternal Blade, or on
+# Windows (run it in Git Bash) to ~/curseforge/minecraft/Instances/The Eternal Blade.
 # Close the game first. The script:
 #   1. pulls the latest pack with git, and fetches the downloads branch of Iron Vault and Storms
 #      (skip both with --no-pull; it then uses what it fetched last time)
@@ -29,8 +30,14 @@ set -euo pipefail
 own_repos="ironvault storms"
 
 die() { printf 'update-profile: %s\n' "$*" >&2; exit 1; }
-sha1() { shasum -a 1 "$1" | cut -d' ' -f1; }
-sha256() { shasum -a 256 "$1" | cut -d' ' -f1; }
+# macOS has shasum; Git Bash on Windows may only have sha1sum and sha256sum.
+if command -v shasum >/dev/null 2>&1; then
+    sha1() { shasum -a 1 "$1" | cut -d' ' -f1; }
+    sha256() { shasum -a 256 "$1" | cut -d' ' -f1; }
+else
+    sha1() { sha1sum "$1" | cut -d' ' -f1; }
+    sha256() { sha256sum "$1" | cut -d' ' -f1; }
+fi
 # The value of `key = "value"` in a .pw.toml file.
 val() { sed -n "s/^$1 = \"\(.*\)\"\$/\1/p" "$2" | head -n 1; }
 # Percent-encodes the characters in the pack's file names that a URL can't carry as they are.
@@ -64,7 +71,12 @@ for arg in "$@"; do
         *) profile=$arg ;;
     esac
 done
-profile=${profile:-"$HOME/Documents/curseforge/minecraft/Instances/The Eternal Blade"}
+if [ -z "$profile" ]; then
+    # CurseForge keeps profiles under Documents on a Mac and directly under the home folder on Windows.
+    profile="$HOME/Documents/curseforge/minecraft/Instances/The Eternal Blade"
+    windows="$HOME/curseforge/minecraft/Instances/The Eternal Blade"
+    [ ! -d "$profile" ] && [ -d "$windows" ] && profile=$windows
+fi
 repo=$(cd "$(dirname "$0")" && pwd)
 cd "$repo"
 

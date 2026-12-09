@@ -1,0 +1,4 @@
+# Keep Unix line endings everywhere, so the shell scripts (update-profile.sh, mod/gradlew) run in Git Bash on
+# Windows and the files packwiz hashes match index.toml.
+* text=auto eol=lf
+*.bat text eol=crlf

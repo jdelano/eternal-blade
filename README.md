@@ -35,6 +35,17 @@ Install Go, then packwiz:
 go install github.com/packwiz/packwiz@latest
 ```
 
+Building the companion mod also needs a JDK, version 25 (Gradle downloads the exact one it compiles with).
+
+On Windows, install the tools in PowerShell:
+
+```powershell
+winget install Git.Git GoLang.Go EclipseAdoptium.Temurin.25.JDK
+```
+
+Then open a new **Git Bash** window and run every command in this README there, including `./update-profile.sh`.
+packwiz installs to `~/go/bin`, so call it as `~/go/bin/packwiz` or add that folder to your `PATH`.
+
 ## Everyday tasks
 
 Add a mod from CurseForge (by name or by its page URL). Its dependencies are offered too:
