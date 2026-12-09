@@ -10,33 +10,33 @@ This is a working draft. Chapter order, perks and numbers are all open to change
 
 Long ago **the Meridian**, nine engineers of a vanished civilization, built a machine to run their world,
 **Halcyon**, right down to its weather. It learned to unmake anything it touched and turned Halcyon's storms into
-weapons, and they came to call it **Entropy**. They couldn't destroy it, so they sealed it in **the Fold**, a pocket
-dimension, locked the way in, and crossed into this world through a **Waygate**. Halcyon has stormed ever since.
+weapons, and they came to call it **Entropy**. They couldn't destroy it, so they drove it into **the Fold**, a pocket
+dimension, and crossed into this world through a **Waygate**. Halcyon has stormed ever since.
 
-They knew the lock wouldn't hold forever, so they left a way for someone to finish the job. Each engineer designed one
-**Relic**, a device made to survive one of Entropy's weapons, and sealed a **Meridian vault** in the most dangerous
+They knew the Fold wouldn't hold it forever, so they left a way for someone to finish the job. Each engineer designed
+one **Relic**, a device made to survive one of Entropy's weapons, and sealed a **Meridian vault** in the most dangerous
 place they knew: the place their Relic was made for. They hid the Relic's plans, a **Meridian Schematic**, on the
 road to that vault, so whoever followed could build the Relic before they needed it. Each vault holds the next
 engineer's journal, so the trail can only be followed in order, and one piece of the recipe for **Eternium**, the
 only alloy Entropy can't unmake.
 
-The ninth engineer, **Ada Vane**, designed the lock, and she knew Entropy would unmake it in time, as it unmakes
-every machine. So she went into the Fold to hold it, through a gate the others tore down behind her. From inside, she
-can repair the lock as fast as Entropy wears it away. No one outside can.
+The ninth engineer, **Ada Vane**, designed the lock on the way into the Fold. The first seal, closed from this side,
+was failing, and a lasting one could only be closed from the Fold's side, by someone who would be shut in with
+Entropy. Ada went in and closed it behind her. Nothing lasts long beside Entropy, so she sealed herself in a **stasis
+cell** where time stands still: unmaking takes time, so Entropy can't touch anything inside. She built the cell to
+open for one key, a **Block of Eternium**, and only once Entropy has fallen. Entropy and its constructs can't hold
+Eternium, so they can never open it, and nothing can wake her while Entropy could still unmake her.
 
-That is why she has never come out. She isn't locked in: she is what keeps the door shut, and if she let go to walk
-out, Entropy would walk out behind her. She can't fight it either, because nothing she has can hurt it. The lock holds
-her in a slow kind of stasis, so the centuries that have passed here have been weeks for her, but she is tiring.
-
-Freeing her means finishing what the Meridian started: break Entropy apart with the Eternal Blade, then build a new
-lock out of Eternium, which Entropy can't unmake, so it holds without anyone holding it. The new lock has to be built
-while Entropy is in pieces: whole, it would break out long before the lock was finished.
+So Ada isn't holding a door, and she isn't asking anyone to let her out. Her journal asks for one thing: finish
+Entropy. It can't get past her lock, but it has been wearing away the Fold's walls, and when they give way it will be
+loose in this world. Better that someone opens a way in on their own terms, with the Eternal Blade in hand, than wait
+for Entropy to choose its moment. Freeing her is the last step, not the reason for the trip.
 
 Hers is the last journal the players find, left in her workshop before she went in. She also wrote notes in the
 margins of the other eight journals (hints, warnings, the odd joke), so players get to know her long before they meet
-her. At [the Breach](#the-breach) they hear from her for the first time: still alive, still holding on.
+her. At [the Breach](#the-breach) they see her cell for the first time: still whole, its light still on.
 
-The lock is failing because Ada is. The players find the first journal and follow the trail.
+The Fold is failing. The players find the first journal and follow the trail.
 
 ## Shape of a chapter
 
@@ -168,8 +168,8 @@ powered and defend it until the reading completes (draft: 5 minutes). Their gear
 Dynamo Heart refills it from the Uplink.
 
 The reward is the **Fold Coordinates** card the Fold Gate needs, the plans for the Eternal Forge and the last Codex
-page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they see Ada at
-the lock, and she speaks to them for the first time: proof that she's still alive, and a warning of what's coming.
+page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
+Ada's stasis cell, still whole and lit: proof that she's alive.
 
 ## The Relic recipes
 
@@ -355,10 +355,12 @@ there's still a reason to have built it. This is a draft list:
 - **The frame:** 14 **Eternium Frame** blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners
   included, around a 2×3 opening. One of them is the **Gate Controller**, with a power input and a slot for the
   **Fold Coordinates**, the data card recorded at [the Breach](#the-breach) in chapter 9.
+- **Why it's safe to open:** Entropy can't unmake Eternium or pass through it, and the Gate's opening is a field
+  strung between Eternium frames. Players can go through; Entropy can't.
 - **Opening it:** a charge of **90 billion FE** (5 minutes of the reference plant).
 - **Keeping it open:** **4 million FE per tick**, the whole time (about a quarter of the reference plant). If the
-  power runs short, the Gate collapses: everyone inside is thrown back out through it, and Entropy reseals at full
-  health. Reopening takes a full charge again.
+  power runs short, the Gate collapses: everyone inside is thrown back out through it, and Entropy recovers to
+  full health. Reopening takes a full charge again.
 
 **The Fold is sealed.** The Gate is the only way in or out. The companion mod cancels every other dimension change
 into or out of the Fold: Mekanism teleporters, Waystones, FTB Essentials' `/home` and `/back`, and anything else.
@@ -374,11 +376,9 @@ build part of the finale.
 commands that `/storms` offers, so they behave exactly as they do in Halcyon. Arena blocks that must survive go in
 Storms' `storms:tornado_proof` and `storms:quake_proof` tags; the rest can be torn up.
 
-**Starting the fight:** Entropy sits sealed at the center of the arena, and Ada is at the **Lock console** behind it,
-holding the seal. A player uses the console to tell her they're ready. She can't let go of the lock while the Gate is
-open, so she loosens it to the arena's walls instead: Entropy is free to fight inside the arena but can't leave it.
-Ada stays at the console, too worn out to join the fight. If the Gate collapses, she pulls the lock tight again, which
-is why Entropy reseals at full health.
+**Starting the fight:** Entropy waits in the arena at the heart of the Fold, wearing at its walls. Ada's stasis cell
+stands at the arena's edge, by her lock, where Entropy can't touch it. The fight starts when a player steps into the
+arena.
 
 ### Entropy
 
@@ -404,27 +404,27 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 - **Health scales with the team, within limits:** base health is tuned for a solo fight of about 10 to 15 minutes,
   across three stages with the pylons rebuilding between stages. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
-- **Victory:** the first time Entropy falls, the players hand Ada a **Block of Eternium** at the Lock console, and
-  she forges a new lock around the pieces, one that holds without her. Then she walks out through the Gate with
-  them: the final journal, a trophy (Jonn's Trophies) and the ending. Every time it falls: one **Entropy's Core** for each player in the Fold who hit it with the Blade during
-  that fight, put straight into their inventory so no one can pick up someone else's (see [What the Cores
+- **Victory:** the first time Entropy falls, Ada's cell can open at last. A player offers it a **Block of
+  Eternium**, the cell opens, and Ada walks out through the Gate with the players: the final journal, a trophy
+  (Jonn's Trophies) and the ending. Every time it falls: one **Entropy's Core** for each player in the Fold who hit
+  it with the Blade during that fight, put straight into their inventory so no one can pick up someone else's (see [What the Cores
   make](#what-the-cores-make)).
 
 All the numbers above are config values, tuned in play testing.
 
 ### Fighting Entropy again
 
-Entropy can't be destroyed, only broken apart, and the Cores are the pieces that break off. While the Gate is closed
-it re-forms inside the Eternium lock at the center of the arena, so the fight can be repeated as often as players
-like:
+Entropy can't be destroyed, only broken apart, and the Cores are the pieces that break off. Broken, it can't unmake
+anything, so the Fold stops failing. But Entropy began as an engine, and it still feeds on power: the surge that opens
+the Gate pulls its pieces back together, and they hold together only while the Gate stays open. So the fight can be
+repeated as often as players like, and only when they choose:
 
 - **Summoning it:** open the Gate again (a full 90 billion FE charge, then 4 million FE per tick), go through, and
-  use the Lock console. The Eternium lock loosens to the arena's walls the way Ada's did, so Entropy can fight but
-  can't leave. That cost is what keeps Cores rare, and it gives the Eternium Generator a job
-  after the story.
+  step into the arena. That cost is what keeps Cores rare, and it gives the Eternium Generator a job after the story.
+- **If the Gate collapses** during a rematch, everyone is thrown out and Entropy falls apart again, with no Cores.
 - **What repeats:** the fight itself, its scaling and the Cores. Each rematch gives one Core to each player who hit
   Entropy with the Blade, so a team of four that wins three times has twelve Cores.
-- **What doesn't:** the final journal, the ending and Ada's rescue happen once. She isn't at the console any more.
+- **What doesn't:** the final journal, the ending and Ada's rescue happen once. Her cell stays open and empty.
 
 ## Making it a team challenge
 
@@ -466,7 +466,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, the Lock console and Ada, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
 
