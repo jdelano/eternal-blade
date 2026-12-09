@@ -18,7 +18,8 @@ pack.toml        name, version, Minecraft and NeoForge versions
 index.toml       generated: every file in the pack and its hash
 mods/            one .pw.toml per mod
 config/          mod configs, including FTB Quests (config/ftbquests/quests)
-kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2)
+kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
+                 mods' data files, such as recipes the pack turns off (see MODS.md)
 ```
 
 ## Setup

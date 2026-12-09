@@ -27,11 +27,34 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor. (Apothic Attributes stays: Gateways to Eternity requires it, and on its own it adds no gear.) |
 | Iron's Gems 'n Jewelry, Iron's Arms 'n Artifice (and Iron's Lib) | Removed by choice |
 | Artifacts | About 40 accessories from chests (a snorkel, night-vision goggles, a double-jump bottle, fire immunity) that duplicate the Relics' perks and add power outside the intended gear |
+| Just Dire Things | Its tools and armor give creative flight, lava immunity, water breathing, night vision, death protection and invulnerability, and two abilities (Phase and Eclipse Gate) go straight through walls, vault doors included |
+| Oritech (and Athena) | Removed by choice. Its player augments also gave creative flight, night vision, water breathing and a portal home |
+| Ender IO, Ender IO: Endergy | Removed by choice. Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism move items, fluids and power |
+| Refined Storage and its add-ons: Refined Types, Refined Construction Sticks, Refined Flow Analytics, Refined Fluid Substitution, RS Curios Integration, RS JEI Integration, RS Quartz Arsenal, Cable Tiers, Extra Disks, Universal Grid, Interdimensional Wireless Transmitter, Step Crafter | Iron Vault and AE2 already cover storage (and Iron Vault takes AE2 disks) |
+| Enderthing | DimStorage does shared chests, and tanks too |
+| Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
+| Generator Galore | Mekanism and Powah make the power |
+| Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
+| Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out. (Starcatcher carries its own copy of the tooltips library.) |
 | The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
 | Shaders and resource packs | Players can add their own; Iris and Sodium are still in |
+
+## Turned off in the pack
+
+Files in `kubegroovy/data/` override the mods' own data files. Each one below turns a recipe off with a
+`neoforge:conditions` entry that never passes. Creative flight is the Skyward Gyroscope's perk, so nothing else gives
+it during the chapters.
+
+| What | File |
+|---|---|
+| Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
+| Advanced AE's Flight Card | `kubegroovy/data/advanced_ae/recipe/flight_card.json` |
+| Apothic Attributes' Potion of Flying, and its long and extra long versions | `kubegroovy/data/apothic_attributes/placebo/brewing_mixes/*flying*.json` |
+
+Check in game, on the first launch, that JEI no longer shows these recipes.
 
 ## Pinned versions
 
@@ -67,24 +90,19 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Applied Flow Analytics
 - Aquaculture 2
 - Architectury API
-- Athena
-- Atlas API
 - ATO - All the Ores
 - AttributeFix
 - Balm
 - Baubley Heart Canisters
 - BBL Core
-- BBL Routers
 - BBL Strainers
 - Better Advanced Tooltips
 - Better Advancements
 - Better Compatibility Checker
 - Building Gadgets
-- Cable Tiers
 - Camol
 - Charging Gadgets
 - Chisel 3
-- Classic Pipes
 - Clean Swing Through Grass
 - Clickable advancements
 - Cloth Config API (Fabric/Forge/NeoForge)
@@ -109,7 +127,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Curios API
 - Cyclops Core
 - Default Options
-- Deimos Lib
 - DimStorage
 - Drippy Loading Screen
 - Dungeon Crawl
@@ -118,9 +135,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Easy Villagers
 - EdivadLib
 - Enchantment Descriptions
-- Ender IO
-- Ender IO Endergy
-- Enderthing
 - Energized Power
 - Energy Meter
 - EpheroLib
@@ -129,7 +143,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - ExoConfig
 - Explorer's Compass
 - ExtendedAE
-- Extra Disks
 - Extreme sound muffler - (Neo)Forge
 - Fancy Tab Sections
 - FancyMenu
@@ -141,7 +154,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Fireproof Boats
 - FlickerFix
 - Flux Network Recreated
-- Forge Config API Port
 - FramedBlocks
 - Framework
 - FTB Chunks (NeoForge)
@@ -156,7 +168,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Functional Storage
 - Gateways to Eternity
 - GeckoLib
-- Generator Galore
 - GeOre
 - Get It Together, Drops!
 - Glodium
@@ -172,7 +183,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Integrated Dynamics
 - Integrated Terminals
 - Integrated Tunnels
-- Interdimensional Wireless Transmitter
 - Inventory Essentials
 - Iris & Oculus Search
 - Iris Shaders
@@ -186,7 +196,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - JourneyMap
 - Jumpy Boats
 - Jupiter
-- Just Dire Things
 - Just Enough Archaeology
 - Just Enough Items (JEI)
 - Just Enough Professions (JEP)
@@ -195,12 +204,9 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - KeyBind Bundles
 - KeybindsPurger
 - Konkrete
-- Kotlin for Forge
 - KubeGroovy
 - LaserIO
-- LibTooltips
 - Lithostitched
-- Logistics Network
 - Lootr (Forge & NeoForge)
 - Luminax
 - Macaw's Bridges
@@ -241,7 +247,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Nullscape
 - OpenBlocks Elevator
 - Oracle Index
-- Oritech
 - Patchouli
 - Pipe Connector
 - Pipez
@@ -256,14 +261,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Productive Trees
 - Railcraft Reborn
 - Ranged Pumps
-- Refined Construction Sticks
-- Refined Flow Analytics
-- Refined Fluid Substitution
-- Refined Storage
-- Refined Storage - Curios Integration
-- Refined Storage - JEI Integration
-- Refined Storage - Quartz Arsenal
-- Refined Types
 - Regions Unexplored
 - Scalable Cat's Force
 - Searchables
@@ -273,7 +270,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Silent Lib (silentlib)
 - Silent's Gems
 - Simple Backups
-- Simple Magnets
 - Sky Aesthetics
 - Sodium
 - Sodium Extra
@@ -286,7 +282,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Spider Overhaul
 - Starcatcher
 - Stellaris
-- Step Crafter
 - Super Factory Manager ( SFM )
 - SuperMartijn642's Config Lib
 - SuperMartijn642's Core Lib
@@ -303,10 +298,8 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - TrashSlot
 - Underground Villages
 - Underwater Village - Oceanic Structures
-- Universal Grid
 - Uranus
 - Utilitarian
-- Valhelsia Core
 - Villages&Pillages
 - Waystones
 - wd's Selling Bin

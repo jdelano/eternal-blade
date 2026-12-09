@@ -1,6 +1,26 @@
 hash-format = "sha256"
 
 [[files]]
+file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/extra_long_flying_from_long_flying.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/flying_from_levitation.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/long_flying_from_flying.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "mods/additional-enchanted-miner.pw.toml"
 hash = "eeff1627f80ab519b6bb9e84ec5ad1e18268500d2faf8a7920c5a87200491aa3"
 metafile = true
@@ -76,16 +96,6 @@ hash = "b99049c4923ebcf3a74663f2ba7261a914259186d5f481948cddcfa0f55f18ba"
 metafile = true
 
 [[files]]
-file = "mods/athena.pw.toml"
-hash = "8b677c8b67c9fa35eca534e0e02264ce50565c2666a481aa52bc81f2e59bdd96"
-metafile = true
-
-[[files]]
-file = "mods/atlas-api.pw.toml"
-hash = "30929bd9e6f7ffe4939f9fc6cfccde8e8cf6964899f2c25254f1d11020e7e450"
-metafile = true
-
-[[files]]
 file = "mods/ato.pw.toml"
 hash = "ec1a7fa9473bd4fb0c13d09ab30299df09616aa49b7100266f34827da5da42b2"
 metafile = true
@@ -111,11 +121,6 @@ hash = "09be31556c288d9ebd755e846eea44d04342e64197c54834e4486907b043b2c8"
 metafile = true
 
 [[files]]
-file = "mods/bbl-routers.pw.toml"
-hash = "01aaa9e5bcc530f98e74ea078b432a9975350be17d7990eaffff5a891dd962a7"
-metafile = true
-
-[[files]]
 file = "mods/better-advanced-tooltips.pw.toml"
 hash = "f33ab2549d39a6ab0669369e99f2047697fb99d823f040dc963046e56f1a3cd5"
 metafile = true
@@ -136,11 +141,6 @@ hash = "64312863bc234a85eaa10adad9e31be611b8b0793b7016abba878a45ef0b2524"
 metafile = true
 
 [[files]]
-file = "mods/cable-tiers.pw.toml"
-hash = "f0bd71ceb663f935721db1f4c131ba7276eed78df7d8b174aa65400f75c02203"
-metafile = true
-
-[[files]]
 file = "mods/camol.pw.toml"
 hash = "5bc438d001efd24445c1e65e99d4dd4ad7b3b127330ce29e95168ebac641b37e"
 metafile = true
@@ -153,11 +153,6 @@ metafile = true
 [[files]]
 file = "mods/chisel-3.pw.toml"
 hash = "ed5de8cb34b01e3504c78030b6b56445b220b357ea29967efe3a7dd939f6aa80"
-metafile = true
-
-[[files]]
-file = "mods/classic-pipes.pw.toml"
-hash = "b4a13372b626390cc338e4afd0771ac2299a5295cacd499ddd914ea85016ad0b"
 metafile = true
 
 [[files]]
@@ -281,11 +276,6 @@ hash = "a1b5d9a3dc5156f8d60b5c7b0ae828f62d00f97d5db83984322baca978bb2f8c"
 metafile = true
 
 [[files]]
-file = "mods/deimos-fabric-forge-neoforge.pw.toml"
-hash = "ef77e51fdd9d3b0a1e06b309cfa58bda98c06d245b5a85b9752569cc8e3479bd"
-metafile = true
-
-[[files]]
 file = "mods/dimstorage.pw.toml"
 hash = "50a94f3d88387dc6d3148d9f6eaa08a06963aa16fc51a62413891c4abed26e3f"
 metafile = true
@@ -326,21 +316,6 @@ hash = "1ded148f2c51dd088abd30470c9bb39a8f9a55f72e7cabdea53703346ede816c"
 metafile = true
 
 [[files]]
-file = "mods/ender-io-endergy.pw.toml"
-hash = "fc8d0e0a7dd4f75497993a947ee9c3bf7fb8a854a2dd733b2cdaa9b73758cd26"
-metafile = true
-
-[[files]]
-file = "mods/ender-io.pw.toml"
-hash = "0e9c3cdcf401397f014c1d65ac431d88386113fde3d6132049bde687b84f2a51"
-metafile = true
-
-[[files]]
-file = "mods/enderthing.pw.toml"
-hash = "133e2d55725f44f9b68c418c5ca66dd0e08c3e720c4fdf0126866e1e021162bc"
-metafile = true
-
-[[files]]
 file = "mods/energized-power.pw.toml"
 hash = "19200b58b8a88e37e8e8dddd3ac2caee1c795ceb70987173c1f8c4815fdd5a9a"
 metafile = true
@@ -378,11 +353,6 @@ metafile = true
 [[files]]
 file = "mods/explorers-compass.pw.toml"
 hash = "8d0f3e17f96b895720a3d9bc73f71e46388f4dbea1ac4a6d3c2c0084d253f93c"
-metafile = true
-
-[[files]]
-file = "mods/extra-disks.pw.toml"
-hash = "ef44e60759138483c4affa1a762960d4ad002aa2db0d78962289bff8304124fd"
 metafile = true
 
 [[files]]
@@ -438,11 +408,6 @@ metafile = true
 [[files]]
 file = "mods/flux-network-recreated.pw.toml"
 hash = "5913d7259a1fb1549944c033897df1590d9de3d0dbae88daa55c398edb728a53"
-metafile = true
-
-[[files]]
-file = "mods/forge-config-api-port.pw.toml"
-hash = "0f228fa05acc386df7d28627e21cc6d0ea65e2c1668b39a542ebeb6f615cd996"
 metafile = true
 
 [[files]]
@@ -513,11 +478,6 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
-metafile = true
-
-[[files]]
-file = "mods/generatorgalore.pw.toml"
-hash = "83fd926c5aec93d4d82726b4373a0486b194a84178b90c57d25417de60b65ebc"
 metafile = true
 
 [[files]]
@@ -601,11 +561,6 @@ hash = "202d45e5a301fe7575eab5612e7b805e6188e8c0f0522616c56f28f6646649ae"
 metafile = true
 
 [[files]]
-file = "mods/interdimensional-wireless-transmitter.pw.toml"
-hash = "ccbaa1eec44ef5e64c4c3583a7be812383adb32abd7187f1044369daa91e9cad"
-metafile = true
-
-[[files]]
 file = "mods/inventory-essentials.pw.toml"
 hash = "f366c80a34bbee0e6f9dac8a6f9b1bfde6d7f673e37359360e0d88d3314a9df5"
 metafile = true
@@ -676,11 +631,6 @@ hash = "826f6cb85d4a0dbf277e38fb0087216d7be264be54b91534ca8953b51b46694c"
 metafile = true
 
 [[files]]
-file = "mods/just-dire-things.pw.toml"
-hash = "361a24fe140c23c623e8929519e9809b8570c76353688cb53381ae7756654485"
-metafile = true
-
-[[files]]
 file = "mods/just-enough-archaeology.pw.toml"
 hash = "497138d961e74b8f5f76e68a6be3bfb6c2370e29227e406196aa2e3ffa2a450d"
 metafile = true
@@ -716,11 +666,6 @@ hash = "01b7b91829fdaa0283035295e022d76a23e5315cdf74c0926f1670c0135c55f1"
 metafile = true
 
 [[files]]
-file = "mods/kotlin-for-forge.pw.toml"
-hash = "7084ea6f76d981fbeaecbe170037f62471c6fc7b17872834830efd43d486387a"
-metafile = true
-
-[[files]]
 file = "mods/kubegroovy.pw.toml"
 hash = "db77c47295cc245b67ad4c163896a64666660df3e837840720f570be0cf904f3"
 metafile = true
@@ -731,18 +676,8 @@ hash = "7b10b2f9479245472877fb03f6ced88c08fc08b7fb13ae6eab2ad56dabba2a69"
 metafile = true
 
 [[files]]
-file = "mods/libtooltips.pw.toml"
-hash = "1724293e20a11bd411cd89f110c6ed39aef817145374371c479f26b4a2dde840"
-metafile = true
-
-[[files]]
 file = "mods/lithostitched.pw.toml"
 hash = "3d655e77096471da2b0e71d785ad43d6861847a6984e01a83c0aff82a5774f8f"
-metafile = true
-
-[[files]]
-file = "mods/logistics-network.pw.toml"
-hash = "3e43790abbf756dfb433b9b727f2f84a59811ca110e17430be1b554edc53b44d"
 metafile = true
 
 [[files]]
@@ -941,11 +876,6 @@ hash = "e795ca62583a4c39a60ca53fa5078ed33f5fb90e848767ef84730f80845d2266"
 metafile = true
 
 [[files]]
-file = "mods/oritech.pw.toml"
-hash = "c6b0993d62fe15c356268cb2891f9fc5762618e168d6fb8ffe2de5271ea5cf48"
-metafile = true
-
-[[files]]
 file = "mods/patchouli.pw.toml"
 hash = "58e7bb2c9c496469b36bf02b5a02d34f62b9ef57bb7a613eac1d06bc2e70a4bd"
 metafile = true
@@ -1016,46 +946,6 @@ hash = "3d472561dee244cfcb0446097d1ef3b2e3036477e7e8cfd3691f10a592bc5a40"
 metafile = true
 
 [[files]]
-file = "mods/refined-construction-sticks.pw.toml"
-hash = "55a3245fdd17c8ac40e9b745b8f50f88cc06afb66db9a08a5c2939a179b3130c"
-metafile = true
-
-[[files]]
-file = "mods/refined-flow-analytics.pw.toml"
-hash = "5e790eb15855ba00d904f4fa3c69c5d5cf97f65cbac065cd18fa27196a36f2b1"
-metafile = true
-
-[[files]]
-file = "mods/refined-fluid-substitution.pw.toml"
-hash = "77ab9c578f68e3529d2a961ff5e85ae77016df083417b5ded2f49045a782e922"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage-curios-integration.pw.toml"
-hash = "b24856cfadb45cd465451d52c12c13078d8088cd8e3c0aa2f90b4f01e58c5f7f"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage-jei-integration.pw.toml"
-hash = "fcf3e41ff529bc5f507e6891d9bc35af17158b42d10f78d9cc04aa7e8bcf7f9d"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage-quartz-arsenal.pw.toml"
-hash = "92c60d577c57a2c680bf7b4e20ccb0cf025aa2df00dc7966e1b8cc70dbb5788f"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage.pw.toml"
-hash = "a15cb6d340f4cbb04670eedd822eca4d8fda50e852ac1b08d86b6a79dfb10024"
-metafile = true
-
-[[files]]
-file = "mods/refined-types.pw.toml"
-hash = "e05823f15c21adc2493553e3c4140f1bae439deb42a2c08da18768da43664316"
-metafile = true
-
-[[files]]
 file = "mods/refurbished-furniture.pw.toml"
 hash = "b47a8e397303b794889ca38225d6e27a5fd9f2b6c43e04ac1b9d7f1a92a90913"
 metafile = true
@@ -1103,11 +993,6 @@ metafile = true
 [[files]]
 file = "mods/simple-backups.pw.toml"
 hash = "1f5213f6a9b2101e01b6127e123e4132c11321183c80768ca6401735c62eafc3"
-metafile = true
-
-[[files]]
-file = "mods/simple-magnets.pw.toml"
-hash = "4078015b4f9cd1fd427f91d9c3cae0ad615b003c1cad2845e2dd395bf95b9c5a"
 metafile = true
 
 [[files]]
@@ -1168,11 +1053,6 @@ metafile = true
 [[files]]
 file = "mods/stellaris.pw.toml"
 hash = "a8aeb58418735461bdb9f2059750e76974ddfedca2960235ec82dc5af183439f"
-metafile = true
-
-[[files]]
-file = "mods/step-crafter.pw.toml"
-hash = "8b5eb85c1df446e321402192c62903eb6d5568c5451933d21b4c96ab63904952"
 metafile = true
 
 [[files]]
@@ -1256,11 +1136,6 @@ hash = "b5c6a2d9e8f326bcb8cd3098989f4007b4a71a72a6d8b7ce857b5a88143da8df"
 metafile = true
 
 [[files]]
-file = "mods/universal-grid.pw.toml"
-hash = "27943c8b8411ccafa626fbadd14664f70d6b7c7130b1c861fa296b6fbe213014"
-metafile = true
-
-[[files]]
 file = "mods/uranus.pw.toml"
 hash = "351379b5e015733ad8b7326db1481bd017b48b79606ee13908fd9473633617f2"
 metafile = true
@@ -1268,11 +1143,6 @@ metafile = true
 [[files]]
 file = "mods/utilitarian.pw.toml"
 hash = "87881501b1c42b85fed66b197707b50c068a20cf2a9a65803881b6a2f5164689"
-metafile = true
-
-[[files]]
-file = "mods/valhelsia-core.pw.toml"
-hash = "1ef61a90bdd8fe6a4196a445a90df05c96d8fb1b278f15fe257a690f6f8a8050"
 metafile = true
 
 [[files]]

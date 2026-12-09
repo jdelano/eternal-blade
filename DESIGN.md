@@ -65,7 +65,7 @@ before the Warden, and Halcyon's storms once players can fly.
 | 4 | The Wyrm's Hoard | The End: the Ender Dragon, then End cities for elytra and shulker shells. Schematic: on an End ship, beside the elytra | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing, a Mekanism Jetpack, Elite Control Circuits; dragonsteel gear (Silent Gear or Hephaestus) after the dragon | Skyward Gyroscope |
 | 5 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics, a fission reactor and turbine (see [Half-Life notes](#half-life-notes)), waste reprocessing | Leadheart Filter |
 | 6 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 5's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller, Ultimate Control Circuits | Stormeye Anchor |
-| 7 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in a mineshaft beside the Deep Dark | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
+| 7 | The Deep Archive | The Undergarden, where the Meridian studied the deep before they built the Archive, then the edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
 | 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on a distant frozen world, colder and emptier than a space suit can handle | An off-world base joined to home with an Iron Vault Advanced Wireless Hub | Starbreath Regulator |
 | 9 | The Ninth Engine | Building the power for the end. Schematic: in Ada's workshop | [The Breach](#the-breach): Entropy drains the power from everything nearby | A fusion reactor, antimatter (SPS), the Uplink, Flux Network Recreated | Dynamo Heart |
 | | The finale | The Fold | Entropy, and keeping the Eternal Armor's shield charged | The Eternal Forge, Eternium, the Fold Gate | |
@@ -113,7 +113,6 @@ tick" value; lowering the heat per mB of fuel would cut the water needed, but it
 there's no Wither Builder. Players summon the Wither by hand, and can wall it in first with blocks it can't break:
 
 - **Mystical Agriculture:** Witherproof Block, Witherproof Bricks and Witherproof Glass.
-- **Ender IO:** Reinforced Obsidian.
 - **MFFS:** force fields with a Reinforcement Module.
 
 After the first kill, Hostile Neural Networks' Wither data model makes Nether Stars without more fights. The same mod
@@ -174,7 +173,7 @@ needed once.
 | 4 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
 | 5 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
 | 6 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 5's Nether Star), Mekanism |
-| 7 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, 2 Sculk Sensors, Ultimate Control Circuit | The Deep Dark's edge, Mekanism |
+| 7 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Forgotten Ingot, Ultimate Control Circuit | The Undergarden's catacombs, the Deep Dark's edge, Mekanism |
 | 8 | Starbreath Regulator | Schematic, Stellaris space suit helmet, Electrolytic Core, 2 Blue Ice, Nether Star, Plutonium Pellet, 2 Ultimate Control Circuits | Chapter 5's Wither and reactor, Stellaris, Mekanism |
 | 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Stellaris off-world metals | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
 
@@ -287,6 +286,21 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
 
+### Eternium power
+
+Two generators from the companion mod, one before the fight and one after (all figures are drafts):
+
+- **The Eternium Generator** makes **100M FE/t** with no fuel: what a superbly built fusion plant makes. It costs four
+  **Compressed Eternium Blocks** (each 9 Blocks of Eternium, so 324 ingots in all) plus parts to be decided. At 18
+  billion FE an ingot that is about 5.8 trillion FE: five and a half hours of the reference plant, or under an hour at
+  100M FE/t. It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a
+  reward for a well-built plant. A cheaper option is four plain Blocks of Eternium (36 ingots, about 36 minutes of the
+  reference plant).
+- **The Meridian Engine** is built from **Entropy's Core**, which Entropy drops when it falls. It gives unlimited
+  power, like a creative energy cell: the machine the Meridian built to run their world, finally doing that job. It
+  is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at about 2.1 billion
+  FE, so it gives that much per tick on each face.)
+
 ## The finale: the Fold
 
 **Getting in:** the players build the **Fold Gate**:
@@ -340,7 +354,8 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 - **Health scales with the team, within limits:** base health is tuned for a solo fight of about 10 to 15 minutes,
   across three stages with the pylons rebuilding between stages. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
-- **Victory:** the final journal, a trophy (Jonn's Trophies), Ada Vane freed and the ending.
+- **Victory:** the final journal, a trophy (Jonn's Trophies), Ada Vane freed and the ending. Entropy also drops
+  **Entropy's Core** (see [Eternium power](#eternium-power)).
 
 All the numbers above are config values, tuned in play testing.
 
@@ -355,13 +370,33 @@ All the numbers above are config values, tuned in play testing.
 - **Fair loot:** Lootr gives each player their own copy of a chest, so teammates never take each other's clues.
 - **Shared progress:** FTB Teams shares quest progress across the team.
 
+## Keeping the progression honest
+
+The vault doors open only for a player wearing that chapter's Relic, so no other gear can skip a Relic. The rest of
+the pack is set up so nothing gets around the doors or hands out the Relics' biggest perks early:
+
+- **Vault walls and doors are unbreakable,** like bedrock, so quarries, the Digital Miner, Mining Gadgets and Building
+  Gadgets can't dig around a door. The same goes for the Fold arena's frame.
+- **Creative flight comes from the Skyward Gyroscope,** and later from a MekaSuit and the Eternal Armor. The pack turns
+  off Mystical Agriculture's Flight augment, Advanced AE's Flight Card and Apothic Attributes' Potion of Flying (see
+  MODS.md). Jetpacks (Iron Jetpacks, Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't
+  creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
+  chapter easier but can't open its vault.
+- **Explorer's Compass** can't find the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's
+  ruined towns): they go in its `structureBlacklist` setting. It still finds everything else.
+- **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
+  server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
+- **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
+- **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Epitaphs' soul bottle teleports
+  to your grave. The seal should block that; test it.
+
 ## How it's built
 
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
 | Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
-| Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding |
+| Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
 
 **What Storms needs for the pack:**
@@ -409,3 +444,5 @@ from the same list of mods.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
 6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
+7. **Eternium power:** what else the Eternium Generator costs, and whether Entropy drops one Core per team or one per
+   player.
