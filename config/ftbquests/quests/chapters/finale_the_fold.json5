@@ -1,0 +1,471 @@
+{
+	id: "047AF0F0F7DD3E50",
+	group: "",
+	order_index: 10,
+	filename: "finale_the_fold",
+	icon: {
+		id: "eternalblade:eternal_blade",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "792B80AA591A6A61",
+			x: 0,
+			y: 0,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["159874564301FC22"],
+			hide_until_deps_complete: true,
+			tasks: [
+				{
+					id: "200CA85566948AE6",
+					type: "item",
+					item: {
+						id: "eternalblade:fold_coordinates",
+						count: 1
+					},
+					consume_items: false
+				}
+			]
+		},
+		{
+			id: "46C7C94372CA501E",
+			x: 2.5,
+			y: -2.5,
+			dependencies: ["792B80AA591A6A61"],
+			tasks: [
+				{
+					id: "49899B6A2E752118",
+					type: "item",
+					item: {
+						id: "eternalblade:tidewalkers_astrolabe",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "227AF9975654C86B",
+					type: "item",
+					item: {
+						id: "eternalblade:last_breath_locket",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "3C5FE0C960F214B8",
+					type: "item",
+					item: {
+						id: "eternalblade:ember_core",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "5C3F19FCBC5ADD5F",
+					type: "item",
+					item: {
+						id: "eternalblade:skyward_gyroscope",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "495D41758A76EC8B",
+					type: "item",
+					item: {
+						id: "eternalblade:leadheart_filter",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "109CD0065B61222A",
+					type: "item",
+					item: {
+						id: "eternalblade:stormeye_anchor",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "33518E71A728FF52",
+					type: "item",
+					item: {
+						id: "eternalblade:lumen_lens",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "01EBCB81526D0DFD",
+					type: "item",
+					item: {
+						id: "eternalblade:starbreath_regulator",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "74BE96F22C6E250C",
+					type: "item",
+					item: {
+						id: "eternalblade:dynamo_heart",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "22DA38D35AF50055",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "7E23968F3EB05AFC",
+			x: 2.5,
+			y: 0,
+			dependencies: ["792B80AA591A6A61"],
+			tasks: [
+				{
+					id: "100A8A102C549D31",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_blend",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "478A22E512F9D433",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "4ACA2D2D5E60006F",
+			x: 5,
+			y: -1,
+			dependencies: ["46C7C94372CA501E", "7E23968F3EB05AFC"],
+			tasks: [
+				{
+					id: "705A67F812789E30",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_forge",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "13B982B811A37EBE",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "423042222553E183",
+			x: 7.5,
+			y: -1,
+			dependencies: ["4ACA2D2D5E60006F"],
+			tasks: [
+				{
+					id: "438F2905D53DB9DE",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_ingot",
+						count: 1
+					},
+					count: 9,
+					consume_items: false
+				},
+				{
+					id: "397F7613EEA0C628",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_block",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "45C9E25E97DB3657",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "1D6FC496C513567B",
+			x: 7.5,
+			y: 2,
+			dependencies: ["423042222553E183"],
+			optional: true,
+			tasks: [
+				{
+					id: "4CFAFEA948F714C8",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_generator",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "217F74BE4FD66E20",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "650AF110060C4775",
+			x: 10,
+			y: -3,
+			dependencies: ["423042222553E183"],
+			tasks: [
+				{
+					id: "4DD8BD20C5D8115F",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_crown",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "57097AAB088822B3",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "30E9C336423C79CA",
+			x: 10,
+			y: -1,
+			dependencies: ["423042222553E183"],
+			tasks: [
+				{
+					id: "52DB8CFAD60A2919",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_chestplate",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "259822FFA23838F9",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_leggings",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "36BE9FC73BDE3A9B",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_boots",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "615CFB2A9D2F56B3",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "4E5DA684B0D9D55A",
+			x: 10,
+			y: 1,
+			shape: "gear",
+			size: 2,
+			dependencies: ["423042222553E183"],
+			tasks: [
+				{
+					id: "13C680D09F436C88",
+					type: "item",
+					item: {
+						id: "eternalblade:eternal_blade",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6E33BC78241A4DF1",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "48970ADAC6CE561D",
+			x: 12.5,
+			y: 1,
+			dependencies: ["423042222553E183"],
+			tasks: [
+				{
+					id: "11246F348EF22948",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_frame",
+						count: 1
+					},
+					count: 13,
+					consume_items: false
+				},
+				{
+					id: "2DEF8EE82A35D608",
+					type: "item",
+					item: {
+						id: "eternalblade:fold_gate_controller",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "47ECD77F8F48B539",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "3B1DF738174B086E",
+			x: 15,
+			y: 0,
+			dependencies: ["650AF110060C4775", "30E9C336423C79CA", "4E5DA684B0D9D55A", "48970ADAC6CE561D"],
+			tasks: [
+				{
+					id: "3FCF1AB095C34B81",
+					type: "dimension",
+					dimension: "eternalblade:fold"
+				}
+			],
+			rewards: [
+				{
+					id: "4A72D2D51D44EFFA",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "3DFBDA13EC5DE47A",
+			x: 17.5,
+			y: 0,
+			shape: "hexagon",
+			size: 3,
+			dependencies: ["3B1DF738174B086E"],
+			tasks: [
+				{
+					id: "587C633D588DD123",
+					type: "item",
+					item: {
+						id: "eternalblade:entropys_core",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1BA13F74121895E7",
+					type: "xp_levels",
+					xp_levels: 30
+				}
+			]
+		},
+		{
+			id: "2A4ABFF80E994D79",
+			x: 20.5,
+			y: 0,
+			shape: "heart",
+			size: 2,
+			dependencies: ["3DFBDA13EC5DE47A"],
+			tasks: [
+				{
+					id: "4854E635E8844F4D",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_block",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "571E58DDEC7D881D",
+					type: "item",
+					item: {
+						id: "eternalblade:final_journal",
+						count: 1
+					}
+				},
+				{
+					id: "524690A8EFC5BA70",
+					type: "xp_levels",
+					xp_levels: 30
+				}
+			]
+		},
+		{
+			id: "269A537EDC9AD927",
+			x: 17.5,
+			y: 3,
+			dependencies: ["3DFBDA13EC5DE47A"],
+			optional: true,
+			tasks: [
+				{
+					id: "37AE1C26E2D76288",
+					type: "item",
+					item: {
+						id: "eternalblade:meridian_engine",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "103234B17A88A524",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

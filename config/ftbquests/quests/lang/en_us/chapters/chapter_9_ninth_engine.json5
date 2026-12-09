@@ -1,0 +1,22 @@
+{
+	"quest.011597A5026D42CC.quest_desc": ["Ada closed the lasting seal from inside the Fold, and waits in a stasis cell where time stands still. She isn't asking to be let out. She's asking you to finish Entropy.", "", "Her Breach Stabilizer opens a crack into the Fold, long enough to take a reading of where it is. Entropy will reach through and drain every machine nearby."],
+	"quest.011597A5026D42CC.title": "Ada Vane's Journal",
+	"quest.0C494605918C4CFC.quest_desc": ["Flux Plugs and Points move power anywhere, between dimensions too. Set them to Unlimited."],
+	"quest.0C494605918C4CFC.title": "Flux Networks",
+	"quest.159874564301FC22.quest_desc": ["Open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running.", "", "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates, the plans for the Eternal Forge and the last square of the Codex."],
+	"quest.159874564301FC22.title": "The Breach",
+	"quest.221D165615D55B1D.quest_desc": ["The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost."],
+	"quest.221D165615D55B1D.title": "Antimatter",
+	"quest.2725477A92A998F5.quest_desc": ["Two teleportation cores, two energy tablets, a dimensional upgrade and two desh ingots."],
+	"quest.2725477A92A998F5.title": "Cores and Tablets",
+	"quest.3B054C2FD0FF3B15.quest_desc": ["A fusion reactor, ignited by a laser. This is the power plant the rest of the story runs on."],
+	"quest.3B054C2FD0FF3B15.title": "Fusion",
+	"quest.50A75C67116F2287.quest_desc": ["The Schematic, an antimatter pellet, two teleportation cores, two energy tablets, a dimensional upgrade and two desh ingots.", "", "It draws power from your Uplink into your worn armor and held items, in any dimension.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
+	"quest.50A75C67116F2287.title": "Dynamo Heart",
+	"quest.5634BD7E3D55DFF9.quest_desc": ["On Ada's bench."],
+	"quest.5634BD7E3D55DFF9.title": "The Heart's Schematic",
+	"quest.588E2A6B8DC02AC4.quest_desc": ["Build Ada's Breach Stabilizer and keep it powered."],
+	"quest.588E2A6B8DC02AC4.title": "Breach Stabilizer",
+	"quest.73A435D3235B1F20.quest_desc": ["The Uplink takes any power fed into it and sends it to its owner's gear, in any dimension."],
+	"quest.73A435D3235B1F20.title": "The Uplink"
+}

@@ -1,0 +1,386 @@
+{
+	id: "31F934B1FC2DDE0C",
+	group: "",
+	order_index: 4,
+	filename: "chapter_4_wyrms_hoard",
+	icon: {
+		id: "eternalblade:skyward_gyroscope",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "41FFF717D0E064C8",
+			x: 0,
+			y: 0,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["2F0E79268DB154A5"],
+			hide_until_deps_complete: true,
+			tasks: [
+				{
+					id: "25DA03619DC67C0D",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_4",
+						count: 1
+					},
+					consume_items: false
+				}
+			]
+		},
+		{
+			id: "0F3D761FD844021E",
+			x: 2.5,
+			y: -2,
+			dependencies: ["41FFF717D0E064C8"],
+			tasks: [
+				{
+					id: "6F3FB5AEFA0940E5",
+					type: "dimension",
+					dimension: "minecraft:the_end"
+				}
+			],
+			rewards: [
+				{
+					id: "0492451562292FF6",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "176A648E333E5236",
+			x: 4.5,
+			y: -2,
+			dependencies: ["0F3D761FD844021E"],
+			tasks: [
+				{
+					id: "764205ABDA5B042D",
+					type: "kill",
+					entity: "minecraft:ender_dragon",
+					value: 1
+				}
+			],
+			rewards: [
+				{
+					id: "0A6D9E722CD97729",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "75ED750590BD999B",
+			x: 6.5,
+			y: -2,
+			dependencies: ["176A648E333E5236"],
+			tasks: [
+				{
+					id: "0C34DB0D8C827BA6",
+					type: "structure",
+					structure: "minecraft:end_city"
+				},
+				{
+					id: "17873E5A0DDDC295",
+					type: "item",
+					item: {
+						id: "minecraft:shulker_shell",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "71CB243F179D6F97",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "60A80276DE3074BD",
+			x: 8.5,
+			y: -3,
+			dependencies: ["75ED750590BD999B"],
+			tasks: [
+				{
+					id: "2DF5A949920F5DB0",
+					type: "item",
+					item: {
+						id: "minecraft:elytra",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "338256D5CF10BB9B",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "3CE4B2D368228694",
+			x: 8.5,
+			y: -1,
+			shape: "diamond",
+			dependencies: ["75ED750590BD999B"],
+			tasks: [
+				{
+					id: "631885D2422B936A",
+					type: "item",
+					item: {
+						id: "eternalblade:schematic_gyroscope",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5571C04159FED0B0",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "18036CF83C4E4B78",
+			x: 2.5,
+			y: 1,
+			dependencies: ["41FFF717D0E064C8"],
+			tasks: [
+				{
+					id: "7D33E27C5D51FB67",
+					type: "structure",
+					structure: "minecraft:trial_chambers"
+				},
+				{
+					id: "6C1EE8F20C716A00",
+					type: "item",
+					item: {
+						id: "minecraft:breeze_rod",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4A0A3A293F5AD80A",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "001B3CA2624C6ACA",
+			x: 2.5,
+			y: 3,
+			dependencies: ["41FFF717D0E064C8"],
+			tasks: [
+				{
+					id: "4C3CBFBC29AF47CA",
+					type: "item",
+					item: {
+						id: "powah:energizing_orb",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "06869E84DC87C478",
+					type: "item",
+					item: {
+						id: "powah:energizing_rod_basic",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "3215C10711C77BB5",
+					type: "item",
+					item: {
+						id: "powah:steel_energized",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "173669D40876DA1D",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "240D3F7B2E2CF0D2",
+			x: 4.5,
+			y: 3,
+			dependencies: ["41FFF717D0E064C8"],
+			tasks: [
+				{
+					id: "211F3FCDE95E3FE6",
+					type: "item",
+					item: {
+						id: "mekanism:jetpack",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0F843A90E591AF7A",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "6337B7A9CDEED4EC",
+			x: 6.5,
+			y: 3,
+			dependencies: ["240D3F7B2E2CF0D2"],
+			tasks: [
+				{
+					id: "44C3F166497AEB19",
+					type: "item",
+					item: {
+						id: "mekanism:elite_control_circuit",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1A2403929E66A547",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "41324A895A91E6EA",
+			x: 11,
+			y: 1,
+			shape: "gear",
+			size: 2,
+			dependencies: ["60A80276DE3074BD", "3CE4B2D368228694", "18036CF83C4E4B78", "001B3CA2624C6ACA", "6337B7A9CDEED4EC"],
+			tasks: [
+				{
+					id: "115F4A6062F048F0",
+					type: "item",
+					item: {
+						id: "eternalblade:skyward_gyroscope",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1BF5FDF76BEDDFC2",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "4A6FCDA3872A9250",
+			x: 14,
+			y: 1,
+			shape: "hexagon",
+			size: 2.5,
+			dependencies: ["41324A895A91E6EA"],
+			tasks: [
+				{
+					id: "294A7FA882C4C77E",
+					type: "structure",
+					structure: "#eternalblade:dragon_roosts"
+				}
+			],
+			rewards: [
+				{
+					id: "32451726DE4C1BBB",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_5",
+						count: 1
+					}
+				},
+				{
+					id: "6377C50CBA34FD81",
+					type: "xp_levels",
+					xp_levels: 15
+				}
+			]
+		},
+		{
+			id: "5260E1CF901DBB3E",
+			x: 14,
+			y: 4,
+			dependencies: ["4A6FCDA3872A9250"],
+			optional: true,
+			tasks: [
+				{
+					id: "25C43BBB8012C451",
+					type: "item",
+					item: {
+						id: "iceandfire:dragonsteel_fire_ingot",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2C5B885E78D6CA97",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "25497D5C363FFA7F",
+			x: 16,
+			y: 4,
+			dependencies: ["4A6FCDA3872A9250"],
+			optional: true,
+			tasks: [
+				{
+					id: "7C027F081A530506",
+					type: "item",
+					item: {
+						id: "minecraft:shulker_shell",
+						count: 1
+					},
+					count: 32,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "01C81CFD2BF185A4",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

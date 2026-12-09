@@ -1,0 +1,351 @@
+{
+	id: "1341C7AD8222F7F3",
+	group: "",
+	order_index: 8,
+	filename: "chapter_8_beyond_the_sky",
+	icon: {
+		id: "eternalblade:starbreath_regulator",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "5B1507B9843A5797",
+			x: 0,
+			y: 0,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["20FCE46BB7C07FB8"],
+			hide_until_deps_complete: true,
+			tasks: [
+				{
+					id: "698A8D45EA5DD1BB",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_8",
+						count: 1
+					},
+					consume_items: false
+				}
+			]
+		},
+		{
+			id: "4B6096F37FA89111",
+			x: 2.5,
+			y: -2,
+			dependencies: ["5B1507B9843A5797"],
+			tasks: [
+				{
+					id: "3A9A769DD8ECBC15",
+					type: "item",
+					item: {
+						id: "stellaris:space_suit_helmet",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "392BA9DB8FE4666D",
+					type: "item",
+					item: {
+						id: "stellaris:space_suit_chestplate",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2F5F29413095E95F",
+					type: "item",
+					item: {
+						id: "stellaris:space_suit_leggings",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "3CE4BC29A70C6890",
+					type: "item",
+					item: {
+						id: "stellaris:space_suit_boots",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "48951E0527211CEC",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "5E41B96453B68AF1",
+			x: 2.5,
+			y: 0,
+			dependencies: ["5B1507B9843A5797"],
+			tasks: [
+				{
+					id: "5FDD637F623BBBC4",
+					type: "item",
+					item: {
+						id: "stellaris:rocket",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "16340A4524766029",
+					type: "item",
+					item: {
+						id: "stellaris:rocket_launch_pad",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "1DDE79B3E591ACE5",
+					type: "item",
+					item: {
+						id: "stellaris:fuel_refinery",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "65581030728981AC",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "04B29BF27C954413",
+			x: 4.5,
+			y: -1,
+			dependencies: ["4B6096F37FA89111", "5E41B96453B68AF1"],
+			tasks: [
+				{
+					id: "76B455C59316B35B",
+					type: "dimension",
+					dimension: "stellaris:moon"
+				}
+			],
+			rewards: [
+				{
+					id: "725A529A8D67AC74",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "4FE45A798F12656A",
+			x: 6.5,
+			y: -2,
+			shape: "diamond",
+			dependencies: ["04B29BF27C954413"],
+			tasks: [
+				{
+					id: "63AD928B9C796D6E",
+					type: "item",
+					item: {
+						id: "eternalblade:schematic_starbreath",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "61E473F1D27834C1",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0A0F18A5908B4F43",
+			x: 6.5,
+			y: 0,
+			dependencies: ["04B29BF27C954413"],
+			tasks: [
+				{
+					id: "12B294193587D3BA",
+					type: "item",
+					item: {
+						id: "stellaris:desh_ingot",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7DEC62845EB9EC41",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "3D5A300A45ED25E3",
+			x: 8.5,
+			y: 1.5,
+			dependencies: ["04B29BF27C954413"],
+			tasks: [
+				{
+					id: "2522021BF9812B3C",
+					type: "item",
+					item: {
+						id: "ironvault:advanced_wireless_hub",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "4DEB3B29441A6CCB",
+					type: "item",
+					item: {
+						id: "ironvault:dimensional_upgrade",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "44D3E6443BA9677B",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "16B9E5CBCC441E3D",
+			x: 2.5,
+			y: 3,
+			dependencies: ["5B1507B9843A5797"],
+			tasks: [
+				{
+					id: "622F7B9506021334",
+					type: "item",
+					item: {
+						id: "mekanism:electrolytic_core",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "1E39ED217CF3C332",
+					type: "item",
+					item: {
+						id: "minecraft:blue_ice",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "11A80CAB00EC4B59",
+					type: "item",
+					item: {
+						id: "minecraft:nether_star",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "713093F38331426E",
+					type: "item",
+					item: {
+						id: "mekanism:pellet_plutonium",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2CE90344F5A06DE3",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_control_circuit",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3807EC25B0308294",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "21A12B547D6A9B01",
+			x: 9,
+			y: -1,
+			shape: "gear",
+			size: 2,
+			dependencies: ["4FE45A798F12656A", "16B9E5CBCC441E3D"],
+			tasks: [
+				{
+					id: "4354AF08D366288B",
+					type: "item",
+					item: {
+						id: "eternalblade:starbreath_regulator",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "145CEE06E1FB7D63",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "02C9E124B9CA168E",
+			x: 12,
+			y: -1,
+			shape: "hexagon",
+			size: 2.5,
+			dependencies: ["21A12B547D6A9B01"],
+			tasks: [
+				{
+					id: "5792DE851E07D59E",
+					type: "structure",
+					structure: "eternalblade:ada_workshop"
+				}
+			],
+			rewards: [
+				{
+					id: "55B6E6957EB6FB5B",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_9",
+						count: 1
+					}
+				},
+				{
+					id: "4C4CBFF4C2B78800",
+					type: "xp_levels",
+					xp_levels: 15
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

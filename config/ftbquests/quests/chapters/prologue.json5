@@ -1,0 +1,291 @@
+{
+	id: "2E585A49FFEBE2E6",
+	group: "",
+	order_index: 0,
+	filename: "prologue",
+	icon: {
+		id: "minecraft:brush",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "1F4428D635FC1DB1",
+			x: 0,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			tasks: [
+				{
+					id: "21E9A2E014D9994A",
+					type: "checkmark"
+				}
+			]
+		},
+		{
+			id: "58E4AA03DAB06D38",
+			x: 2,
+			y: -1.5,
+			dependencies: ["1F4428D635FC1DB1"],
+			tasks: [
+				{
+					id: "606B854562FF58CD",
+					type: "item",
+					item: {
+						id: "ironfurnaces:iron_furnace",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6A41224416FB89B9",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2548862D5E383B91",
+			x: 2,
+			y: 1.5,
+			dependencies: ["1F4428D635FC1DB1"],
+			tasks: [
+				{
+					id: "0497BAF3D0A8F70D",
+					type: "item",
+					item: {
+						id: "minecraft:brush",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "27B3975A876A7650",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "247A015CEC6A95D9",
+			x: 4.5,
+			y: 1.5,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["2548862D5E383B91"],
+			tasks: [
+				{
+					id: "7AD208EE2FA5AD3A",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_1",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4BAEAE8C4D09B97C",
+					type: "item",
+					item: {
+						id: "patchouli:guide_book",
+						count: 1,
+						components: {
+							"patchouli:book": "eternalblade:codex"
+						}
+					}
+				},
+				{
+					id: "6FFFC08A0802C6F5",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "49E92B09C13D42C6",
+			x: 6.5,
+			y: 3,
+			dependencies: ["247A015CEC6A95D9"],
+			optional: true,
+			tasks: [
+				{
+					id: "51E479CED1976118",
+					type: "checkmark"
+				}
+			]
+		},
+		{
+			id: "3E3B699DD34AC061",
+			x: 4.5,
+			y: -1.5,
+			dependencies: ["58E4AA03DAB06D38"],
+			tasks: [
+				{
+					id: "3919EAF3037574B9",
+					type: "item",
+					item: {
+						id: "ironvault:ferrite_ingot",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0A3CCB34E3ABB365",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "454C6C44B0A42F41",
+			x: 6.5,
+			y: -1.5,
+			dependencies: ["3E3B699DD34AC061"],
+			tasks: [
+				{
+					id: "2E6883DCF93F0EF2",
+					type: "item",
+					item: {
+						id: "ironvault:vault_chest",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "64D084E72C60108A",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "12B03CA0FD0F2BDC",
+			x: 8.5,
+			y: -3,
+			dependencies: ["454C6C44B0A42F41"],
+			tasks: [
+				{
+					id: "30E723ED3E7C81A0",
+					type: "item",
+					item: {
+						id: "ironvault:power_cell",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "7197C7814BEA2263",
+					type: "item",
+					item: {
+						id: "ironvault:coal_generator",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "58D9975088306999",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "4F652E1D019935B9",
+			x: 8.5,
+			y: -1.5,
+			dependencies: ["454C6C44B0A42F41"],
+			tasks: [
+				{
+					id: "74AEB7E9FB8495BE",
+					type: "item",
+					item: {
+						id: "ironvault:terminal",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "563C3DE242CC60E8",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5A80167B7560A3DB",
+			x: 8.5,
+			y: 0,
+			dependencies: ["454C6C44B0A42F41"],
+			tasks: [
+				{
+					id: "5E8EEDA6A45DF887",
+					type: "item",
+					item: {
+						id: "ironvault:disk_drive",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "100B91A3CBC26007",
+					type: "item",
+					item: {
+						id: "ironvault:copper_storage_disk",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1DCDCC35653D9DC1",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "23CEEFC310C47165",
+			x: 10.5,
+			y: -1.5,
+			dependencies: ["12B03CA0FD0F2BDC", "4F652E1D019935B9", "5A80167B7560A3DB"],
+			tasks: [
+				{
+					id: "06FA4B40584C5B14",
+					type: "item",
+					item: {
+						id: "ironvault:vault_circuit",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7A966D79C8134CB6",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

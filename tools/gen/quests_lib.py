@@ -1,0 +1,115 @@
+# A small builder for FTB Quests 26.1 (JSON5, file version 13): chapters, quests, tasks and rewards, with the text
+# in lang/en_us so it can be translated. IDs are derived from names, so regenerating keeps them stable.
+import hashlib, json, os, re
+
+def code(*parts):
+    h = int.from_bytes(hashlib.sha256("/".join(parts).encode()).digest()[:8], "big") & 0x7FFFFFFFFFFFFFFF
+    return "%016X" % (h or 1)
+
+def key(k):
+    return k if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) else json.dumps(k)
+
+def j5(obj, indent=0):
+    """JSON5 the way FTB Quests writes it: unquoted keys, tabs."""
+    pad, pad1 = "\t" * indent, "\t" * (indent + 1)
+    if isinstance(obj, dict):
+        if not obj: return "{ }"
+        return "{\n" + ",\n".join(f"{pad1}{key(k)}: {j5(v, indent + 1)}" for k, v in obj.items()) + "\n" + pad + "}"
+    if isinstance(obj, list):
+        if not obj: return "[ ]"
+        if all(not isinstance(v, (dict, list)) for v in obj):
+            return "[" + ", ".join(j5(v) for v in obj) + "]"
+        return "[\n" + ",\n".join(pad1 + j5(v, indent + 1) for v in obj) + "\n" + pad + "]"
+    return json.dumps(obj, ensure_ascii=False)
+
+def stack(item, count=1, components=None):
+    s = {"id": item, "count": count}
+    if components: s["components"] = components
+    return s
+
+# Tasks: each returns (dict without id, title or None)
+def item(i, count=1, consume=False, title=None, components=None):
+    t = {"type": "item", "item": stack(i, 1, components)}
+    if count > 1: t["count"] = count
+    if not consume: t["consume_items"] = False
+    return (t, title)
+def structure(s, title=None): return ({"type": "structure", "structure": s}, title)
+def dimension(d, title=None): return ({"type": "dimension", "dimension": d}, title)
+def biome(b, title=None): return ({"type": "biome", "biome": b}, title)
+def kill(e, n=1, title=None): return ({"type": "kill", "entity": e, "value": n}, title)
+def check(title): return ({"type": "checkmark"}, title)
+
+# Rewards
+def give(i, count=1, components=None, title=None):
+    r = {"type": "item", "item": stack(i, 1, components)}
+    if count > 1: r["count"] = count
+    return (r, title)
+def levels(n): return ({"type": "xp_levels", "xp_levels": n}, None)
+
+CODEX = give("patchouli:guide_book", components={"patchouli:book": "eternalblade:codex"}, title="The Meridian Codex")
+
+class Chapter:
+    def __init__(self, key, filename, title, subtitle, icon, order):
+        self.key, self.filename, self.title, self.subtitle, self.icon, self.order = key, filename, title, subtitle, icon, order
+        self.id = code("chapter", key)
+        self.quests = []
+        self.lang = {}
+        self.hidden = False
+
+    def q(self, key, x, y, title, desc, tasks, deps=(), rewards=(), subtitle=None, shape=None, size=None,
+          optional=False, hide=False, icon=None, any_dep=False):
+        self.quests.append(dict(key=key, x=x, y=y, title=title, desc=desc, tasks=tasks, deps=list(deps), rewards=list(rewards),
+                                subtitle=subtitle, shape=shape, size=size, optional=optional, hide=hide, icon=icon, any_dep=any_dep))
+        return key
+
+def qid(chapter_key, key):
+    if "/" in key: chapter_key, key = key.split("/", 1)
+    return code("quest", chapter_key, key)
+
+def build(chapters, out):
+    qdir = os.path.join(out, "config/ftbquests/quests")
+    os.makedirs(os.path.join(qdir, "chapters"), exist_ok=True)
+    os.makedirs(os.path.join(qdir, "lang/en_us/chapters"), exist_ok=True)
+    chapter_lang = {}
+    reward_lang = {}
+    for ch in chapters:
+        quests, qlang = [], {}
+        for q in ch.quests:
+            q_id = qid(ch.key, q["key"])
+            jq = {"id": q_id, "x": q["x"], "y": q["y"]}
+            if q["shape"]: jq["shape"] = q["shape"]
+            if q["size"]: jq["size"] = q["size"]
+            if q["deps"]: jq["dependencies"] = [qid(ch.key, d) for d in q["deps"]]
+            if q["any_dep"]: jq["dependency_requirement"] = "one_completed"
+            if q["optional"]: jq["optional"] = True
+            if q["hide"]: jq["hide_until_deps_complete"] = True
+            if q["icon"]: jq["icon"] = stack(q["icon"])
+            tasks = []
+            for n, (t, title) in enumerate(q["tasks"]):
+                t_id = code("task", ch.key, q["key"], str(n))
+                tasks.append({"id": t_id, **t})
+                if title: qlang[f"task.{t_id}.title"] = title
+            jq["tasks"] = tasks
+            rewards = []
+            for n, (r, title) in enumerate(q["rewards"]):
+                r_id = code("reward", ch.key, q["key"], str(n))
+                rewards.append({"id": r_id, **r})
+                if title: reward_lang[f"reward.{r_id}.title"] = title
+            if rewards: jq["rewards"] = rewards
+            quests.append(jq)
+            qlang[f"quest.{q_id}.title"] = q["title"]
+            if q["subtitle"]: qlang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
+            if q["desc"]: qlang[f"quest.{q_id}.quest_desc"] = q["desc"]
+        jc = {"id": ch.id, "group": "", "order_index": ch.order, "filename": ch.filename, "icon": stack(ch.icon),
+              "default_quest_shape": "", "default_hide_dependency_lines": False}
+        if ch.hidden: jc["hide_quest_until_deps_visible"] = True
+        jc.update({"quests": quests, "quest_links": [], "images": []})
+        with open(os.path.join(qdir, "chapters", ch.filename + ".json5"), "w", encoding="utf-8") as f:
+            f.write(j5(jc) + "\n")
+        with open(os.path.join(qdir, "lang/en_us/chapters", ch.filename + ".json5"), "w", encoding="utf-8") as f:
+            f.write(j5(dict(sorted(qlang.items()))) + "\n")
+        chapter_lang[f"chapter.{ch.id}.title"] = ch.title
+        if ch.subtitle: chapter_lang[f"chapter.{ch.id}.chapter_subtitle"] = [ch.subtitle]
+    for name, table in (("chapter", chapter_lang), ("reward", reward_lang)):
+        with open(os.path.join(qdir, "lang/en_us", name + ".json5"), "w", encoding="utf-8") as f:
+            f.write(j5(dict(sorted(table.items()))) + "\n")

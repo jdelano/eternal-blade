@@ -1,0 +1,320 @@
+{
+	id: "251161B7D1C98EF8",
+	group: "",
+	order_index: 7,
+	filename: "chapter_7_deep_archive",
+	icon: {
+		id: "eternalblade:lumen_lens",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "63707F5A18FE043D",
+			x: 0,
+			y: 0,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["7DE3B45C459ACEC4"],
+			hide_until_deps_complete: true,
+			tasks: [
+				{
+					id: "76EA2DE0A005F109",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_7",
+						count: 1
+					},
+					consume_items: false
+				}
+			]
+		},
+		{
+			id: "7062776CECE7FA94",
+			x: 2.5,
+			y: -2,
+			dependencies: ["63707F5A18FE043D"],
+			tasks: [
+				{
+					id: "026F8CC30C18ECD4",
+					type: "item",
+					item: {
+						id: "undergarden:catalyst",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "36FEC2465959B4A4",
+					type: "dimension",
+					dimension: "undergarden:undergarden"
+				}
+			],
+			rewards: [
+				{
+					id: "338E50128150A347",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "385EC652A8AD01DC",
+			x: 4.5,
+			y: -2,
+			dependencies: ["7062776CECE7FA94"],
+			tasks: [
+				{
+					id: "62C62F22591487A3",
+					type: "structure",
+					structure: "undergarden:catacombs"
+				},
+				{
+					id: "32F8BFBE55B9CF7E",
+					type: "kill",
+					entity: "undergarden:forgotten_guardian",
+					value: 1
+				}
+			],
+			rewards: [
+				{
+					id: "18BC2D67DE5B30B3",
+					type: "xp_levels",
+					xp_levels: 8
+				}
+			]
+		},
+		{
+			id: "1FE71025246C80B0",
+			x: 6.5,
+			y: -3,
+			shape: "diamond",
+			dependencies: ["385EC652A8AD01DC"],
+			tasks: [
+				{
+					id: "7C8D45F5880DB65D",
+					type: "item",
+					item: {
+						id: "eternalblade:schematic_lumen_lens",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "28C1E6B21E109583",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "69FEA68EA5E43188",
+			x: 6.5,
+			y: -1,
+			dependencies: ["385EC652A8AD01DC"],
+			tasks: [
+				{
+					id: "52FFD08BC36C8A92",
+					type: "item",
+					item: {
+						id: "undergarden:forgotten_ingot",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "036A99BC411F352C",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2BA26B97CA633A3C",
+			x: 2.5,
+			y: 1,
+			dependencies: ["63707F5A18FE043D"],
+			tasks: [
+				{
+					id: "06E11E9879BFE29B",
+					type: "biome",
+					biome: "minecraft:deep_dark"
+				},
+				{
+					id: "500612073A842B83",
+					type: "item",
+					item: {
+						id: "minecraft:sculk_sensor",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "70DA50AF5F88B342",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "3D523CE6F92E3E07",
+			x: 2.5,
+			y: 3,
+			dependencies: ["63707F5A18FE043D"],
+			tasks: [
+				{
+					id: "78E609815F4C6FF3",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_refined_glowstone",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "614E2E631335F883",
+					type: "item",
+					item: {
+						id: "minecraft:tinted_glass",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "3F53D1543E087B86",
+					type: "item",
+					item: {
+						id: "minecraft:golden_carrot",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5B874D0BB8BFC5DC",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "07DDB203B6773BCE",
+			x: 4.5,
+			y: 3,
+			dependencies: ["63707F5A18FE043D"],
+			tasks: [
+				{
+					id: "2C06117653B18550",
+					type: "item",
+					item: {
+						id: "ironvault:advanced_autocrafter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "713193F6B7D9896B",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "52131A315C5ABFB7",
+			x: 9,
+			y: 0,
+			shape: "gear",
+			size: 2,
+			dependencies: ["1FE71025246C80B0", "69FEA68EA5E43188", "2BA26B97CA633A3C", "3D523CE6F92E3E07"],
+			tasks: [
+				{
+					id: "18C2FBD5620CBD57",
+					type: "item",
+					item: {
+						id: "eternalblade:lumen_lens",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "60C71B5E22F15161",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "20FCE46BB7C07FB8",
+			x: 12,
+			y: 0,
+			shape: "hexagon",
+			size: 2.5,
+			dependencies: ["52131A315C5ABFB7"],
+			tasks: [
+				{
+					id: "40148503CEFED654",
+					type: "structure",
+					structure: "minecraft:ancient_city"
+				}
+			],
+			rewards: [
+				{
+					id: "5168DE9A685F5D06",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_8",
+						count: 1
+					}
+				},
+				{
+					id: "5B3746BA57692791",
+					type: "xp_levels",
+					xp_levels: 15
+				}
+			]
+		},
+		{
+			id: "37330B8B3280EB62",
+			x: 12,
+			y: 3,
+			dependencies: ["20FCE46BB7C07FB8"],
+			optional: true,
+			tasks: [
+				{
+					id: "6783B3FD84125BCA",
+					type: "item",
+					item: {
+						id: "minecraft:sculk",
+						count: 1
+					},
+					count: 64,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0331703E1BD9B651",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}
