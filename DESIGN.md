@@ -290,12 +290,26 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 
 Two generators from the companion mod, one before the fight and one after (all figures are drafts):
 
-- **The Eternium Generator** makes **100M FE/t** with no fuel: what a superbly built fusion plant makes. It costs four
-  **Compressed Eternium Blocks** (each 9 Blocks of Eternium, so 324 ingots in all) plus parts to be decided. At 18
-  billion FE an ingot that is about 5.8 trillion FE: five and a half hours of the reference plant, or under an hour at
-  100M FE/t. It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a
-  reward for a well-built plant. No one has to build it: it's a safety net for a team that wants spare power before
-  the fight.
+- **The Eternium Generator** makes **100M FE/t** with no fuel: what a superbly built fusion plant makes. It's a
+  shaped recipe:
+
+  ```
+  E N E      E  Compressed Eternium Block (corners)
+  A S A      S  Compressed Nether Star Block (center)
+  E N E      N  Compressed Netherite Block      A  Antimatter Pellet
+  ```
+
+  - **Four Compressed Eternium Blocks:** each is 9 Blocks of Eternium, so 324 ingots in all. At 18 billion FE an ingot
+    that is about 5.8 trillion FE: five and a half hours of the reference plant, or under an hour at 100M FE/t.
+  - **One Compressed Nether Star Block:** 9 Blocks of Nether Star, so 81 nether stars. Hostile Neural Networks' Wither
+    model (chapter 5) makes that many reachable. The companion mod adds both blocks: AllTheCompressed has a compressed
+    nether star block only when All The Tweaks is installed, and All The Tweaks isn't in the pack.
+  - **Two Compressed Netherite Blocks** (AllTheCompressed): 9 Blocks of Netherite each, so 162 netherite ingots.
+  - **Two Antimatter Pellets:** Mekanism's endgame material, made in the Supercritical Phase Shifter.
+
+  It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a reward for
+  a well-built plant. No one has to build it: it's a safety net for a team that wants spare power before the fight.
+  If playtesting shows it's too steep, the netherite is the first thing to cut.
 - **The Meridian Engine** is built from **Entropy's Core**, which Entropy drops when it falls. It gives unlimited
   power, like a creative energy cell: the machine the Meridian built to run their world, finally doing that job. It
   is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at about 2.1 billion
@@ -387,6 +401,10 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
+- **Energized Power's Teleporter** can't reach, leave or work inside the Fold: `config/energizedpower/common.conf` puts
+  `eternalblade:fold` (the assumed ID of the Fold's dimension) in its `dimension_blacklist`, as a backup to the
+  companion mod's seal. Its Weather Controller is turned off, so the Storms Weather Controller is the only way to
+  control the weather.
 - **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Epitaphs' soul bottle teleports
   to your grave. The seal should block that; test it.
 
@@ -395,7 +413,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
 
@@ -444,5 +462,4 @@ from the same list of mods.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
 6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
-7. **Eternium power:** what else the Eternium Generator costs, and whether Entropy drops one Core per team or one per
-   player.
+7. **Eternium power:** whether Entropy drops one Core per team or one per player.

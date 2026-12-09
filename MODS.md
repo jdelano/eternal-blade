@@ -48,12 +48,13 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 
 Files in `kubegroovy/data/` override the mods' own data files. Each one below turns a recipe off with a
 `neoforge:conditions` entry that never passes. Creative flight is the Skyward Gyroscope's perk, so nothing else gives
-it during the chapters.
+it during the chapters, and weather control is a Storms reward.
 
 | What | File |
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
 | Advanced AE's Flight Card | `kubegroovy/data/advanced_ae/recipe/flight_card.json` |
+| Energized Power's Weather Controller, and its two advancements | `kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json`, `kubegroovy/data/energizedpower/advancement/**/weather_controller.json` |
 
 Check in game, on the first launch, that JEI no longer shows these recipes.
 
@@ -62,6 +63,7 @@ Check in game, on the first launch, that JEI no longer shows these recipes.
 | Mod | File | Setting |
 |---|---|---|
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
+| Energized Power | `config/energizedpower/common.conf` | `block.teleporter.dimension_blacklist = [eternalblade:fold]` keeps its Teleporter out of the Fold, as a backup to the companion mod's seal. The mod fills in its other settings, with their defaults, on the first launch |
 
 ## Pinned versions
 

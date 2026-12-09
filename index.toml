@@ -1,11 +1,27 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/energizedpower/common.conf"
+hash = "29cc0d26cb5a161b1f6c11b26b0209d3da329a6b547ab3fa8bfa51c731ce583a"
+
+[[files]]
 file = "config/explorerscompass-common.toml"
 hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
 
 [[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/energizedpower/advancement/main/advanced/weather_controller.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/energizedpower/advancement/recipes/crafting/weather_controller.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
