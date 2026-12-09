@@ -20,6 +20,7 @@ mods/            one .pw.toml per mod
 config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
                  mods' data files, such as recipes the pack turns off (see MODS.md)
+mod/             the companion mod's source (see "The companion mod" below); not part of the pack's files
 ```
 
 ## Setup
@@ -88,6 +89,29 @@ packwiz cf export
 In the CurseForge app, choose **Create Custom Profile → Import** and pick the zip. To bring changes you make in game
 (quest edits, configs) back into the repo, copy the changed files from the profile folder into this repo and run
 `packwiz refresh`.
+
+## The companion mod
+
+`mod/` holds the source of the pack's own mod, **The Eternal Blade** (mod ID `eternalblade`): the Relics, the
+Meridian vaults, Halcyon, the Fold, Entropy, and the Eternal Blade and Armor (see [DESIGN.md](DESIGN.md)). It's a
+NeoForge mod built with Gradle, and needs Java 25. `.packwizignore` keeps the folder out of the pack.
+
+Build it (the jar lands in `mod/build/libs/`):
+
+```bash
+cd mod && ./gradlew build
+```
+
+Start a test game with only this mod loaded:
+
+```bash
+cd mod && ./gradlew runClient
+```
+
+To try it in the pack before it's published, copy the jar into the `mods` folder of the CurseForge profile you
+imported. For a release, the jar goes up to the mod's own CurseForge project (CurseForge only accepts packs whose mods
+it hosts), then `packwiz cf add` adds it like any other mod. The **Mod** workflow builds the jar on every push that
+changes `mod/`, and keeps it as a download on the workflow run.
 
 ## Releasing
 

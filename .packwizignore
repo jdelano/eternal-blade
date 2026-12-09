@@ -10,3 +10,5 @@ LICENSE
 *.zip
 tools/
 report.json
+# The companion mod's source: it reaches the pack as a jar on CurseForge, not as files
+mod/

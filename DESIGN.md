@@ -310,10 +310,31 @@ Two generators from the companion mod, one before the fight and one after (all f
   It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a reward for
   a well-built plant. No one has to build it: it's a safety net for a team that wants spare power before the fight.
   If playtesting shows it's too steep, the netherite is the first thing to cut.
-- **The Meridian Engine** is built from **Entropy's Core**, which Entropy drops when it falls. It gives unlimited
-  power, like a creative energy cell: the machine the Meridian built to run their world, finally doing that job. It
-  is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at about 2.1 billion
-  FE, so it gives that much per tick on each face.)
+- **The Meridian Engine** is built from one **Entropy's Core** (see [What the Cores make](#what-the-cores-make)). It
+  gives unlimited power, like a creative energy cell: the machine the Meridian built to run their world, finally
+  doing that job. It is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at
+  about 2.1 billion FE, so it gives that much per tick on each face.)
+
+### What the Cores make
+
+Every time Entropy falls, each player who fought it gets one Core (see [Fighting Entropy
+again](#fighting-entropy-again)), and each Core becomes one creative item. A Core recipe pairs the Core with the best
+survival version of the same thing where there is one (an Ultimate Fluid Tank for the Creative Fluid Tank), so
+there's still a reason to have built it. This is a draft list:
+
+| Creative item | From | What it does | Core recipe? |
+|---|---|---|---|
+| Meridian Engine | companion mod | Unlimited FE | Yes |
+| Creative Fluid Tank | Mekanism | Unlimited amount of one fluid | Yes |
+| Creative Chemical Tank | Mekanism | Unlimited amount of one chemical, antimatter included | Yes |
+| Creative Energy Cell | AE2 | Powers an ME network with no FE | Yes |
+| Infinite Power Card | MFFS | Unlimited power for a force field's capacitor | Yes |
+| Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
+| Creative Locomotive | Railcraft | A locomotive that needs no fuel | Yes |
+| Creative Energy Cube, Energy Cell (Creative), Creative Battery Box, Creative Battery, Creative Energy Battery | Mekanism, Powah, Energized Power, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
+| Creative Fluid Tank | Energized Power | Unlimited amount of one fluid | No: Mekanism's already does this |
+| Creative Bin, Creative Item Silo, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, Energized Power, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
+| Creative Space Suit Helmet | Stellaris | Space survival | No: the Eternal Armor already does this |
 
 ## The finale: the Fold
 
@@ -368,10 +389,25 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 - **Health scales with the team, within limits:** base health is tuned for a solo fight of about 10 to 15 minutes,
   across three stages with the pylons rebuilding between stages. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
-- **Victory:** the final journal, a trophy (Jonn's Trophies), Ada Vane freed and the ending. Entropy also drops
-  **Entropy's Core** (see [Eternium power](#eternium-power)).
+- **Victory:** the first time Entropy falls: the final journal, a trophy (Jonn's Trophies), Ada Vane freed and the
+  ending. Every time it falls: one **Entropy's Core** for each player in the Fold who hit it with the Blade during
+  that fight, put straight into their inventory so no one can pick up someone else's (see [What the Cores
+  make](#what-the-cores-make)).
 
 All the numbers above are config values, tuned in play testing.
+
+### Fighting Entropy again
+
+Entropy can't be destroyed, only broken apart, and the Cores are the pieces that break off. While the Gate is closed
+it re-forms in its seal at the center of the arena, so the fight can be repeated as often as players like:
+
+- **Summoning it:** open the Gate again (a full 90 billion FE charge, then 4 million FE per tick), go through, and
+  break the seal at the Lock console. That cost is what keeps Cores rare, and it gives the Eternium Generator a job
+  after the story.
+- **What repeats:** the fight itself, its scaling and the Cores. Each rematch gives one Core to each player who hit
+  Entropy with the Blade, so a team of four that wins three times has twelve Cores.
+- **What doesn't:** the final journal, the ending and Ada's rescue happen once. Her stasis cell stays empty
+  afterwards.
 
 ## Making it a team challenge
 
@@ -413,7 +449,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
 
@@ -462,4 +498,5 @@ from the same list of mods.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
 6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
-7. **Eternium power:** whether Entropy drops one Core per team or one per player.
+7. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
+   recipe's other ingredients.
