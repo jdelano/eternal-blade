@@ -9,6 +9,10 @@ file = "config/explorerscompass-common.toml"
 hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
 
 [[files]]
+file = "config/fancymenu/options.txt"
+hash = "872936bf675c3872c0262dd705aa35dd9ce2c8ca1fb6df099c1b46f1693cf75f"
+
+[[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
@@ -1156,4 +1160,14 @@ metafile = true
 [[files]]
 file = "mods/wits.pw.toml"
 hash = "a6731499ebea1b1c82bea66e091eb1375e6fc3fab3d10f458d21936d473a613d"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-reimagined.pw.toml"
+hash = "9f6038c878121e4c49ccc1494c3f8e9f999614e089207263c9920ce5bb94cc1b"
+metafile = true
+
+[[files]]
+file = "shaderpacks/complementary-unbound.pw.toml"
+hash = "aac46be3bcf68c96a60f274e389be639af700d66ebf32d2b2b931c5287ddc9cd"
 metafile = true

@@ -17,6 +17,7 @@ normal files and ship in the pack's overrides.
 pack.toml        name, version, Minecraft and NeoForge versions
 index.toml       generated: every file in the pack and its hash
 mods/            one .pw.toml per mod
+shaderpacks/     one .pw.toml per shader pack (Complementary, which Euphoria Patches needs)
 config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
                  mods' data files, such as recipes the pack turns off (see MODS.md)
@@ -38,6 +39,9 @@ Add a mod from CurseForge (by name or by its page URL). Its dependencies are off
 ```bash
 packwiz cf add https://www.curseforge.com/minecraft/mc-mods/jei
 ```
+
+`packwiz cf add` puts shader packs in the pack's root folder. Move the new `.pw.toml` into `shaderpacks/`, set
+`side = "client"` in it, and run `packwiz refresh`.
 
 Remove a mod:
 

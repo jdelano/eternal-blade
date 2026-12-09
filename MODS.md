@@ -13,6 +13,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 | Modern Mekanism | Unofficial 26.1.2 port of Mekanism. ATM 11 has no Mekanism. |
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 1, 5 and 9 |
 | Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |
+| Complementary Shaders (Reimagined and Unbound) | Shader packs, in `shaderpacks/`. Euphoria Patches patches exactly this release (r5.10.1); without it, Euphoria shows a "shader not found" popup on every launch and copies a download link to the clipboard. Shaders stay off until a player picks one in Video Settings > Shader Packs. When Euphoria Patches updates, update these to the release it names |
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
 ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
@@ -42,7 +43,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
-| Shaders and resource packs | Players can add their own; Iris and Sodium are still in |
+| Resource packs and other shader packs | Players can add their own |
 
 ## Turned off in the pack
 
@@ -64,6 +65,13 @@ Check in game, on the first launch, that JEI no longer shows these recipes.
 |---|---|---|
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 | Energized Power | `config/energizedpower/common.conf` | `block.teleporter.dimension_blacklist = [eternalblade:fold]` keeps its Teleporter out of the Fold, as a backup to the companion mod's seal. The mod fills in its other settings, with their defaults, on the first launch |
+| FancyMenu | `config/fancymenu/options.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. Everything else is the default |
+
+## Bugs the companion mod fixes
+
+| Mod | Bug | Fix |
+|---|---|---|
+| ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
 
 ## Pinned versions
 
