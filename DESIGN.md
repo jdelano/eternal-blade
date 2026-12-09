@@ -187,7 +187,7 @@ needed once.
 | 6 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 5's Nether Star), Mekanism |
 | 7 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Forgotten Ingot, Ultimate Control Circuit | The Undergarden's catacombs, the Deep Dark's edge, Mekanism |
 | 8 | Starbreath Regulator | Schematic, Stellaris space suit helmet, Electrolytic Core, 2 Blue Ice, Nether Star, Plutonium Pellet, 2 Ultimate Control Circuits | Chapter 5's Wither and reactor, Stellaris, Mekanism |
-| 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Stellaris off-world metals | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
+| 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Desh Ingots | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
 
 The Lava and Milk Buckets give their buckets back. The Storm Core is Storms' own recipe, the first step of the Weather
 Controller. When Storms adds Shaken Sand, it can take one of the Anchor's Hailstone slots, so every kind of storm
@@ -195,7 +195,8 @@ counts. No recipe needs a drop from the danger it protects against. Totems, blaz
 all come from chapter cores, so players get them only after the Relic that makes them safe to get, and no Relic needs
 them.
 
-Mekanism item names are upstream Mekanism's; the Stellaris items still need confirming in JEI.
+Mekanism item names are upstream Mekanism's. Stellaris on 26.1.2 has one off-world metal, Desh, whose ore is only on
+the Moon, so the Dynamo Heart's two off-world metals are Desh Ingots.
 
 ### Two sets of Relics
 
@@ -243,7 +244,7 @@ each chapter, and each chapter's Codex page reveals one square. The Blend is hid
 9 the Codex is the only place the full pattern exists. The 3×3 Blend mirrors the 3×3 Forge.
 
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
-scavenged. A first draft (exact items to confirm in JEI):
+scavenged. The companion mod's recipe:
 
 | Square | Chapter | Component |
 |---|---|---|
@@ -254,7 +255,7 @@ scavenged. A first draft (exact items to confirm in JEI):
 | 5 | Half-Life | Polonium Pellet (fission waste) |
 | 6 | Halcyon | Charged Ender Pearl (a charged enderman farm in a Weather Controller's thunderstorm chunk) |
 | 7 | The Deep Archive | Sculk, from a sculk catalyst farm |
-| 8 | Beyond the Sky | A Stellaris off-world material |
+| 8 | Beyond the Sky | Desh Ingot (desh ore is only on the Moon) |
 | 9 | The Ninth Engine | Antimatter Pellet (SPS) |
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
@@ -504,15 +505,45 @@ mods hosted there.
 **Nothing is copied from ATM 11.** Its configs, scripts and quests are All Rights Reserved; this pack only starts
 from the same list of mods.
 
+### What's built so far
+
+**Phase 1 (done):**
+
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 133 quests. Each chapter stays hidden until the
+  previous chapter's vault is done.
+- **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
+  team can share one.
+- **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Stormeye Anchor's
+  wind, earthquake and storm-sight parts (they wait on the Storms changes above) and the Dynamo Heart (it waits on the
+  Uplink). The Anchor already blocks hail, storm lightning, tornado and debris damage, and pulls players out of the
+  void.
+- **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
+  square of the Blend.
+- **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
+- **The Meridian vault doors,** which open only for someone wearing that chapter's Relic. Redstone, explosions and
+  pistons can't open or break them.
+- **Loot:** journal 1 in trail ruins and desert wells, and seven Schematics in their chapters' structures. The
+  Stormeye Anchor's and the Dynamo Heart's Schematics come with Halcyon and Ada's workshop.
+
+**Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
+in, and gives the next journal as its reward.
+
+**Later phases:** the vault structures, the Waygate and Halcyon, Ada's workshop world, the Breach and the Uplink, the
+Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
+items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
+be completed yet. All textures are placeholders.
+
 ## Still to decide
 
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
    well built), then set the shield and Arc Blade costs to match.
-2. **The Blend's components and the Relic recipes:** confirm the exact Stellaris items, and whether one Antimatter
-   Pellet per Blend is too much.
+2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **MekaSuit pieces in the armor recipes:** yes or no.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
 6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 7. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.
+8. **Ada's workshop world:** Stellaris on 26.1.2 has only the Moon and Earth orbit, with no colder world for chapter 8.
+   Either the companion mod adds a frozen world of its own (reached by Stellaris rocket if Stellaris allows it), or
+   the workshop moves to the far side of the Moon.

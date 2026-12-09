@@ -17,3 +17,5 @@ mod/repo/
 mod/src/generated/**/.cache/
 # ...but keep the Gradle wrapper, which *.jar above would hide
 !mod/gradle/wrapper/gradle-wrapper.jar
+# Python bytecode from the scripts in tools/
+__pycache__/

@@ -22,6 +22,8 @@ config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
                  mods' data files, such as recipes the pack turns off (see MODS.md)
 mod/             the companion mod's source (see "The companion mod" below); not part of the pack's files
+tools/           check_deps.py (see "Checking that the mods work together"), and gen/, which wrote the quests and
+                 the companion mod's data (see "Generated files"); not part of the pack's files
 update-profile.sh  brings an imported CurseForge profile up to date (see "Testing in the CurseForge app")
 ```
 
@@ -130,7 +132,10 @@ Build it (the jar lands in `mod/build/libs/`):
 cd mod && ./gradlew build
 ```
 
-Start a test game with only this mod loaded:
+The build compiles against Curios, the only other mod it needs. Gradle downloads Curios from CurseForge's file server
+at exactly the version in `mods/curios.pw.toml`, checking its hash, so updating Curios in the pack updates it here too.
+
+Start a test game with only this mod and Curios loaded:
 
 ```bash
 cd mod && ./gradlew runClient
@@ -140,6 +145,23 @@ To try it in the pack before it's published, run `./update-profile.sh`, which bu
 CurseForge profile you imported. For a release, the jar goes up to the mod's own CurseForge project (CurseForge only accepts packs whose mods
 it hosts), then `packwiz cf add` adds it like any other mod. The **Mod** workflow builds the jar on every push that
 changes `mod/`, and keeps it as a download on the workflow run.
+
+### Generated files
+
+The quest book (`config/ftbquests/quests`) and the companion mod's text, recipes, loot, tags, models, Codex pages and
+placeholder textures were written by the scripts in `tools/gen/`. The story text (journals, Codex, item names) is in
+`text.py`; the quests are in `quests.py`.
+
+```bash
+python3 -I tools/gen/gen_data.py mod/src/main/resources
+python3 -I tools/gen/gen_textures.py mod/src/main/resources
+python3 -I tools/gen/quests.py .
+```
+
+Each script replaces every file it writes, so **running `quests.py` again overwrites quest edits made in game**. Once
+you edit the quest book in game, treat those files as the source and stop using `quests.py` (or make the same change
+there first). Quest IDs come from each quest's key in `quests.py`, so regenerating keeps everyone's quest progress. The textures
+need Pillow (`pip install pillow`). After regenerating the quests, run `packwiz refresh`.
 
 ## Releasing
 
