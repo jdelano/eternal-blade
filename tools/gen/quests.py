@@ -149,7 +149,7 @@ p.q("brush", 20.5, 0, "A Steady Hand", [
     "",
     "A brush (a feather, a copper ingot and a stick) digs through suspicious sand and gravel without breaking what's buried in it. Suspicious blocks look almost exactly like ordinary sand and gravel, and the block tooltip won't tell them apart, so brush everything that might be hiding something.",
     "",
-    "Claim this quest's rewards for two maps: one to the nearest desert temple, one to the nearest trail ruins. If there's none within about 1,600 blocks, that map comes back blank."],
+    "Claim this quest's rewards for two maps: one to the nearest desert temple, one to the nearest trail ruins. Hold a map in your hand and after a moment it charts the way: you're the white arrow, the red X is the place. If there's none within about 8,000 blocks, the map turns blank."],
     [item("minecraft:brush")], deps=["vault_chest"], rewards=[explorer_map("desert_pyramid", "A map to the nearest desert temple"),
                                                            explorer_map("trail_ruins", "A map to the nearest trail ruins"), levels(2)])
 p.q("journal_1", 22.25, 0, "The First Page", [
@@ -252,7 +252,7 @@ c.q("compass", 0, -2.5, "Explorer's Compass", [
     "Four cobwebs (shear them in a mineshaft), four cracked stone bricks (smelt stone bricks) and a compass. It can't find the Meridian's own vaults: those you'll have to track down yourself."],
     [item("explorerscompass:explorerscompass")], deps=["journal"], optional=True, rewards=[levels(2)])
 c.q("shipwreck", 2.5, -2, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. Follow one to the X and dig."],
+    "Wrecked ships carry treasure maps. Hold one in your hand and after a moment it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["journal"], rewards=[levels(2)])
 c.q("heart", 4.5, -2, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
@@ -660,10 +660,13 @@ offer("xp", 12.5, -3, "Bottled Experience", 10, [give("minecraft:experience_bott
 offer("nature_compass", 2, -1.5, "Nature's Compass", 15, [give("naturescompass:naturescompass")],
       ["Points the way to any biome you pick."], icon="naturescompass:naturescompass")
 offer("explorer_compass", 3.5, -1.5, "Explorer's Compass", 30, [give("explorerscompass:explorerscompass")],
-      ["Points the way to any structure you pick: a quicker road to the Meridian's vaults."], after="prologue/journal_1",
+      ["Points the way to any structure you pick, except the Meridian's vaults."], after="prologue/journal_1",
       icon="explorerscompass:explorerscompass")
 offer("warp_scrolls", 5, -1.5, "Warp Scrolls", 10, [give("waystones:warp_scroll", 3)],
       ["Each one takes you once to any waystone you've activated."], icon="waystones:warp_scroll")
+offer("treasure_map", 8, -1.5, "Buried Treasure Map", 8, [explorer_map("buried_treasure", "A map to the nearest buried treasure")],
+      ["Drawn from wherever you stand when you claim it, so stand on a beach: buried treasure is only ever under a beach."],
+      after="chapter_1_salt_and_iron/journal", icon="minecraft:filled_map")
 offer("warp_stone", 6.5, -1.5, "Warp Stone", 40, [give("waystones:warp_stone")],
       ["A Warp Scroll that never runs out; it needs a short rest between uses."], icon="waystones:warp_stone")
 # Caches

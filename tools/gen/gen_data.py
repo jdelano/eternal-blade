@@ -98,16 +98,30 @@ for i in range(9):
     lang[f"advancements.eternalblade.codex.square_{i+1}.title"] = f"The {ORDINALS[i].lower()} square"
     lang[f"advancements.eternalblade.codex.square_{i+1}.description"] = f"Reveal the {SQUARE_NAMES[i]} square of the Eternium Blend"
 # --- Explorer maps the quest book hands out (through /loot, run at the player): each points to the nearest structure in
-# its tag. Vanilla has no map tag for desert temples or trail ruins, so these are the mod's own.
-MAPS = {"desert_pyramid": ("minecraft:desert_pyramid", "Desert Temple Map"), "trail_ruins": ("minecraft:trail_ruins", "Trail Ruins Map")}
-for key, (structure, name) in MAPS.items():
-    write(f"data/{NS}/tags/worldgen/structure/on_{key}_maps.json", {"values": [structure]})
+# its tag. Vanilla has no map tag for desert temples or trail ruins, so these are the mod's own. The treasure map uses
+# vanilla's tag and name. Like every explorer map from loot, they're charted when held (see MapCharting in the mod).
+MAPS = {"desert_pyramid": ("minecraft:desert_pyramid", "Desert Temple Map", 2),
+        "trail_ruins": ("minecraft:trail_ruins", "Trail Ruins Map", 2),
+        "buried_treasure": (None, None, 1)}
+for key, (structure, name, zoom) in MAPS.items():
+    if structure:
+        destination, name_key = f"{NS}:on_{key}_maps", f"filled_map.{NS}.{key}"
+        write(f"data/{NS}/tags/worldgen/structure/on_{key}_maps.json", {"values": [structure]})
+        lang[name_key] = name
+    else:
+        destination, name_key = "minecraft:on_treasure_maps", f"filled_map.{key}"
     write(f"data/{NS}/loot_table/maps/{key}.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
         "type": "minecraft:item", "name": "minecraft:map", "functions": [
-            {"function": "minecraft:exploration_map", "destination": f"{NS}:on_{key}_maps", "decoration": "minecraft:red_x",
-             "zoom": 2, "search_radius": 100, "skip_existing_chunks": False},
-            {"function": "minecraft:set_name", "name": {"translate": f"filled_map.{NS}.{key}"}, "target": "item_name"}]}]}]})
-    lang[f"filled_map.{NS}.{key}"] = name
+            {"function": "minecraft:exploration_map", "destination": destination, "decoration": "minecraft:red_x",
+             "zoom": zoom, "search_radius": 100, "skip_existing_chunks": False},
+            {"function": "minecraft:set_name", "name": {"translate": name_key}, "target": "item_name"}]}]}]})
+
+lang.update({
+    "item.eternalblade.map_chart.hint": "Hold it to chart the way.",
+    "message.eternalblade.map_charting": "Charting the map...",
+    "message.eternalblade.map_charted": "%s is ready.",
+    "message.eternalblade.map_blank": "%s leads nowhere: there's nothing within %s blocks. It's an empty map now.",
+})
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
 

@@ -82,7 +82,7 @@ hash = "c8af686b40f51f684e35360d5e61612a8c859bd654ad6682e652263619722817"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
-hash = "6ae755af29fb3c84cdf585b9b91d08adf3dc8dde0f5832cd578a58c3cc59f3c9"
+hash = "3130db69105355dbcb5445cd845f60d5dd7214d2ed1d8fe0aa49e056972c3fc5"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -94,7 +94,7 @@ hash = "0dee3b588418eff3652bf32b35949550bacba1719ebca2e356ea93883f9f4d4b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "34242749acd82500166e4d48d24025ffd2a7d65e91018be1e3eda9ffff9f1c21"
+hash = "ddc26a2c2af5e98e31f7fbab6cbd1641ad94a1df32c38757b492952dd4ca001e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_shrouded_manor.json5"
@@ -134,11 +134,11 @@ hash = "3db3aa6a19f50341f0f8bc6a5fe1b2d4ce0f82f9804b150ad1380479de777de6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "8ec348d1df530d0da2ceb70383aaca2c42014f552d3ddd38cd1d5bd635fdf262"
+hash = "97a1dcca264d2a91598137107c18fac780fa2d46022125f22d8282e26773c99a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
-hash = "e6f74ff6458c5c74f30e45ffc5c068625b27c5fdfc813b555b13b195962a31d1"
+hash = "4c535fa7e111b191b39b6c3110c21c12d4a1e3a2db8177187cbd89868442879a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/file.json5"
@@ -146,7 +146,7 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
-hash = "255637874e62a8dfecd1bbe6cc41ac569d1a567c232317b1ab48a964f4f9fb27"
+hash = "4607c463cc6b4dde64a5fcaa5193f675483de215998102260e4fdac0438fc5ae"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward_table.json5"

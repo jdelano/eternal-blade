@@ -400,6 +400,45 @@
 			]
 		},
 		{
+			id: "489A31080451C126",
+			x: 8,
+			y: -1.5,
+			dependencies: ["488380A486D5B33F"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:filled_map",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2D1D5C9CB62EBEA8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 8,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "1FE63DAA6B31736C",
+					type: "command",
+					command: "/loot give @s loot eternalblade:maps/buried_treasure",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "A map to the nearest buried treasure",
+					icon: {
+						id: "minecraft:filled_map",
+						count: 1
+					}
+				}
+			]
+		},
+		{
 			id: "29813B6B44014245",
 			x: 6.5,
 			y: -1.5,

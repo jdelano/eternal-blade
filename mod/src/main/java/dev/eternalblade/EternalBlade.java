@@ -1,7 +1,9 @@
 package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
+import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.registry.ModBlocks;
+import dev.eternalblade.registry.ModComponents;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModLoot;
 import dev.eternalblade.registry.ModRecipes;
@@ -25,10 +27,12 @@ public final class EternalBlade {
     public EternalBlade(IEventBus modBus, ModContainer container) {
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModComponents.COMPONENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModTabs.TABS.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
+        MapCharting.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {

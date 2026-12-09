@@ -143,6 +143,7 @@
   "item.eternalblade.lumen_lens.perk.1": "Night vision",
   "item.eternalblade.lumen_lens.perk.2": "Immune to Darkness and Blindness",
   "item.eternalblade.lumen_lens.perk.3": "Sculk can't hear you",
+  "item.eternalblade.map_chart.hint": "Hold it to chart the way.",
   "item.eternalblade.meridian_engine": "Meridian Engine",
   "item.eternalblade.meridian_engine.lore.1": "Not built yet: it arrives in a later",
   "item.eternalblade.meridian_engine.lore.2": "version of the companion mod.",
@@ -260,5 +261,8 @@
   "journal.eternalblade.journal_9.8": "An antimatter pellet, two teleportation cores, two energy tablets, a dimensional upgrade and two desh ingots.\n\nSee you on the other side.\n-Ada",
   "message.eternalblade.anchor_rescue": "The Stormeye Anchor pulls you back from the void.",
   "message.eternalblade.locket_saved": "The Last Breath Locket holds. It needs 10 minutes to recover.",
+  "message.eternalblade.map_blank": "%s leads nowhere: there's nothing within %s blocks. It's an empty map now.",
+  "message.eternalblade.map_charted": "%s is ready.",
+  "message.eternalblade.map_charting": "Charting the map...",
   "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s."
 }

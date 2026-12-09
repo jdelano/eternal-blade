@@ -527,9 +527,14 @@ from the same list of mods.
 - **The Meridian vault doors,** which open only for someone wearing that chapter's Relic. Redstone, explosions and
   pistons can't open or break them.
 - **Loot:** journal 1 in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
-  structures. Explorer maps to the nearest desert temple and trail ruins (`loot_table/maps/`), which the quest book
-  hands out with `/loot`. The
+  structures. Explorer maps to the nearest desert temple, trail ruins and buried treasure (`loot_table/maps/`), which
+  the quest book hands out with `/loot`. The
   Stormeye Anchor's and the Dynamo Heart's Schematics come with Halcyon and Ada's workshop.
+- **Explorer maps are charted when held** (`map/MapCharting`). Vanilla searches for a map's structure while the chest
+  opens, all in one tick; in this pack a map that finds nothing (When Dungeons Arise's maps search 40,000 blocks) froze
+  the game for seconds. Loot now gives a blank map that remembers its search; holding or right-clicking it runs the
+  search a few milliseconds per tick, then swaps in the explorer map vanilla would have made, or a plain empty map. The
+  search reaches at least 100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks).
 
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
 in, and gives the next journal as its reward.
