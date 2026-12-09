@@ -9,9 +9,9 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 
 | Mod | Why |
 |---|---|
-| Iron Vault | Storage and autocrafting; it grows with the story from chapter 1 to chapter 9 |
+| Iron Vault | Storage and autocrafting; it grows with the story from the prologue to the finale |
 | Modern Mekanism | Unofficial 26.1.2 port of Mekanism. ATM 11 has no Mekanism. |
-| Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 2, 7 and 9 |
+| Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 1, 5 and 9 |
 | Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
@@ -27,6 +27,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor. (Apothic Attributes stays: Gateways to Eternity requires it, and on its own it adds no gear.) |
 | Iron's Gems 'n Jewelry, Iron's Arms 'n Artifice (and Iron's Lib) | Removed by choice |
 | Artifacts | About 40 accessories from chests (a snorkel, night-vision goggles, a double-jump bottle, fire immunity) that duplicate the Relics' perks and add power outside the intended gear |
+| The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
@@ -291,7 +292,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - SuperMartijn642's Core Lib
 - Tectonic
 - Terralith
-- The Aether II
 - The Undergarden
 - Titanium
 - Toast Control

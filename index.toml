@@ -26,11 +26,6 @@ hash = "bdb18ee3db2b8b31ca5fa7ee19cf3f1e6352ce34037dae5a321ddd0bab3320d4"
 metafile = true
 
 [[files]]
-file = "mods/aether-ii.pw.toml"
-hash = "66a7711abcf07097b3822fa10e86b3c48e7451f5730e082e8db026e910cc2f5c"
-metafile = true
-
-[[files]]
 file = "mods/agritech-evolved.pw.toml"
 hash = "3244df8e923b700984ab34065e05d67b0a3513a4201755ed5438cd17c1f14676"
 metafile = true

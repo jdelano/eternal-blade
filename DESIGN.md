@@ -366,8 +366,8 @@ All the numbers above are config values, tuned in play testing.
 
 **What Storms needs for the pack:**
 
-1. **Per-dimension settings.** Today storms form in every dimension with a sky and no ceiling (the overworld, the
-   Aether II, Stellaris's worlds) and earthquakes strike anywhere. The pack needs a list of dimensions with natural
+1. **Per-dimension settings.** Today storms form in every dimension with a sky and no ceiling (the overworld and
+   Stellaris's worlds, for example) and earthquakes strike anywhere. The pack needs a list of dimensions with natural
    storms and earthquakes, each with its own frequency, so Halcyon storms constantly and home not at all.
 2. **Wind on flying players.** Today the wind skips any player who is flying or gliding on an elytra, and floods skip
    flying players. With the Skyward Gyroscope's creative flight, players could just hover over Halcyon's storms and
@@ -408,5 +408,4 @@ from the same list of mods.
 3. **MekaSuit pieces in the armor recipes:** yes or no.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
-6. **The Aether II:** it is no longer part of the story. Keep it as somewhere to explore, or take it out.
-7. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
+6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
