@@ -14,6 +14,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 1, 5 and 9 |
 | Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |
 | Complementary Shaders (Reimagined and Unbound) | Shader packs, in `shaderpacks/`. Euphoria Patches patches exactly this release (r5.10.1); without it, Euphoria shows a "shader not found" popup on every launch and copies a download link to the clipboard. Shaders stay off until a player picks one in Video Settings > Shader Packs. When Euphoria Patches updates, update these to the release it names |
+| Hide Experimental Warning (and its library, Collective) | Minecraft calls any world whose dimensions or biomes come from mods "experimental" and warns about it each time the world is created or opened. The warning is harmless here, and ATM 11's fix, Yeetus Experimentus, has no 26.1.2 release |
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
 ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
@@ -66,6 +67,7 @@ Check in game, on the first launch, that JEI no longer shows these recipes.
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 | Energized Power | `config/energizedpower/common.conf` | `block.teleporter.dimension_blacklist = [eternalblade:fold]` keeps its Teleporter out of the Fold, as a backup to the companion mod's seal. The mod fills in its other settings, with their defaults, on the first launch |
 | FancyMenu | `config/fancymenu/options.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. Everything else is the default |
+| NeoForge loading screen | `config/fml/theme-default.json`, `theme-darkmode.json`, `eternal-blade-loading.png` | The pack's art as the background of the early loading screen, with the Mojang logo hidden so the Blade shows. The theme extends NeoForge's built-in one, so the progress bars and memory readout stay. The image must be a PNG |
 
 ## Bugs the companion mod fixes
 
@@ -124,6 +126,7 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Cloth Config API (Fabric/Forge/NeoForge)
 - Clumps
 - Cobblegen Galore
+- Collective
 - Comforts
 - Common Capabilities
 - Configured
@@ -187,6 +190,7 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Get It Together, Drops!
 - Glodium
 - GuideME
+- Hide Experimental Warning
 - Hostile Neural Networks
 - I'm Fast
 - IceAndFire Community Edition

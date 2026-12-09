@@ -13,6 +13,18 @@ file = "config/fancymenu/options.txt"
 hash = "872936bf675c3872c0262dd705aa35dd9ce2c8ca1fb6df099c1b46f1693cf75f"
 
 [[files]]
+file = "config/fml/eternal-blade-loading.png"
+hash = "496211a8a8da38bf5a6dcddd09c058a6490311d140139b72d170b62dd3e9273c"
+
+[[files]]
+file = "config/fml/theme-darkmode.json"
+hash = "638c07e9f6925f07dfde2ae8ccb036a5d4da5b5d59af3e409060128add9ca15f"
+
+[[files]]
+file = "config/fml/theme-default.json"
+hash = "a4beb91bad195b6ea048736008fd82c3d73d165e5dec125b2c1d9c27bb9f4496"
+
+[[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
@@ -185,6 +197,11 @@ metafile = true
 [[files]]
 file = "mods/cobblegen-galore.pw.toml"
 hash = "bbf3d6756358274a8e017c45f1f780ef7f1fcef3b040b6bfd1ca3043b87af52a"
+metafile = true
+
+[[files]]
+file = "mods/collective.pw.toml"
+hash = "d3b480f9713c7305aaba88d2d231b50a19a00f3fc99fcdf2b4612565335b6756"
 metafile = true
 
 [[files]]
@@ -505,6 +522,11 @@ metafile = true
 [[files]]
 file = "mods/hellish-trials.pw.toml"
 hash = "944c4051f49049c3fe763697c2bf20456fb71d5353c22a7efccf513a162d7c3f"
+metafile = true
+
+[[files]]
+file = "mods/hide-experimental-warning.pw.toml"
+hash = "0228f53bb69f6a0f36167d1b874faf754f050530aa3821340484e3d771f68072"
 metafile = true
 
 [[files]]
