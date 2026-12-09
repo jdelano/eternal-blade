@@ -20,7 +20,7 @@ mods/            one .pw.toml per mod
 shaderpacks/     one .pw.toml per shader pack (Complementary, which Euphoria Patches needs)
 config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
-                 mods' data files, such as recipes the pack turns off or fixes (see MODS.md)
+                 mods' data files, such as recipes the pack turns off (see MODS.md)
 mod/             the companion mod's source (see "The companion mod" below); not part of the pack's files
 update-profile.sh  brings an imported CurseForge profile up to date (see "Testing in the CurseForge app")
 ```

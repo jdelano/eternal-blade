@@ -342,7 +342,6 @@ there's still a reason to have built it. This is a draft list:
 | Creative Energy Cell | AE2 | Powers an ME network with no FE | Yes |
 | Infinite Power Card | MFFS | Unlimited power for a force field's capacitor | Yes |
 | Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
-| Creative Locomotive | Railcraft | A locomotive that needs no fuel | Yes |
 | Creative Energy Cube, Energy Cell (Creative), Creative Battery Box, Creative Battery, Creative Energy Battery | Mekanism, Powah, Energized Power, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
 | Creative Fluid Tank | Energized Power | Unlimited amount of one fluid | No: Mekanism's already does this |
 | Creative Bin, Creative Item Silo, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, Energized Power, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |

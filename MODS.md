@@ -41,6 +41,8 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
 | Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out |
 | Starcatcher | Removed by choice. Its fishing minigame isn't part of the story, it gave every player a guidebook and rod on first join, and Aquaculture 2 covers fishing |
+| All the Ores | Removed by choice. Nothing in the pack needs it: Mekanism, Silent Gems, Ice and Fire, Energized Power and Croptopia add the shared ores (tin, lead, osmium, uranium, silver, ruby, sapphire, peridot, fluorite, salt). Aluminum, platinum, iridium, nickel, zinc and cinnabar have no ore now; only optional recipes used them (Mystical Agriculture seeds, Productive Bees, Productive Metalworks casts, GeOre geodes), and those switch themselves off |
+| Railcraft Reborn | Removed by choice: no chapter uses trains. Its guide book recipe also had no result, which stopped JEI from starting and crashed the first screen opened in a world |
 | The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
@@ -76,7 +78,6 @@ Checked in game: `/recipe give` reports each of these recipes as unknown.
 | Mod | Bug | Fix |
 |---|---|---|
 | ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
-| Railcraft Reborn 1.4.13 | Its guide book recipe (`railcraft:patchouli_book_crafting`) has no result item. Sophisticated Storage's JEI support reads every crafting recipe's result, so JEI's startup throws, and the screen that started JEI (the first one opened after joining a world) is left half built. Opening the Integrated Dynamics book that way crashed the game (`buttonNextPage` is null in Cyclops Core's `ScreenInfoBook`) | `kubegroovy/data/railcraft/recipe/patchouli_book_crafting.json` replaces it with a plain shapeless recipe (a book and an iron crowbar) that makes the same guide book |
 
 ## Pinned versions
 
@@ -88,8 +89,9 @@ Checked in game: `/recipe give` reports each of these recipes as unknown.
 When Iris 1.11.5 or newer reaches CurseForge, unpin both (`packwiz unpin sodium`, `packwiz unpin sodium-extra`),
 update, and run the dependency check (see the README).
 
-**Kept despite the name:** ATO (All the Ores) and AllTheCompressed come from the ATM team but are general
-utilities (shared ores for mods that don't add their own, and compressed blocks) that work in any pack.
+**Kept despite the name:** AllTheCompressed comes from the ATM team but is a general utility (compressed blocks)
+that works in any pack. The Eternium Generator's recipe uses its Compressed Netherite Blocks. Its compressed nether
+star blocks need All The Tweaks, which isn't in the pack, so the companion mod adds its own.
 
 **Gear to keep an eye on:** Silent Gear, Ice and Fire's dragonsteel and Baubley Heart Canisters still make
 players stronger during the chapters. That's fine for the story, and Entropy ignores all of it: only the Eternal
@@ -111,7 +113,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Applied Flow Analytics
 - Aquaculture 2
 - Architectury API
-- ATO - All the Ores
 - AttributeFix
 - Balm
 - Baubley Heart Canisters
@@ -278,7 +279,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Productive Farming
 - Productive Metalworks
 - Productive Trees
-- Railcraft Reborn
 - Ranged Pumps
 - Regions Unexplored
 - Scalable Cat's Force

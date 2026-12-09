@@ -45,10 +45,6 @@ file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
-file = "kubegroovy/data/railcraft/recipe/patchouli_book_crafting.json"
-hash = "dcd9d442119040da10bfa447d604a7261bfe5684f43ad491ad4daa224451a3bf"
-
-[[files]]
 file = "mods/additional-enchanted-miner.pw.toml"
 hash = "eeff1627f80ab519b6bb9e84ec5ad1e18268500d2faf8a7920c5a87200491aa3"
 metafile = true
@@ -116,11 +112,6 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "b99049c4923ebcf3a74663f2ba7261a914259186d5f481948cddcfa0f55f18ba"
-metafile = true
-
-[[files]]
-file = "mods/ato.pw.toml"
-hash = "ec1a7fa9473bd4fb0c13d09ab30299df09616aa49b7100266f34827da5da42b2"
 metafile = true
 
 [[files]]
@@ -946,11 +937,6 @@ metafile = true
 [[files]]
 file = "mods/productivetrees.pw.toml"
 hash = "7831665086b63057707e83fe96c306765254754a1547829f13c5760221cef034"
-metafile = true
-
-[[files]]
-file = "mods/railcraft-reborn.pw.toml"
-hash = "e05c36f6700722b40f1632f83b108e52bac2b16cfbb1e2f815bf277b65405bff"
 metafile = true
 
 [[files]]
