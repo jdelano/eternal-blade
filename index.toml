@@ -38,7 +38,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "145278e205d8165541bf2931cef41cb517a44d74f49da434c1a7961c3047fe90"
+hash = "4b61350bd88377044d9593b655b4c7acbcd628c2535475fef7db4417c35cbb45"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_shrouded_manor.json5"
@@ -94,7 +94,7 @@ hash = "0dee3b588418eff3652bf32b35949550bacba1719ebca2e356ea93883f9f4d4b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "d0c7892496a0d44b0f7d0237bd99b7148c756de36264374c513c26ae2d14660d"
+hash = "a69ba26ac32ee729255a632826bc06fd7e1453b9ef6fc61c3b4412ce33f1bc0c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_shrouded_manor.json5"

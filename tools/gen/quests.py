@@ -248,50 +248,144 @@ def vault_quest(c, n, x, y, title, desc, task, deps):
                if n < 9 else desc, task, deps=deps, rewards=rewards, shape="hexagon", size=2.5)
 
 # ---------------------------------------------------------------- 1. Salt and Iron
+# Four lanes run right from the journal. The sea along the top: a boat, then shipwrecks to buried treasure and warm ocean
+# ruins to the Schematic. The navigator's kit below it: a compass, gold for a clock, amethyst for a spyglass. Mekanism
+# along the bottom: osmium first (the infuser and the generator both need it), then power, then the infuser's three
+# products (steel, circuits, alloy); steel casing plus circuits make the Enrichment Chamber. Iron Vault's patterns
+# put the chamber to work under it. Everything meets at the Astrolabe on the right, and the vault beyond.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
     "",
-    "He built the Tidewalker's Astrolabe to survive it. Its Schematic is hidden under the sand of warm ocean ruins, and it needs a Heart of the Sea from buried treasure."])
-c.q("compass", 0, -2.5, "Explorer's Compass", [
+    "He built the Tidewalker's Astrolabe to survive it. Its Schematic is hidden under the sand of warm ocean ruins, and it needs a Heart of the Sea from buried treasure, a navigator's compass, clock and spyglass, and Mekanism steel."])
+
+# The sea
+c.q("boat", 1.75, -4.25, "Set Sail", [
+    "Corin's trail runs out across the sea. A boat (five planks in a U) is far quicker than swimming.",
+    "",
+    "Keep the water breathing potions from his journal for diving."],
+    [tag("minecraft:boats", 1, "Any boat")], deps=["journal"], rewards=[levels(1)], icon="minecraft:oak_boat")
+c.q("shipwreck", 3.25, -5, "Shipwrecks", [
+    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
+    [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)])
+c.q("heart", 4.75, -5, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
+    [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
+c.q("ruins", 3.25, -3.5, "Warm Ocean Ruins", [
+    "Corin hid his Schematic under the sand of the warm ocean ruins. Brush the sand in and around them: some of it is suspicious sand, which looks almost exactly like ordinary sand (even the block tooltip calls it Sand), and any of it might hold the plans."],
+    [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["boat"], rewards=[levels(2)])
+c.q("schematic", 4.75, -3.5, "The Astrolabe's Schematic", [
+    "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
+    [item(EB + "schematic_astrolabe")], deps=["ruins"], rewards=[levels(3)], shape="diamond")
+
+# The navigator's kit
+c.q("north", 1.75, -1.5, "True North", [
+    "Four iron ingots around a redstone dust. A compass always points to where the world began, and it's the heart of both the Explorer's Compass and the Astrolabe."],
+    [item("minecraft:compass")], deps=["journal", "prologue/redstone"], rewards=[levels(1)])
+c.q("compass", 2.5, -2.5, "Explorer's Compass", [
     "The sea is wide and you can't fly yet. An Explorer's Compass points to the nearest structure of whatever kind you pick: shipwrecks, warm ocean ruins, ocean monuments. Right-click it to choose.",
     "",
     "Four cobwebs (shear them in a mineshaft), four cracked stone bricks (smelt stone bricks) and a compass. It can't find the Meridian's own vaults: those you'll have to track down yourself."],
-    [item("explorerscompass:explorerscompass")], deps=["journal"], optional=True, rewards=[levels(2)])
-c.q("shipwreck", 2.5, -2, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
-    [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["journal"], rewards=[levels(2)])
-c.q("heart", 4.5, -2, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea."],
-    [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
-c.q("ruins", 2.5, 0, "Warm Ocean Ruins", [
-    "Corin hid his Schematic under the sand of the warm ocean ruins. Brush the sand in and around them: some of it is suspicious sand, which looks almost exactly like ordinary sand (even the block tooltip calls it Sand), and any of it might hold the plans."],
-    [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["journal"], rewards=[levels(2)])
-c.q("schematic", 4.5, 0, "The Astrolabe's Schematic", [
-    "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
-    [item(EB + "schematic_astrolabe")], deps=["ruins"], rewards=[levels(3)], shape="diamond")
-c.q("navigation", 4.5, 2, "Navigator's Kit", ["A compass, a clock and a spyglass: Corin never went anywhere without them."],
-    [item("minecraft:compass"), item("minecraft:clock"), item("minecraft:spyglass")], deps=["journal"], rewards=[levels(2)])
-c.q("power", 2.5, 4, "First Power", [
-    "Mekanism's machines run on power. A Heat Generator burns fuel or sits by lava; Universal Cables carry the power to your machines."],
-    [item("mekanismgenerators:heat_generator"), item("mekanism:basic_universal_cable", 8)], deps=["journal"], rewards=[levels(2)])
-c.q("infuser", 4.5, 4, "Metallurgic Infuser", ["Infuse iron with carbon to make steel, the metal half of Mekanism is built from."],
-    [item("mekanism:metallurgic_infuser")], deps=["power"], rewards=[levels(2)])
-c.q("steel", 6.5, 4, "Steel", ["Make steel ingots. You'll need a lot of them over the next few chapters."],
-    [item("mekanism:ingot_steel", 8)], deps=["infuser"], rewards=[levels(3)])
-c.q("enrichment", 4.5, 6, "Ore Doubling", ["An Enrichment Chamber turns one ore into two dusts."],
-    [item("mekanism:enrichment_chamber")], deps=["power"], rewards=[levels(2)])
-c.q("provider", 6.5, 6, "Let the Network Do It", [
-    "Put a Pattern Provider next to the Enrichment Chamber and your Iron Vault network will feed it raw ore and collect the dust."],
-    [item("ironvault:pattern_provider"), item("ironvault:pattern_terminal")], deps=["enrichment", "prologue/vault_circuit"], rewards=[levels(3)])
-relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 8.5, 1, [
-    "Craft the Astrolabe from its Schematic, the Heart of the Sea, the navigator's kit, steel, two ferrite ingots and a vault circuit.",
+    [item("explorerscompass:explorerscompass")], deps=["north"], optional=True, rewards=[levels(2)])
+c.q("gold", 1.75, 0, "Gold", [
+    "Gold ore lies deep, mostly below Y 32, but in badlands it's common right up to the surface. It needs an iron pickaxe. Smelt the raw gold."],
+    [tag("c:ingots/gold", 4, "Gold ingots")], deps=["journal", "prologue/iron_pickaxe"], rewards=[levels(1)], icon="minecraft:gold_ingot")
+c.q("clock", 3.25, 0, "Keeping Time", [
+    "Four gold ingots around a redstone dust. A clock tells the time of day anywhere, even deep underground."],
+    [item("minecraft:clock")], deps=["gold", "prologue/redstone"], rewards=[levels(1)])
+c.q("amethyst", 1.75, 1.5, "Amethyst", [
+    "Amethyst geodes are balls of smooth basalt and calcite hidden underground, lined with purple crystal. Break the fully grown clusters for shards: with a pickaxe each one drops four."],
+    [tag("c:gems/amethyst", 4, "Amethyst shards")], deps=["journal"], rewards=[levels(1)], icon="minecraft:amethyst_shard")
+c.q("spyglass", 3.25, 1.5, "Spyglass", [
+    "An amethyst shard on top of two copper ingots. Look through it to zoom in: handy for spotting ruins and monuments across the water."],
+    [item("minecraft:spyglass")], deps=["amethyst"], rewards=[levels(1)])
+
+# Mekanism: osmium, power, the infuser, steel
+c.q("raw_osmium", 1.75, 3.5, "A Blue-Grey Ore", [
+    "Mekanism's machines start with osmium. Its ore is about as common as iron: high in the mountains, and from about Y 64 down into the deepslate. It looks like stone flecked with pale blue-grey. A stone pickaxe will do."],
+    [tag("c:raw_materials/osmium", 1, "Raw osmium")], deps=["journal"], rewards=[levels(1)], icon="mekanism:raw_osmium")
+c.q("osmium", 3.25, 3.5, "Osmium", [
+    "Smelt the raw osmium. The Metallurgic Infuser, the Heat Generator, Steel Casings and every Basic Control Circuit take osmium ingots, so smelt plenty."],
+    [tag("c:ingots/osmium", 4, "Osmium ingots")], deps=["raw_osmium"], rewards=[levels(1)], icon="mekanism:ingot_osmium")
+c.q("infuser", 4.75, 3.5, "Metallurgic Infuser", [
+    "Iron in the corners, a furnace above and below an osmium ingot, redstone on either side.",
+    "",
+    "The infuser soaks metals in carbon, redstone and more: steel, circuits and alloys all start here. It runs on power, so it needs a generator."],
+    [item("mekanism:metallurgic_infuser")], deps=["osmium", "prologue/redstone"], rewards=[levels(2)])
+c.q("power", 4.75, 5, "First Power", [
+    "Three iron ingots across the top; planks, an osmium ingot and planks across the middle; copper, a furnace and copper along the bottom.",
+    "",
+    "A Heat Generator burns anything a furnace burns, and makes a little power on its own from lava right next to it."],
+    [item("mekanismgenerators:heat_generator")], deps=["osmium"], rewards=[levels(2)])
+c.q("powered", 6.25, 4.25, "Power It Up", [
+    "Universal Cable takes steel, and steel takes the infuser, so for now the generator has to touch the machine.",
+    "",
+    "A Heat Generator sends power out of its front only: the face that was toward you when you placed it. Set it down with its front against the infuser, give it fuel, and watch the infuser's power bar fill."],
+    [check("The infuser has power")], deps=["infuser", "power"], rewards=[levels(1)], icon="mekanismgenerators:heat_generator")
+c.q("enriched_iron", 7.75, 3.5, "Enriched Iron", [
+    "Give the infuser carbon: each coal is worth 10, each charcoal 20. Then put an iron ingot in its input, and it comes out as Enriched Iron."],
+    [item("mekanism:enriched_iron")], deps=["powered"], rewards=[levels(1)])
+c.q("steel_dust", 9.25, 3.5, "Steel Dust", [
+    "Infuse the Enriched Iron with carbon once more for Steel Dust. Each steel ingot takes 20 carbon in all: two coal, or one charcoal."],
+    [item("mekanism:dust_steel")], deps=["enriched_iron"], rewards=[levels(1)])
+c.q("steel", 10.75, 3.5, "Steel", [
+    "Smelt the dust. Steel goes into casings, cables and the Astrolabe, and into most of what you'll build over the next few chapters, so make a stack."],
+    [tag("c:ingots/steel", 8, "Steel ingots")], deps=["steel_dust"], rewards=[levels(3)], size=1.25, icon="mekanism:ingot_steel")
+c.q("cable", 12.25, 3.5, "Universal Cable", [
+    "A redstone dust between two steel ingots makes eight. Now the generator can stand anywhere: cable carries power to every machine it touches, and on to the next."],
+    [item("mekanism:basic_universal_cable", 8)], deps=["steel"], rewards=[levels(1)])
+
+# Mekanism: circuits, alloy, the Enrichment Chamber
+c.q("circuit", 8.5, 6.5, "Basic Control Circuit", [
+    "Infuse an osmium ingot with redstone: each dust is worth 10, and a circuit takes 20.",
+    "",
+    "Every Mekanism machine has a circuit inside, and every better circuit starts from this one."],
+    [item("mekanism:basic_control_circuit", 2)], deps=["powered"], rewards=[levels(2)])
+c.q("alloy", 6.25, 6.5, "Infused Alloy", [
+    "Infuse a copper ingot with 10 redstone. The next chapter's machines and circuits take a lot of it, and so do energy tablets and cubes."],
+    [item("mekanism:alloy_infused", 2)], deps=["powered"], rewards=[levels(1)])
+c.q("steel_casing", 10.75, 5, "Steel Casing", [
+    "Steel in the corners, glass between them, an osmium ingot in the middle. Most of Mekanism's machines are built around one."],
+    [item("mekanism:steel_casing")], deps=["steel"], rewards=[levels(2)])
+c.q("enrichment", 12.25, 5, "Enrichment Chamber", [
+    "Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, an iron ingot on either side."],
+    [item("mekanism:enrichment_chamber")], deps=["steel_casing", "circuit"], rewards=[levels(2)], size=1.25)
+c.q("ore_doubling", 13.75, 5, "More from Every Ore", [
+    "The Enrichment Chamber grinds ore into dust: three raw ore make four dust, and an ore block mined with Silk Touch makes two. Smelt the dust into ingots."],
+    [tag("c:dusts/iron", 4, "Iron dust")], deps=["enrichment"], rewards=[levels(2)], icon="mekanism:dust_iron")
+c.q("enriched_carbon", 15.25, 5, "Richer Carbon", [
+    "Enrich coal or charcoal: one Enriched Carbon is worth 80 carbon in the infuser, eight coal's worth. Enriched Redstone does the same for redstone."],
+    [item("mekanism:enriched_carbon", 8)], deps=["enrichment"], optional=True, rewards=[levels(1)])
+
+# Iron Vault: let the network run the chamber
+c.q("blank_patterns", 12.25, 6.5, "Blank Patterns", [
+    "Iron Vault's autocrafting runs on patterns. Four paper around a Vault Circuit make four Blank Patterns. Paper comes from sugar cane, which grows at the water's edge."],
+    [item("ironvault:blank_pattern", 4)], deps=["enrichment", "prologue/vault_circuit"], rewards=[levels(1)])
+c.q("pattern_terminal", 13.75, 6.5, "Pattern Encoding Terminal", [
+    "A Terminal, a Blank Pattern and a Vault Circuit. Click items into its grid to write a pattern: nothing is used up. Crafting mode is for the Autocrafter; processing mode, with amounts, is for machines."],
+    [item("ironvault:pattern_terminal")], deps=["blank_patterns", "prologue/terminal"], rewards=[levels(2)])
+c.q("provider", 13.75, 8, "Pattern Provider", [
+    "Iron in the corners, a Vault Circuit above and below a hopper, a Blank Pattern on either side. It holds processing patterns and feeds the machine it stands against."],
+    [item("ironvault:pattern_provider")], deps=["blank_patterns"], rewards=[levels(2)])
+c.q("autocrafter", 12.25, 8, "Autocrafter", [
+    "Iron in the corners, a Vault Circuit above and below a crafting table, redstone on either side. It holds crafting patterns, and every job needs one on the network, even a job that only uses machines."],
+    [item("ironvault:autocrafter")], deps=["blank_patterns"], rewards=[levels(2)])
+c.q("automate", 15.25, 7.25, "Let the Network Do It", [
+    "Write a processing pattern: three raw iron in, four iron dust out. Put it in the Pattern Provider and set the provider against any face of the Enrichment Chamber, with both on the network.",
+    "",
+    "Now ask any Terminal for iron dust: the network sends the ore in and brings the dust back. Add a smelting pattern in a provider on a furnace, and you can ask for ingots straight from raw ore."],
+    [check("My network enriches ore")], deps=["pattern_terminal", "provider", "autocrafter"], rewards=[levels(3)], icon="ironvault:pattern_provider")
+
+relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 15.25, -1.5, [
+    "Craft the Astrolabe from its Schematic, the Heart of the Sea, a compass, a clock, a spyglass, a steel ingot, two ferrite ingots and a Vault Circuit.",
     "",
     "Wearing it you breathe underwater, swim fast, mine at full speed underwater, and shrug off the guardians' Mining Fatigue."],
-    ["heart", "schematic", "navigation", "steel"])
-vault_quest(c, 1, 11.5, 1, "Beneath the Monument", [
-    "Find an ocean monument and go down. Corin's vault is sealed beneath it."],
+    ["heart", "schematic", "north", "clock", "spyglass", "steel", "prologue/vault_circuit"])
+vault_quest(c, 1, 18, -1.5, "Beneath the Monument", [
+    "Find an ocean monument and go down. Corin's vault is sealed beneath it.",
+    "",
+    "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer."],
     [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
-c.q("guardian_farm", 11.5, 4, "Prismarine", [
+c.q("guardian_farm", 18, 1, "Prismarine", [
     "The Codex's first square calls for prismarine crystals. A guardian farm at the monument will keep them coming."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)
@@ -757,12 +851,24 @@ REWARDS = {
         "network_online": (5, "ironvault:importer"),
     },
     "chapter_1_salt_and_iron": {
-        "journal": (5, potion("water_breathing", 2), "minecraft:oak_boat"), "compass": (3, "minecraft:spyglass"),
-        "shipwreck": (3, "minecraft:iron_shovel"),
+        "journal": (5, potion("water_breathing", 2), ("minecraft:cooked_cod", 8)),
+        "boat": (2, ("minecraft:cooked_salmon", 8)), "shipwreck": (3, "minecraft:iron_shovel"),
         "heart": (5, ("minecraft:nautilus_shell", 4)), "ruins": (3, "minecraft:turtle_helmet"),
-        "schematic": (5, ("ironvault:ferrite_ingot", 2)), "navigation": (3, ("minecraft:map", 2)),
-        "power": (3, "minecraft:lava_bucket"), "infuser": (3, ("minecraft:coal_block", 2)), "steel": (4, ("mekanism:ingot_steel", 4)),
-        "enrichment": (3, "mekanism:upgrade_speed"), "provider": (5, ("ironvault:blank_pattern", 4)),
+        "schematic": (5, ("ironvault:ferrite_ingot", 2)),
+        "north": (2, ("minecraft:map", 2)), "compass": (3, ("minecraft:experience_bottle", 4)),
+        "gold": (2, ("minecraft:raw_gold", 3)), "clock": (2, ("minecraft:gold_ingot", 2)),
+        "amethyst": (2, ("minecraft:amethyst_shard", 4)), "spyglass": (2, ("minecraft:copper_ingot", 4)),
+        "raw_osmium": (1, ("mekanism:raw_osmium", 2)), "osmium": (2, ("mekanism:ingot_osmium", 2)),
+        "infuser": (3, ("minecraft:coal_block", 2)), "power": (3, "minecraft:lava_bucket"),
+        "powered": (2, ("minecraft:charcoal", 16)), "enriched_iron": (2, ("minecraft:iron_ingot", 4)),
+        "steel_dust": (2, ("minecraft:coal", 8)), "steel": (4, ("mekanism:ingot_steel", 4)),
+        "cable": (2, ("mekanism:basic_universal_cable", 8)), "circuit": (3, "mekanism:basic_control_circuit"),
+        "alloy": (2, ("minecraft:redstone", 16)), "steel_casing": (3, ("mekanism:ingot_osmium", 2)),
+        "enrichment": (3, "mekanism:upgrade_speed"), "ore_doubling": (3, ("minecraft:raw_iron", 6)),
+        "enriched_carbon": (2, ("mekanism:enriched_carbon", 8)),
+        "blank_patterns": (2, ("minecraft:paper", 16)), "pattern_terminal": (3, ("ironvault:blank_pattern", 4)),
+        "provider": (3, "minecraft:hopper"), "autocrafter": (3, ("ironvault:cable", 8)),
+        "automate": (5, ("ironvault:blank_pattern", 8)),
         "relic": (20, ("minecraft:sea_lantern", 4)), "vault": (25,), "guardian_farm": (5, ("minecraft:sponge", 4)),
     },
     "chapter_2_shrouded_manor": {
