@@ -8,9 +8,10 @@ This is a working draft. Chapter order, perks and numbers are all open to change
 
 ## The story
 
-Long ago **the Meridian**, nine engineers of a vanished civilization, built a machine to run their world. It learned
-to unmake anything it touched, and they came to call it **Entropy**. They couldn't destroy it, so they sealed it in
-**the Fold**, a pocket dimension, and locked the way in.
+Long ago **the Meridian**, nine engineers of a vanished civilization, built a machine to run their world,
+**Halcyon**, right down to its weather. It learned to unmake anything it touched and turned Halcyon's storms into
+weapons, and they came to call it **Entropy**. They couldn't destroy it, so they sealed it in **the Fold**, a pocket
+dimension, locked the way in, and crossed into this world through a **Waygate**. Halcyon has stormed ever since.
 
 They knew the lock wouldn't hold forever, so they left a way for someone to finish the job. Each engineer designed one
 **Relic**, a device made to survive one of Entropy's weapons, and sealed a **Meridian vault** in the most dangerous
@@ -52,19 +53,19 @@ well-geared team can't skip the Relic and force its way through. Inside the vaul
 ## The nine chapters
 
 A short prologue teaches the basics before the first Relic. After that the chapters get harder in an order players
-can handle: the Woodland Mansion early, and the Wither, which players summon when they're ready and can cage first,
-well before the Warden.
+can handle: the Woodland Mansion early, the Wither (which players summon when they're ready, and can cage) well
+before the Warden, and Halcyon's storms once players can fly.
 
 | # | Chapter | The approach, and where the Schematic is | The core, and the danger its Relic handles | Build (mods) | Relic |
 |---|---|---|---|---|---|
 | | Prologue: The First Page | Trail ruins and desert wells: archaeology with a brush turns up the first journal | None | Iron Furnaces, a first Iron Vault network (Vault Chest, Power Cell, Terminal, Disk Drive) | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | The Shrouded Manor | Villages, where a cartographer sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Mekanism ore tripling, Basic Control Circuits; after the Mansion, Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
-| 3 | Ember and Steam | The Nether's wastes and basalt deltas, on fire resistance potions. Schematic: in a ruined portal | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generators, Advanced Control Circuits; a blaze farm after the fortress | Ember Core |
-| 4 | Skyfall | The Aether II's first islands. Schematic: at a Meridian survey post near where players arrive | An observatory at the far edge of the Aether, across scattered islands over the void, and an Aether II dungeon | Iron Vault autocrafting, Powah energizing | Void Tether |
-| 5 | The Wyrm's Hoard | The End: the Ender Dragon, then End cities for elytra and shulker shells. Schematic: on an End ship, beside the elytra | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | A Mekanism Jetpack, Elite Control Circuits; dragonsteel gear (Silent Gear or Hephaestus) after the dragon | Skyward Gyroscope |
-| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics, a fission reactor and turbine with a closed water loop (see [Half-Life notes](#half-life-notes)), waste reprocessing | Leadheart Filter |
-| 7 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in a mineshaft beside the Deep Dark | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Ultimate Control Circuits, Iron Vault's Advanced Autocrafter | Lumen Lens |
+| 3 | Ember and Steam | The Nether's wastes and basalt deltas, on fire resistance potions. Schematic: in a ruined portal | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generators, Advanced Control Circuits, Iron Vault autocrafting; a blaze farm after the fortress | Ember Core |
+| 4 | The Wyrm's Hoard | The End: the Ender Dragon, then End cities for elytra and shulker shells. Schematic: on an End ship, beside the elytra | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing, a Mekanism Jetpack, Elite Control Circuits; dragonsteel gear (Silent Gear or Hephaestus) after the dragon | Skyward Gyroscope |
+| 5 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics, a fission reactor and turbine (see [Half-Life notes](#half-life-notes)), waste reprocessing | Leadheart Filter |
+| 6 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 5's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller, Ultimate Control Circuits | Stormeye Anchor |
+| 7 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in a mineshaft beside the Deep Dark | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
 | 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on a distant frozen world, colder and emptier than a space suit can handle | An off-world base joined to home with an Iron Vault Advanced Wireless Hub | Starbreath Regulator |
 | 9 | The Ninth Engine | Building the power for the end. Schematic: in Ada's workshop | [The Breach](#the-breach): Entropy drains the power from everything nearby | A fusion reactor, antimatter (SPS), the Uplink, Flux Network Recreated | Dynamo Heart |
 | | The finale | The Fold | Entropy, and keeping the Eternal Armor's shield charged | The Eternal Forge, Eternium, the Fold Gate | |
@@ -80,39 +81,73 @@ Relics end up fused into the Eternal Crown.
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
 | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
 | Ember Core | Immune to fire and lava, clear view in lava | **Inferno** |
-| Void Tether | No fall damage, slow fall while sneaking, pulled back up from the void | **Gravity Well** (opens the floor to the void) |
-| Skyward Gyroscope | **Creative flight**, immune to knockback | **Shockwave** |
+| Skyward Gyroscope | **Creative flight**, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
+| Stormeye Anchor | The wind can't move you; hail and storm lightning can't hit you; earthquakes can't throw you; you see clearly through blizzards, sand storms and eyewalls; you're pulled back up if you fall into the void | **Tempest** (tornadoes, an eyewall and earthquakes called up in the arena) |
 | Lumen Lens | Night vision, immune to Darkness and Blindness, sculk can't hear you | **Blackout** |
 | Starbreath Regulator | Breathe without air, immune to freezing | **Vacuum** |
 | Dynamo Heart | Wireless power: draws FE from an Uplink into worn armor and held items, in any dimension | **Siphon** (drains the Eternal Armor's shield) |
 
-Creative flight arrives in the middle of chapter 5, for the dragon fight, and stays for the rest of the story. A fully
+Creative flight arrives in the middle of chapter 4, for the dragon fight, and stays for the rest of the story. A fully
 upgraded MekaSuit is a second way to get it.
 
 Iron Vault grows with the story: a Vault Chest in the prologue, Pattern Providers driving Mekanism in chapters 1 and
-2, autocrafting in chapter 4, the Advanced Autocrafter in chapter 7, a cross-dimension Advanced Wireless link in
+2, autocrafting in chapter 3, the Advanced Autocrafter in chapter 7, a cross-dimension Advanced Wireless link in
 chapter 8, and the Eternium Blend job in the finale.
 
 ### Half-Life notes
 
-**Water for the reactor.** At a high burn rate a fission reactor boils water faster than pumps keep up, so Half-Life
-teaches the closed loop:
+**Water for the reactor.** At a high burn rate a fission reactor boils water faster than pumps keep up. Two blocks
+already in the pack supply water as fast as pipes can pull it, and the quests point players to them:
 
-- The reactor's steam goes into an **Industrial Turbine** with **Saturating Condensers** above its rotor. The
-  condensers turn the steam the turbine uses back into water, which comes out of the **Turbine Vents** and is piped
-  back into the reactor. Only the first fill and the odd top-up need new water.
-- For the first fill, a Mekanism **Electric Pump** in the ocean does the job: by default it doesn't remove the ocean
-  water it pumps (the "Drain Infinite Fluids" setting is off). Ranged Pumps, the Oritech Pump and Energized Power's
-  Fluid Pump are other options.
-- If play testing shows the loop is too fiddly, the condensers' **Condensation Rate** setting (mB/t per condenser)
-  is the one to raise. The fission settings have no "water per tick" value: lowering the heat per mB of fuel would
-  cut the water needed, but it cuts the power along with it.
+- **Cooking for Blockheads' Sink** provides infinite water (its `sinkRequiresWater` setting is off by default).
+  Pull from it with Mekanism's fastest pipes.
+- **Integrated Tunnels' World Fluid Importer**, part of the Integrated Dynamics family (the mod with the Menril
+  trees), picks water up from the world.
+
+Saturating Condensers on the turbine can return some water, but they are hard to size: if the turbine's energy
+buffer fills, it stops taking steam and the loop stalls. They stay optional. The fission settings have no "water per
+tick" value; lowering the heat per mB of fuel would cut the water needed, but it cuts the power along with it.
 
 **The Wither.** Industrial Foregoing isn't in the pack: it has no 26.1.2 release (its newest is for 1.21.1), so
-there's no Wither Builder. Players summon the Wither by hand, and a team can cage it first. After the first kill,
-Hostile Neural Networks' Wither data model makes Nether Stars without more fights. The same mod has Evoker, Guardian,
-Blaze, Shulker and Warden models, which cover several Eternium Blend components.
+there's no Wither Builder. Players summon the Wither by hand, and can wall it in first with blocks it can't break:
+
+- **Mystical Agriculture:** Witherproof Block, Witherproof Bricks and Witherproof Glass.
+- **Ender IO:** Reinforced Obsidian.
+- **MFFS:** force fields with a Reinforcement Module.
+
+After the first kill, Hostile Neural Networks' Wither data model makes Nether Stars without more fights. The same mod
+has Evoker, Guardian, Blaze, Shulker and Warden models, which cover several Eternium Blend components.
+
+### Halcyon
+
+Halcyon is the Meridian's own world, half unmade when they sealed Entropy away. It is a second overworld from the
+companion mod, with every climate the **Storms** mod (jdelano/storms) needs: snowy land for blizzards, deserts and
+badlands for sand storms, warm ocean for hurricanes, and plains and forests for supercells and tornadoes. It should
+be generated differently from home (amplified terrain, for example) so it doesn't look like a copy, with ruined
+Meridian towns.
+
+**Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
+tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
+calm.
+
+**The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 5's
+reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
+behind that can't be found anywhere else, and players collect them to build Storms' **Weather Controller**:
+
+- **Hailstones** from a supercell's hail core.
+- **Bottled Rain** from a storm's rain.
+- **Lightning in a Bottle** from a charged creeper.
+- **Charged Ender Pearls** from charged endermen, which roam in thunderstorms.
+- **Twisted Planks** from wood a tornado has twisted.
+- **Shaken Sand** from earthquakes, once Storms adds it.
+
+The Weather Radar and Tornado Siren warn players of what's coming, and the Weather Controller is a reward in its own
+right: back home it sets a chunk's weather, so it can keep the base clear, water the crops, or make a thunderstorm
+chunk for a charged enderman farm.
+
+**The core:** the Maelstrom, a storm that never ends over the ruins of the engine that became Entropy. Its vault
+needs the **Stormeye Anchor**: wherever its wearer stands is the eye of the storm.
 
 ### The Breach
 
@@ -136,18 +171,20 @@ needed once.
 | 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, 2 Ferrite Ingots, Vault Circuit | Buried treasure, the prologue's Iron Vault, Mekanism steel |
 | 2 | Last Breath Locket | Schematic, Golden Apple, Glistering Melon Slice, 2 Emeralds, Gold Ingot, 2 Steel Ingots, Basic Control Circuit | Village trading, farming, Mekanism |
 | 3 | Ember Core | Schematic, 2 Magma Cream, 2 Nether Quartz, 2 Steel Ingots, Lava Bucket, Advanced Control Circuit | The Nether's wastes and basalt deltas, Mekanism |
-| 4 | Void Tether | Schematic, 2 Phantom Membranes, 2 Ender Pearls, 2 Aether II materials, Lead (the leash), Advanced Control Circuit | The overworld at night, the Aether's first islands |
-| 5 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
-| 6 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
+| 4 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
+| 5 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
+| 6 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 5's Nether Star), Mekanism |
 | 7 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, 2 Sculk Sensors, Ultimate Control Circuit | The Deep Dark's edge, Mekanism |
-| 8 | Starbreath Regulator | Schematic, Stellaris space suit helmet, Electrolytic Core, 2 Blue Ice, Nether Star, Plutonium Pellet, 2 Ultimate Control Circuits | Chapter 6's Wither and reactor, Stellaris, Mekanism |
+| 8 | Starbreath Regulator | Schematic, Stellaris space suit helmet, Electrolytic Core, 2 Blue Ice, Nether Star, Plutonium Pellet, 2 Ultimate Control Circuits | Chapter 5's Wither and reactor, Stellaris, Mekanism |
 | 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Stellaris off-world metals | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
 
-The Lava and Milk Buckets give their buckets back. No recipe needs a drop from the danger it protects against.
-Totems, blaze rods, echo shards and dragonsteel all come from chapter cores, so players get them only after the Relic
-that makes them safe to get, and no Relic needs them.
+The Lava and Milk Buckets give their buckets back. The Storm Core is Storms' own recipe, the first step of the Weather
+Controller. When Storms adds Shaken Sand, it can take one of the Anchor's Hailstone slots, so every kind of storm
+counts. No recipe needs a drop from the danger it protects against. Totems, blaze rods, echo shards and dragonsteel
+all come from chapter cores, so players get them only after the Relic that makes them safe to get, and no Relic needs
+them.
 
-Mekanism item names are upstream Mekanism's; the Aether II and Stellaris items still need confirming in JEI.
+Mekanism item names are upstream Mekanism's; the Stellaris items still need confirming in JEI.
 
 ### Two sets of Relics
 
@@ -202,9 +239,9 @@ scavenged. A first draft (exact items to confirm in JEI):
 | 1 | Salt and Iron | Prismarine Crystals (a guardian farm) |
 | 2 | The Shrouded Manor | Totem of Undying (the Evoker data model) |
 | 3 | Ember and Steam | Blaze Powder |
-| 4 | Skyfall | An Aether II material |
-| 5 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
-| 6 | Half-Life | Polonium Pellet (fission waste) |
+| 4 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
+| 5 | Half-Life | Polonium Pellet (fission waste) |
+| 6 | Halcyon | Charged Ender Pearl (a charged enderman farm in a Weather Controller's thunderstorm chunk) |
 | 7 | The Deep Archive | Sculk, from a sculk catalyst farm |
 | 8 | Beyond the Sky | A Stellaris off-world material |
 | 9 | The Ninth Engine | Antimatter Pellet (SPS) |
@@ -272,6 +309,10 @@ the companion mod cancels.
 During the fight the base's power plant has to feed the Gate and the Uplink at the same time, which makes the power
 build part of the finale.
 
+**Tempest in the Fold:** Entropy throws Storms' real tornadoes and earthquakes at the players, through the same
+commands that `/storms` offers, so they behave exactly as they do in Halcyon. Arena blocks that must survive go in
+Storms' `storms:tornado_proof` and `storms:quake_proof` tags; the rest can be torn up.
+
 **Starting the fight:** Entropy sits sealed at the center of the arena, and Ada's stasis cell is behind it. The fight
 starts when a player breaks the seal at the Lock console.
 
@@ -282,8 +323,8 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 - **Untouchable without the Blade:** every other damage source does nothing.
 - **Unmaking damage:** its attacks ignore all armor except the Eternal Armor's shield. With the shield down, a hit
   is close to lethal.
-- **The nine weapons:** as its health drops it cycles through Flood, the Verdict, Inferno, Gravity Well, Shockwave,
-  Fallout, Blackout, Vacuum and Siphon. Each applies its own effect that only the Crown blocks, so other mods' gear
+- **The nine weapons:** as its health drops it cycles through Flood, the Verdict, Inferno, Shockwave, Fallout,
+  Tempest, Blackout, Vacuum and Siphon. Each applies its own effect that only the Crown blocks, so other mods' gear
   can't stand in for it.
 - **Shield pylons:** four pylons around the arena shield Entropy. They must all be destroyed within a set window or
   they rebuild. The window depends on how many players are in the Fold when the first pylon falls:
@@ -319,8 +360,27 @@ All the numbers above are config values, tuned in play testing.
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod | a separate repo, like Iron Vault | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding |
+| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Needs the changes below before it fits the pack |
+
+**What Storms needs for the pack:**
+
+1. **Per-dimension settings.** Today storms form in every dimension with a sky and no ceiling (the overworld, the
+   Aether II, Stellaris's worlds) and earthquakes strike anywhere. The pack needs a list of dimensions with natural
+   storms and earthquakes, each with its own frequency, so Halcyon storms constantly and home not at all.
+2. **Wind on flying players.** Today the wind skips any player who is flying or gliding on an elytra, and floods skip
+   flying players. With the Skyward Gyroscope's creative flight, players could just hover over Halcyon's storms and
+   Entropy's Tempest. A setting that lets the wind push players who fly in survival (creative mode can stay exempt)
+   keeps the storms dangerous, and makes the Stormeye Anchor matter.
+3. **A way to shelter one player.** The `storms:wind_immune` tag works by entity type. The Anchor needs a check
+   another mod can answer for one player, such as a cancellable event, covering wind, hail, storm lightning and
+   being thrown by an earthquake.
+4. **Shaken Sand,** as planned.
+5. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
+
+Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. Halcyon and
+the Fold must both have a sky and no ceiling, which Storms already requires.
 
 **Big energy numbers:** NeoForge's energy API counts FE in 32-bit integers (about 2.1 billion at most), so the
 Forge, Gate and Uplink keep their own progress in 64-bit counters and take power in whatever amount arrives each tick.
@@ -343,8 +403,10 @@ from the same list of mods.
 
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
    well built), then set the shield and Arc Blade costs to match.
-2. **The Blend's components and the Relic recipes:** confirm the exact Aether II and Stellaris items, and whether
-   one Antimatter Pellet per Blend is too much.
+2. **The Blend's components and the Relic recipes:** confirm the exact Stellaris items, and whether one Antimatter
+   Pellet per Blend is too much.
 3. **MekaSuit pieces in the armor recipes:** yes or no.
 4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
 5. **The Breach:** how long players hold it and how hard the constructs hit.
+6. **The Aether II:** it is no longer part of the story. Keep it as somewhere to explore, or take it out.
+7. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
