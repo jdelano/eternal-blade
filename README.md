@@ -101,9 +101,12 @@ You only need to import once. After that, close the game and bring the profile u
 ./update-profile.sh
 ```
 
-It pulls the latest pack, builds the companion mod and copies its jar in, downloads the mods and shader packs that
-changed (from CurseForge's download server, checking each file's hash), moves mods that left the pack into the
-profile's `mods-removed/` folder, and copies the pack's configs and scripts. A config you changed in game stays
+It pulls the latest pack, builds the companion mod and copies its jar in, and copies in the newest Iron Vault and
+Storms jars from the `downloads` branch of each one's repository (that Iron Vault jar replaces the CurseForge one the
+pack lists, and Storms isn't on CurseForge yet). It keeps those two branches in `~/.cache/eternal-blade/`. Then it
+downloads the mods and shader packs that changed (from CurseForge's download server, checking each file's hash),
+moves mods that left the pack, and older copies of the three mods above, into the profile's `mods-removed/` folder,
+and copies the pack's configs and scripts. A config you changed in game stays
 until the pack changes that same file. Mods you disabled in CurseForge stay disabled. It expects the profile at
 `~/Documents/curseforge/minecraft/Instances/The Eternal Blade`; give another folder as an argument, and see
 `./update-profile.sh --help` for the options. When `pack.toml` changes the Minecraft or NeoForge version, import
