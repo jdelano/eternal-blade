@@ -69,7 +69,7 @@ before the Warden, and Halcyon's storms once players can fly.
 
 | # | Chapter | The approach, and where the Schematic is | The core, and the danger its Relic handles | Build (mods) | Relic |
 |---|---|---|---|---|---|
-| | Prologue: The First Page | Trail ruins, desert temples and desert wells: archaeology with a brush turns up the first journal, and the quest before it hands out maps to the nearest desert temple and trail ruins | None | Day one step by step (wood, stone, furnace, smelting), Iron Furnaces, a first Iron Vault network (Vault Chest, Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery) | |
+| | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), Iron Furnaces, a first Iron Vault network (Vault Chest, Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery) | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | The Shrouded Manor | Villages, where a cartographer sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Mekanism ore tripling, Basic Control Circuits; after the Mansion, Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 3 | Ember and Steam | The Nether's wastes and basalt deltas, on fire resistance potions. Schematic: in a ruined portal | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generators, Advanced Control Circuits, Iron Vault autocrafting; a blaze farm after the fortress | Ember Core |
@@ -526,15 +526,21 @@ from the same list of mods.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
 - **The Meridian vault doors,** which open only for someone wearing that chapter's Relic. Redstone, explosions and
   pistons can't open or break them.
-- **Loot:** journal 1 in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
-  structures. Explorer maps to the nearest desert temple, trail ruins and buried treasure (`loot_table/maps/`), which
-  the quest book hands out with `/loot`. The
+- **The dig site** (`site/DigSites`): claiming the brush quest runs `/eternalblade dig_site`, which picks dry, level
+  ground in the nearest land nobody has explored (at least 150 blocks out), gives the player a map to it, and builds
+  the site once its chunks load: a pit of suspicious gravel (sand in a desert) among broken stone pillars, with a
+  signal fire. The middle of the pit always holds journal 1; the rest hold Marks, nuggets and sherds. Desert temples
+  sometimes needed travelling thousands of blocks, and their few suspicious blocks hide under the floor.
+- **Loot:** journal 1 also in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
+  structures. A buried treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The
   Stormeye Anchor's and the Dynamo Heart's Schematics come with Halcyon and Ada's workshop.
-- **Explorer maps are charted when held** (`map/MapCharting`). Vanilla searches for a map's structure while the chest
-  opens, all in one tick; in this pack a map that finds nothing (When Dungeons Arise's maps search 40,000 blocks) froze
-  the game for seconds. Loot now gives a blank map that remembers its search; holding or right-clicking it runs the
-  search a few milliseconds per tick, then swaps in the explorer map vanilla would have made, or a plain empty map. The
-  search reaches at least 100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks).
+- **Explorer maps are charted once carried** (`map/MapCharting`). Vanilla searches for a map's structure while the
+  chest opens, all in one tick; in this pack a map that finds nothing (When Dungeons Arise's maps search 40,000 blocks)
+  froze the game for seconds. Loot now gives a blank map that remembers its search. Once it's in a player's inventory
+  the search runs a few milliseconds per tick, more while the player holds the map, with its progress shown above the
+  hotbar; then it swaps in the explorer map vanilla would have made, or a plain empty map. The search reaches at least
+  100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks). It rules out spots by
+  biome before working out the terrain's height there, which in this pack's worlds takes tens of milliseconds.
 
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
 in, and gives the next journal as its reward.

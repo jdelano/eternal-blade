@@ -96,8 +96,41 @@
 			]
 		},
 		{
-			id: "3E22FC1C117B66BC",
+			id: "14C2AF8C8E25E7DC",
 			x: 5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:potato",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7570CA514C0E06BE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "7786BBF5A749AF1F",
+					type: "item",
+					item: {
+						id: "minecraft:potato",
+						count: 1
+					},
+					count: 4
+				}
+			]
+		},
+		{
+			id: "3E22FC1C117B66BC",
+			x: 6.5,
 			y: -3,
 			optional: true,
 			can_repeat: true,
@@ -131,7 +164,7 @@
 		},
 		{
 			id: "4AD2FD66D0C6B787",
-			x: 6.5,
+			x: 8,
 			y: -3,
 			optional: true,
 			can_repeat: true,
@@ -165,7 +198,7 @@
 		},
 		{
 			id: "525E3B6F3D2DC441",
-			x: 8,
+			x: 9.5,
 			y: -3,
 			optional: true,
 			can_repeat: true,
@@ -199,7 +232,7 @@
 		},
 		{
 			id: "1D9054B9D000C6FC",
-			x: 9.5,
+			x: 11,
 			y: -3,
 			optional: true,
 			can_repeat: true,
@@ -232,7 +265,7 @@
 		},
 		{
 			id: "6B6EC75D2FAA5C18",
-			x: 11,
+			x: 12.5,
 			y: -3,
 			optional: true,
 			can_repeat: true,
@@ -265,7 +298,7 @@
 		},
 		{
 			id: "50481500B488AE98",
-			x: 12.5,
+			x: 14,
 			y: -3,
 			optional: true,
 			can_repeat: true,

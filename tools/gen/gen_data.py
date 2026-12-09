@@ -98,11 +98,9 @@ for i in range(9):
     lang[f"advancements.eternalblade.codex.square_{i+1}.title"] = f"The {ORDINALS[i].lower()} square"
     lang[f"advancements.eternalblade.codex.square_{i+1}.description"] = f"Reveal the {SQUARE_NAMES[i]} square of the Eternium Blend"
 # --- Explorer maps the quest book hands out (through /loot, run at the player): each points to the nearest structure in
-# its tag. Vanilla has no map tag for desert temples or trail ruins, so these are the mod's own. The treasure map uses
-# vanilla's tag and name. Like every explorer map from loot, they're charted when held (see MapCharting in the mod).
-MAPS = {"desert_pyramid": ("minecraft:desert_pyramid", "Desert Temple Map", 2),
-        "trail_ruins": ("minecraft:trail_ruins", "Trail Ruins Map", 2),
-        "buried_treasure": (None, None, 1)}
+# its tag, with the tag's own map name. Like every explorer map from loot, they're charted once carried (see MapCharting
+# in the mod). A structure without a map tag in vanilla would get one of the mod's own: (structure, name, zoom).
+MAPS = {"buried_treasure": (None, None, 1)}
 for key, (structure, name, zoom) in MAPS.items():
     if structure:
         destination, name_key = f"{NS}:on_{key}_maps", f"filled_map.{NS}.{key}"
@@ -116,11 +114,25 @@ for key, (structure, name, zoom) in MAPS.items():
              "zoom": zoom, "search_radius": 100, "skip_existing_chunks": False},
             {"function": "minecraft:set_name", "name": {"translate": name_key}, "target": "item_name"}]}]}]})
 
+# --- The Meridian dig site (see DigSites in the mod): the first journal in the middle of the pit, small finds around it.
+write(f"data/{NS}/loot_table/archaeology/dig_site_journal.json", {"type": "minecraft:archaeology", "pools": [{"rolls": 1,
+      "entries": [{"type": "minecraft:item", "name": f"{NS}:journal_1"}]}]})
+def find(item, weight, count=None):
+    e = {"type": "minecraft:item", "name": item, "weight": weight}
+    if count: e["functions"] = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": count[0], "max": count[1]}}]
+    return e
+write(f"data/{NS}/loot_table/archaeology/dig_site.json", {"type": "minecraft:archaeology", "pools": [{"rolls": 1, "entries": [
+      find(f"{NS}:coin", 4, (1, 3)), find("minecraft:copper_nugget", 2, (3, 6)), find("minecraft:iron_nugget", 2, (3, 6)),
+      find("minecraft:emerald", 1), find("minecraft:archer_pottery_sherd", 1), find("minecraft:prize_pottery_sherd", 1),
+      find("minecraft:skull_pottery_sherd", 1), find("minecraft:arms_up_pottery_sherd", 1)]}]})
+
 lang.update({
-    "item.eternalblade.map_chart.hint": "Hold it to chart the way.",
-    "message.eternalblade.map_charting": "Charting the map...",
+    "item.eternalblade.dig_site_map": "Meridian Dig Site Map",
+    "item.eternalblade.dig_site_map.hint": "Follow the smoke. The journal lies in the middle of the pit.",
+    "item.eternalblade.map_chart.hint": "Not charted yet: carry it a moment.",
+    "message.eternalblade.map_charting": "Charting the map: searched %s of %s blocks out",
     "message.eternalblade.map_charted": "%s is ready.",
-    "message.eternalblade.map_blank": "%s leads nowhere: there's nothing within %s blocks. It's an empty map now.",
+    "message.eternalblade.map_blank": "%s leads nowhere: nothing within %s blocks.",
 })
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))

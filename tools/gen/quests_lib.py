@@ -106,8 +106,10 @@ def build(chapters, out, tables=()):
             jq["tasks"] = tasks
             rewards = []
             for n, (r, title) in enumerate(q["rewards"]):
-                r_id = code("reward", ch.key, q["key"], str(n))
-                rewards.append({"id": r_id, **r})
+                # A reward is known by its place in the list, or by its own "_key": a new reward with its own key can be
+                # claimed in worlds that already claimed the quest's other rewards.
+                r_id = code("reward", ch.key, q["key"], r.get("_key", str(n)))
+                rewards.append({"id": r_id, **{k: v for k, v in r.items() if k != "_key"}})
                 if title: reward_lang[f"reward.{r_id}.title"] = title
             if rewards: jq["rewards"] = rewards
             quests.append(jq)

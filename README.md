@@ -131,8 +131,9 @@ again instead: the script warns you.
 Meridian vaults, Halcyon, the Fold, Entropy, and the Eternal Blade and Armor (see [DESIGN.md](DESIGN.md)). It's a
 NeoForge mod built with Gradle, and needs Java 25. `.packwizignore` keeps the folder out of the pack.
 
-It charts explorer maps from loot when a player holds one, instead of while the chest opens, so a far-off search no
-longer freezes the game (`map/MapCharting.java`, with a mixin in `mixin/map/`; see DESIGN.md).
+It charts explorer maps from loot once a player carries one, instead of while the chest opens, so a far-off search
+no longer freezes the game (`map/MapCharting.java`, with a mixin in `mixin/map/`; see DESIGN.md). It also builds the
+prologue's dig site, where the first journal is buried (`site/DigSites.java`, run by `/eternalblade dig_site`).
 
 It also carries fixes for other mods' bugs, as mixins under `mod/src/main/java/dev/eternalblade/mixin/compat/`:
 

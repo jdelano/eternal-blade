@@ -2,6 +2,7 @@ package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
 import dev.eternalblade.map.MapCharting;
+import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModComponents;
 import dev.eternalblade.registry.ModItems;
@@ -9,6 +10,7 @@ import dev.eternalblade.registry.ModLoot;
 import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.registry.ModTabs;
 import dev.eternalblade.relic.RelicEvents;
+import dev.eternalblade.site.DigSites;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,6 +35,8 @@ public final class EternalBlade {
         ModTabs.TABS.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         MapCharting.register(NeoForge.EVENT_BUS);
+        MapPreviews.register(NeoForge.EVENT_BUS);
+        DigSites.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {

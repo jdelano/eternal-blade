@@ -78,11 +78,11 @@ hash = "4c0e224a201b009bda6ef1f65aed3cbc5adabcda148e13a668a7dc7300cba7d6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "c8af686b40f51f684e35360d5e61612a8c859bd654ad6682e652263619722817"
+hash = "973b7c3d4ec5593c03c41717a7ebf6c7c35dad4a2e7557b4333ba78e75df0c95"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
-hash = "3130db69105355dbcb5445cd845f60d5dd7214d2ed1d8fe0aa49e056972c3fc5"
+hash = "2199f1cc515d2938800afa0796fe4a7c7d56095bb571c0611b95742770690214"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -94,7 +94,7 @@ hash = "0dee3b588418eff3652bf32b35949550bacba1719ebca2e356ea93883f9f4d4b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "ddc26a2c2af5e98e31f7fbab6cbd1641ad94a1df32c38757b492952dd4ca001e"
+hash = "d0c7892496a0d44b0f7d0237bd99b7148c756de36264374c513c26ae2d14660d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_shrouded_manor.json5"
@@ -134,11 +134,11 @@ hash = "3db3aa6a19f50341f0f8bc6a5fe1b2d4ce0f82f9804b150ad1380479de777de6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "97a1dcca264d2a91598137107c18fac780fa2d46022125f22d8282e26773c99a"
+hash = "0e49e47fa0c8b39486cc9c3651e21c7064fe111df93762dfb25eccef2df91881"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
-hash = "4c535fa7e111b191b39b6c3110c21c12d4a1e3a2db8177187cbd89868442879a"
+hash = "8c88e95b44882e26f122f2262adf0d03779dbcb73f249fa255745efd1b5dd6e6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/file.json5"
@@ -146,7 +146,7 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
-hash = "4607c463cc6b4dde64a5fcaa5193f675483de215998102260e4fdac0438fc5ae"
+hash = "c495ee6c3c957eab19bbe39d0b1ce282fa013a9bf01ba24172deca2ee1ed9124"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward_table.json5"

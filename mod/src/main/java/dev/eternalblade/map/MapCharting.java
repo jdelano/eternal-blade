@@ -14,7 +14,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -29,32 +28,48 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Explorer maps from loot (treasure maps, When Dungeons Arise's maps, the quest book's maps) are charted when a player
- * holds one, not when the loot is rolled.
+ * Explorer maps from loot (treasure maps, When Dungeons Arise's maps, the quest book's maps) are charted once a player
+ * carries one, not when the loot is rolled.
  *
  * <p>Vanilla searches for the map's structure while the chest is being opened, all in one go on the server thread. In
  * this pack's worlds that search can take seconds, or much longer for a rare structure, and the game freezes until it
- * ends. Here the loot gives a blank map that remembers its search ({@link MapChart}); holding it, or right-clicking it,
- * starts the search, which runs a few milliseconds per tick ({@link ChartSearch}). When it ends, the blank map becomes
- * the same explorer map vanilla would have made, or a plain empty map if there was nothing to find. Right-clicking no
- * longer turns it into a map of wherever the player stands.
+ * ends. Here the loot gives a blank map that remembers its search ({@link MapChart}). As soon as it's in a player's
+ * inventory the search starts, running a few milliseconds per tick ({@link ChartSearch}), and more while the player
+ * holds the map and waits, with its progress shown above the hotbar. When it ends, the blank map becomes the same
+ * explorer map vanilla would have made, or a plain empty map if there was nothing to find. Right-clicking it no longer
+ * turns it into a map of wherever the player stands.
  */
 public final class MapCharting {
     /**
      * Time spent searching per server tick, across all maps: whatever keeps the average tick under {@link #TARGET_NANOS}
      * (a tick may take 50 ms before the server falls behind), but never less than the minimum or more than the maximum.
+     * While someone holds a map that isn't charted yet they're waiting for it, so then it's at least
+     * {@link #HELD_BUDGET_NANOS}, even if the server falls behind for those few seconds.
      */
     private static final long MIN_BUDGET_NANOS = 5_000_000L;
     private static final long MAX_BUDGET_NANOS = 30_000_000L;
+    private static final long HELD_BUDGET_NANOS = 25_000_000L;
     private static final long TARGET_NANOS = 40_000_000L;
+    /** How often, in ticks, players' inventories are checked for maps to chart, and progress is shown. */
+    private static final int CHECK_TICKS = 10;
+    private static final int PROGRESS_TICKS = 20;
+    /** A search for a map nobody has carried for this many ticks (it was put in a chest, say) is dropped. */
+    private static final int FORGET_TICKS = 200;
 
     private static final class Job {
         final ChartSearch search;
         UUID player;
+        int lastSeen;
+        int lastHeld = Integer.MIN_VALUE / 2;
+        int lastProgress = Integer.MIN_VALUE / 2;
 
         Job(ChartSearch search, UUID player) {
             this.search = search;
             this.player = player;
+        }
+
+        boolean held(int now) {
+            return now - lastHeld <= CHECK_TICKS;
         }
     }
 
@@ -83,37 +98,59 @@ public final class MapCharting {
         if (chart == null) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
-        if (event.getEntity() instanceof ServerPlayer player) start(player, chart);
+        if (event.getEntity() instanceof ServerPlayer player) see(player, chart, true);
     }
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
-        for (InteractionHand hand : InteractionHand.values()) {
-            MapChart chart = player.getItemInHand(hand).get(ModComponents.MAP_CHART.get());
-            if (chart != null) start(player, chart);
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % CHECK_TICKS != 0) return;
+        Inventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            MapChart chart = stack.get(ModComponents.MAP_CHART.get());
+            if (chart != null) see(player, chart, stack == player.getMainHandItem() || stack == player.getOffhandItem());
         }
     }
 
-    private static void start(ServerPlayer player, MapChart chart) {
+    /** Notes that the player carries (or holds) a map to chart, and starts charting it if it isn't already. */
+    private static void see(ServerPlayer player, MapChart chart, boolean held) {
+        MinecraftServer server = player.level().getServer();
+        int now = server.getTickCount();
         Job job = JOBS.get(chart);
-        if (job != null) {
-            job.player = player.getUUID();
-            return;
+        if (job == null) {
+            ServerLevel level = server.getLevel(chart.dimension());
+            if (level == null) return;
+            job = new Job(new ChartSearch(level, chart), player.getUUID());
+            JOBS.put(chart, job);
         }
-        ServerLevel level = player.level().getServer().getLevel(chart.dimension());
-        if (level == null) return;
-        JOBS.put(chart, new Job(new ChartSearch(level, chart), player.getUUID()));
-        player.sendOverlayMessage(Component.translatable("message.eternalblade.map_charting"));
+        job.player = player.getUUID();
+        job.lastSeen = now;
+        if (held) job.lastHeld = now;
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {
         if (JOBS.isEmpty()) return;
-        long budget = Math.clamp(TARGET_NANOS - event.getServer().getAverageTickTimeNanos(), MIN_BUDGET_NANOS, MAX_BUDGET_NANOS);
+        MinecraftServer server = event.getServer();
+        int now = server.getTickCount();
+        JOBS.values().removeIf(job -> now - job.lastSeen > FORGET_TICKS);
+
+        // Maps someone is holding go first.
+        List<Map.Entry<MapChart, Job>> jobs = new ArrayList<>(JOBS.entrySet());
+        jobs.sort((a, b) -> Boolean.compare(b.getValue().held(now), a.getValue().held(now)));
+        long budget = Math.clamp(TARGET_NANOS - server.getAverageTickTimeNanos(), MIN_BUDGET_NANOS, MAX_BUDGET_NANOS);
+        if (!jobs.isEmpty() && jobs.getFirst().getValue().held(now)) budget = Math.max(budget, HELD_BUDGET_NANOS);
         long deadline = System.nanoTime() + budget;
-        for (Map.Entry<MapChart, Job> entry : new ArrayList<>(JOBS.entrySet())) {
-            if (entry.getValue().search.step(deadline)) {
+        for (Map.Entry<MapChart, Job> entry : jobs) {
+            Job job = entry.getValue();
+            if (job.search.step(deadline)) {
                 JOBS.remove(entry.getKey());
-                finish(event.getServer(), entry.getValue());
+                finish(server, job);
+            } else if (job.held(now) && now - job.lastProgress >= PROGRESS_TICKS) {
+                job.lastProgress = now;
+                ServerPlayer player = server.getPlayerList().getPlayer(job.player);
+                if (player != null) {
+                    player.sendOverlayMessage(Component.translatable("message.eternalblade.map_charting",
+                            String.format("%,d", job.search.searchedBlocks()), String.format("%,d", job.search.reachBlocks())));
+                }
             }
             if (System.nanoTime() - deadline > 0) break;
         }
@@ -142,7 +179,7 @@ public final class MapCharting {
             if (target != null) {
                 ServerLevel level = job.search.level();
                 result = MapItem.create(level, target.getX(), target.getZ(), chart.zoom(), true, true);
-                MapItem.renderBiomePreviewMap(level, result);
+                MapPreviews.render(level, result);
                 MapItemSavedData.addTargetDecoration(result, target, "+", chart.decoration());
                 Component itemName = stamped.get(DataComponents.ITEM_NAME);
                 if (itemName != null) result.set(DataComponents.ITEM_NAME, itemName);
@@ -151,7 +188,8 @@ public final class MapCharting {
                 message = Component.translatable("message.eternalblade.map_charted", result.getHoverName());
             } else {
                 result = new ItemStack(Items.MAP);
-                message = Component.translatable("message.eternalblade.map_blank", stamped.getHoverName(), job.search.reachBlocks());
+                message = Component.translatable("message.eternalblade.map_blank", stamped.getHoverName(),
+                        String.format("%,d", job.search.reachBlocks()));
             }
 
             if (stamped.getCount() > 1) {

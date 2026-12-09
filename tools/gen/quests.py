@@ -12,6 +12,12 @@ def explorer_map(key, title):
     return ({"type": "command", "command": f"/loot give @s loot {EB}maps/{key}", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def dig_site_map():
+    """A reward that runs /eternalblade dig_site as the player: a map to a Meridian dig site near them (see DigSites in the mod)."""
+    title = "A map to a Meridian dig site"
+    return ({"_key": "dig_site", "type": "command", "command": "/eternalblade dig_site", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
     return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
@@ -149,13 +155,12 @@ p.q("brush", 20.5, 0, "A Steady Hand", [
     "",
     "A brush (a feather, a copper ingot and a stick) digs through suspicious sand and gravel without breaking what's buried in it. Suspicious blocks look almost exactly like ordinary sand and gravel, and the block tooltip won't tell them apart, so brush everything that might be hiding something.",
     "",
-    "Claim this quest's rewards for two maps: one to the nearest desert temple, one to the nearest trail ruins. Hold a map in your hand and after a moment it charts the way: you're the white arrow, the red X is the place. If there's none within about 8,000 blocks, the map turns blank."],
-    [item("minecraft:brush")], deps=["vault_chest"], rewards=[explorer_map("desert_pyramid", "A map to the nearest desert temple"),
-                                                           explorer_map("trail_ruins", "A map to the nearest trail ruins"), levels(2)])
+    "Claim this quest's rewards for a map to a Meridian dig site a few hundred blocks from where you stand. You're the white arrow, the dig site is the red X, and its signal fire sends up smoke you can see from far off."],
+    [item("minecraft:brush")], deps=["vault_chest"], rewards=[dig_site_map(), levels(2)])
 p.q("journal_1", 22.25, 0, "The First Page", [
     "Somewhere in the world's oldest ruins lies a journal written by one of the Meridian.",
     "",
-    "Brush the gravel of trail ruins, or the sand in a desert temple or around a desert well. Only a few of those blocks are suspicious, and they look like the rest, so brush all you can reach. Use the journal once you have it: it's meant to be read.",
+    "Follow the map to the dig site and brush the suspicious gravel in its pit (sand, if it's in a desert): the journal lies in the middle. Desert temples, desert wells and trail ruins sometimes hide one too. Use the journal once you have it: it's meant to be read.",
     "",
     "Corin Hale's journal is the first link in a chain. Every vault the Meridian sealed holds the next one."],
     [item(EB + "journal_1")], deps=["brush"], rewards=[CODEX, levels(5)], shape="rsquare", size=1.5,
@@ -211,7 +216,9 @@ p.q("solar_panel", 24.5, -3, "Solar Panel", [
     "Three glass over three copper ingots. It makes 8 FE a tick in daylight under open sky, half that in rain, and nothing at night. Set it on top of a Power Cell or a cable."],
     [item("ironvault:solar_panel")], deps=["power_cell"], rewards=[levels(1)], optional=True)
 p.q("potato_battery", 24.5, -1.5, "Potato Battery", [
-    "A potato with a copper nugget and an iron nugget stuck in it. Only 2 FE a tick, but day and night, forever, and so cheap that a few of them keep a small network running."],
+    "A potato with a copper nugget and an iron nugget stuck in it. Only 2 FE a tick, but day and night, forever, and so cheap that a few of them keep a small network running.",
+    "",
+    "No potatoes yet? Zombies sometimes drop them, villages grow them, and the Exchange sells them."],
     [item("ironvault:potato_battery")], deps=["power_cell"], rewards=[levels(1)], optional=True)
 p.q("network_online", 26, -3, "Network Online", [
     "Put your generator beside the Power Cell, or beside any cable on the network. The gauge on the cell's sides fills as it charges; right-click it to see the stored energy and what the network uses.",
@@ -252,7 +259,7 @@ c.q("compass", 0, -2.5, "Explorer's Compass", [
     "Four cobwebs (shear them in a mineshaft), four cracked stone bricks (smelt stone bricks) and a compass. It can't find the Meridian's own vaults: those you'll have to track down yourself."],
     [item("explorerscompass:explorerscompass")], deps=["journal"], optional=True, rewards=[levels(2)])
 c.q("shipwreck", 2.5, -2, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. Hold one in your hand and after a moment it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
+    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["journal"], rewards=[levels(2)])
 c.q("heart", 4.5, -2, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
@@ -650,12 +657,14 @@ def offer(key, x_, y_, title, price, rewards, desc=(), after=None, icon=None):
 # Supplies
 offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], icon="minecraft:torch")
 offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], icon="minecraft:bread")
-offer("iron", 5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)], icon="minecraft:iron_ingot")
-offer("emeralds", 6.5, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."], icon="minecraft:emerald")
-offer("pearls", 8, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)], icon="minecraft:ender_pearl")
-offer("name_tag", 9.5, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."], icon="minecraft:name_tag")
-offer("saddle", 11, -3, "Saddle", 6, [give("minecraft:saddle")], icon="minecraft:saddle")
-offer("xp", 12.5, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)], icon="minecraft:experience_bottle")
+offer("potatoes", 5, -3, "Potatoes", 1, [give("minecraft:potato", 4)],
+      ["One, a copper nugget and an iron nugget make a Potato Battery. Plant the rest."], icon="minecraft:potato")
+offer("iron", 6.5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)], icon="minecraft:iron_ingot")
+offer("emeralds", 8, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."], icon="minecraft:emerald")
+offer("pearls", 9.5, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)], icon="minecraft:ender_pearl")
+offer("name_tag", 11, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."], icon="minecraft:name_tag")
+offer("saddle", 12.5, -3, "Saddle", 6, [give("minecraft:saddle")], icon="minecraft:saddle")
+offer("xp", 14, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)], icon="minecraft:experience_bottle")
 # Getting around
 offer("nature_compass", 2, -1.5, "Nature's Compass", 15, [give("naturescompass:naturescompass")],
       ["Points the way to any biome you pick."], icon="naturescompass:naturescompass")

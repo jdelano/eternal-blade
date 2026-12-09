@@ -1408,12 +1408,12 @@
 			],
 			rewards: [
 				{
-					id: "27B3975A876A7650",
+					id: "5193B9685A9CA8E3",
 					type: "command",
-					command: "/loot give @s loot eternalblade:maps/desert_pyramid",
+					command: "/eternalblade dig_site",
 					permission_level: 2,
 					silent: true,
-					feedback_message: "A map to the nearest desert temple",
+					feedback_message: "A map to a Meridian dig site",
 					icon: {
 						id: "minecraft:filled_map",
 						count: 1
@@ -1421,18 +1421,6 @@
 				},
 				{
 					id: "292560286E80E9A0",
-					type: "command",
-					command: "/loot give @s loot eternalblade:maps/trail_ruins",
-					permission_level: 2,
-					silent: true,
-					feedback_message: "A map to the nearest trail ruins",
-					icon: {
-						id: "minecraft:filled_map",
-						count: 1
-					}
-				},
-				{
-					id: "2435397B41E7D2FD",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1441,7 +1429,7 @@
 					count: 2
 				},
 				{
-					id: "479026ACD610A6C9",
+					id: "2435397B41E7D2FD",
 					type: "xp_levels",
 					xp_levels: 2
 				}
