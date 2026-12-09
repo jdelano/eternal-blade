@@ -1,0 +1,12 @@
+{
+  "type": "eternalblade:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/pillager_outpost"
+    }
+  ],
+  "item": {
+    "id": "eternalblade:schematic_locket"
+  }
+}

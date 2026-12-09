@@ -1,0 +1,22 @@
+{
+  "name": "The eighth square",
+  "icon": "stellaris:desh_ingot",
+  "category": "eternalblade:codex",
+  "sortnum": 8,
+  "advancement": "eternalblade:codex/square_8",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "stellaris:desh_ingot",
+      "title": "Bottom middle",
+      "text": "The bottom middle square of the Blend is $(l)Desh Ingot$().$(br2)Desh ore is found only on the Moon.",
+      "flag": "mod:stellaris"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bottom middle",
+      "text": "The bottom middle square of the Blend is $(l)Desh Ingot$().$(br2)Desh ore is found only on the Moon.",
+      "flag": "!mod:stellaris"
+    }
+  ]
+}

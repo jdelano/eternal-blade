@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ironvault"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "stellaris"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "eternalblade:schematic_dynamo_heart",
+    "mekanism:pellet_antimatter",
+    "mekanism:teleportation_core",
+    "mekanism:teleportation_core",
+    "mekanism:energy_tablet",
+    "mekanism:energy_tablet",
+    "ironvault:dimensional_upgrade",
+    "stellaris:desh_ingot",
+    "stellaris:desh_ingot"
+  ],
+  "result": {
+    "id": "eternalblade:dynamo_heart"
+  }
+}

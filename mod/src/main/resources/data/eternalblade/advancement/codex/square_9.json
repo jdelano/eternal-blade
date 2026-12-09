@@ -1,0 +1,35 @@
+{
+  "parent": "eternalblade:codex/square_8",
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "eternalblade:fold_coordinates"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "eternalblade:eternium_blend"
+    },
+    "title": {
+      "translate": "advancements.eternalblade.codex.square_9.title"
+    },
+    "description": {
+      "translate": "advancements.eternalblade.codex.square_9.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "has_item"
+    ]
+  ]
+}

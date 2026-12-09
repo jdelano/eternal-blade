@@ -1,0 +1,22 @@
+{
+  "name": "The fifth square",
+  "icon": "mekanism:pellet_polonium",
+  "category": "eternalblade:codex",
+  "sortnum": 5,
+  "advancement": "eternalblade:codex/square_5",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "mekanism:pellet_polonium",
+      "title": "Center",
+      "text": "The center square of the Blend is $(l)Polonium Pellet$().$(br2)From fission waste, reprocessed. The reactor makes it as it runs.",
+      "flag": "mod:mekanism"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Center",
+      "text": "The center square of the Blend is $(l)Polonium Pellet$().$(br2)From fission waste, reprocessed. The reactor makes it as it runs.",
+      "flag": "!mod:mekanism"
+    }
+  ]
+}

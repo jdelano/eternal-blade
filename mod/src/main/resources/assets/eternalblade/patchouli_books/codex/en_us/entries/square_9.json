@@ -1,0 +1,22 @@
+{
+  "name": "The ninth square",
+  "icon": "mekanism:pellet_antimatter",
+  "category": "eternalblade:codex",
+  "sortnum": 9,
+  "advancement": "eternalblade:codex/square_9",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "mekanism:pellet_antimatter",
+      "title": "Bottom right",
+      "text": "The bottom right square of the Blend is $(l)Antimatter Pellet$().$(br2)Made in the Supercritical Phase Shifter, at enormous cost.",
+      "flag": "mod:mekanism"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bottom right",
+      "text": "The bottom right square of the Blend is $(l)Antimatter Pellet$().$(br2)Made in the Supercritical Phase Shifter, at enormous cost.",
+      "flag": "!mod:mekanism"
+    }
+  ]
+}

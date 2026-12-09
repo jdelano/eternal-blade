@@ -1,0 +1,19 @@
+{
+  "name": "The whole Blend",
+  "icon": "eternalblade:eternium_blend",
+  "category": "eternalblade:codex",
+  "sortnum": 10,
+  "advancement": "eternalblade:codex/square_9",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Eternium Blend",
+      "text": "Top row: Prismarine Crystals, Totem of Undying, Blaze Powder.$(br2)Middle row: Shulker Shell, Polonium Pellet, Charged Ender Pearl.$(br2)Bottom row: Sculk, Desh Ingot, Antimatter Pellet."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "eternalblade:eternium_blend",
+      "text": "Every square filled. The Eternal Forge does the rest."
+    }
+  ]
+}

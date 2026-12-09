@@ -1,0 +1,93 @@
+package dev.eternalblade.registry;
+
+import dev.eternalblade.EternalBlade;
+import dev.eternalblade.item.JournalItem;
+import dev.eternalblade.item.LoreItem;
+import dev.eternalblade.item.SchematicItem;
+import dev.eternalblade.item.VaultDoorItem;
+import dev.eternalblade.relic.Relic;
+import dev.eternalblade.relic.RelicItem;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EternalBlade.MODID);
+
+    public static final Map<Relic, DeferredItem<RelicItem>> RELICS = new EnumMap<>(Relic.class);
+    public static final Map<Relic, DeferredItem<SchematicItem>> SCHEMATICS = new EnumMap<>(Relic.class);
+
+    /** journal_1 to journal_9 (journal_9 is Ada Vane's), then final_journal. */
+    public static final List<DeferredItem<JournalItem>> JOURNALS = new ArrayList<>();
+    public static final DeferredItem<JournalItem> FINAL_JOURNAL;
+
+    public static final DeferredItem<LoreItem> ETERNIUM_BLEND = lore("eternium_blend", Rarity.RARE, 64);
+    public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
+    public static final DeferredItem<LoreItem> FOLD_COORDINATES = lore("fold_coordinates", Rarity.EPIC, 1);
+    public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
+
+    public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
+    public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);
+    public static final DeferredItem<BlockItem> ETERNIUM_BLOCK = blockItem("eternium_block", ModBlocks.ETERNIUM_BLOCK, Rarity.EPIC);
+    public static final DeferredItem<BlockItem> COMPRESSED_ETERNIUM_BLOCK =
+            blockItem("compressed_eternium_block", ModBlocks.COMPRESSED_ETERNIUM_BLOCK, Rarity.EPIC);
+    public static final DeferredItem<BlockItem> NETHER_STAR_BLOCK = blockItem("nether_star_block", ModBlocks.NETHER_STAR_BLOCK, Rarity.RARE);
+    public static final DeferredItem<BlockItem> COMPRESSED_NETHER_STAR_BLOCK =
+            blockItem("compressed_nether_star_block", ModBlocks.COMPRESSED_NETHER_STAR_BLOCK, Rarity.EPIC);
+
+    /**
+     * The endgame pieces the quests already name. They work in later versions of the mod; for now they are plain items
+     * with no recipe, so the quest book can refer to them.
+     */
+    public static final List<DeferredItem<LoreItem>> NOT_BUILT_YET = new ArrayList<>();
+
+    static {
+        for (Relic relic : Relic.values()) {
+            var item = ITEMS.registerItem(relic.id(), props -> new RelicItem(relic, props),
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+            var schematic = ITEMS.registerItem(relic.schematicId(), SchematicItem::new,
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant());
+            RELICS.put(relic, item);
+            SCHEMATICS.put(relic, schematic);
+            relic.bind(item, schematic);
+        }
+        for (int i = 1; i <= 9; i++) {
+            JOURNALS.add(journal("journal_" + i));
+        }
+        FINAL_JOURNAL = journal("final_journal");
+        for (Relic relic : Relic.values()) {
+            var door = ModBlocks.VAULT_DOORS.get(relic);
+            ITEMS.registerItem("vault_door_" + relic.chapter(), props -> new VaultDoorItem(door.get(), props),
+                    () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        }
+        for (String id : List.of("waygate_core", "breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
+                "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
+                "eternal_boots", "eternal_blade", "meridian_engine")) {
+            NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
+        }
+    }
+
+    private ModItems() {}
+
+    private static DeferredItem<JournalItem> journal(String id) {
+        return ITEMS.registerItem(id, props -> new JournalItem(id, props),
+                () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant());
+    }
+
+    private static DeferredItem<LoreItem> lore(String id, Rarity rarity, int stack) {
+        return ITEMS.registerItem(id, LoreItem::new, () -> new Item.Properties().stacksTo(stack).rarity(rarity).fireResistant());
+    }
+
+    private static DeferredItem<BlockItem> blockItem(String id, Supplier<? extends Block> block, Rarity rarity) {
+        return ITEMS.registerItem(id, props -> new BlockItem(block.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(rarity).fireResistant());
+    }
+}

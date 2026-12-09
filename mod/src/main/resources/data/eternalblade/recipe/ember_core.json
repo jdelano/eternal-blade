@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "eternalblade:schematic_ember_core",
+    "minecraft:magma_cream",
+    "minecraft:magma_cream",
+    "minecraft:quartz",
+    "minecraft:quartz",
+    "#c:ingots/steel",
+    "#c:ingots/steel",
+    "minecraft:lava_bucket",
+    "mekanism:advanced_control_circuit"
+  ],
+  "result": {
+    "id": "eternalblade:ember_core"
+  }
+}

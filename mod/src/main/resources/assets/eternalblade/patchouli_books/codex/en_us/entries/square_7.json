@@ -1,0 +1,15 @@
+{
+  "name": "The seventh square",
+  "icon": "minecraft:sculk",
+  "category": "eternalblade:codex",
+  "sortnum": 7,
+  "advancement": "eternalblade:codex/square_7",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sculk",
+      "title": "Bottom left",
+      "text": "The bottom left square of the Blend is $(l)Sculk$().$(br2)Spread by a sculk catalyst whenever something dies near it."
+    }
+  ]
+}

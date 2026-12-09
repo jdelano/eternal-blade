@@ -1,0 +1,316 @@
+# Writes the companion mod's lang, data and model files into mod/src/main/resources.
+import json, os, sys, shutil
+sys.path.insert(0, os.path.dirname(__file__))
+from text import *
+
+ROOT = sys.argv[1]  # mod/src/main/resources
+NS = "eternalblade"
+
+def write(path, obj):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+# Start from a clean slate for the generated folders, but keep mixins and anything else hand-written.
+for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
+          "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
+          "data/storms", "data/c"]:
+    shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+lang = {"itemGroup.eternalblade": "The Eternal Blade",
+        "curios.identifier.relic": "Relic",
+        "curios.modifiers.relic": "When worn as a Relic:"}
+
+def chapter_line(n):
+    return f"Chapter {ROMAN[n-1]}: {CHAPTERS[n-1]}"
+
+# --- Relics and Schematics
+for n, rid, sid, name, perks in RELICS:
+    lang[f"item.{NS}.{rid}"] = name
+    for i, p in enumerate(perks, 1):
+        lang[f"item.{NS}.{rid}.perk.{i}"] = p
+    lang[f"item.{NS}.{sid}"] = f"Meridian Schematic: {name}"
+    lang[f"item.{NS}.{sid}.lore.1"] = f"The plans for the {name}."
+    lang[f"item.{NS}.{sid}.lore.2"] = "Comes back after crafting."
+    lang[f"item.{NS}.{sid}.lore.3"] = chapter_line(n)
+
+# --- Journals
+for i in range(1, 10):
+    jid = f"journal_{i}"
+    lang[f"item.{NS}.{jid}"] = f"Journal of {ENGINEERS[i-1]}"
+    lang[f"item.{NS}.{jid}.lore.1"] = chapter_line(i)
+    lang[f"item.{NS}.{jid}.lore.2"] = "Use it to read it."
+lang[f"item.{NS}.final_journal"] = "Ada Vane's Last Page"
+lang[f"item.{NS}.final_journal.lore.1"] = "Use it to read it."
+for jid, pages in JOURNALS.items():
+    for i, page in enumerate(pages, 1):
+        lang[f"journal.{NS}.{jid}.{i}"] = page
+
+# --- Materials, blocks and the pieces still to come
+lang.update({
+    f"item.{NS}.eternium_blend": "Eternium Blend",
+    f"item.{NS}.eternium_blend.lore.1": "One component from every chapter.",
+    f"item.{NS}.eternium_blend.lore.2": "The Eternal Forge turns it into Eternium.",
+    f"item.{NS}.eternium_ingot": "Eternium Ingot",
+    f"item.{NS}.eternium_ingot.lore.1": "The only alloy Entropy can't unmake.",
+    f"item.{NS}.fold_coordinates": "Fold Coordinates",
+    f"item.{NS}.fold_coordinates.lore.1": "Where the Fold is, read through the Breach.",
+    f"item.{NS}.fold_coordinates.lore.2": "The Fold Gate needs it.",
+    f"item.{NS}.entropys_core": "Entropy's Core",
+    f"item.{NS}.entropys_core.lore.1": "A piece of Entropy, broken off.",
+    f"block.{NS}.meridian_stone": "Meridian Stone",
+    f"block.{NS}.meridian_bricks": "Meridian Bricks",
+    f"block.{NS}.eternium_block": "Block of Eternium",
+    f"block.{NS}.eternium_block.lore.1": "The key to Ada Vane's stasis cell.",
+    f"block.{NS}.compressed_eternium_block": "Compressed Eternium Block",
+    f"block.{NS}.nether_star_block": "Block of Nether Star",
+    f"block.{NS}.compressed_nether_star_block": "Compressed Nether Star Block",
+})
+for n, rid, sid, name, perks in RELICS:
+    lang[f"block.{NS}.vault_door_{n}"] = "Meridian Vault Door"
+    lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
+    lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
+LATER = {
+    "waygate_core": "Waygate Core", "breach_stabilizer": "Breach Stabilizer", "uplink": "Uplink",
+    "eternal_forge": "Eternal Forge", "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
+    "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
+    "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
+    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
+}
+for iid, name in LATER.items():
+    lang[f"item.{NS}.{iid}"] = name
+    lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
+    lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
+lang.update({
+    "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s.",
+    "message.eternalblade.locket_saved": "The Last Breath Locket holds. It needs 10 minutes to recover.",
+    "message.eternalblade.anchor_rescue": "The Stormeye Anchor pulls you back from the void.",
+    "advancements.eternalblade.codex.root.title": "The Meridian Codex",
+    "advancements.eternalblade.codex.root.description": "Find the first Meridian journal",
+})
+for i in range(9):
+    lang[f"advancements.eternalblade.codex.square_{i+1}.title"] = f"The {ORDINALS[i].lower()} square"
+    lang[f"advancements.eternalblade.codex.square_{i+1}.description"] = f"Reveal the {SQUARE_NAMES[i]} square of the Eternium Blend"
+write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
+
+# --- Curios: a slot for each of the nine Relics
+write(f"data/{NS}/curios/slots/relic.json", {"size": 9, "order": 5, "icon": f"{NS}:slot/relic", "add_cosmetic": False, "render_toggle": False})
+write(f"data/{NS}/curios/entities/relic.json", {"entities": ["player"], "slots": ["relic"]})
+write("data/curios/tags/item/relic.json", {"values": [f"{NS}:{r[1]}" for r in RELICS]})
+
+# --- What each Relic protects against (see Relic.java)
+def opt(i): return {"id": i, "required": False}
+DAMAGE = {
+    "tidewalkers_astrolabe": ["minecraft:drown"],
+    "ember_core": ["#minecraft:is_fire"],
+    "skyward_gyroscope": ["#minecraft:is_fall", "minecraft:fly_into_wall"],
+    "leadheart_filter": ["minecraft:wither", opt("mekanism:radiation")],
+    "stormeye_anchor": ["minecraft:lightning_bolt", opt("storms:hail"), opt("storms:tornado"), opt("storms:flying_debris")],
+    "starbreath_regulator": ["minecraft:freeze", "minecraft:drown", opt("stellaris:oxygen_deprivation")],
+}
+EFFECTS = {
+    "tidewalkers_astrolabe": ["minecraft:mining_fatigue"],
+    "leadheart_filter": ["minecraft:poison", "minecraft:wither"],
+    "lumen_lens": ["minecraft:darkness", "minecraft:blindness"],
+}
+for n, rid, *_ in RELICS:
+    write(f"data/{NS}/tags/damage_type/relic_immune/{rid}.json", {"values": DAMAGE.get(rid, [])})
+    write(f"data/{NS}/tags/mob_effect/relic_blocks/{rid}.json", {"values": EFFECTS.get(rid, [])})
+
+# --- Recipes
+def cond(*mods): return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
+def shapeless(name, ingredients, result, mods=(), category="equipment"):
+    r = {"type": "minecraft:crafting_shapeless", "category": category, "ingredients": ingredients, "result": {"id": result}}
+    if mods: r = {"neoforge:conditions": cond(*mods), **r}
+    write(f"data/{NS}/recipe/{name}.json", r)
+def shaped(name, pattern, key, result, count=1, category="misc", mods=(), type_="minecraft:crafting_shaped"):
+    r = {"type": type_, "category": category, "key": key, "pattern": pattern, "result": {"id": result, "count": count}}
+    if count == 1: del r["result"]["count"]
+    if type_ != "minecraft:crafting_shaped": del r["category"]
+    if mods: r = {"neoforge:conditions": cond(*mods), **r}
+    write(f"data/{NS}/recipe/{name}.json", r)
+
+STEEL, LEAD = "#c:ingots/steel", "#c:ingots/lead"
+RELIC_RECIPES = {
+    "tidewalkers_astrolabe": (["minecraft:heart_of_the_sea", "minecraft:compass", "minecraft:clock", "minecraft:spyglass", STEEL,
+                               "ironvault:ferrite_ingot", "ironvault:ferrite_ingot", "ironvault:vault_circuit"], ("mekanism", "ironvault")),
+    "last_breath_locket": (["minecraft:golden_apple", "minecraft:glistering_melon_slice", "minecraft:emerald", "minecraft:emerald",
+                            "minecraft:gold_ingot", STEEL, STEEL, "mekanism:basic_control_circuit"], ("mekanism",)),
+    "ember_core": (["minecraft:magma_cream", "minecraft:magma_cream", "minecraft:quartz", "minecraft:quartz", STEEL, STEEL,
+                    "minecraft:lava_bucket", "mekanism:advanced_control_circuit"], ("mekanism",)),
+    "skyward_gyroscope": (["minecraft:elytra", "mekanism:jetpack", "minecraft:shulker_shell", "minecraft:shulker_shell",
+                           "minecraft:breeze_rod", "powah:steel_energized", "powah:steel_energized",
+                           "mekanism:elite_control_circuit"], ("mekanism", "powah")),
+    "leadheart_filter": (["mekanism:hazmat_mask", LEAD, LEAD, "mekanism:hdpe_sheet", "mekanism:hdpe_sheet", "minecraft:milk_bucket",
+                          "mekanism:alloy_reinforced", "mekanism:elite_control_circuit"], ("mekanism",)),
+    "stormeye_anchor": (["storms:storm_core", "storms:charged_ender_pearl", "storms:charged_ender_pearl", "storms:hailstone",
+                         "storms:hailstone", "storms:lightning_in_a_bottle", "storms:weather_radar",
+                         "mekanism:ultimate_control_circuit"], ("mekanism", "storms")),
+    "lumen_lens": (["minecraft:tinted_glass", "minecraft:tinted_glass", "mekanism:ingot_refined_glowstone",
+                    "mekanism:ingot_refined_glowstone", "minecraft:golden_carrot", "minecraft:sculk_sensor",
+                    "undergarden:forgotten_ingot", "mekanism:ultimate_control_circuit"], ("mekanism", "undergarden")),
+    "starbreath_regulator": (["stellaris:space_suit_helmet", "mekanism:electrolytic_core", "minecraft:blue_ice", "minecraft:blue_ice",
+                              "minecraft:nether_star", "mekanism:pellet_plutonium", "mekanism:ultimate_control_circuit",
+                              "mekanism:ultimate_control_circuit"], ("mekanism", "stellaris")),
+    "dynamo_heart": (["mekanism:pellet_antimatter", "mekanism:teleportation_core", "mekanism:teleportation_core",
+                      "mekanism:energy_tablet", "mekanism:energy_tablet", "ironvault:dimensional_upgrade",
+                      "stellaris:desh_ingot", "stellaris:desh_ingot"], ("mekanism", "ironvault", "stellaris")),
+}
+for n, rid, sid, *_ in RELICS:
+    parts, mods = RELIC_RECIPES[rid]
+    assert len(parts) == 8, rid
+    shapeless(rid, [f"{NS}:{sid}"] + parts, f"{NS}:{rid}", mods)
+
+letters = "ABCDEFGHI"
+shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
+       mods=("mekanism", "storms", "stellaris"), type_=f"{NS}:secret_shaped")
+def storage(small, big, prefix):
+    shaped(f"{prefix}_from_{small.split(':')[1]}", ["###", "###", "###"], {"#": small}, big, category="building")
+    shapeless(f"{small.split(':')[1]}_from_{prefix}", [big], small, category="misc")
+storage(f"{NS}:eternium_ingot", f"{NS}:eternium_block", "eternium_block")
+storage(f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", "compressed_eternium_block")
+storage("minecraft:nether_star", f"{NS}:nether_star_block", "nether_star_block")
+storage(f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block", "compressed_nether_star_block")
+
+# --- Loot: the first journal, and the Schematics that already have a home in an existing structure
+def table(t): return {"condition": "neoforge:loot_table_id", "loot_table_id": t}
+def chance(c): return {"condition": "minecraft:random_chance", "chance": c}
+MODIFIERS = {
+    # Brushing: the journal or Schematic takes the place of what the sand or gravel held.
+    "journal_1_trail_ruins_rare": (f"{NS}:journal_1", True, [table("minecraft:archaeology/trail_ruins_rare"), chance(0.25)]),
+    "journal_1_trail_ruins_common": (f"{NS}:journal_1", True, [table("minecraft:archaeology/trail_ruins_common"), chance(0.04)]),
+    "journal_1_desert_well": (f"{NS}:journal_1", True, [table("minecraft:archaeology/desert_well"), chance(0.2)]),
+    "schematic_astrolabe": (f"{NS}:schematic_astrolabe", True, [table("minecraft:archaeology/ocean_ruin_warm"), chance(0.25)]),
+    # Chests: Lootr gives each player their own copy, so everyone can find one.
+    "schematic_locket": (f"{NS}:schematic_locket", False, [table("minecraft:chests/pillager_outpost")]),
+    "schematic_ember_core": (f"{NS}:schematic_ember_core", False, [table("minecraft:chests/ruined_portal"),
+                             {"condition": "minecraft:location_check", "predicate": {"dimension": "minecraft:the_nether"}}, chance(0.5)]),
+    "schematic_gyroscope": (f"{NS}:schematic_gyroscope", False, [table("minecraft:chests/end_city_treasure"), chance(0.25)]),
+    # Until the Meridian bunker exists: the deepest stage of a Dungeon Crawl dungeon.
+    "schematic_leadheart": (f"{NS}:schematic_leadheart", False, [table("dungeoncrawl:chests/stage_5"), chance(0.5)]),
+    "schematic_lumen_lens": (f"{NS}:schematic_lumen_lens", False, [table("undergarden:chests/catacombs"), chance(0.5)]),
+    # Until the Meridian lander exists: Stellaris's lunar outposts.
+    "schematic_starbreath": (f"{NS}:schematic_starbreath", False, [table("stellaris:chests/lunar_outpost"), chance(0.5)]),
+}
+for name, (item, replace, conds) in MODIFIERS.items():
+    m = {"type": f"{NS}:add_item", "conditions": conds, "item": {"id": item}}
+    if replace: m["replace"] = True
+    write(f"data/{NS}/loot_modifiers/{name}.json", m)
+# NeoForge 26.1 loads every file in loot_modifiers/ itself; there's no global_loot_modifiers.json list any more.
+
+# --- Block tags
+VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
+METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL})
+write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
+write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
+for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
+    write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
+write(f"data/{NS}/tags/block/vault_doors.json", {"values": [f"{NS}:vault_door_{i}" for i in range(1, 10)]})
+for t in ["tornado_proof", "quake_proof"]:
+    write(f"data/storms/tags/block/{t}.json", {"values": VAULT})
+write("data/c/tags/block/storage_blocks.json", {"values": METAL})
+write("data/c/tags/item/storage_blocks.json", {"values": METAL})
+write("data/c/tags/item/ingots.json", {"values": [f"{NS}:eternium_ingot"]})
+write("data/c/tags/item/ingots/eternium.json", {"values": [f"{NS}:eternium_ingot"]})
+write(f"data/{NS}/tags/item/relics.json", {"values": [f"{NS}:{r[1]}" for r in RELICS]})
+write(f"data/{NS}/tags/item/schematics.json", {"values": [f"{NS}:{r[2]}" for r in RELICS]})
+write(f"data/{NS}/tags/item/journals.json", {"values": [f"{NS}:journal_{i}" for i in range(1, 10)] + [f"{NS}:final_journal"]})
+# Structures the quests point at.
+write(f"data/{NS}/tags/worldgen/structure/dragon_roosts.json",
+      {"values": [opt(f"iceandfire:{k}_dragon_roost") for k in ("fire", "ice", "lightning")]})
+
+# --- Codex: one hidden advancement per square, and the Patchouli book they unlock
+def adv(path, parent, item, criteria_item, hidden, title_key, desc_key, background=None):
+    display = {"icon": {"id": item}, "title": {"translate": title_key}, "description": {"translate": desc_key},
+               "frame": "task", "show_toast": False, "announce_to_chat": False, "hidden": hidden}
+    if background: display["background"] = background
+    a = {"criteria": {"has_item": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": criteria_item}]}}},
+         "display": display, "requirements": [["has_item"]]}
+    if parent: a = {"parent": parent, **a}
+    write(f"data/{NS}/advancement/{path}.json", a)
+adv("codex/root", None, f"{NS}:journal_1", f"{NS}:journal_1", False, "advancements.eternalblade.codex.root.title",
+    "advancements.eternalblade.codex.root.description", "minecraft:gui/advancements/backgrounds/stone")
+prev = f"{NS}:codex/root"
+for i in range(1, 10):
+    key = f"{NS}:journal_{i+1}" if i < 9 else f"{NS}:fold_coordinates"
+    adv(f"codex/square_{i}", prev, BLEND[i-1][0] if i not in (5, 6, 8, 9) else f"{NS}:eternium_blend", key, True,
+        f"advancements.eternalblade.codex.square_{i}.title", f"advancements.eternalblade.codex.square_{i}.description")
+    prev = f"{NS}:codex/square_{i}"
+
+write(f"data/{NS}/patchouli_books/codex/book.json", {
+    "name": "The Meridian Codex",
+    "landing_text": "The Meridian left nine pages of this book in nine vaults. Each one reveals a square of the recipe for $(l)Eternium$(), the only alloy Entropy can't unmake.$(br2)The recipe is shown nowhere else.",
+    "subtitle": "Eternium, one square at a time",
+    "i18n": False,
+    "use_resource_pack": True,
+    "show_progress": True,
+    "model": "patchouli:book_purple",
+    "book_texture": "patchouli:textures/gui/book_purple.png",
+    "creative_tab": f"{NS}:main",
+    "version": 1,
+})
+book = f"assets/{NS}/patchouli_books/codex/en_us"
+write(f"{book}/categories/codex.json", {"name": "The Eternium Blend", "icon": f"{NS}:eternium_blend", "sortnum": 0,
+                                        "description": "Each vault reveals one square of the Blend. Fill in all nine and the Eternal Forge can make Eternium."})
+write(f"{book}/entries/intro.json", {"name": "Reading the Codex", "icon": f"{NS}:journal_1", "category": f"{NS}:codex", "sortnum": 0,
+    "pages": [{"type": "patchouli:text", "text": "The Eternium Blend is a 3 by 3 crafting recipe, one component from every chapter, and its squares read like a page: top left to bottom right.$(br2)Each Meridian vault holds the next engineer's journal. Take it, and the Codex reveals one more square."},
+              {"type": "patchouli:text", "text": "Every component is something a chapter teaches you to produce, so once you know the pattern the Blend can be automated.$(br2)The Eternal Forge turns one Blend and one Netherite Ingot into one Eternium Ingot."}]})
+def square_pages(item, title, text):
+    # Patchouli drops the whole book if one page names an item that doesn't exist, so a page showing a modded item
+    # only builds when that mod is loaded; without it, the same text shows on a plain page.
+    mod = item.split(":")[0]
+    if mod == "minecraft":
+        return [{"type": "patchouli:spotlight", "item": item, "title": title, "text": text}]
+    return [{"type": "patchouli:spotlight", "item": item, "title": title, "text": text, "flag": f"mod:{mod}"},
+            {"type": "patchouli:text", "title": title, "text": text, "flag": f"!mod:{mod}"}]
+
+for i in range(9):
+    item, name, where = BLEND[i]
+    write(f"{book}/entries/square_{i+1}.json", {
+        "name": f"The {ORDINALS[i].lower()} square", "icon": item, "category": f"{NS}:codex", "sortnum": i + 1,
+        "advancement": f"{NS}:codex/square_{i+1}",
+        "pages": square_pages(item, SQUARE_NAMES[i].capitalize(),
+                              f"The {SQUARE_NAMES[i]} square of the Blend is $(l){name}$().$(br2){where}")})
+rows = []
+for r in range(3):
+    rows.append(", ".join(BLEND[r*3+c][1] for c in range(3)))
+write(f"{book}/entries/blend.json", {
+    "name": "The whole Blend", "icon": f"{NS}:eternium_blend", "category": f"{NS}:codex", "sortnum": 10,
+    "advancement": f"{NS}:codex/square_9",
+    "pages": [{"type": "patchouli:text", "title": "Eternium Blend",
+               "text": "Top row: " + rows[0] + ".$(br2)Middle row: " + rows[1] + ".$(br2)Bottom row: " + rows[2] + "."},
+              {"type": "patchouli:spotlight", "item": f"{NS}:eternium_blend", "text": "Every square filled. The Eternal Forge does the rest."}]})
+
+# --- Models and item definitions
+def item_def(iid, model):
+    write(f"assets/{NS}/items/{iid}.json", {"model": {"type": "minecraft:model", "model": model}})
+def flat_item(iid, texture=None):
+    write(f"assets/{NS}/models/item/{iid}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{texture or iid}"}})
+    item_def(iid, f"{NS}:item/{iid}")
+for n, rid, sid, *_ in RELICS:
+    flat_item(rid); flat_item(sid)
+for i in range(1, 10):
+    flat_item(f"journal_{i}", "journal" if i < 9 else "journal_ada")
+flat_item("final_journal", "journal_ada")
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "entropys_core"] + list(LATER):
+    flat_item(iid)
+for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
+    write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
+    write(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{b}"}})
+    item_def(b, f"{NS}:block/{b}")
+# Vault doors: one set of door models, shared by all nine.
+for part in ["bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open", "top_left", "top_left_open", "top_right", "top_right_open"]:
+    write(f"assets/{NS}/models/block/vault_door_{part}.json", {"parent": f"minecraft:block/door_{part}",
+          "textures": {"bottom": f"{NS}:block/vault_door_bottom", "top": f"{NS}:block/vault_door_top"}})
+vanilla = json.load(open(os.path.join(os.path.dirname(__file__), "iron_door_blockstate.json")))
+for k, v in vanilla["variants"].items():
+    v["model"] = v["model"].replace("minecraft:block/iron_door_", f"{NS}:block/vault_door_")
+write(f"assets/{NS}/models/item/vault_door.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/vault_door"}})
+for i in range(1, 10):
+    write(f"assets/{NS}/blockstates/vault_door_{i}.json", vanilla)
+    item_def(f"vault_door_{i}", f"{NS}:item/vault_door")
+print("lang entries:", len(lang))

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "eternalblade:schematic_leadheart",
+    "mekanism:hazmat_mask",
+    "#c:ingots/lead",
+    "#c:ingots/lead",
+    "mekanism:hdpe_sheet",
+    "mekanism:hdpe_sheet",
+    "minecraft:milk_bucket",
+    "mekanism:alloy_reinforced",
+    "mekanism:elite_control_circuit"
+  ],
+  "result": {
+    "id": "eternalblade:leadheart_filter"
+  }
+}

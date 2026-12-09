@@ -1,0 +1,17 @@
+{
+  "type": "eternalblade:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:archaeology/trail_ruins_rare"
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.25
+    }
+  ],
+  "item": {
+    "id": "eternalblade:journal_1"
+  },
+  "replace": true
+}

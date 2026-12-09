@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "powah"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "eternalblade:schematic_gyroscope",
+    "minecraft:elytra",
+    "mekanism:jetpack",
+    "minecraft:shulker_shell",
+    "minecraft:shulker_shell",
+    "minecraft:breeze_rod",
+    "powah:steel_energized",
+    "powah:steel_energized",
+    "mekanism:elite_control_circuit"
+  ],
+  "result": {
+    "id": "eternalblade:skyward_gyroscope"
+  }
+}

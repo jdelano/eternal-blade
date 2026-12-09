@@ -1,0 +1,16 @@
+{
+  "name": "Reading the Codex",
+  "icon": "eternalblade:journal_1",
+  "category": "eternalblade:codex",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Eternium Blend is a 3 by 3 crafting recipe, one component from every chapter, and its squares read like a page: top left to bottom right.$(br2)Each Meridian vault holds the next engineer's journal. Take it, and the Codex reveals one more square."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Every component is something a chapter teaches you to produce, so once you know the pattern the Blend can be automated.$(br2)The Eternal Forge turns one Blend and one Netherite Ingot into one Eternium Ingot."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "The first square",
+  "icon": "minecraft:prismarine_crystals",
+  "category": "eternalblade:codex",
+  "sortnum": 1,
+  "advancement": "eternalblade:codex/square_1",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:prismarine_crystals",
+      "title": "Top left",
+      "text": "The top left square of the Blend is $(l)Prismarine Crystals$().$(br2)Guardians drop them. A guardian farm at the monument keeps them coming."
+    }
+  ]
+}

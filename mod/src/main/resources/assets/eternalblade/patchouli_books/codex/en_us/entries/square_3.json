@@ -1,0 +1,15 @@
+{
+  "name": "The third square",
+  "icon": "minecraft:blaze_powder",
+  "category": "eternalblade:codex",
+  "sortnum": 3,
+  "advancement": "eternalblade:codex/square_3",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:blaze_powder",
+      "title": "Top right",
+      "text": "The top right square of the Blend is $(l)Blaze Powder$().$(br2)From blaze rods. A blaze farm at the fortress, or a Blaze model, keeps it coming."
+    }
+  ]
+}

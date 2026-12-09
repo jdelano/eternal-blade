@@ -1,0 +1,189 @@
+# Placeholder 16x16 textures for the companion mod: simple shapes, to be replaced by real art later.
+import os, sys, math, random
+from PIL import Image, ImageDraw
+ROOT = os.path.join(sys.argv[1], "assets/eternalblade/textures")
+random.seed(7)
+
+def save(img, path):
+    full = os.path.join(ROOT, path + ".png")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    img.save(full)
+
+def new(): return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+def shade(c, f): return tuple(max(0, min(255, int(v * f))) for v in c[:3]) + (255,)
+def outline(img, color=(20, 16, 30, 255)):
+    px = img.load(); out = img.copy(); o = out.load()
+    for x in range(16):
+        for y in range(16):
+            if px[x, y][3] == 0 and any(0 <= x+dx < 16 and 0 <= y+dy < 16 and px[x+dx, y+dy][3] > 0
+                                         for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))):
+                o[x, y] = color
+    return out
+def disc(d, cx, cy, r, c, light=True):
+    for y in range(16):
+        for x in range(16):
+            dist = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+            if dist <= r:
+                f = 1.0
+                if light: f = 1.25 - 0.5 * ((x - cx + r) + (y - cy + r)) / (4 * r)
+                d.point((x, y), shade(c, f))
+def ring(d, cx, cy, r, w, c):
+    for y in range(16):
+        for x in range(16):
+            dist = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
+            if r - w <= dist <= r: d.point((x, y), shade(c, 1.15 if x + y < cx + cy else 0.8))
+
+BRASS, GOLD, SILVER, LEAD, STEEL = (196, 150, 70), (240, 200, 60), (200, 205, 215), (110, 115, 130), (150, 155, 165)
+CYAN, TEAL, BLUE, NAVY, PURPLE = (70, 220, 230), (40, 170, 160), (70, 120, 230), (30, 40, 90), (150, 80, 220)
+RED, ORANGE, WHITE, GREEN, BLACK = (220, 50, 50), (255, 140, 30), (240, 240, 250), (90, 200, 90), (25, 20, 30)
+COLORS = {}
+
+def relic(name, color, draw_fn):
+    img = new(); d = ImageDraw.Draw(img); draw_fn(d); save(outline(img), "item/" + name); COLORS[name] = color
+
+relic("tidewalkers_astrolabe", BLUE, lambda d: (ring(d, 8, 8, 7, 2, BRASS), disc(d, 8, 8, 4.5, BLUE),
+      d.line([(5, 11), (11, 5)], fill=shade(GOLD, 1.2)), d.point((8, 8), WHITE + (255,))))
+def locket(d):
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 7.5) / 5.5, (9 - y) / 5.5
+            if (u*u + v*v - 1) ** 3 - u*u * v**3 <= 0: d.point((x, y), shade(GOLD, 1.2 - 0.04 * (x + y)))
+    d.line([(4, 1), (7, 4)], fill=shade(GOLD, 0.8)); d.line([(11, 1), (8, 4)], fill=shade(GOLD, 0.8))
+    d.point((7, 9), shade(RED, 1.0)); d.point((8, 9), shade(RED, 1.0)); d.point((7, 10), shade(RED, 0.8)); d.point((8, 10), shade(RED, 0.8))
+relic("last_breath_locket", GOLD, locket)
+relic("ember_core", ORANGE, lambda d: (disc(d, 8, 8, 6.5, (60, 40, 40)), disc(d, 8, 8, 5, ORANGE),
+      disc(d, 7.2, 7.2, 2.5, (255, 230, 120), False), d.line([(1, 8), (15, 8)], fill=shade(STEEL, 0.6)),
+      d.line([(8, 1), (8, 15)], fill=shade(STEEL, 0.6))))
+def gyro(d):
+    ring(d, 8, 8, 7.5, 1.3, SILVER)
+    d.ellipse([3, 6, 12, 9], outline=shade(SILVER, 1.1)); d.ellipse([6, 2, 9, 13], outline=shade(SILVER, 0.9))
+    disc(d, 8, 8, 2.2, CYAN, False)
+relic("skyward_gyroscope", CYAN, gyro)
+def leadheart(d):
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 7.5) / 6, (7.5 - y) / 6
+            if (u*u + v*v - 1) ** 3 - u*u * v**3 <= 0: d.point((x, y), shade(LEAD, 1.2 - 0.04 * (x + y)))
+    for x in range(4, 12, 2): d.line([(x, 6), (x, 11)], fill=shade(GREEN, 1.0))
+relic("leadheart_filter", GREEN, leadheart)
+def anchor(d):
+    d.line([(8, 2), (8, 13)], fill=shade(NAVY, 1.6), width=2); d.line([(5, 5), (11, 5)], fill=shade(NAVY, 1.6), width=1)
+    d.arc([2, 6, 14, 15], 20, 160, fill=shade(NAVY, 1.4), width=2); ring(d, 8.5, 2.5, 2.2, 1, SILVER)
+    d.point((8, 9), WHITE + (255,)); d.point((9, 9), CYAN + (255,))
+relic("stormeye_anchor", NAVY, anchor)
+relic("lumen_lens", TEAL, lambda d: (ring(d, 7, 7, 6.5, 1.5, BRASS), disc(d, 7, 7, 5, (120, 240, 220)),
+      disc(d, 5.5, 5.5, 1.5, WHITE, False), d.line([(11, 11), (14, 14)], fill=shade(BRASS, 0.8), width=2)))
+def mask(d):
+    d.ellipse([2, 3, 13, 13], fill=shade(WHITE, 0.9)); d.rectangle([4, 6, 11, 9], fill=shade(BLUE, 1.0))
+    d.ellipse([5, 11, 10, 15], fill=shade(STEEL, 1.0)); d.point((12, 2), (255, 255, 160, 255)); d.point((13, 3), (255, 255, 160, 255))
+relic("starbreath_regulator", WHITE, mask)
+def dynamo(d):
+    for y in range(16):
+        for x in range(16):
+            u, v = (x - 7.5) / 6, (7.5 - y) / 6
+            if (u*u + v*v - 1) ** 3 - u*u * v**3 <= 0: d.point((x, y), shade(RED, 1.3 - 0.05 * (x + y)))
+    d.line([(9, 4), (6, 9), (10, 9), (7, 14)], fill=CYAN + (255,), width=1)
+relic("dynamo_heart", RED, dynamo)
+
+SCHEM = {"tidewalkers_astrolabe": "schematic_astrolabe", "last_breath_locket": "schematic_locket", "ember_core": "schematic_ember_core",
+         "skyward_gyroscope": "schematic_gyroscope", "leadheart_filter": "schematic_leadheart", "stormeye_anchor": "schematic_stormeye",
+         "lumen_lens": "schematic_lumen_lens", "starbreath_regulator": "schematic_starbreath", "dynamo_heart": "schematic_dynamo_heart"}
+for rid, sid in SCHEM.items():
+    img = new(); d = ImageDraw.Draw(img)
+    d.rectangle([1, 2, 14, 13], fill=(40, 80, 160, 255))
+    for x in range(2, 14, 3): d.line([(x, 3), (x, 12)], fill=(70, 115, 195, 255))
+    for y in range(4, 13, 3): d.line([(2, y), (13, y)], fill=(70, 115, 195, 255))
+    relic_img = Image.open(os.path.join(ROOT, "item", rid + ".png")).resize((10, 10), Image.NEAREST)
+    img.alpha_composite(relic_img, (3, 3))
+    d.line([(1, 14), (14, 14)], fill=(220, 210, 180, 255)); d.line([(15, 2), (15, 13)], fill=(220, 210, 180, 255))
+    save(outline(img), "item/" + sid)
+
+def book(name, cover, gilt):
+    img = new(); d = ImageDraw.Draw(img)
+    d.rectangle([3, 1, 13, 14], fill=shade(cover, 1.0)); d.rectangle([3, 1, 4, 14], fill=shade(cover, 0.7))
+    d.rectangle([12, 2, 13, 13], fill=(235, 225, 200, 255)); d.rectangle([6, 4, 10, 7], outline=shade(gilt, 1.0))
+    d.point((8, 10), shade(gilt, 1.1)); save(outline(img), "item/" + name)
+book("journal", (120, 75, 40), GOLD)
+book("journal_ada", (40, 50, 120), CYAN)
+
+def ingot(name, c):
+    img = new(); d = ImageDraw.Draw(img)
+    d.polygon([(2, 11), (5, 6), (14, 6), (11, 11)], fill=shade(c, 1.0)); d.polygon([(2, 11), (11, 11), (11, 13), (2, 13)], fill=shade(c, 0.7))
+    d.polygon([(11, 11), (14, 6), (14, 8), (11, 13)], fill=shade(c, 0.55)); d.line([(6, 7), (12, 7)], fill=shade(c, 1.4))
+    save(outline(img), "item/" + name)
+ingot("eternium_ingot", (90, 190, 220))
+img = new(); d = ImageDraw.Draw(img)
+for i in range(60):
+    x, y = random.randint(2, 13), random.randint(6, 14)
+    if abs(x - 7.5) < (y - 4) * 0.9: d.point((x, y), random.choice([CYAN, PURPLE, (255, 200, 80), WHITE]) + (255,))
+save(outline(img), "item/eternium_blend")
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([2, 3, 13, 12], fill=(30, 25, 45, 255)); d.rectangle([3, 4, 6, 6], fill=GOLD + (255,))
+for x in range(4, 13, 2): d.line([(x, 8), (x, 11)], fill=PURPLE + (255,))
+save(outline(img), "item/fold_coordinates")
+img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6.5, (40, 20, 50)); disc(d, 8, 8, 3, (200, 30, 60), False)
+d.point((6, 6), WHITE + (255,)); save(outline(img), "item/entropys_core")
+
+# Pieces still to come: a recognizable shape each, in Eternium colours.
+E = (90, 190, 220)
+def later(name, fn):
+    img = new(); d = ImageDraw.Draw(img); fn(d); save(outline(img), "item/" + name)
+later("eternal_crown", lambda d: d.polygon([(2, 12), (2, 5), (5, 8), (8, 3), (11, 8), (14, 5), (14, 12)], fill=shade(E, 1.0)))
+later("eternal_chestplate", lambda d: d.polygon([(2, 3), (6, 2), (10, 2), (14, 3), (13, 7), (12, 7), (12, 14), (4, 14), (4, 7), (3, 7)], fill=shade(E, 1.0)))
+later("eternal_leggings", lambda d: d.polygon([(3, 2), (13, 2), (13, 14), (10, 14), (8, 6), (6, 14), (3, 14)], fill=shade(E, 1.0)))
+later("eternal_boots", lambda d: (d.rectangle([2, 7, 6, 13], fill=shade(E, 1.0)), d.rectangle([9, 7, 13, 13], fill=shade(E, 0.85))))
+later("eternal_blade", lambda d: (d.line([(3, 13), (13, 3)], fill=shade(E, 1.2), width=2), d.line([(2, 10), (6, 14)], fill=GOLD + (255,), width=1),
+                                  d.line([(1, 15), (3, 13)], fill=(80, 50, 30, 255))))
+def machine(name, c, mark):
+    def f(d):
+        d.rectangle([1, 1, 14, 14], fill=shade(c, 0.8)); d.rectangle([3, 3, 12, 12], fill=shade(c, 1.1)); mark(d)
+    later(name, f)
+machine("eternal_forge", (70, 60, 80), lambda d: [d.rectangle([4 + 3*i, 4 + 3*j, 5 + 3*i, 5 + 3*j], fill=CYAN + (255,)) for i in range(3) for j in range(3)])
+machine("uplink", (60, 70, 90), lambda d: (d.line([(8, 12), (8, 4)], fill=WHITE + (255,)), d.arc([4, 2, 12, 8], 200, 340, fill=CYAN + (255,))))
+machine("eternium_generator", (60, 60, 70), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=CYAN + (255,)))
+machine("meridian_engine", (50, 40, 60), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=(200, 30, 60, 255)))
+machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6, 9), (10, 12)], fill=PURPLE + (255,)))
+machine("waygate_core", (80, 75, 70), lambda d: d.ellipse([5, 4, 10, 11], outline=PURPLE + (255,)))
+machine("eternium_frame", E, lambda d: d.rectangle([5, 5, 10, 10], outline=shade(E, 0.6)))
+machine("fold_gate_controller", E, lambda d: d.rectangle([5, 5, 10, 10], fill=PURPLE + (255,)))
+
+# Blocks
+def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):
+    img = Image.new("RGBA", (16, 16)); px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = shade(base, 1 + random.uniform(-var, var))
+    d = ImageDraw.Draw(img)
+    if bricks:
+        for y in (0, 4, 8, 12): d.line([(0, y), (15, y)], fill=shade(base, 0.6))
+        for i, y in enumerate((0, 4, 8, 12)):
+            for x in ((0, 8) if i % 2 == 0 else (4, 12)): d.line([(x, y), (x, y + 3)], fill=shade(base, 0.6))
+    if veins:
+        for _ in range(3):
+            x, y = random.randint(0, 15), random.randint(0, 15)
+            for _ in range(6):
+                d.point((x % 16, y % 16), veins + (255,)); x += random.choice((-1, 0, 1)); y += 1
+    if border: d.rectangle([0, 0, 15, 15], outline=border + (255,)); d.rectangle([1, 1, 14, 14], outline=shade(border, 0.7))
+    if sparkle:
+        for _ in range(6): d.point((random.randint(2, 13), random.randint(2, 13)), sparkle + (255,))
+    save(img, "block/" + name)
+noise_block("meridian_stone", (55, 58, 72), 0.08, veins=(60, 160, 170))
+noise_block("meridian_bricks", (62, 64, 80), 0.07, bricks=True)
+noise_block("eternium_block", (80, 170, 200), 0.06, border=(150, 230, 245))
+noise_block("compressed_eternium_block", (55, 120, 150), 0.08, border=(170, 110, 230))
+noise_block("nether_star_block", (225, 230, 210), 0.04, border=(255, 250, 200), sparkle=(255, 255, 255))
+noise_block("compressed_nether_star_block", (200, 205, 190), 0.05, border=(170, 110, 230), sparkle=(255, 255, 255))
+for half in ("top", "bottom"):
+    img = Image.new("RGBA", (16, 16)); d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], fill=(45, 48, 62, 255)); d.rectangle([0, 0, 15, 15], outline=(80, 85, 105, 255))
+    d.line([(7, 0), (7, 15)], fill=(70, 200, 210, 255)); d.line([(8, 0), (8, 15)], fill=(30, 110, 120, 255))
+    if half == "top": d.ellipse([4, 4, 11, 11], outline=(70, 200, 210, 255))
+    else: d.rectangle([3, 3, 12, 6], outline=(80, 85, 105, 255))
+    save(img, "block/vault_door_" + half)
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([4, 1, 11, 14], fill=(45, 48, 62, 255)); d.line([(7, 1), (7, 14)], fill=(70, 200, 210, 255)); d.ellipse([5, 3, 10, 8], outline=(70, 200, 210, 255))
+save(outline(img), "item/vault_door")
+# The Relic slot's empty icon: a faint gem outline.
+img = new(); d = ImageDraw.Draw(img); d.polygon([(8, 2), (13, 7), (8, 14), (3, 7)], outline=(255, 255, 255, 90)); d.line([(3, 7), (13, 7)], fill=(255, 255, 255, 60))
+save(img, "slot/relic")
+print("textures written")

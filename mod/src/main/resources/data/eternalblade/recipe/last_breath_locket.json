@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "eternalblade:schematic_locket",
+    "minecraft:golden_apple",
+    "minecraft:glistering_melon_slice",
+    "minecraft:emerald",
+    "minecraft:emerald",
+    "minecraft:gold_ingot",
+    "#c:ingots/steel",
+    "#c:ingots/steel",
+    "mekanism:basic_control_circuit"
+  ],
+  "result": {
+    "id": "eternalblade:last_breath_locket"
+  }
+}

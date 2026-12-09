@@ -1,0 +1,15 @@
+{
+  "name": "The fourth square",
+  "icon": "minecraft:shulker_shell",
+  "category": "eternalblade:codex",
+  "sortnum": 4,
+  "advancement": "eternalblade:codex/square_4",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:shulker_shell",
+      "title": "Middle left",
+      "text": "The middle left square of the Blend is $(l)Shulker Shell$().$(br2)Shulkers in the End cities. A shulker farm, or a Shulker model."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "The sixth square",
+  "icon": "storms:charged_ender_pearl",
+  "category": "eternalblade:codex",
+  "sortnum": 6,
+  "advancement": "eternalblade:codex/square_6",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "storms:charged_ender_pearl",
+      "title": "Middle right",
+      "text": "The middle right square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
+      "flag": "mod:storms"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Middle right",
+      "text": "The middle right square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
+      "flag": "!mod:storms"
+    }
+  ]
+}

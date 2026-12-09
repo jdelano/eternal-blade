@@ -1,10 +1,17 @@
 package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
+import dev.eternalblade.registry.ModBlocks;
+import dev.eternalblade.registry.ModItems;
+import dev.eternalblade.registry.ModLoot;
+import dev.eternalblade.registry.ModRecipes;
+import dev.eternalblade.registry.ModTabs;
+import dev.eternalblade.relic.RelicEvents;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 /**
@@ -16,7 +23,12 @@ public final class EternalBlade {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EternalBlade(IEventBus modBus, ModContainer container) {
-        LOGGER.info("The Eternal Blade is loading");
+        ModBlocks.BLOCKS.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModRecipes.SERIALIZERS.register(modBus);
+        ModLoot.MODIFIERS.register(modBus);
+        ModTabs.TABS.register(modBus);
+        RelicEvents.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {
