@@ -59,6 +59,9 @@ lang.update({
     f"item.{NS}.fold_coordinates": "Fold Coordinates",
     f"item.{NS}.fold_coordinates.lore.1": "Where the Fold is, read through the Breach.",
     f"item.{NS}.fold_coordinates.lore.2": "The Fold Gate needs it.",
+    f"item.{NS}.coin": "Meridian Mark",
+    f"item.{NS}.coin.lore.1": "The Meridian paid their crews in these.",
+    f"item.{NS}.coin.lore.2": "Spend them at the Exchange, the last chapter of your quest book.",
     f"item.{NS}.entropys_core": "Entropy's Core",
     f"item.{NS}.entropys_core.lore.1": "A piece of Entropy, broken off.",
     f"block.{NS}.meridian_stone": "Meridian Stone",
@@ -94,6 +97,18 @@ lang.update({
 for i in range(9):
     lang[f"advancements.eternalblade.codex.square_{i+1}.title"] = f"The {ORDINALS[i].lower()} square"
     lang[f"advancements.eternalblade.codex.square_{i+1}.description"] = f"Reveal the {SQUARE_NAMES[i]} square of the Eternium Blend"
+# --- Explorer maps the quest book hands out (through /loot, run at the player): each points to the nearest structure in
+# its tag. Vanilla has no map tag for desert temples or trail ruins, so these are the mod's own.
+MAPS = {"desert_pyramid": ("minecraft:desert_pyramid", "Desert Temple Map"), "trail_ruins": ("minecraft:trail_ruins", "Trail Ruins Map")}
+for key, (structure, name) in MAPS.items():
+    write(f"data/{NS}/tags/worldgen/structure/on_{key}_maps.json", {"values": [structure]})
+    write(f"data/{NS}/loot_table/maps/{key}.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:map", "functions": [
+            {"function": "minecraft:exploration_map", "destination": f"{NS}:on_{key}_maps", "decoration": "minecraft:red_x",
+             "zoom": 2, "search_radius": 100, "skip_existing_chunks": False},
+            {"function": "minecraft:set_name", "name": {"translate": f"filled_map.{NS}.{key}"}, "target": "item_name"}]}]}]})
+    lang[f"filled_map.{NS}.{key}"] = name
+
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
 
 # --- Curios: a slot for each of the nine Relics
@@ -183,6 +198,7 @@ MODIFIERS = {
     "journal_1_trail_ruins_rare": (f"{NS}:journal_1", True, [table("minecraft:archaeology/trail_ruins_rare"), chance(0.25)]),
     "journal_1_trail_ruins_common": (f"{NS}:journal_1", True, [table("minecraft:archaeology/trail_ruins_common"), chance(0.04)]),
     "journal_1_desert_well": (f"{NS}:journal_1", True, [table("minecraft:archaeology/desert_well"), chance(0.2)]),
+    "journal_1_desert_pyramid": (f"{NS}:journal_1", True, [table("minecraft:archaeology/desert_pyramid"), chance(0.3)]),
     "schematic_astrolabe": (f"{NS}:schematic_astrolabe", True, [table("minecraft:archaeology/ocean_ruin_warm"), chance(0.25)]),
     # Chests: Lootr gives each player their own copy, so everyone can find one.
     "schematic_locket": (f"{NS}:schematic_locket", False, [table("minecraft:chests/pillager_outpost")]),
@@ -200,6 +216,7 @@ for name, (item, replace, conds) in MODIFIERS.items():
     if replace: m["replace"] = True
     write(f"data/{NS}/loot_modifiers/{name}.json", m)
 # NeoForge 26.1 loads every file in loot_modifiers/ itself; there's no global_loot_modifiers.json list any more.
+
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
@@ -296,7 +313,7 @@ for n, rid, sid, *_ in RELICS:
 for i in range(1, 10):
     flat_item(f"journal_{i}", "journal" if i < 9 else "journal_ada")
 flat_item("final_journal", "journal_ada")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "entropys_core"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "entropys_core", "coin"] + list(LATER):
     flat_item(iid)
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})

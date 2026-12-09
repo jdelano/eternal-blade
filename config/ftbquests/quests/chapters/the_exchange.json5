@@ -1,0 +1,959 @@
+{
+	id: "125EA3F6D023C039",
+	group: "",
+	order_index: 11,
+	filename: "the_exchange",
+	icon: {
+		id: "eternalblade:coin",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "3CE0774CDA93B98E",
+			x: 0,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			icon: {
+				id: "eternalblade:coin",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3CB2B400ECC2D24E",
+					type: "checkmark"
+				}
+			]
+		},
+		{
+			id: "286925B74F2E0A1D",
+			x: 2,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:torch",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7696F5908A4134E9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "2A69F82443C74D38",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 32
+				}
+			]
+		},
+		{
+			id: "0390F14220B8FD44",
+			x: 3.5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:bread",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4406AB4F39DF82A6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "0CCB6F5536CF93C1",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 16
+				}
+			]
+		},
+		{
+			id: "3E22FC1C117B66BC",
+			x: 5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:iron_ingot",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7D7B074D022A8FDE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 8,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "36BAB06F3E20D58B",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 16
+				}
+			]
+		},
+		{
+			id: "4AD2FD66D0C6B787",
+			x: 6.5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:emerald",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "04E50828E58DB89D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "4B223D7606D18EED",
+					type: "item",
+					item: {
+						id: "minecraft:emerald",
+						count: 1
+					},
+					count: 16
+				}
+			]
+		},
+		{
+			id: "525E3B6F3D2DC441",
+			x: 8,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:ender_pearl",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "75A95211FC01D0B2",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 8,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "5501981E1B8128C9",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					},
+					count: 4
+				}
+			]
+		},
+		{
+			id: "1D9054B9D000C6FC",
+			x: 9.5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:name_tag",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6AC635D691F2836D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "74BF3BFAFD08C726",
+					type: "item",
+					item: {
+						id: "minecraft:name_tag",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "6B6EC75D2FAA5C18",
+			x: 11,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:saddle",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "29A925ECBA46055C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 6,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "66543A91C168B971",
+					type: "item",
+					item: {
+						id: "minecraft:saddle",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "50481500B488AE98",
+			x: 12.5,
+			y: -3,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:experience_bottle",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0375993379972624",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "340CA290761A801E",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 16
+				}
+			]
+		},
+		{
+			id: "44F179FFAE8F74C8",
+			x: 2,
+			y: -1.5,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "naturescompass:naturescompass",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "48626F5DEF2BEC6B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 15,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "710D22206F19C765",
+					type: "item",
+					item: {
+						id: "naturescompass:naturescompass",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "50DF1E56E59E7205",
+			x: 3.5,
+			y: -1.5,
+			dependencies: ["247A015CEC6A95D9"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "explorerscompass:explorerscompass",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "043E6524F42817E8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 30,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "4F4ACFD47F90327D",
+					type: "item",
+					item: {
+						id: "explorerscompass:explorerscompass",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "77DC0F9FF93CBB1F",
+			x: 5,
+			y: -1.5,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "waystones:warp_scroll",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "01B8F157242917F8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "3FC2D5E10DD166DD",
+					type: "item",
+					item: {
+						id: "waystones:warp_scroll",
+						count: 1
+					},
+					count: 3
+				}
+			]
+		},
+		{
+			id: "29813B6B44014245",
+			x: 6.5,
+			y: -1.5,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "waystones:warp_stone",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "00C5F8160FC20C0E",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 40,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "50B0426A3CA746AC",
+					type: "item",
+					item: {
+						id: "waystones:warp_stone",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "518FF90738BA1F2A",
+			x: 2,
+			y: 0,
+			optional: true,
+			can_repeat: true,
+			icon: {
+				id: "minecraft:raw_iron",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "202459C5F7B75AEA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 6,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "770D240F1D618C58",
+					type: "random",
+					table_id: 9181155836499190183
+				}
+			]
+		},
+		{
+			id: "5F42C8E4FEE127C9",
+			x: 3.5,
+			y: 0,
+			dependencies: ["247A015CEC6A95D9"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:chest",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "76BEF96CE7E27100",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "645F4EF425A5C3FD",
+					type: "random",
+					table_id: 2267124941678167201
+				}
+			]
+		},
+		{
+			id: "089D5132AC86B989",
+			x: 2,
+			y: 1.5,
+			dependencies: ["488380A486D5B33F"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:heart_of_the_sea",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6028AC30EF9E2026",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 30,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "4A269578CF58680E",
+					type: "item",
+					item: {
+						id: "minecraft:heart_of_the_sea",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "336242C9EC8B8539",
+			x: 3.5,
+			y: 1.5,
+			dependencies: ["488380A486D5B33F"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:nautilus_shell",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4618E033035CB5B9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 12,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "715B34BFEC3A98ED",
+					type: "item",
+					item: {
+						id: "minecraft:nautilus_shell",
+						count: 1
+					},
+					count: 4
+				}
+			]
+		},
+		{
+			id: "6398FBD7E955D623",
+			x: 5,
+			y: 1.5,
+			dependencies: ["61585161008CF8A4"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:trident",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2F3B615FB7B55FAF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 40,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "37BC94EE571BD8F9",
+					type: "item",
+					item: {
+						id: "minecraft:trident",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "2EACC8B8FBEBAB0F",
+			x: 6.5,
+			y: 1.5,
+			dependencies: ["11A1026F81A3040E"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:totem_of_undying",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "40432F060D5C2A44",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 40,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "2F1E3EE8FF0E2A47",
+					type: "item",
+					item: {
+						id: "minecraft:totem_of_undying",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "162B1C6B043A241B",
+			x: 8,
+			y: 1.5,
+			dependencies: ["40D8E0B10F23ED6E"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:blaze_rod",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "186DC4035CB799E9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "145E48EB116F7FA1",
+					type: "item",
+					item: {
+						id: "minecraft:blaze_rod",
+						count: 1
+					},
+					count: 8
+				}
+			]
+		},
+		{
+			id: "5875C08C3B00EAD9",
+			x: 9.5,
+			y: 1.5,
+			dependencies: ["40D8E0B10F23ED6E"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:netherite_upgrade_smithing_template",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "01D8282F3C9A631C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 40,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "0D157B803EB1467B",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_upgrade_smithing_template",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "71CC9F759E8E9566",
+			x: 11,
+			y: 1.5,
+			dependencies: ["2F0E79268DB154A5"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:wither_skeleton_skull",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "619D7F0D4474C2F1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "121ECEC33BEBDD44",
+					type: "item",
+					item: {
+						id: "minecraft:wither_skeleton_skull",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "4A086FBF5B56FA0F",
+			x: 2,
+			y: 3,
+			dependencies: ["41FFF717D0E064C8"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:elytra",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7061FC04EC45C32A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 120,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "5732326332FF9692",
+					type: "item",
+					item: {
+						id: "minecraft:elytra",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "60195587EE102E12",
+			x: 3.5,
+			y: 3,
+			dependencies: ["4A6FCDA3872A9250"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:shulker_shell",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6E454DD445F540A0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 30,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "3E7ECA76443F5FD9",
+					type: "item",
+					item: {
+						id: "minecraft:shulker_shell",
+						count: 1
+					},
+					count: 4
+				}
+			]
+		},
+		{
+			id: "778D0067EB771B02",
+			x: 5,
+			y: 3,
+			dependencies: ["41FFF717D0E064C8"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:heavy_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "188DF93DA59A25CD",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 60,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "7BDF17C325FC1EDA",
+					type: "item",
+					item: {
+						id: "minecraft:heavy_core",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "264470DC0EF55591",
+			x: 6.5,
+			y: 3,
+			dependencies: ["3AF20189DA1C2338"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:enchanted_golden_apple",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "784A3238205F39AA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 60,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "5819DB0883D2F65B",
+					type: "item",
+					item: {
+						id: "minecraft:enchanted_golden_apple",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "3D8476C7081DBB6F",
+			x: 8,
+			y: 3,
+			dependencies: ["2FC3B759A1CC7ABB"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:nether_star",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "51599A3020D103C4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 150,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "225FA3E31E4E611A",
+					type: "item",
+					item: {
+						id: "minecraft:nether_star",
+						count: 1
+					}
+				}
+			]
+		},
+		{
+			id: "168620064E8B11EC",
+			x: 9.5,
+			y: 3,
+			dependencies: ["63707F5A18FE043D"],
+			optional: true,
+			can_repeat: true,
+			hide_until_deps_complete: true,
+			icon: {
+				id: "minecraft:echo_shard",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "733F97B215C3832C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25,
+					consume_items: true
+				}
+			],
+			rewards: [
+				{
+					id: "23BA194646AE042B",
+					type: "item",
+					item: {
+						id: "minecraft:echo_shard",
+						count: 1
+					},
+					count: 4
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

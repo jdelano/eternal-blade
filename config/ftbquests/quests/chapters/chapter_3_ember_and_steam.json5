@@ -29,6 +29,36 @@
 					},
 					consume_items: false
 				}
+			],
+			rewards: [
+				{
+					id: "6531D6CB27B417BA",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:fire_resistance"
+							}
+						}
+					},
+					count: 2
+				},
+				{
+					id: "69A865B96DE4610F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "28D23EC235DE2FF3",
+					type: "xp_levels",
+					xp_levels: 2
+				}
 			]
 		},
 		{
@@ -46,6 +76,23 @@
 			rewards: [
 				{
 					id: "15977AA8864C366E",
+					type: "item",
+					item: {
+						id: "minecraft:golden_helmet",
+						count: 1
+					}
+				},
+				{
+					id: "797E61B3AA40B284",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "6EE4D60CF94E9150",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -76,6 +123,24 @@
 			rewards: [
 				{
 					id: "64C32AE03841EA0F",
+					type: "item",
+					item: {
+						id: "minecraft:magma_cream",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "01973D5303C93451",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "42E1E2F359E19E30",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -101,6 +166,24 @@
 			rewards: [
 				{
 					id: "5AC6D9AE90BBC225",
+					type: "item",
+					item: {
+						id: "minecraft:quartz",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "2720595E6C9A8E12",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "30A73B0BC95B68C0",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -121,6 +204,24 @@
 			rewards: [
 				{
 					id: "1F1ED6FB79B0159C",
+					type: "item",
+					item: {
+						id: "minecraft:obsidian",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1AC65E816DC8C0AF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "47302D0CE93A8145",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -146,6 +247,24 @@
 			rewards: [
 				{
 					id: "19C18D12F6D82404",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_steel",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "587F49D1F9C4B71C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "76A05032657F52E1",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -179,6 +298,24 @@
 			rewards: [
 				{
 					id: "64D0F64FBFB18899",
+					type: "item",
+					item: {
+						id: "minecraft:coal_block",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "7EB09531A0E57061",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "594C5DECDD9CBA3B",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -204,6 +341,23 @@
 			rewards: [
 				{
 					id: "1F3E75EBBF56CC44",
+					type: "item",
+					item: {
+						id: "mekanism:advanced_control_circuit",
+						count: 1
+					}
+				},
+				{
+					id: "76C907BA5DC9D80B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "04AD80367345FCFB",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -238,6 +392,24 @@
 			rewards: [
 				{
 					id: "51D40B61E9EE32B2",
+					type: "item",
+					item: {
+						id: "ironvault:blank_pattern",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "138360068B8B84AC",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "4D150EFF43FB26A6",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -264,6 +436,24 @@
 			rewards: [
 				{
 					id: "0770E8A58029AE5B",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_scrap",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "41A448A7C16B5978",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "0623C9CFA92CE7E7",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -294,6 +484,15 @@
 				},
 				{
 					id: "28320EDC1F7F19A2",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "084CB48FAB00248E",
 					type: "xp_levels",
 					xp_levels: 15
 				}
@@ -320,6 +519,24 @@
 			rewards: [
 				{
 					id: "6BDB75EB9DC93E4F",
+					type: "item",
+					item: {
+						id: "minecraft:blaze_rod",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "0445E101145275B7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "00DE1CEEADEEC318",
 					type: "xp_levels",
 					xp_levels: 5
 				}

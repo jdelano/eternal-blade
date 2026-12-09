@@ -29,6 +29,31 @@
 					},
 					consume_items: false
 				}
+			],
+			rewards: [
+				{
+					id: "340457C2F7A12F78",
+					type: "item",
+					item: {
+						id: "minecraft:lightning_rod",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5284084368503892",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "616167D77232B2A1",
+					type: "xp_levels",
+					xp_levels: 2
+				}
 			]
 		},
 		{
@@ -50,6 +75,23 @@
 			rewards: [
 				{
 					id: "03DA3BE08FCAEEC2",
+					type: "item",
+					item: {
+						id: "mekanism:teleportation_core",
+						count: 1
+					}
+				},
+				{
+					id: "252FE2B3DDB950C3",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "781CA50BD39AD302",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -70,6 +112,23 @@
 			rewards: [
 				{
 					id: "33BCC20E1E4D1DE5",
+					type: "item",
+					item: {
+						id: "minecraft:totem_of_undying",
+						count: 1
+					}
+				},
+				{
+					id: "6BD8CB2211A895E4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "46C85A91B0BA9627",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -103,6 +162,23 @@
 			rewards: [
 				{
 					id: "487636A8AA140BC1",
+					type: "item",
+					item: {
+						id: "storms:tornado_siren",
+						count: 1
+					}
+				},
+				{
+					id: "40C0317E9E0972CA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "26A025E5F2743D76",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -156,6 +232,24 @@
 			rewards: [
 				{
 					id: "7340218116F9CC99",
+					type: "item",
+					item: {
+						id: "storms:hailstone",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5E72FDD0C3EA864F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "31E01D6695B9E1EE",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -182,6 +276,24 @@
 			rewards: [
 				{
 					id: "433E6476DDCAEA32",
+					type: "item",
+					item: {
+						id: "storms:twisted_planks",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "48C67BBB56E08D5A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "203CA63B29E552AB",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -215,6 +327,23 @@
 			rewards: [
 				{
 					id: "0EDFBF846305172F",
+					type: "item",
+					item: {
+						id: "storms:lightning_in_a_bottle",
+						count: 1
+					}
+				},
+				{
+					id: "37C6036AD40A86AA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "1148972BEDCDA959",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -240,6 +369,24 @@
 			rewards: [
 				{
 					id: "196E924D055662EE",
+					type: "item",
+					item: {
+						id: "storms:charged_ender_pearl",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4FFF1BEF4D10FBCA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "6252329472B77075",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -265,6 +412,23 @@
 			rewards: [
 				{
 					id: "699937DDE9D41EE0",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_control_circuit",
+						count: 1
+					}
+				},
+				{
+					id: "5C9F35D7A4C3DD82",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "50543417B4647BAD",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -291,6 +455,28 @@
 			rewards: [
 				{
 					id: "5F5ED1A66F23810B",
+					type: "item",
+					item: {
+						id: "minecraft:trident",
+						count: 1,
+						components: {
+							"minecraft:enchantments": {
+								"minecraft:channeling": 1
+							}
+						}
+					}
+				},
+				{
+					id: "6A757CC2275B10C7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "1DB8092499251794",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -321,6 +507,15 @@
 				},
 				{
 					id: "6EB6881FC79C2AA3",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "627F21C27DA321BA",
 					type: "xp_levels",
 					xp_levels: 15
 				}
@@ -347,6 +542,23 @@
 			rewards: [
 				{
 					id: "464E7248D961456F",
+					type: "item",
+					item: {
+						id: "minecraft:ender_chest",
+						count: 1
+					}
+				},
+				{
+					id: "4B8E49AEEB2BC1E4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "364C6CC7B8DC4B6A",
 					type: "xp_levels",
 					xp_levels: 5
 				}

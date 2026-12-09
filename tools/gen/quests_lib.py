@@ -31,8 +31,11 @@ def stack(item, count=1, components=None):
 def item(i, count=1, consume=False, title=None, components=None):
     t = {"type": "item", "item": stack(i, 1, components)}
     if count > 1: t["count"] = count
-    if not consume: t["consume_items"] = False
+    t["consume_items"] = consume  # explicit: the book's default (data.json5) is not to consume
     return (t, title)
+def tag(t, count=1, title=None):
+    """An item task that any item in the tag completes, through FTB Filter System's smart filter."""
+    return item("ftbfiltersystem:smart_filter", count, title=title, components={"ftbfiltersystem:filter": f"item_tag({t})"})
 def structure(s, title=None): return ({"type": "structure", "structure": s}, title)
 def dimension(d, title=None): return ({"type": "dimension", "dimension": d}, title)
 def biome(b, title=None): return ({"type": "biome", "biome": b}, title)
@@ -45,6 +48,15 @@ def give(i, count=1, components=None, title=None):
     if count > 1: r["count"] = count
     return (r, title)
 def levels(n): return ({"type": "xp_levels", "xp_levels": n}, None)
+def random_from(table_key, title=None):
+    """One reward picked at random from a reward table (see Table)."""
+    return ({"type": "random", "table_id": int(code("table", table_key), 16)}, title)
+
+class Table:
+    """A reward table: weighted rewards, of which a "random" reward gives one. Its contents show in the tooltip."""
+    def __init__(self, key, title, entries):
+        self.key, self.title = key, title
+        self.entries = entries  # [(give(...), weight)]
 
 CODEX = give("patchouli:guide_book", components={"patchouli:book": "eternalblade:codex"}, title="The Meridian Codex")
 
@@ -57,16 +69,17 @@ class Chapter:
         self.hidden = False
 
     def q(self, key, x, y, title, desc, tasks, deps=(), rewards=(), subtitle=None, shape=None, size=None,
-          optional=False, hide=False, icon=None, any_dep=False):
+          optional=False, hide=False, icon=None, any_dep=False, repeat=False):
         self.quests.append(dict(key=key, x=x, y=y, title=title, desc=desc, tasks=tasks, deps=list(deps), rewards=list(rewards),
-                                subtitle=subtitle, shape=shape, size=size, optional=optional, hide=hide, icon=icon, any_dep=any_dep))
+                                subtitle=subtitle, shape=shape, size=size, optional=optional, hide=hide, icon=icon, any_dep=any_dep,
+                                repeat=repeat))
         return key
 
 def qid(chapter_key, key):
     if "/" in key: chapter_key, key = key.split("/", 1)
     return code("quest", chapter_key, key)
 
-def build(chapters, out):
+def build(chapters, out, tables=()):
     qdir = os.path.join(out, "config/ftbquests/quests")
     os.makedirs(os.path.join(qdir, "chapters"), exist_ok=True)
     os.makedirs(os.path.join(qdir, "lang/en_us/chapters"), exist_ok=True)
@@ -82,6 +95,7 @@ def build(chapters, out):
             if q["deps"]: jq["dependencies"] = [qid(ch.key, d) for d in q["deps"]]
             if q["any_dep"]: jq["dependency_requirement"] = "one_completed"
             if q["optional"]: jq["optional"] = True
+            if q["repeat"]: jq["can_repeat"] = True
             if q["hide"]: jq["hide_until_deps_complete"] = True
             if q["icon"]: jq["icon"] = stack(q["icon"])
             tasks = []
@@ -110,6 +124,18 @@ def build(chapters, out):
             f.write(j5(dict(sorted(qlang.items()))) + "\n")
         chapter_lang[f"chapter.{ch.id}.title"] = ch.title
         if ch.subtitle: chapter_lang[f"chapter.{ch.id}.chapter_subtitle"] = [ch.subtitle]
-    for name, table in (("chapter", chapter_lang), ("reward", reward_lang)):
+    table_lang = {}
+    if tables: os.makedirs(os.path.join(qdir, "reward_tables"), exist_ok=True)
+    for n, t in enumerate(tables):
+        t_id = code("table", t.key)
+        rewards = []
+        for m, ((r, title), weight) in enumerate(t.entries):
+            r_id = code("table_reward", t.key, str(m))
+            rewards.append({"id": r_id, **{k: v for k, v in r.items() if k != "type"}, "weight": weight})
+            if title: reward_lang[f"reward.{r_id}.title"] = title
+        with open(os.path.join(qdir, "reward_tables", t.key + ".json5"), "w", encoding="utf-8") as f:
+            f.write(j5({"id": t_id, "order_index": n, "loot_size": 1, "hide_tooltip": False, "use_title": True, "rewards": rewards}) + "\n")
+        table_lang[f"reward_table.{t_id}.title"] = t.title
+    for name, table in (("chapter", chapter_lang), ("reward", reward_lang), ("reward_table", table_lang)):
         with open(os.path.join(qdir, "lang/en_us", name + ".json5"), "w", encoding="utf-8") as f:
             f.write(j5(dict(sorted(table.items()))) + "\n")

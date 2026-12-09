@@ -1,0 +1,145 @@
+{
+	id: "1F76721F6A27C4A1",
+	order_index: 1,
+	loot_size: 1,
+	hide_tooltip: false,
+	use_title: true,
+	rewards: [
+		{
+			id: "0711AFB00366317A",
+			item: {
+				id: "minecraft:emerald",
+				count: 1
+			},
+			count: 12,
+			weight: 10
+		},
+		{
+			id: "57C4579DFB2A322C",
+			item: {
+				id: "minecraft:ender_pearl",
+				count: 1
+			},
+			count: 8,
+			weight: 10
+		},
+		{
+			id: "500F1318449822BA",
+			item: {
+				id: "minecraft:experience_bottle",
+				count: 1
+			},
+			count: 16,
+			weight: 10
+		},
+		{
+			id: "1867ABCCB9E37BE5",
+			item: {
+				id: "minecraft:golden_apple",
+				count: 1
+			},
+			count: 3,
+			weight: 8
+		},
+		{
+			id: "30E763943A7E2FC8",
+			item: {
+				id: "minecraft:diamond",
+				count: 1
+			},
+			count: 4,
+			weight: 8
+		},
+		{
+			id: "56B9F3FD4964B19C",
+			item: {
+				id: "minecraft:name_tag",
+				count: 1
+			},
+			weight: 8
+		},
+		{
+			id: "6837D0CAB00804DA",
+			item: {
+				id: "minecraft:saddle",
+				count: 1
+			},
+			weight: 8
+		},
+		{
+			id: "0C2CA32CDEE99522",
+			item: {
+				id: "minecraft:nautilus_shell",
+				count: 1
+			},
+			count: 2,
+			weight: 6
+		},
+		{
+			id: "34015008793AF798",
+			item: {
+				id: "minecraft:trial_key",
+				count: 1
+			},
+			count: 2,
+			weight: 6
+		},
+		{
+			id: "20361740CE505880",
+			item: {
+				id: "minecraft:totem_of_undying",
+				count: 1
+			},
+			weight: 3
+		},
+		{
+			id: "6FE0047ED97039D5",
+			item: {
+				id: "minecraft:echo_shard",
+				count: 1
+			},
+			count: 2,
+			weight: 3
+		},
+		{
+			id: "7D3A097ABAE02FBE",
+			item: {
+				id: "minecraft:heart_of_the_sea",
+				count: 1
+			},
+			weight: 2
+		},
+		{
+			id: "487E999860938B83",
+			item: {
+				id: "minecraft:netherite_scrap",
+				count: 1
+			},
+			weight: 2
+		},
+		{
+			id: "3CFFF018B9B41B70",
+			item: {
+				id: "minecraft:sniffer_egg",
+				count: 1
+			},
+			weight: 2
+		},
+		{
+			id: "211A4FF2C7E71A8D",
+			item: {
+				id: "minecraft:trident",
+				count: 1
+			},
+			weight: 1
+		},
+		{
+			id: "7B337E26E465B12F",
+			item: {
+				id: "minecraft:enchanted_golden_apple",
+				count: 1
+			},
+			weight: 1
+		}
+	]
+}

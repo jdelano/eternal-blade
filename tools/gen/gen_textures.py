@@ -121,6 +121,10 @@ img = new(); d = ImageDraw.Draw(img)
 d.rectangle([2, 3, 13, 12], fill=(30, 25, 45, 255)); d.rectangle([3, 4, 6, 6], fill=GOLD + (255,))
 for x in range(4, 13, 2): d.line([(x, 8), (x, 11)], fill=PURPLE + (255,))
 save(outline(img), "item/fold_coordinates")
+# Meridian Mark: a gold coin stamped with a meridian line and a small diamond.
+img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6, GOLD); ring(d, 8, 8, 6, 1.2, (200, 150, 40))
+d.line([(8, 4), (8, 11)], fill=shade(BRASS, 0.75)); d.polygon([(8, 6), (10, 8), (8, 10), (6, 8)], outline=shade(BRASS, 0.7))
+d.point((5, 5), WHITE + (255,)); save(outline(img), "item/coin")
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6.5, (40, 20, 50)); disc(d, 8, 8, 3, (200, 30, 60), False)
 d.point((6, 6), WHITE + (255,)); save(outline(img), "item/entropys_core")
 

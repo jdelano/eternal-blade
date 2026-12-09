@@ -33,6 +33,8 @@ public final class ModItems {
     public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
     public static final DeferredItem<LoreItem> FOLD_COORDINATES = lore("fold_coordinates", Rarity.EPIC, 1);
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
+    /** The Meridian Mark: what quests pay, and what the quest book's Exchange chapter takes. */
+    public static final DeferredItem<LoreItem> COIN = lore("coin", Rarity.UNCOMMON, 64);
 
     public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
     public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);

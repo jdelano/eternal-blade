@@ -4,54 +4,221 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quests_lib import *
 
 EB = "eternalblade:"
+COIN, MARK, MARKS = EB + "coin", "Meridian Mark", "Meridian Marks"
 ch = []
+
+def explorer_map(key, title):
+    """A reward that runs /loot as the player: an explorer map (from the companion mod) to the nearest such structure."""
+    return ({"type": "command", "command": f"/loot give @s loot {EB}maps/{key}", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
+def potion(p, n=1):
+    """A potion as a reward stack: (id, count, components)."""
+    return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
 
 def relic_rewards(): return [levels(10)]
 
 # ---------------------------------------------------------------- Prologue
+# Day one runs left to right along the middle row: wood, stone, the furnace, coal. From coal the chapter fans out:
+# ferrite (middle), copper (below it) and glass (below that) meet at the Vault Chest, and the brush after it leads to the
+# first journal. Iron runs along the top to Iron Vault's network and a choice of three ways to power it. The tips on the
+# far left are optional.
 p = Chapter("prologue", "prologue", "Prologue: The First Page", "Learn the basics, and find a journal nobody has read in a very long time.", "minecraft:brush", 0)
 p.q("welcome", 0, 0, "The Eternal Blade", [
     "Long ago, nine engineers called the Meridian built a machine to run their world, Halcyon. It learned to unmake whatever it touched, and they came to call it Entropy.",
     "",
     "They sealed it away in a pocket dimension, the Fold, and crossed into this world. The Fold is failing.",
     "",
-    "This book follows the trail they left: nine chapters, nine Relics, and one blade forged to finish what they started. It won't walk you through every mod in the pack; it points the way and leaves the rest to you."],
+    "This book follows the trail they left: nine chapters, nine Relics, and one blade forged to finish what they started. This first chapter covers your first days, from a punched tree to searchable storage. After that the book points the way and leaves the rest to you.",
+    "",
+    f"Every quest pays: some experience, something that helps with what comes next, and {MARKS} to spend at the Exchange, the last chapter in this book."],
     [check("Begin")], shape="gear", size=1.5, subtitle="Nine engineers. Nine vaults. One blade.")
-p.q("furnace", 2, -1.5, "Faster Fires", [
-    "Iron Furnaces smelt faster than vanilla furnaces, and you can upgrade one in place later instead of breaking it."],
-    [item("ironfurnaces:iron_furnace")], deps=["welcome"], rewards=[levels(2)])
-p.q("brush", 2, 1.5, "A Steady Hand", [
-    "Archaeology is slow, careful work. Craft a brush: you'll need it to dig through suspicious sand and gravel without destroying what's inside."],
-    [item("minecraft:brush")], deps=["welcome"], rewards=[levels(2)])
-p.q("journal_1", 4.5, 1.5, "The First Page", [
+
+# Tips: optional, for anyone new to these mods.
+p.q("jei", -2.25, -3, "Look It Up", [
+    "Just Enough Items lists every item in the pack beside your inventory. Hover over an item and press R to see how it's made, or U to see what it's used in. Press A to bookmark it.",
+    "",
+    "The search bar filters the list; start a word with @ to search by mod, like @mekanism."],
+    [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:knowledge_book")
+p.q("map", -2.25, -1.5, "Never Get Lost", [
+    "JourneyMap maps the world as you explore it. Press J for the full map, and add waypoints for your base and anything you want to find again."],
+    [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:filled_map")
+p.q("claims", -2.25, 0, "Claim Your Base", [
+    "FTB Chunks lets you claim the chunks your base stands in, so other players can't break or take anything there, and keep a few loaded so your machines run while you're away.",
+    "",
+    "Open its map from the buttons at the top left of your inventory and drag across the chunks you want."],
+    [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:white_banner")
+p.q("ultimine", -2.25, 1.5, "Vein Mining", [
+    "Hold FTB Ultimine's key (` by default) while you break a block, and the whole vein of matching blocks goes with it: ore, logs, stone. It costs extra hunger."],
+    [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:iron_pickaxe")
+p.q("exchange", -2.25, 3, "Spend Your Marks", [
+    f"The Exchange, the last chapter in this book, sells supplies, travel aids and hard-to-find treasures for {MARKS}.",
+    "",
+    "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
+    [check("Got it")], deps=["welcome"], optional=True, icon=COIN)
+
+# Day one
+p.q("logs", 1.5, 0, "Timber!", [
+    "Hold the attack button on a tree trunk to break it. Any kind of log will do."],
+    [tag("minecraft:logs", 8, "Logs")], deps=["welcome"], rewards=[levels(1)], icon="minecraft:oak_log")
+p.q("planks", 3, 0, "Planks and Sticks", [
+    "Logs become planks in your inventory's crafting grid, and two planks stacked make four sticks."],
+    [tag("minecraft:planks", 8, "Planks"), item("minecraft:stick", 4)], deps=["logs"], rewards=[levels(1)], icon="minecraft:oak_planks")
+p.q("crafting_table", 4.5, 0, "A Place to Work", [
+    "Four planks make a crafting table. Most recipes need its bigger 3 by 3 grid."],
+    [item("minecraft:crafting_table")], deps=["planks"], rewards=[levels(1)])
+p.q("wooden_pickaxe", 6, 0, "Wooden Pickaxe", [
+    "Three planks across the top, two sticks down the middle. It's weak, but it mines stone."],
+    [item("minecraft:wooden_pickaxe")], deps=["crafting_table"], rewards=[levels(1)])
+p.q("cobblestone", 7.5, 0, "Stone Age", [
+    "Stone mined with a pickaxe drops cobblestone. Deepslate cobblestone counts too."],
+    [tag("c:cobblestones", 16, "Cobblestone")], deps=["wooden_pickaxe"], rewards=[levels(1)], icon="minecraft:cobblestone")
+p.q("stone_tools", 9, 0, "Stone Tools", [
+    "Stone tools last longer and work faster than wood, and a stone pickaxe can mine iron, copper and ferrite."],
+    [item("minecraft:stone_pickaxe"), item("minecraft:stone_axe"), item("minecraft:stone_sword")], deps=["cobblestone"], rewards=[levels(1)])
+p.q("furnace", 10.75, 0, "Furnace", [
+    "Eight cobblestone around the edge of the grid. A furnace smelts ore into ingots, sand into glass and raw food into a meal."],
+    [item("minecraft:furnace")], deps=["stone_tools"], rewards=[levels(2)], size=1.25)
+p.q("coal", 12.5, 0, "Something to Burn", [
+    "Coal ore is common near the surface, often showing in cliffs and cave walls. If you can't find any, smelt logs into charcoal: it burns just as long."],
+    [tag("minecraft:coals", 8, "Coal or charcoal")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:coal")
+
+# Around the camp
+p.q("chest", 4.5, -1.5, "Somewhere to Put It", [
+    "Eight planks make a chest. A Vault Chest will replace most of them soon, but a plain chest is always handy: backpacks and Disk Drives are built around one."],
+    [item("minecraft:chest")], deps=["crafting_table"], rewards=[levels(1)])
+p.q("backpack", 4.5, -3, "Pack Mule", [
+    "A Backpack (leather, string and a chest) holds 27 more stacks. Wear it in your chest slot or the Curios back slot and press B to open it. Upgrades add pickup, feeding, smelting and more."],
+    [item("sophisticatedbackpacks:backpack")], deps=["chest"], rewards=[levels(2)], optional=True)
+p.q("farming", 6, -1.5, "Plant Something", [
+    "Break tall grass for seeds, then till dirt near water with a hoe and plant them. Three wheat makes a loaf of bread.",
+    "",
+    "Croptopia adds dozens more crops; look for them in the wild and in village farms."],
+    [tag("minecraft:hoes", 1, "Any hoe"), tag("c:foods/bread", 3, "Bread")], deps=["crafting_table"], rewards=[levels(1)], icon="minecraft:wheat")
+p.q("bed", 3, -1.5, "A Good Night's Sleep", [
+    "Three wool over three planks make a bed. Sleeping skips the night and sets where you respawn. Shear sheep for wool, or take it from them the hard way."],
+    [tag("minecraft:beds", 1, "Any bed")], deps=["crafting_table"], rewards=[levels(1)], icon="minecraft:red_bed")
+p.q("food", 9, -1.5, "A Hot Meal", [
+    "Cook some meat in the furnace.",
+    "",
+    "Spice of Life: Carrot Edition raises your maximum health each time you eat a food you've never eaten before, so a varied diet makes you tougher. AppleSkin shows how much a food restores before you eat it."],
+    [tag("c:foods/cooked_meat", 8, "Cooked meat")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:cooked_beef")
+p.q("torches", 10.75, -1.5, "Light in the Dark", [
+    "Coal or charcoal on a stick makes four torches. Monsters can't spawn where it's bright enough."],
+    [item("minecraft:torch", 16)], deps=["coal"], rewards=[levels(1)])
+
+# Ferrite, copper and glass, to the Vault Chest
+p.q("raw_ferrite", 14, 0, "A Strange Ore", [
+    "Iron Vault adds ferrite ore, about as common as copper, from the surface down into the deepslate. Mine it with a stone pickaxe or better."],
+    [tag("c:raw_materials/ferrite", 1, "Raw ferrite")], deps=["coal"], rewards=[levels(1)], icon="ironvault:raw_ferrite")
+p.q("ferrite", 15.5, 0, "Ferrite", [
+    "Smelt the raw ferrite. Ferrite goes into Iron Vault's cables and circuits, and into the first Relic."],
+    [tag("c:ingots/ferrite", 1, "Ferrite ingot")], deps=["raw_ferrite"], rewards=[levels(1)], icon="ironvault:ferrite_ingot")
+p.q("raw_copper", 14, 1.5, "Copper Ore", [
+    "Copper ore is everywhere underground, often in big veins. Mine it for raw copper."],
+    [tag("c:raw_materials/copper", 1, "Raw copper")], deps=["coal"], rewards=[levels(1)], icon="minecraft:raw_copper")
+p.q("copper_ingot", 15.5, 1.5, "Copper", [
+    "Smelt the raw copper. Your first storage, furnaces and tools all need copper ingots."],
+    [tag("c:ingots/copper", 1, "Copper ingot")], deps=["raw_copper"], rewards=[levels(1)], icon="minecraft:copper_ingot")
+p.q("copper_furnace", 17, 1.5, "Faster Fires", [
+    "Iron Furnaces makes better furnaces. A Copper Furnace (eight copper ingots around a furnace) already smelts faster than a plain one, and an upgrade kit improves it later without emptying it."],
+    [item("ironfurnaces:copper_furnace")], deps=["copper_ingot"], rewards=[levels(2)])
+p.q("sand", 12.5, 3, "Sand", [
+    "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],
+    [tag("c:sands", 8, "Sand")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:sand")
+p.q("glass", 14, 3, "Glass", ["Smelt sand into glass."],
+    [tag("c:glass_blocks/colorless", 8, "Glass")], deps=["sand"], rewards=[levels(1)], icon="minecraft:glass")
+p.q("panes", 15.5, 3, "Glass Panes", [
+    "Six glass make sixteen panes: windows that use less glass. Iron Vault needs a few."],
+    [tag("c:glass_panes/colorless", 8, "Glass panes")], deps=["glass"], rewards=[levels(1)], icon="minecraft:glass_pane")
+p.q("chip", 17, 3, "Copper Storage Chip", [
+    "Four copper ingots around a glass block. Every Iron Vault storage disk is built around a chip."],
+    [item("ironvault:copper_storage_chip")], deps=["panes", "copper_ingot"], rewards=[levels(1)])
+p.q("cable", 17, 0, "Cable", [
+    "A ferrite ingot between two copper ingots makes eight Cables. Cable joins Iron Vault blocks into one network: no redstone, no power."],
+    [item("ironvault:cable", 8)], deps=["ferrite", "copper_ingot"], rewards=[levels(1)])
+p.q("vault_chest", 18.75, 0, "A Place for Everything", [
+    "Planks around the edge, a glass pane at the top, the chip in the middle and a Cable on each side of it.",
+    "",
+    "A Vault Chest comes with a Copper Storage Disk (1,024 items of up to 32 kinds) and shows everything in it on one searchable screen, with no power needed. Link several with Cable and each one's screen shows them all."],
+    [item("ironvault:vault_chest")], deps=["chip", "cable"], rewards=[levels(3)], shape="rsquare", size=1.5)
+
+# The first journal
+p.q("brush", 20.5, 0, "A Steady Hand", [
+    "Your things are sorted. Time to go looking for the Meridian.",
+    "",
+    "A brush (a feather, a copper ingot and a stick) digs through suspicious sand and gravel without breaking what's buried in it. Suspicious blocks look almost exactly like ordinary sand and gravel, and the block tooltip won't tell them apart, so brush everything that might be hiding something.",
+    "",
+    "Claim this quest's rewards for two maps: one to the nearest desert temple, one to the nearest trail ruins. If there's none within about 1,600 blocks, that map comes back blank."],
+    [item("minecraft:brush")], deps=["vault_chest"], rewards=[explorer_map("desert_pyramid", "A map to the nearest desert temple"),
+                                                           explorer_map("trail_ruins", "A map to the nearest trail ruins"), levels(2)])
+p.q("journal_1", 22.25, 0, "The First Page", [
     "Somewhere in the world's oldest ruins lies a journal written by one of the Meridian.",
     "",
-    "Brush the suspicious gravel of trail ruins (the rare finds are the likeliest) or the suspicious sand of a desert well. Use the journal once you have it: it's meant to be read.",
+    "Brush the gravel of trail ruins, or the sand in a desert temple or around a desert well. Only a few of those blocks are suspicious, and they look like the rest, so brush all you can reach. Use the journal once you have it: it's meant to be read.",
     "",
     "Corin Hale's journal is the first link in a chain. Every vault the Meridian sealed holds the next one."],
     [item(EB + "journal_1")], deps=["brush"], rewards=[CODEX, levels(5)], shape="rsquare", size=1.5,
     subtitle="Corin Hale's journal")
-p.q("codex", 6.5, 3, "The Meridian Codex", [
+p.q("codex", 24, 0, "The Meridian Codex", [
     "The Codex came with the journal. Its pages are blank for now.",
     "",
     "Each Meridian vault reveals one square of the recipe for Eternium Blend, the only way to make Eternium. The recipe isn't shown anywhere else, so keep the Codex safe and check it after every vault."],
     [check("Read the Codex")], deps=["journal_1"], optional=True)
-p.q("ferrite", 4.5, -1.5, "Ferrite", [
-    "Iron Vault's ferrite ore turns up alongside iron. Smelt it into ferrite ingots: they're the backbone of everything Iron Vault makes, and the first Relic needs two."],
-    [item("ironvault:ferrite_ingot", 4)], deps=["furnace"], rewards=[levels(2)])
-p.q("vault_chest", 6.5, -1.5, "A Place for Everything", [
-    "The Vault Chest is the heart of an Iron Vault network: every container you link to it becomes one searchable inventory."],
-    [item("ironvault:vault_chest")], deps=["ferrite"], rewards=[levels(2)])
-p.q("power", 8.5, -3, "Power Cell", [
-    "An Iron Vault network runs on power. A Power Cell stores it; a Coal Generator or Solar Panel fills it."],
-    [item("ironvault:power_cell"), item("ironvault:coal_generator", title="Coal Generator")], deps=["vault_chest"], rewards=[levels(2)])
-p.q("terminal", 8.5, -1.5, "Terminal", ["A Terminal lets you reach the whole network from one screen."],
-    [item("ironvault:terminal")], deps=["vault_chest"], rewards=[levels(2)])
-p.q("disk_drive", 8.5, 0, "Disk Drive", ["Storage disks hold thousands of items in a single block. Put them in a Disk Drive to add them to the network."],
-    [item("ironvault:disk_drive"), item("ironvault:copper_storage_disk")], deps=["vault_chest"], rewards=[levels(2)])
-p.q("vault_circuit", 10.5, -1.5, "Vault Circuit", [
-    "Vault Circuits go into Iron Vault's better machines, and into the first Relic. Make a spare."],
-    [item("ironvault:vault_circuit", 2)], deps=["power", "terminal", "disk_drive"], rewards=[levels(3)])
+
+# Iron, and Iron Vault's network
+p.q("raw_iron", 14, -3, "Iron Ore", [
+    "Iron ore needs a stone pickaxe or better. Mine it for raw iron."],
+    [tag("c:raw_materials/iron", 1, "Raw iron")], deps=["coal"], rewards=[levels(1)], icon="minecraft:raw_iron")
+p.q("iron_ingot", 15.5, -3, "Iron", [
+    "Smelt the raw iron. You'll go through a lot of it."],
+    [tag("c:ingots/iron", 1, "Iron ingot")], deps=["raw_iron"], rewards=[levels(1)], icon="minecraft:iron_ingot")
+p.q("iron_pickaxe", 17, -3, "Iron Pickaxe", [
+    "An iron pickaxe mines redstone, gold and diamonds.",
+    "",
+    "Silent Gear's blueprints make tools whose stats come from the materials you build them from: worth a look once you have a few metals to try."],
+    [item("minecraft:iron_pickaxe")], deps=["iron_ingot"], rewards=[levels(2)])
+p.q("iron_age", 15.5, -4.5, "Iron Age", [
+    "A bucket carries water and lava. A shield (six planks and an iron ingot) blocks arrows and most melee hits while you hold right-click."],
+    [item("minecraft:bucket"), item("minecraft:shield")], deps=["iron_ingot"], rewards=[levels(2)])
+p.q("iron_furnace", 17, -4.5, "Hotter Fires", [
+    "An Iron Furnace smelts faster again. Make one from eight iron ingots around a furnace, or upgrade your Copper Furnace in place with a Copper to Iron Furnace Upgrade."],
+    [item("ironfurnaces:iron_furnace")], deps=["iron_ingot"], rewards=[levels(2)], optional=True)
+p.q("diamonds", 18.5, -4.5, "Diamonds!", [
+    "Diamonds are most common near the bottom of the world, around Y -58. You need an iron pickaxe to mine them."],
+    [item("minecraft:diamond", 3)], deps=["iron_pickaxe"], rewards=[levels(3)], optional=True)
+p.q("redstone", 18.5, -3, "Redstone", [
+    "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
+    [item("minecraft:redstone", 16)], deps=["iron_pickaxe"], rewards=[levels(2)])
+p.q("vault_circuit", 20, -3, "Vault Circuit", [
+    "A ferrite ingot between two iron ingots, with redstone above and below, makes two Vault Circuits. Iron Vault's machines need them, and so does the first Relic: keep a spare."],
+    [item("ironvault:vault_circuit", 2)], deps=["redstone", "ferrite"], rewards=[levels(2)])
+p.q("terminal", 21.5, -3.75, "Terminal", [
+    "A Terminal is a screen for the whole network: every Vault Chest, Disk Drive and linked container at once."],
+    [item("ironvault:terminal")], deps=["vault_circuit"], rewards=[levels(2)])
+p.q("disk_drive", 21.5, -2.25, "Disk Drive", [
+    "A Disk Drive holds eight storage disks. A disk is a Disk Housing (copper and a glass pane) with a chip in it, and bigger chips come from better metals."],
+    [item("ironvault:disk_drive")], deps=["vault_circuit"], rewards=[levels(2)])
+p.q("power_cell", 23, -3, "Powering the Network", [
+    "Terminals and Disk Drives use power; Cable, Vault Chests and Power Cells don't. A Power Cell (iron, copper and a block of copper) stores power for the whole network.",
+    "",
+    "Then fill it. Any one of the three generators next to this quest will do, and you can mix them."],
+    [item("ironvault:power_cell")], deps=["terminal", "disk_drive"], rewards=[levels(2)])
+p.q("coal_generator", 24.5, -4.5, "Coal Generator", [
+    "Copper around a furnace, on a row of stone. It burns any furnace fuel for 20 FE a tick, the most of the three, and hoppers can keep it fed."],
+    [item("ironvault:coal_generator")], deps=["power_cell"], rewards=[levels(1)], optional=True)
+p.q("solar_panel", 24.5, -3, "Solar Panel", [
+    "Three glass over three copper ingots. It makes 8 FE a tick in daylight under open sky, half that in rain, and nothing at night. Set it on top of a Power Cell or a cable."],
+    [item("ironvault:solar_panel")], deps=["power_cell"], rewards=[levels(1)], optional=True)
+p.q("potato_battery", 24.5, -1.5, "Potato Battery", [
+    "A potato with a copper nugget and an iron nugget stuck in it. Only 2 FE a tick, but day and night, forever, and so cheap that a few of them keep a small network running."],
+    [item("ironvault:potato_battery")], deps=["power_cell"], rewards=[levels(1)], optional=True)
+p.q("network_online", 26, -3, "Network Online", [
+    "Put your generator beside the Power Cell, or beside any cable on the network. The gauge on the cell's sides fills as it charges; right-click it to see the stored energy and what the network uses.",
+    "",
+    "If the cells run dry the network goes offline, but nothing is lost: it restarts once there's power again."],
+    [check("My network has power")], deps=["coal_generator", "solar_panel", "potato_battery"], any_dep=True, rewards=[levels(2)],
+    icon="ironvault:power_cell")
 ch.append(p)
 
 def chapter(n, key, title, subtitle, icon):
@@ -62,7 +229,7 @@ def chapter(n, key, title, subtitle, icon):
 def opening(c, n, prev, engineer, desc):
     """The chapter's first quest: the journal that leads into it. Hidden until the previous vault is done."""
     return c.q("journal", 0, 0, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
-               shape="rsquare", size=1.5, hide=True)
+               rewards=[levels(2)], shape="rsquare", size=1.5, hide=True)
 
 def relic_quest(c, rid, name, x, y, desc, deps):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
@@ -79,13 +246,18 @@ opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
     "",
     "He built the Tidewalker's Astrolabe to survive it. Its Schematic is hidden under the sand of warm ocean ruins, and it needs a Heart of the Sea from buried treasure."])
+c.q("compass", 0, -2.5, "Explorer's Compass", [
+    "The sea is wide and you can't fly yet. An Explorer's Compass points to the nearest structure of whatever kind you pick: shipwrecks, warm ocean ruins, ocean monuments. Right-click it to choose.",
+    "",
+    "Four cobwebs (shear them in a mineshaft), four cracked stone bricks (smelt stone bricks) and a compass. It can't find the Meridian's own vaults: those you'll have to track down yourself."],
+    [item("explorerscompass:explorerscompass")], deps=["journal"], optional=True, rewards=[levels(2)])
 c.q("shipwreck", 2.5, -2, "Shipwrecks", [
     "Wrecked ships carry treasure maps. Follow one to the X and dig."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["journal"], rewards=[levels(2)])
 c.q("heart", 4.5, -2, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
 c.q("ruins", 2.5, 0, "Warm Ocean Ruins", [
-    "Corin hid his Schematic in the warm ocean ruins. Brush their suspicious sand; any of it might hold the plans."],
+    "Corin hid his Schematic under the sand of the warm ocean ruins. Brush the sand in and around them: some of it is suspicious sand, which looks almost exactly like ordinary sand (even the block tooltip calls it Sand), and any of it might hold the plans."],
     [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["journal"], rewards=[levels(2)])
 c.q("schematic", 4.5, 0, "The Astrolabe's Schematic", [
     "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
@@ -459,11 +631,213 @@ c.q("engine", 17.5, 3, "The Meridian Engine", [
     [item(EB + "meridian_engine")], deps=["entropy"], optional=True, rewards=[levels(10)])
 ch.append(c)
 
+# ---------------------------------------------------------------- The Exchange
+# A shop in the quest book: every offer is a repeatable quest whose task takes Meridian Marks (click it to pay). Offers
+# with a dependency stay hidden until it's done, so the stock grows as the story goes on.
+x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}.", COIN, 11)
+x.q("intro", 0, 0, "The Exchange", [
+    f"The Meridian paid their crews in {MARKS}, and the supply caches they left behind still honor them. Every quest in this book pays a few.",
+    "",
+    "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults.",
+    "",
+    "The caches are a gamble: each gives one thing from the list in its tooltip."],
+    [check("Got it")], shape="gear", size=1.5, icon=COIN)
+def offer(key, x_, y_, title, price, rewards, desc=(), after=None, icon=None):
+    """A repeatable quest that sells rewards for price Marks. after: a quest (chapter/key) that must be done first."""
+    x.q(key, x_, y_, title, list(desc), [item(COIN, price, consume=True, title=f"Pay {price} {MARKS}")],
+        deps=[after] if after else [], hide=bool(after), rewards=rewards, optional=True, repeat=True,
+        subtitle=f"{price} {MARK if price == 1 else MARKS}", icon=icon)
+# Supplies
+offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], icon="minecraft:torch")
+offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], icon="minecraft:bread")
+offer("iron", 5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)], icon="minecraft:iron_ingot")
+offer("emeralds", 6.5, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."], icon="minecraft:emerald")
+offer("pearls", 8, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)], icon="minecraft:ender_pearl")
+offer("name_tag", 9.5, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."], icon="minecraft:name_tag")
+offer("saddle", 11, -3, "Saddle", 6, [give("minecraft:saddle")], icon="minecraft:saddle")
+offer("xp", 12.5, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)], icon="minecraft:experience_bottle")
+# Getting around
+offer("nature_compass", 2, -1.5, "Nature's Compass", 15, [give("naturescompass:naturescompass")],
+      ["Points the way to any biome you pick."], icon="naturescompass:naturescompass")
+offer("explorer_compass", 3.5, -1.5, "Explorer's Compass", 30, [give("explorerscompass:explorerscompass")],
+      ["Points the way to any structure you pick: a quicker road to the Meridian's vaults."], after="prologue/journal_1",
+      icon="explorerscompass:explorerscompass")
+offer("warp_scrolls", 5, -1.5, "Warp Scrolls", 10, [give("waystones:warp_scroll", 3)],
+      ["Each one takes you once to any waystone you've activated."], icon="waystones:warp_scroll")
+offer("warp_stone", 6.5, -1.5, "Warp Stone", 40, [give("waystones:warp_stone")],
+      ["A Warp Scroll that never runs out; it needs a short rest between uses."], icon="waystones:warp_stone")
+# Caches
+offer("miners_cache", 2, 0, "Miner's Cache", 6, [random_from("miners_cache")], ["One stack of ore, ingots or gems."], icon="minecraft:raw_iron")
+offer("explorers_cache", 3.5, 0, "Explorer's Cache", 20, [random_from("explorers_cache")],
+      ["One find from the kind of chests explorers dream about."], after="prologue/journal_1", icon="minecraft:chest")
+# Rare finds, each in stock from the chapter that first needs it
+offer("heart", 2, 1.5, "Heart of the Sea", 30, [give("minecraft:heart_of_the_sea")], ["For when buried treasure won't turn up."],
+      after="chapter_1_salt_and_iron/journal", icon="minecraft:heart_of_the_sea")
+offer("nautilus", 3.5, 1.5, "Nautilus Shells", 12, [give("minecraft:nautilus_shell", 4)], ["Eight and a Heart of the Sea make a Conduit."],
+      after="chapter_1_salt_and_iron/journal", icon="minecraft:nautilus_shell")
+offer("trident", 5, 1.5, "Trident", 40, [give("minecraft:trident")], after="chapter_1_salt_and_iron/vault", icon="minecraft:trident")
+offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undying")], after="chapter_2_shrouded_manor/vault",
+      icon="minecraft:totem_of_undying")
+offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)], after="chapter_3_ember_and_steam/journal", icon="minecraft:blaze_rod")
+offer("netherite_template", 9.5, 1.5, "Netherite Upgrade", 40, [give("minecraft:netherite_upgrade_smithing_template")],
+      ["The smithing template that turns diamond gear into netherite."], after="chapter_3_ember_and_steam/journal",
+      icon="minecraft:netherite_upgrade_smithing_template")
+offer("wither_skull", 11, 1.5, "Wither Skeleton Skull", 25, [give("minecraft:wither_skeleton_skull")], ["You'll need three for the Wither."],
+      after="chapter_3_ember_and_steam/vault", icon="minecraft:wither_skeleton_skull")
+offer("elytra", 2, 3, "Elytra", 120, [give("minecraft:elytra")], ["A spare pair, or a pair for a friend."],
+      after="chapter_4_wyrms_hoard/journal", icon="minecraft:elytra")
+offer("shulker_shells", 3.5, 3, "Shulker Shells", 30, [give("minecraft:shulker_shell", 4)], after="chapter_4_wyrms_hoard/vault",
+      icon="minecraft:shulker_shell")
+offer("heavy_core", 5, 3, "Heavy Core", 60, [give("minecraft:heavy_core")], ["The heart of a mace."], after="chapter_4_wyrms_hoard/journal",
+      icon="minecraft:heavy_core")
+offer("notch_apple", 6.5, 3, "Enchanted Golden Apple", 60, [give("minecraft:enchanted_golden_apple")], after="chapter_5_half_life/journal",
+      icon="minecraft:enchanted_golden_apple")
+offer("nether_star", 8, 3, "Nether Star", 150, [give("minecraft:nether_star")], after="chapter_5_half_life/vault", icon="minecraft:nether_star")
+offer("echo_shards", 9.5, 3, "Echo Shards", 25, [give("minecraft:echo_shard", 4)], ["Eight and a compass make a Recovery Compass."],
+      after="chapter_7_deep_archive/journal", icon="minecraft:echo_shard")
+ch.append(x)
+
+TABLES = [
+    Table("miners_cache", "Miner's Cache", [
+        (give("minecraft:raw_iron", 16), 20), (give("minecraft:raw_copper", 24), 20), (give("ironvault:raw_ferrite", 16), 15),
+        (give("minecraft:coal", 32), 15), (give("minecraft:raw_gold", 8), 12), (give("minecraft:redstone", 32), 12),
+        (give("minecraft:lapis_lazuli", 16), 10), (give("minecraft:emerald", 4), 6), (give("minecraft:diamond", 2), 4)]),
+    Table("explorers_cache", "Explorer's Cache", [
+        (give("minecraft:emerald", 12), 10), (give("minecraft:ender_pearl", 8), 10), (give("minecraft:experience_bottle", 16), 10),
+        (give("minecraft:golden_apple", 3), 8), (give("minecraft:diamond", 4), 8), (give("minecraft:name_tag"), 8),
+        (give("minecraft:saddle"), 8), (give("minecraft:nautilus_shell", 2), 6), (give("minecraft:trial_key", 2), 6),
+        (give("minecraft:totem_of_undying"), 3), (give("minecraft:echo_shard", 2), 3), (give("minecraft:heart_of_the_sea"), 2),
+        (give("minecraft:netherite_scrap"), 2), (give("minecraft:sniffer_egg"), 2), (give("minecraft:trident"), 1),
+        (give("minecraft:enchanted_golden_apple"), 1)]),
+]
+
+# ---------------------------------------------------------------- What every quest pays
+# Each quest's rewards: something that helps with what comes next (usually a little more of what the quest asked for, or
+# the next thing you'll want), Meridian Marks, and the experience levels set where the quest is written.
+# key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
+REWARDS = {
+    "prologue": {
+        "welcome": (5, ("minecraft:bread", 4)),
+        "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
+        "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),
+        "logs": (1, ("minecraft:oak_log", 4)), "planks": (1, ("minecraft:oak_planks", 8)), "crafting_table": (1, "minecraft:wooden_axe"),
+        "wooden_pickaxe": (1, ("minecraft:torch", 4)), "cobblestone": (1, "minecraft:stone_shovel"), "stone_tools": (1, "minecraft:stone_hoe"),
+        "furnace": (2, ("minecraft:coal", 4)), "coal": (1, ("minecraft:coal", 8)),
+        "chest": (1, "minecraft:chest"), "backpack": (2, "sophisticatedbackpacks:pickup_upgrade"), "farming": (1, ("minecraft:bone_meal", 8)),
+        "bed": (2, "comforts:sleeping_bag_white"), "food": (2, ("minecraft:pumpkin_pie", 2)), "torches": (1, ("minecraft:lantern", 2)),
+        "raw_ferrite": (1, ("ironvault:raw_ferrite", 2)), "ferrite": (1, ("ironvault:ferrite_ingot", 2)),
+        "raw_copper": (1, ("minecraft:raw_copper", 2)), "copper_ingot": (1, ("minecraft:copper_ingot", 2)),
+        "copper_furnace": (2, "minecraft:coal_block"),
+        "sand": (1, ("minecraft:sand", 8)), "glass": (1, ("minecraft:glass", 4)), "panes": (1, ("minecraft:glass_pane", 8)),
+        "chip": (2, ("minecraft:copper_ingot", 4)), "cable": (1, ("ironvault:cable", 8)),
+        "vault_chest": (5, "ironvault:copper_storage_chip"),
+        "brush": (2,), "journal_1": (10,), "codex": (2, ("minecraft:experience_bottle", 4)),
+        "raw_iron": (1, ("minecraft:raw_iron", 2)), "iron_ingot": (1, ("minecraft:iron_ingot", 2)), "iron_pickaxe": (2, ("minecraft:torch", 16)),
+        "iron_age": (2, "minecraft:iron_helmet"), "iron_furnace": (2, ("minecraft:coal_block", 2)), "diamonds": (3, "minecraft:diamond"),
+        "redstone": (1, ("minecraft:redstone", 8)), "vault_circuit": (2, ("minecraft:iron_ingot", 4)),
+        "terminal": (2, ("ironvault:cable", 8)), "disk_drive": (2, "ironvault:copper_storage_disk"),
+        "power_cell": (2, ("minecraft:copper_ingot", 4)), "coal_generator": (2, ("minecraft:coal_block", 2)),
+        "solar_panel": (2, ("minecraft:glass", 3)),
+        "potato_battery": (2, ("minecraft:potato", 3), ("minecraft:copper_nugget", 3), ("minecraft:iron_nugget", 3)),
+        "network_online": (5, "ironvault:importer"),
+    },
+    "chapter_1_salt_and_iron": {
+        "journal": (5, potion("water_breathing", 2), "minecraft:oak_boat"), "compass": (3, "minecraft:spyglass"),
+        "shipwreck": (3, "minecraft:iron_shovel"),
+        "heart": (5, ("minecraft:nautilus_shell", 4)), "ruins": (3, "minecraft:turtle_helmet"),
+        "schematic": (5, ("ironvault:ferrite_ingot", 2)), "navigation": (3, ("minecraft:map", 2)),
+        "power": (3, "minecraft:lava_bucket"), "infuser": (3, ("minecraft:coal_block", 2)), "steel": (4, ("mekanism:ingot_steel", 4)),
+        "enrichment": (3, "mekanism:upgrade_speed"), "provider": (5, ("ironvault:blank_pattern", 4)),
+        "relic": (20, ("minecraft:sea_lantern", 4)), "vault": (25,), "guardian_farm": (5, ("minecraft:sponge", 4)),
+    },
+    "chapter_2_shrouded_manor": {
+        "journal": (5, ("minecraft:emerald", 4)), "village": (3, ("minecraft:emerald", 8)), "map": (3, "minecraft:saddle"),
+        "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)), "gifts": (4, ("minecraft:golden_carrot", 4)),
+        "purification": (4, "mekanism:upgrade_energy"), "circuit": (3, ("mekanism:basic_control_circuit", 2)),
+        "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,),
+        "learner": (5, ("hostilenetworks:prediction_matrix", 8)), "totems": (5, ("minecraft:experience_bottle", 8)),
+    },
+    "chapter_3_ember_and_steam": {
+        "journal": (5, potion("fire_resistance", 2)), "nether": (3, "minecraft:golden_helmet"), "deltas": (3, ("minecraft:magma_cream", 2)),
+        "quartz": (3, ("minecraft:quartz", 8)), "portal": (3, ("minecraft:obsidian", 4)), "schematic": (5, ("mekanism:ingot_steel", 2)),
+        "powah": (3, ("minecraft:coal_block", 4)), "circuit": (3, "mekanism:advanced_control_circuit"),
+        "autocrafting": (5, ("ironvault:blank_pattern", 8)), "relic": (20, ("minecraft:netherite_scrap", 2)), "vault": (25,),
+        "blaze_farm": (5, ("minecraft:blaze_rod", 8)),
+    },
+    "chapter_4_wyrms_hoard": {
+        "journal": (5, ("minecraft:ender_eye", 4)), "end": (5, "minecraft:carved_pumpkin"), "dragon": (15, ("minecraft:ender_pearl", 8)),
+        "city": (5, potion("slow_falling", 2)), "elytra": (5, ("minecraft:firework_rocket", 32)),
+        "schematic": (5, ("minecraft:shulker_shell", 2)), "trial": (5, ("minecraft:trial_key", 2)),
+        "energizing": (4, ("powah:energizing_rod_basic", 2)), "jetpack": (3, ("mekanism:advanced_control_circuit", 2)),
+        "circuit": (3, "mekanism:elite_control_circuit"), "relic": (20, ("minecraft:wind_charge", 16)), "vault": (25,),
+        "dragonsteel": (5, "iceandfire:dragonsteel_fire_ingot"), "shulker_farm": (5, "minecraft:shulker_box"),
+    },
+    "chapter_5_half_life": {
+        "journal": (5, "minecraft:milk_bucket"), "hazmat": (4, "mekanism:geiger_counter"), "dungeon": (4, ("minecraft:golden_apple", 2)),
+        "schematic": (5, ("mekanism:ingot_lead", 2)), "plastics": (4, ("mekanism:hdpe_sheet", 2)),
+        "cage": (3, ("mysticalagriculture:witherproof_glass", 8)), "wither": (15, "minecraft:beacon"),
+        "wither_model": (5, ("minecraft:iron_block", 9)), "fission": (5, ("mekanismgenerators:fission_reactor_casing", 8)),
+        "turbine": (5, ("mekanismgenerators:turbine_blade", 4)), "waste": (5, "mekanism:pellet_plutonium"),
+        "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
+    },
+    "chapter_6_halcyon": {
+        "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),
+        "halcyon": (5, "minecraft:totem_of_undying"), "radar": (4, "storms:tornado_siren"), "remnants": (5, ("storms:hailstone", 4)),
+        "twisted": (3, ("storms:twisted_planks", 8)), "controller": (5, "storms:lightning_in_a_bottle"),
+        "cellar": (5, ("storms:charged_ender_pearl", 2)), "circuit": (4, "mekanism:ultimate_control_circuit"),
+        "relic": (20, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})), "vault": (25,),
+        "charged_farm": (5, "minecraft:ender_chest"),
+    },
+    "chapter_7_deep_archive": {
+        "journal": (5, potion("night_vision", 2)), "undergarden": (4, ("minecraft:lantern", 8)),
+        "catacombs": (10, ("undergarden:froststeel_ingot", 4)), "schematic": (5, ("minecraft:tinted_glass", 2)),
+        "forgotten": (4, ("undergarden:forgotten_nugget", 4)), "deep_dark": (4, ("minecraft:white_wool", 16)),
+        "glow": (4, ("minecraft:glowstone", 8)), "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)),
+        "relic": (20, "minecraft:recovery_compass"), "vault": (25,), "sculk": (5, ("minecraft:experience_bottle", 16)),
+    },
+    "chapter_8_beyond_the_sky": {
+        "journal": (5, ("minecraft:golden_carrot", 8)), "suit": (4, "stellaris:space_suit_night_vision_module"),
+        "rocket": (5, "stellaris:fuel_bucket"), "moon": (5, ("stellaris:coal_torch", 16)), "lander": (5, ("minecraft:blue_ice", 2)),
+        "desh": (5, ("stellaris:desh_ingot", 4)), "wireless": (5, "ironvault:dimensional_upgrade"),
+        "parts": (4, "mekanism:ultimate_control_circuit"), "relic": (20, "minecraft:netherite_ingot"), "vault": (25,),
+    },
+    "chapter_9_ninth_engine": {
+        "journal": (5, ("mekanism:ultimate_control_circuit", 2)), "schematic": (5, "mekanism:teleportation_core"),
+        "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_polonium", 4)),
+        "cores": (5, ("stellaris:desh_ingot", 2)), "flux": (4, ("fluxnetworks:flux_point", 2)),
+        "uplink": (5, ("minecraft:redstone_block", 8)), "relic": (20, ("mekanism:energy_tablet", 2)),
+        "stabilizer": (5, "minecraft:netherite_ingot"), "vault": (25, ("minecraft:netherite_ingot", 2)),
+    },
+    "finale_the_fold": {
+        "coordinates": (10, ("minecraft:netherite_ingot", 2)), "second_set": (25, ("minecraft:netherite_ingot", 4)),
+        "blend": (10, EB + "eternium_blend"), "forge": (25, "minecraft:netherite_block"), "eternium": (25, ("minecraft:netherite_ingot", 4)),
+        "generator": (25, "mekanism:pellet_antimatter"), "crown": (25, ("minecraft:totem_of_undying", 2)),
+        "armor": (25, ("minecraft:golden_apple", 8)), "blade": (25, "minecraft:enchanted_golden_apple"),
+        "gate": (25, ("minecraft:experience_bottle", 32)), "fold": (25, ("minecraft:enchanted_golden_apple", 2)),
+        "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"), "engine": (50, ("minecraft:firework_rocket", 64)),
+    },
+}
+def pay_out():
+    """Add each quest's gifts and Marks, and order its rewards: items first, then Marks, then experience."""
+    total = 0
+    for c in ch:
+        if c.key == "the_exchange": continue
+        table = REWARDS[c.key]
+        assert set(table) == {q["key"] for q in c.quests}, (c.key, set(table) ^ {q["key"] for q in c.quests})
+        for q in c.quests:
+            marks, *gifts = table[q["key"]]
+            extra = [give(g) if isinstance(g, str) else give(*g) for g in gifts] + [give(COIN, marks)]
+            xp = [r for r in q["rewards"] if r[0]["type"] == "xp_levels"]
+            q["rewards"] = [r for r in q["rewards"] if r[0]["type"] != "xp_levels"] + extra + xp
+            total += marks
+    return total
+
+marks_total = pay_out()
 out = sys.argv[1]
 qdir = os.path.join(out, "config/ftbquests/quests")
 import shutil
 shutil.rmtree(qdir, ignore_errors=True)
-build(ch, out)
+build(ch, out, TABLES)
 with open(os.path.join(qdir, "data.json5"), "w") as f:
     f.write(j5({"version": 13, "default_reward_team": False, "default_consume_items": False, "default_autoclaim_rewards": "disabled",
                 "default_quest_shape": "circle", "default_quest_disable_jei": False, "emergency_items_cooldown": 300,
@@ -474,4 +848,4 @@ with open(os.path.join(qdir, "chapter_groups.json5"), "w") as f:
     f.write(j5({"chapter_groups": []}) + "\n")
 with open(os.path.join(qdir, "lang/en_us/file.json5"), "w") as f:
     f.write(j5({"file.0000000000000001.title": "The Eternal Blade"}) + "\n")
-print(sum(len(c.quests) for c in ch), "quests in", len(ch), "chapters")
+print(sum(len(c.quests) for c in ch), "quests in", len(ch), "chapters;", marks_total, "Marks from the story quests")

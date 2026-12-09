@@ -1,0 +1,90 @@
+{
+	id: "7F6A0496E609E1A7",
+	order_index: 0,
+	loot_size: 1,
+	hide_tooltip: false,
+	use_title: true,
+	rewards: [
+		{
+			id: "59AD7AF66B2C66C3",
+			item: {
+				id: "minecraft:raw_iron",
+				count: 1
+			},
+			count: 16,
+			weight: 20
+		},
+		{
+			id: "3A3521B79E19F2DE",
+			item: {
+				id: "minecraft:raw_copper",
+				count: 1
+			},
+			count: 24,
+			weight: 20
+		},
+		{
+			id: "7FDE86759AC6851A",
+			item: {
+				id: "ironvault:raw_ferrite",
+				count: 1
+			},
+			count: 16,
+			weight: 15
+		},
+		{
+			id: "3C71F134D5E9967E",
+			item: {
+				id: "minecraft:coal",
+				count: 1
+			},
+			count: 32,
+			weight: 15
+		},
+		{
+			id: "72013D531FEFE95A",
+			item: {
+				id: "minecraft:raw_gold",
+				count: 1
+			},
+			count: 8,
+			weight: 12
+		},
+		{
+			id: "52C5ABFD5EF8E153",
+			item: {
+				id: "minecraft:redstone",
+				count: 1
+			},
+			count: 32,
+			weight: 12
+		},
+		{
+			id: "17CBFD72414E17B5",
+			item: {
+				id: "minecraft:lapis_lazuli",
+				count: 1
+			},
+			count: 16,
+			weight: 10
+		},
+		{
+			id: "75A8262AEE7BFB76",
+			item: {
+				id: "minecraft:emerald",
+				count: 1
+			},
+			count: 4,
+			weight: 6
+		},
+		{
+			id: "4E3EB789E761C18E",
+			item: {
+				id: "minecraft:diamond",
+				count: 1
+			},
+			count: 2,
+			weight: 4
+		}
+	]
+}

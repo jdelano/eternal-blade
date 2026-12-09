@@ -29,6 +29,31 @@
 					},
 					consume_items: false
 				}
+			],
+			rewards: [
+				{
+					id: "317A7819203A624C",
+					type: "item",
+					item: {
+						id: "minecraft:golden_carrot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "18CFF8B973BE8875",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "21B734D4D80291EB",
+					type: "xp_levels",
+					xp_levels: 2
+				}
 			]
 		},
 		{
@@ -77,6 +102,23 @@
 			rewards: [
 				{
 					id: "48951E0527211CEC",
+					type: "item",
+					item: {
+						id: "stellaris:space_suit_night_vision_module",
+						count: 1
+					}
+				},
+				{
+					id: "448824F1B48D594A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "253D121C99553420",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -119,6 +161,23 @@
 			rewards: [
 				{
 					id: "65581030728981AC",
+					type: "item",
+					item: {
+						id: "stellaris:fuel_bucket",
+						count: 1
+					}
+				},
+				{
+					id: "48553A291A632015",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "24821B04940B31F0",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -139,6 +198,24 @@
 			rewards: [
 				{
 					id: "725A529A8D67AC74",
+					type: "item",
+					item: {
+						id: "stellaris:coal_torch",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "18D3C577D0DD5E70",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "5ABA80E9C905C165",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -164,6 +241,24 @@
 			rewards: [
 				{
 					id: "61E473F1D27834C1",
+					type: "item",
+					item: {
+						id: "minecraft:blue_ice",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "15F7EF08998506EC",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "021F83E6D97B8D22",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -189,6 +284,24 @@
 			rewards: [
 				{
 					id: "7DEC62845EB9EC41",
+					type: "item",
+					item: {
+						id: "stellaris:desh_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5B35D50781D1854C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "765B82082D6CEAB5",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -222,6 +335,23 @@
 			rewards: [
 				{
 					id: "44D3E6443BA9677B",
+					type: "item",
+					item: {
+						id: "ironvault:dimensional_upgrade",
+						count: 1
+					}
+				},
+				{
+					id: "4C2B75EBE391BE71",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "7D34A4CC6663749E",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -284,6 +414,23 @@
 			rewards: [
 				{
 					id: "3807EC25B0308294",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_control_circuit",
+						count: 1
+					}
+				},
+				{
+					id: "2C4DD9225C52F876",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "53F04DF0A5553FA7",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -310,6 +457,23 @@
 			rewards: [
 				{
 					id: "145CEE06E1FB7D63",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_ingot",
+						count: 1
+					}
+				},
+				{
+					id: "2E4A1F25810C1A4D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "0A95DD6D6C172693",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -340,6 +504,15 @@
 				},
 				{
 					id: "4C4CBFF4C2B78800",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "5DE40F2633375525",
 					type: "xp_levels",
 					xp_levels: 15
 				}

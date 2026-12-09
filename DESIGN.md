@@ -69,7 +69,7 @@ before the Warden, and Halcyon's storms once players can fly.
 
 | # | Chapter | The approach, and where the Schematic is | The core, and the danger its Relic handles | Build (mods) | Relic |
 |---|---|---|---|---|---|
-| | Prologue: The First Page | Trail ruins and desert wells: archaeology with a brush turns up the first journal | None | Iron Furnaces, a first Iron Vault network (Vault Chest, Power Cell, Terminal, Disk Drive) | |
+| | Prologue: The First Page | Trail ruins, desert temples and desert wells: archaeology with a brush turns up the first journal, and the quest before it hands out maps to the nearest desert temple and trail ruins | None | Day one step by step (wood, stone, furnace, smelting), Iron Furnaces, a first Iron Vault network (Vault Chest, Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery) | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | The Shrouded Manor | Villages, where a cartographer sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Mekanism ore tripling, Basic Control Circuits; after the Mansion, Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 3 | Ember and Steam | The Nether's wastes and basalt deltas, on fire resistance potions. Schematic: in a ruined portal | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generators, Advanced Control Circuits, Iron Vault autocrafting; a blaze farm after the fortress | Ember Core |
@@ -91,7 +91,7 @@ Relics end up fused into the Eternal Crown.
 |---|---|---|
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
 | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
-| Ember Core | Immune to fire and lava, clear view in lava | **Inferno** |
+| Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
 | Stormeye Anchor | The wind can't move you; hail and storm lightning can't hit you; earthquakes can't throw you; you see clearly through blizzards, sand storms and eyewalls; you're pulled back up if you fall into the void | **Tempest** (tornadoes, an eyewall and earthquakes called up in the arena) |
@@ -509,8 +509,12 @@ from the same list of mods.
 
 **Phase 1 (done):**
 
-- **The quest book:** the prologue, chapters 1 to 9 and the finale, 133 quests. Each chapter stays hidden until the
-  previous chapter's vault is done.
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 172 quests, plus the Exchange. Each chapter stays
+  hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
+  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,400 across the story.
+- **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
+  chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
+  the story. Two caches sell one random find from an FTB Quests reward table.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
 - **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Stormeye Anchor's
@@ -522,7 +526,9 @@ from the same list of mods.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
 - **The Meridian vault doors,** which open only for someone wearing that chapter's Relic. Redstone, explosions and
   pistons can't open or break them.
-- **Loot:** journal 1 in trail ruins and desert wells, and seven Schematics in their chapters' structures. The
+- **Loot:** journal 1 in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
+  structures. Explorer maps to the nearest desert temple and trail ruins (`loot_table/maps/`), which the quest book
+  hands out with `/loot`. The
   Stormeye Anchor's and the Dynamo Heart's Schematics come with Halcyon and Ada's workshop.
 
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be

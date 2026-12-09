@@ -29,6 +29,31 @@
 					},
 					consume_items: false
 				}
+			],
+			rewards: [
+				{
+					id: "19DB088C97198652",
+					type: "item",
+					item: {
+						id: "minecraft:ender_eye",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "137405B83A8417C4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "503379E83CBBB715",
+					type: "xp_levels",
+					xp_levels: 2
+				}
 			]
 		},
 		{
@@ -46,6 +71,23 @@
 			rewards: [
 				{
 					id: "0492451562292FF6",
+					type: "item",
+					item: {
+						id: "minecraft:carved_pumpkin",
+						count: 1
+					}
+				},
+				{
+					id: "54E4899960502286",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "3A226120779E8C07",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -67,6 +109,24 @@
 			rewards: [
 				{
 					id: "0A6D9E722CD97729",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "5722D2A5325B28BB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 15
+				},
+				{
+					id: "2D4772A7B4337FE4",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -97,6 +157,29 @@
 			rewards: [
 				{
 					id: "71CB243F179D6F97",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:slow_falling"
+							}
+						}
+					},
+					count: 2
+				},
+				{
+					id: "65B6EFF09896F3DF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "0AF33819A16A72AA",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -121,6 +204,24 @@
 			rewards: [
 				{
 					id: "338256D5CF10BB9B",
+					type: "item",
+					item: {
+						id: "minecraft:firework_rocket",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "71516AFDD78809BE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "12E2734320E32054",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -146,6 +247,24 @@
 			rewards: [
 				{
 					id: "5571C04159FED0B0",
+					type: "item",
+					item: {
+						id: "minecraft:shulker_shell",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "234EF4C304EA49F1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "2D12D77014C46AD0",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -175,6 +294,24 @@
 			rewards: [
 				{
 					id: "4A0A3A293F5AD80A",
+					type: "item",
+					item: {
+						id: "minecraft:trial_key",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5AC870D55890F21F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "3F43BD703A0632D1",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -219,6 +356,24 @@
 			rewards: [
 				{
 					id: "173669D40876DA1D",
+					type: "item",
+					item: {
+						id: "powah:energizing_rod_basic",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "74C2CE407F81C5C8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "28B4FD9C65CC9554",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -243,6 +398,24 @@
 			rewards: [
 				{
 					id: "0F843A90E591AF7A",
+					type: "item",
+					item: {
+						id: "mekanism:advanced_control_circuit",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "775B9E77A145C8A6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "773E0BA2FA69D127",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -268,6 +441,23 @@
 			rewards: [
 				{
 					id: "1A2403929E66A547",
+					type: "item",
+					item: {
+						id: "mekanism:elite_control_circuit",
+						count: 1
+					}
+				},
+				{
+					id: "3C61ECF666483606",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "263B1C64919FE932",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -294,6 +484,24 @@
 			rewards: [
 				{
 					id: "1BF5FDF76BEDDFC2",
+					type: "item",
+					item: {
+						id: "minecraft:wind_charge",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "33B48DEE7C380FAD",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "214B0DD19F876EF9",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -324,6 +532,15 @@
 				},
 				{
 					id: "6377C50CBA34FD81",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "0850C60D1283F212",
 					type: "xp_levels",
 					xp_levels: 15
 				}
@@ -349,6 +566,23 @@
 			rewards: [
 				{
 					id: "2C5B885E78D6CA97",
+					type: "item",
+					item: {
+						id: "iceandfire:dragonsteel_fire_ingot",
+						count: 1
+					}
+				},
+				{
+					id: "502849C9DE2ECA99",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "43E680B6EF77A8A1",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -375,6 +609,23 @@
 			rewards: [
 				{
 					id: "01C81CFD2BF185A4",
+					type: "item",
+					item: {
+						id: "minecraft:shulker_box",
+						count: 1
+					}
+				},
+				{
+					id: "7702F9901487B925",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "520BD4E43AFC89B4",
 					type: "xp_levels",
 					xp_levels: 5
 				}
