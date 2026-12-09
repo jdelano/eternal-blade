@@ -96,6 +96,12 @@ In the CurseForge app, choose **Create Custom Profile → Import** and pick the 
 Meridian vaults, Halcyon, the Fold, Entropy, and the Eternal Blade and Armor (see [DESIGN.md](DESIGN.md)). It's a
 NeoForge mod built with Gradle, and needs Java 25. `.packwizignore` keeps the folder out of the pack.
 
+It also carries fixes for other mods' bugs, as mixins under `mod/src/main/java/dev/eternalblade/mixin/compat/`:
+
+| Mod | Bug | Fix |
+| --- | --- | --- |
+| ExtendedAE 1.1.2 | Its Assembler Matrix Glass model closes the block-atlas sprite it draws with, which frees the texture. Mekanism builds that model before the atlas is uploaded, so the upload reads freed memory. On a Mac, Apple's graphics driver crashes the game at startup (`SIGSEGV` in `AGXMetal…`, under `TextureAtlas.uploadInitialContents`). | Never close the sprite there. Remove the mixin once ExtendedAE fixes it. |
+
 Build it (the jar lands in `mod/build/libs/`):
 
 ```bash
