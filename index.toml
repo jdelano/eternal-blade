@@ -38,43 +38,43 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "4b61350bd88377044d9593b655b4c7acbcd628c2535475fef7db4417c35cbb45"
+hash = "653b44d749563cd589db5a0f46e0ebdc90652b29ab3cd5af1c4fe8377be9d526"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_shrouded_manor.json5"
-hash = "87bb9a59323d29ae82cb83067b35b48e3f6d08c4c944916c5bb01c579275d348"
+hash = "927c37ba7adc54e1438a280439669684aa3b496b6dfacbc1d26b628dcbe6516d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_ember_and_steam.json5"
-hash = "1a2c2dcd96ab134d89a92894a790da494c654a242eb3d9361e885495a37bbcbc"
+hash = "bd6f09506de2484726b7edcaab2f3facb0cb70b89d1fbdf2fde3352762b1b875"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_wyrms_hoard.json5"
-hash = "8b4f772c39bd9b2cf214f4e18b227ffe870da6eef01affdeb4bca58e1accf6e8"
+hash = "0e7d26a440ece6ed603baff0d14f61ef76981a229cb46e194708c3e9c2566876"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
-hash = "e27aeaa0492edaad651ae06993242aadeccbf2d933a18c57a496a3b9331a8b2b"
+hash = "9ef11684648c6eb3e97182d45fc9ae9dbdbb7669a03cff96e4553dfb669adb38"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
-hash = "3459c7e95ae8360d1c622351fb21f21cb95ed60333990352fafd84372471633d"
+hash = "109176ae6e05af0baf6cfa98d6f51bbb41d59eda178f0fb4e681eda5ee5f0366"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_deep_archive.json5"
-hash = "a0f955ac87549b7533873398c7be20052980e2981c9a453fb506beac969f1a91"
+hash = "e727a75eb998174a8cb5883454458d8ac2487146ca63247ec0cf36b43581c388"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "b4a111a6733a5be6fc35efb548365493be2e5399ffe3ecf2d69f26009e4e6562"
+hash = "68b9bd1f7c6e74454b2f09b3e8eefc8877405a7c64af7f825f08f326a6cd082b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_ninth_engine.json5"
-hash = "c439ebd7b3166011308f14ff6211623b54cfb69029978770a6e1edaea3456248"
+hash = "cb3f0175672304e8b6f19621ba96d4bca1be61c8f5b30bc55d1bf99f824b977d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "4c0e224a201b009bda6ef1f65aed3cbc5adabcda148e13a668a7dc7300cba7d6"
+hash = "1f079d06e1352228d0a83a18d96e64d5ba1ccf7d550c3c28292aa0691e2327d1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
@@ -98,39 +98,39 @@ hash = "a69ba26ac32ee729255a632826bc06fd7e1453b9ef6fc61c3b4412ce33f1bc0c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_shrouded_manor.json5"
-hash = "55e3c5c57f9b2b32814d100fdf94dec3bb84505df1cf68c1432876f2e206a31b"
+hash = "b2e3ee87aebce4312823c89f7dcff531f29634e30effb7e10fed6c2e7ef9802e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_ember_and_steam.json5"
-hash = "d5dd142ef677484bf19c0bfb4e76dfbcd048a98dd31062a17beb77c8e378d5b6"
+hash = "3dbd1ddfffbbd13066a0434ea8aa336985f5e798da3bf0ef0b8650d5a88dafe6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_wyrms_hoard.json5"
-hash = "078cf87237c70969400262a923a476aad24773e9b2bc708075d783898ddc9c39"
+hash = "32c0577e9ee3f79618d88d9bedf38bef32422f47ec4c2b76f66240235c131182"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"
-hash = "2cf22bf782eb611894dda0cb38d05d6b033f46a2df1c07efe63cdeb83ba9f0ef"
+hash = "5091316975a7deb39af9a28d7db327e0843486d4a4e81bbc50b2681913126f6f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
-hash = "2670c84400859f184207d9e25e7fb1f421733e3d120061460b7c4a8a1b8b1437"
+hash = "41163b782be4be3b4cc0e1472f2ec6e894aeaed0f33247c213699261c2df434e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_deep_archive.json5"
-hash = "36f11e1fd5d1ea5475f31b36c8185c461a696be5f4f9b417a7c3544f9aecf369"
+hash = "d1726c463be57bd9804e752f2b96e1eca7279e473ece57fc04d6ef5c26cbade6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "67d2f840a63d4c6a78d7caad1d0c477668a6d0836e015498a2f149bb5ca2dc1a"
+hash = "6439132304249410b3b9bd2db5e3c6741929d2899f05b3715563f40e04ecc993"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_ninth_engine.json5"
-hash = "ccb2b40c5f6426a38948668b7200ca528e69d49989233ac412724d9e83c28437"
+hash = "46f31103b90d4dd380923e6375d3399b039184680f5e538cf9f592b1392c56da"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "3db3aa6a19f50341f0f8bc6a5fe1b2d4ce0f82f9804b150ad1380479de777de6"
+hash = "4b9882c48bf4fd87df49c95f34b07170ffa9554fe2c84cec11c6fa2a2272133d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

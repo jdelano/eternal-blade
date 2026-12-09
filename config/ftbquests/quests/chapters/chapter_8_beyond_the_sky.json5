@@ -57,10 +57,110 @@
 			]
 		},
 		{
-			id: "4B6096F37FA89111",
+			id: "2588F4C05D05A807",
 			x: 2.5,
 			y: -2,
 			dependencies: ["5B1507B9843A5797"],
+			icon: {
+				id: "stellaris:titanium_ingot",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "621BA1C0ACC06AE3",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/titanium)"
+						}
+					},
+					count: 32,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4A9606EBE04AD19B",
+					type: "item",
+					item: {
+						id: "stellaris:titanium_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "051F49E93E575DB8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "481B021381BB77DA",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4CF87188BD025C3F",
+			x: 2.5,
+			y: -0.5,
+			dependencies: ["5B1507B9843A5797"],
+			icon: {
+				id: "stellaris:silicon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "274642100515DAF1",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:silicon)"
+						}
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "42C7DF373E9376F9",
+					type: "item",
+					item: {
+						id: "minecraft:quartz",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "043D3BDA61FC930A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "2A2993FE51A67F5D",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4B6096F37FA89111",
+			x: 6.5,
+			y: -3,
+			dependencies: ["2588F4C05D05A807"],
 			tasks: [
 				{
 					id: "3A9A769DD8ECBC15",
@@ -125,10 +225,52 @@
 			]
 		},
 		{
+			id: "0F6228F94D49F4FC",
+			x: 4.5,
+			y: -1.5,
+			dependencies: ["2588F4C05D05A807", "4CF87188BD025C3F"],
+			tasks: [
+				{
+					id: "6946A8A206CFB8CB",
+					type: "item",
+					item: {
+						id: "stellaris:engineering_station",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "284AD863FCA7DD76",
+					type: "item",
+					item: {
+						id: "stellaris:titanium_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "2EE7CD0FAEE3BD91",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "49DDEBB884E82528",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "5E41B96453B68AF1",
-			x: 2.5,
-			y: 0,
-			dependencies: ["5B1507B9843A5797"],
+			x: 6.5,
+			y: -1.5,
+			dependencies: ["0F6228F94D49F4FC"],
 			tasks: [
 				{
 					id: "5FDD637F623BBBC4",
@@ -147,15 +289,6 @@
 						count: 1
 					},
 					consume_items: false
-				},
-				{
-					id: "1DDE79B3E591ACE5",
-					type: "item",
-					item: {
-						id: "stellaris:fuel_refinery",
-						count: 1
-					},
-					consume_items: false
 				}
 			],
 			rewards: [
@@ -163,7 +296,7 @@
 					id: "65581030728981AC",
 					type: "item",
 					item: {
-						id: "stellaris:fuel_bucket",
+						id: "stellaris:space_suit_oxygen_module_tier_1",
 						count: 1
 					}
 				},
@@ -184,10 +317,78 @@
 			]
 		},
 		{
-			id: "04B29BF27C954413",
+			id: "56B8D7A6211BA75F",
 			x: 4.5,
-			y: -1,
-			dependencies: ["4B6096F37FA89111", "5E41B96453B68AF1"],
+			y: 0.25,
+			dependencies: ["2588F4C05D05A807", "4CF87188BD025C3F"],
+			tasks: [
+				{
+					id: "794942CD62A204DA",
+					type: "item",
+					item: {
+						id: "stellaris:oil_finder",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "01CF85122046254F",
+					type: "item",
+					item: {
+						id: "stellaris:pumpjack",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "4A56FC35C03AB8DC",
+					type: "item",
+					item: {
+						id: "stellaris:fuel_refinery",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2BB8766A62C8C2FD",
+					type: "item",
+					item: {
+						id: "stellaris:fuel_bucket",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2E7DAC6294C6FF71",
+					type: "item",
+					item: {
+						id: "stellaris:fuel_bucket",
+						count: 1
+					}
+				},
+				{
+					id: "3B1267B72BB083B8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "39364A2F79EC4868",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "04B29BF27C954413",
+			x: 8.5,
+			y: -1.5,
+			dependencies: ["4B6096F37FA89111", "5E41B96453B68AF1", "56B8D7A6211BA75F"],
 			tasks: [
 				{
 					id: "76B455C59316B35B",
@@ -223,8 +424,8 @@
 		},
 		{
 			id: "4FE45A798F12656A",
-			x: 6.5,
-			y: -2,
+			x: 10.5,
+			y: -2.5,
 			shape: "diamond",
 			dependencies: ["04B29BF27C954413"],
 			tasks: [
@@ -266,8 +467,8 @@
 		},
 		{
 			id: "0A0F18A5908B4F43",
-			x: 6.5,
-			y: 0,
+			x: 10.5,
+			y: -0.75,
 			dependencies: ["04B29BF27C954413"],
 			tasks: [
 				{
@@ -309,9 +510,9 @@
 		},
 		{
 			id: "3D5A300A45ED25E3",
-			x: 8.5,
+			x: 10.5,
 			y: 1.5,
-			dependencies: ["04B29BF27C954413"],
+			dependencies: ["04B29BF27C954413", "7FD35276B99C421C"],
 			tasks: [
 				{
 					id: "2522021BF9812B3C",
@@ -359,9 +560,9 @@
 		},
 		{
 			id: "16B9E5CBCC441E3D",
-			x: 2.5,
-			y: 3,
-			dependencies: ["5B1507B9843A5797"],
+			x: 6.5,
+			y: 2,
+			dependencies: ["5B1507B9843A5797", "5EAAE95A7432E81E", "4EA3C3F7721D2EBF", "0FF99D2528F12C11"],
 			tasks: [
 				{
 					id: "622F7B9506021334",
@@ -438,7 +639,7 @@
 		},
 		{
 			id: "21A12B547D6A9B01",
-			x: 9,
+			x: 13,
 			y: -1,
 			shape: "gear",
 			size: 2,
@@ -481,7 +682,7 @@
 		},
 		{
 			id: "02C9E124B9CA168E",
-			x: 12,
+			x: 15.5,
 			y: -1,
 			shape: "hexagon",
 			size: 2.5,

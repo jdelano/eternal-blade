@@ -57,10 +57,53 @@
 			]
 		},
 		{
-			id: "0F3D761FD844021E",
+			id: "16851DA8F78D0B6A",
 			x: 2.5,
-			y: -2,
+			y: -3,
 			dependencies: ["41FFF717D0E064C8"],
+			tasks: [
+				{
+					id: "2FCD14ADFAB1651F",
+					type: "item",
+					item: {
+						id: "minecraft:ender_eye",
+						count: 1
+					},
+					count: 12,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "66CE8807C8E77630",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4AE367B41B9528AB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "20E9E3A76C8F33ED",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0F3D761FD844021E",
+			x: 4.5,
+			y: -3,
+			dependencies: ["16851DA8F78D0B6A"],
 			tasks: [
 				{
 					id: "6F3FB5AEFA0940E5",
@@ -95,8 +138,8 @@
 		},
 		{
 			id: "176A648E333E5236",
-			x: 4.5,
-			y: -2,
+			x: 6.5,
+			y: -3,
 			dependencies: ["0F3D761FD844021E"],
 			tasks: [
 				{
@@ -134,8 +177,8 @@
 		},
 		{
 			id: "75ED750590BD999B",
-			x: 6.5,
-			y: -2,
+			x: 8.5,
+			y: -3,
 			dependencies: ["176A648E333E5236"],
 			tasks: [
 				{
@@ -187,8 +230,8 @@
 		},
 		{
 			id: "60A80276DE3074BD",
-			x: 8.5,
-			y: -3,
+			x: 10.5,
+			y: -4,
 			dependencies: ["75ED750590BD999B"],
 			tasks: [
 				{
@@ -229,8 +272,8 @@
 		},
 		{
 			id: "3CE4B2D368228694",
-			x: 8.5,
-			y: -1,
+			x: 10.5,
+			y: -2,
 			shape: "diamond",
 			dependencies: ["75ED750590BD999B"],
 			tasks: [
@@ -273,7 +316,7 @@
 		{
 			id: "18036CF83C4E4B78",
 			x: 2.5,
-			y: 1,
+			y: -0.5,
 			dependencies: ["41FFF717D0E064C8"],
 			tasks: [
 				{
@@ -320,8 +363,8 @@
 		{
 			id: "001B3CA2624C6ACA",
 			x: 2.5,
-			y: 3,
-			dependencies: ["41FFF717D0E064C8"],
+			y: 1.5,
+			dependencies: ["41FFF717D0E064C8", "4CF132BC0F820A41"],
 			tasks: [
 				{
 					id: "4C3CBFBC29AF47CA",
@@ -380,10 +423,60 @@
 			]
 		},
 		{
+			id: "084E8ADBDE5034F9",
+			x: 2.5,
+			y: 3.5,
+			dependencies: ["41FFF717D0E064C8"],
+			icon: {
+				id: "mekanism:ingot_tin",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "06CBAD1D87E43E1D",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/tin)"
+						}
+					},
+					count: 3,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3823C08A9CAE01F9",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_tin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "3652830F5984D48F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "439403F71CF521A1",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "240D3F7B2E2CF0D2",
 			x: 4.5,
-			y: 3,
-			dependencies: ["41FFF717D0E064C8"],
+			y: 3.5,
+			dependencies: ["084E8ADBDE5034F9", "4313DB266ED558E0"],
 			tasks: [
 				{
 					id: "211F3FCDE95E3FE6",
@@ -422,10 +515,53 @@
 			]
 		},
 		{
+			id: "14BB9CF133E6B393",
+			x: 2.5,
+			y: 5.5,
+			dependencies: ["41FFF717D0E064C8", "5AD99630CAC53087"],
+			tasks: [
+				{
+					id: "57C54961532D2C16",
+					type: "item",
+					item: {
+						id: "mekanism:alloy_reinforced",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5EEA950E2ABBEB91",
+					type: "item",
+					item: {
+						id: "minecraft:diamond",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "3B3D0980E19CFAD2",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "345AE482D18CCC60",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "6337B7A9CDEED4EC",
-			x: 6.5,
-			y: 3,
-			dependencies: ["240D3F7B2E2CF0D2"],
+			x: 4.5,
+			y: 5.5,
+			dependencies: ["14BB9CF133E6B393", "32EBF3793C94717C"],
 			tasks: [
 				{
 					id: "44C3F166497AEB19",
@@ -465,11 +601,11 @@
 		},
 		{
 			id: "41324A895A91E6EA",
-			x: 11,
-			y: 1,
+			x: 12.5,
+			y: 0.5,
 			shape: "gear",
 			size: 2,
-			dependencies: ["60A80276DE3074BD", "3CE4B2D368228694", "18036CF83C4E4B78", "001B3CA2624C6ACA", "6337B7A9CDEED4EC"],
+			dependencies: ["60A80276DE3074BD", "3CE4B2D368228694", "18036CF83C4E4B78", "001B3CA2624C6ACA", "240D3F7B2E2CF0D2", "6337B7A9CDEED4EC"],
 			tasks: [
 				{
 					id: "115F4A6062F048F0",
@@ -509,8 +645,8 @@
 		},
 		{
 			id: "4A6FCDA3872A9250",
-			x: 14,
-			y: 1,
+			x: 15,
+			y: 0.5,
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["41324A895A91E6EA"],
@@ -548,8 +684,8 @@
 		},
 		{
 			id: "5260E1CF901DBB3E",
-			x: 14,
-			y: 4,
+			x: 15,
+			y: 3,
 			dependencies: ["4A6FCDA3872A9250"],
 			optional: true,
 			tasks: [
@@ -590,8 +726,8 @@
 		},
 		{
 			id: "25497D5C363FFA7F",
-			x: 16,
-			y: 4,
+			x: 17,
+			y: 3,
 			dependencies: ["4A6FCDA3872A9250"],
 			optional: true,
 			tasks: [

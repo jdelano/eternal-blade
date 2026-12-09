@@ -532,9 +532,9 @@ from the same list of mods.
 
 **Phase 1 (done):**
 
-- **The quest book:** the prologue, chapters 1 to 9 and the finale, 172 quests, plus the Exchange. Each chapter stays
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 215 quests, plus the Exchange. Each chapter stays
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
-  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,400 across the story.
+  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,500 across the story.
 - **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
   chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
   the story. Two caches sell one random find from an FTB Quests reward table.

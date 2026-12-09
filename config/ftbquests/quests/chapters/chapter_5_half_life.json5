@@ -56,10 +56,60 @@
 			]
 		},
 		{
-			id: "77866526DF8C74AB",
+			id: "0AD79795E2F8AAA4",
 			x: 2.5,
-			y: -2,
+			y: -3,
 			dependencies: ["3AF20189DA1C2338"],
+			icon: {
+				id: "mekanism:ingot_lead",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "387D1960167ECC63",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/lead)"
+						}
+					},
+					count: 32,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "722CFBA8A4B2FD47",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_lead",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "3CBADAA2485B307D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "193700D602E4AB80",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "77866526DF8C74AB",
+			x: 4.5,
+			y: -3,
+			dependencies: ["0AD79795E2F8AAA4"],
 			tasks: [
 				{
 					id: "1076C6D631E5C2B9",
@@ -125,8 +175,8 @@
 		},
 		{
 			id: "64C4F9210D70883A",
-			x: 4.5,
-			y: -2,
+			x: 6.5,
+			y: -3,
 			dependencies: ["77866526DF8C74AB"],
 			tasks: [
 				{
@@ -163,8 +213,8 @@
 		},
 		{
 			id: "5ED2B42D52749E14",
-			x: 6.5,
-			y: -2,
+			x: 8.5,
+			y: -3,
 			shape: "diamond",
 			dependencies: ["64C4F9210D70883A"],
 			tasks: [
@@ -205,10 +255,179 @@
 			]
 		},
 		{
-			id: "2BA766C029966268",
+			id: "0D5F738EE0F91272",
 			x: 2.5,
-			y: 1,
+			y: -1,
 			dependencies: ["3AF20189DA1C2338"],
+			tasks: [
+				{
+					id: "05CD4645D71E1257",
+					type: "item",
+					item: {
+						id: "mekanism:crusher",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7FE954A92B00A0AA",
+					type: "item",
+					item: {
+						id: "minecraft:obsidian",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4D0B6D5378A3B607",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "6DA626F63FC612A0",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "01EE08FCFB54D38E",
+			x: 4.5,
+			y: -1,
+			dependencies: ["0D5F738EE0F91272"],
+			tasks: [
+				{
+					id: "506F4082B7656A7D",
+					type: "item",
+					item: {
+						id: "mekanism:bio_fuel",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3C9C2EBBCB66AEAB",
+					type: "item",
+					item: {
+						id: "minecraft:kelp",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "6A1ACC430AE4CFA1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1B75963E0A098147",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2318C85B5A5ECD8A",
+			x: 2.5,
+			y: 0.5,
+			dependencies: ["3AF20189DA1C2338"],
+			tasks: [
+				{
+					id: "75E0D1D418335336",
+					type: "item",
+					item: {
+						id: "mekanism:pressurized_reaction_chamber",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "45B238E8B79EEFC2",
+					type: "item",
+					item: {
+						id: "mekanism:basic_chemical_tank",
+						count: 1
+					}
+				},
+				{
+					id: "3D31C219404FC442",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "2DA176AE47BA1F15",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "30C09ACA216A317C",
+			x: 6.5,
+			y: -0.25,
+			dependencies: ["01EE08FCFB54D38E", "2318C85B5A5ECD8A", "4313DB266ED558E0"],
+			tasks: [
+				{
+					id: "4824381A96BE5AAE",
+					type: "item",
+					item: {
+						id: "mekanism:substrate",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "33D3E2B6A2CB355B",
+					type: "item",
+					item: {
+						id: "mekanism:substrate",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4C8F81B86D59449E",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "15D1972B077146E7",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2BA766C029966268",
+			x: 8.5,
+			y: -0.25,
+			dependencies: ["30C09ACA216A317C"],
 			tasks: [
 				{
 					id: "015DA2080860AE8E",
@@ -218,25 +437,6 @@
 						count: 1
 					},
 					count: 2,
-					consume_items: false
-				},
-				{
-					id: "16E3DCCD99689E55",
-					type: "item",
-					item: {
-						id: "mekanism:ingot_lead",
-						count: 1
-					},
-					count: 2,
-					consume_items: false
-				},
-				{
-					id: "2573641E3E5581EF",
-					type: "item",
-					item: {
-						id: "mekanism:alloy_reinforced",
-						count: 1
-					},
 					consume_items: false
 				}
 			],
@@ -269,19 +469,17 @@
 		{
 			id: "16B62C7125A47866",
 			x: 2.5,
-			y: 3,
+			y: 2.5,
 			dependencies: ["3AF20189DA1C2338"],
 			optional: true,
+			icon: {
+				id: "mysticalagriculture:witherproof_block",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1CB133ED77C28525",
-					type: "item",
-					item: {
-						id: "mysticalagriculture:witherproof_block",
-						count: 1
-					},
-					count: 16,
-					consume_items: false
+					type: "checkmark"
 				}
 			],
 			rewards: [
@@ -313,7 +511,7 @@
 		{
 			id: "37DE1ABE8ADA10EB",
 			x: 4.5,
-			y: 3,
+			y: 2.5,
 			dependencies: ["3AF20189DA1C2338"],
 			tasks: [
 				{
@@ -360,8 +558,8 @@
 		{
 			id: "7F84A901A5484B93",
 			x: 6.5,
-			y: 4.5,
-			dependencies: ["37DE1ABE8ADA10EB"],
+			y: 2.5,
+			dependencies: ["37DE1ABE8ADA10EB", "19B8C531DC9E5F43"],
 			optional: true,
 			tasks: [
 				{
@@ -402,10 +600,60 @@
 			]
 		},
 		{
+			id: "4823750107D18E77",
+			x: 0.75,
+			y: -4.75,
+			dependencies: ["3AF20189DA1C2338"],
+			icon: {
+				id: "mekanism:raw_uranium",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6C93437BA8E8AF31",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:raw_materials/uranium)"
+						}
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "19CDE35AA1BA9C58",
+					type: "item",
+					item: {
+						id: "mekanism:fluorite_gem",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "282290DA21B61843",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "391B8F2FFCD3A004",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "77663C08FE6B1195",
 			x: 2.5,
-			y: 6,
-			dependencies: ["2BA766C029966268"],
+			y: -4.75,
+			dependencies: ["0AD79795E2F8AAA4", "4823750107D18E77", "6337B7A9CDEED4EC"],
 			tasks: [
 				{
 					id: "55BBB5AE49D6C93C",
@@ -467,8 +715,8 @@
 		{
 			id: "7058B55B93BFBD25",
 			x: 4.5,
-			y: 6,
-			dependencies: ["77663C08FE6B1195"],
+			y: -4.75,
+			dependencies: ["77663C08FE6B1195", "515A7EC5CA9F7F4B"],
 			tasks: [
 				{
 					id: "5CD33EDAF98FA041",
@@ -547,9 +795,9 @@
 		},
 		{
 			id: "4EA3C3F7721D2EBF",
-			x: 6.5,
-			y: 6,
-			dependencies: ["7058B55B93BFBD25"],
+			x: 4.5,
+			y: -6.25,
+			dependencies: ["77663C08FE6B1195"],
 			tasks: [
 				{
 					id: "7B265BF787E5BD26",
@@ -597,11 +845,11 @@
 		},
 		{
 			id: "19D5732686F21008",
-			x: 9,
-			y: 1,
+			x: 11,
+			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["5ED2B42D52749E14", "2BA766C029966268"],
+			dependencies: ["5ED2B42D52749E14", "2BA766C029966268", "6337B7A9CDEED4EC"],
 			tasks: [
 				{
 					id: "1ABAF89769F1C230",
@@ -641,11 +889,11 @@
 		},
 		{
 			id: "2FC3B759A1CC7ABB",
-			x: 12,
-			y: 1,
+			x: 13.5,
+			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["19D5732686F21008", "37DE1ABE8ADA10EB"],
+			dependencies: ["19D5732686F21008"],
 			tasks: [
 				{
 					id: "258E9C918421DC73",

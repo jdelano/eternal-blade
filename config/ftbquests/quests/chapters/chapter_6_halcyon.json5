@@ -60,7 +60,7 @@
 			id: "52D37F1B35CBA1D2",
 			x: 2.5,
 			y: -1,
-			dependencies: ["11FF2C1B304526B8"],
+			dependencies: ["11FF2C1B304526B8", "7058B55B93BFBD25"],
 			tasks: [
 				{
 					id: "15FED4CF914AEFFC",
@@ -137,7 +137,7 @@
 		{
 			id: "1D605AFA7631E3F7",
 			x: 2.5,
-			y: 2,
+			y: 1.5,
 			dependencies: ["11FF2C1B304526B8"],
 			tasks: [
 				{
@@ -258,9 +258,8 @@
 		{
 			id: "0A2CB2BF2D746721",
 			x: 8.5,
-			y: -3,
+			y: -3.5,
 			dependencies: ["5C607AC54842AB07"],
-			optional: true,
 			tasks: [
 				{
 					id: "72CF1B0BE072A8CF",
@@ -269,7 +268,7 @@
 						id: "storms:twisted_planks",
 						count: 1
 					},
-					count: 4,
+					count: 2,
 					consume_items: false
 				}
 			],
@@ -301,10 +300,9 @@
 		},
 		{
 			id: "0260E80934C03622",
-			x: 6.5,
-			y: -4,
+			x: 8.5,
+			y: -2,
 			dependencies: ["5C607AC54842AB07"],
-			optional: true,
 			icon: {
 				id: "storms:shaken_sand",
 				count: 1
@@ -351,22 +349,55 @@
 			]
 		},
 		{
-			id: "408C502DEC8578C7",
-			x: 8.5,
-			y: -1,
-			dependencies: ["5C607AC54842AB07"],
+			id: "4780A961D0569416",
+			x: 10.5,
+			y: -2,
+			dependencies: ["0A2CB2BF2D746721", "0260E80934C03622"],
 			tasks: [
 				{
-					id: "725A4679CB588D0A",
+					id: "40D94138758FFBDC",
 					type: "item",
 					item: {
 						id: "storms:storm_core",
 						count: 1
 					},
 					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "253063870CC03F48",
+					type: "item",
+					item: {
+						id: "storms:bottled_rain",
+						count: 1
+					},
+					count: 2
 				},
 				{
-					id: "3A09595A38FEB2AA",
+					id: "22D5410092792BB0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "7D59EB2C12E1C024",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "408C502DEC8578C7",
+			x: 12.5,
+			y: -3.5,
+			dependencies: ["4780A961D0569416", "7FD35276B99C421C"],
+			tasks: [
+				{
+					id: "725A4679CB588D0A",
 					type: "item",
 					item: {
 						id: "storms:weather_controller",
@@ -403,7 +434,7 @@
 		{
 			id: "17E8D0545854E184",
 			x: 6.5,
-			y: 0.5,
+			y: 0,
 			shape: "diamond",
 			dependencies: ["1825F5666AECC0FF"],
 			tasks: [
@@ -444,10 +475,53 @@
 			]
 		},
 		{
+			id: "3B347E3377E012B8",
+			x: 2.5,
+			y: 3.5,
+			dependencies: ["11FF2C1B304526B8", "0D5F738EE0F91272"],
+			tasks: [
+				{
+					id: "34CEAEF0EB89795A",
+					type: "item",
+					item: {
+						id: "mekanism:dust_refined_obsidian",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "04E0415B27C58FA5",
+					type: "item",
+					item: {
+						id: "mekanism:enriched_diamond",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "55F4071623C72875",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "10000F3807C46F20",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "0FF99D2528F12C11",
 			x: 4.5,
-			y: 2,
-			dependencies: ["11FF2C1B304526B8"],
+			y: 3.5,
+			dependencies: ["3B347E3377E012B8", "6337B7A9CDEED4EC"],
 			tasks: [
 				{
 					id: "27709D699A383408",
@@ -487,11 +561,11 @@
 		},
 		{
 			id: "09BAE4F7B53F0C12",
-			x: 11,
+			x: 13,
 			y: 0.5,
 			shape: "gear",
 			size: 2,
-			dependencies: ["17E8D0545854E184", "408C502DEC8578C7", "1D605AFA7631E3F7", "0FF99D2528F12C11"],
+			dependencies: ["17E8D0545854E184", "4780A961D0569416", "1D605AFA7631E3F7", "0FF99D2528F12C11"],
 			tasks: [
 				{
 					id: "443A635EEB07638D",
@@ -535,7 +609,7 @@
 		},
 		{
 			id: "7DE3B45C459ACEC4",
-			x: 14,
+			x: 15.5,
 			y: 0.5,
 			shape: "hexagon",
 			size: 2.5,
@@ -574,9 +648,9 @@
 		},
 		{
 			id: "114616199FFA5082",
-			x: 14,
-			y: 3.5,
-			dependencies: ["7DE3B45C459ACEC4"],
+			x: 17.5,
+			y: -1.5,
+			dependencies: ["7DE3B45C459ACEC4", "408C502DEC8578C7"],
 			optional: true,
 			tasks: [
 				{

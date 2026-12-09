@@ -335,7 +335,7 @@ c.q("cable", 12.25, 3.5, "Universal Cable", [
     [item("mekanism:basic_universal_cable", 8)], deps=["steel"], rewards=[levels(1)])
 
 # Mekanism: circuits, alloy, the Enrichment Chamber
-c.q("circuit", 8.5, 6.5, "Basic Control Circuit", [
+c.q("circuit", 10, 6.5, "Basic Control Circuit", [
     "Infuse an osmium ingot with redstone: each dust is worth 10, and a circuit takes 20.",
     "",
     "Every Mekanism machine has a circuit inside, and every better circuit starts from this one."],
@@ -352,7 +352,7 @@ c.q("enrichment", 12.25, 5, "Enrichment Chamber", [
 c.q("ore_doubling", 13.75, 5, "More from Every Ore", [
     "The Enrichment Chamber grinds ore into dust: three raw ore make four dust, and an ore block mined with Silk Touch makes two. Smelt the dust into ingots."],
     [tag("c:dusts/iron", 4, "Iron dust")], deps=["enrichment"], rewards=[levels(2)], icon="mekanism:dust_iron")
-c.q("enriched_carbon", 15.25, 5, "Richer Carbon", [
+c.q("enriched_carbon", 13.75, 3.5, "Richer Carbon", [
     "Enrich coal or charcoal: one Enriched Carbon is worth 80 carbon in the infuser, eight coal's worth. Enriched Redstone does the same for redstone."],
     [item("mekanism:enriched_carbon", 8)], deps=["enrichment"], optional=True, rewards=[levels(1)])
 
@@ -363,7 +363,7 @@ c.q("blank_patterns", 12.25, 6.5, "Blank Patterns", [
 c.q("pattern_terminal", 13.75, 6.5, "Pattern Encoding Terminal", [
     "A Terminal, a Blank Pattern and a Vault Circuit. Click items into its grid to write a pattern: nothing is used up. Crafting mode is for the Autocrafter; processing mode, with amounts, is for machines."],
     [item("ironvault:pattern_terminal")], deps=["blank_patterns", "prologue/terminal"], rewards=[levels(2)])
-c.q("provider", 13.75, 8, "Pattern Provider", [
+c.q("provider", 13.75, 8.5, "Pattern Provider", [
     "Iron in the corners, a Vault Circuit above and below a hopper, a Blank Pattern on either side. It holds processing patterns and feeds the machine it stands against."],
     [item("ironvault:pattern_provider")], deps=["blank_patterns"], rewards=[levels(2)])
 c.q("autocrafter", 12.25, 8, "Autocrafter", [
@@ -396,35 +396,43 @@ opening(c, 2, "chapter_1_salt_and_iron/vault", "Mirela Ost", [
     "Mirela sealed her vault in the secret rooms of a woodland mansion, among vindicators and evokers that hit hard.",
     "",
     "The illagers raided her camp and carried her Schematic off to one of their outposts. A village cartographer will sell you a map to the mansion."])
-c.q("village", 2.5, -2, "Villagers", ["Find a village. A cartographer there sells the woodland explorer map."],
+c.q("village", 2.5, -3, "Villagers", ["Find a village. Its villagers trade for emeralds, and a cartographer there sells the woodland explorer map."],
     [structure("#minecraft:village", "Find a village")], deps=["journal"], rewards=[levels(2)])
-c.q("map", 4.5, -2, "The Woodland Explorer Map", ["Trade with a cartographer for the map that leads to a woodland mansion."],
+c.q("emeralds", 4.5, -4.25, "Emeralds", [
+    "Villagers pay emeralds for the things they want: a farmer for crops, a fletcher for sticks, a librarian for paper. Emerald ore turns up in mountains too. The Locket takes two."],
+    [item("minecraft:emerald", 8)], deps=["village"], rewards=[levels(1)])
+c.q("map", 4.5, -2.5, "The Woodland Explorer Map", ["Trade with a cartographer for the map that leads to a woodland mansion."],
     [check("I have the map")], deps=["village"], rewards=[levels(2)])
-c.q("outpost", 2.5, 0, "Pillager Outpost", ["The illagers took Mirela's Schematic to an outpost. Take it back."],
+c.q("outpost", 2.5, -0.5, "Pillager Outpost", ["The illagers took Mirela's Schematic to an outpost. Take it back."],
     [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["journal"], rewards=[levels(2)])
-c.q("schematic", 4.5, 0, "The Locket's Schematic", ["Mirela's plans, recovered."],
+c.q("schematic", 4.5, -0.5, "The Locket's Schematic", ["Mirela's plans, recovered."],
     [item(EB + "schematic_locket")], deps=["outpost"], rewards=[levels(3)], shape="diamond")
-c.q("gifts", 4.5, 2, "Gold and Green", ["A golden apple, a glistering melon slice, two emeralds and a gold ingot."],
-    [item("minecraft:golden_apple"), item("minecraft:glistering_melon_slice"), item("minecraft:emerald", 2), item("minecraft:gold_ingot")],
-    deps=["journal"], rewards=[levels(2)])
-c.q("purification", 2.5, 4, "Ore Tripling", [
-    "A Purification Chamber, fed oxygen from an Electrolytic Separator, turns one ore into three clumps."],
-    [item("mekanism:purification_chamber"), item("mekanism:electrolytic_separator")], deps=["journal"], rewards=[levels(3)])
-c.q("circuit", 4.5, 4, "Basic Control Circuit", ["The first of Mekanism's circuits. Every tier after it starts here."],
-    [item("mekanism:basic_control_circuit", 4)], deps=["purification"], rewards=[levels(2)])
-relic_quest(c, "last_breath_locket", "Last Breath Locket", 7, 1, [
-    "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a basic control circuit.",
+c.q("golden_apple", 4.5, 1, "Golden Apple", [
+    "Eight gold ingots around an apple. Oak and dark oak leaves drop apples now and then."],
+    [item("minecraft:golden_apple")], deps=["journal", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
+c.q("melon", 4.5, 2.5, "Glistering Melon", [
+    "Eight gold nuggets around a melon slice. Melons grow wild in jungles, and some villages farm them."],
+    [item("minecraft:glistering_melon_slice")], deps=["journal", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
+c.q("energy_tablet", 2.5, 4, "Energy Tablets", [
+    "Three gold ingots down the middle, Infused Alloy on either side, redstone in the corners. A tablet stores power, and it charges in any machine's power slot."],
+    [item("mekanism:energy_tablet", 2)], deps=["journal", "chapter_1_salt_and_iron/alloy", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
+c.q("energy_cube", 4.5, 4, "Energy Cube", [
+    "Redstone in the corners, an Energy Tablet above and below a Steel Casing, an iron ingot on either side.",
+    "",
+    "A Basic Energy Cube stores what your generators make, so a furnace-load of fuel isn't wasted while the machines are idle."],
+    [item("mekanism:basic_energy_cube")], deps=["energy_tablet", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
+relic_quest(c, "last_breath_locket", "Last Breath Locket", 7, 0.5, [
+    "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
     "",
     "Once every 10 minutes, a blow that would kill you leaves you on one heart instead."],
-    ["schematic", "gifts", "circuit"])
-vault_quest(c, 2, 10, 1, "The Secret Rooms", ["Find the woodland mansion and search it for Mirela's vault."],
+    ["schematic", "emeralds", "golden_apple", "melon", "chapter_1_salt_and_iron/circuit"])
+vault_quest(c, 2, 9.5, 0.5, "The Secret Rooms", ["Find the woodland mansion and search it for Mirela's vault."],
     [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
-c.q("learner", 10, 4, "Hostile Neural Networks", [
-    "Evokers drop Totems of Undying. Once you've fought them, a Deep Learner can study them, and a Simulation Chamber and Loot Fabricator make totems without the fight. The Codex will want them."],
-    [item("hostilenetworks:deep_learner"), item("hostilenetworks:sim_chamber"), item("hostilenetworks:loot_fabricator")],
-    deps=["vault"], rewards=[levels(5)])
-c.q("totems", 12, 4, "Totems on Demand", ["Make Totems of Undying without fighting for them."],
-    [item("minecraft:totem_of_undying", 4)], deps=["learner"], optional=True, rewards=[levels(5)])
+c.q("learner", 0, 3, "Hostile Neural Networks", [
+    "Evokers drop Totems of Undying, and the Codex will want them. Craft a Model Framework (clay, redstone, gold, a repeater and smooth stone) and use it on an evoker: it becomes an evoker data model. Put the model in a Deep Learner (four obsidian, three repeaters, a glass pane and redstone; obsidian needs a diamond pickaxe) and keep the learner on you while you fight. Every evoker you kill trains it.",
+    "",
+    "Training it on evokers in the mansion now means totems without the fight later. The machines that make them take netherite, which comes with the Nether in the next chapter."],
+    [item("hostilenetworks:deep_learner"), item("hostilenetworks:blank_data_model")], deps=["journal"], optional=True, rewards=[levels(3)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. Ember and Steam
@@ -433,33 +441,61 @@ opening(c, 3, "chapter_2_shrouded_manor/vault", "Tobias Krell", [
     "Tobias worked where the forge was hottest. His vault sits in a lava sea below a Nether fortress.",
     "",
     "His Schematic is in a ruined portal on the Nether side. Bring fire resistance potions for the road through the wastes and the basalt deltas."])
-c.q("nether", 2.5, -2, "Into the Nether", ["Build a portal and step through."],
+c.q("nether", 2.5, -3, "Into the Nether", [
+    "A portal frame is obsidian, four wide and five tall (the corners can be left out), lit with flint and steel. Obsidian needs a diamond pickaxe, or cast the frame where it stands: pour lava into a mold of blocks and water over it."],
     [dimension("minecraft:the_nether", "Enter the Nether")], deps=["journal"], rewards=[levels(2)])
-c.q("deltas", 4.5, -3, "Basalt Deltas", ["Ash, basalt and magma cubes. Their magma cream is part of the Ember Core."],
+c.q("deltas", 4.5, -4.5, "Basalt Deltas", ["Ash, basalt and magma cubes. Their magma cream is part of the Ember Core."],
     [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)])
-c.q("quartz", 4.5, -1, "Nether Quartz", ["Nether quartz ore is everywhere in the wastes."],
+c.q("quartz", 4.5, -3, "Nether Quartz", ["Nether quartz ore is everywhere in the wastes."],
     [item("minecraft:quartz", 2)], deps=["nether"], rewards=[levels(1)])
-c.q("portal", 6.5, -2, "A Ruined Portal", ["Search the ruined portals on the Nether side for Tobias's Schematic."],
+c.q("portal", 4.5, -1.5, "A Ruined Portal", ["Search the ruined portals on the Nether side for Tobias's Schematic."],
     [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["nether"], rewards=[levels(2)])
-c.q("schematic", 8.5, -2, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
+c.q("schematic", 6.5, -0.75, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
     [item(EB + "schematic_ember_core")], deps=["portal"], rewards=[levels(3)], shape="diamond")
-c.q("powah", 2.5, 2, "Powah", [
-    "Powah's generators are simple and strong. A Furnator burns anything that burns, and Energy Cells hold what it makes."],
-    [item("powah:furnator_starter"), item("powah:energy_cell_starter")], deps=["journal"], rewards=[levels(2)])
-c.q("circuit", 4.5, 2, "Advanced Control Circuit", ["The next tier of circuit."],
-    [item("mekanism:advanced_control_circuit", 2)], deps=["powah"], rewards=[levels(2)])
-c.q("autocrafting", 4.5, 4, "Autocrafting", [
-    "Iron Vault can craft for you. Encode patterns at a Pattern Encoding Terminal and an Autocrafter makes what you ask for."],
-    [item("ironvault:autocrafter"), item("ironvault:blank_pattern", 8)], deps=["journal"], rewards=[levels(3)])
-relic_quest(c, "ember_core", "Ember Core", 9, 1, [
-    "The Schematic, two magma cream, two nether quartz, two steel ingots, a lava bucket and an advanced control circuit.",
+c.q("netherite", 4.5, -6, "Netherite", [
+    "Ancient debris lies deep in the Nether, most of it around Y 15, and only a diamond pickaxe breaks it. Smelt it into netherite scrap; four scrap and four gold ingots make an ingot.",
+    "",
+    "Netherite goes into the Weather Controller, the Advanced Autocrafter, the Advanced Wireless Hub and the Forge's fuel, so it pays to start a stockpile."],
+    [item("minecraft:netherite_ingot")], deps=["nether"], rewards=[levels(3)])
+c.q("circuit", 4.5, 1, "Advanced Control Circuit", [
+    "A Basic Control Circuit between two Infused Alloy, or infuse the basic circuit with 60 redstone."],
+    [item("mekanism:advanced_control_circuit", 4)], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/alloy"],
+    rewards=[levels(2)])
+c.q("purification", 6.5, 1.75, "Ore Tripling", [
+    "Infused Alloy in the corners, an Advanced Control Circuit above and below an Enrichment Chamber, an osmium ingot on either side.",
+    "",
+    "A Purification Chamber makes two clumps from a raw ore and three from an ore block mined with Silk Touch. It needs oxygen: flint in its gas slot gives some, and an Electrolytic Separator makes plenty. Crush the clumps into dirty dust and enrich that into dust."],
+    [item("mekanism:purification_chamber")], deps=["circuit", "chapter_1_salt_and_iron/enrichment"], rewards=[levels(3)])
+c.q("electrolytic_core", 2.5, 2.5, "Electrolytic Core", [
+    "Five Infused Alloy, two osmium dust, an iron dust and a gold dust. The Enrichment Chamber makes the dusts from ore."],
+    [item("mekanism:electrolytic_core")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_1_salt_and_iron/alloy"],
+    rewards=[levels(2)])
+c.q("separator", 4.5, 2.5, "Electrolytic Separator", [
+    "Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.",
+    "",
+    "It splits water into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen fills a jetpack, and burns in a Gas-Burning Generator."],
+    [item("mekanism:electrolytic_separator")], deps=["electrolytic_core"], rewards=[levels(2)])
+c.q("dielectric", 2.5, 4.5, "Dielectric Paste", [
+    "Powah's machines are built from dielectric paste: three coal or charcoal, two clay balls and a lava bucket, or two coal, a clay ball and blaze powder."],
+    [item("powah:dielectric_paste", 16)], deps=["journal"], rewards=[levels(1)])
+c.q("powah", 4.5, 4.5, "Powah", [
+    "Paste and iron bars make dielectric rods; rods and iron make a dielectric casing; paste, iron and a block of redstone make a capacitor, which splits into two small ones. Every Powah machine starts from those three.",
+    "",
+    "A Furnator burns anything that burns, and Energy Cells hold what it makes."],
+    [item("powah:furnator_starter"), item("powah:energy_cell_starter")], deps=["dielectric"], rewards=[levels(2)])
+relic_quest(c, "ember_core", "Ember Core", 9, 0, [
+    "The Schematic, two magma cream, two nether quartz, two steel ingots, a lava bucket and an Advanced Control Circuit.",
     "",
     "Fire and lava can't hurt you, and lava is as clear as water."],
     ["schematic", "deltas", "quartz", "circuit"])
-vault_quest(c, 3, 12, 1, "The Lava Sea", ["Find a Nether fortress. Tobias's vault is sunk in the lava below it."],
+vault_quest(c, 3, 11.5, 0, "The Lava Sea", ["Find a Nether fortress. Tobias's vault is sunk in the lava below it."],
     [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
-c.q("blaze_farm", 12, 4, "Blaze Farm", ["Blaze powder is one of the Codex's squares. A blaze farm at the fortress keeps it coming."],
+c.q("blaze_farm", 11.5, 2.5, "Blaze Farm", ["Blaze powder is one of the Codex's squares, and every Eye of Ender takes some. A blaze farm at the fortress keeps it coming."],
     [item("minecraft:blaze_rod", 32)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("totems", 11.5, -2.5, "Totems on Demand", [
+    "With netherite in hand, finish the Hostile Neural Networks setup: a Simulation Chamber runs a trained data model on prediction matrices, and a Loot Fabricator turns what it makes into drops. An evoker model makes Totems of Undying without the fight."],
+    [item("hostilenetworks:sim_chamber"), item("hostilenetworks:loot_fabricator"), item("minecraft:totem_of_undying", 2)],
+    deps=["netherite", "chapter_2_shrouded_manor/learner"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. The Wyrm's Hoard
@@ -468,33 +504,45 @@ opening(c, 4, "chapter_3_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
     "",
     "Her Schematic waits in the End, on a ship beside the elytra. The Skyward Gyroscope she designed gives true flight."])
-c.q("end", 2.5, -2, "The End", ["Find a stronghold, fill the portal and go through."],
-    [dimension("minecraft:the_end", "Enter the End")], deps=["journal"], rewards=[levels(3)])
-c.q("dragon", 4.5, -2, "The Ender Dragon", ["The dragon guards the island. Beat it to open the way to the outer islands."],
+c.q("eyes", 2.5, -3, "Eyes of Ender", [
+    "Blaze powder (from the fortress's blazes) and an ender pearl make an Eye of Ender. Throw one and follow it: it flies toward the nearest stronghold and sinks into the ground above it. The End portal inside needs up to twelve."],
+    [item("minecraft:ender_eye", 12)], deps=["journal"], rewards=[levels(2)])
+c.q("end", 4.5, -3, "The End", ["Find the stronghold, fill the portal and go through."],
+    [dimension("minecraft:the_end", "Enter the End")], deps=["eyes"], rewards=[levels(3)])
+c.q("dragon", 6.5, -3, "The Ender Dragon", ["The dragon guards the island. Beat it to open the way to the outer islands."],
     [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)])
-c.q("city", 6.5, -2, "End Cities", ["The outer islands are dotted with End cities. Some have a ship."],
+c.q("city", 8.5, -3, "End Cities", ["The outer islands are dotted with End cities. Some have a ship. Shulkers guard them; the Gyroscope takes two of their shells."],
     [structure("minecraft:end_city", "Find an End city"), item("minecraft:shulker_shell", 2)], deps=["dragon"], rewards=[levels(3)])
-c.q("elytra", 8.5, -3, "Elytra", ["Every End ship carries a pair of elytra."], [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
-c.q("schematic", 8.5, -1, "The Gyroscope's Schematic", ["On the ship, beside the elytra."],
+c.q("elytra", 10.5, -4, "Elytra", ["Every End ship carries a pair of elytra."], [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
+c.q("schematic", 10.5, -2, "The Gyroscope's Schematic", ["On the ship, beside the elytra."],
     [item(EB + "schematic_gyroscope")], deps=["city"], rewards=[levels(3)], shape="diamond")
-c.q("trial", 2.5, 1, "Trial Chambers", ["Breezes guard the trial chambers. One breeze rod is enough."],
+c.q("trial", 2.5, -0.5, "Trial Chambers", ["Breezes guard the trial chambers. One breeze rod is enough."],
     [structure("minecraft:trial_chambers", "Find trial chambers"), item("minecraft:breeze_rod")], deps=["journal"], rewards=[levels(3)])
-c.q("energizing", 2.5, 3, "Energizing", [
-    "Powah's Energizing Orb, surrounded by Energizing Rods, charges items with power: iron and gold become energized steel."],
-    [item("powah:energizing_orb"), item("powah:energizing_rod_basic", 2), item("powah:steel_energized", 2)], deps=["journal"], rewards=[levels(3)])
-c.q("jetpack", 4.5, 3, "Jetpack", ["Mekanism's jetpack runs on hydrogen. It's no replacement for flight, but it's a start."],
-    [item("mekanism:jetpack")], deps=["journal"], rewards=[levels(2)])
-c.q("circuit", 6.5, 3, "Elite Control Circuit", ["The third tier."], [item("mekanism:elite_control_circuit", 2)], deps=["jetpack"], rewards=[levels(2)])
-relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 11, 1, [
-    "The Schematic, an elytra, a jetpack, two shulker shells, a breeze rod, two energized steel and an elite control circuit.",
+c.q("energizing", 2.5, 1.5, "Energizing", [
+    "Powah's Energizing Orb (a dielectric casing, glass and dielectric rods), surrounded by Energizing Rods, charges items with power: an iron ingot and a gold ingot become two energized steel. A starter rod takes two small capacitors, a casing, a rod and nether quartz; a basic rod, two capacitors, a casing, a starter rod and a block of quartz."],
+    [item("powah:energizing_orb"), item("powah:energizing_rod_basic", 2), item("powah:steel_energized", 2)],
+    deps=["journal", "chapter_3_ember_and_steam/powah"], rewards=[levels(3)])
+c.q("tin", 2.5, 3.5, "Tin", [
+    "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
+    [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_tin")
+c.q("jetpack", 4.5, 3.5, "Jetpack", [
+    "Three tin ingots, two steel ingots, a Basic Control Circuit and a Basic Chemical Tank (osmium and redstone). Fill it with hydrogen from the Electrolytic Separator. It's no replacement for flight, but it's a start, and the Gyroscope is built around one."],
+    [item("mekanism:jetpack")], deps=["tin", "chapter_3_ember_and_steam/separator"], rewards=[levels(2)])
+c.q("reinforced", 2.5, 5.5, "Reinforced Alloy", [
+    "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: Enriched Diamond is worth 80 diamond in the infuser. Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
+    [item("mekanism:alloy_reinforced", 2)], deps=["journal", "chapter_1_salt_and_iron/enrichment"], rewards=[levels(2)])
+c.q("circuit", 4.5, 5.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
+    [item("mekanism:elite_control_circuit", 2)], deps=["reinforced", "chapter_3_ember_and_steam/circuit"], rewards=[levels(2)])
+relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0.5, [
+    "The Schematic, an elytra, a jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
     "",
     "Creative flight, no fall damage, and nothing knocks you back."],
-    ["elytra", "schematic", "trial", "energizing", "circuit"])
-vault_quest(c, 4, 14, 1, "The Roost", ["Find a dragon's roost (fire, ice or lightning) and get inside."],
+    ["elytra", "schematic", "trial", "energizing", "jetpack", "circuit"])
+vault_quest(c, 4, 15, 0.5, "The Roost", ["Find a dragon's roost (fire, ice or lightning) and get inside."],
     [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
-c.q("dragonsteel", 14, 4, "Dragonsteel", ["Dragon blood and iron make dragonsteel, the best gear Ice and Fire has."],
+c.q("dragonsteel", 15, 3, "Dragonsteel", ["Dragon blood and iron make dragonsteel, the best gear Ice and Fire has."],
     [item("iceandfire:dragonsteel_fire_ingot", title="Any dragonsteel ingot")], deps=["vault"], optional=True, rewards=[levels(5)])
-c.q("shulker_farm", 16, 4, "Shulker Farm", ["Shulker shells are one of the Codex's squares. A farm, or a Shulker data model, keeps them coming."],
+c.q("shulker_farm", 17, 3, "Shulker Farm", ["Shulker shells are one of the Codex's squares. A farm, or a Shulker data model, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
@@ -504,42 +552,66 @@ opening(c, 5, "chapter_4_wyrms_hoard/vault", "Oren Vask", [
     "Oren's bunker lies at the bottom of the deepest dungeon he could find. Its reactor hall is sealed, and the air inside burns with radiation.",
     "",
     "The hall door takes a Nether Star, so you'll have to summon the Wither."])
-c.q("hazmat", 2.5, -2, "Hazmat Suit", ["Radiation goes straight through ordinary armor. A full hazmat suit keeps you safe in the upper rooms."],
+c.q("lead", 2.5, -3, "Lead", [
+    "Lead ore lies underground, from the deepslate up to about sea level. Smelt or enrich it: the hazmat suit, the reactor and the Filter all take lead."],
+    [tag("c:ingots/lead", 32, "Lead ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_lead")
+c.q("hazmat", 4.5, -3, "Hazmat Suit", [
+    "Lead ingots and an orange dye in each piece. Radiation goes straight through ordinary armor; a full hazmat suit keeps you safe in the upper rooms."],
     [item("mekanism:hazmat_mask"), item("mekanism:hazmat_gown"), item("mekanism:hazmat_pants"), item("mekanism:hazmat_boots")],
-    deps=["journal"], rewards=[levels(3)])
-c.q("dungeon", 4.5, -2, "Into the Deep", ["Find a Dungeon Crawl dungeon and go all the way down."],
+    deps=["lead"], rewards=[levels(3)])
+c.q("dungeon", 6.5, -3, "Into the Deep", ["Find a Dungeon Crawl dungeon and go all the way down."],
     [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)])
-c.q("schematic", 6.5, -2, "The Filter's Schematic", ["Oren left it in the upper rooms of his bunker."],
+c.q("schematic", 8.5, -3, "The Filter's Schematic", ["Oren left it in the upper rooms of his bunker."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
-c.q("plastics", 2.5, 1, "Plastics", ["HDPE comes from ethylene, and ethylene from substrate. Two sheets, two lead ingots and a reinforced alloy."],
-    [item("mekanism:hdpe_sheet", 2), item("mekanism:ingot_lead", 2), item("mekanism:alloy_reinforced")], deps=["journal"], rewards=[levels(3)])
-c.q("cage", 2.5, 3, "A Cage for the Wither", [
-    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: Mystical Agriculture's witherproof blocks hold it, and so does an MFFS force field with a Reinforcement Module."],
-    [item("mysticalagriculture:witherproof_block", 16)], deps=["journal"], optional=True, rewards=[levels(2)])
-c.q("wither", 4.5, 3, "The Wither", ["Summon the Wither and beat it. The Nether Star is your key to the reactor hall."],
+c.q("crusher", 2.5, -1, "Crusher", [
+    "Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, a lava bucket on either side.",
+    "",
+    "It grinds ingots into dust, obsidian into obsidian dust, and almost any plant into Bio Fuel."],
+    [item("mekanism:crusher")], deps=["journal"], rewards=[levels(2)])
+c.q("bio_fuel", 4.5, -1, "Bio Fuel", ["Crush seeds, saplings, crops, kelp: almost anything that grows."],
+    [item("mekanism:bio_fuel", 16)], deps=["crusher"], rewards=[levels(1)])
+c.q("prc", 2.5, 0.5, "Pressurized Reaction Chamber", [
+    "An Enrichment Chamber, a Dynamic Tank, two Basic Chemical Tanks, two steel ingots, two Basic Control Circuits and an Infused Alloy. It works an item, a fluid and a gas together into something new."],
+    [item("mekanism:pressurized_reaction_chamber")], deps=["journal"], rewards=[levels(2)])
+c.q("substrate", 6.5, -0.25, "Substrate", [
+    "In the reaction chamber, two Bio Fuel, water and hydrogen from the Electrolytic Separator make Substrate, and ethene gas besides. A Rotary Condensentrator turns the ethene into liquid for the next step."],
+    [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", "chapter_3_ember_and_steam/separator"], rewards=[levels(2)])
+c.q("plastics", 8.5, -0.25, "Plastics", [
+    "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich the pellets into sheets. The Filter takes two, and so do the Supercritical Phase Shifter's casings later on."],
+    [item("mekanism:hdpe_sheet", 2)], deps=["substrate"], rewards=[levels(3)])
+c.q("cage", 2.5, 2.5, "A Cage for the Wither", [
+    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops), and so does an MFFS force field with a Reinforcement Module."],
+    [check("My arena is ready")], deps=["journal"], optional=True, rewards=[levels(2)], icon="mysticalagriculture:witherproof_block")
+c.q("wither", 4.5, 2.5, "The Wither", [
+    "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
     [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["journal"], rewards=[levels(10)])
-c.q("wither_model", 6.5, 4.5, "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
-    [item("minecraft:nether_star", 4)], deps=["wither"], optional=True, rewards=[levels(5)])
-c.q("fission", 2.5, 6, "Fission", [
-    "A fission reactor: casing, fuel assemblies and a port, fed fissile fuel. Keep it cooled, and watch its temperature.",
+c.q("wither_model", 6.5, 2.5, "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
+    [item("minecraft:nether_star", 4)], deps=["wither", "chapter_3_ember_and_steam/totems"], optional=True, rewards=[levels(5)])
+c.q("uranium", 0.75, -4.75, "Uranium", [
+    "Uranium ore is buried deep, below about Y 56. Fissile fuel is a long road from it: enrich an ingot into two yellowcake, oxidize that into uranium oxide, add hydrofluoric acid (from fluorite) for uranium hexafluoride, and spin that in an Isotopic Centrifuge."],
+    [tag("c:raw_materials/uranium", 16, "Raw uranium")], deps=["journal"], rewards=[levels(1)], icon="mekanism:raw_uranium")
+c.q("fission", 2.5, -4.75, "Fission", [
+    "A fission reactor: casing (lead around a Steel Casing), fuel assemblies, a port (with an Elite Control Circuit), fed fissile fuel. Keep it cooled, and watch its temperature.",
     "",
     "At a high burn rate it boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
     [item("mekanismgenerators:fission_reactor_casing", 32), item("mekanismgenerators:fission_fuel_assembly", 4), item("mekanismgenerators:fission_reactor_port", 2)],
-    deps=["plastics"], rewards=[levels(5)])
-c.q("turbine", 4.5, 6, "Turbine", ["Steam from the reactor spins an industrial turbine."],
+    deps=["lead", "uranium", "chapter_4_wyrms_hoard/circuit"], rewards=[levels(5)])
+c.q("turbine", 4.5, -4.75, "Turbine", [
+    "Steam from the reactor spins an industrial turbine. Its electromagnetic coil takes an Energy Tablet; its rotational complex, Advanced Control Circuits."],
     [item("mekanismgenerators:turbine_casing", 32), item("mekanismgenerators:turbine_rotor", 4), item("mekanismgenerators:turbine_blade", 8),
-     item("mekanismgenerators:rotational_complex"), item("mekanismgenerators:electromagnetic_coil")], deps=["fission"], rewards=[levels(5)])
-c.q("waste", 6.5, 6, "Waste Reprocessing", [
-    "Fission makes nuclear waste. Process it into plutonium and polonium pellets: the next chapters need both, and polonium is one of the Codex's squares."],
-    [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["turbine"], rewards=[levels(5)])
-relic_quest(c, "leadheart_filter", "Leadheart Filter", 9, 1, [
-    "The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a reinforced alloy and an elite control circuit.",
+     item("mekanismgenerators:rotational_complex"), item("mekanismgenerators:electromagnetic_coil")],
+    deps=["fission", "chapter_2_shrouded_manor/energy_tablet"], rewards=[levels(5)])
+c.q("waste", 4.5, -6.25, "Waste Reprocessing", [
+    "Fission makes nuclear waste. Process it into plutonium and polonium pellets: the next chapters need both, and polonium is one of the Codex's squares. The pellets take fluorite dust, from fluorite ore deep underground."],
+    [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["fission"], rewards=[levels(5)])
+relic_quest(c, "leadheart_filter", "Leadheart Filter", 11, 0, [
+    "The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.",
     "",
     "Radiation, poison and wither can't hurt you."],
-    ["schematic", "plastics"])
-vault_quest(c, 5, 12, 1, "The Reactor Hall", [
+    ["schematic", "plastics", "chapter_4_wyrms_hoard/circuit"])
+vault_quest(c, 5, 13.5, 0, "The Reactor Hall", [
     "Go back down to Oren's bunker. The hall door takes a Nether Star."],
-    [structure("dungeoncrawl:dungeon", "Return to the dungeon"), item("minecraft:nether_star", consume=True, title="A Nether Star for the door")], ["relic", "wither"])
+    [structure("dungeoncrawl:dungeon", "Return to the dungeon"), item("minecraft:nether_star", consume=True, title="A Nether Star for the door")], ["relic"])
 ch.append(c)
 
 # ---------------------------------------------------------------- 6. Halcyon
@@ -549,14 +621,15 @@ opening(c, 6, "chapter_5_half_life/vault", "Ilse Marrow", [
     "",
     "Rebuild the Waygate that brought them here and power it from Oren's reactor."])
 c.q("waygate", 2.5, -1, "The Waygate", [
-    "The Meridian crossed into this world through a Waygate. Rebuild it, and power it from your fission plant."],
-    [item(EB + "waygate_core")], deps=["journal"], rewards=[levels(5)])
+    "The Meridian crossed into this world through a Waygate. Rebuild it, and power it from your fission plant's turbine."],
+    [item(EB + "waygate_core")], deps=["journal", "chapter_5_half_life/turbine"], rewards=[levels(5)])
 c.q("halcyon", 4.5, -1, "Halcyon", [
     "Step through. Halcyon isn't sealed: once you've been there, a Mekanism teleporter will take you back.",
     "",
     "It storms without end: tornadoes, hail, hurricanes, blizzards, and earthquakes that open the ground to the void."],
     [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)])
-c.q("radar", 2.5, 2, "Weather Radar", ["The radar shows what's coming; the siren warns everyone nearby."],
+c.q("radar", 2.5, 1.5, "Weather Radar", [
+    "A lightning rod over glass panes and a compass, on iron and redstone. The radar shows what's coming; a Tornado Siren (the radar, note blocks, iron and redstone) warns everyone nearby."],
     [item("storms:weather_radar"), item("storms:tornado_siren")], deps=["journal"], rewards=[levels(3)])
 c.q("remnants", 6.5, -2, "Storm Remnants", [
     "Halcyon's storms leave things behind that can't be found anywhere else.",
@@ -564,27 +637,36 @@ c.q("remnants", 6.5, -2, "Storm Remnants", [
     "Hailstones fall from a supercell's hail core. Bottle rain as it falls. Catch lightning in a bottle from a charged creeper. Charged endermen roam in thunderstorms."],
     [item("storms:hailstone", 2), item("storms:bottled_rain"), item("storms:lightning_in_a_bottle"), item("storms:charged_ender_pearl", 2)],
     deps=["halcyon"], rewards=[levels(5)])
-c.q("twisted", 8.5, -3, "Twisted Planks", ["Wood a tornado has twisted makes Twisted Planks."],
-    [item("storms:twisted_planks", 4)], deps=["remnants"], optional=True, rewards=[levels(2)])
-c.q("shaken", 6.5, -4, "Shaken Sand", [
+c.q("twisted", 8.5, -3.5, "Twisted Planks", ["Wood a tornado has twisted makes Twisted Planks. The Storm Core takes two."],
+    [item("storms:twisted_planks", 2)], deps=["remnants"], rewards=[levels(2)])
+c.q("shaken", 8.5, -2, "Shaken Sand", [
     "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Home is calm: only Halcyon's earthquakes make it. The Storm Core takes two."],
-    [tag(EB + "shaken_sand", 2, "Shaken sand")], deps=["remnants"], optional=True, rewards=[levels(2)], icon="storms:shaken_sand")
-c.q("controller", 8.5, -1, "Weather Controller", [
-    "The Storm Core is the first step: two hailstones, bottled rain, two twisted planks, a nether star, lightning in a bottle and two shaken sand. The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
-    [item("storms:storm_core"), item("storms:weather_controller")], deps=["remnants"], rewards=[levels(5)])
-c.q("cellar", 6.5, 0.5, "The Storm Cellar", ["Ilse's Schematic is in a storm cellar under a ruined Meridian town."],
+    [tag(EB + "shaken_sand", 2, "Shaken sand")], deps=["remnants"], rewards=[levels(2)], icon="storms:shaken_sand")
+c.q("storm_core", 10.5, -2, "Storm Core", [
+    "Two hailstones, bottled rain, two twisted planks, a Nether Star, lightning in a bottle and two shaken sand. The Anchor is built around one."],
+    [item("storms:storm_core")], deps=["twisted", "shaken"], rewards=[levels(3)])
+c.q("controller", 12.5, -3.5, "Weather Controller", [
+    "A second Storm Core, four netherite ingots, an End Crystal (an Eye of Ender and a ghast tear in glass), two charged ender pearls and a Heart of the Sea.",
+    "",
+    "The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
+    [item("storms:weather_controller")], deps=["storm_core", "chapter_3_ember_and_steam/netherite"], rewards=[levels(5)])
+c.q("cellar", 6.5, 0, "The Storm Cellar", ["Ilse's Schematic is in a storm cellar under a ruined Meridian town."],
     [item(EB + "schematic_stormeye")], deps=["halcyon"], rewards=[levels(3)], shape="diamond")
-c.q("circuit", 4.5, 2, "Ultimate Control Circuit", ["The last tier of circuit. Make a few: the next chapters need them too."],
-    [item("mekanism:ultimate_control_circuit", 4)], deps=["journal"], rewards=[levels(3)])
-relic_quest(c, "stormeye_anchor", "Stormeye Anchor", 11, 0.5, [
-    "The Schematic, a storm core, two charged ender pearls, two hailstones, lightning in a bottle, a weather radar and an ultimate control circuit.",
+c.q("refined_obsidian", 2.5, 3.5, "Refined Obsidian", [
+    "Crush obsidian into dust, then infuse the dust with 10 diamond for Refined Obsidian Dust. Each dust is worth 10 refined obsidian in the infuser, or 80 once enriched."],
+    [item("mekanism:dust_refined_obsidian", 8)], deps=["journal", "chapter_5_half_life/crusher"], rewards=[levels(2)])
+c.q("circuit", 4.5, 3.5, "Ultimate Control Circuit", [
+    "Infuse an Elite Control Circuit with 240 refined obsidian, or put it between two Atomic Alloy (Reinforced Alloy soaked in 40 refined obsidian). Make a few: the next chapters need them too."],
+    [item("mekanism:ultimate_control_circuit", 4)], deps=["refined_obsidian", "chapter_4_wyrms_hoard/circuit"], rewards=[levels(3)])
+relic_quest(c, "stormeye_anchor", "Stormeye Anchor", 13, 0.5, [
+    "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",
     "",
     "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void."],
-    ["cellar", "controller", "radar", "circuit"])
-vault_quest(c, 6, 14, 0.5, "The Maelstrom", ["Walk into the Maelstrom. Ilse's vault is at its eye."],
+    ["cellar", "storm_core", "radar", "circuit"])
+vault_quest(c, 6, 15.5, 0.5, "The Maelstrom", ["Walk into the Maelstrom. Ilse's vault is at its eye."],
     [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"])
-c.q("charged_farm", 14, 3.5, "Charged Pearls", ["Charged ender pearls are one of the Codex's squares. A thunderstorm chunk from the Weather Controller makes a farm possible."],
-    [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("charged_farm", 17.5, -1.5, "Charged Pearls", ["Charged ender pearls are one of the Codex's squares. A thunderstorm chunk from the Weather Controller makes a farm possible."],
+    [item("storms:charged_ender_pearl", 16)], deps=["vault", "controller"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. The Deep Archive
@@ -593,27 +675,35 @@ opening(c, 7, "chapter_6_halcyon/vault", "Dov Arkell", [
     "Dov kept the Meridian's records. Before they built the Archive, they studied the Undergarden, the deep below the deep.",
     "",
     "The Archive sits inside an ancient city, where the sculk listens and the Warden comes for anyone who makes a sound."])
-c.q("undergarden", 2.5, -2, "The Undergarden", ["Build a portal frame of stone bricks and light it with a Catalyst."],
+c.q("undergarden", 2.5, -2, "The Undergarden", [
+    "Build a portal frame of stone bricks and light it with a Catalyst (copper ingots and stone around an ender pearl)."],
     [item("undergarden:catalyst"), dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["journal"], rewards=[levels(3)])
 c.q("catacombs", 4.5, -2, "The Catacombs", ["The Forgotten Guardian keeps watch over the catacombs. Dov's Schematic lies behind it."],
     [structure("undergarden:catacombs", "Find the catacombs"), kill("undergarden:forgotten_guardian")], deps=["undergarden"], rewards=[levels(8)])
 c.q("schematic", 6.5, -3, "The Lens's Schematic", ["Dusty, and exactly where Dov said."],
     [item(EB + "schematic_lumen_lens")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
 c.q("forgotten", 6.5, -1, "Forgotten Metal", ["The Forgotten Guardian's metal."], [item("undergarden:forgotten_ingot")], deps=["catacombs"], rewards=[levels(2)])
-c.q("deep_dark", 2.5, 1, "The Deep Dark's Edge", ["At the edge of the Deep Dark, take a sculk sensor with a silk touch tool. Tread softly."],
+c.q("deep_dark", 2.5, 0.5, "The Deep Dark's Edge", [
+    "At the edge of the Deep Dark, take a sculk sensor: it only drops whole to a Silk Touch tool. Tread softly."],
     [biome("minecraft:deep_dark", "Find the Deep Dark"), item("minecraft:sculk_sensor")], deps=["journal"], rewards=[levels(3)])
-c.q("glow", 2.5, 3, "Light in the Dark", ["Refined glowstone ingots, tinted glass and a golden carrot."],
-    [item("mekanism:ingot_refined_glowstone", 2), item("minecraft:tinted_glass", 2), item("minecraft:golden_carrot")], deps=["journal"], rewards=[levels(3)])
-c.q("advanced_autocrafter", 4.5, 3, "Advanced Autocrafter", ["Iron Vault's Advanced Autocrafter runs bigger jobs, faster."],
-    [item("ironvault:advanced_autocrafter")], deps=["journal"], rewards=[levels(3)])
+c.q("compressor", 2.5, 2.5, "Osmium Compressor", [
+    "Infused Alloy in the corners, an Advanced Control Circuit above and below a Steel Casing, a bucket on either side. It presses dusts into ingots with liquid osmium: feed it osmium ingots for that."],
+    [item("mekanism:osmium_compressor")], deps=["journal", "chapter_3_ember_and_steam/circuit"], rewards=[levels(2)])
+c.q("glow", 4.5, 2.5, "Light in the Dark", [
+    "Glowstone dust (from the Nether's ceilings) pressed in the Osmium Compressor makes Refined Glowstone. Tinted glass is a glass block in four amethyst shards; a golden carrot, a carrot in eight gold nuggets."],
+    [item("mekanism:ingot_refined_glowstone", 2), item("minecraft:tinted_glass", 2), item("minecraft:golden_carrot")],
+    deps=["compressor", "chapter_1_salt_and_iron/amethyst"], rewards=[levels(3)])
+c.q("advanced_autocrafter", 2.5, 4.5, "Advanced Autocrafter", [
+    "Iron Vault's Advanced Autocrafter runs bigger jobs, faster. Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter."],
+    [item("ironvault:advanced_autocrafter")], deps=["journal", "chapter_3_ember_and_steam/netherite"], rewards=[levels(3)])
 relic_quest(c, "lumen_lens", "Lumen Lens", 9, 0, [
-    "The Schematic, two tinted glass, two refined glowstone ingots, a golden carrot, a sculk sensor, a forgotten ingot and an ultimate control circuit.",
+    "The Schematic, two tinted glass, two Refined Glowstone ingots, a golden carrot, a sculk sensor, a forgotten ingot and an Ultimate Control Circuit.",
     "",
     "Night vision, no Darkness or Blindness, and the sculk can't hear you."],
-    ["schematic", "forgotten", "deep_dark", "glow"])
-vault_quest(c, 7, 12, 0, "The Archive", ["Find an ancient city. The Archive is inside."],
+    ["schematic", "forgotten", "deep_dark", "glow", "chapter_6_halcyon/circuit"])
+vault_quest(c, 7, 11.5, 0, "The Archive", ["Find an ancient city. The Archive is inside."],
     [structure("minecraft:ancient_city", "Enter an ancient city")], ["relic"])
-c.q("sculk", 12, 3, "Sculk", ["Sculk is one of the Codex's squares. A sculk catalyst spreads it whenever something dies nearby."],
+c.q("sculk", 11.5, 3, "Sculk", ["Sculk is one of the Codex's squares. A sculk catalyst spreads it whenever something dies nearby."],
     [item("minecraft:sculk", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
@@ -623,28 +713,42 @@ opening(c, 8, "chapter_7_deep_archive/vault", "Petra Quill", [
     "Petra took the Meridian to the stars. Ada Vane's workshop stands far past the Moon, colder and emptier than a space suit can handle.",
     "",
     "Petra's lander is on the Moon, with her Schematic aboard and the route to the workshop."])
-c.q("suit", 2.5, -2, "Space Suit", ["A full Stellaris space suit and oxygen to fill it."],
+c.q("titanium", 2.5, -2, "Titanium", [
+    "Stellaris's rockets and suits are titanium. Its ore lies deep, below Y 32. Smelt it; nine nuggets make an ingot and an ingot makes nine nuggets."],
+    [tag("c:ingots/titanium", 32, "Titanium ingots")], deps=["journal"], rewards=[levels(1)], icon="stellaris:titanium_ingot")
+c.q("silicon", 2.5, -0.5, "Silicon", ["Smelt nether quartz into silicon. The Engineering Station and the Oil Finder take it."],
+    [tag("c:silicon", 4, "Silicon")], deps=["journal"], rewards=[levels(1)], icon="stellaris:silicon")
+c.q("suit", 6.5, -3, "Space Suit", [
+    "Copper and titanium in every piece; the helmet takes a glass block too. An Oxygen Module (iron, titanium nuggets and glass) holds the air it breathes."],
     [item("stellaris:space_suit_helmet"), item("stellaris:space_suit_chestplate"), item("stellaris:space_suit_leggings"), item("stellaris:space_suit_boots")],
-    deps=["journal"], rewards=[levels(3)])
-c.q("rocket", 2.5, 0, "Rocket", ["Build a rocket and a launch pad, and refine fuel for it."],
-    [item("stellaris:rocket"), item("stellaris:rocket_launch_pad"), item("stellaris:fuel_refinery")], deps=["journal"], rewards=[levels(5)])
-c.q("moon", 4.5, -1, "The Moon", ["Launch."], [dimension("stellaris:moon", "Land on the Moon")], deps=["suit", "rocket"], rewards=[levels(5)])
-c.q("lander", 6.5, -2, "The Lander", ["Petra's lander is on the Moon. The Schematic is aboard."],
+    deps=["titanium"], rewards=[levels(3)])
+c.q("station", 4.5, -1.5, "Engineering Station", [
+    "Two diamonds, four titanium ingots, a crafting table and two silicon. Rockets are built here, from a nose cone, fins, an engine and titanium."],
+    [item("stellaris:engineering_station")], deps=["titanium", "silicon"], rewards=[levels(2)])
+c.q("rocket", 6.5, -1.5, "Rocket", ["Build a rocket at the Engineering Station, and a launch pad of titanium plating to fly it from."],
+    [item("stellaris:rocket"), item("stellaris:rocket_launch_pad")], deps=["station"], rewards=[levels(5)])
+c.q("fuel", 4.5, 0.25, "Rocket Fuel", [
+    "Oil lies under the ground in some chunks and not others. An Oil Finder (silicon, titanium nuggets and a redstone torch) reads the chunk you stand in; a Pumpjack (titanium, iron, a piston and silicon) on a good chunk pumps it up. A Fuel Refinery (titanium, iron, two buckets and a furnace) turns oil into fuel on power."],
+    [item("stellaris:oil_finder"), item("stellaris:pumpjack"), item("stellaris:fuel_refinery"), item("stellaris:fuel_bucket")], deps=["titanium", "silicon"], rewards=[levels(3)])
+c.q("moon", 8.5, -1.5, "The Moon", ["Fuel the rocket, suit up and launch."], [dimension("stellaris:moon", "Land on the Moon")],
+    deps=["suit", "rocket", "fuel"], rewards=[levels(5)])
+c.q("lander", 10.5, -2.5, "The Lander", ["Petra's lander is on the Moon. The Schematic is aboard."],
     [item(EB + "schematic_starbreath")], deps=["moon"], rewards=[levels(3)], shape="diamond")
-c.q("desh", 6.5, 0, "Desh", ["Desh ore is found only on the Moon. The last Relic and the Codex both need it."],
+c.q("desh", 10.5, -0.75, "Desh", ["Desh ore is found only on the Moon. The last Relic and the Codex both need it."],
     [item("stellaris:desh_ingot", 4)], deps=["moon"], rewards=[levels(3)])
-c.q("wireless", 8.5, 1.5, "A Link to Home", [
-    "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. What you build up there should feed what you build down here."],
-    [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["moon"], rewards=[levels(5)])
-c.q("parts", 2.5, 3, "Cold and Clean", ["An electrolytic core, two blue ice, a Nether Star, a plutonium pellet and two ultimate control circuits."],
+c.q("wireless", 10.5, 1.5, "A Link to Home", [
+    "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. The hub takes four netherite ingots, two Dimensional Upgrades (diamonds and Eyes of Ender around a Range Upgrade) and a Wireless Hub. What you build up there should feed what you build down here."],
+    [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["moon", "chapter_3_ember_and_steam/netherite"], rewards=[levels(5)])
+c.q("parts", 6.5, 2, "Cold and Clean", ["An Electrolytic Core, two blue ice, a Nether Star, a plutonium pellet and two Ultimate Control Circuits."],
     [item("mekanism:electrolytic_core"), item("minecraft:blue_ice", 2), item("minecraft:nether_star"), item("mekanism:pellet_plutonium"),
-     item("mekanism:ultimate_control_circuit", 2)], deps=["journal"], rewards=[levels(3)])
-relic_quest(c, "starbreath_regulator", "Starbreath Regulator", 9, -1, [
-    "The Schematic, a space suit helmet, an electrolytic core, two blue ice, a Nether Star, a plutonium pellet and two ultimate control circuits.",
+     item("mekanism:ultimate_control_circuit", 2)],
+    deps=["journal", "chapter_3_ember_and_steam/electrolytic_core", "chapter_5_half_life/waste", "chapter_6_halcyon/circuit"], rewards=[levels(3)])
+relic_quest(c, "starbreath_regulator", "Starbreath Regulator", 13, -1, [
+    "The Schematic, a space suit helmet, an Electrolytic Core, two blue ice, a Nether Star, a plutonium pellet and two Ultimate Control Circuits.",
     "",
     "Breathe without air, and no cold can freeze you."],
     ["lander", "parts"])
-vault_quest(c, 8, 12, -1, "Ada's Workshop", ["Follow the lander's route to Ada Vane's workshop."],
+vault_quest(c, 8, 15.5, -1, "Ada's Workshop", ["Follow the lander's route to Ada Vane's workshop."],
     [structure(EB + "ada_workshop", "Reach Ada's workshop")], ["relic"])
 ch.append(c)
 
@@ -655,21 +759,28 @@ opening(c, 9, "chapter_8_beyond_the_sky/vault", "Ada Vane", [
     "",
     "Her Breach Stabilizer opens a crack into the Fold, long enough to take a reading of where it is. Entropy will reach through and drain every machine nearby."])
 c.q("schematic", 2.5, -3, "The Heart's Schematic", ["On Ada's bench."], [item(EB + "schematic_dynamo_heart")], deps=["journal"], rewards=[levels(3)], shape="diamond")
-c.q("fusion", 2.5, -1, "Fusion", ["A fusion reactor, ignited by a laser. This is the power plant the rest of the story runs on."],
+c.q("fusion", 2.5, -1, "Fusion", [
+    "A fusion reactor, ignited by a laser. This is the power plant the rest of the story runs on.",
+    "",
+    "Its frames take polonium pellets and Atomic Alloy, its controller and ports Ultimate Control Circuits. A Laser takes Reinforced Alloy and Energy Tablets; the Laser Amplifier that stores its charge, an Energy Cube."],
     [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 32), item("mekanismgenerators:fusion_reactor_port", 2),
-     item("mekanism:laser", 3), item("mekanism:laser_amplifier")], deps=["journal"], rewards=[levels(10)])
-c.q("sps", 4.5, -1, "Antimatter", ["The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost."],
+     item("mekanism:laser", 3), item("mekanism:laser_amplifier")],
+    deps=["journal", "chapter_5_half_life/waste", "chapter_2_shrouded_manor/energy_cube"], rewards=[levels(10)])
+c.q("sps", 4.5, -1, "Antimatter", [
+    "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser."],
     [item("mekanism:sps_casing", 32), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil"), item("mekanism:pellet_antimatter")],
-    deps=["fusion"], rewards=[levels(10)])
-c.q("cores", 4.5, 1, "Cores and Tablets", ["Two teleportation cores, two energy tablets, a dimensional upgrade and two desh ingots."],
+    deps=["fusion", "chapter_5_half_life/plastics"], rewards=[levels(10)])
+c.q("cores", 4.5, 1, "Cores and Tablets", [
+    "Two Teleportation Cores (ender pearls, Atomic Alloy, a diamond and gold), two Energy Tablets, a Dimensional Upgrade and two desh ingots."],
     [item("mekanism:teleportation_core", 2), item("mekanism:energy_tablet", 2), item("ironvault:dimensional_upgrade"), item("stellaris:desh_ingot", 2)],
-    deps=["journal"], rewards=[levels(3)])
-c.q("flux", 2.5, 3, "Flux Networks", ["Flux Plugs and Points move power anywhere, between dimensions too. Set them to Unlimited."],
+    deps=["journal", "chapter_8_beyond_the_sky/desh", "chapter_8_beyond_the_sky/wireless"], rewards=[levels(3)])
+c.q("flux", 2.5, 3, "Flux Networks", [
+    "Drop redstone on bedrock, set an obsidian block two above it with the gap left empty, and hit the obsidian: the redstone turns into flux dust. Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points, which move power anywhere, between dimensions too. Set them to Unlimited."],
     [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["journal"], rewards=[levels(3)])
 c.q("uplink", 4.5, 3, "The Uplink", ["The Uplink takes any power fed into it and sends it to its owner's gear, in any dimension."],
     [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
 relic_quest(c, "dynamo_heart", "Dynamo Heart", 7.5, -1, [
-    "The Schematic, an antimatter pellet, two teleportation cores, two energy tablets, a dimensional upgrade and two desh ingots.",
+    "The Schematic, an antimatter pellet, two Teleportation Cores, two Energy Tablets, a Dimensional Upgrade and two desh ingots.",
     "",
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
     ["schematic", "sps", "cores"])
@@ -702,17 +813,17 @@ c.q("forge", 5, -1, "The Eternal Forge", [
     [item(EB + "eternal_forge")], deps=["second_set", "blend"], rewards=[levels(10)])
 c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. You'll need about 54 ingots, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
-c.q("generator", 7.5, 2, "The Eternium Generator", [
+c.q("generator", 5, 1.5, "The Eternium Generator", [
     "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Compressed Eternium Blocks, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
-c.q("crown", 10, -3, "The Eternal Crown", ["The Forge fuses your second set of Relics and five Eternium Ingots into the Crown, which keeps all nine perks."],
+c.q("crown", 10, -3, "The Eternal Crown", ["The Forge fuses the Relics you've been wearing and five Eternium Ingots into the Crown, which keeps all nine perks. The set in its mounts stays where it is."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
     "Everything a fully upgraded MekaSuit gives, and creative flight, and an energy shield charged through the Uplink. Entropy drains a full shield in a handful of hits, so keep the power flowing."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
 c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A key bind throws an Arc Blade; each throw draws power through the Uplink."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
-c.q("gate", 12.5, 1, "The Fold Gate", [
+c.q("gate", 9, 3.25, "The Fold Gate", [
     "Fourteen Eternium Frame blocks, shaped like a full Nether portal frame, one of them the Gate Controller with the Fold Coordinates in its slot.",
     "",
     "Opening it takes 90 billion FE. Keeping it open takes 4 million FE every tick; if the power runs short, the Gate collapses and throws everyone out."],
@@ -872,40 +983,49 @@ REWARDS = {
         "relic": (20, ("minecraft:sea_lantern", 4)), "vault": (25,), "guardian_farm": (5, ("minecraft:sponge", 4)),
     },
     "chapter_2_shrouded_manor": {
-        "journal": (5, ("minecraft:emerald", 4)), "village": (3, ("minecraft:emerald", 8)), "map": (3, "minecraft:saddle"),
-        "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)), "gifts": (4, ("minecraft:golden_carrot", 4)),
-        "purification": (4, "mekanism:upgrade_energy"), "circuit": (3, ("mekanism:basic_control_circuit", 2)),
+        "journal": (5, ("minecraft:emerald", 4)), "village": (3, ("minecraft:emerald", 8)), "emeralds": (2, ("minecraft:paper", 16)),
+        "map": (3, "minecraft:saddle"), "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)),
+        "golden_apple": (2, ("minecraft:apple", 4)), "melon": (2, ("minecraft:melon_seeds", 4)),
+        "energy_tablet": (2, ("minecraft:gold_ingot", 3)), "energy_cube": (3, "mekanism:upgrade_energy"),
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,),
-        "learner": (5, ("hostilenetworks:prediction_matrix", 8)), "totems": (5, ("minecraft:experience_bottle", 8)),
+        "learner": (5, ("hostilenetworks:prediction_matrix", 8)),
     },
     "chapter_3_ember_and_steam": {
         "journal": (5, potion("fire_resistance", 2)), "nether": (3, "minecraft:golden_helmet"), "deltas": (3, ("minecraft:magma_cream", 2)),
         "quartz": (3, ("minecraft:quartz", 8)), "portal": (3, ("minecraft:obsidian", 4)), "schematic": (5, ("mekanism:ingot_steel", 2)),
-        "powah": (3, ("minecraft:coal_block", 4)), "circuit": (3, "mekanism:advanced_control_circuit"),
-        "autocrafting": (5, ("ironvault:blank_pattern", 8)), "relic": (20, ("minecraft:netherite_scrap", 2)), "vault": (25,),
-        "blaze_farm": (5, ("minecraft:blaze_rod", 8)),
+        "netherite": (4, ("minecraft:gold_ingot", 4)), "circuit": (3, "mekanism:advanced_control_circuit"),
+        "purification": (4, "mekanism:upgrade_energy"), "electrolytic_core": (2, ("mekanism:alloy_infused", 4)),
+        "separator": (3, ("mekanism:basic_pressurized_tube", 8)), "dielectric": (2, ("minecraft:clay_ball", 8)),
+        "powah": (3, ("minecraft:coal_block", 4)), "relic": (20, ("minecraft:netherite_scrap", 2)), "vault": (25,),
+        "blaze_farm": (5, ("minecraft:blaze_rod", 8)), "totems": (5, ("minecraft:experience_bottle", 8)),
     },
     "chapter_4_wyrms_hoard": {
-        "journal": (5, ("minecraft:ender_eye", 4)), "end": (5, "minecraft:carved_pumpkin"), "dragon": (15, ("minecraft:ender_pearl", 8)),
-        "city": (5, potion("slow_falling", 2)), "elytra": (5, ("minecraft:firework_rocket", 32)),
+        "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "end": (5, "minecraft:carved_pumpkin"),
+        "dragon": (15, ("minecraft:ender_pearl", 8)), "city": (5, potion("slow_falling", 2)), "elytra": (5, ("minecraft:firework_rocket", 32)),
         "schematic": (5, ("minecraft:shulker_shell", 2)), "trial": (5, ("minecraft:trial_key", 2)),
-        "energizing": (4, ("powah:energizing_rod_basic", 2)), "jetpack": (3, ("mekanism:advanced_control_circuit", 2)),
+        "energizing": (4, ("powah:energizing_rod_basic", 2)), "tin": (2, ("mekanism:ingot_tin", 3)),
+        "jetpack": (3, ("mekanism:advanced_control_circuit", 2)), "reinforced": (3, ("minecraft:diamond", 2)),
         "circuit": (3, "mekanism:elite_control_circuit"), "relic": (20, ("minecraft:wind_charge", 16)), "vault": (25,),
         "dragonsteel": (5, "iceandfire:dragonsteel_fire_ingot"), "shulker_farm": (5, "minecraft:shulker_box"),
     },
     "chapter_5_half_life": {
-        "journal": (5, "minecraft:milk_bucket"), "hazmat": (4, "mekanism:geiger_counter"), "dungeon": (4, ("minecraft:golden_apple", 2)),
-        "schematic": (5, ("mekanism:ingot_lead", 2)), "plastics": (4, ("mekanism:hdpe_sheet", 2)),
+        "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "hazmat": (4, "mekanism:geiger_counter"),
+        "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),
+        "crusher": (3, ("minecraft:obsidian", 4)), "bio_fuel": (2, ("minecraft:kelp", 16)), "prc": (3, "mekanism:basic_chemical_tank"),
+        "substrate": (3, ("mekanism:substrate", 4)), "plastics": (4, ("mekanism:hdpe_sheet", 2)),
         "cage": (3, ("mysticalagriculture:witherproof_glass", 8)), "wither": (15, "minecraft:beacon"),
-        "wither_model": (5, ("minecraft:iron_block", 9)), "fission": (5, ("mekanismgenerators:fission_reactor_casing", 8)),
+        "wither_model": (5, ("minecraft:iron_block", 9)), "uranium": (2, ("mekanism:fluorite_gem", 8)),
+        "fission": (5, ("mekanismgenerators:fission_reactor_casing", 8)),
         "turbine": (5, ("mekanismgenerators:turbine_blade", 4)), "waste": (5, "mekanism:pellet_plutonium"),
         "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
     },
     "chapter_6_halcyon": {
         "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),
         "halcyon": (5, "minecraft:totem_of_undying"), "radar": (4, "storms:tornado_siren"), "remnants": (5, ("storms:hailstone", 4)),
-        "twisted": (3, ("storms:twisted_planks", 8)), "shaken": (3, ("storms:shaken_sand", 4)), "controller": (5, "storms:lightning_in_a_bottle"),
-        "cellar": (5, ("storms:charged_ender_pearl", 2)), "circuit": (4, "mekanism:ultimate_control_circuit"),
+        "twisted": (3, ("storms:twisted_planks", 8)), "shaken": (3, ("storms:shaken_sand", 4)),
+        "storm_core": (4, ("storms:bottled_rain", 2)), "controller": (5, "storms:lightning_in_a_bottle"),
+        "cellar": (5, ("storms:charged_ender_pearl", 2)), "refined_obsidian": (3, ("mekanism:enriched_diamond", 4)),
+        "circuit": (4, "mekanism:ultimate_control_circuit"),
         "relic": (20, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})), "vault": (25,),
         "charged_farm": (5, "minecraft:ender_chest"),
     },
@@ -913,12 +1033,15 @@ REWARDS = {
         "journal": (5, potion("night_vision", 2)), "undergarden": (4, ("minecraft:lantern", 8)),
         "catacombs": (10, ("undergarden:froststeel_ingot", 4)), "schematic": (5, ("minecraft:tinted_glass", 2)),
         "forgotten": (4, ("undergarden:forgotten_nugget", 4)), "deep_dark": (4, ("minecraft:white_wool", 16)),
-        "glow": (4, ("minecraft:glowstone", 8)), "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)),
+        "compressor": (3, ("mekanism:ingot_osmium", 8)), "glow": (4, ("minecraft:glowstone", 8)),
+        "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)),
         "relic": (20, "minecraft:recovery_compass"), "vault": (25,), "sculk": (5, ("minecraft:experience_bottle", 16)),
     },
     "chapter_8_beyond_the_sky": {
-        "journal": (5, ("minecraft:golden_carrot", 8)), "suit": (4, "stellaris:space_suit_night_vision_module"),
-        "rocket": (5, "stellaris:fuel_bucket"), "moon": (5, ("stellaris:coal_torch", 16)), "lander": (5, ("minecraft:blue_ice", 2)),
+        "journal": (5, ("minecraft:golden_carrot", 8)), "titanium": (2, ("stellaris:titanium_ingot", 4)), "silicon": (2, ("minecraft:quartz", 8)),
+        "suit": (4, "stellaris:space_suit_night_vision_module"), "station": (3, ("stellaris:titanium_ingot", 8)),
+        "rocket": (5, "stellaris:space_suit_oxygen_module_tier_1"), "fuel": (4, "stellaris:fuel_bucket"),
+        "moon": (5, ("stellaris:coal_torch", 16)), "lander": (5, ("minecraft:blue_ice", 2)),
         "desh": (5, ("stellaris:desh_ingot", 4)), "wireless": (5, "ironvault:dimensional_upgrade"),
         "parts": (4, "mekanism:ultimate_control_circuit"), "relic": (20, "minecraft:netherite_ingot"), "vault": (25,),
     },

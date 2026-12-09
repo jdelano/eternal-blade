@@ -301,8 +301,8 @@
 		},
 		{
 			id: "1D6FC496C513567B",
-			x: 7.5,
-			y: 2,
+			x: 5,
+			y: 1.5,
 			dependencies: ["423042222553E183"],
 			optional: true,
 			tasks: [
@@ -488,8 +488,8 @@
 		},
 		{
 			id: "48970ADAC6CE561D",
-			x: 12.5,
-			y: 1,
+			x: 9,
+			y: 3.25,
 			dependencies: ["423042222553E183"],
 			tasks: [
 				{

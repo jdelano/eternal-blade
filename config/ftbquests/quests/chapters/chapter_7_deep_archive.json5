@@ -240,7 +240,7 @@
 		{
 			id: "2BA26B97CA633A3C",
 			x: 2.5,
-			y: 1,
+			y: 0.5,
 			dependencies: ["63707F5A18FE043D"],
 			tasks: [
 				{
@@ -285,10 +285,52 @@
 			]
 		},
 		{
-			id: "3D523CE6F92E3E07",
+			id: "172EB4906F14BD43",
 			x: 2.5,
-			y: 3,
-			dependencies: ["63707F5A18FE043D"],
+			y: 2.5,
+			dependencies: ["63707F5A18FE043D", "32EBF3793C94717C"],
+			tasks: [
+				{
+					id: "5214FDC74C581E84",
+					type: "item",
+					item: {
+						id: "mekanism:osmium_compressor",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3772F9981660BA8A",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_osmium",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "0F360B2CDC5B1D2B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "5E8EFEB836CD8F0C",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "3D523CE6F92E3E07",
+			x: 4.5,
+			y: 2.5,
+			dependencies: ["172EB4906F14BD43", "5DF8486D25D5F81F"],
 			tasks: [
 				{
 					id: "78E609815F4C6FF3",
@@ -348,9 +390,9 @@
 		},
 		{
 			id: "07DDB203B6773BCE",
-			x: 4.5,
-			y: 3,
-			dependencies: ["63707F5A18FE043D"],
+			x: 2.5,
+			y: 4.5,
+			dependencies: ["63707F5A18FE043D", "7FD35276B99C421C"],
 			tasks: [
 				{
 					id: "2C06117653B18550",
@@ -394,7 +436,7 @@
 			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["1FE71025246C80B0", "69FEA68EA5E43188", "2BA26B97CA633A3C", "3D523CE6F92E3E07"],
+			dependencies: ["1FE71025246C80B0", "69FEA68EA5E43188", "2BA26B97CA633A3C", "3D523CE6F92E3E07", "0FF99D2528F12C11"],
 			tasks: [
 				{
 					id: "18C2FBD5620CBD57",
@@ -433,7 +475,7 @@
 		},
 		{
 			id: "20FCE46BB7C07FB8",
-			x: 12,
+			x: 11.5,
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,
@@ -472,7 +514,7 @@
 		},
 		{
 			id: "37330B8B3280EB62",
-			x: 12,
+			x: 11.5,
 			y: 3,
 			dependencies: ["20FCE46BB7C07FB8"],
 			optional: true,

@@ -949,7 +949,7 @@
 		},
 		{
 			id: "58F2B1565B1EF3FE",
-			x: 8.5,
+			x: 10,
 			y: 6.5,
 			dependencies: ["485A46B0375B86AA"],
 			tasks: [
@@ -1168,8 +1168,8 @@
 		},
 		{
 			id: "09B97C1749147712",
-			x: 15.25,
-			y: 5,
+			x: 13.75,
+			y: 3.5,
 			dependencies: ["5AD99630CAC53087"],
 			optional: true,
 			tasks: [
@@ -1298,7 +1298,7 @@
 		{
 			id: "7EFD7EC67990272E",
 			x: 13.75,
-			y: 8,
+			y: 8.5,
 			dependencies: ["4097441E9AC4E824"],
 			tasks: [
 				{
