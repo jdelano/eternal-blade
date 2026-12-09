@@ -62,7 +62,7 @@ before the Warden, and Halcyon's storms once players can fly.
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | The Shrouded Manor | Villages, where a cartographer sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Mekanism ore tripling, Basic Control Circuits; after the Mansion, Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 3 | Ember and Steam | The Nether's wastes and basalt deltas, on fire resistance potions. Schematic: in a ruined portal | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generators, Advanced Control Circuits, Iron Vault autocrafting; a blaze farm after the fortress | Ember Core |
-| 4 | The Wyrm's Hoard | The End: the Ender Dragon, then End cities for elytra and shulker shells. Schematic: on an End ship, beside the elytra | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing, a Mekanism Jetpack, Elite Control Circuits; dragonsteel gear (Silent Gear or Hephaestus) after the dragon | Skyward Gyroscope |
+| 4 | The Wyrm's Hoard | The End: the Ender Dragon, then End cities for elytra and shulker shells. Schematic: on an End ship, beside the elytra | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing, a Mekanism Jetpack, Elite Control Circuits; Ice and Fire's dragonsteel gear after the dragon | Skyward Gyroscope |
 | 5 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics, a fission reactor and turbine (see [Half-Life notes](#half-life-notes)), waste reprocessing | Leadheart Filter |
 | 6 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 5's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller, Ultimate Control Circuits | Stormeye Anchor |
 | 7 | The Deep Archive | The Undergarden, where the Meridian studied the deep before they built the Archive, then the edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
@@ -294,8 +294,8 @@ Two generators from the companion mod, one before the fight and one after (all f
   **Compressed Eternium Blocks** (each 9 Blocks of Eternium, so 324 ingots in all) plus parts to be decided. At 18
   billion FE an ingot that is about 5.8 trillion FE: five and a half hours of the reference plant, or under an hour at
   100M FE/t. It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a
-  reward for a well-built plant. A cheaper option is four plain Blocks of Eternium (36 ingots, about 36 minutes of the
-  reference plant).
+  reward for a well-built plant. No one has to build it: it's a safety net for a team that wants spare power before
+  the fight.
 - **The Meridian Engine** is built from **Entropy's Core**, which Entropy drops when it falls. It gives unlimited
   power, like a creative energy cell: the machine the Meridian built to run their world, finally doing that job. It
   is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at about 2.1 billion
@@ -378,12 +378,12 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **Vault walls and doors are unbreakable,** like bedrock, so quarries, the Digital Miner, Mining Gadgets and Building
   Gadgets can't dig around a door. The same goes for the Fold arena's frame.
 - **Creative flight comes from the Skyward Gyroscope,** and later from a MekaSuit and the Eternal Armor. The pack turns
-  off Mystical Agriculture's Flight augment, Advanced AE's Flight Card and Apothic Attributes' Potion of Flying (see
-  MODS.md). Jetpacks (Iron Jetpacks, Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't
-  creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
+  off Mystical Agriculture's Flight augment and Advanced AE's Flight Card (see MODS.md). Jetpacks (Iron Jetpacks,
+  Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
   chapter easier but can't open its vault.
 - **Explorer's Compass** can't find the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's
-  ruined towns): they go in its `structureBlacklist` setting. It still finds everything else.
+  ruined towns): `config/explorerscompass-common.toml` sets `structureBlacklist = ["eternalblade:*"]`, which assumes
+  the companion mod's ID is `eternalblade`. It still finds everything else.
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).

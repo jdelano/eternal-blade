@@ -24,9 +24,11 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 |---|---|
 | Ars Magica: Legacy, EvilCraft, Forbidden and Arcanus, ForceCraft, Just Another Witchery Remake, Mahou Tsukai, Neo Vitae, Occultism, Pylons, Reliquary Reincarnations, Roots Classic, Thaumaturge, Theurgy, Applied Thaumaturge, Auroral | Magic, or magic-flavored |
 | Potions Master | Potions and alchemy |
-| Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor. (Apothic Attributes stays: Gateways to Eternity requires it, and on its own it adds no gear.) |
+| Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor |
+| Apothic Attributes, Gateways to Eternity | Removed by choice. Gateways needed Apothic Attributes, and Apothic Attributes' Potion of Flying gave creative flight |
 | Iron's Gems 'n Jewelry, Iron's Arms 'n Artifice (and Iron's Lib) | Removed by choice |
 | Artifacts | About 40 accessories from chests (a snorkel, night-vision goggles, a double-jump bottle, fire immunity) that duplicate the Relics' perks and add power outside the intended gear |
+| Hephaestus Tools, Hephaestus: Metalworks (and Player Animation Library) | Removed by choice. Silent Gear covers modular tools |
 | Just Dire Things | Its tools and armor give creative flight, lava immunity, water breathing, night vision, death protection and invulnerability, and two abilities (Phase and Eclipse Gate) go straight through walls, vault doors included |
 | Oritech (and Athena) | Removed by choice. Its player augments also gave creative flight, night vision, water breathing and a portal home |
 | Ender IO, Ender IO: Endergy | Removed by choice. Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism move items, fluids and power |
@@ -52,9 +54,14 @@ it during the chapters.
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
 | Advanced AE's Flight Card | `kubegroovy/data/advanced_ae/recipe/flight_card.json` |
-| Apothic Attributes' Potion of Flying, and its long and extra long versions | `kubegroovy/data/apothic_attributes/placebo/brewing_mixes/*flying*.json` |
 
 Check in game, on the first launch, that JEI no longer shows these recipes.
+
+## Set in the pack's configs
+
+| Mod | File | Setting |
+|---|---|---|
+| Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 
 ## Pinned versions
 
@@ -69,7 +76,7 @@ update, and run the dependency check (see the README).
 **Kept despite the name:** ATO (All the Ores) and AllTheCompressed come from the ATM team but are general
 utilities (shared ores for mods that don't add their own, and compressed blocks) that work in any pack.
 
-**Gear to keep an eye on:** Silent Gear, Hephaestus, Ice and Fire's dragonsteel and Baubley Heart Canisters still make
+**Gear to keep an eye on:** Silent Gear, Ice and Fire's dragonsteel and Baubley Heart Canisters still make
 players stronger during the chapters. That's fine for the story, and Entropy ignores all of it: only the Eternal
 Blade hurts it and only the Eternal Armor's shield stops its attacks.
 
@@ -82,7 +89,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - AEInfinityBooster
 - Agritech: Evolved (ATE)
 - AllTheCompressed
-- Apothic Attributes
 - AppleSkin
 - Applied Construction Sticks
 - Applied Energistics 2
@@ -166,14 +172,11 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - FTB Ultimine (NeoForge)
 - FTB XMod Compat
 - Functional Storage
-- Gateways to Eternity
 - GeckoLib
 - GeOre
 - Get It Together, Drops!
 - Glodium
 - GuideME
-- Hephaestus Metalworks
-- Hephaestus Tools
 - Hostile Neural Networks
 - I'm Fast
 - IceAndFire Community Edition
@@ -251,7 +254,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Pipe Connector
 - Pipez
 - Placebo
-- Player Animation Library
 - Potentials
 - Powah! (Rearchitected)
 - Prickle

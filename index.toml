@@ -1,19 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/explorerscompass-common.toml"
+hash = "3ddccd55057752a46559b59aeb26991beac7325d4d6b12b362329c4cea878907"
+
+[[files]]
 file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/extra_long_flying_from_long_flying.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/flying_from_levitation.json"
-hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
-
-[[files]]
-file = "kubegroovy/data/apothic_attributes/placebo/brewing_mixes/long_flying_from_flying.json"
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
@@ -53,11 +45,6 @@ metafile = true
 [[files]]
 file = "mods/allthecompressed.pw.toml"
 hash = "265c0155c958e6462bfee3d6b9685e28fb4e167a0beddc9af59efd3eb6483e93"
-metafile = true
-
-[[files]]
-file = "mods/apothic-attributes.pw.toml"
-hash = "5556b128d5ef06c28784f2a894898ae779ea56bcaf3cc8c13caedcf371844fc3"
 metafile = true
 
 [[files]]
@@ -471,11 +458,6 @@ hash = "5b3f3a27ecf7216b787fb92ae61d4ac47952c04aa1590fa0db3ee6ba6ee6d747"
 metafile = true
 
 [[files]]
-file = "mods/gateways-to-eternity.pw.toml"
-hash = "2c19b93545dda651c6b09070c298386c11a472d9dfdce2c6913217c1326f2a2e"
-metafile = true
-
-[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
 metafile = true
@@ -503,16 +485,6 @@ metafile = true
 [[files]]
 file = "mods/hellish-trials.pw.toml"
 hash = "944c4051f49049c3fe763697c2bf20456fb71d5353c22a7efccf513a162d7c3f"
-metafile = true
-
-[[files]]
-file = "mods/hephaestus-metalworks.pw.toml"
-hash = "eab4fcb62401051a29b376074af79484c6e764a841400a8dc7d553ad5eb1448b"
-metafile = true
-
-[[files]]
-file = "mods/hephaestus-tools.pw.toml"
-hash = "6e45b4ca520e354b9fdc7c6c72677dcde906773e74fc909d22e224214b51d939"
 metafile = true
 
 [[files]]
@@ -893,11 +865,6 @@ metafile = true
 [[files]]
 file = "mods/placebo.pw.toml"
 hash = "7f58f69079e947900d188726ed7c6b347d8b6c43082930e4aa2fea3f48102f97"
-metafile = true
-
-[[files]]
-file = "mods/player-animation-library.pw.toml"
-hash = "22e215c975ae2cfe32ea19cdf74409df53b44bbab5d677c927903bf28a66c4a3"
 metafile = true
 
 [[files]]
