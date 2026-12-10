@@ -1,0 +1,25 @@
+package dev.eternalblade.registry;
+
+import dev.eternalblade.EternalBlade;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+public final class ModAttachments {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, EternalBlade.MODID);
+
+    /**
+     * On a player: the Mining Teleporter they last left by, so the one in the mining dimension sends them back to it.
+     * See {@link dev.eternalblade.world.MiningDimension}. Only meaningful when the player has it.
+     */
+    public static final Supplier<AttachmentType<GlobalPos>> MINING_RETURN = ATTACHMENTS.register("mining_return",
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
+                    .serialize(GlobalPos.MAP_CODEC).copyOnDeath().build());
+
+    private ModAttachments() {}
+}

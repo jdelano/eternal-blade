@@ -16,7 +16,7 @@ def write(path, obj):
 # Start from a clean slate for the generated folders, but keep mixins and anything else hand-written.
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
-          "data/storms", "data/c"]:
+          "data/storms", "data/c", "data/iceandfire"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
@@ -74,6 +74,11 @@ lang.update({
     f"block.{NS}.compressed_eternium_block": "Compressed Eternium Block",
     f"block.{NS}.nether_star_block": "Block of Nether Star",
     f"block.{NS}.compressed_nether_star_block": "Compressed Nether Star Block",
+    f"block.{NS}.mining_teleporter": "Mining Teleporter",
+    f"block.{NS}.mining_teleporter.lore.1": "Right-click it to go to the mining dimension,",
+    f"block.{NS}.mining_teleporter.lore.2": "and the one you land on to come back.",
+    f"message.{NS}.mining_missing": "The mining dimension isn't there: is the companion mod's data loaded?",
+    f"dimension.{NS}.mining": "Mining Dimension",
 })
 for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}"] = "Meridian Vault Door"
@@ -84,7 +89,7 @@ LATER = {
     "eternal_forge": "Eternal Forge", "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
     "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
-    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine", "mining_teleporter": "Mining Teleporter",
+    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
 }
 for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
@@ -237,6 +242,9 @@ def storage(small, big, prefix):
 storage(f"{NS}:eternium_ingot", f"{NS}:eternium_block", "eternium_block")
 storage(f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", "compressed_eternium_block")
 storage("minecraft:nether_star", f"{NS}:nether_star_block", "nether_star_block")
+# The Mining Teleporter (chapter 6): a diamond pickaxe among ender pearls, in refined obsidian.
+shaped("mining_teleporter", ["RER", "EPE", "RRR"], {"R": "#c:ingots/refined_obsidian", "E": "minecraft:ender_pearl",
+       "P": "minecraft:diamond_pickaxe"}, f"{NS}:mining_teleporter", mods=("mekanism",))
 storage(f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block", "compressed_nether_star_block")
 
 # --- Loot: the first journal, and the Schematics that already have a home in an existing structure
@@ -271,7 +279,7 @@ for name, (item, replace, conds) in MODIFIERS.items():
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
-write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL})
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
@@ -292,9 +300,83 @@ write(f"data/{NS}/tags/item/shaken_sand.json", {"values": [opt("storms:shaken_sa
 for slot in ("helmet", "chestplate", "leggings", "boots"):
     write(f"data/{NS}/tags/item/dragonsteel_{slot}.json",
           {"values": [opt(f"iceandfire:dragonsteel_{e}_{slot}") for e in ("fire", "ice", "lightning")]})
+# --- Block loot: each drops itself, but a Mining Teleporter the mining dimension built for an arrival drops nothing.
+def block_loot(block, conditions=()):
+    write(f"data/{NS}/loot_table/blocks/{block}.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+          "conditions": [{"condition": "minecraft:survives_explosion"}, *conditions],
+          "entries": [{"type": "minecraft:item", "name": f"{NS}:{block}"}]}], "random_sequence": f"{NS}:blocks/{block}"})
+for b in METAL:
+    block_loot(b.split(":")[1])
+block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
+                                  "properties": {"natural": "false"}}])
+
 # Structures the quests point at.
 write(f"data/{NS}/tags/worldgen/structure/dragon_roosts.json",
       {"values": [opt(f"iceandfire:{k}_dragon_roost") for k in ("fire", "ice", "lightning")]})
+
+# --- The mining dimension (world/MiningDimension in the mod): solid from bedrock to a grass surface at Y 200, with the
+# ores of an overworld's underground and none of its caves, structures, lakes or trees. It sits at noon for good: no
+# clock and no day timeline, so the sun stays overhead and the sky at full light (has_fixed_time would freeze the time
+# too, but then the game treats the sky as never bright and solar panels stop). A mixin keeps the overworld's rain out.
+write(f"data/{NS}/dimension_type/mining.json", {
+    "ambient_light": 0.0,
+    "attributes": {
+        "minecraft:audio/ambient_sounds": {"mood": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
+                                                     "tick_delay": 6000}},
+        "minecraft:audio/background_music": {"creative": {"max_delay": 24000, "min_delay": 12000, "sound": "minecraft:music.creative"},
+                                             "default": {"max_delay": 24000, "min_delay": 12000, "sound": "minecraft:music.game"}},
+        "minecraft:gameplay/bed_rule": {"can_set_spawn": "always", "can_sleep": "when_dark",
+                                        "error_message": {"translate": "block.minecraft.bed.no_sleep"}},
+        "minecraft:gameplay/monsters_burn": True,
+        "minecraft:visual/ambient_light_color": "#0a0a0a",
+        "minecraft:visual/cloud_color": "#ccffffff",
+        "minecraft:visual/cloud_height": 330.0,
+        "minecraft:visual/fog_color": "#c0d8ff",
+        "minecraft:visual/moon_angle": 180.0,
+        "minecraft:visual/sky_color": "#78a7ff",
+        "minecraft:visual/sun_angle": 0.0,
+    },
+    "coordinate_scale": 1.0,
+    "has_ceiling": False,
+    "has_ender_dragon_fight": False,
+    "has_skylight": True,
+    "height": 384,
+    "infiniburn": "#minecraft:infiniburn_overworld",
+    "logical_height": 384,
+    "min_y": -64,
+    "monster_spawn_block_light_limit": 0,
+    "monster_spawn_light_level": {"type": "minecraft:uniform", "min_inclusive": 0, "max_inclusive": 7},
+    "timelines": "#minecraft:universal",
+})
+write(f"data/{NS}/dimension/mining.json", {"type": f"{NS}:mining", "generator": {"type": "minecraft:flat", "settings": {
+    "biome": f"{NS}:mining", "features": True, "lakes": False, "structure_overrides": [],
+    "layers": [{"block": "minecraft:bedrock", "height": 1}, {"block": "minecraft:deepslate", "height": 63},
+               {"block": "minecraft:stone", "height": 197}, {"block": "minecraft:dirt", "height": 3},
+               {"block": "minecraft:grass_block", "height": 1}]}}})
+ORES = ["ore_dirt", "ore_gravel", "ore_granite_upper", "ore_granite_lower", "ore_diorite_upper", "ore_diorite_lower",
+        "ore_andesite_upper", "ore_andesite_lower", "ore_tuff", "ore_coal_upper", "ore_coal_lower", "ore_iron_upper",
+        "ore_iron_middle", "ore_iron_small", "ore_gold", "ore_gold_lower", "ore_redstone", "ore_redstone_lower", "ore_diamond",
+        "ore_diamond_medium", "ore_diamond_large", "ore_diamond_buried", "ore_lapis", "ore_lapis_buried", "ore_copper",
+        "ore_emerald"]
+steps = [[] for _ in range(11)]
+steps[2] = ["minecraft:amethyst_geode"]
+steps[6] = [f"minecraft:{o}" for o in ORES]
+write(f"data/{NS}/worldgen/biome/mining.json", {
+    "attributes": {"minecraft:visual/sky_color": "#78a7ff"},
+    "carvers": [], "downfall": 0.4, "effects": {"water_color": "#3f76e4"}, "features": steps, "has_precipitation": False,
+    "spawn_costs": {}, "temperature": 0.8,
+    "spawners": {"ambient": [{"type": "minecraft:bat", "maxCount": 8, "minCount": 8, "weight": 10}], "axolotls": [], "creature": [],
+                 "misc": [], "underground_water_creature": [], "water_ambient": [], "water_creature": [],
+                 "monster": [{"type": f"minecraft:{m}", "maxCount": hi, "minCount": lo, "weight": w} for m, w, lo, hi in [
+                     ("spider", 100, 4, 4), ("zombie", 95, 4, 4), ("zombie_villager", 5, 1, 1), ("skeleton", 100, 4, 4),
+                     ("creeper", 100, 4, 4), ("slime", 100, 4, 4), ("enderman", 10, 1, 4), ("witch", 5, 1, 1)]]}})
+# An overworld biome, so the mods' ores come too (Mekanism, Mystical Agriculture, Powah, Iron Vault, Stellaris,
+# Chisel's marble and limestone, Ice and Fire's silver), and Ice and Fire's sapphire, which it keeps to snowy biomes.
+write("data/minecraft/tags/worldgen/biome/is_overworld.json", {"values": [f"{NS}:mining"]})
+write("data/iceandfire/tags/worldgen/biome/ore_gen/sapphire.json", {"values": [f"{NS}:mining"]})
+# Being an overworld biome brings Integrated Dynamics' Menril trees too: keep the surface clear for building.
+write(f"data/{NS}/neoforge/biome_modifier/mining_no_menril.json", {"neoforge:conditions": cond("integrateddynamics"),
+      "type": "neoforge:remove_features", "biomes": f"{NS}:mining", "features": "integrateddynamics:tree_menril_general"})
 
 # --- Codex: one hidden advancement per square, and the Patchouli book they unlock
 def adv(path, parent, item, criteria_item, hidden, title_key, desc_key, background=None):
@@ -373,6 +455,11 @@ for i in range(1, 10):
 flat_item("final_journal", "journal_ada")
 for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
     flat_item(iid)
+write(f"assets/{NS}/blockstates/mining_teleporter.json", {"variants": {f"natural={v}": {"model": f"{NS}:block/mining_teleporter"}
+                                                                        for v in ("false", "true")}})
+write(f"assets/{NS}/models/block/mining_teleporter.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
+      "top": f"{NS}:block/mining_teleporter_top", "side": f"{NS}:block/mining_teleporter_side", "bottom": f"{NS}:block/mining_teleporter_bottom"}})
+item_def("mining_teleporter", f"{NS}:block/mining_teleporter")
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     write(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{b}"}})

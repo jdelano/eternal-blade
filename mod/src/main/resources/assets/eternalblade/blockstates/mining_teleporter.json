@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "natural=false": {
+      "model": "eternalblade:block/mining_teleporter"
+    },
+    "natural=true": {
+      "model": "eternalblade:block/mining_teleporter"
+    }
+  }
+}

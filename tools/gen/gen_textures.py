@@ -175,7 +175,6 @@ machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6,
 machine("waygate_core", (80, 75, 70), lambda d: d.ellipse([5, 4, 10, 11], outline=PURPLE + (255,)))
 machine("eternium_frame", E, lambda d: d.rectangle([5, 5, 10, 10], outline=shade(E, 0.6)))
 machine("fold_gate_controller", E, lambda d: d.rectangle([5, 5, 10, 10], fill=PURPLE + (255,)))
-machine("mining_teleporter", (90, 85, 80), lambda d: (d.ellipse([5, 4, 10, 11], outline=(120, 200, 120, 255)), d.point([(7, 7), (8, 8)], fill=(200, 170, 60, 255))))
 
 # Blocks
 def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):
@@ -210,6 +209,22 @@ for half in ("top", "bottom"):
     if half == "top": d.ellipse([4, 4, 11, 11], outline=(70, 200, 210, 255))
     else: d.rectangle([3, 3, 12, 6], outline=(80, 85, 105, 255))
     save(img, "block/vault_door_" + half)
+# The Mining Teleporter: a dark steel block, a green ring on top, a pickaxe on its sides.
+TP, TPG = (78, 80, 88), (110, 220, 120)
+for face in ("top", "side", "bottom"):
+    img = Image.new("RGBA", (16, 16)); px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = shade(TP, 1 + random.uniform(-0.06, 0.06))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], outline=shade(TP, 1.35)); d.rectangle([1, 1, 14, 14], outline=shade(TP, 0.7))
+    if face == "top":
+        ring(d, 8, 8, 6, 1.6, TPG); disc(d, 8, 8, 2.5, (200, 255, 210))
+    elif face == "side":
+        d.line([(4, 12), (11, 5)], fill=(120, 80, 45, 255), width=1)
+        d.line([(7, 3), (13, 9)], fill=(110, 225, 225, 255), width=1)
+        d.line([(2, 14), (13, 14)], fill=TPG + (255,))
+    save(img, "block/mining_teleporter_" + face)
 img = new(); d = ImageDraw.Draw(img)
 d.rectangle([4, 1, 11, 14], fill=(45, 48, 62, 255)); d.line([(7, 1), (7, 14)], fill=(70, 200, 210, 255)); d.ellipse([5, 3, 10, 8], outline=(70, 200, 210, 255))
 save(outline(img), "item/vault_door")

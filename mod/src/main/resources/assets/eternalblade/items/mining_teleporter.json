@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/mining_teleporter"
+    "model": "eternalblade:block/mining_teleporter"
   }
 }

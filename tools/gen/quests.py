@@ -1209,7 +1209,9 @@ c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
 c.q("mining", *P["mining"], "Somewhere Else", [
     "A reactor that overheats melts down: it blows a crater and leaves the ground around it radioactive for a very long time. Build it where that can't touch your home.",
     "",
-    "A Mining Teleporter takes you to the mining dimension and back: solid stone from bedrock to the sky, every ore you'd find at home, and a sun that never sets. Build the reactor and turbine there."],
+    "A Mining Teleporter takes you to the mining dimension and back: solid stone from bedrock to the sky, every ore you'd find at home, and a sun that never sets. Build the reactor and turbine there.",
+    "",
+    "Make one from a diamond pickaxe in four ender pearls, with five Refined Obsidian Ingots in the corners and along the bottom. Right-click it and you land on a teleporter at the same spot in the mining dimension; right-click that one to come back to yours. A solar panel there makes power around the clock."],
     [item(EB + "mining_teleporter"), dimension(EB + "mining", "Enter the mining dimension")], deps=["fissile"], rewards=[levels(3)])
 c.q("fission", *P["fission"], "Fission", [
     "Inside the box goes a Fission Fuel Assembly (six lead, two steel and a Basic Chemical Tank) with a Control Rod Assembly (an Elite Control Circuit, four lead and four steel) on top. The edges must be casing; the three ports (an Elite Control Circuit in four casings) go in the faces. With a Configurator, set one port to input (fuel and water), one to output waste and one to output steam.",

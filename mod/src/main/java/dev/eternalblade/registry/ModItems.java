@@ -2,6 +2,7 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.item.JournalItem;
+import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
 import dev.eternalblade.item.SchematicItem;
 import dev.eternalblade.item.VaultDoorItem;
@@ -46,6 +47,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> NETHER_STAR_BLOCK = blockItem("nether_star_block", ModBlocks.NETHER_STAR_BLOCK, Rarity.RARE);
     public static final DeferredItem<BlockItem> COMPRESSED_NETHER_STAR_BLOCK =
             blockItem("compressed_nether_star_block", ModBlocks.COMPRESSED_NETHER_STAR_BLOCK, Rarity.EPIC);
+    public static final DeferredItem<LoreBlockItem> MINING_TELEPORTER = ITEMS.registerItem("mining_teleporter",
+            props -> new LoreBlockItem(ModBlocks.MINING_TELEPORTER.get(), props),
+            () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.UNCOMMON));
 
     /**
      * The endgame pieces the quests already name. They work in later versions of the mod; for now they are plain items
@@ -74,7 +78,7 @@ public final class ModItems {
         }
         for (String id : List.of("waygate_core", "breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
-                "eternal_boots", "eternal_blade", "meridian_engine", "mining_teleporter")) {
+                "eternal_boots", "eternal_blade", "meridian_engine")) {
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
         }
     }

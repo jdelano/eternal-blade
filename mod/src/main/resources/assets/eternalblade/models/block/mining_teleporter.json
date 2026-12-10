@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "eternalblade:block/mining_teleporter_top",
+    "side": "eternalblade:block/mining_teleporter_side",
+    "bottom": "eternalblade:block/mining_teleporter_bottom"
+  }
+}

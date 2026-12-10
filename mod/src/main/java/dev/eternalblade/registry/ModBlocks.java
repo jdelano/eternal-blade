@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.VaultDoorBlock;
 import dev.eternalblade.relic.Relic;
 import java.util.EnumMap;
@@ -31,6 +32,15 @@ public final class ModBlocks {
             () -> metal(MapColor.SNOW).lightLevel(state -> 10));
     public static final DeferredBlock<Block> COMPRESSED_NETHER_STAR_BLOCK = BLOCKS.registerSimpleBlock("compressed_nether_star_block",
             () -> metal(MapColor.SNOW).strength(100.0f, 2400.0f).lightLevel(state -> 15));
+
+    /** Takes players to the mining dimension and back (see {@link dev.eternalblade.world.MiningDimension}). */
+    public static final DeferredBlock<MiningTeleporterBlock> MINING_TELEPORTER = BLOCKS.registerBlock("mining_teleporter",
+            MiningTeleporterBlock::new, () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0f, 6.0f)
+                    .lightLevel(state -> 7)
+                    .sound(SoundType.METAL));
 
     static {
         for (Relic relic : Relic.values()) {

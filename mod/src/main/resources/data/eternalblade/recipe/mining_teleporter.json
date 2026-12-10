@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": "#c:ingots/refined_obsidian",
+    "E": "minecraft:ender_pearl",
+    "P": "minecraft:diamond_pickaxe"
+  },
+  "pattern": [
+    "RER",
+    "EPE",
+    "RRR"
+  ],
+  "result": {
+    "id": "eternalblade:mining_teleporter"
+  }
+}

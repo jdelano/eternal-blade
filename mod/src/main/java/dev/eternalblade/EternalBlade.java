@@ -5,6 +5,7 @@ import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
+import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModComponents;
 import dev.eternalblade.registry.ModItems;
@@ -38,6 +39,7 @@ public final class EternalBlade {
         }
         ModItems.ITEMS.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
+        ModAttachments.ATTACHMENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModTabs.TABS.register(modBus);

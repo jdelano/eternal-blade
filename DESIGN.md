@@ -318,12 +318,21 @@ together:
 
 A world for mining and solar power, built by the companion mod (not copied from ATM's):
 
-- Superflat: solid from bedrock up to about Y 200, deepslate below Y 0 and stone above, with grass on top.
+- Superflat: solid from bedrock up to Y 200, deepslate below Y 0 and stone above, under three layers of dirt and a
+  layer of grass. No caves, lakes, structures or trees.
 - Ores where they generate in a normal overworld, including the mods' (Mekanism, Mystical Agriculture). No Nether or
-  End ores.
-- Always noon. A dimension can freeze its clock and keep its sky at full brightness; Powah's solar panels check that
-  brightness, so they make power around the clock.
-- A teleporter block takes players there and back.
+  End ores. Its one biome counts as an overworld biome, which is what brings the mods' ores; that would bring
+  Integrated Dynamics' Menril trees too, so a biome modifier takes them out. Ice and Fire keeps sapphire to snowy
+  biomes, so the mod adds this one to its list. Mobs spawn in the dark as they do underground at home.
+- Always noon. The dimension has no clock, so the sun stays overhead and the sky at full light; solar panels (Powah's
+  and Mekanism's both check the sky's brightness) make power around the clock. A mixin keeps the overworld's rain out,
+  which would otherwise darken the sky. (Freezing the clock instead, as the Nether does, would make the game treat the
+  sky as never bright.)
+- The **Mining Teleporter** takes players there and back: a diamond pickaxe in four ender pearls, with five Refined
+  Obsidian Ingots. Right-clicked anywhere else, it sends a player to the same X and Z in the mining dimension, onto a
+  teleporter already near there or a new one it builds on the surface (one it builds drops nothing when broken, so
+  trips can't make more). Right-clicking one in the mining dimension sends the player back onto the teleporter they
+  left by, or to world spawn if that one's gone.
 - It opens in Half-Life, so players can build their fission reactor there, where a meltdown or leaked radiation
   can't reach their base.
 
@@ -716,12 +725,14 @@ from the same list of mods.
 **Phase 2 (under way),** in story order:
 
 - **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
+- **The mining dimension and its teleporter** (`world/MiningDimension`, `block/MiningTeleporterBlock`; the world itself
+  is data from `tools/gen/gen_data.py`).
 
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
 in (for Petra's, the Undergarden's Infected Depths), and gives the next journal as its reward. The Archive's gives the
 Forge's plans.
 
-**Later phases:** the vault structures, the mining dimension and its teleporter, the Meridian lander and survey camp, the
+**Later phases:** the vault structures, the Meridian lander and survey camp, the
 Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.
