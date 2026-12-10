@@ -134,7 +134,7 @@ hash = "4b9882c48bf4fd87df49c95f34b07170ffa9554fe2c84cec11c6fa2a2272133d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "0e49e47fa0c8b39486cc9c3651e21c7064fe111df93762dfb25eccef2df91881"
+hash = "d6bd3ff8adfb5b0ab71f50d77ab71a98c282c2c9ea3b1b4d927e2ef51e381b4a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -169,10 +169,6 @@ file = "config/storms-server.toml"
 hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
-file = "kubegroovy/data/advanced_ae/recipe/flight_card.json"
-hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
-
-[[files]]
 file = "kubegroovy/data/energizedpower/advancement/main/advanced/weather_controller.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
@@ -191,11 +187,6 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "mods/additional-enchanted-miner.pw.toml"
 hash = "eeff1627f80ab519b6bb9e84ec5ad1e18268500d2faf8a7920c5a87200491aa3"
-metafile = true
-
-[[files]]
-file = "mods/advancedae.pw.toml"
-hash = "5c37b3a134296059dbd20e4d68c39acfeb84645db3b0aa5e4e78baf3725f8854"
 metafile = true
 
 [[files]]
@@ -246,11 +237,6 @@ metafile = true
 [[files]]
 file = "mods/applied-flow-analytics.pw.toml"
 hash = "f3afb4a6cdc6e119222809f5bd204b159c26de01da0b526e5955b066c27a6611"
-metafile = true
-
-[[files]]
-file = "mods/aquaculture.pw.toml"
-hash = "5ebe286f187861a90355ed7d7a01b02b92a0e3829ceaa9c4d29d195fbfaffa48"
 metafile = true
 
 [[files]]
@@ -1111,26 +1097,6 @@ metafile = true
 [[files]]
 file = "mods/shogi.pw.toml"
 hash = "e9017246cfc4efd7c31ddb3bb75fcf0f7cde28a97ad1ff61c462eef5f60a3f1d"
-metafile = true
-
-[[files]]
-file = "mods/silent-gear-metalworks.pw.toml"
-hash = "7b919fb97a547d3c87648cd247f9fbe98af00c3f9da11d2ad9b4ffc791358446"
-metafile = true
-
-[[files]]
-file = "mods/silent-gear.pw.toml"
-hash = "5c098b2c6fbad3dc2e5967080640c7383becd861582078b074a2a391ebea58f6"
-metafile = true
-
-[[files]]
-file = "mods/silent-lib.pw.toml"
-hash = "ae3c26d1baebdc5946f9f6400097b5fae2775e45ca9ba0db9f777dbb2336e3ed"
-metafile = true
-
-[[files]]
-file = "mods/silents-gems.pw.toml"
-hash = "c0c7372ac74a76c3daf8903f03834533c5a7647c7c0285eaeeea82a3ca2ecfdd"
 metafile = true
 
 [[files]]

@@ -453,7 +453,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **Vault walls and doors are unbreakable,** like bedrock, so quarries, the Digital Miner, Mining Gadgets and Building
   Gadgets can't dig around a door. The same goes for the Fold arena's frame.
 - **Creative flight comes from the Skyward Gyroscope,** and later from a MekaSuit and the Eternal Armor. The pack turns
-  off Mystical Agriculture's Flight augment and Advanced AE's Flight Card (see MODS.md). Jetpacks (Iron Jetpacks,
+  off Mystical Agriculture's Flight augment (see MODS.md). Jetpacks (Iron Jetpacks,
   Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
   chapter easier but can't open its vault.
 - **Explorer's Compass** can't find the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's

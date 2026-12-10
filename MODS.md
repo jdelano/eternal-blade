@@ -30,7 +30,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Apothic Attributes, Gateways to Eternity | Removed by choice. Gateways needed Apothic Attributes, and Apothic Attributes' Potion of Flying gave creative flight |
 | Iron's Gems 'n Jewelry, Iron's Arms 'n Artifice (and Iron's Lib) | Removed by choice |
 | Artifacts | About 40 accessories from chests (a snorkel, night-vision goggles, a double-jump bottle, fire immunity) that duplicate the Relics' perks and add power outside the intended gear |
-| Hephaestus Tools, Hephaestus: Metalworks (and Player Animation Library) | Removed by choice. Silent Gear covers modular tools |
+| Hephaestus Tools, Hephaestus: Metalworks (and Player Animation Library) | Removed by choice: the pack's gear follows the story's own armor and weapon tiers |
 | Just Dire Things | Its tools and armor give creative flight, lava immunity, water breathing, night vision, death protection and invulnerability, and two abilities (Phase and Eclipse Gate) go straight through walls, vault doors included |
 | Oritech (and Athena) | Removed by choice. Its player augments also gave creative flight, night vision, water breathing and a portal home |
 | Ender IO, Ender IO: Endergy | Removed by choice. Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism move items, fluids and power |
@@ -40,10 +40,13 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
 | Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out |
-| Starcatcher | Removed by choice. Its fishing minigame isn't part of the story, it gave every player a guidebook and rod on first join, and Aquaculture 2 covers fishing |
-| All the Ores | Removed by choice. Nothing in the pack needs it: Mekanism, Silent Gems, Ice and Fire, Energized Power and Croptopia add the shared ores (tin, lead, osmium, uranium, silver, ruby, sapphire, peridot, fluorite, salt). Aluminum, platinum, iridium, nickel, zinc and cinnabar have no ore now; only optional recipes used them (Mystical Agriculture seeds, Productive Bees, Productive Metalworks casts, GeOre geodes), and those switch themselves off |
+| Starcatcher | Removed by choice. Its fishing minigame isn't part of the story, and it gave every player a guidebook and rod on first join |
+| All the Ores | Removed by choice. Nothing in the pack needs it: Mekanism, Ice and Fire, Energized Power and Croptopia add the shared ores (tin, lead, osmium, uranium, silver, sapphire, fluorite, salt). Aluminum, platinum, iridium, nickel, zinc, cinnabar, ruby and peridot have no ore now; only optional recipes used them (Mystical Agriculture seeds, Productive Bees, Productive Metalworks casts, GeOre geodes), and those switch themselves off |
 | Railcraft Reborn | Removed by choice: no chapter uses trains. Its guide book recipe also had no result, which stopped JEI from starting and crashed the first screen opened in a world |
 | The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
+| Aquaculture 2 | Removed by choice: nothing in the story uses it, and its Neptunium armor is a long fishing grind |
+| Silent Gear, Silent Gear Metalworks, Silent's Gems (and Silent Lib) | Removed by choice: the pack's armor follows its own tiers, from copper to the MekaSuit, and Silent Gear filled every new player's inventory with blueprints |
+| Advanced AE | Removed by choice: its Quantum Armor is another top-tier armor outside the story's progression |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
@@ -59,7 +62,6 @@ it during the chapters, and weather control is a Storms reward.
 | What | File |
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
-| Advanced AE's Flight Card | `kubegroovy/data/advanced_ae/recipe/flight_card.json` |
 | Energized Power's Weather Controller, and its two advancements | `kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json`, `kubegroovy/data/energizedpower/advancement/**/weather_controller.json` |
 
 Checked in game: `/recipe give` reports each of these recipes as unknown.
@@ -94,14 +96,13 @@ update, and run the dependency check (see the README).
 that works in any pack. The Eternium Generator's recipe uses its Compressed Netherite Blocks. Its compressed nether
 star blocks need All The Tweaks, which isn't in the pack, so the companion mod adds its own.
 
-**Gear to keep an eye on:** Silent Gear, Ice and Fire's dragonsteel and Baubley Heart Canisters still make
+**Gear to keep an eye on:** Ice and Fire's dragonsteel and Baubley Heart Canisters still make
 players stronger during the chapters. That's fine for the story, and Entropy ignores all of it: only the Eternal
 Blade hurts it and only the Eternal Armor's shield stops its attacks.
 
 ## Everything in the pack
 
 - Additional Enchanted Miner
-- AdvancedAE
 - AE2 Import Export Card
 - AE2 Network Analyser
 - AEInfinityBooster
@@ -112,7 +113,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Applied Energistics 2
 - Applied Energistics 2 Wireless Terminals
 - Applied Flow Analytics
-- Aquaculture 2
 - Architectury API
 - AttributeFix
 - Balm
@@ -285,10 +285,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Scalable Cat's Force
 - Searchables
 - Shogi
-- Silent Gear
-- Silent Gear Metalworks
-- Silent Lib (silentlib)
-- Silent's Gems
 - Simple Backups
 - Sky Aesthetics
 - Sodium

@@ -179,9 +179,7 @@ p.q("iron_ingot", 15.5, -3, "Iron", [
     "Smelt the raw iron. You'll go through a lot of it."],
     [tag("c:ingots/iron", 1, "Iron ingot")], deps=["raw_iron"], rewards=[levels(1)], icon="minecraft:iron_ingot")
 p.q("iron_pickaxe", 17, -3, "Iron Pickaxe", [
-    "An iron pickaxe mines redstone, gold and diamonds.",
-    "",
-    "Silent Gear's blueprints make tools whose stats come from the materials you build them from: worth a look once you have a few metals to try."],
+    "An iron pickaxe mines redstone, gold and diamonds."],
     [item("minecraft:iron_pickaxe")], deps=["iron_ingot"], rewards=[levels(2)])
 p.q("iron_age", 15.5, -4.5, "Iron Age", [
     "A bucket carries water and lava. A shield (six planks and an iron ingot) blocks arrows and most melee hits while you hold right-click."],
