@@ -17,7 +17,7 @@
 			y: 0,
 			shape: "rsquare",
 			size: 1.5,
-			dependencies: ["159874564301FC22"],
+			dependencies: ["72E4E73F6D8A11E5"],
 			hide_until_deps_complete: true,
 			tasks: [
 				{
@@ -25,6 +25,15 @@
 					type: "item",
 					item: {
 						id: "eternalblade:fold_coordinates",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "0E57764D14205AAF",
+					type: "item",
+					item: {
+						id: "eternalblade:forge_plans",
 						count: 1
 					},
 					consume_items: false
@@ -70,7 +79,7 @@
 					id: "227AF9975654C86B",
 					type: "item",
 					item: {
-						id: "eternalblade:last_breath_locket",
+						id: "eternalblade:purity_censer",
 						count: 1
 					},
 					consume_items: false
@@ -79,7 +88,7 @@
 					id: "3C5FE0C960F214B8",
 					type: "item",
 					item: {
-						id: "eternalblade:ember_core",
+						id: "eternalblade:last_breath_locket",
 						count: 1
 					},
 					consume_items: false
@@ -88,7 +97,7 @@
 					id: "5C3F19FCBC5ADD5F",
 					type: "item",
 					item: {
-						id: "eternalblade:skyward_gyroscope",
+						id: "eternalblade:ember_core",
 						count: 1
 					},
 					consume_items: false
@@ -97,7 +106,7 @@
 					id: "495D41758A76EC8B",
 					type: "item",
 					item: {
-						id: "eternalblade:leadheart_filter",
+						id: "eternalblade:skyward_gyroscope",
 						count: 1
 					},
 					consume_items: false
@@ -106,7 +115,7 @@
 					id: "109CD0065B61222A",
 					type: "item",
 					item: {
-						id: "eternalblade:stormeye_anchor",
+						id: "eternalblade:leadheart_filter",
 						count: 1
 					},
 					consume_items: false
@@ -115,7 +124,7 @@
 					id: "33518E71A728FF52",
 					type: "item",
 					item: {
-						id: "eternalblade:lumen_lens",
+						id: "eternalblade:stormeye_anchor",
 						count: 1
 					},
 					consume_items: false
@@ -124,7 +133,7 @@
 					id: "01EBCB81526D0DFD",
 					type: "item",
 					item: {
-						id: "eternalblade:starbreath_regulator",
+						id: "eternalblade:dynamo_heart",
 						count: 1
 					},
 					consume_items: false
@@ -133,7 +142,7 @@
 					id: "74BE96F22C6E250C",
 					type: "item",
 					item: {
-						id: "eternalblade:dynamo_heart",
+						id: "eternalblade:lumen_lens",
 						count: 1
 					},
 					consume_items: false

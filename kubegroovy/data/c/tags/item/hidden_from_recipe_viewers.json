@@ -9,6 +9,70 @@
     "pylons:lifeless_filter",
     "pylons:mob_filter",
     "pylons:player_filter",
-    "pylons:potion_filter"
+    "pylons:potion_filter",
+    {
+      "id": "undergarden:froststeel_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_froststeel",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_froststeel_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:shiverstone_froststeel_ore",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_axe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_hoe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_shovel",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_spear",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_sword",
+      "required": false
+    }
   ]
 }

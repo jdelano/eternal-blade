@@ -66,6 +66,7 @@ it during the chapters.
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
 | Every pylon but the Harvester Pylon (Expulsion, Infusion, Interdiction, Protection), and the filters they take | `kubegroovy/data/pylons/recipe/*.json`. They're also hidden from JEI by `kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json`. The Infusion Pylon gives permanent potion effects, which would undercut the armor progression |
+| The Undergarden's Froststeel: all 22 recipes (ingot, nuggets, block, tools and armor) | `kubegroovy/data/undergarden/recipe/froststeel_*.json`. Its ore is turned off too, by `kubegroovy/data/undergarden/worldgen/placed_feature/froststeel_ore.json` (a count of 0), and its items are hidden from JEI by the same tag as the pylons. The armor chain goes from iron to cloggrum and utherium, and Froststeel would sit beside them. `tools/gen/armor_chain.py` writes these files |
 
 Checked in game: `/recipe give` reports the Flight augment's recipe as unknown. The pylon recipes still need the same
 check.
@@ -80,6 +81,13 @@ piece's enchantments, name and wear onto the new one, so players enchant once an
 |---|---|---|
 | MFFS Reinforcement Module | Two Ultimate Control Circuits instead of two Nether Stars, so a force field can cage the first Wither. After that, Hostile Neural Networks makes the stars and nobody needs a cage | `kubegroovy/data/mffs/recipe/reinforcement_module.json` |
 | MekaSuit (all four pieces) | A dragonsteel piece of the same slot, any element, in the middle instead of netherite, and an antimatter pellet instead of the Basic Induction Cell | `kubegroovy/data/mekanism/recipe/mekasuit_*.json` |
+| Iron and diamond armor | The copper piece (for iron) or the utherium piece (for diamond) in the armor's gap, with the usual ingots or diamonds around it | `kubegroovy/data/minecraft/recipe/iron_*.json`, `diamond_*.json` |
+| Cloggrum and utherium armor (the Undergarden) | The iron piece (for cloggrum) or the cloggrum piece (for utherium) in the armor's gap | `kubegroovy/data/undergarden/recipe/cloggrum_*.json`, `utherium_*.json` |
+| Inferium armor | Mystical Agriculture's recipe with the netherite piece instead of the diamond one | `kubegroovy/data/mysticalagriculture/recipe/gear/inferium_*.json` |
+| Dragonsteel armor (fire, ice and lightning) | The supremium piece in the armor's gap | `kubegroovy/data/iceandfire/recipe/dragonsteel_*.json` |
+
+`tools/gen/armor_chain.py` writes the armor rows above (all but the MekaSuit). Copper armor, the netherite smithing
+upgrade and Mystical Agriculture's prudentium to supremium recipes are the mods' own.
 
 ## Set in the pack's configs
 

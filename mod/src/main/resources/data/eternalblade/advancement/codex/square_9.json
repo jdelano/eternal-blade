@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "eternalblade:fold_coordinates"
+            "items": "eternalblade:forge_plans"
           }
         ]
       }
@@ -14,7 +14,7 @@
   },
   "display": {
     "icon": {
-      "id": "eternalblade:eternium_blend"
+      "id": "minecraft:sculk"
     },
     "title": {
       "translate": "advancements.eternalblade.codex.square_9.title"

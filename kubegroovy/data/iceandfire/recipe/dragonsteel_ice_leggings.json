@@ -1,0 +1,17 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#S#",
+    "# #"
+  ],
+  "key": {
+    "#": "iceandfire:dragonsteel_ice_ingot",
+    "S": "mysticalagriculture:supremium_leggings"
+  },
+  "result": {
+    "id": "iceandfire:dragonsteel_ice_leggings"
+  }
+}

@@ -59,6 +59,9 @@ lang.update({
     f"item.{NS}.fold_coordinates": "Fold Coordinates",
     f"item.{NS}.fold_coordinates.lore.1": "Where the Fold is, read through the Breach.",
     f"item.{NS}.fold_coordinates.lore.2": "The Fold Gate needs it.",
+    f"item.{NS}.forge_plans": "Plans for the Eternal Forge",
+    f"item.{NS}.forge_plans.lore.1": "From the Meridian Archive.",
+    f"item.{NS}.forge_plans.lore.2": "The only machine that can work Eternium.",
     f"item.{NS}.coin": "Meridian Mark",
     f"item.{NS}.coin.lore.1": "The Meridian paid their crews in these.",
     f"item.{NS}.coin.lore.2": "Spend them at the Exchange, the last chapter of your quest book.",
@@ -81,7 +84,7 @@ LATER = {
     "eternal_forge": "Eternal Forge", "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
     "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
-    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
+    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine", "mining_teleporter": "Mining Teleporter",
 }
 for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
@@ -150,12 +153,13 @@ DAMAGE = {
     "skyward_gyroscope": ["#minecraft:is_fall", "minecraft:fly_into_wall"],
     "leadheart_filter": ["minecraft:wither", opt("mekanism:radiation")],
     "stormeye_anchor": ["minecraft:lightning_bolt", opt("storms:hail"), opt("storms:tornado"), opt("storms:flying_debris")],
-    "starbreath_regulator": ["minecraft:freeze", "minecraft:drown", opt("stellaris:oxygen_deprivation")],
+    "purity_censer": [opt("undergarden:utheric_infection")],
 }
 EFFECTS = {
     "tidewalkers_astrolabe": ["minecraft:mining_fatigue"],
     "leadheart_filter": ["minecraft:poison", "minecraft:wither"],
     "lumen_lens": ["minecraft:darkness", "minecraft:blindness"],
+    "purity_censer": [opt("undergarden:virulence"), opt("undergarden:brittleness")],
 }
 for n, rid, *_ in RELICS:
     write(f"data/{NS}/tags/damage_type/relic_immune/{rid}.json", {"values": DAMAGE.get(rid, [])})
@@ -192,10 +196,10 @@ RELIC_RECIPES = {
                          "mekanism:ultimate_control_circuit"], ("mekanism", "storms")),
     "lumen_lens": (["minecraft:tinted_glass", "minecraft:tinted_glass", "mekanism:ingot_refined_glowstone",
                     "mekanism:ingot_refined_glowstone", "minecraft:golden_carrot", "minecraft:sculk_sensor",
-                    "undergarden:forgotten_ingot", "mekanism:ultimate_control_circuit"], ("mekanism", "undergarden")),
-    "starbreath_regulator": (["stellaris:space_suit_helmet", "mekanism:electrolytic_core", "minecraft:blue_ice", "minecraft:blue_ice",
-                              "minecraft:nether_star", "mekanism:pellet_plutonium", "mekanism:ultimate_control_circuit",
-                              "mekanism:ultimate_control_circuit"], ("mekanism", "stellaris")),
+                    "minecraft:glow_ink_sac", "mekanism:ultimate_control_circuit"], ("mekanism",)),
+    "purity_censer": (["undergarden:regalium_crystal", "undergarden:utherium_crystal", "undergarden:utherium_crystal",
+                       "undergarden:cloggrum_ingot", "undergarden:cloggrum_ingot", "undergarden:ditchbulb_paste",
+                       "undergarden:ditchbulb_paste", "mekanism:energy_tablet"], ("mekanism", "undergarden")),
     "dynamo_heart": (["mekanism:pellet_antimatter", "mekanism:teleportation_core", "mekanism:teleportation_core",
                       "mekanism:energy_tablet", "mekanism:energy_tablet", "ironvault:dimensional_upgrade",
                       "stellaris:desh_ingot", "stellaris:desh_ingot"], ("mekanism", "ironvault", "stellaris")),
@@ -207,7 +211,7 @@ for n, rid, sid, *_ in RELICS:
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
-       mods=("mekanism", "storms", "stellaris"), type_=f"{NS}:secret_shaped")
+       mods=("mekanism", "storms", "undergarden"), type_=f"{NS}:secret_shaped")
 def storage(small, big, prefix):
     shaped(f"{prefix}_from_{small.split(':')[1]}", ["###", "###", "###"], {"#": small}, big, category="building")
     shapeless(f"{small.split(':')[1]}_from_{prefix}", [big], small, category="misc")
@@ -233,9 +237,10 @@ MODIFIERS = {
     "schematic_gyroscope": (f"{NS}:schematic_gyroscope", False, [table("minecraft:chests/end_city_treasure"), chance(0.25)]),
     # Until the Meridian bunker exists: the deepest stage of a Dungeon Crawl dungeon.
     "schematic_leadheart": (f"{NS}:schematic_leadheart", False, [table("dungeoncrawl:chests/stage_5"), chance(0.5)]),
-    "schematic_lumen_lens": (f"{NS}:schematic_lumen_lens", False, [table("undergarden:chests/catacombs"), chance(0.5)]),
-    # Until the Meridian lander exists: Stellaris's lunar outposts.
-    "schematic_starbreath": (f"{NS}:schematic_starbreath", False, [table("stellaris:chests/lunar_outpost"), chance(0.5)]),
+    "schematic_purity_censer": (f"{NS}:schematic_purity_censer", False, [table("undergarden:chests/catacombs"), chance(0.5)]),
+    # Until the Meridian lander exists: Stellaris's lunar outposts. (Until the survey camp on the Deep Dark's edge
+    # exists, the Lumen Lens's Schematic is a quest reward.)
+    "schematic_dynamo_heart": (f"{NS}:schematic_dynamo_heart", False, [table("stellaris:chests/lunar_outpost"), chance(0.5)]),
 }
 for name, (item, replace, conds) in MODIFIERS.items():
     m = {"type": f"{NS}:add_item", "conditions": conds, "item": {"id": item}}
@@ -264,6 +269,10 @@ write(f"data/{NS}/tags/item/schematics.json", {"values": [f"{NS}:{r[2]}" for r i
 write(f"data/{NS}/tags/item/journals.json", {"values": [f"{NS}:journal_{i}" for i in range(1, 10)] + [f"{NS}:final_journal"]})
 # Either colour of Shaken Sand, for chapter 6's quest: the Storm Core takes both.
 write(f"data/{NS}/tags/item/shaken_sand.json", {"values": [opt("storms:shaken_sand"), opt("storms:shaken_red_sand")]})
+# Any element's dragonsteel piece, for the Beyond the Sky armor quest
+for slot in ("helmet", "chestplate", "leggings", "boots"):
+    write(f"data/{NS}/tags/item/dragonsteel_{slot}.json",
+          {"values": [opt(f"iceandfire:dragonsteel_{e}_{slot}") for e in ("fire", "ice", "lightning")]})
 # Structures the quests point at.
 write(f"data/{NS}/tags/worldgen/structure/dragon_roosts.json",
       {"values": [opt(f"iceandfire:{k}_dragon_roost") for k in ("fire", "ice", "lightning")]})
@@ -281,8 +290,10 @@ adv("codex/root", None, f"{NS}:journal_1", f"{NS}:journal_1", False, "advancemen
     "advancements.eternalblade.codex.root.description", "minecraft:gui/advancements/backgrounds/stone")
 prev = f"{NS}:codex/root"
 for i in range(1, 10):
-    key = f"{NS}:journal_{i+1}" if i < 9 else f"{NS}:fold_coordinates"
-    adv(f"codex/square_{i}", prev, BLEND[i-1][0] if i not in (5, 6, 8, 9) else f"{NS}:eternium_blend", key, True,
+    # Each vault holds the next journal; the last one, the Archive's, holds the Forge plans.
+    key = f"{NS}:journal_{i+1}" if i < 9 else f"{NS}:forge_plans"
+    icon = BLEND[i-1][0] if BLEND[i-1][0].startswith("minecraft:") else f"{NS}:eternium_blend"
+    adv(f"codex/square_{i}", prev, icon, key, True,
         f"advancements.eternalblade.codex.square_{i}.title", f"advancements.eternalblade.codex.square_{i}.description")
     prev = f"{NS}:codex/square_{i}"
 
@@ -339,9 +350,9 @@ def flat_item(iid, texture=None):
 for n, rid, sid, *_ in RELICS:
     flat_item(rid); flat_item(sid)
 for i in range(1, 10):
-    flat_item(f"journal_{i}", "journal" if i < 9 else "journal_ada")
+    flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "entropys_core", "coin"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin"] + list(LATER):
     flat_item(iid)
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})

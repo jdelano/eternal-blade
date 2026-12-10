@@ -1,0 +1,17 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#S#",
+    "# #"
+  ],
+  "key": {
+    "#": "undergarden:utherium_crystal",
+    "S": "undergarden:cloggrum_leggings"
+  },
+  "result": {
+    "id": "undergarden:utherium_leggings"
+  }
+}

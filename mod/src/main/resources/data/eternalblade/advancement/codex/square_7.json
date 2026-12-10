@@ -14,7 +14,7 @@
   },
   "display": {
     "icon": {
-      "id": "minecraft:sculk"
+      "id": "eternalblade:eternium_blend"
     },
     "title": {
       "translate": "advancements.eternalblade.codex.square_7.title"

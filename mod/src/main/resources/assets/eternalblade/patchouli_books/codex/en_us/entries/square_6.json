@@ -1,22 +1,22 @@
 {
   "name": "The sixth square",
-  "icon": "storms:charged_ender_pearl",
+  "icon": "mekanism:pellet_polonium",
   "category": "eternalblade:codex",
   "sortnum": 6,
   "advancement": "eternalblade:codex/square_6",
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "storms:charged_ender_pearl",
+      "item": "mekanism:pellet_polonium",
       "title": "Middle right",
-      "text": "The middle right square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
-      "flag": "mod:storms"
+      "text": "The middle right square of the Blend is $(l)Polonium Pellet$().$(br2)From fission waste, reprocessed. The reactor makes it as it runs.",
+      "flag": "mod:mekanism"
     },
     {
       "type": "patchouli:text",
       "title": "Middle right",
-      "text": "The middle right square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
-      "flag": "!mod:storms"
+      "text": "The middle right square of the Blend is $(l)Polonium Pellet$().$(br2)From fission waste, reprocessed. The reactor makes it as it runs.",
+      "flag": "!mod:mekanism"
     }
   ]
 }

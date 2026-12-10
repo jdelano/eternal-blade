@@ -1,0 +1,16 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "#S#"
+  ],
+  "key": {
+    "#": "iceandfire:dragonsteel_fire_ingot",
+    "S": "mysticalagriculture:supremium_helmet"
+  },
+  "result": {
+    "id": "iceandfire:dragonsteel_fire_helmet"
+  }
+}

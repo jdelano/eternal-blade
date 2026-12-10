@@ -4,8 +4,10 @@ import dev.eternalblade.EternalBlade;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,6 +34,9 @@ public class RelicItem extends Item implements ICurioItem {
     /** How long the effects a Relic keeps up last. Night vision starts to flicker below 200 ticks, so this stays above. */
     private static final int EFFECT_TICKS = 400;
     private static final int EFFECT_REFRESH_BELOW = 300;
+    private static final Identifier PURITY = Identifier.fromNamespaceAndPath("undergarden", "purity");
+    /** Purity V: the Undergarden's own cure, strong enough to keep the infection at zero. */
+    private static final int PURITY_LEVEL = 4;
 
     private final Relic relic;
 
@@ -101,7 +106,9 @@ public class RelicItem extends Item implements ICurioItem {
                 if (wearer.isOnFire()) wearer.clearFire();
             }
             case LUMEN_LENS -> keepEffect(wearer, MobEffects.NIGHT_VISION);
-            case STARBREATH_REGULATOR -> wearer.setTicksFrozen(0);
+            // Purity wears the Utheric Infection down faster than the Undergarden builds it up. It's looked up by name,
+            // so the mod runs without the Undergarden; its Virulence and Brittleness are blocked by the Relic's tag.
+            case PURITY_CENSER -> BuiltInRegistries.MOB_EFFECT.get(PURITY).ifPresent(purity -> keepEffect(wearer, purity, PURITY_LEVEL));
             case STORMEYE_ANCHOR -> {
                 if (wearer instanceof ServerPlayer player) VoidRescue.tick(player);
             }
@@ -122,9 +129,13 @@ public class RelicItem extends Item implements ICurioItem {
 
     /** Keeps an effect up without particles. A stronger or longer effect the wearer already has is left alone. */
     private static void keepEffect(LivingEntity wearer, Holder<MobEffect> effect) {
+        keepEffect(wearer, effect, 0);
+    }
+
+    private static void keepEffect(LivingEntity wearer, Holder<MobEffect> effect, int amplifier) {
         MobEffectInstance current = wearer.getEffect(effect);
         if (current == null || (current.isAmbient() && current.getDuration() < EFFECT_REFRESH_BELOW)) {
-            wearer.addEffect(new MobEffectInstance(effect, EFFECT_TICKS, 0, true, false, true));
+            wearer.addEffect(new MobEffectInstance(effect, EFFECT_TICKS, amplifier, true, false, true));
         }
     }
 

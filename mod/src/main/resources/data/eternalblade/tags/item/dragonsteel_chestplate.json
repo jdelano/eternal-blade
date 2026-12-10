@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "iceandfire:dragonsteel_fire_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_ice_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonsteel_lightning_chestplate",
+      "required": false
+    }
+  ]
+}

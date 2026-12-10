@@ -22,14 +22,14 @@ import net.minecraft.world.item.Item;
  */
 public enum Relic {
     TIDEWALKERS_ASTROLABE(1, "tidewalkers_astrolabe", "astrolabe"),
-    LAST_BREATH_LOCKET(2, "last_breath_locket", "locket"),
-    EMBER_CORE(3, "ember_core", "ember_core"),
-    SKYWARD_GYROSCOPE(4, "skyward_gyroscope", "gyroscope"),
-    LEADHEART_FILTER(5, "leadheart_filter", "leadheart"),
-    STORMEYE_ANCHOR(6, "stormeye_anchor", "stormeye"),
-    LUMEN_LENS(7, "lumen_lens", "lumen_lens"),
-    STARBREATH_REGULATOR(8, "starbreath_regulator", "starbreath"),
-    DYNAMO_HEART(9, "dynamo_heart", "dynamo_heart");
+    PURITY_CENSER(2, "purity_censer", "purity_censer"),
+    LAST_BREATH_LOCKET(3, "last_breath_locket", "locket"),
+    EMBER_CORE(4, "ember_core", "ember_core"),
+    SKYWARD_GYROSCOPE(5, "skyward_gyroscope", "gyroscope"),
+    LEADHEART_FILTER(6, "leadheart_filter", "leadheart"),
+    STORMEYE_ANCHOR(7, "stormeye_anchor", "stormeye"),
+    DYNAMO_HEART(8, "dynamo_heart", "dynamo_heart"),
+    LUMEN_LENS(9, "lumen_lens", "lumen_lens");
 
     private final int chapter;
     private final String id;

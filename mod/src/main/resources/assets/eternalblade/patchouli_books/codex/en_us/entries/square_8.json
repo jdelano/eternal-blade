@@ -1,22 +1,22 @@
 {
   "name": "The eighth square",
-  "icon": "stellaris:desh_ingot",
+  "icon": "mekanism:pellet_antimatter",
   "category": "eternalblade:codex",
   "sortnum": 8,
   "advancement": "eternalblade:codex/square_8",
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "stellaris:desh_ingot",
+      "item": "mekanism:pellet_antimatter",
       "title": "Bottom middle",
-      "text": "The bottom middle square of the Blend is $(l)Desh Ingot$().$(br2)Desh ore is found only on the Moon.",
-      "flag": "mod:stellaris"
+      "text": "The bottom middle square of the Blend is $(l)Antimatter Pellet$().$(br2)Made in the Supercritical Phase Shifter, at enormous cost.",
+      "flag": "mod:mekanism"
     },
     {
       "type": "patchouli:text",
       "title": "Bottom middle",
-      "text": "The bottom middle square of the Blend is $(l)Desh Ingot$().$(br2)Desh ore is found only on the Moon.",
-      "flag": "!mod:stellaris"
+      "text": "The bottom middle square of the Blend is $(l)Antimatter Pellet$().$(br2)Made in the Supercritical Phase Shifter, at enormous cost.",
+      "flag": "!mod:mekanism"
     }
   ]
 }

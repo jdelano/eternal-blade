@@ -10,20 +10,20 @@
     },
     {
       "type": "neoforge:mod_loaded",
-      "modid": "stellaris"
+      "modid": "undergarden"
     }
   ],
   "type": "eternalblade:secret_shaped",
   "key": {
     "A": "minecraft:prismarine_crystals",
-    "B": "minecraft:totem_of_undying",
-    "C": "minecraft:blaze_powder",
-    "D": "minecraft:shulker_shell",
-    "E": "mekanism:pellet_polonium",
-    "F": "storms:charged_ender_pearl",
-    "G": "minecraft:sculk",
-    "H": "stellaris:desh_ingot",
-    "I": "mekanism:pellet_antimatter"
+    "B": "undergarden:gloomgourd",
+    "C": "minecraft:totem_of_undying",
+    "D": "minecraft:blaze_powder",
+    "E": "minecraft:shulker_shell",
+    "F": "mekanism:pellet_polonium",
+    "G": "storms:charged_ender_pearl",
+    "H": "mekanism:pellet_antimatter",
+    "I": "minecraft:sculk"
   },
   "pattern": [
     "ABC",

@@ -56,12 +56,11 @@ public final class RelicEvents {
         }
     }
 
-    /** The Astrolabe breathes water; the Starbreath Regulator breathes without air at all. */
+    /** The Astrolabe breathes water. */
     private static void onBreathe(LivingBreatheEvent event) {
         if (event.canBreathe()) return;
         LivingEntity entity = event.getEntity();
-        if (Relics.isWearing(entity, Relic.STARBREATH_REGULATOR)
-                || (entity.isEyeInFluid(FluidTags.WATER) && Relics.isWearing(entity, Relic.TIDEWALKERS_ASTROLABE))) {
+        if (entity.isEyeInFluid(FluidTags.WATER) && Relics.isWearing(entity, Relic.TIDEWALKERS_ASTROLABE)) {
             event.setCanBreathe(true);
         }
     }

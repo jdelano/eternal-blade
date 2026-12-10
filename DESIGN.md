@@ -611,9 +611,10 @@ from the same list of mods.
 
 **Phase 1 (done):**
 
-- **The quest book:** the prologue, chapters 1 to 9 and the finale, 295 quests, plus the Exchange. Each chapter stays
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 341 quests, plus the Exchange. Each chapter stays
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
-  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,750 across the story.
+  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,900 across the story. Every armor tier and heart
+  canister has its quest, in the chapter the table above puts it.
 - **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
   chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
   the story. Two caches sell one random find from an FTB Quests reward table.
@@ -635,8 +636,11 @@ from the same list of mods.
   signal fire. The middle of the pit always holds journal 1; the rest hold Marks, nuggets and sherds. Desert temples
   sometimes needed travelling thousands of blocks, and their few suspicious blocks hide under the floor.
 - **Loot:** journal 1 also in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
-  structures. A buried treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The
-  Stormeye Anchor's and the Dynamo Heart's Schematics come with Halcyon and Ada's workshop.
+  structures; the Dynamo Heart's is in Stellaris's lunar outposts until the Meridian lander is built. A buried
+  treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The Stormeye Anchor's Schematic comes
+  with Halcyon, and the Lumen Lens's with the survey camp; until the camp is built, the Deep Dark quest gives it.
+- **The armor chain's recipes** and Froststeel's removal, as data overrides (see MODS.md). The armor numbers in the
+  table above aren't set yet: each tier still has its mod's own.
 - **Explorer maps are charted once carried** (`map/MapCharting`). Vanilla searches for a map's structure while the
   chest opens, all in one tick; in this pack a map that finds nothing (When Dungeons Arise's maps search 40,000 blocks)
   froze the game for seconds. Loot now gives a blank map that remembers its search. Once it's in a player's inventory
@@ -645,15 +649,12 @@ from the same list of mods.
   100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks). It rules out spots by
   biome before working out the terrain's height there, which in this pack's worlds takes tens of milliseconds.
 
-**Built to the old chapter order:** the quest book and the companion mod's Relics still follow the order from
-before Root and Rot: the Undergarden inside the Deep Archive, Petra Quill's Starbreath Regulator in Beyond the Sky,
-and a separate Ninth Engine chapter. Moving them to the order above is the next step.
-
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
-in, and gives the next journal as its reward.
+in (for Petra's, the Undergarden's Infected Depths), and gives the next journal as its reward. The Archive's gives the
+Forge's plans.
 
-**Later phases:** the vault structures, the Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the
-Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
+**Later phases:** the vault structures, the mining dimension and its teleporter, the Meridian lander and survey camp, the
+armor numbers, the Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.
 

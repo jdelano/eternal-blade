@@ -14,7 +14,7 @@
   },
   "display": {
     "icon": {
-      "id": "eternalblade:eternium_blend"
+      "id": "minecraft:shulker_shell"
     },
     "title": {
       "translate": "advancements.eternalblade.codex.square_5.title"

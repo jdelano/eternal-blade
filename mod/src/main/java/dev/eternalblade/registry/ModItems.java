@@ -25,13 +25,15 @@ public final class ModItems {
     public static final Map<Relic, DeferredItem<RelicItem>> RELICS = new EnumMap<>(Relic.class);
     public static final Map<Relic, DeferredItem<SchematicItem>> SCHEMATICS = new EnumMap<>(Relic.class);
 
-    /** journal_1 to journal_9 (journal_9 is Ada Vane's), then final_journal. */
+    /** journal_1 to journal_9 (journal_8 is Ada Vane's), then final_journal. */
     public static final List<DeferredItem<JournalItem>> JOURNALS = new ArrayList<>();
     public static final DeferredItem<JournalItem> FINAL_JOURNAL;
 
     public static final DeferredItem<LoreItem> ETERNIUM_BLEND = lore("eternium_blend", Rarity.RARE, 64);
     public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
     public static final DeferredItem<LoreItem> FOLD_COORDINATES = lore("fold_coordinates", Rarity.EPIC, 1);
+    /** From the Archive's vault, the last in the story: picking it up reveals the Blend's last square. */
+    public static final DeferredItem<LoreItem> FORGE_PLANS = lore("forge_plans", Rarity.EPIC, 1);
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
     /** The Meridian Mark: what quests pay, and what the quest book's Exchange chapter takes. */
     public static final DeferredItem<LoreItem> COIN = lore("coin", Rarity.UNCOMMON, 64);
@@ -72,7 +74,7 @@ public final class ModItems {
         }
         for (String id : List.of("waygate_core", "breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
-                "eternal_boots", "eternal_blade", "meridian_engine")) {
+                "eternal_boots", "eternal_blade", "meridian_engine", "mining_teleporter")) {
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
         }
     }

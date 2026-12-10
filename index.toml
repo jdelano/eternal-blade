@@ -34,51 +34,51 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "653b44d749563cd589db5a0f46e0ebdc90652b29ab3cd5af1c4fe8377be9d526"
+hash = "08339f9739c587d28909407d2d5b51ed4af7bfee506e88b3f2c840a71460871c"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_2_shrouded_manor.json5"
-hash = "b6b7a0a8795bdd643eebc153f95e94470e381c961e0c2a4fb8bef3129422f2c1"
+file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
+hash = "b1076c9c2fe64d5b9d9ab170f4995816201c03a04b81a794ec20133855ae1e80"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_3_ember_and_steam.json5"
-hash = "394a0a73c49549b512b9570182524f96c14f12c321c377931d41f8a18e5e2af0"
+file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
+hash = "bfb54ef6ac976587e286782893f305a70ae1acdd4fcb788b07e325eca0e57b62"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_4_wyrms_hoard.json5"
-hash = "e88aecdeb9d1098e0c7f321561e7be8db93044a741a3b57d27d884f26e81974e"
+file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
+hash = "e952b6b06667d837522ad773ee6f8c14378b14de951b093a608c72450149072b"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
-hash = "7d4cabfd1dc7c9f6895480a3db3b4b97f5e5b52b4db043045c0c158d9688f90e"
+file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
+hash = "f0d52848a60b9c1aeecd0fcb023d953e4b925cccd5bf1f3e9dc15947e2266576"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
-hash = "791c867dfa79a9d0060ddef8abe0554f39d37b8879399d654293d1ab1f331861"
+file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
+hash = "7fb4d6a696bf5798870e1e76dadd9d8c88f9b8b9c656b1c33547066f36ffa203"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_7_deep_archive.json5"
-hash = "e61a22086c9b8bb3e09827e0c67d58496b3e775bae66b66292612be50981d8de"
+file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
+hash = "e3ad35e4c617199bec891a88a86103a61ac4f257c973e6e7a4ab679835b83e97"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "313c758d8afda5cd92f1e4a63ace13effee7055fe24f12a6fc4a3fc33c3eb808"
+hash = "9599d8aa89c5c4a67e53983ef1d031dd10301e47dd8df5e1b8a82d50e65af097"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/chapter_9_ninth_engine.json5"
-hash = "5a37d39c378605696029fd599d9000fa909b637881d788787d0e92cba5048ae6"
+file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
+hash = "9473b9fffa74e8b6f3c55d06da15d41ad96dfb241511816107401061e3ee187a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "1f079d06e1352228d0a83a18d96e64d5ba1ccf7d550c3c28292aa0691e2327d1"
+hash = "32738bc8d6b7600714d918a6d90a20e47dbdb20f730f8011f59796a3294c8c98"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "973b7c3d4ec5593c03c41717a7ebf6c7c35dad4a2e7557b4333ba78e75df0c95"
+hash = "64b150d60544718fa228b8d9b8d2635d5071c6384b130c5b67b901432a3caf3b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
-hash = "2199f1cc515d2938800afa0796fe4a7c7d56095bb571c0611b95742770690214"
+hash = "ac9b6d5792f70dd3813a7b536b6de1e12164c26538bcb14d20dc14cbe8fc79e5"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -86,51 +86,51 @@ hash = "b03c915bd8d6eb038368fdf1c6d8ecb2f06f1a949955a80415d21420369f85ab"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapter.json5"
-hash = "0dee3b588418eff3652bf32b35949550bacba1719ebca2e356ea93883f9f4d4b"
+hash = "df6ca8f2b5012c222a660a7c9bd6442ef9fca58ed1a28bd231890cb54f81658d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "a69ba26ac32ee729255a632826bc06fd7e1453b9ef6fc61c3b4412ce33f1bc0c"
+hash = "cf95e020bef2b46dcb9c9f5cfd267567544893ef6db2e5f1322513b419477cf0"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_shrouded_manor.json5"
-hash = "881b9684a5841133d9ad94d31da61215b8252c3f3efd807422b2184363392afe"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
+hash = "7824e24da4706aab0e02fccad2a6514d005da441660c2607c0d153cde694edd1"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_ember_and_steam.json5"
-hash = "0f579e7dde69776f3ddc79ebc274208daa093e08ceb20d789198f8f11f389551"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
+hash = "8cb97782f2dbf71bb7ac1450b21e6a3c3cded1ae3bf299df5422349c7763893f"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_wyrms_hoard.json5"
-hash = "bc4458da3ae2f78aebafbc1db9a7974ed2aea9c7c45ab637b45ceca9330bd07c"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
+hash = "67e8b7e7d1d2f7d0c36df25b85d68357092256b90787bfa4f4d8cad57eb8802c"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"
-hash = "88416e59e50eaf9c3be461a55faf956f2664e9da61164713d4d6f804c7b3cc5e"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
+hash = "d2d14438ac5ac8374827771c63eaa02ded6c46a035203a4972c029aa883a5974"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
-hash = "d82bd31d09f91dfccf6101140704b3eed65447a533a556c12625d7c43e43ea5e"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
+hash = "52029166c3c6e35a7797a2d1b79c6932146719affd3d39573f6922862250f052"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_deep_archive.json5"
-hash = "5d95ce5e9d7e909e5224e20c299978b58fbdee50da8e0b847d922ed4bff3d3b6"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
+hash = "e7bdc8d99c14f4ab7009f18c39bbb38c999582808e8449e32a9856374282908c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "6439132304249410b3b9bd2db5e3c6741929d2899f05b3715563f40e04ecc993"
+hash = "1c73fdbe99da47ebb7ede54914c37253dd8bd1d2d9087cdbcfef2147d2e56187"
 
 [[files]]
-file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_ninth_engine.json5"
-hash = "c7112f3f7d4051b4445a8e8918f4fe917f8d79ed4638e3d57781c52cd5630a06"
+file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
+hash = "47bf8917110b329bbfabda85a2b99adf906cf8120ab4d43df9dab6a7a03bdda4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "4b9882c48bf4fd87df49c95f34b07170ffa9554fe2c84cec11c6fa2a2272133d"
+hash = "f24c5c4068ec7ce394ae1a0f09adf26fb78b41510ab06bf503d20ef1314a12bd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "d6bd3ff8adfb5b0ab71f50d77ab71a98c282c2c9ea3b1b4d927e2ef51e381b4a"
+hash = "af66bdbe57cff8e1064b474a8d856a79a1894d45b5f3c3cf53719dfad7aa0210"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -174,7 +174,55 @@ hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
-hash = "5d931edaca6bb0af52a901f4a0c5aa88a912b770d4770384b70f6ac772ea5e07"
+hash = "1eae2e61af7666111c96362ef0ee2209faf7e4e03e9847c251ab0542e51135fe"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_boots.json"
+hash = "dee2e5f2c48fb049e25c91dfb35bae42bb09c13ce13d624c4d8cd2a461578866"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_chestplate.json"
+hash = "9743412ec92cd02d4e46f450f27ce79db258d211b767238ddfe4e55f7e8295ee"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_helmet.json"
+hash = "e995bede165b10303d1ad32d576d7a44de9f0f2084d3710cb5166747ded06485"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_leggings.json"
+hash = "fddd213bbeccee93c722f96295db3d77058756b496de7c78e9d7d4b375150c77"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_boots.json"
+hash = "4194ef281dc2c228545e836b9389e59ad3d6a699cfeb5b2d3334112ba28fcbbf"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_chestplate.json"
+hash = "d7374b9853afc487d1186bd2883f9e29959892e7cf2880e2c0d1911fe1b3e8e6"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_helmet.json"
+hash = "e7fc9e4d3abe02417eded7250e035695363fb3a0f941c2a1c8f9158eae2ee186"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_leggings.json"
+hash = "9a80efca391d3908ec1685667653196fb7c071a204247c1cc5a2894c5a8cd089"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_boots.json"
+hash = "61f17da8a8db8c759a305ba5ebfb3a576c42c7cb63d1fdf10bb24d648c9069f1"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_chestplate.json"
+hash = "30d918597e6cdfcb25cf875573f7cd60f4ed7b4d95632483ab255c9b0195d930"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_helmet.json"
+hash = "90effd3ae35fb6fda3d7816c3fc8a83302101d12f5dd5e6b03c12eb594fe637a"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_leggings.json"
+hash = "69c39675fec607bd4bed963e7ac42245303a183512fd7397e5eafa0fc523a3b2"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/mekasuit_bodyarmor.json"
@@ -197,8 +245,56 @@ file = "kubegroovy/data/mffs/recipe/reinforcement_module.json"
 hash = "f9d08957354b60804367858597294aa38e6b44fd9abd3537b1e36d73c5e7be70"
 
 [[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_boots.json"
+hash = "9c54b72a630c719b683c1afb2d9a7250f5bae0abbcb229c2ba6b8e0dc5bb7e27"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_chestplate.json"
+hash = "8e4034dc9dbc851df557ffa94670d3d9f9cd2567c4b308498d2b42074086522c"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_helmet.json"
+hash = "3a37f81ac189c7736a91268ccbef6e8df991777ff256eefdd5287208700460af"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_leggings.json"
+hash = "48de7862aac475f8397962adeeb941b65e16b5ac09e17f54260f16c7213bf81b"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_boots.json"
+hash = "e7c007af1b96128a32dd56ef61150ea6c3d511e2ce84c4c21e1badf25fbe05c7"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_chestplate.json"
+hash = "42a686e7fa951df1f3155f3a27fe6aa4feea6737679668c51f5744db1300e0f1"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_helmet.json"
+hash = "1e36b4a872ca5b8988445114e70883f753cee275c2bc3e090f2ee753b9e70b91"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_leggings.json"
+hash = "568b1f40320a141f7824a57c94431787cade53f26f833d19968885b18b03cac4"
+
+[[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_boots.json"
+hash = "a1e02ca6c73c1044a9756dbed3b5eb36fa53069e0818577cd43797b6c674319a"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_chestplate.json"
+hash = "6fc8ae14c0af6fb160dbd637863d7b12d6153afcb8c039cf7634ac733e0ada80"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_helmet.json"
+hash = "c6d228056d182599ad07609e0df454248cc84047e03d48cbba22e44888eb7a1e"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_leggings.json"
+hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
 
 [[files]]
 file = "kubegroovy/data/pylons/recipe/block_filter.json"
@@ -247,6 +343,130 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/pylons/recipe/protection_pylon.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/blast_froststeel_item.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/blast_raw_froststeel.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/blast_shiverstone_froststeel_ore.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_boots.json"
+hash = "42f714424bfa8ccfbd681ee672e7466287189dbd95eeb97415f1e0b9c23dd8b3"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_chestplate.json"
+hash = "0aea03017c1cee42ab9e5ffe906b1918378f2fbd7a8a21938107748e23b02a8d"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_helmet.json"
+hash = "c19423d83f8587906e13a7e9d92911cfb35b420909e9c4f60ace0eea666a73dd"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_leggings.json"
+hash = "64b702643441c3caf20c31904dd3850e37f822abe249b4853217ce163c9a0784"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_axe.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_block.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_block_to_ingot.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_boots.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_chestplate.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_helmet.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_hoe.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_ingot_to_nugget.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_leggings.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_nugget_to_ingot.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_pickaxe.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_shovel.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_spear.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/froststeel_sword.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/raw_froststeel_block.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/raw_froststeel_from_block.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/smelt_froststeel_item.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/smelt_raw_froststeel.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/smelt_shiverstone_froststeel_ore.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_boots.json"
+hash = "8250c51768949cd11c3ac44daaa1236d3f6a6558e81fdf924e62853874d8405f"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_chestplate.json"
+hash = "ec8de1960b644e3674e63c36551785c08e51c9b5958d2d238c9061818d0e78ba"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_helmet.json"
+hash = "4b63a07c3cad55a9320c7ec6a3ba3148430b87504b4131c5e1d3c795e68a2401"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_leggings.json"
+hash = "452a0962650ff7a510da0defb61a83e47178d4202abbefa02f59096f0ab8c668"
+
+[[files]]
+file = "kubegroovy/data/undergarden/worldgen/placed_feature/froststeel_ore.json"
+hash = "bd52d6b1335cc885c9d88226425379732ce05bec1c1673ad83b8b3e8d13f4a40"
 
 [[files]]
 file = "mods/additional-enchanted-miner.pw.toml"

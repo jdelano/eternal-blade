@@ -1,15 +1,22 @@
 {
   "name": "The seventh square",
-  "icon": "minecraft:sculk",
+  "icon": "storms:charged_ender_pearl",
   "category": "eternalblade:codex",
   "sortnum": 7,
   "advancement": "eternalblade:codex/square_7",
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "minecraft:sculk",
+      "item": "storms:charged_ender_pearl",
       "title": "Bottom left",
-      "text": "The bottom left square of the Blend is $(l)Sculk$().$(br2)Spread by a sculk catalyst whenever something dies near it."
+      "text": "The bottom left square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
+      "flag": "mod:storms"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bottom left",
+      "text": "The bottom left square of the Blend is $(l)Charged Ender Pearl$().$(br2)From charged endermen, which roam in thunderstorms. A Weather Controller makes a storm chunk for a farm.",
+      "flag": "!mod:storms"
     }
   ]
 }

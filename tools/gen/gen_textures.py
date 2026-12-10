@@ -73,10 +73,12 @@ def anchor(d):
 relic("stormeye_anchor", NAVY, anchor)
 relic("lumen_lens", TEAL, lambda d: (ring(d, 7, 7, 6.5, 1.5, BRASS), disc(d, 7, 7, 5, (120, 240, 220)),
       disc(d, 5.5, 5.5, 1.5, WHITE, False), d.line([(11, 11), (14, 14)], fill=shade(BRASS, 0.8), width=2)))
-def mask(d):
-    d.ellipse([2, 3, 13, 13], fill=shade(WHITE, 0.9)); d.rectangle([4, 6, 11, 9], fill=shade(BLUE, 1.0))
-    d.ellipse([5, 11, 10, 15], fill=shade(STEEL, 1.0)); d.point((12, 2), (255, 255, 160, 255)); d.point((13, 3), (255, 255, 160, 255))
-relic("starbreath_regulator", WHITE, mask)
+def censer(d):
+    # A brass censer on a chain, with pale green smoke rising from its lid.
+    d.line([(8, 0), (8, 4)], fill=shade(BRASS, 0.8)); d.ellipse([3, 5, 12, 14], fill=shade(BRASS, 1.0))
+    d.rectangle([4, 8, 11, 9], fill=shade(BRASS, 0.7)); d.point((6, 11), GREEN + (255,)); d.point((9, 11), GREEN + (255,))
+    for x, y in [(12, 4), (13, 3), (12, 2), (13, 1)]: d.point((x, y), (190, 240, 190, 255))
+relic("purity_censer", GREEN, censer)
 def dynamo(d):
     for y in range(16):
         for x in range(16):
@@ -87,7 +89,7 @@ relic("dynamo_heart", RED, dynamo)
 
 SCHEM = {"tidewalkers_astrolabe": "schematic_astrolabe", "last_breath_locket": "schematic_locket", "ember_core": "schematic_ember_core",
          "skyward_gyroscope": "schematic_gyroscope", "leadheart_filter": "schematic_leadheart", "stormeye_anchor": "schematic_stormeye",
-         "lumen_lens": "schematic_lumen_lens", "starbreath_regulator": "schematic_starbreath", "dynamo_heart": "schematic_dynamo_heart"}
+         "lumen_lens": "schematic_lumen_lens", "purity_censer": "schematic_purity_censer", "dynamo_heart": "schematic_dynamo_heart"}
 for rid, sid in SCHEM.items():
     img = new(); d = ImageDraw.Draw(img)
     d.rectangle([1, 2, 14, 13], fill=(40, 80, 160, 255))
@@ -121,6 +123,15 @@ img = new(); d = ImageDraw.Draw(img)
 d.rectangle([2, 3, 13, 12], fill=(30, 25, 45, 255)); d.rectangle([3, 4, 6, 6], fill=GOLD + (255,))
 for x in range(4, 13, 2): d.line([(x, 8), (x, 11)], fill=PURPLE + (255,))
 save(outline(img), "item/fold_coordinates")
+# Plans for the Eternal Forge: a blueprint with the Forge's nine mounts on it.
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([1, 2, 14, 13], fill=(40, 80, 160, 255))
+for x in range(2, 14, 3): d.line([(x, 3), (x, 12)], fill=(70, 115, 195, 255))
+d.rectangle([4, 4, 11, 11], outline=(220, 210, 180, 255))
+for i in range(3):
+    for j in range(3): d.point((5 + 2*i + (i > 0), 5 + 2*j + (j > 0)), CYAN + (255,))
+d.line([(1, 14), (14, 14)], fill=(220, 210, 180, 255)); d.line([(15, 2), (15, 13)], fill=(220, 210, 180, 255))
+save(outline(img), "item/forge_plans")
 # Meridian Mark: a gold coin stamped with a meridian line and a small diamond.
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6, GOLD); ring(d, 8, 8, 6, 1.2, (200, 150, 40))
 d.line([(8, 4), (8, 11)], fill=shade(BRASS, 0.75)); d.polygon([(8, 6), (10, 8), (8, 10), (6, 8)], outline=shade(BRASS, 0.7))
@@ -150,6 +161,7 @@ machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6,
 machine("waygate_core", (80, 75, 70), lambda d: d.ellipse([5, 4, 10, 11], outline=PURPLE + (255,)))
 machine("eternium_frame", E, lambda d: d.rectangle([5, 5, 10, 10], outline=shade(E, 0.6)))
 machine("fold_gate_controller", E, lambda d: d.rectangle([5, 5, 10, 10], fill=PURPLE + (255,)))
+machine("mining_teleporter", (90, 85, 80), lambda d: (d.ellipse([5, 4, 10, 11], outline=(120, 200, 120, 255)), d.point([(7, 7), (8, 8)], fill=(200, 170, 60, 255))))
 
 # Blocks
 def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):

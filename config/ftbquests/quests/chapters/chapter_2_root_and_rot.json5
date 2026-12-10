@@ -1,0 +1,1063 @@
+{
+	id: "5DDF4B34D116952E",
+	group: "",
+	order_index: 2,
+	filename: "chapter_2_root_and_rot",
+	icon: {
+		id: "eternalblade:purity_censer",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "10B1BD51C00C7DDC",
+			x: 0,
+			y: 0,
+			shape: "rsquare",
+			size: 1.5,
+			dependencies: ["61585161008CF8A4"],
+			hide_until_deps_complete: true,
+			tasks: [
+				{
+					id: "5E93450D78C6D7BE",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_2",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3EAAD7AA797044F7",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "367B3B98533A248A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "502C910D05871481",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "45E4A259FFD5CF84",
+			x: 1.75,
+			y: 0,
+			dependencies: ["10B1BD51C00C7DDC"],
+			tasks: [
+				{
+					id: "3E14404CEC302EA1",
+					type: "item",
+					item: {
+						id: "undergarden:catalyst",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0FF37BECE8D64792",
+					type: "item",
+					item: {
+						id: "minecraft:stone_bricks",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "128702DD7DA6B109",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "67E7CEAA5978DE08",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1730D36D537AAE88",
+			x: 3.5,
+			y: 0,
+			size: 1.25,
+			dependencies: ["45E4A259FFD5CF84"],
+			tasks: [
+				{
+					id: "46DB79FD5EAD94A5",
+					type: "dimension",
+					dimension: "undergarden:undergarden"
+				}
+			],
+			rewards: [
+				{
+					id: "0A39F298791036B1",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "463270F0AC143C53",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "7774F714F395BB38",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0B011876F431567F",
+			x: 4.5,
+			y: -3,
+			dependencies: ["1730D36D537AAE88"],
+			icon: {
+				id: "undergarden:cloggrum_ingot",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "01A3A56E698DFBAE",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/cloggrum)"
+						}
+					},
+					count: 8,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "38EC74DB63B8A0A6",
+					type: "item",
+					item: {
+						id: "undergarden:raw_cloggrum",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "71F2FB4047C6977C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "3D185FCAEF8177DD",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2A5A65C8B58EB988",
+			x: 6.25,
+			y: -3,
+			dependencies: ["0B011876F431567F", "7DF50BE3A9D794F1"],
+			tasks: [
+				{
+					id: "1839BC89E44840FA",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_helmet",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "62832B1289E9CED8",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_chestplate",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2D22FF0B1ADCFCDF",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_leggings",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "3C57D73436CE8255",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_boots",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4BCEC83F4F22AB4D",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "52A4AED29B3612DD",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4324959A6E007A66",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "31F5589E489426EA",
+			x: 14,
+			y: -3,
+			dependencies: ["2A5A65C8B58EB988", "3A33E69B38558FE7"],
+			tasks: [
+				{
+					id: "47542D6EB63433EC",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_helmet",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "108ED2EF678E2FC7",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_chestplate",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "19195FB79F49ACC6",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_leggings",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "13D9FE2A2EB5BF92",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_boots",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "149BF9DDCD98A573",
+					type: "item",
+					item: {
+						id: "minecraft:diamond",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "64386E3622AD13F6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "71F4415FF3B6146F",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "566F268D7E82E936",
+			x: 5.25,
+			y: -1.5,
+			dependencies: ["1730D36D537AAE88"],
+			tasks: [
+				{
+					id: "50A784C18F9CAA17",
+					type: "item",
+					item: {
+						id: "undergarden:utheric_cluster",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "46952F3BE2ADD119",
+					type: "item",
+					item: {
+						id: "minecraft:cooked_beef",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "7D188C892C11537F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "3490FA4E86E8CA98",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3455E4EEE7BF493B",
+			x: 7,
+			y: -1.5,
+			dependencies: ["566F268D7E82E936"],
+			icon: {
+				id: "undergarden:dreadrock",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "34A084F2FCD8C942",
+					type: "item",
+					item: {
+						id: "undergarden:dreadrock",
+						count: 1
+					},
+					count: 6,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "01DEA5A04E111589",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:healing"
+							}
+						}
+					},
+					count: 2
+				},
+				{
+					id: "0C608C6CCF4A706D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "6D95DCEA7100E6BA",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "3A149F25414A0A72",
+			x: 8.75,
+			y: -1.5,
+			dependencies: ["3455E4EEE7BF493B"],
+			tasks: [
+				{
+					id: "2CE56F921F8BCA71",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "40A4AEF80746A7D4",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "6559E1A918425F21",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "342A788BD0B2FD93",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "6A986D5900C4BFC8",
+			x: 10.5,
+			y: -1.5,
+			dependencies: ["3A149F25414A0A72"],
+			tasks: [
+				{
+					id: "2F3C82CC676199A2",
+					type: "item",
+					item: {
+						id: "undergarden:infuser",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "31F3580EDCAA05F1",
+					type: "item",
+					item: {
+						id: "undergarden:utheric_cluster",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "3B4988FF49B73AD9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "32F92F8B00EEEEA7",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "3A33E69B38558FE7",
+			x: 12.25,
+			y: -1.5,
+			dependencies: ["6A986D5900C4BFC8"],
+			tasks: [
+				{
+					id: "13957C2212ED89E9",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_crystal",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "62D264F3D3C9B5A7",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "14AA5E8AB679548A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "12274C0D80E7EBF8",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "3F9C6B51E366A5A1",
+			x: 12.25,
+			y: 0,
+			dependencies: ["6A986D5900C4BFC8"],
+			optional: true,
+			tasks: [
+				{
+					id: "59CB4AEC489BB435",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium_infused_underbeans",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3CC6544804C112C8",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium_infused_underbeans",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "101A8AC198D30D7D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0007849697DA7BE6",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4B7A5782D6AB1923",
+			x: 5.25,
+			y: 0,
+			dependencies: ["1730D36D537AAE88"],
+			tasks: [
+				{
+					id: "3B35764E8FDBEA1C",
+					type: "item",
+					item: {
+						id: "undergarden:regalium_crystal",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "22F6931F88EA3BC8",
+					type: "item",
+					item: {
+						id: "minecraft:gold_ingot",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "1DE77B70ED0F94ED",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "22EC3EF402796D4D",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "44A57F6F3CE1BF5C",
+			x: 5.25,
+			y: 1.5,
+			dependencies: ["1730D36D537AAE88"],
+			tasks: [
+				{
+					id: "184E339764FBC983",
+					type: "item",
+					item: {
+						id: "undergarden:ditchbulb_paste",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6A6B6E85D6337B3C",
+					type: "item",
+					item: {
+						id: "undergarden:ditchbulb_paste",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5EE2C9E1A98CE4AF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5AB6D86B0041DA50",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4E0E8AC7296A27C5",
+			x: 4.25,
+			y: 4.5,
+			dependencies: ["1730D36D537AAE88"],
+			tasks: [
+				{
+					id: "6E30975B2D420B7F",
+					type: "structure",
+					structure: "undergarden:catacombs"
+				}
+			],
+			rewards: [
+				{
+					id: "5CDF5EA3D888CDC1",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:healing"
+							}
+						}
+					},
+					count: 2
+				},
+				{
+					id: "635369FF42E0BA56",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "67EBDF9B697D19FF",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "77B12DAEBF04F225",
+			x: 6.25,
+			y: 4.5,
+			shape: "diamond",
+			dependencies: ["4E0E8AC7296A27C5"],
+			tasks: [
+				{
+					id: "70A43945B9318106",
+					type: "item",
+					item: {
+						id: "eternalblade:schematic_purity_censer",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "00FAA832BCD18152",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_ingot",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "12AD03ED182226DF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "055E745767791881",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "17F83FE9919DF841",
+			x: 6.25,
+			y: 6,
+			dependencies: ["4E0E8AC7296A27C5"],
+			optional: true,
+			tasks: [
+				{
+					id: "32D4B9CC35E3D63B",
+					type: "kill",
+					entity: "undergarden:forgotten_guardian",
+					value: 1
+				}
+			],
+			rewards: [
+				{
+					id: "7C06B3AF037105C0",
+					type: "item",
+					item: {
+						id: "undergarden:forgotten_nugget",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "172C22707C5B0E7E",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "31F5B9D01BEFCF86",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "23831B10FACA5AF2",
+			x: 0,
+			y: 3,
+			dependencies: ["10B1BD51C00C7DDC", "2D75389ACCA444C0", "7EE10E82ECD07790"],
+			tasks: [
+				{
+					id: "574257504FDBDCAD",
+					type: "item",
+					item: {
+						id: "mekanism:energy_tablet",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "460B2DA78B5D73E1",
+					type: "item",
+					item: {
+						id: "minecraft:gold_ingot",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "1AC0B43526D1D31B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "74355CB21CAF5AB5",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "77366B8091776102",
+			x: 0,
+			y: 4.5,
+			dependencies: ["23831B10FACA5AF2", "437B181B26299DE2"],
+			tasks: [
+				{
+					id: "60DFFD4D1E941726",
+					type: "item",
+					item: {
+						id: "mekanism:basic_energy_cube",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4835D4F05B83321D",
+					type: "item",
+					item: {
+						id: "mekanism:basic_universal_cable",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "7067F06B3BE8C3E1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "4C5D098E247B95D5",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "4549A0B2AE9B4D11",
+			x: 1.75,
+			y: 4.5,
+			dependencies: ["23831B10FACA5AF2", "58F2B1565B1EF3FE"],
+			tasks: [
+				{
+					id: "30711BDE29E4774B",
+					type: "item",
+					item: {
+						id: "mekanismgenerators:wind_generator",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "79B2C1758B082FDC",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_osmium",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "2AF3DB2C17CB3297",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "59AFCA61397340FC",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "544CF395EAFB56D1",
+			x: 15.75,
+			y: 3,
+			shape: "gear",
+			size: 2,
+			dependencies: ["77B12DAEBF04F225", "4B7A5782D6AB1923", "44A57F6F3CE1BF5C", "3A33E69B38558FE7", "23831B10FACA5AF2"],
+			tasks: [
+				{
+					id: "0678798AB7C8E696",
+					type: "item",
+					item: {
+						id: "eternalblade:purity_censer",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "61EB71A70338CD09",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "72563602B2D1C39D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "13314EF6D7E2DAD5",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "666D23D3DC413AE6",
+			x: 18.75,
+			y: 3,
+			shape: "hexagon",
+			size: 2.5,
+			dependencies: ["544CF395EAFB56D1"],
+			tasks: [
+				{
+					id: "334F1FD4830FBE3F",
+					type: "biome",
+					biome: "undergarden:infected_depths"
+				}
+			],
+			rewards: [
+				{
+					id: "069BFDA493BD269A",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_3",
+						count: 1
+					}
+				},
+				{
+					id: "7E16653EAD93B317",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "0F257BFA2B803E47",
+					type: "xp_levels",
+					xp_levels: 15
+				}
+			]
+		},
+		{
+			id: "45B70D1429A1FA1F",
+			x: 18.75,
+			y: 5.75,
+			dependencies: ["666D23D3DC413AE6"],
+			optional: true,
+			tasks: [
+				{
+					id: "15FA2131B67951FD",
+					type: "item",
+					item: {
+						id: "undergarden:gloomgourd",
+						count: 1
+					},
+					count: 64,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "496F4D59778695B5",
+					type: "item",
+					item: {
+						id: "minecraft:bone_meal",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "27C2B64BAB470002",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "2C5B56A71A3592E0",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

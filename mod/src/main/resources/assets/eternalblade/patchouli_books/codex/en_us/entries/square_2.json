@@ -1,15 +1,22 @@
 {
   "name": "The second square",
-  "icon": "minecraft:totem_of_undying",
+  "icon": "undergarden:gloomgourd",
   "category": "eternalblade:codex",
   "sortnum": 2,
   "advancement": "eternalblade:codex/square_2",
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "minecraft:totem_of_undying",
+      "item": "undergarden:gloomgourd",
       "title": "Top middle",
-      "text": "The top middle square of the Blend is $(l)Totem of Undying$().$(br2)Evokers drop them. After the Mansion, a Hostile Neural Networks Evoker model makes them without the fight."
+      "text": "The top middle square of the Blend is $(l)Gloomgourd$().$(br2)Grows from gloomgourd seeds, found in the Undergarden. A farm keeps them coming.",
+      "flag": "mod:undergarden"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Top middle",
+      "text": "The top middle square of the Blend is $(l)Gloomgourd$().$(br2)Grows from gloomgourd seeds, found in the Undergarden. A farm keeps them coming.",
+      "flag": "!mod:undergarden"
     }
   ]
 }

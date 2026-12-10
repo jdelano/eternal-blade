@@ -1,0 +1,72 @@
+# The armor chain's recipes and Froststeel's removal, written into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
+#
+# Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player, and Cucumber's
+# shaped_transfer_damage recipe (the one Mystical Agriculture uses for its own armor) copies its enchantments, name and
+# wear onto the new piece. Netherite stays vanilla's smithing upgrade; prudentium to supremium stay Mystical
+# Agriculture's own; the MekaSuit's recipes are hand-written in kubegroovy/data/mekanism.
+import json, os, sys
+
+ROOT = os.path.join(sys.argv[1], "kubegroovy/data")
+SLOTS = ["helmet", "chestplate", "leggings", "boots"]
+# The old piece (S) sits where the armor's hole is: under the helmet, at the chestplate's neck, between the legs, and
+# between the boots.
+PATTERNS = {"helmet": ["###", "#S#"], "chestplate": ["#S#", "###", "###"], "leggings": ["###", "#S#", "# #"], "boots": ["#S#", "# #"]}
+written = []
+
+def write(path, obj):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+    written.append(path)
+
+def upgrade(path, pattern, key, result):
+    write(path, {"type": "cucumber:shaped_transfer_damage", "transfer_components": True, "category": "equipment",
+                 "pattern": pattern, "key": key, "result": {"id": result}})
+
+def tier(file_ns, file_prefix, material, old, new):
+    """Four recipes: each `new` piece from the `old` piece of the same slot and `material` around it."""
+    for slot in SLOTS:
+        upgrade(f"{file_ns}/recipe/{file_prefix}{slot}.json", PATTERNS[slot], {"#": material, "S": old.format(slot=slot)},
+                new.format(slot=slot))
+
+tier("minecraft", "iron_", "#c:ingots/iron", "minecraft:copper_{slot}", "minecraft:iron_{slot}")
+tier("undergarden", "cloggrum_", "undergarden:cloggrum_ingot", "minecraft:iron_{slot}", "undergarden:cloggrum_{slot}")
+tier("undergarden", "utherium_", "undergarden:utherium_crystal", "undergarden:cloggrum_{slot}", "undergarden:utherium_{slot}")
+tier("minecraft", "diamond_", "#c:gems/diamond", "undergarden:utherium_{slot}", "minecraft:diamond_{slot}")
+for element in ["fire", "ice", "lightning"]:
+    tier("iceandfire", f"dragonsteel_{element}_", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_{slot}",
+         f"iceandfire:dragonsteel_{element}_{{slot}}")
+# Inferium: Mystical Agriculture's own recipe, with the netherite piece where it takes the diamond one.
+for slot in SLOTS:
+    upgrade(f"mysticalagriculture/recipe/gear/inferium_{slot}.json", [" G ", "ISI", " G "],
+            {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": f"minecraft:netherite_{slot}"},
+            f"mysticalagriculture:inferium_{slot}")
+
+# Froststeel: the Undergarden has no setting for it. Its recipes are turned off and its ore never generates; the raw
+# froststeel and nuggets its loot still holds can't be made into anything.
+NEVER = {"neoforge:conditions": [{"type": "neoforge:never"}]}
+for r in ["blast_froststeel_item", "blast_raw_froststeel", "blast_shiverstone_froststeel_ore", "froststeel_axe", "froststeel_block",
+          "froststeel_block_to_ingot", "froststeel_boots", "froststeel_chestplate", "froststeel_helmet", "froststeel_hoe",
+          "froststeel_ingot_to_nugget", "froststeel_leggings", "froststeel_nugget_to_ingot", "froststeel_pickaxe", "froststeel_shovel",
+          "froststeel_spear", "froststeel_sword", "raw_froststeel_block", "raw_froststeel_from_block", "smelt_froststeel_item",
+          "smelt_raw_froststeel", "smelt_shiverstone_froststeel_ore"]:
+    write(f"undergarden/recipe/{r}.json", NEVER)
+write("undergarden/worldgen/placed_feature/froststeel_ore.json", {"feature": "undergarden:froststeel_ore",
+      "placement": [{"type": "minecraft:count", "count": 0}, {"type": "minecraft:in_square"}, {"type": "minecraft:biome"}]})
+
+# JEI hides what can't be had.
+FROSTSTEEL_ITEMS = [f"undergarden:{i}" for i in ["froststeel_ingot", "froststeel_nugget", "raw_froststeel", "froststeel_block",
+                    "raw_froststeel_block", "shiverstone_froststeel_ore", "froststeel_helmet", "froststeel_chestplate",
+                    "froststeel_leggings", "froststeel_boots", "froststeel_axe", "froststeel_hoe", "froststeel_pickaxe",
+                    "froststeel_shovel", "froststeel_spear", "froststeel_sword"]]
+hidden_path = os.path.join(ROOT, "c/tags/item/hidden_from_recipe_viewers.json")
+hidden = json.load(open(hidden_path))
+values = [v for v in hidden["values"] if not (isinstance(v, dict) and v.get("id", "").startswith("undergarden:"))]
+values += [{"id": i, "required": False} for i in FROSTSTEEL_ITEMS]
+hidden["values"] = values
+with open(hidden_path, "w", encoding="utf-8") as f:
+    json.dump(hidden, f, indent=2)
+    f.write("\n")
+print(len(written), "files written")
