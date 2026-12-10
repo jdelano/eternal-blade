@@ -62,7 +62,7 @@ hash = "e83d4d9413c73671d0dc56f7cfa1c8b6d740aee1aef237194902a66fbbed549f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "185f454813901c87c7767563e11cb62b1b210b8ad5bd256ea4f526c3d027762c"
+hash = "e1933c8df8a63228eb8fe598249af33d5935c428cfa3ae45c6c315f40a40047a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
@@ -118,7 +118,7 @@ hash = "3db3e3b05fcf0cfb10c91678f14a2702de8e16f754da67559332afcb338e829a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "aa5b148b78b96be19ae3ff50870d6176a5cf18b27979d99a07bd3a80aa84b599"
+hash = "1ec98dadb89ad3a5b6601f72c4818ed00410080d1086daaa64dd96286aa9f3d0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
@@ -146,7 +146,7 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
-hash = "c495ee6c3c957eab19bbe39d0b1ce282fa013a9bf01ba24172deca2ee1ed9124"
+hash = "0e4eec2c27461ba2486be3639df7b614acc56e4497ac7f2231348158ec85b4e3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward_table.json5"

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternalblade:block/waygate_socket"
+    },
+    "facing=east": {
+      "model": "eternalblade:block/waygate_socket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternalblade:block/waygate_socket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternalblade:block/waygate_socket",
+      "y": 270
+    }
+  }
+}

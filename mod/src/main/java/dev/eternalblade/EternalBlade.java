@@ -5,7 +5,9 @@ import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
+import dev.eternalblade.halcyon.Waygates;
 import dev.eternalblade.registry.ModAttachments;
+import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModComponents;
 import dev.eternalblade.registry.ModFeatures;
@@ -40,6 +42,7 @@ public final class EternalBlade {
             SpaceModule.register(modBus);
         }
         ModItems.ITEMS.register(modBus);
+        ModBlockEntities.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
@@ -52,6 +55,7 @@ public final class EternalBlade {
         MapPreviews.register(NeoForge.EVENT_BUS);
         DigSites.register(NeoForge.EVENT_BUS);
         VaultSites.register(NeoForge.EVENT_BUS);
+        Waygates.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
     }
 

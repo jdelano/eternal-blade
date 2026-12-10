@@ -80,7 +80,13 @@ public final class ModItems {
             ITEMS.registerItem("vault_door_" + relic.chapter(), props -> new VaultDoorItem(door.get(), props),
                     () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         }
-        for (String id : List.of("waygate_core", "breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
+        ITEMS.registerItem("waygate_core", props -> new LoreBlockItem(ModBlocks.WAYGATE_CORE.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
+        ITEMS.registerItem("waygate_frame", props -> new BlockItem(ModBlocks.WAYGATE_FRAME.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("waygate_socket", props -> new BlockItem(ModBlocks.WAYGATE_SOCKET.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));

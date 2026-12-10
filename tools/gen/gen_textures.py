@@ -172,7 +172,6 @@ machine("uplink", (60, 70, 90), lambda d: (d.line([(8, 12), (8, 4)], fill=WHITE 
 machine("eternium_generator", (60, 60, 70), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=CYAN + (255,)))
 machine("meridian_engine", (50, 40, 60), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=(200, 30, 60, 255)))
 machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6, 9), (10, 12)], fill=PURPLE + (255,)))
-machine("waygate_core", (80, 75, 70), lambda d: d.ellipse([5, 4, 10, 11], outline=PURPLE + (255,)))
 machine("eternium_frame", E, lambda d: d.rectangle([5, 5, 10, 10], outline=shade(E, 0.6)))
 machine("fold_gate_controller", E, lambda d: d.rectangle([5, 5, 10, 10], fill=PURPLE + (255,)))
 
@@ -243,6 +242,53 @@ img = new(); d = ImageDraw.Draw(img)
 d.rectangle([4, 1, 11, 14], fill=(150, 152, 150, 255)); d.polygon([(8, 3), (9, 6), (11, 7), (9, 8), (8, 11), (7, 8), (5, 7), (7, 6)], fill=(235, 240, 225, 255))
 save(outline(img), "item/star_door")
 noise_block("reactor_core", (90, 210, 90), 0.1, border=(40, 70, 45), sparkle=(220, 255, 200))
+# The Waygate: a ring of dark stone seamed with amethyst light, the socket its core sits on, the core (a Meridian
+# machine with a violet eye), and the light in the ring, a slow violet swirl.
+W, WG = (52, 44, 74), (190, 120, 255)
+img = Image.new("RGBA", (16, 16)); px = img.load()
+for x in range(16):
+    for y in range(16):
+        px[x, y] = shade(W, 1 + random.uniform(-0.08, 0.08))
+d = ImageDraw.Draw(img)
+d.rectangle([0, 0, 15, 15], outline=shade(W, 0.65))
+d.line([(0, 7), (15, 7)], fill=WG + (255,)); d.line([(0, 8), (15, 8)], fill=shade(WG, 0.6))
+for x in (3, 12): d.point((x, 4), shade(WG, 0.8)); d.point((x, 11), shade(WG, 0.8))
+save(img, "block/waygate_frame")
+for face in ("top", "side"):
+    img = Image.new("RGBA", (16, 16)); px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = shade((62, 64, 80), 1 + random.uniform(-0.07, 0.07))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], outline=(40, 42, 54, 255)); d.rectangle([1, 1, 14, 14], outline=(85, 88, 108, 255))
+    if face == "top":
+        d.rectangle([3, 3, 12, 12], fill=(28, 24, 40, 255), outline=WG + (255,))
+        d.point((3, 3), WHITE + (255,)); d.point((12, 12), shade(WG, 0.6))
+    else:
+        d.line([(2, 3), (13, 3)], fill=WG + (255,)); d.line([(2, 12), (13, 12)], fill=shade(WG, 0.5))
+    save(img, "block/waygate_socket_" + face)
+img = Image.new("RGBA", (16, 16)); px = img.load()
+for x in range(16):
+    for y in range(16):
+        px[x, y] = shade((70, 66, 84), 1 + random.uniform(-0.05, 0.05))
+d = ImageDraw.Draw(img)
+d.rectangle([0, 0, 15, 15], outline=(40, 38, 50, 255)); d.rectangle([1, 1, 14, 14], outline=(110, 105, 130, 255))
+disc(d, 8, 8, 4.5, (60, 30, 100), False); disc(d, 8, 8, 2.6, WG, False); d.point((7, 7), WHITE + (255,))
+for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)): d.point((x, y), shade(WG, 0.8))
+save(img, "block/waygate_core")
+FRAMES = 16
+img = Image.new("RGBA", (16, 16 * FRAMES)); px = img.load()
+for f in range(FRAMES):
+    t = f / FRAMES * 2 * math.pi
+    for x in range(16):
+        for y in range(16):
+            u, v = x - 7.5, y - 7.5
+            swirl = math.sin(math.atan2(v, u) * 2 + math.hypot(u, v) * 0.7 - t) * 0.5 + 0.5
+            glow = 0.55 + 0.45 * swirl
+            px[x, y + 16 * f] = (int(110 * glow + 30), int(60 * glow + 20), int(200 * glow + 55), int(150 + 70 * swirl))
+save(img, "block/waygate_portal")
+with open(os.path.join(ROOT, "block/waygate_portal.png.mcmeta"), "w") as fh:
+    fh.write('{"animation": {"frametime": 3, "interpolate": true}}\n')
 # The Relic slot's empty icon: a faint gem outline.
 img = new(); d = ImageDraw.Draw(img); d.polygon([(8, 2), (13, 7), (8, 14), (3, 7)], outline=(255, 255, 255, 90)); d.line([(3, 7), (13, 7)], fill=(255, 255, 255, 60))
 save(img, "slot/relic")

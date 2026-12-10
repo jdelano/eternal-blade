@@ -14,31 +14,31 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /** Finding a spot of floor in a host structure for a vault's way down. */
-final class Spots {
+public final class Spots {
     /** A floor block to dig down from, and which way the vault lies from it. */
-    record Spot(BlockPos pos, Direction back) {}
+    public record Spot(BlockPos pos, Direction back) {}
 
     private Spots() {}
 
     /** Room to stand in: air, water, plants, carpet. Not lava. */
-    static boolean open(BlockGetter level, BlockPos pos) {
+    public static boolean open(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return (state.canBeReplaced() || state.is(BlockTags.WOOL_CARPETS)) && !state.getFluidState().is(FluidTags.LAVA);
     }
 
     /** A plain solid block to stand on: no fluid, nothing with contents. */
-    static boolean floor(BlockGetter level, BlockPos pos) {
+    public static boolean floor(BlockGetter level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         return state.getFluidState().isEmpty() && !state.hasBlockEntity() && state.isFaceSturdy(level, pos, Direction.UP);
     }
 
     /** Floor at pos with room for a player above it. */
-    static boolean standable(BlockGetter level, BlockPos pos) {
+    public static boolean standable(BlockGetter level, BlockPos pos) {
         return floor(level, pos) && open(level, pos.above()) && open(level, pos.above(2)) && open(level, pos.above(3));
     }
 
     /** Whether something solid is overhead (a ceiling within a dozen blocks): indoors, or underground. */
-    static boolean roofed(BlockGetter level, BlockPos pos) {
+    public static boolean roofed(BlockGetter level, BlockPos pos) {
         for (int dy = 4; dy <= 14; dy++) {
             if (!open(level, pos.above(dy))) return true;
         }
@@ -46,7 +46,7 @@ final class Spots {
     }
 
     /** Room around pos for a shaft's opening: floor and headroom all over the 3 by 3 around it. */
-    static boolean shaftFits(BlockGetter level, BlockPos pos) {
+    public static boolean shaftFits(BlockGetter level, BlockPos pos) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 if (!standable(level, pos.offset(dx, 0, dz))) return false;
@@ -59,7 +59,7 @@ final class Spots {
      * Room for {@link Rooms#stairs} to come up at pos (the second step from the top) heading down toward back: floor
      * and headroom over the steps that break the floor, and one row in front of them.
      */
-    static boolean stairsFit(ServerLevel level, BlockPos pos, Direction back, int front, int top) {
+    public static boolean stairsFit(ServerLevel level, BlockPos pos, Direction back, int front, int top) {
         Canvas c = Canvas.at(level, pos, back, 5, top, front - top + 1);
         for (int x = 4; x <= 6; x++) {
             for (int z = front - top - 1; z <= front - top + 3; z++) {
@@ -74,7 +74,7 @@ final class Spots {
      * heights, where fits passes for some direction. Directions are tried toward center first, so a vault reached
      * from its host's edge is dug in under the host.
      */
-    static @Nullable Spot find(ServerLevel level, BlockPos center, int minRadius, int maxRadius, int minY, int maxY,
+    public static @Nullable Spot find(ServerLevel level, BlockPos center, int minRadius, int maxRadius, int minY, int maxY,
                                RandomSource random, BiPredicate<BlockPos, Direction> fits) {
         List<Direction> shuffled = new ArrayList<>(Direction.Plane.HORIZONTAL.stream().toList());
         for (int i = shuffled.size() - 1; i > 0; i--) shuffled.set(i, shuffled.set(random.nextInt(i + 1), shuffled.get(i)));
@@ -108,7 +108,7 @@ final class Spots {
     }
 
     /** A random horizontal direction. */
-    static Direction anyDirection(RandomSource random) {
+    public static Direction anyDirection(RandomSource random) {
         return Direction.Plane.HORIZONTAL.getRandomDirection(random);
     }
 }

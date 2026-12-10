@@ -3,6 +3,7 @@ package dev.eternalblade.site;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.map.MapPreviews;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -119,17 +120,12 @@ public final class DigSites extends SavedData {
             ServerLevel level = server.overworld();
             BlockPos center = player.level() == level ? player.blockPosition() : level.getRespawnData().pos();
             long start = System.nanoTime();
-            BlockPos pos = choose(level, center, player.getRandom());
+            BlockPos pos = choose(level, center, player.getRandom(), MIN_DISTANCE, MAX_DISTANCE, RADIUS);
             DigSites sites = get(server);
             sites.sites.add(new Site(level.dimension(), pos, false));
             sites.setDirty();
 
-            ItemStack map = MapItem.create(level, pos.getX(), pos.getZ(), (byte) 2, true, true);
-            MapPreviews.render(level, map);
-            MapItemSavedData.addTargetDecoration(map, pos, "+", MapDecorationTypes.RED_X);
-            map.set(DataComponents.ITEM_NAME, Component.translatable("item.eternalblade.dig_site_map"));
-            map.set(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.eternalblade.dig_site_map.hint")
-                    .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)))));
+            ItemStack map = siteMap(level, pos, "item.eternalblade.dig_site_map", "item.eternalblade.dig_site_map.hint");
             if (!player.getInventory().add(map)) player.drop(map, false);
             EternalBlade.LOGGER.info("Dig site for {} at {}, {} blocks away ({} ms)", player.getName().getString(), pos.toShortString(),
                     (int) Math.sqrt(center.distSqr(pos)), (System.nanoTime() - start) / 1_000_000);
@@ -137,13 +133,24 @@ public final class DigSites extends SavedData {
         return players.size();
     }
 
+    /** A map centred on pos with a red X on it, named and captioned by the given translation keys. */
+    public static ItemStack siteMap(ServerLevel level, BlockPos pos, String nameKey, String hintKey) {
+        ItemStack map = MapItem.create(level, pos.getX(), pos.getZ(), (byte) 2, true, true);
+        MapPreviews.render(level, map);
+        MapItemSavedData.addTargetDecoration(map, pos, "+", MapDecorationTypes.RED_X);
+        map.set(DataComponents.ITEM_NAME, Component.translatable(nameKey));
+        map.set(DataComponents.LORE, new ItemLore(List.of(Component.translatable(hintKey)
+                .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)))));
+        return map;
+    }
+
     /**
-     * The nearest good spot at least MIN_DISTANCE blocks from the center, searching rings outward to MAX_DISTANCE. Good
+     * The nearest good spot at least minDistance blocks from the center, searching rings outward to maxDistance. Good
      * means in land nobody has explored yet, so the site is built as that land is generated and nobody sees it appear;
      * on dry ground above sea level; level enough; and not high up a mountain. The ground is judged from the terrain's
      * shape, which takes a while to work out, so only so many spots are judged: past that, the best one found will do.
      */
-    private static BlockPos choose(ServerLevel level, BlockPos center, RandomSource random) {
+    public static BlockPos choose(ServerLevel level, BlockPos center, RandomSource random, int minDistance, int maxDistance, int radius) {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         RandomState randomState = level.getChunkSource().randomState();
         int sea = level.getSeaLevel();
@@ -153,13 +160,13 @@ public final class DigSites extends SavedData {
         BlockPos anyDry = null;
         int judged = 0;
         double turn = random.nextDouble() * Math.PI * 2;
-        for (int distance = MIN_DISTANCE; distance <= MAX_DISTANCE && judged < MAX_JUDGED; distance += STEP) {
+        for (int distance = minDistance; distance <= maxDistance && judged < MAX_JUDGED; distance += STEP) {
             int points = 8 + distance / 50;
             for (int point = 0; point < points && judged < MAX_JUDGED; point++) {
                 double angle = turn + point * 2 * Math.PI / points;
                 int x = center.getX() + (int) Math.round(Math.cos(angle) * distance);
                 int z = center.getZ() + (int) Math.round(Math.sin(angle) * distance);
-                boolean fresh = !explored(level, x, z, explored);
+                boolean fresh = !explored(level, x, z, radius, explored);
                 if (!fresh && exploredGood != null) continue;
                 judged++;
                 Integer y = dryGround(level, generator, randomState, x, z);
@@ -178,14 +185,14 @@ public final class DigSites extends SavedData {
         if (exploredGood != null) return exploredGood;
         if (anyDry != null) return anyDry;
         double angle = random.nextDouble() * Math.PI * 2;
-        return BlockPos.containing(center.getX() + Math.cos(angle) * MIN_DISTANCE, sea, center.getZ() + Math.sin(angle) * MIN_DISTANCE);
+        return BlockPos.containing(center.getX() + Math.cos(angle) * minDistance, sea, center.getZ() + Math.sin(angle) * minDistance);
     }
 
     /** Whether any chunk the site at x, z would cover has been generated (fully: not just looked at by a map's search). */
-    private static boolean explored(ServerLevel level, int x, int z, Map<Long, Boolean> cache) {
+    private static boolean explored(ServerLevel level, int x, int z, int radius, Map<Long, Boolean> cache) {
         for (int dx = -1; dx <= 1; dx += 2) {
             for (int dz = -1; dz <= 1; dz += 2) {
-                ChunkPos chunk = ChunkPos.containing(new BlockPos(x + dx * RADIUS, 0, z + dz * RADIUS));
+                ChunkPos chunk = ChunkPos.containing(new BlockPos(x + dx * radius, 0, z + dz * radius));
                 if (cache.computeIfAbsent(chunk.pack(), key -> generated(level, chunk))) return true;
             }
         }
@@ -202,15 +209,12 @@ public final class DigSites extends SavedData {
         }
     }
 
-    /** The top of the terrain's base shape at x, z, or null if water or lava covers it. */
+    /** The top of the terrain's base shape at x, z (in Halcyon, under any floating island), or null if water or lava covers it. */
     private static @Nullable Integer dryGround(ServerLevel level, ChunkGenerator generator, RandomState randomState, int x, int z) {
         NoiseColumn column = generator.getBaseColumn(x, z, level, randomState);
-        for (int y = level.getMaxY(); y >= level.getMinY(); y--) {
-            BlockState state = column.getBlock(y);
-            if (state.isAir()) continue;
-            return state.getFluidState().isEmpty() ? y : null;
-        }
-        return null;
+        int y = Halcyon.ground(column::getBlock, level.getMaxY(), level.getMinY(), BlockState::isAir, Halcyon.is(level));
+        if (y < level.getMinY()) return null;
+        return column.getBlock(y).getFluidState().isEmpty() ? y : null;
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {

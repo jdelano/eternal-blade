@@ -10,6 +10,6 @@ import net.minecraft.world.level.block.state.BlockState;
  * @param accent  the block in the middle of the floor
  * @param sign    the wall sign the plaque is written on
  */
-record Palette(BlockState wall, BlockState floor, BlockState ceiling, BlockState pillar, BlockState light, boolean hanging,
+public record Palette(BlockState wall, BlockState floor, BlockState ceiling, BlockState pillar, BlockState light, boolean hanging,
                BlockState accent, Block sign) {
 }

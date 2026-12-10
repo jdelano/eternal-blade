@@ -32,7 +32,19 @@
 			],
 			rewards: [
 				{
-					id: "29F1942D7189A8F1",
+					id: "5EBEEBB70409DECE",
+					type: "command",
+					command: "/eternalblade waygate",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "A map to the ruined Waygate",
+					icon: {
+						id: "minecraft:filled_map",
+						count: 1
+					}
+				},
+				{
+					id: "2FBA75B7BD4C7E4B",
 					type: "item",
 					item: {
 						id: "minecraft:lightning_rod",
@@ -41,7 +53,7 @@
 					count: 4
 				},
 				{
-					id: "2FBA75B7BD4C7E4B",
+					id: "1969BAC19CA4C9C0",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +62,7 @@
 					count: 5
 				},
 				{
-					id: "1969BAC19CA4C9C0",
+					id: "4EB6F0FB62953279",
 					type: "xp_levels",
 					xp_levels: 2
 				}

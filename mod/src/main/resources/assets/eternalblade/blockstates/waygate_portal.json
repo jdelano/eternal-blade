@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "eternalblade:block/waygate_portal"
+    },
+    "axis=z": {
+      "model": "eternalblade:block/waygate_portal",
+      "y": 90
+    }
+  }
+}

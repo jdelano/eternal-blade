@@ -12,6 +12,9 @@
     "eternalblade:vault_door_6",
     "eternalblade:vault_door_7",
     "eternalblade:vault_door_8",
-    "eternalblade:vault_door_9"
+    "eternalblade:vault_door_9",
+    "eternalblade:waygate_frame",
+    "eternalblade:waygate_socket",
+    "eternalblade:waygate_portal"
   ]
 }

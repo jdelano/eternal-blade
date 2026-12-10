@@ -100,7 +100,7 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
-    "waygate_core": "Waygate Core", "breach_stabilizer": "Breach Stabilizer", "uplink": "Uplink",
+    "breach_stabilizer": "Breach Stabilizer", "uplink": "Uplink",
     "eternal_forge": "Eternal Forge", "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
     "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
@@ -166,6 +166,22 @@ lang.update({
     "message.eternalblade.map_charting": "Charting the map: searched %s of %s blocks out",
     "message.eternalblade.map_charted": "%s is ready.",
     "message.eternalblade.map_blank": "%s leads nowhere: nothing within %s blocks.",
+})
+# The Waygate (halcyon/ and block/Waygate* in the mod)
+lang.update({
+    f"block.{NS}.waygate_core": "Waygate Core",
+    f"block.{NS}.waygate_core.lore.1": "Set it on the socket beside the ruined Waygate.",
+    f"block.{NS}.waygate_core.lore.2": "Fill it with 5,000,000 FE and the ring opens onto Halcyon.",
+    f"block.{NS}.waygate_frame": "Waygate Ring",
+    f"block.{NS}.waygate_socket": "Waygate Socket",
+    f"block.{NS}.waygate_portal": "Waygate Light",
+    f"item.{NS}.waygate_map": "Map to the Ruined Waygate",
+    f"item.{NS}.waygate_map.hint": "The Meridian crossed into this world here.",
+    f"message.{NS}.waygate_charging": "Waygate Core: %1$s / %2$s FE. The ring opens when it's full, then draws %3$s FE a tick.",
+    f"message.{NS}.waygate_open": "Waygate Core: open, %1$s / %2$s FE, drawing %3$s FE a tick.",
+    f"message.{NS}.waygate_no_socket": "A Waygate Core works only on the socket beside a Waygate's ring.",
+    f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
+    f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
@@ -258,6 +274,10 @@ storage(f"{NS}:eternium_ingot", f"{NS}:eternium_block", "eternium_block")
 storage(f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", "compressed_eternium_block")
 storage("minecraft:nether_star", f"{NS}:nether_star_block", "nether_star_block")
 # The Mining Teleporter (chapter 6): a diamond pickaxe among ender pearls, in refined obsidian.
+# The Waygate Core: chapter 7's way into Halcyon, from chapter 6's Mekanism.
+shaped("waygate_core", ["ATA", "UNU", "RRR"], {"A": "mekanism:alloy_atomic", "T": "mekanism:teleportation_core",
+       "U": "mekanism:ultimate_control_circuit", "N": "minecraft:nether_star", "R": "#c:ingots/refined_obsidian"},
+       f"{NS}:waygate_core", mods=("mekanism",))
 shaped("mining_teleporter", ["RER", "EPE", "RRR"], {"R": "#c:ingots/refined_obsidian", "E": "minecraft:ender_pearl",
        "P": "minecraft:diamond_pickaxe"}, f"{NS}:mining_teleporter", mods=("mekanism",))
 storage(f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block", "compressed_nether_star_block")
@@ -330,9 +350,10 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
     counted("minecraft:paper", 1, 2, 6)]}])
 
 # --- Block tags
-VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
+VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal"]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
-write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter"]})
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
@@ -360,6 +381,7 @@ def block_loot(block, conditions=()):
           "entries": [{"type": "minecraft:item", "name": f"{NS}:{block}"}]}], "random_sequence": f"{NS}:blocks/{block}"})
 for b in METAL:
     block_loot(b.split(":")[1])
+block_loot("waygate_core")
 block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
                                   "properties": {"natural": "false"}}])
 
@@ -542,4 +564,21 @@ flat_item("star_door")
 write(f"assets/{NS}/blockstates/reactor_core.json", {"variants": {"": {"model": f"{NS}:block/reactor_core"}}})
 write(f"assets/{NS}/models/block/reactor_core.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reactor_core"}})
 item_def("reactor_core", f"{NS}:block/reactor_core")
+# The Waygate: the ring, the socket its core sits on (turned to face through the ring), and the light in the ring, a
+# thin translucent pane like a Nether portal's, turned for the Z axis.
+for b in ["waygate_frame", "waygate_core"]:
+    write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
+    write(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{b}"}})
+    item_def(b, f"{NS}:block/{b}")
+write(f"assets/{NS}/models/block/waygate_socket.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
+      "top": f"{NS}:block/waygate_socket_top", "side": f"{NS}:block/waygate_socket_side", "bottom": f"{NS}:block/meridian_bricks"}})
+write(f"assets/{NS}/blockstates/waygate_socket.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/waygate_socket", **({"y": r} if r else {})}
+                                                                     for d, r in [("north", 0), ("east", 90), ("south", 180), ("west", 270)]}})
+item_def("waygate_socket", f"{NS}:block/waygate_socket")
+pane = {"from": [0, 0, 6], "to": [16, 16, 10], "faces": {
+    "north": {"uv": [0, 0, 16, 16], "texture": "#portal"}, "south": {"uv": [0, 0, 16, 16], "texture": "#portal"}}}
+write(f"assets/{NS}/models/block/waygate_portal.json", {"render_type": "minecraft:translucent", "ambientocclusion": False,
+      "textures": {"particle": f"{NS}:block/waygate_portal", "portal": f"{NS}:block/waygate_portal"}, "elements": [pane]})
+write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
+                                                                     "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
 print("lang entries:", len(lang))

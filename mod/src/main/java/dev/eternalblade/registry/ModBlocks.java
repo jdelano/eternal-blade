@@ -5,6 +5,9 @@ import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
 import dev.eternalblade.block.VaultDoorBlock;
+import dev.eternalblade.block.WaygateCoreBlock;
+import dev.eternalblade.block.WaygatePortalBlock;
+import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.relic.Relic;
 import java.util.EnumMap;
 import java.util.Map;
@@ -50,6 +53,26 @@ public final class ModBlocks {
     /** The bunker reactor's core, still running: it keeps the hall radioactive. */
     public static final DeferredBlock<ReactorCoreBlock> REACTOR_CORE = BLOCKS.registerBlock("reactor_core", ReactorCoreBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_LIGHT_GREEN).lightLevel(state -> 15).sound(SoundType.METAL));
+
+    /** The Waygate's ring (see {@link dev.eternalblade.halcyon.WaygateRing}): Meridian work, so it can't be broken. */
+    public static final DeferredBlock<Block> WAYGATE_FRAME = BLOCKS.registerSimpleBlock("waygate_frame",
+            () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 4).sound(SoundType.AMETHYST));
+    /** What a Waygate Core sits on, beside the ring. */
+    public static final DeferredBlock<WaygateSocketBlock> WAYGATE_SOCKET = BLOCKS.registerBlock("waygate_socket", WaygateSocketBlock::new,
+            () -> unbreakable().noOcclusion());
+    /** The Waygate's heart, which the player makes; it can be picked back up. */
+    public static final DeferredBlock<WaygateCoreBlock> WAYGATE_CORE = BLOCKS.registerBlock("waygate_core", WaygateCoreBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0f, 1200.0f)
+                    .lightLevel(state -> 10)
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.NETHERITE_BLOCK));
+    /** The light in an open Waygate's ring. */
+    public static final DeferredBlock<WaygatePortalBlock> WAYGATE_PORTAL = BLOCKS.registerBlock("waygate_portal", WaygatePortalBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().lightLevel(state -> 11)
+                    .sound(SoundType.GLASS).forceSolidOff());
 
     static {
         for (Relic relic : Relic.values()) {

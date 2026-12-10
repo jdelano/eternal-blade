@@ -4,6 +4,7 @@
     "eternalblade:compressed_eternium_block",
     "eternalblade:nether_star_block",
     "eternalblade:compressed_nether_star_block",
-    "eternalblade:mining_teleporter"
+    "eternalblade:mining_teleporter",
+    "eternalblade:waygate_core"
   ]
 }

@@ -20,6 +20,12 @@ def dig_site_map():
     return ({"_key": "dig_site", "type": "command", "command": "/eternalblade dig_site", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def waygate_map():
+    """A reward that runs /eternalblade waygate as the player: a map to the ruined Waygate (see Waygates in the mod)."""
+    title = "A map to the ruined Waygate"
+    return ({"_key": "waygate_map", "type": "command", "command": "/eternalblade waygate", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
     return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
@@ -239,10 +245,10 @@ def chapter(n, key, title, subtitle, icon):
     c.hidden = True
     return c
 
-def opening(c, n, prev, engineer, desc, x=0, y=0):
+def opening(c, n, prev, engineer, desc, x=0, y=0, rewards=()):
     """The chapter's first quest: the journal that leads into it. Hidden until the previous vault is done."""
     return c.q("journal", x, y, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
-               rewards=[levels(2)], shape="rsquare", size=1.5, hide=True)
+               rewards=[levels(2), *rewards], shape="rsquare", size=1.5, hide=True)
 
 def relic_quest(c, rid, name, x, y, desc, deps):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
@@ -1371,12 +1377,15 @@ c = chapter(7, "chapter_7_halcyon", "Halcyon", "Ilse Marrow's vault, at home, un
 opening(c, 7, "chapter_6_half_life/vault", "Ilse Marrow", [
     "Ilse's vault is in Halcyon, the Meridian's own world, under the Maelstrom: a storm that never ends over the engine that became Entropy.",
     "",
-    "Rebuild the Waygate that brought them here and power it from Oren's reactor."])
+    "Rebuild the Waygate that brought them here and power it from Oren's reactor. Ilse marked where its ruins stand."],
+    rewards=[waygate_map()])
 C1, C4, C5, C6 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_5_wyrms_hoard/", "chapter_6_half_life/"
 
 # The way in
 c.q("waygate", *P["waygate"], "The Waygate", [
-    "The Meridian crossed into this world through a Waygate, and its ruins are still here. Rebuild it around a Waygate Core and feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too.",
+    "The Meridian crossed into this world through a Waygate, and its ruins are still where Ilse's map shows: a round platform of Meridian stone, its ring half fallen, and an empty socket beside it.",
+    "",
+    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too. Right-click the core to see its charge.",
     "",
     "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
     [item(EB + "waygate_core")], deps=["journal", C6 + "entangloporter"], rewards=[levels(5)])

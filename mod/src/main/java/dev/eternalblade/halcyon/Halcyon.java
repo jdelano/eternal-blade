@@ -1,11 +1,14 @@
 package dev.eternalblade.halcyon;
 
 import dev.eternalblade.EternalBlade;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -29,6 +32,27 @@ public final class Halcyon {
 
     public static boolean is(Level level) {
         return level.dimension() == HALCYON;
+    }
+
+    /**
+     * The top of the ground in a column of blocks, from top down to bottom: the first block that isn't open, or bottom
+     * - 1 if there's none. With skipIslands, a floating island over the ground is passed over: anything above
+     * {@link #ISLANDS_BELOW} with a gap of open blocks under it, its underside high enough to be an island's.
+     */
+    public static int ground(IntFunction<BlockState> column, int top, int bottom, Predicate<BlockState> open, boolean skipIslands) {
+        int y = top;
+        while (true) {
+            while (y >= bottom && open.test(column.apply(y))) y--;
+            int surface = y;
+            if (!skipIslands || surface <= ISLANDS_BELOW) return surface;
+            while (y >= bottom && !open.test(column.apply(y))) y--;
+            int underside = y + 1, gap = 0;
+            while (y >= bottom && open.test(column.apply(y))) {
+                y--;
+                gap++;
+            }
+            if (gap < 6 || underside <= ISLANDS_BELOW - 30 || y < bottom) return surface;
+        }
     }
 
     /**

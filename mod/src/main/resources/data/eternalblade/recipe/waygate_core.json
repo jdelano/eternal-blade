@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "mekanism:alloy_atomic",
+    "T": "mekanism:teleportation_core",
+    "U": "mekanism:ultimate_control_circuit",
+    "N": "minecraft:nether_star",
+    "R": "#c:ingots/refined_obsidian"
+  },
+  "pattern": [
+    "ATA",
+    "UNU",
+    "RRR"
+  ],
+  "result": {
+    "id": "eternalblade:waygate_core"
+  }
+}
