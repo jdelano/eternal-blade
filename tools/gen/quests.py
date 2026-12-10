@@ -1501,7 +1501,7 @@ c.q("heart", *P["heart"], "The Heart of the Engine", [
     "",
     "The engine's heart is still turning inside that hull, nearly sixty blocks over the crater. Get up to it (fly, or build your way up) and climb in through one of its broken corners. Wearing the Stormeye Anchor you can take the heart bare-handed; anyone else, its storm throws back.",
     "",
-    "Once it's out, nothing holds the ring up. Don't be standing under it."],
+    "Once it's out, nothing holds the ring up, so don't be standing under it. And Halcyon's storms die with the heart: the Maelstrom's, and every other one. The sky clears for a day, long enough to get back to the Waygate and home."],
     [item(EB + "engine_heart")], deps=["relic"], rewards=[levels(5)], shape="diamond", size=1.5)
 vault_quest(c, 7, *P["vault"], "The Maelstrom", [
     "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to a hall with a pedestal in the middle. Set the Heart of the Engine on it, and the vault's door opens for the Stormeye Anchor."],

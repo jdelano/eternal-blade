@@ -2,6 +2,7 @@ package dev.eternalblade.block;
 
 import com.mojang.serialization.MapCodec;
 import dev.eternalblade.block.entity.MaelstromHeartBlockEntity;
+import dev.eternalblade.halcyon.Maelstrom;
 import dev.eternalblade.halcyon.MaelstromCollapse;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.relic.Relic;
@@ -30,7 +31,8 @@ import net.minecraft.world.phys.Vec3;
  * shattered ring of the engine's hull circling it (drawn by the client's MaelstromHeartRenderer).
  *
  * <p>A player wearing the Stormeye Anchor can tear it out bare-handed: it comes away as the Heart of the Engine, which
- * opens Ilse Marrow's vault below, and the ring comes down (see {@link MaelstromCollapse}). Anyone else is thrown back.
+ * opens Ilse Marrow's vault below, the ring comes down (see {@link MaelstromCollapse}) and Halcyon's storms die (see
+ * {@link Maelstrom#heartTaken}). Anyone else is thrown back.
  */
 public class MaelstromHeartBlock extends BaseEntityBlock {
     public static final MapCodec<MaelstromHeartBlock> CODEC = simpleCodec(MaelstromHeartBlock::new);
@@ -76,6 +78,7 @@ public class MaelstromHeartBlock extends BaseEntityBlock {
         if (!player.getInventory().add(heart)) player.drop(heart, false);
         player.sendOverlayMessage(Component.translatable("message.eternalblade.maelstrom_heart_taken"));
         MaelstromCollapse.start(server, pos);
+        Maelstrom.heartTaken(server);
         return InteractionResult.SUCCESS;
     }
 }

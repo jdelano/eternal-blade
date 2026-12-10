@@ -14,9 +14,16 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -60,6 +67,11 @@ public final class ModItems {
      * with no recipe, so the quest book can refer to them.
      */
     public static final List<DeferredItem<LoreItem>> NOT_BUILT_YET = new ArrayList<>();
+    /** How the Eternal Armor looks worn (assets/eternalblade/equipment/eternium.json). */
+    public static final ResourceKey<EquipmentAsset> ETERNIUM_ARMOR = ResourceKey.create(EquipmentAssets.ROOT_ID, EternalBlade.id("eternium"));
+    /** The Eternal Armor's pieces, which can be worn already to show the armor's art, though they do nothing yet. */
+    private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
+            "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);
 
     static {
         for (Relic relic : Relic.values()) {
@@ -97,7 +109,10 @@ public final class ModItems {
         for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
-            NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
+            EquipmentSlot slot = WORN.get(id);
+            NOT_BUILT_YET.add(slot == null ? lore(id, Rarity.EPIC, 1) : ITEMS.registerItem(id, LoreItem::new,
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().component(DataComponents.EQUIPPABLE,
+                            Equippable.builder(slot).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE).setAsset(ETERNIUM_ARMOR).build())));
         }
     }
 

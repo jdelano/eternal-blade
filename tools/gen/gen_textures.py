@@ -153,16 +153,11 @@ img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 6.5, 1.5, (170, 225, 255))
 d.point((5, 5), WHITE + (255,)); d.point((6, 4), WHITE + (255,)); d.point((4, 6), WHITE + (255,))
 hud = os.path.join(sys.argv[1], "assets/eternalblade/gui/hud/space_air.png"); os.makedirs(os.path.dirname(hud), exist_ok=True); img.save(hud)
 
-# Pieces still to come: a recognizable shape each, in Eternium colours.
+# Pieces still to come: a recognizable shape each, in Eternium colours. (The Eternal Armor and Blade are drawn at the
+# end, in eternium_art.py.)
 E = (90, 190, 220)
 def later(name, fn):
     img = new(); d = ImageDraw.Draw(img); fn(d); save(outline(img), "item/" + name)
-later("eternal_crown", lambda d: d.polygon([(2, 12), (2, 5), (5, 8), (8, 3), (11, 8), (14, 5), (14, 12)], fill=shade(E, 1.0)))
-later("eternal_chestplate", lambda d: d.polygon([(2, 3), (6, 2), (10, 2), (14, 3), (13, 7), (12, 7), (12, 14), (4, 14), (4, 7), (3, 7)], fill=shade(E, 1.0)))
-later("eternal_leggings", lambda d: d.polygon([(3, 2), (13, 2), (13, 14), (10, 14), (8, 6), (6, 14), (3, 14)], fill=shade(E, 1.0)))
-later("eternal_boots", lambda d: (d.rectangle([2, 7, 6, 13], fill=shade(E, 1.0)), d.rectangle([9, 7, 13, 13], fill=shade(E, 0.85))))
-later("eternal_blade", lambda d: (d.line([(3, 13), (13, 3)], fill=shade(E, 1.2), width=2), d.line([(2, 10), (6, 14)], fill=GOLD + (255,), width=1),
-                                  d.line([(1, 15), (3, 13)], fill=(80, 50, 30, 255))))
 def machine(name, c, mark):
     def f(d):
         d.rectangle([1, 1, 14, 14], fill=shade(c, 0.8)); d.rectangle([3, 3, 12, 12], fill=shade(c, 1.1)); mark(d)
@@ -323,4 +318,8 @@ save(img, "block/maelstrom_heart_glow")
 # The Relic slot's empty icon: a faint gem outline.
 img = new(); d = ImageDraw.Draw(img); d.polygon([(8, 2), (13, 7), (8, 14), (3, 7)], outline=(255, 255, 255, 90)); d.line([(3, 7), (13, 7)], fill=(255, 255, 255, 60))
 save(img, "slot/relic")
+# The Eternal Armor and Blade: drawn by hand, pixel by pixel, in eternium_art.py.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eternium_art
+eternium_art.draw(ROOT)
 print("textures written")

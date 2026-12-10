@@ -245,7 +245,14 @@ The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, 
   - Lightning (for show only) strikes the hull as the heart comes out, and a few of the pieces as they land.
   - The falling pieces are block displays, never saved. The ring's shape is shared with the client's renderer in
     `halcyon/MaelstromRing`, so the pieces fall from exactly where they were drawn.
-  - The storms keep going.
+- **The storms die.** Halcyon's storms die with the heart (`Maelstrom.heartTaken`), so the long way back to the
+  Waygate and home is safe:
+  - At once, every tornado ropes out (`/storms dissipate`) and the sky starts to clear. It stays clear for a day
+    (24,000 ticks). Weather is shared by every dimension, so it's clear at home too.
+  - Seven seconds later, once the ring is down, every storm, earthquake and tsunami still in Halcyon is gone
+    (`/storms clear`), the Maelstrom's pinned storms with them, for good. Everyone in Halcyon is told.
+  - Natural storms can still form afterwards, but rarely under a clear sky. `/eternalblade maelstrom storms` pins the
+    Maelstrom's storms again.
 - **The heart item.** There's one, and it never despawns or burns. If it's lost, an operator can give another with
   `/eternalblade maelstrom heart`.
 - **Ilse Marrow's vault.** Stairs at the crater's middle, between two Meridian pillars, lead down to it. Its
@@ -515,6 +522,12 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   surviving the fight takes a huge amount of FE per tick flowing into the Uplink. Powering it is the last build
   challenge: fusion, fission turbines, Powah reactors, or all of them.
 
+**Its look** is drawn by hand, pixel by pixel, in `tools/gen/eternium_art.py` (called by `gen_textures.py`), after
+John's concept sheet: dark plate under silver, a ridged great helm with violet eye slits, sky-blue pauldrons and thigh
+plates, copper trim and belt, a copper-framed violet gem on the chest and violet seams down the legs, as inventory
+sprites and as worn. The worn textures are the `eternalblade:eternium` equipment asset.
+Until the armor is built, its four pieces can be worn to show the art, but do nothing.
+
 ### The Eternal Blade
 
 - The only weapon that can hurt Entropy.
@@ -526,6 +539,8 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
+- **Its look** is drawn by hand in `eternium_art.py` too: a long silver-blue blade with a dark fuller, a copper
+  crossguard and pommel set with violet gems, held like a sword.
 
 ### Eternium power
 

@@ -40,7 +40,8 @@ import org.jspecify.annotations.Nullable;
  * background, and the wreck is built once it's all there (see {@link MaelstromBuilder}).
  *
  * <p>The vault's door stays shut until the engine's heart is set on the pedestal before it: a player wearing the
- * Stormeye Anchor tears the heart out of the hull, and the ring round it comes down (see {@link MaelstromCollapse}).
+ * Stormeye Anchor tears the heart out of the hull, the ring round it comes down (see {@link MaelstromCollapse}), and
+ * Halcyon's storms die with it (see {@link #heartTaken}).
  */
 public final class Maelstrom extends SavedData {
     private static final int MIN_DISTANCE = 1500, MAX_DISTANCE = 2400;
@@ -49,6 +50,8 @@ public final class Maelstrom extends SavedData {
     private static final int APPROACH = 700;
     /** How far from the eye the supercells are held, and how far they may wander. */
     private static final int BANDS = 300, WANDER = 200;
+    /** How long after the heart is taken the last of Halcyon's storms die (once its ring is down), and how long the sky stays clear. */
+    private static final int STILL = 140, CALM = 24_000;
 
     private static final String CHOSEN = "chosen", LOADING = "loading", BUILT = "built";
 
@@ -57,8 +60,11 @@ public final class Maelstrom extends SavedData {
             Codec.STRING.optionalFieldOf("phase", CHOSEN).forGetter(data -> data.phase),
             Codec.BOOL.optionalFieldOf("storms", false).forGetter(data -> data.storms),
             BlockPos.CODEC.optionalFieldOf("door").forGetter(data -> Optional.ofNullable(data.door)),
-            Codec.BOOL.optionalFieldOf("pedestal", false).forGetter(data -> data.pedestal)
-    ).apply(instance, (eye, phase, storms, door, pedestal) -> new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null), pedestal)));
+            Codec.BOOL.optionalFieldOf("pedestal", false).forGetter(data -> data.pedestal),
+            Codec.BOOL.optionalFieldOf("heart_taken", false).forGetter(data -> data.heartTaken),
+            Codec.LONG.optionalFieldOf("still_at", -1L).forGetter(data -> data.stillAt)
+    ).apply(instance, (eye, phase, storms, door, pedestal, heartTaken, stillAt) ->
+            new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null), pedestal, heartTaken, stillAt)));
     private static final SavedDataType<Maelstrom> TYPE = new SavedDataType<>(EternalBlade.id("maelstrom"), Maelstrom::new, CODEC);
 
     private @Nullable BlockPos eye;
@@ -67,17 +73,23 @@ public final class Maelstrom extends SavedData {
     private @Nullable BlockPos door;
     /** Whether the vault has its pedestal for the engine's heart: vaults built before there was one get it added. */
     private boolean pedestal;
+    /** Whether the heart has been taken; and the game time the storms left in Halcyon die then, or -1. */
+    private boolean heartTaken;
+    private long stillAt;
 
     private Maelstrom() {
-        this(null, CHOSEN, false, null, false);
+        this(null, CHOSEN, false, null, false, false, -1L);
     }
 
-    private Maelstrom(@Nullable BlockPos eye, String phase, boolean storms, @Nullable BlockPos door, boolean pedestal) {
+    private Maelstrom(@Nullable BlockPos eye, String phase, boolean storms, @Nullable BlockPos door, boolean pedestal, boolean heartTaken,
+                      long stillAt) {
         this.eye = eye;
         this.phase = phase;
         this.storms = storms;
         this.door = door;
         this.pedestal = pedestal;
+        this.heartTaken = heartTaken;
+        this.stillAt = stillAt;
     }
 
     private static Maelstrom get(MinecraftServer server) {
@@ -127,6 +139,40 @@ public final class Maelstrom extends SavedData {
         server.getCommands().performPrefixedCommand(source, command);
     }
 
+    // --- The heart taken
+
+    /**
+     * The heart has been torn out of the engine: Halcyon's storms die with it, so the long way home is safe. Its
+     * tornadoes rope out at once and the sky starts to clear (for a day: the weather is the same in every dimension,
+     * so it clears at home too). Once the ring is down, {@link #STILL} ticks later, every storm, earthquake and tsunami
+     * still in Halcyon is gone, the Maelstrom's own with them for good. Natural storms can come back, but rarely under
+     * a clear sky.
+     */
+    public static void heartTaken(ServerLevel level) {
+        MinecraftServer server = level.getServer();
+        Maelstrom data = get(server);
+        data.heartTaken = true;
+        data.storms = false;
+        data.stillAt = level.getGameTime() + STILL;
+        data.setDirty();
+        server.setWeatherParameters(CALM, 0, false, false);
+        if (ModList.get().isLoaded("storms")) run(server, quiet(level), "storms dissipate");
+    }
+
+    /** Ends every storm still in Halcyon, once the heart's been taken and its ring has come down. */
+    private void still(ServerLevel level) {
+        stillAt = -1;
+        setDirty();
+        MinecraftServer server = level.getServer();
+        if (ModList.get().isLoaded("storms")) run(server, quiet(level), "storms clear");
+        for (ServerPlayer player : level.players()) player.sendSystemMessage(Component.translatable("message.eternalblade.halcyon_still"));
+        EternalBlade.LOGGER.info("Halcyon's storms have died with the Maelstrom's heart");
+    }
+
+    private static CommandSourceStack quiet(ServerLevel level) {
+        return level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+    }
+
     // --- Building
 
     private static void onServerTick(ServerTickEvent.Post event) {
@@ -135,6 +181,7 @@ public final class Maelstrom extends SavedData {
         ServerLevel level = server.getLevel(Halcyon.HALCYON);
         if (level == null) return;
         Maelstrom data = get(server);
+        if (data.stillAt >= 0 && level.getGameTime() >= data.stillAt) data.still(level);
         if (data.eye == null) {
             if (level.players().isEmpty()) return;
             WaygateRing ring = Waygates.halcyonGate(server);
@@ -183,6 +230,7 @@ public final class Maelstrom extends SavedData {
         eye = builder.eye();
         phase = BUILT;
         pedestal = true;
+        heartTaken = false;
         setDirty();
         EternalBlade.LOGGER.info("Built the Maelstrom at {}, its vault's door at {} ({} ms)", eye.toShortString(),
                 door == null ? "nowhere" : door.toShortString(), (System.nanoTime() - start) / 1_000_000);
@@ -267,7 +315,7 @@ public final class Maelstrom extends SavedData {
         Maelstrom data = get(source.getServer());
         String where = data.eye == null ? "not chosen yet" : data.eye.toShortString() + " in Halcyon, " + data.phase
                 + (data.door != null ? ", its vault's door at " + data.door.toShortString() : "") + (data.storms ? ", storms pinned" : "")
-                + (data.pedestal ? "" : ", its vault's pedestal not added yet");
+                + (data.pedestal ? "" : ", its vault's pedestal not added yet") + (data.heartTaken ? ", its heart taken" : "");
         source.sendSuccess(() -> Component.literal("The Maelstrom: " + where), false);
         return 1;
     }

@@ -15,6 +15,7 @@ def write(path, obj):
 
 # Start from a clean slate for the generated folders, but keep mixins and anything else hand-written.
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
+          "assets/eternalblade/equipment",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
           "data/storms", "data/c", "data/iceandfire"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
@@ -110,6 +111,9 @@ for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
     lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
     lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
+# The armor can be worn already (ModItems), to show its art, but does nothing yet.
+for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
+    lang[f"item.{NS}.{iid}.lore.3"] = "Worn, it's only for show so far."
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
 for mid, name, desc in [("space_module", "Space Module",
                          "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
@@ -203,7 +207,8 @@ lang.update({
     f"item.{NS}.engine_heart.lore.2": "Set it on the pedestal outside Ilse Marrow's vault, and her door will open.",
     f"block.{NS}.heart_pedestal": "Heart Pedestal",
     f"message.{NS}.maelstrom_heart_repels": "The heart's storm throws you back. Only someone wearing the %s could hold on to it.",
-    f"message.{NS}.maelstrom_heart_taken": "You tear the heart out of the engine, and its ring starts to fall!",
+    f"message.{NS}.maelstrom_heart_taken": "You tear the heart out of the engine. Its ring is falling, and Halcyon's storms are dying with it!",
+    f"message.{NS}.halcyon_still": "The Maelstrom is still, and every storm in Halcyon has died with its heart. The sky will stay clear for a day: time to go home.",
     f"message.{NS}.heart_pedestal_empty": "The pedestal waits for the Heart of the Engine, still turning in the wreck above the crater.",
     f"message.{NS}.heart_pedestal_full": "The heart is set fast. The door will open now for the Stormeye Anchor.",
     f"message.{NS}.heart_set": "The heart settles onto the pedestal, and somewhere in the door a lock draws back.",
@@ -568,8 +573,8 @@ write(f"{book}/entries/blend.json", {
 # --- Models and item definitions
 def item_def(iid, model):
     write(f"assets/{NS}/items/{iid}.json", {"model": {"type": "minecraft:model", "model": model}})
-def flat_item(iid, texture=None):
-    write(f"assets/{NS}/models/item/{iid}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{texture or iid}"}})
+def flat_item(iid, texture=None, parent="minecraft:item/generated"):
+    write(f"assets/{NS}/models/item/{iid}.json", {"parent": parent, "textures": {"layer0": f"{NS}:item/{texture or iid}"}})
     item_def(iid, f"{NS}:item/{iid}")
 for n, rid, sid, *_ in RELICS:
     flat_item(rid); flat_item(sid)
@@ -577,7 +582,10 @@ for i in range(1, 10):
     flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
 for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
-    flat_item(iid)
+    flat_item(iid, parent="minecraft:item/handheld" if iid == "eternal_blade" else "minecraft:item/generated")
+# The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
+write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],
+                                                          "humanoid_leggings": [{"texture": f"{NS}:eternium"}]}})
 write(f"assets/{NS}/blockstates/mining_teleporter.json", {"variants": {f"natural={v}": {"model": f"{NS}:block/mining_teleporter"}
                                                                         for v in ("false", "true")}})
 write(f"assets/{NS}/models/block/mining_teleporter.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
