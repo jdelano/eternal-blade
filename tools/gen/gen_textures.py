@@ -276,6 +276,17 @@ d.rectangle([0, 0, 15, 15], outline=(40, 38, 50, 255)); d.rectangle([1, 1, 14, 1
 disc(d, 8, 8, 4.5, (60, 30, 100), False); disc(d, 8, 8, 2.6, WG, False); d.point((7, 7), WHITE + (255,))
 for x, y in ((3, 3), (12, 3), (3, 12), (12, 12)): d.point((x, y), shade(WG, 0.8))
 save(img, "block/waygate_core")
+# The core's crystal (the model glows it): pale lilac at the top deepening to violet, darker facet edges, a bright streak.
+img = Image.new("RGBA", (16, 16)); px = img.load(); own = random.Random(42)  # its own, so later textures stay as they were
+for x in range(16):
+    for y in range(16):
+        t = y / 15
+        base = tuple(int(a + (b - a) * t) for a, b in zip((235, 205, 255), (120, 55, 205)))
+        edge = 0.72 if x in (5, 10) else 1.0
+        px[x, y] = shade(base, edge * (1 + own.uniform(-0.04, 0.04)))
+for y in range(2, 14):
+    px[7, y] = (255, 245, 255, 255) if y < 9 else shade((235, 205, 255), 0.95)
+save(img, "block/waygate_core_crystal")
 FRAMES = 16
 img = Image.new("RGBA", (16, 16 * FRAMES)); px = img.load()
 for f in range(FRAMES):

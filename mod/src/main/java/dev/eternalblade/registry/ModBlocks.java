@@ -68,6 +68,7 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(5.0f, 1200.0f)
                     .lightLevel(state -> 10)
+                    .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)
                     .sound(SoundType.NETHERITE_BLOCK));
     /** The light in an open Waygate's ring. */

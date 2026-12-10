@@ -1,5 +1,6 @@
 package dev.eternalblade.block.entity;
 
+import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.halcyon.WaygateRing;
@@ -10,6 +11,7 @@ import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -55,12 +57,7 @@ public class WaygateCoreBlockEntity extends BlockEntity {
             if (core.open) core.setOpen(server, null, false);
             return;
         }
-        if (!core.repaired) {
-            ring.repair();
-            core.repaired = true;
-            core.setChanged();
-            level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.5f, 0.6f);
-        }
+        if (!core.repaired) core.repair(server, ring);
         int stored = core.energy.getAmountAsInt();
         if (core.open) {
             if (stored >= UPKEEP) {
@@ -73,6 +70,25 @@ public class WaygateCoreBlockEntity extends BlockEntity {
             }
         } else if (stored >= CAPACITY) {
             core.setOpen(server, ring, true);
+        }
+    }
+
+    /** Pulls the ring back together, the first time the core finds itself on a socket. */
+    private void repair(ServerLevel level, WaygateRing ring) {
+        ring.repair();
+        repaired = true;
+        setChanged();
+        level.playSound(null, worldPosition, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.5f, 0.6f);
+        EternalBlade.LOGGER.info("A Waygate Core at {} repaired the Waygate at {}", worldPosition.toShortString(), ring.origin().toShortString());
+    }
+
+    /** Just set down by player (if a player set it down): repairs the ring now, and says whether it's on a socket. */
+    public void placed(ServerLevel level, @Nullable ServerPlayer player) {
+        WaygateRing ring = Halcyon.is(level) ? null : ring(level, worldPosition);
+        if (ring != null && !repaired) repair(level, ring);
+        if (player != null) {
+            player.sendOverlayMessage(ring != null ? Component.translatable("message.eternalblade.waygate_repaired",
+                    NumberFormat.getIntegerInstance(Locale.ROOT).format(CAPACITY)) : status());
         }
     }
 

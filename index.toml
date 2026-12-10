@@ -118,7 +118,7 @@ hash = "3db3e3b05fcf0cfb10c91678f14a2702de8e16f754da67559332afcb338e829a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "2d50e50b17c5b761c0059d1fa91e233122f3ab1b957ee5a1ba43f911e7933722"
+hash = "f0d98912f180284510d701792a61e5a5043a893d54e35788d7fc576287418114"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"

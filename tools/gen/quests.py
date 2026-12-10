@@ -1397,7 +1397,7 @@ C1, C4, C5, C6 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chap
 c.q("waygate", *P["waygate"], "The Waygate", [
     "The Meridian crossed into this world through a Waygate, and its ruins are still where Ilse's map shows: a round platform of Meridian stone, its ring half fallen, and an empty socket beside it.",
     "",
-    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too. Right-click the core to see its charge.",
+    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too. Right-click the core to see its charge.",
     "",
     "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
     [item(EB + "waygate_core")], deps=["journal", C6 + "entangloporter"], rewards=[levels(5)])

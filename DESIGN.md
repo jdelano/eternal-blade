@@ -189,9 +189,10 @@ can be played.
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been).
 
 - **Finding the ruin.** Claiming chapter 7's first quest gives a map to the ruined gate. It stands in unexplored land
-  500 to 2,500 blocks from spawn: a platform with a broken ring of Waygate Frame and an empty socket beside it.
-- **Powering the gate.** A **Waygate Core** (Mekanism parts) goes in the socket. It holds 5,000,000 FE, so the reactor
-  fills it fast.
+  500 to 2,500 blocks from spawn: a platform with a broken ring of Waygate Frame and, beside it, an empty socket: a
+  pedestal with violet sparks rising from it.
+- **Powering the gate.** A **Waygate Core** (Mekanism parts), a violet crystal in a cradle, goes on the socket. It
+  holds 5,000,000 FE, so the reactor fills it fast.
 - **Opening the ring.** Once the core is full, the gate repairs the ring and opens it. It burns 50,000 FE a tick while
   open, and closes when the core runs dry.
 - **The other side.** Halcyon's gate is always open, and leads back to the home gate, open or not (or to world spawn,

@@ -170,7 +170,7 @@ lang.update({
 # The Waygate (halcyon/ and block/Waygate* in the mod)
 lang.update({
     f"block.{NS}.waygate_core": "Waygate Core",
-    f"block.{NS}.waygate_core.lore.1": "Set it on the socket beside the ruined Waygate.",
+    f"block.{NS}.waygate_core.lore.1": "Set it on the socket, the pedestal beside the ruined Waygate's ring.",
     f"block.{NS}.waygate_core.lore.2": "Fill it with 5,000,000 FE and the ring opens onto Halcyon.",
     f"block.{NS}.waygate_frame": "Waygate Ring",
     f"block.{NS}.waygate_socket": "Waygate Socket",
@@ -179,7 +179,8 @@ lang.update({
     f"item.{NS}.waygate_map.hint": "The Meridian crossed into this world here.",
     f"message.{NS}.waygate_charging": "Waygate Core: %1$s / %2$s FE. The ring opens when it's full, then draws %3$s FE a tick.",
     f"message.{NS}.waygate_open": "Waygate Core: open, %1$s / %2$s FE, drawing %3$s FE a tick.",
-    f"message.{NS}.waygate_no_socket": "A Waygate Core works only on the socket beside a Waygate's ring.",
+    f"message.{NS}.waygate_no_socket": "A Waygate Core works only on a Waygate's socket: the pedestal beside its ring, with violet sparks rising from it.",
+    f"message.{NS}.waygate_repaired": "The ring pulls itself back together. Fill the core with %s FE to open it.",
     f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
     f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })
@@ -593,14 +594,47 @@ flat_item("star_door")
 write(f"assets/{NS}/blockstates/reactor_core.json", {"variants": {"": {"model": f"{NS}:block/reactor_core"}}})
 write(f"assets/{NS}/models/block/reactor_core.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reactor_core"}})
 item_def("reactor_core", f"{NS}:block/reactor_core")
-# The Waygate: the ring, the socket its core sits on (turned to face through the ring), and the light in the ring, a
-# thin pane like a Nether portal's (translucent because its texture is), turned for the Z axis.
-for b in ["waygate_frame", "waygate_core"]:
-    write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
-    write(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{b}"}})
-    item_def(b, f"{NS}:block/{b}")
-write(f"assets/{NS}/models/block/waygate_socket.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
-      "top": f"{NS}:block/waygate_socket_top", "side": f"{NS}:block/waygate_socket_side", "bottom": f"{NS}:block/meridian_bricks"}})
+# The Waygate: the ring, the socket its core sits on (a pedestal, turned to face through the ring), the core (a violet
+# crystal in a cradle, which sits on the socket's seat), and the light in the ring, a thin pane like a Nether portal's
+# (translucent because its texture is), turned for the Z axis. The block shapes in WaygateSocketBlock and
+# WaygateCoreBlock follow these models.
+def box(lo, hi, textures, uvs=None, **extra):
+    """An element from lo to hi; textures maps each face to a texture, and a face's uv defaults to the box's own extent."""
+    (x1, y1, z1), (x2, y2, z2) = lo, hi
+    own = {"down": [x1, z1, x2, z2], "up": [x1, z1, x2, z2], "north": [16 - x2, 16 - y2, 16 - x1, 16 - y1],
+           "south": [x1, 16 - y2, x2, 16 - y1], "west": [z1, 16 - y2, z2, 16 - y1], "east": [16 - z2, 16 - y2, 16 - z1, 16 - y1]}
+    faces = {d: {"uv": (uvs or {}).get(d, own[d]), "texture": t, **({"cullface": "down"} if d == "down" and y1 == 0 else {})}
+             for d, t in textures.items()}
+    return {"from": list(lo), "to": list(hi), "faces": faces, **extra}
+ALL6 = ("down", "up", "north", "south", "west", "east")
+SIDES4 = ("north", "south", "west", "east")
+write(f"assets/{NS}/blockstates/waygate_frame.json", {"variants": {"": {"model": f"{NS}:block/waygate_frame"}}})
+write(f"assets/{NS}/models/block/waygate_frame.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/waygate_frame"}})
+item_def("waygate_frame", f"{NS}:block/waygate_frame")
+write(f"assets/{NS}/models/block/waygate_socket.json", {"parent": "minecraft:block/block", "textures": {
+      "particle": f"{NS}:block/waygate_socket_side", "top": f"{NS}:block/waygate_socket_top",
+      "side": f"{NS}:block/waygate_socket_side", "bricks": f"{NS}:block/meridian_bricks"}, "elements": [
+    # A plinth, a column whose violet seam runs round its top, and a wide seat with the core's recess in it.
+    box((1, 0, 1), (15, 3, 15), {"down": "#bricks", "up": "#bricks", **{d: "#side" for d in SIDES4}},
+        {d: [1, 13, 15, 16] for d in SIDES4}),
+    box((4, 3, 4), (12, 12, 12), {d: "#side" for d in SIDES4}, {d: [4, 3, 12, 12] for d in SIDES4}),
+    box((2, 12, 2), (14, 16, 14), {"down": "#side", "up": "#top", **{d: "#side" for d in SIDES4}},
+        {"up": [2, 2, 14, 14], "down": [2, 2, 14, 14], **{d: [2, 0, 14, 4] for d in SIDES4}})]})
+write(f"assets/{NS}/blockstates/waygate_core.json", {"variants": {"": {"model": f"{NS}:block/waygate_core"}}})
+crystal_spin = {"origin": [8, 6, 8], "axis": "y", "angle": 45}
+write(f"assets/{NS}/models/block/waygate_core.json", {"parent": "minecraft:block/block", "textures": {
+      "particle": f"{NS}:block/waygate_core", "frame": f"{NS}:block/waygate_frame", "crystal": f"{NS}:block/waygate_core_crystal"},
+      "elements": [
+    # The cradle, its violet seam round the rim, and four prongs holding the crystal; the crystal and its tip glow.
+    box((3, 0, 3), (13, 2, 13), {d: "#frame" for d in ALL6}, {d: [3, 7, 13, 9] for d in SIDES4}),
+    *[box((x, 2, z), (x + 2, 8, z + 2), {d: "#frame" for d in ("up", *SIDES4)}) for x in (3, 11) for z in (3, 11)],
+    box((5.5, 2, 5.5), (10.5, 11, 10.5), {d: "#crystal" for d in ("up", *SIDES4)},
+        {"up": [5.5, 5.5, 10.5, 10.5], **{d: [5.5, 4, 10.5, 13] for d in SIDES4}},
+        rotation=crystal_spin, light_emission=12, shade=False),
+    box((6.5, 11, 6.5), (9.5, 13, 9.5), {d: "#crystal" for d in ("up", *SIDES4)},
+        {"up": [6.5, 6.5, 9.5, 9.5], **{d: [6.5, 1, 9.5, 3] for d in SIDES4}},
+        rotation=crystal_spin, light_emission=12, shade=False)]})
+item_def("waygate_core", f"{NS}:block/waygate_core")
 write(f"assets/{NS}/blockstates/waygate_socket.json", {"variants": {f"facing={d}": {"model": f"{NS}:block/waygate_socket", **({"y": r} if r else {})}
                                                                      for d, r in [("north", 0), ("east", 90), ("south", 180), ("west", 270)]}})
 item_def("waygate_socket", f"{NS}:block/waygate_socket")
