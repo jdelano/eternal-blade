@@ -353,7 +353,7 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 | Supremium | Halcyon | Mystical Agriculture's recipe | 32 / 16 | 4.4 |
 | Dragonsteel (one element) | Beyond the Sky | The supremium piece and dragonsteel | 36 / 20 | 4.4 |
 | MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
-| Eternal Armor | The finale | The MekaSuit piece and Eternium | Blocks everything outside the Fold | 0 |
+| Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set blocks everything outside the Fold | 0 (4.4 in the Fold) |
 
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
@@ -519,9 +519,12 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   wearing all four pieces can't be hurt outside the Fold (`eternalblade:fold`), the way a player in creative mode
   can't: no damage at all, from falls, fire, lava, drowning, starving, poison and wither included, and no knockback
   from blows (an explosion still pushes). Only
-  what gets through creative mode gets through: falling out of the world, and `/kill`. With any piece off, it's just
-  armor. Each piece carries dragonsteel's numbers (5, 15, 11 and 5 armor; 5 toughness each), which is all the set has
-  in the Fold until the shield is built. Until the Uplink exists, the set needs no charge. Only players get this: a mob
+  what gets through creative mode gets through: falling out of the world, and `/kill`. With any piece off, or in the
+  Fold, damage is worked out as for any armor: the set has 40 armor and 24 toughness (6, 16, 12 and 6 armor and 6
+  toughness a piece), each piece a point of each above its dragonsteel counterpart (5, 15, 11 and 5; 5), so it's never
+  a step back. Against hits the size of the chapters' it cuts no more than dragonsteel (both reach the 80% most armor
+  can); against far bigger ones it holds up better (a 200-damage hit: 60% cut, to dragonsteel's 30%), which matters
+  when setting Entropy's damage. That's all the set has in the Fold until the shield is built. Until the Uplink exists, the set needs no charge. Only players get this: a mob
   that picks up the pieces wears them as armor.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo

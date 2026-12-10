@@ -32,16 +32,17 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * way a player in creative mode can't, in every dimension but the Fold. Only what gets through creative mode gets
  * through: falling out of the world, and {@code /kill}.
  *
- * <p>In the Fold the set protects as dragonsteel does, with dragonsteel's armor and toughness ({@link ArmorStats}),
- * which each piece also gives anywhere on its own. The shield that takes Entropy's hits first waits on the Uplink.
+ * <p>With a piece off, or in the Fold, damage is worked out as for any armor, from the pieces' armor and toughness:
+ * each piece a point of each above its dragonsteel counterpart ({@link ArmorStats}), so it's never a step back. The
+ * shield that takes Entropy's hits first waits on the Uplink.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID)
 public final class EternalArmor {
     /** The Fold, not built yet: the ID config/storms-server.toml already assumes for it. */
     public static final ResourceKey<Level> FOLD = ResourceKey.create(Registries.DIMENSION, EternalBlade.id("fold"));
-    /** Dragonsteel's full-set armor and toughness. */
-    private static final int ARMOR = 36;
-    private static final double TOUGHNESS = 20;
+    /** The full set's armor and toughness: 6, 16, 12 and 6 armor and 6 toughness a piece, to dragonsteel's 5, 15, 11, 5 and 5. */
+    private static final int ARMOR = 40;
+    private static final double TOUGHNESS = 24;
 
     private EternalArmor() {}
 
