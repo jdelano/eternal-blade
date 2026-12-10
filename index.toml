@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/constructionstick-startup.toml"
+hash = "1c9c29ee6a39a9634e10a7996d8c60bcbb371178cc8037aa711aaa394e5937d4"
+
+[[files]]
 file = "config/explorerscompass-common.toml"
 hash = "819ed2fea0bd870da3f440a6f644eab771f2ff09f333e2c522ff477d2d765cb1"
 
@@ -183,6 +187,10 @@ hash = "e79b5c16f7736a5def605c9baa05932944f69725a2ec689556e7fdd99eca4fb8"
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
 hash = "1eae2e61af7666111c96362ef0ee2209faf7e4e03e9847c251ab0542e51135fe"
+
+[[files]]
+file = "kubegroovy/data/constructionstick/tags/block/non_placable.json"
+hash = "f77b3246802d566888bc393d5648a65ae0cd720b6764d20cdd1c80b3d844dd3a"
 
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_boots.json"
