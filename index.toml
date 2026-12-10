@@ -50,7 +50,7 @@ hash = "e88aecdeb9d1098e0c7f321561e7be8db93044a741a3b57d27d884f26e81974e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
-hash = "5aee51a2a0c9e9bcf40df5747b365b2a1940492320e503b550edc5fba4d36be9"
+hash = "7d4cabfd1dc7c9f6895480a3db3b4b97f5e5b52b4db043045c0c158d9688f90e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
@@ -106,7 +106,7 @@ hash = "bc4458da3ae2f78aebafbc1db9a7974ed2aea9c7c45ab637b45ceca9330bd07c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"
-hash = "bc58f0fce8347c4d08116039f7d14b3d6bd00fbb793a995d175169fb47690758"
+hash = "88416e59e50eaf9c3be461a55faf956f2664e9da61164713d4d6f804c7b3cc5e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
@@ -191,6 +191,10 @@ hash = "1a4ae100d908d90465941c70493a1947faa100758216fc36d7a4464b50fc1d43"
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/mekasuit_pants.json"
 hash = "f095701f2ce57e48924a168bf95b8f4c3df31780361e5e2ef81531fb20644814"
+
+[[files]]
+file = "kubegroovy/data/mffs/recipe/reinforcement_module.json"
+hash = "f9d08957354b60804367858597294aa38e6b44fd9abd3537b1e36d73c5e7be70"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
@@ -317,6 +321,11 @@ metafile = true
 [[files]]
 file = "mods/baubley-heart-canisters.pw.toml"
 hash = "0af34067af5cf87bbb3747e8fda676be0866a844e1283a1b30881cb8d5d38636"
+metafile = true
+
+[[files]]
+file = "mods/bbl-core.pw.toml"
+hash = "09be31556c288d9ebd755e846eea44d04342e64197c54834e4486907b043b2c8"
 metafile = true
 
 [[files]]

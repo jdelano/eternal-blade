@@ -877,7 +877,7 @@ ch.append(c)
 # lane is the middle row: lead, the suit, the dungeon and the Schematic. Below it, uranium to yellowcake, then refined
 # obsidian into Ultimate circuits, the compressor and the dissolution chamber, which with the acid and fluorite make
 # hydrofluoric acid; the centrifuge turns it all into fissile fuel. The reactor, turbine and waste reprocessing run up
-# the right side, and the Wither sits apart at the bottom left.
+# the right side. Along the bottom, MFFS builds up to a Wither-proof force field, the cage for the Wither.
 P = {
     "lead": (1.75, 0),
     "geiger": (3.5, 0),
@@ -899,7 +899,7 @@ P = {
     "ultimate": (5.25, 3.75),
     "compressor": (3.5, 5.25),
     "ro_ingots": (5.25, 5.25),
-    "dissolution": (7, 5.25),
+    "dissolution": (7.5, 5.25),
     "fluorite": (12.25, -1.5),
     "hf": (12.25, 5.25),
     "uranium": (1.75, 1.5),
@@ -914,14 +914,14 @@ P = {
     "bronze": (17.5, -3.5),
     "activator": (19.25, -1.75),
     "waste": (19.25, 0),
-    "cage": (0, 5.5),
-    "wither": (1.75, 7),
-    "wither_model": (3.5, 7),
-    "focus_matrix": (0, 8.75),
-    "deriver": (1.75, 8.75),
-    "capacitor": (3.5, 8.75),
-    "projector": (5.25, 8.75),
-    "reinforced_field": (7, 8.75),
+    "focus_matrix": (0.75, 7),
+    "deriver": (2.5, 7),
+    "capacitor": (4.25, 7),
+    "projector": (6, 7),
+    "reinforced_field": (7.75, 7),
+    "cage": (9.5, 7),
+    "wither": (11.25, 7),
+    "wither_model": (13, 7),
     "relic": (13.5, -6.75),
     "vault": (16.5, -6.75),
 }
@@ -1067,24 +1067,12 @@ c.q("waste", *P["waste"], "Waste Reprocessing", [
     "The next chapters need both pellets, and polonium is one of the Codex's squares."],
     [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["barrel", "activator"], rewards=[levels(5)])
 
-# The Wither
-c.q("cage", *P["cage"], "A Cage for the Wither", [
-    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops).",
-    "",
-    "For the Withers after the first, a force field can be the cage (below)."],
-    [check("My arena is ready")], deps=["journal"], rewards=[levels(2)], icon="mysticalagriculture:witherproof_block")
-c.q("wither", *P["wither"], "The Wither", [
-    "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
-    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C3 + "skulls"], rewards=[levels(10)])
-c.q("wither_model", *P["wither_model"], "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
-    [item("minecraft:nether_star", 4)], deps=["wither", C3 + "totems"], optional=True, rewards=[levels(5)])
-
-# MFFS, below the cage: force fields, ending in a Wither-proof one (its module takes two Nether Stars)
+# MFFS builds up to a Wither-proof force field, the cage for the Wither
 c.q("focus_matrix", *P["focus_matrix"], "Focus Matrix", [
     "MFFS (Modular Force Field System) projects force fields: walls, domes and cages you shape with modules. Every part of it starts from a Focus Matrix.",
     "",
     "Four redstone, four steel ingots and a diamond make nine."],
-    [item("mffs:focus_matrix", 9)], deps=["cage", C1 + "steel"], rewards=[levels(1)])
+    [item("mffs:focus_matrix", 9)], deps=["journal", C1 + "steel"], rewards=[levels(1)])
 c.q("deriver", *P["deriver"], "Coercion Deriver", [
     "Force fields run on Fortron, and a Coercion Deriver makes it from FE. Five steel, a Focus Matrix and an MFFS Battery (copper, iron, redstone and coal)."],
     [item("mffs:coercion_deriver")], deps=["focus_matrix"], rewards=[levels(2)])
@@ -1095,8 +1083,22 @@ c.q("projector", *P["projector"], "Force Field Projector", [
     "A diamond, three Focus Matrices, two steel and a battery. A mode sets the field's shape (Cube takes nine Focus Matrices, Sphere five), Scale Modules set its size, and a Dome Module drops the bottom half."],
     [item("mffs:projector")], deps=["capacitor"], rewards=[levels(2)])
 c.q("reinforced_field", *P["reinforced_field"], "Wither-Proof Field", [
-    "Four iron bars, two obsidian, a Focus Matrix and two Nether Stars make a Reinforcement Module. In a projector it makes the field immune to the Wither: a cage for every Wither after the first."],
-    [item("mffs:reinforcement_module")], deps=["projector"], optional=True, rewards=[levels(3)])
+    "Four iron bars, two obsidian, a Focus Matrix and two Ultimate Control Circuits make a Reinforcement Module. In a projector it makes the field immune to the Wither."],
+    [item("mffs:reinforcement_module")], deps=["projector", "ultimate"], rewards=[levels(3)])
+
+# The Wither
+c.q("cage", *P["cage"], "A Cage for the Wither", [
+    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon the Wither by hand, inside a cage: it breaks almost anything it touches.",
+    "",
+    "Put the Reinforcement Module in your projector with a Cube or Sphere mode and enough Scale Modules to close the field around your arena. Keep the Deriver powered for the whole fight: a field without Fortron drops.",
+    "",
+    "Mystical Agriculture's witherproof blocks hold the Wither too (they take wither skeleton essence, from that mod's crops)."],
+    [check("My arena is ready")], deps=["reinforced_field"], rewards=[levels(2)], icon="mffs:reinforcement_module")
+c.q("wither", *P["wither"], "The Wither", [
+    "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
+    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C3 + "skulls"], rewards=[levels(10)])
+c.q("wither_model", *P["wither_model"], "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
+    [item("minecraft:nether_star", 4)], deps=["wither", C3 + "totems"], optional=True, rewards=[levels(5)])
 
 relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     "The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.",
@@ -1543,7 +1545,7 @@ REWARDS = {
         "cage": (3, ("mysticalagriculture:witherproof_glass", 8)), "wither": (15, "minecraft:beacon"),
         "wither_model": (5, ("minecraft:iron_block", 9)), "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
         "focus_matrix": (2, ("mekanism:ingot_steel", 8)), "deriver": (2, ("minecraft:redstone", 16)),
-        "capacitor": (2, ("mffs:focus_matrix", 4)), "projector": (3, ("mffs:scale_module", 4)), "reinforced_field": (5, ("minecraft:obsidian", 8)),
+        "capacitor": (2, ("mffs:focus_matrix", 4)), "projector": (3, ("mffs:scale_module", 4)), "reinforced_field": (5, ("mffs:scale_module", 4)),
     },
     "chapter_6_halcyon": {
         "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),

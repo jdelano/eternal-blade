@@ -1,7 +1,7 @@
 {
 	"quest.01EE08FCFB54D38E.quest_desc": ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
 	"quest.01EE08FCFB54D38E.title": "Bio Fuel",
-	"quest.04B187000202E6BC.quest_desc": ["Four iron bars, two obsidian, a Focus Matrix and two Nether Stars make a Reinforcement Module. In a projector it makes the field immune to the Wither: a cage for every Wither after the first."],
+	"quest.04B187000202E6BC.quest_desc": ["Four iron bars, two obsidian, a Focus Matrix and two Ultimate Control Circuits make a Reinforcement Module. In a projector it makes the field immune to the Wither."],
 	"quest.04B187000202E6BC.title": "Wither-Proof Field",
 	"quest.0730347C512FF506.quest_desc": ["Fluorite ore lies below Y 23, most of it in the deepslate and much of it buried, out of sight from any cave. Enrich it into gems."],
 	"quest.0730347C512FF506.title": "Fluorite",
@@ -11,7 +11,7 @@
 	"quest.0B90E1A1371C07D4.title": "Dynamic Tank",
 	"quest.1212F9948A6FC8F2.quest_desc": ["Crush obsidian into dust, then infuse the dust with 10 diamond for Refined Obsidian Dust. In the infuser each dust is worth 10 refined obsidian, or 80 once enriched."],
 	"quest.1212F9948A6FC8F2.title": "Refined Obsidian",
-	"quest.16B62C7125A47866.quest_desc": ["Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops).", "", "For the Withers after the first, a force field can be the cage (below)."],
+	"quest.16B62C7125A47866.quest_desc": ["Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon the Wither by hand, inside a cage: it breaks almost anything it touches.", "", "Put the Reinforcement Module in your projector with a Cube or Sphere mode and enough Scale Modules to close the field around your arena. Keep the Deriver powered for the whole fight: a field without Fortron drops.", "", "Mystical Agriculture's witherproof blocks hold the Wither too (they take wither skeleton essence, from that mod's crops)."],
 	"quest.16B62C7125A47866.title": "A Cage for the Wither",
 	"quest.19D5732686F21008.quest_desc": ["The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.", "", "Radiation, poison and wither can't hurt you.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
 	"quest.19D5732686F21008.title": "Leadheart Filter",

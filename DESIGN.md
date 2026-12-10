@@ -124,8 +124,9 @@ tick" value; lowering the heat per mB of fuel would cut the water needed, but it
 there's no Wither Builder. Players summon the Wither by hand, and can wall it in first with blocks it can't break:
 
 - **Mystical Agriculture:** Witherproof Block, Witherproof Bricks and Witherproof Glass.
-- **MFFS:** force fields, once a projector has a Reinforcement Module. That module takes two Nether Stars, so a
-  force field can only cage the Withers after the first. Half-Life's quests build up to it.
+- **MFFS:** a force field with a Reinforcement Module is the cage for the first Wither, and Half-Life's quests build
+  up to it. The pack's module recipe takes two Ultimate Control Circuits instead of MFFS's two Nether Stars: after the
+  first kill, Hostile Neural Networks' Wither model makes the stars, so a cage that cost stars would never be needed.
 
 After the first kill, Hostile Neural Networks' Wither data model makes Nether Stars without more fights. The same mod
 has Evoker, Guardian, Blaze, Shulker and Warden models, which cover several Eternium Blend components.
