@@ -24,7 +24,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 
 | Mod | Reason |
 |---|---|
-| Ars Magica: Legacy, EvilCraft, Forbidden and Arcanus, ForceCraft, Just Another Witchery Remake, Mahou Tsukai, Neo Vitae, Occultism, Pylons, Reliquary Reincarnations, Roots Classic, Thaumaturge, Theurgy, Applied Thaumaturge, Auroral | Magic, or magic-flavored |
+| Ars Magica: Legacy, EvilCraft, Forbidden and Arcanus, ForceCraft, Just Another Witchery Remake, Mahou Tsukai, Neo Vitae, Occultism, Reliquary Reincarnations, Roots Classic, Thaumaturge, Theurgy, Applied Thaumaturge, Auroral | Magic, or magic-flavored |
 | Potions Master | Potions and alchemy |
 | Apotheosis, Apothic Enchanting, Apothic Spawners | Affix loot and very high enchantments make gear too strong; players should rely on the intended weapons and armor |
 | Apothic Attributes, Gateways to Eternity | Removed by choice. Gateways needed Apothic Attributes, and Apothic Attributes' Potion of Flying gave creative flight |
@@ -41,12 +41,14 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
 | Kotlin for Forge, Valhelsia Core, Deimos, Atlas API, Forge Config API Port, wd's Tooltips Library | Libraries nothing in the pack uses: they served ATM 11 mods that were left out |
 | Starcatcher | Removed by choice. Its fishing minigame isn't part of the story, and it gave every player a guidebook and rod on first join |
-| All the Ores | Removed by choice. Nothing in the pack needs it: Mekanism, Ice and Fire, Energized Power and Croptopia add the shared ores (tin, lead, osmium, uranium, silver, sapphire, fluorite, salt). Aluminum, platinum, iridium, nickel, zinc, cinnabar, ruby and peridot have no ore now; only optional recipes used them (Mystical Agriculture seeds, Productive Bees, Productive Metalworks casts, GeOre geodes), and those switch themselves off |
+| All the Ores | Removed by choice. Nothing in the pack needs it: Mekanism, Ice and Fire and Croptopia add the shared ores (tin, lead, osmium, uranium, silver, sapphire, fluorite, salt). Aluminum, platinum, iridium, nickel, zinc, cinnabar, ruby and peridot have no ore now; only optional recipes used them (Mystical Agriculture seeds, GeOre geodes), and those switch themselves off |
 | Railcraft Reborn | Removed by choice: no chapter uses trains. Its guide book recipe also had no result, which stopped JEI from starting and crashed the first screen opened in a world |
 | The Aether II | A whole dimension the story doesn't use, now that Halcyon has taken its chapter |
 | Aquaculture 2 | Removed by choice: nothing in the story uses it, and its Neptunium armor is a long fishing grind |
 | Silent Gear, Silent Gear Metalworks, Silent's Gems (and Silent Lib) | Removed by choice: the pack's armor follows its own tiers, from copper to the MekaSuit, and Silent Gear filled every new player's inventory with blueprints |
 | Advanced AE | Removed by choice: its Quantum Armor is another top-tier armor outside the story's progression |
+| Productive Bees, Productive Trees, Productive Farming, Productive Metalworks | Removed by choice: bees and trees make almost every resource, which competes with Mystical Agriculture, the backbone of the middle chapters |
+| Energized Power | Removed by choice: a third power and machine mod next to Mekanism and Powah |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
@@ -62,7 +64,7 @@ it during the chapters, and weather control is a Storms reward.
 | What | File |
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
-| Energized Power's Weather Controller, and its two advancements | `kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json`, `kubegroovy/data/energizedpower/advancement/**/weather_controller.json` |
+| Every pylon but the Harvester Pylon (Expulsion, Infusion, Interdiction, Protection), and the filters they take | `kubegroovy/data/pylons/recipe/*.json`. They're also hidden from JEI by `kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json`. The Infusion Pylon gives permanent potion effects, which would undercut the armor progression |
 
 Checked in game: `/recipe give` reports each of these recipes as unknown.
 
@@ -71,7 +73,6 @@ Checked in game: `/recipe give` reports each of these recipes as unknown.
 | Mod | File | Setting |
 |---|---|---|
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
-| Energized Power | `config/energizedpower/common.conf` | `block.teleporter.dimension_blacklist = [eternalblade:fold]` keeps its Teleporter out of the Fold, as a backup to the companion mod's seal. The mod fills in its other settings, with their defaults, on the first launch |
 | FancyMenu | `config/fancymenu/options.txt`, `customizablemenus.txt`, `customization/eternal_blade_title_screen.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. The title screen layout puts the pack's art (the loading screen's image) behind the menu and hides the Minecraft logo and splash text, so the art's own title shows. `customizablemenus.txt` turns customization on for the title screen, which a layout needs |
 | Ice and Fire | `config/iceandfire/iaf-client.json` | `customMainMenu = false` turns off Ice and Fire's book-style title screen, so the pack's own shows |
 | NeoForge loading screen | `config/fml/theme-default.json`, `theme-darkmode.json`, `eternal-blade-loading.png` | The pack's art as the background of the early loading screen, with the Mojang logo hidden so the Blade shows. The theme extends NeoForge's built-in one, so the progress bars and memory readout stay. The image must be a PNG |
@@ -159,7 +160,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Easy Villagers
 - EdivadLib
 - Enchantment Descriptions
-- Energized Power
 - Energy Meter
 - EpheroLib
 - Epitaphs
@@ -276,10 +276,7 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Potentials
 - Powah! (Rearchitected)
 - Prickle
-- Productive Bees
-- Productive Farming
-- Productive Metalworks
-- Productive Trees
+- Pylons
 - Ranged Pumps
 - Regions Unexplored
 - Scalable Cat's Force

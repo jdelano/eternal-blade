@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/energizedpower/common.conf"
-hash = "29cc0d26cb5a161b1f6c11b26b0209d3da329a6b547ab3fa8bfa51c731ce583a"
-
-[[files]]
 file = "config/explorerscompass-common.toml"
 hash = "819ed2fea0bd870da3f440a6f644eab771f2ff09f333e2c522ff477d2d765cb1"
 
@@ -169,19 +165,59 @@ file = "config/storms-server.toml"
 hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
-file = "kubegroovy/data/energizedpower/advancement/main/advanced/weather_controller.json"
-hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
-
-[[files]]
-file = "kubegroovy/data/energizedpower/advancement/recipes/crafting/weather_controller.json"
-hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
-
-[[files]]
-file = "kubegroovy/data/energizedpower/recipe/crafting/weather_controller.json"
-hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
+hash = "5d931edaca6bb0af52a901f4a0c5aa88a912b770d4770384b70f6ac772ea5e07"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/block_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/clear_mob_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/clear_player_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/clear_potion_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/expulsion_pylon.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/infusion_pylon.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/interdiction_pylon.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/lifeless_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/mob_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/player_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/potion_filter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/pylons/recipe/protection_pylon.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
@@ -462,11 +498,6 @@ metafile = true
 [[files]]
 file = "mods/enchantment-descriptions.pw.toml"
 hash = "1ded148f2c51dd088abd30470c9bb39a8f9a55f72e7cabdea53703346ede816c"
-metafile = true
-
-[[files]]
-file = "mods/energized-power.pw.toml"
-hash = "19200b58b8a88e37e8e8dddd3ac2caee1c795ceb70987173c1f8c4815fdd5a9a"
 metafile = true
 
 [[files]]
@@ -1050,23 +1081,8 @@ hash = "d183c8bb1fbad27908d4a11c4d6f9e7d41524e9c0d3ea2e14824d07a3f93a40d"
 metafile = true
 
 [[files]]
-file = "mods/productive-metalworks.pw.toml"
-hash = "689f4e66e347d259a669f8fb99a1d51e337b6bfda96ab7e0d32774636e691209"
-metafile = true
-
-[[files]]
-file = "mods/productivebees.pw.toml"
-hash = "822da314c2844bf5772e8d542db7add182523b599211bbb337133e3f4b3b8347"
-metafile = true
-
-[[files]]
-file = "mods/productivefarming.pw.toml"
-hash = "d5ba6ad2166fec5f6320bc14d61daa77c75be3307bd33f1ae1819ffa1824d450"
-metafile = true
-
-[[files]]
-file = "mods/productivetrees.pw.toml"
-hash = "7831665086b63057707e83fe96c306765254754a1547829f13c5760221cef034"
+file = "mods/pylons.pw.toml"
+hash = "74adf1419cca2025a5e7f7dec3da18a420ad62cd3159984d4358e4df908ed7ec"
 metafile = true
 
 [[files]]

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "pylons:expulsion_pylon",
+    "pylons:infusion_pylon",
+    "pylons:interdiction_pylon",
+    "pylons:protection_pylon",
+    "pylons:block_filter",
+    "pylons:lifeless_filter",
+    "pylons:mob_filter",
+    "pylons:player_filter",
+    "pylons:potion_filter"
+  ]
+}

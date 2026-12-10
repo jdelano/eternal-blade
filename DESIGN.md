@@ -351,9 +351,8 @@ there's still a reason to have built it. This is a draft list:
 | Creative Energy Cell | AE2 | Powers an ME network with no FE | Yes |
 | Infinite Power Card | MFFS | Unlimited power for a force field's capacitor | Yes |
 | Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
-| Creative Energy Cube, Energy Cell (Creative), Creative Battery Box, Creative Battery, Creative Energy Battery | Mekanism, Powah, Energized Power, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
-| Creative Fluid Tank | Energized Power | Unlimited amount of one fluid | No: Mekanism's already does this |
-| Creative Bin, Creative Item Silo, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, Energized Power, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
+| Creative Energy Cube, Energy Cell (Creative), Creative Energy Battery | Mekanism, Powah, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
+| Creative Bin, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
 | Creative Space Suit Helmet | Stellaris | Space survival | No: the Eternal Armor already does this |
 
 ## The finale: the Fold
@@ -462,10 +461,6 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
-- **Energized Power's Teleporter** can't reach, leave or work inside the Fold: `config/energizedpower/common.conf` puts
-  `eternalblade:fold` (the assumed ID of the Fold's dimension) in its `dimension_blacklist`, as a backup to the
-  companion mod's seal. Its Weather Controller is turned off, so the Storms Weather Controller is the only way to
-  control the weather.
 - **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Epitaphs' soul bottle teleports
   to your grave. The seal should block that; test it.
 
