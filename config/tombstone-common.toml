@@ -1,0 +1,10 @@
+# Only the settings the pack changes. NeoForge fills in every other setting with Corail Tombstone's default.
+
+#For settings related to magic items
+[magic_item]
+	#Allows lost tablets to find locations outside the current world [false/true|default:true]
+	#The pack: false, so a Lost Tablet can't take a player to a dimension they haven't reached yet (Halcyon, the Moon, the Fold).
+	lost_tablet_search_outside_world = false
+	#The structures that can't be discovered by lost tablets
+	#The pack: none of the companion mod's (the Meridian vaults, the Waygate, Halcyon's ruined towns). A name without a colon matches a whole namespace.
+	lost_tablet_denied_structures = ["eternalblade"]

@@ -1,0 +1,9 @@
+# Only the settings the pack changes. NeoForge reads a server config from config/ ahead of each world's own, and fills
+# in every other setting with Corail Tombstone's default.
+
+#Allows to disable some magic items
+[allowedMagicItems]
+	#Tablet of Cupidity [false/true|default:true]
+	#The pack: false. The tablet teleports its holder to a random loaded loot chest, Lootr's included, which could be one
+	#inside a Meridian vault, past a door that only opens for the chapter's Relic.
+	allow_tablet_of_cupidity = false

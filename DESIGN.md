@@ -291,6 +291,9 @@ the air then), and the suit pays for it instead of taking the damage.
   Breach, where Entropy drains worn gear, the Dynamo Heart keeps the air coming as well as the armor.
 - **The numbers to tune in play** are constants in the code: the tank (`TANK`), its refill (`REFILL`) and the cost of
   a breath on power (`ENERGY_PER_BREATH`).
+- **Dying off Earth:** the suit stays in the grave, and the player respawns at home with a Grave's Key (Corail
+  Tombstone). Crafted with an ender pearl, the key takes them back to the grave; sneaking on it puts the armor back
+  on (Tombstone's default), with about 40 seconds of air to spare at 20 health.
 - Beyond the Sky's Space Modules and Advanced Space Modules quests each ask for four.
 - **The Eternal Armor** breathes anywhere without a module (below).
 
@@ -484,7 +487,9 @@ into or out of the Fold: Mekanism teleporters, Waystones, FTB Essentials' `/home
 Otherwise players could build a teleporter inside on their first visit and never need the Gate again, or step out
 mid-fight and come back to a weakened Entropy. Teleporting within the Fold (ender pearls, chorus fruit) still works,
 and players who die respawn at home as usual. Each teleport mod needs a test, to confirm it goes through the event
-the companion mod cancels.
+the companion mod cancels. Corail Tombstone's don't: its Grave's Key and tablets move the player themselves and fire
+only `PlayerChangedDimensionEvent`, after the move, never the cancelable `EntityTravelToDimensionEvent`. So the seal
+also listens for that event and sends straight back anyone who reached or left the Fold any way but the Gate.
 
 During the fight the base's power plant has to feed the Gate and the Uplink at the same time, which makes the power
 build part of the finale.
@@ -501,7 +506,9 @@ arena.
 
 A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 
-- **Untouchable without the Blade:** every other damage source does nothing.
+- **Untouchable without the Blade:** every other damage source does nothing. Check the damage type, not the
+  attacker's held item: Corail Tombstone's Decrepitude enchantment takes a share of max health over time,
+  credited to the player who applied it, who may be holding the Blade by then.
 - **Unmaking damage:** its attacks ignore every armor but the Eternal Armor. The shield takes them first; once it's
   empty, the armor protects about as well as dragonsteel did, so a few hits in a row can kill.
 - **The nine weapons:** as its health drops it cycles through Flood, the Verdict, Inferno, Shockwave, Fallout,
@@ -572,8 +579,14 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
-- **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Epitaphs' soul bottle teleports
-  to your grave. The seal should block that; test it.
+- **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Corail Tombstone's Grave's Key,
+  once crafted with an ender pearl, teleports you to your grave. The seal sends a key user straight back (see
+  [the Fold](#the-finale-the-fold)), so the way back to a grave in the Fold is the Gate; test it.
+- **Corail Tombstone's teleports:** a Lost Tablet finds places only in the world it's used in, so it can't open
+  Halcyon, the Moon or the Fold early, and never the companion mod's structures (`config/tombstone-common.toml`). The
+  Tablet of Cupidity is off (`config/tombstone-server.toml`): it teleports to a random loaded loot chest, which could
+  be one inside a Meridian vault, past the Relic's door. The Grave's Key and the Tablets of Home, Recall and
+  Assistance stay: they go only where a player has been, like `/home`, `/back` and `/tpa`.
 
 ## How it's built
 

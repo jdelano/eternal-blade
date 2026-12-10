@@ -14,6 +14,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 1, 5 and 9 |
 | Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |
 | Complementary Shaders (Reimagined and Unbound) | Shader packs, in `shaderpacks/`. Euphoria Patches patches exactly this release (r5.10.1); without it, Euphoria shows a "shader not found" popup on every launch and copies a download link to the clipboard. Shaders stay off until a player picks one in Video Settings > Shader Packs. When Euphoria Patches updates, update these to the release it names |
+| Corail Tombstone | Graves in place of ATM 11's Epitaphs: a player who dies leaves their things in a grave, comes back as a ghost for two minutes (Ghostly Shape: mobs leave them alone and nothing hurts them, until they attack, open a chest or break a block) and gets a Grave's Key that points to the grave. Crafted with an ender pearl, the key teleports them to it, in any dimension. It's a grave mod with some magic flavor (scrolls, tablets, enchantments); the two items that could skip the story are set off or fenced in (see [Set in the pack's configs](#set-in-the-packs-configs)) |
 | Hide Experimental Warning (and its library, Collective) | Minecraft calls any world whose dimensions or biomes come from mods "experimental" and warns about it each time the world is created or opened. The warning is harmless here, and ATM 11's fix, Yeetus Experimentus, has no 26.1.2 release |
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
@@ -53,6 +54,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
+| Epitaphs | Replaced by Corail Tombstone, whose Grave's Key and ghostly respawn the pack prefers to Epitaphs' soul bottle |
 | Resource packs and other shader packs | Players can add their own |
 
 ## Turned off in the pack
@@ -93,6 +95,8 @@ upgrade and Mystical Agriculture's prudentium to supremium recipes are the mods'
 
 | Mod | File | Setting |
 |---|---|---|
+| Corail Tombstone | `config/tombstone-common.toml` | `lost_tablet_search_outside_world = false` and `lost_tablet_denied_structures = ["eternalblade"]`: a Lost Tablet finds places only in the world it's used in, so it can't open Halcyon, the Moon or the Fold early, and never finds the companion mod's structures. The file holds only these two settings; NeoForge fills in the rest with the defaults |
+| Corail Tombstone | `config/tombstone-server.toml` | `allow_tablet_of_cupidity = false`: the Tablet of Cupidity teleports its holder to a random loaded loot chest, Lootr's included, which could be one inside a Meridian vault, past the Relic's door. NeoForge reads a server config from `config/` ahead of each world's own. The file holds only this setting |
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 | FancyMenu | `config/fancymenu/options.txt`, `customizablemenus.txt`, `customization/eternal_blade_title_screen.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. The title screen layout puts the pack's art (the loading screen's image) behind the menu and hides the Minecraft logo and splash text, so the art's own title shows. `customizablemenus.txt` turns customization on for the title screen, which a layout needs |
 | Ice and Fire | `config/iceandfire/iaf-client.json` | `customMainMenu = false` turns off Ice and Fire's book-style title screen, so the pack's own shows |
@@ -159,6 +163,7 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Common Capabilities
 - Configured
 - Construction Sticks
+- Corail Tombstone
 - Controlling
 - Cooking for Blockheads
 - Crafting on a stick
@@ -184,7 +189,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Enchantment Descriptions
 - Energy Meter
 - EpheroLib
-- Epitaphs
 - Euphoria Patches
 - ExoConfig
 - Explorer's Compass

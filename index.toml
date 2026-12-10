@@ -173,6 +173,14 @@ file = "config/storms-server.toml"
 hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
+file = "config/tombstone-common.toml"
+hash = "76e3854e59f28506c084273d31a1ddc70dcc57c117563c30a4f81dd55c6260c5"
+
+[[files]]
+file = "config/tombstone-server.toml"
+hash = "e79b5c16f7736a5def605c9baa05932944f69725a2ec689556e7fdd99eca4fb8"
+
+[[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
 hash = "1eae2e61af7666111c96362ef0ee2209faf7e4e03e9847c251ab0542e51135fe"
 
@@ -644,6 +652,11 @@ hash = "141755b031b2e8eeccee7a1bcf297a019ca0a818380bdf477be33a1cc8f5644c"
 metafile = true
 
 [[files]]
+file = "mods/corail-tombstone.pw.toml"
+hash = "ab4ba79ffc000f0bb07cf7df6f51d549877bf4eee7d543b4e587e26d5a112c79"
+metafile = true
+
+[[files]]
 file = "mods/crafting-on-a-stick.pw.toml"
 hash = "96dfcdd8e003b44196c46a921cee127ef350cc5b805f1b1f6eb951902a0545f1"
 metafile = true
@@ -756,11 +769,6 @@ metafile = true
 [[files]]
 file = "mods/epherolib.pw.toml"
 hash = "f871491abaffbc9f1324377525c4cbf47d46ffdf65def452b2816a009ead74aa"
-metafile = true
-
-[[files]]
-file = "mods/epitaphs.pw.toml"
-hash = "5ad209c2d1eaaec73b2e49376f61771d8826e540667e2c784fd433cabbfc4ff7"
 metafile = true
 
 [[files]]
