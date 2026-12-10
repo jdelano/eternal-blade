@@ -56,7 +56,7 @@ CROWN = [  # the great helm, crowned: nine bronze points, one for each Relic, th
     ".kcCCcCVvCcCCck.",
     ".kdgGGsWGsGGgdk.",
     ".kCgGGgWGgGGgCk.",
-    ".kgkVVkkkkVVksk.",
+    ".kgkkkkkkkkkksk.",
     ".kgkVVkkkkVVksk.",
     ".kCgWGgkkgGWgCk.",
     ".kdgGGgkkgGGgdk.",
@@ -197,7 +197,7 @@ def worn():
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     paint(img, *HEAD["top"], ["sgGWWGgs", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "sgGWWGgs", "sgGWWGgs"])
     paint(img, *HEAD["bottom"], ["DDDDDDDD"] * 8)
-    paint(img, *HEAD["front"], ["cOCCCCOc", "sgGssGgs", "gGWssWGg", "gkVkkVks", "gkVkkVks", "sGWkkWGs", "sgGkkGgs", "dsskkssd"])
+    paint(img, *HEAD["front"], ["cOCCCCOc", "sgGssGgs", "gGWssWGg", "gkkkkkks", "gkVkkVks", "sGWkkWGs", "sgGkkGgs", "dsskkssd"])
     side = ["cCCCCCCc", "dsgggCGg", "dsggGOgG", "cCCCCOgg", "dssggCgs", "dssggOgs", "dsgggCss", "DddssCdd"]
     paint(img, *HEAD["right"], side)                 # the front is at its right edge
     paint(img, *HEAD["left"], side, mirror=True)     # and at this one's left
