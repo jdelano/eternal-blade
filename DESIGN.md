@@ -220,6 +220,62 @@ runs, players keep wearing their first set, so they don't lose creative flight o
 Only two ingredients come from exploring rather than a farm: the Heart of the Sea (one per buried treasure) and the
 Elytra (one per End ship). The second set needs one more of each.
 
+## Armor and health
+
+### The armor chain
+
+Each tier of armor is crafted from the tier before it: the previous piece goes in the recipe, usually in the hole
+where it sits on a player. So nothing in the chain is a step back, and nothing can be skipped by crafting.
+
+| Tier | Chapter | Made from |
+|---|---|---|
+| Copper | Prologue | Copper ingots (vanilla) |
+| Iron | Salt and Iron | The copper piece and iron |
+| Cloggrum | The Undergarden chapter (new, after Salt and Iron) | The iron piece and cloggrum |
+| Utherium | The Undergarden chapter | The cloggrum piece and utherium |
+| Diamond | The Shrouded Manor | The utherium piece and diamonds |
+| Netherite | Ember and Steam | The diamond piece at a smithing table (vanilla) |
+| Inferium | The Wyrm's Hoard | Mystical Agriculture's recipe with the netherite piece instead of the diamond one |
+| Prudentium, Tertium | Half-Life | Mystical Agriculture's recipes |
+| Imperium, Supremium | Halcyon | Mystical Agriculture's recipes |
+| Dragonsteel (one element) | Beyond the Sky | The supremium piece and dragonsteel |
+| MekaSuit | The Ninth Engine | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) |
+| Eternal Armor | The finale | The MekaSuit piece and Eternium |
+
+- **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
+  enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
+  the Eternal Forge's armor recipes. A player enchants once and keeps it.
+- **Stats:** the companion mod sets each tier's armor and toughness, so every tier is a clear step up. Mystical
+  Agriculture has no setting for it; dragonsteel's are in Ice and Fire's config. AttributeFix already lifts the
+  vanilla caps (30 armor, 20 toughness). The numbers are still to decide.
+- **Froststeel is out.** The Undergarden has no setting for it, so data overrides turn off its recipes and its ore.
+- **The antimatter quest gives three antimatter pellets,** so the pellet a player makes plus the gift build a whole
+  MekaSuit. The MekaSuit modules that take antimatter aren't part of the story.
+
+### Health
+
+Baubley Heart Canisters add hearts. Each canister is an optional quest in the chapter where its materials come
+together:
+
+| Canister | Needs | Chapter |
+|---|---|---|
+| Red | A canister (iron and a bone), a red heart (from pieces that hostile mobs drop), a Relic Apple (an apple, two diamonds, two emeralds) and a wither bone | Ember and Steam, where wither skeletons drop the bone |
+| Yellow | The red canister, a yellow heart (bosses drop it) and an enchanted golden apple | The Wyrm's Hoard: the Ender Dragon |
+| Green | The yellow canister, a green heart (dragons drop it), a nether star and a shulker shell | Half-Life, after the Wither |
+| Blue | The green canister, a blue heart (the Warden drops it), a block of netherite and an amethyst shard | The Deep Archive |
+| Soul | The blue canister and a totem of undying, at a smithing table | Any time after |
+
+### The mining dimension
+
+A world for mining and solar power, built by the companion mod (not copied from ATM's):
+
+- Superflat: solid from bedrock up to about Y 200, deepslate below Y 0 and stone above, with grass on top.
+- Ores where they generate in a normal overworld, including the mods' (Mekanism, Mystical Agriculture). No Nether or
+  End ores.
+- Always noon. A dimension can freeze its clock and keep its sky at full brightness; Powah's solar panels check that
+  brightness, so they make power around the clock.
+- A teleporter block takes players there and back.
+
 ## The endgame gear
 
 All power figures below are drafts, written against a reference plant of **15M FE/t** (18 billion FE a minute):
@@ -283,8 +339,8 @@ ingots instead of one.
 | Fold Gate (14 frame blocks, 2 ingots each) | 28 |
 | **Total** | **54**, just under an hour of the reference plant (about 8 minutes at 100M FE/t) |
 
-One option for the armor recipes: each Eternal piece takes the matching **MekaSuit** piece as an ingredient, which
-fits the armor inheriting every MekaSuit perk.
+Each Eternal piece also takes the matching **MekaSuit** piece, which fits the armor inheriting every MekaSuit perk,
+and keeps its enchantments.
 
 ### The Eternal Armor
 
@@ -295,6 +351,9 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   effects, night vision, auto-feeding, speed, jump boost and step assist, no fall damage, an item magnet and frost
   walking. The companion mod implements these itself, so the armor doesn't depend on any Mekanism port's internals.
 - **All nine Relic perks**, through the Crown.
+- **Complete protection, mostly:** a fully charged full set blocks all damage from every source, as a MekaSuit does,
+  everywhere but Halcyon and the Fold. There it is strong armor and no more: the shield takes hits first, and once
+  it's empty the player gets hurt, and hurt badly.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
   Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, so
@@ -574,12 +633,19 @@ be completed yet. All textures are placeholders.
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
    well built), then set the shield and Arc Blade costs to match.
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
-3. **MekaSuit pieces in the armor recipes:** yes or no.
-4. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
-5. **The Breach:** how long players hold it and how hard the constructs hit.
-6. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
-7. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
+3. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
+4. **The Breach:** how long players hold it and how hard the constructs hit.
+5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
+6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.
-8. **Ada's workshop world:** Stellaris on 26.1.2 has only the Moon and Earth orbit, with no colder world for chapter 8.
+7. **Ada's workshop world:** Stellaris on 26.1.2 has only the Moon and Earth orbit, with no colder world for chapter 8.
    Either the companion mod adds a frozen world of its own (reached by Stellaris rocket if Stellaris allows it), or
    the workshop moves to the far side of the Moon.
+8. **Armor numbers:** each tier's armor and toughness (see [The armor chain](#the-armor-chain)).
+9. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
+   out of trades and loot.
+
+## Remind John later
+
+- **Agritech: Evolved:** play with it and decide whether to keep it, maybe with its planters behind tiered recipes.
+- **Cobblegen Galore:** keep it only if recipes end up using compressed stone (for example 6x compressed stone).
