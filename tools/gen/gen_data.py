@@ -79,6 +79,7 @@ lang.update({
     f"block.{NS}.mining_teleporter.lore.2": "and the one you land on to come back.",
     f"message.{NS}.mining_missing": "The mining dimension isn't there: is the companion mod's data loaded?",
     f"dimension.{NS}.mining": "Mining Dimension",
+    f"dimension.{NS}.halcyon": "Halcyon",
 })
 # The vaults (vault/ in the mod): the bunker's two blocks, and the plaque in each vault.
 lang.update({
@@ -424,6 +425,10 @@ write("data/iceandfire/tags/worldgen/biome/ore_gen/sapphire.json", {"values": [f
 # Being an overworld biome brings Integrated Dynamics' Menril trees too: keep the surface clear for building.
 write(f"data/{NS}/neoforge/biome_modifier/mining_no_menril.json", {"neoforge:conditions": cond("integrateddynamics"),
       "type": "neoforge:remove_features", "biomes": f"{NS}:mining", "features": "integrateddynamics:tree_menril_general"})
+
+# --- Halcyon (chapter 7): its terrain, sky and dimension (tools/gen/halcyon.py)
+import halcyon
+halcyon.write_world(write, NS)
 
 # --- Codex: one hidden advancement per square, and the Patchouli book they unlock
 def adv(path, parent, item, criteria_item, hidden, title_key, desc_key, background=None):

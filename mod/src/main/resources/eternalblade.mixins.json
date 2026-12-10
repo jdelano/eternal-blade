@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "map.ExplorationMapFunctionMixin",
+    "world.ChunkGeneratorMixin",
     "world.LevelMixin"
   ],
   "client": [
