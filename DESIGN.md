@@ -593,7 +593,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
 
@@ -681,6 +681,10 @@ from the same list of mods.
   with Halcyon, and the Lumen Lens's with the survey camp; until the camp is built, the Deep Dark quest gives it.
 - **The Space Modules** for the MekaSuit, in two tiers (see [Breathing on the Moon](#breathing-on-the-moon)), loaded
   only when Mekanism is.
+- **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
+  rule the first time a world starts with it, older worlds included, and only that once, so
+  `/gamerule spawn_wandering_traders true` brings them back for good. Game rules the pack wants later go in the same
+  place, each set once per world.
 - **The armor chain's recipes** and Froststeel's removal, as data overrides (see MODS.md). The armor numbers in the
   table above aren't set yet: each tier still has its mod's own.
 - **Explorer maps are charted once carried** (`map/MapCharting`). Vanilla searches for a map's structure while the

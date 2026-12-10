@@ -73,6 +73,10 @@ it during the chapters.
 Checked in game: `/recipe give` reports the Flight augment's recipe as unknown. The pylon recipes still need the same
 check.
 
+**Wandering traders** are vanilla's, and a game rule, not a data file, turns them off: the companion mod sets
+`spawn_wandering_traders` (26.1's name for `doTraderSpawning`) to false the first time a world starts with it, and
+never again, so `/gamerule spawn_wandering_traders true` brings them back for good. Nothing in the story needs them.
+
 ## Changed recipes
 
 These replace a mod's recipe with one in `kubegroovy/data/` under the same name. Armor upgrades use Cucumber's
