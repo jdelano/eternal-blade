@@ -1819,6 +1819,218 @@
 			]
 		},
 		{
+			id: "72292E6EB35FCB52",
+			x: 0,
+			y: 8.75,
+			dependencies: ["16B62C7125A47866", "5153E6DBCC831C64"],
+			tasks: [
+				{
+					id: "1D022427C2FF35D8",
+					type: "item",
+					item: {
+						id: "mffs:focus_matrix",
+						count: 1
+					},
+					count: 9,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0011554CF88C1DFC",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_steel",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "22E6E296D7EF20F5",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "092DAFAFD5F7A2EE",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "571AF61CC52BE7B9",
+			x: 1.75,
+			y: 8.75,
+			dependencies: ["72292E6EB35FCB52"],
+			tasks: [
+				{
+					id: "5C48240033F596B1",
+					type: "item",
+					item: {
+						id: "mffs:coercion_deriver",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "692B55C02A2D50C9",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "6566D0C292124B18",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1EFE9D4585AABA48",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1AB16EC421E2132C",
+			x: 3.5,
+			y: 8.75,
+			dependencies: ["571AF61CC52BE7B9"],
+			tasks: [
+				{
+					id: "10669B759DDF8996",
+					type: "item",
+					item: {
+						id: "mffs:fortron_capacitor",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "229F84D1A0A231E7",
+					type: "item",
+					item: {
+						id: "mffs:focus_matrix",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "3AE4AC6F147AE050",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "34105C26A7ACB61E",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "3C803E42D278B98F",
+			x: 5.25,
+			y: 8.75,
+			dependencies: ["1AB16EC421E2132C"],
+			tasks: [
+				{
+					id: "50B30202380E5D02",
+					type: "item",
+					item: {
+						id: "mffs:projector",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3367D904D3FAC8A9",
+					type: "item",
+					item: {
+						id: "mffs:scale_module",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1A6E107872D8EC3C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "0D8BFC6569AE84BC",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "04B187000202E6BC",
+			x: 7,
+			y: 8.75,
+			dependencies: ["3C803E42D278B98F"],
+			optional: true,
+			tasks: [
+				{
+					id: "5A6D7FA75B6166FD",
+					type: "item",
+					item: {
+						id: "mffs:reinforcement_module",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1C01CC05FC283EEE",
+					type: "item",
+					item: {
+						id: "minecraft:obsidian",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "62C087BAC4019495",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "73ED5F17572A8811",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "19D5732686F21008",
 			x: 13.5,
 			y: -6.75,

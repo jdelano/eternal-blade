@@ -124,7 +124,8 @@ tick" value; lowering the heat per mB of fuel would cut the water needed, but it
 there's no Wither Builder. Players summon the Wither by hand, and can wall it in first with blocks it can't break:
 
 - **Mystical Agriculture:** Witherproof Block, Witherproof Bricks and Witherproof Glass.
-- **MFFS:** force fields with a Reinforcement Module.
+- **MFFS:** force fields, once a projector has a Reinforcement Module. That module takes two Nether Stars, so a
+  force field can only cage the Withers after the first. Half-Life's quests build up to it.
 
 After the first kill, Hostile Neural Networks' Wither data model makes Nether Stars without more fights. The same mod
 has Evoker, Guardian, Blaze, Shulker and Warden models, which cover several Eternium Blend components.
@@ -275,6 +276,8 @@ A world for mining and solar power, built by the companion mod (not copied from 
 - Always noon. A dimension can freeze its clock and keep its sky at full brightness; Powah's solar panels check that
   brightness, so they make power around the clock.
 - A teleporter block takes players there and back.
+- It opens in Half-Life, so players can build their fission reactor there, where a meltdown or leaked radiation
+  can't reach their base.
 
 ## The endgame gear
 
@@ -351,9 +354,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   effects, night vision, auto-feeding, speed, jump boost and step assist, no fall damage, an item magnet and frost
   walking. The companion mod implements these itself, so the armor doesn't depend on any Mekanism port's internals.
 - **All nine Relic perks**, through the Crown.
-- **Complete protection, mostly:** a fully charged full set blocks all damage from every source, as a MekaSuit does,
-  everywhere but Halcyon and the Fold. There it is strong armor and no more: the shield takes hits first, and once
-  it's empty the player gets hurt, and hurt badly.
+- **Invincible, except in the Fold:** once built, the armor should feel all-powerful, like Modern
+  Industrialization's Quantum Armor in ATM 10. A fully charged full set blocks all damage from every source in every
+  dimension but the Fold. In the Fold the shield takes hits first; once it's empty, the armor protects about as well
+  as dragonsteel did in the chapters before, so Entropy's hits hurt.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
   Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, so
@@ -363,6 +367,9 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 ### The Eternal Blade
 
 - The only weapon that can hurt Entropy.
+- **All-powerful, except in the Fold:** outside the Fold it matches Modern Industrialization's Quantum Sword in
+  ATM 10 and kills anything in one hit. In the Fold it hits about as hard as a dragonsteel sword did in the chapters
+  before.
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
 
@@ -649,3 +656,5 @@ be completed yet. All textures are placeholders.
 
 - **Agritech: Evolved:** play with it and decide whether to keep it, maybe with its planters behind tiered recipes.
 - **Cobblegen Galore:** keep it only if recipes end up using compressed stone (for example 6x compressed stone).
+- **wd's Selling Bin:** set it up to buy items for Meridian Marks, or remove it. It ships with no prices and no
+  currency, so until a datapack gives it some it does nothing.

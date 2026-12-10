@@ -49,6 +49,7 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 | Advanced AE | Removed by choice: its Quantum Armor is another top-tier armor outside the story's progression |
 | Productive Bees, Productive Trees, Productive Farming, Productive Metalworks | Removed by choice: bees and trees make almost every resource, which competes with Mystical Agriculture, the backbone of the middle chapters |
 | Energized Power | Removed by choice: a third power and machine mod next to Mekanism and Powah |
+| BBL Strainers (and BBL Core) | Removed by choice: a slow, passive way to sift ores out of blocks, with no part in the story |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
 | No Chat Reports, Yeetus Experimentus | No NeoForge 26.1.2 file on CurseForge |
@@ -86,6 +87,8 @@ piece's enchantments, name and wear onto the new one, so players enchant once an
 | Explorer's Compass | `config/explorerscompass-common.toml` | `structureBlacklist = ["eternalblade:*"]` hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns), so players find them through the story. Everything else is the default |
 | FancyMenu | `config/fancymenu/options.txt`, `customizablemenus.txt`, `customization/eternal_blade_title_screen.txt` | `show_welcome_screen = 'false'` skips the welcome window FancyMenu shows on the first launch, which is meant for pack makers. The title screen layout puts the pack's art (the loading screen's image) behind the menu and hides the Minecraft logo and splash text, so the art's own title shows. `customizablemenus.txt` turns customization on for the title screen, which a layout needs |
 | Ice and Fire | `config/iceandfire/iaf-client.json` | `customMainMenu = false` turns off Ice and Fire's book-style title screen, so the pack's own shows |
+| Ice and Fire | `config/iceandfire/iaf-common.json` | `seaSerpent.spawnChance = 0.0` stops sea serpents from spawning: they hit far too hard for the armor players have when they first go to sea. Every other setting is Ice and Fire's default |
+| Pylons | `config/pylons-server.toml` | `harvesterRequiresPower = true`: the Harvester Pylon runs on FE (5 FE per crop) instead of wearing down a hoe. NeoForge reads a server config from `config/` ahead of each world's own. Every other setting is the default |
 | NeoForge loading screen | `config/fml/theme-default.json`, `theme-darkmode.json`, `eternal-blade-loading.png` | The pack's art as the background of the early loading screen, with the Mojang logo hidden so the Blade shows. The theme extends NeoForge's built-in one, so the progress bars and memory readout stay. The image must be a PNG |
 
 ## Bugs the pack fixes
@@ -129,8 +132,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - AttributeFix
 - Balm
 - Baubley Heart Canisters
-- BBL Core
-- BBL Strainers
 - Better Advanced Tooltips
 - Better Advancements
 - Better Compatibility Checker

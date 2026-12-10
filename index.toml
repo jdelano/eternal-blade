@@ -50,7 +50,7 @@ hash = "e88aecdeb9d1098e0c7f321561e7be8db93044a741a3b57d27d884f26e81974e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
-hash = "c595101bec52e0684aeb93351388cf5cfa4ac199d718c9c9271c87d63e91d46a"
+hash = "5aee51a2a0c9e9bcf40df5747b365b2a1940492320e503b550edc5fba4d36be9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
@@ -106,7 +106,7 @@ hash = "bc4458da3ae2f78aebafbc1db9a7974ed2aea9c7c45ab637b45ceca9330bd07c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"
-hash = "a44f96128982c39ff15e1996400cd88b745232112a075ea32c03881425befe3e"
+hash = "bc58f0fce8347c4d08116039f7d14b3d6bd00fbb793a995d175169fb47690758"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
@@ -159,6 +159,14 @@ hash = "d878f732e004e1ed15982c0181559bfef5e965ca0dd4d601b94d6134e9698ada"
 [[files]]
 file = "config/iceandfire/iaf-client.json"
 hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
+
+[[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "ab017f842d614e05ae5bff8d17eb19dcdadd92a37730212f17daf063c0185f82"
+
+[[files]]
+file = "config/pylons-server.toml"
+hash = "8d7276270d4df78382e55e2b338c834ab15dbab2a192c86ed662429c0fb92710"
 
 [[files]]
 file = "config/storms-server.toml"
@@ -309,11 +317,6 @@ metafile = true
 [[files]]
 file = "mods/baubley-heart-canisters.pw.toml"
 hash = "0af34067af5cf87bbb3747e8fda676be0866a844e1283a1b30881cb8d5d38636"
-metafile = true
-
-[[files]]
-file = "mods/bbl-core.pw.toml"
-hash = "09be31556c288d9ebd755e846eea44d04342e64197c54834e4486907b043b2c8"
 metafile = true
 
 [[files]]
@@ -1049,11 +1052,6 @@ metafile = true
 [[files]]
 file = "mods/openblocks-elevator.pw.toml"
 hash = "df1b5edef26bc0563ce39780a17e70e142aa6bab25c8b1f7818e912fce6f3fa5"
-metafile = true
-
-[[files]]
-file = "mods/opolis-strainers.pw.toml"
-hash = "d173d697e28f69f3f1e5158918c71ee9bdf9d13e963a8fed693361bc99216b40"
 metafile = true
 
 [[files]]
