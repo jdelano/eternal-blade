@@ -183,7 +183,8 @@ Ada's workshop holds her plans for a **Breach Stabilizer**, a machine that opens
 minutes, long enough to take a reading of where it is. While the crack is open, Entropy reaches through: it drains FE
 from every machine, battery and worn item nearby, and sends its constructs through. Players keep the Stabilizer
 powered and defend it until the reading completes (draft: 5 minutes). Their gear keeps running only because the
-Dynamo Heart refills it from the Uplink; a MekaSuit that runs dry also stops [breathing](#breathing-on-the-moon).
+Dynamo Heart refills it from the Uplink; a MekaSuit breathing on Advanced Space Modules also stops
+[breathing](#breathing-on-the-moon) when it runs dry.
 
 The reward is the **Fold Coordinates** card the Fold Gate needs and the last journal, Dov Arkell's, which leads to the
 Archive. The Archive's vault holds the plans for the Eternal Forge and the last Codex page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
@@ -271,20 +272,26 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 
 Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with air in the helmet's Oxygen
 Module) or in a sealed room an Oxygen Distributor fills. Anyone else takes a quarter of a heart of damage a second. The
-companion mod gives the MekaSuit a way to breathe there too: the **Space Module** (`compat/mekanism/SpaceModule`), a
-MekaSuit module that fits every piece.
+companion mod gives the MekaSuit two tiers of **Space Module** (`compat/mekanism/SpaceModule`), MekaSuit modules that
+fit every piece. The suit breathes only with a module in all four pieces, and as well as its worst piece; an Advanced
+Space Module counts as either tier.
 
-- **With one installed and enabled in all four pieces, the suit breathes in vacuum on its own power.** Each time
-  Stellaris checks for air (once a second) the suit pays **4,000 J** instead of taking the damage, twice that while
-  sprinting, since Stellaris's suit uses twice the air then. It draws from whichever piece holds the most. A MekaSuit
-  piece with no Energy Units holds 16 MJ, so a fresh suit holds about four and a half hours of air; Energy Units add far
-  more. The cost is one number in the code (`ENERGY_PER_BREATH`), to tune in play.
-- **A suit without the power can't breathe,** and its wearer takes the damage like anyone else. In the Breach, where
-  Entropy drains worn gear, the Dynamo Heart keeps the air coming as well as the armor.
-- **Recipe:** a whole Stellaris Space Suit (all four pieces, with or without modules fitted), four Module Bases and an
-  Electrolytic Core make four Space Modules, one for each MekaSuit piece. The Stellaris suit goes into the MekaSuit,
-  so the MekaSuit only breathes off Earth after the Stellaris suit has been built. Beyond the Sky's Space Modules
-  quest asks for the four.
+Stellaris checks for air once a second; each check is a breath, two while sprinting (as Stellaris's suit uses twice
+the air then), and the suit pays for it instead of taking the damage.
+
+| Tier | Recipe (crafting table) | Air |
+|---|---|---|
+| Space Module | A whole Stellaris Space Suit (all four pieces, with or without modules fitted), four Module Bases and an Electrolytic Core make four | A tank in the helmet: **30 minutes** of air. It refills in half a minute once Stellaris stops finding the wearer short of air (on Earth, or in a room an Oxygen Distributor fills). The MekaSuit HUD shows what's left, and warnings show at 60, 30 and 10 seconds |
+| Advanced Space Module | A Space Module, four desh ingots, two HDPE sheets and two polonium pellets make one | Made from power: **4,000 J a breath**, from whichever piece holds the most. A MekaSuit piece with no Energy Units holds 16 MJ, so a full suit makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as it gets power |
+
+- **The first tier needs no trip to the Moon,** only the Stellaris suit, which goes into the MekaSuit. The second
+  takes desh, which is mined only on the Moon, so players go there first in Stellaris's suit or on the first tier's
+  tank.
+- **An Advanced suit without the power can't breathe,** and its wearer takes the damage like anyone else. In the
+  Breach, where Entropy drains worn gear, the Dynamo Heart keeps the air coming as well as the armor.
+- **The numbers to tune in play** are constants in the code: the tank (`TANK`), its refill (`REFILL`) and the cost of
+  a breath on power (`ENERGY_PER_BREATH`).
+- Beyond the Sky's Space Modules and Advanced Space Modules quests each ask for four.
 - **The Eternal Armor** breathes anywhere without a module (below).
 
 ### Health
@@ -573,7 +580,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Module, the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
 
@@ -631,7 +638,7 @@ from the same list of mods.
 
 **Phase 1 (done):**
 
-- **The quest book:** the prologue, chapters 1 to 9 and the finale, 386 quests, plus the Exchange. Each chapter stays
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 387 quests, plus the Exchange. Each chapter stays
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
   comes next, and **Meridian Marks** (`eternalblade:coin`), about 2,000 across the story. Every armor tier and heart
   canister has its quest, in the chapter the table above puts it.
@@ -659,8 +666,8 @@ from the same list of mods.
   structures; the Dynamo Heart's is in Stellaris's lunar outposts until the Meridian lander is built. A buried
   treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The Stormeye Anchor's Schematic comes
   with Halcyon, and the Lumen Lens's with the survey camp; until the camp is built, the Deep Dark quest gives it.
-- **The Space Module** for the MekaSuit (see [Breathing on the Moon](#breathing-on-the-moon)), loaded only when
-  Mekanism is.
+- **The Space Modules** for the MekaSuit, in two tiers (see [Breathing on the Moon](#breathing-on-the-moon)), loaded
+  only when Mekanism is.
 - **The armor chain's recipes** and Froststeel's removal, as data overrides (see MODS.md). The armor numbers in the
   table above aren't set yet: each tier still has its mod's own.
 - **Explorer maps are charted once carried** (`map/MapCharting`). Vanilla searches for a map's structure while the

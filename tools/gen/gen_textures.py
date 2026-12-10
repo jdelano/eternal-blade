@@ -139,10 +139,19 @@ d.point((5, 5), WHITE + (255,)); save(outline(img), "item/coin")
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6.5, (40, 20, 50)); disc(d, 8, 8, 3, (200, 30, 60), False)
 d.point((6, 6), WHITE + (255,)); save(outline(img), "item/entropys_core")
 
-# Space Module: a MekaSuit module chip with a visor and a star.
-img = new(); d = ImageDraw.Draw(img); d.rectangle([2, 2, 13, 13], fill=shade(STEEL, 0.55)); d.rectangle([3, 3, 12, 12], fill=shade(STEEL, 0.9))
-d.chord([4, 4, 11, 13], 180, 360, fill=shade(NAVY, 1.3)); d.line([(5, 7), (7, 5)], fill=CYAN + (255,))
-d.point((9, 6), WHITE + (255,)); d.rectangle([4, 10, 11, 11], fill=shade(ORANGE, 0.9)); save(outline(img), "item/space_module")
+# Space Modules: a MekaSuit module chip with a visor and a star; orange (an air tank) for the first tier, cyan (power)
+# with desh-gold corners for the Advanced one.
+for name, bar, corners in [("space_module", ORANGE, None), ("advanced_space_module", CYAN, GOLD)]:
+    img = new(); d = ImageDraw.Draw(img); d.rectangle([2, 2, 13, 13], fill=shade(STEEL, 0.55)); d.rectangle([3, 3, 12, 12], fill=shade(STEEL, 0.9))
+    d.chord([4, 4, 11, 13], 180, 360, fill=shade(NAVY, 1.3)); d.line([(5, 7), (7, 5)], fill=CYAN + (255,))
+    d.point((9, 6), WHITE + (255,)); d.rectangle([4, 10, 11, 11], fill=shade(bar, 0.9))
+    if corners:
+        for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)): d.point((x, y), shade(corners, 1.0))
+    save(outline(img), "item/" + name)
+# The Space Module's MekaSuit HUD icon (Mekanism reads HUD icons from gui/hud/, outside textures/): an air bubble.
+img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 6.5, 1.5, (170, 225, 255))
+d.point((5, 5), WHITE + (255,)); d.point((6, 4), WHITE + (255,)); d.point((4, 6), WHITE + (255,))
+hud = os.path.join(sys.argv[1], "assets/eternalblade/gui/hud/space_air.png"); os.makedirs(os.path.dirname(hud), exist_ok=True); img.save(hud)
 
 # Pieces still to come: a recognizable shape each, in Eternium colours.
 E = (90, 190, 220)

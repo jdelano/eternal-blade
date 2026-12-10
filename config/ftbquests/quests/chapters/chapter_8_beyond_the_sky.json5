@@ -1765,9 +1765,10 @@
 					id: "2A9D2866609038A8",
 					type: "item",
 					item: {
-						id: "mekanism:module_energy_unit",
+						id: "stellaris:desh_ingot",
 						count: 1
-					}
+					},
+					count: 4
 				},
 				{
 					id: "6FF2A8DE9BB1FE84",
@@ -1780,6 +1781,48 @@
 				},
 				{
 					id: "6A6ACC6A8124352F",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "6D21B1305D6F5B21",
+			x: -7.5,
+			y: 3.75,
+			dependencies: ["066890DCFAA78F90"],
+			tasks: [
+				{
+					id: "5B4204C0BAEB7D14",
+					type: "item",
+					item: {
+						id: "eternalblade:advanced_space_module",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6373F7CFCC799BF1",
+					type: "item",
+					item: {
+						id: "mekanism:module_energy_unit",
+						count: 1
+					}
+				},
+				{
+					id: "24BF0107B0D8D7DD",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "6614373857273C07",
 					type: "xp_levels",
 					xp_levels: 5
 				}

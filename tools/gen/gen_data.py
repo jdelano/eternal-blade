@@ -90,11 +90,15 @@ for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
     lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
     lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
-# The Space Module (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
+# The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
+for mid, name, desc in [("space_module", "Space Module",
+                         "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
+                        ("advanced_space_module", "Advanced Space Module",
+                         "Makes air for the MekaSuit from its own power. Fit one in every piece.")]:
+    lang.update({f"item.{NS}.{mid}": name, f"module.{NS}.{mid}": name, f"description.{NS}.{mid}": desc})
 lang.update({
-    f"item.{NS}.space_module": "Space Module",
-    f"module.{NS}.space_module": "Space Module",
-    f"description.{NS}.space_module": "Lets the MekaSuit breathe where there's no air, on its own power. Fit one in every piece.",
+    "message.eternalblade.space_air_low": "Space Module: %s seconds of air left",
+    "message.eternalblade.space_air_out": "Space Module: out of air",
 })
 lang.update({
     "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s.",
@@ -219,6 +223,10 @@ for n, rid, sid, *_ in RELICS:
 shaped("space_module", ["BHB", "CEL", "BSB"], {"B": "mekanism:module_base", "E": "mekanism:electrolytic_core",
        "H": "stellaris:space_suit_helmet", "C": "stellaris:space_suit_chestplate", "L": "stellaris:space_suit_leggings",
        "S": "stellaris:space_suit_boots"}, f"{NS}:space_module", count=4, category="equipment", mods=("mekanism", "stellaris"))
+# The Advanced Space Module: a Space Module with desh (from the Moon), HDPE and polonium.
+shaped("advanced_space_module", ["DHD", "PMP", "DHD"], {"D": "#c:ingots/desh", "H": "mekanism:hdpe_sheet",
+       "P": "mekanism:pellet_polonium", "M": f"{NS}:space_module"}, f"{NS}:advanced_space_module", category="equipment",
+       mods=("mekanism", "stellaris"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
@@ -363,7 +371,7 @@ for n, rid, sid, *_ in RELICS:
 for i in range(1, 10):
     flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
     flat_item(iid)
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})

@@ -55,7 +55,9 @@
   "block.eternalblade.vault_door_9.lore.2": "Chapter IX: The Deep Archive",
   "curios.identifier.relic": "Relic",
   "curios.modifiers.relic": "When worn as a Relic:",
-  "description.eternalblade.space_module": "Lets the MekaSuit breathe where there's no air, on its own power. Fit one in every piece.",
+  "description.eternalblade.advanced_space_module": "Makes air for the MekaSuit from its own power. Fit one in every piece.",
+  "description.eternalblade.space_module": "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece.",
+  "item.eternalblade.advanced_space_module": "Advanced Space Module",
   "item.eternalblade.breach_stabilizer": "Breach Stabilizer",
   "item.eternalblade.breach_stabilizer.lore.1": "Not built yet: it arrives in a later",
   "item.eternalblade.breach_stabilizer.lore.2": "version of the companion mod.",
@@ -275,6 +277,9 @@
   "message.eternalblade.map_blank": "%s leads nowhere: nothing within %s blocks.",
   "message.eternalblade.map_charted": "%s is ready.",
   "message.eternalblade.map_charting": "Charting the map: searched %s of %s blocks out",
+  "message.eternalblade.space_air_low": "Space Module: %s seconds of air left",
+  "message.eternalblade.space_air_out": "Space Module: out of air",
   "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s.",
+  "module.eternalblade.advanced_space_module": "Advanced Space Module",
   "module.eternalblade.space_module": "Space Module"
 }

@@ -1522,6 +1522,7 @@ P = {
     "mekasuit": (-7.5, 2),
     "modules": (-9.25, 2),
     "space_modules": (-9.25, 3.75),
+    "advanced_space_modules": (-7.5, 3.75),
     "flux_dust": (1.75, 1.5),
     "flux": (3.5, 1.5),
     "uplink": (5.25, 1.5),
@@ -1684,8 +1685,13 @@ c.q("modules", *P["modules"], "MekaSuit Modules", [
 c.q("space_modules", *P["space_modules"], "Space Modules", [
     "A whole space suit makes four: the helmet over an Electrolytic Core, the chestplate and leggings either side, the boots below and a Module Base in each corner. The suit needs no modules of its own. Fit one Space Module in every MekaSuit piece at the Modification Station.",
     "",
-    "With all four in, the suit breathes where there's no air, on its own power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units holds about four and a half hours of air. When the power runs out, so does the air. In the Breach, Entropy drains it, and only the Dynamo Heart puts it back."],
+    "With all four in, the helmet holds 30 minutes of air, half that sprinting. It fills again in half a minute anywhere there's air: on Earth, or in a room an Oxygen Distributor fills. The MekaSuit's HUD shows how much is left."],
     [item(EB + "space_module", 4)], deps=["modules"], rewards=[levels(5)])
+c.q("advanced_space_modules", *P["advanced_space_modules"], "Advanced Space Modules", [
+    "Each is a Space Module with desh in the corners, HDPE sheets above and below and a polonium pellet either side. Take the Space Modules out at the Modification Station and fit these instead, one in every piece.",
+    "",
+    "With all four in, the suit makes its own air from power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as you like. When the power runs out, so does the air: in the Breach, Entropy drains it."],
+    [item(EB + "advanced_space_module", 4)], deps=["space_modules"], rewards=[levels(5)])
 
 # Flux, the Uplink and the Stabilizer
 c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
@@ -1710,7 +1716,7 @@ relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
     ["lander", "cores"])
 vault_quest(c, 8, *P["vault"], "The Breach", [
-    "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and a MekaSuit with no power has no air.",
+    "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
     [item(EB + "fold_coordinates")], ["relic", "stabilizer"])
@@ -2145,7 +2151,7 @@ REWARDS = {
         "laser": (3, "mekanism:energy_tablet"), "dt_fuel": (2, ("mekanism:dust_gold", 4)),
         "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_antimatter", 3)), "nucleosynthesizer": (3, ("mekanism:pellet_antimatter", 1)),
         "dragonsteel_armor": (5, ("mekanism:hdpe_sheet", 8)), "mekasuit": (10, ("mekanism:ultimate_control_circuit", 2)), "modules": (3, ("mekanism:module_base", 4)),
-        "space_modules": (5, "mekanism:module_energy_unit"),
+        "space_modules": (5, ("stellaris:desh_ingot", 4)), "advanced_space_modules": (5, "mekanism:module_energy_unit"),
         "flux_dust": (1, ("minecraft:redstone", 32)), "flux": (3, ("fluxnetworks:flux_point", 2)), "uplink": (5, ("minecraft:redstone_block", 8)),
         "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),
