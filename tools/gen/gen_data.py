@@ -314,6 +314,11 @@ for n, (first, extras) in VAULT_LOOT.items():
     chest_table(f"vault_{n}", [one(f"{NS}:{first}"),
                                {"rolls": 1, "entries": [counted(f"{NS}:coin", 1, 10, 20)]},
                                {"rolls": 2, "entries": [counted(i, 1, lo, hi) for i, lo, hi in extras]}])
+# The chests some of Halcyon's island ruins keep (halcyon/IslandFeature).
+chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
+    counted(f"{NS}:coin", 4, 3, 8), counted("minecraft:iron_ingot", 3, 2, 6), counted("minecraft:gold_ingot", 2, 1, 4),
+    counted("minecraft:emerald", 2, 1, 3), counted("minecraft:lapis_lazuli", 2, 4, 10), counted("minecraft:amethyst_shard", 3, 2, 6),
+    counted("minecraft:experience_bottle", 2, 1, 3), counted("minecraft:ender_pearl", 1, 1, 2)]}])
 # Oren Vask's lab holds the Leadheart Filter's Schematic; the bunk room's barrels, a crew's supplies.
 chest_table("bunker_lab", [one(f"{NS}:schematic_leadheart"), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
     counted("mekanism:alloy_infused", 3, 2, 6), counted("mekanism:ingot_lead", 3, 4, 8), counted("mekanism:basic_control_circuit", 2, 1, 3),

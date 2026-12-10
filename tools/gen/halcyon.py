@@ -159,3 +159,10 @@ def write_world(write, ns):
         "minecraft:shipwreck_beached", "minecraft:ocean_ruin_cold", "minecraft:ocean_ruin_warm", "minecraft:trail_ruins",
         "minecraft:ruined_portal", "minecraft:ruined_portal_desert", "minecraft:ruined_portal_jungle",
         "minecraft:ruined_portal_swamp", "minecraft:ruined_portal_mountain", "minecraft:ruined_portal_ocean"]})
+
+    # The islands' dressing and ruins (halcyon/IslandFeature): in every overworld biome, since Halcyon uses them, last
+    # of all so nothing grows over the ruins. Outside Halcyon it does nothing.
+    write(f"data/{ns}/worldgen/configured_feature/halcyon_islands.json", {"type": f"{ns}:halcyon_islands", "config": {}})
+    write(f"data/{ns}/worldgen/placed_feature/halcyon_islands.json", {"feature": f"{ns}:halcyon_islands", "placement": []})
+    write(f"data/{ns}/neoforge/biome_modifier/halcyon_islands.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld",
+                                                                      "features": f"{ns}:halcyon_islands", "step": "top_layer_modification"})

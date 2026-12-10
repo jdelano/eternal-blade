@@ -8,6 +8,7 @@ import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModComponents;
+import dev.eternalblade.registry.ModFeatures;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModLoot;
 import dev.eternalblade.registry.ModRecipes;
@@ -43,6 +44,7 @@ public final class EternalBlade {
         ModAttachments.ATTACHMENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
+        ModFeatures.FEATURES.register(modBus);
         ModTabs.TABS.register(modBus);
         ArmorStats.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
