@@ -166,7 +166,7 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
-hash = "ab017f842d614e05ae5bff8d17eb19dcdadd92a37730212f17daf063c0185f82"
+hash = "32575ecfa98524286b4958494803f19783d40964cc4308850dd07edceaab5e79"
 
 [[files]]
 file = "config/pylons-server.toml"

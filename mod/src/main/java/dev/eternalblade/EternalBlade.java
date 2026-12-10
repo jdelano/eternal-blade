@@ -1,6 +1,7 @@
 package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
+import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
@@ -40,6 +41,7 @@ public final class EternalBlade {
         ModRecipes.SERIALIZERS.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModTabs.TABS.register(modBus);
+        ArmorStats.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         MapCharting.register(NeoForge.EVENT_BUS);
         MapPreviews.register(NeoForge.EVENT_BUS);

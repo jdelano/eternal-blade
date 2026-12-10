@@ -257,9 +257,13 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
-- **Stats:** the companion mod sets each tier's armor and toughness to the table's numbers, split across the four
-  pieces the way vanilla splits them, so every tier is a clear step up. Mystical Agriculture has no setting for it;
-  dragonsteel's are in Ice and Fire's config. AttributeFix already lifts the vanilla caps (30 armor, 20 toughness).
+- **Stats:** the companion mod (`armor/ArmorStats`) sets each tier's armor and toughness to the table's numbers, so
+  every tier is a clear step up. Armor is split across helmet, chestplate, leggings and boots in vanilla diamond's
+  3:8:6:3, in whole points (the rule gives vanilla's own copper and iron splits); toughness is split evenly. Mystical
+  Agriculture has no setting for it; Ice and Fire's config holds dragonsteel's numbers too (5, 15, 11 and 5).
+  Awakened supremium isn't in the chain and keeps Mystical Agriculture's numbers. It changes the pieces' default
+  components, so pieces made before the change get the new numbers too. AttributeFix already lifts the vanilla caps
+  (30 armor, 20 toughness).
   From Prudentium up, armor already cuts a 22-damage hit by the most it can (80%), so the higher tiers keep that cut
   against harder hits. Diamond and netherite have less toughness than vanilla's (8 and 12), but more armor, and
   against a hit that size they protect a little better than vanilla's.
@@ -700,8 +704,7 @@ from the same list of mods.
   rule the first time a world starts with it, older worlds included, and only that once, so
   `/gamerule spawn_wandering_traders true` brings them back for good. Game rules the pack wants later go in the same
   place, each set once per world.
-- **The armor chain's recipes** and Froststeel's removal, as data overrides (see MODS.md). The armor numbers in the
-  table above aren't set yet: each tier still has its mod's own.
+- **The armor chain's recipes** and Froststeel's removal, as data overrides (see MODS.md).
 - **Explorer maps are charted once carried** (`map/MapCharting`). Vanilla searches for a map's structure while the
   chest opens, all in one tick; in this pack a map that finds nothing (When Dungeons Arise's maps search 40,000 blocks)
   froze the game for seconds. Loot now gives a blank map that remembers its search. Once it's in a player's inventory
@@ -710,12 +713,16 @@ from the same list of mods.
   100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks). It rules out spots by
   biome before working out the terrain's height there, which in this pack's worlds takes tens of milliseconds.
 
+**Phase 2 (under way),** in story order:
+
+- **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
+
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
 in (for Petra's, the Undergarden's Infected Depths), and gives the next journal as its reward. The Archive's gives the
 Forge's plans.
 
 **Later phases:** the vault structures, the mining dimension and its teleporter, the Meridian lander and survey camp, the
-armor numbers, the Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
+Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.
 
