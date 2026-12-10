@@ -12,18 +12,20 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "D": "#c:ingots/desh",
+    "B": "mekanism:module_base",
     "E": "mekanism:electrolytic_core",
-    "T": "#c:ingots/titanium",
-    "M": "mekanism:module_base",
-    "O": "stellaris:space_suit_oxygen_module_tier_1"
+    "H": "stellaris:space_suit_helmet",
+    "C": "stellaris:space_suit_chestplate",
+    "L": "stellaris:space_suit_leggings",
+    "S": "stellaris:space_suit_boots"
   },
   "pattern": [
-    "DED",
-    "TMT",
-    "DOD"
+    "BHB",
+    "CEL",
+    "BSB"
   ],
   "result": {
-    "id": "eternalblade:space_module"
+    "id": "eternalblade:space_module",
+    "count": 4
   }
 }

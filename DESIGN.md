@@ -281,9 +281,10 @@ MekaSuit module that fits every piece.
   more. The cost is one number in the code (`ENERGY_PER_BREATH`), to tune in play.
 - **A suit without the power can't breathe,** and its wearer takes the damage like anyone else. In the Breach, where
   Entropy drains worn gear, the Dynamo Heart keeps the air coming as well as the armor.
-- **Recipe:** four desh ingots, an Electrolytic Core, a Module Base, two titanium ingots and a tier 1 Space Suit Oxygen
-  Module, in a crafting table; four for a suit. Desh is mined on the Moon, so the first trips there are in Stellaris's
-  suit. Beyond the Sky's Space Modules quest asks for the four.
+- **Recipe:** a whole Stellaris Space Suit (all four pieces, with or without modules fitted), four Module Bases and an
+  Electrolytic Core make four Space Modules, one for each MekaSuit piece. The Stellaris suit goes into the MekaSuit,
+  so the MekaSuit only breathes off Earth after the Stellaris suit has been built. Beyond the Sky's Space Modules
+  quest asks for the four.
 - **The Eternal Armor** breathes anywhere without a module (below).
 
 ### Health

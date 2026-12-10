@@ -215,10 +215,10 @@ for n, rid, sid, *_ in RELICS:
     assert len(parts) == 8, rid
     shapeless(rid, [f"{NS}:{sid}"] + parts, f"{NS}:{rid}", mods)
 
-# Four of them, one for each MekaSuit piece.
-shaped("space_module", ["DED", "TMT", "DOD"], {"D": "#c:ingots/desh", "E": "mekanism:electrolytic_core", "T": "#c:ingots/titanium",
-       "M": "mekanism:module_base", "O": "stellaris:space_suit_oxygen_module_tier_1"}, f"{NS}:space_module",
-       category="equipment", mods=("mekanism", "stellaris"))
+# A whole Stellaris Space Suit makes four, one for each MekaSuit piece.
+shaped("space_module", ["BHB", "CEL", "BSB"], {"B": "mekanism:module_base", "E": "mekanism:electrolytic_core",
+       "H": "stellaris:space_suit_helmet", "C": "stellaris:space_suit_chestplate", "L": "stellaris:space_suit_leggings",
+       "S": "stellaris:space_suit_boots"}, f"{NS}:space_module", count=4, category="equipment", mods=("mekanism", "stellaris"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",

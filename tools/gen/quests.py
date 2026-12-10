@@ -1682,7 +1682,7 @@ c.q("modules", *P["modules"], "MekaSuit Modules", [
     "The Modification Station (HDPE, a chest, two Ultimate Control Circuits, a Steel Casing and a polonium pellet) fits modules to the MekaSuit. Every module starts from a Module Base (HDPE, tin and bronze nuggets). The Gravitational Modulating Unit gives flight; the Hydraulic Propulsion Unit, big jumps; the Magnetic Attraction Unit pulls in what you drop."],
     [item("mekanism:modification_station"), item("mekanism:module_base", 4)], deps=["mekasuit"], rewards=[levels(3)])
 c.q("space_modules", *P["space_modules"], "Space Modules", [
-    "Four desh ingots in the corners, an Electrolytic Core over a Module Base, titanium either side and a space suit Oxygen Module underneath. Make four and fit one in every MekaSuit piece at the Modification Station.",
+    "A whole space suit makes four: the helmet over an Electrolytic Core, the chestplate and leggings either side, the boots below and a Module Base in each corner. The suit needs no modules of its own. Fit one Space Module in every MekaSuit piece at the Modification Station.",
     "",
     "With all four in, the suit breathes where there's no air, on its own power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units holds about four and a half hours of air. When the power runs out, so does the air. In the Breach, Entropy drains it, and only the Dynamo Heart puts it back."],
     [item(EB + "space_module", 4)], deps=["modules"], rewards=[levels(5)])
