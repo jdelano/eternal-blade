@@ -1457,7 +1457,7 @@ vault_quest(c, 7, *P["vault"], "The Maelstrom", [
     [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"])
 c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
     "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
-    [item("storms:charged_ender_pearl", 16)], deps=["vault", "controller"], optional=True, rewards=[levels(5)])
+    [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])
 
 # Mystical Agriculture's last tiers
 c.q("imperium", *P["imperium"], "Imperium", [
@@ -1711,47 +1711,117 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive
-# The Lens's lanes run right from the journal: the Deep Dark's edge (the survey camp's Schematic and a sculk sensor),
-# light (refined glowstone, tinted glass, a golden carrot, a glow ink sac), and the Advanced Autocrafter below. After
-# the Archive: the Warden and the last heart canisters, and a sculk farm.
+# The Lens's lanes fan out right from the journal: the Deep Dark (the survey camp's Schematic, a sculk sensor, and how
+# to move unheard), then refined glowstone, tinted glass, golden carrots and a glow ink sac. After the Archive: the
+# Warden and the last heart canisters, the ancient city's echo shards and trims, and a sculk farm. Left of the journal,
+# the records: Iron Vault's biggest disks and the Advanced Autocrafter.
+P = {
+    "deep_dark": (2.25, -3),
+    "camp": (4.25, -4.5),
+    "sensor": (4.25, -3),
+    "softly": (4.25, -1.5),
+    "glowstone": (2.25, -0.75),
+    "tinted": (2.25, 0.75),
+    "carrot": (2.25, 2.25),
+    "glow_ink": (2.25, 4),
+    "relic": (8, 0.5),
+    "vault": (11.5, 0.5),
+    "warden": (14.25, -2),
+    "blue_canister": (16, -2),
+    "soul_canister": (17.75, -2),
+    "echo": (14.25, -0.25),
+    "recovery": (16, -0.25),
+    "sculk": (14.25, 1.5),
+    "trims": (14.25, 3.25),
+    "netherite_disk": (-1.75, -1.5),
+    "stellar_disk": (-3.5, -1.5),
+    "advanced_autocrafter": (-1.75, 1.5),
+    "upgrades": (-3.5, 1.5),
+    "job_requester": (-3.5, 3),
+}
 c = chapter(9, "chapter_9_deep_archive", "The Deep Archive", "Dov Arkell's Archive, inside an ancient city.", EB + "lumen_lens")
 opening(c, 9, "chapter_8_beyond_the_sky/vault", "Dov Arkell", [
     "Dov kept the Meridian's records in the Archive, inside an ancient city, where the sculk listens and the Warden comes for anyone who makes a sound. The plans for the Eternal Forge are there, and the last page of the Codex.",
     "",
     "His Schematic is at the Meridian's survey camp on the Deep Dark's edge. The Lumen Lens he built lets you see in the dark and walk unheard."])
-c.q("deep_dark", 2.5, -2, "The Deep Dark's Edge", [
-    "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk. At its edge, find the Meridian's survey camp and Dov's Schematic, and take a sculk sensor: it only drops whole to a Silk Touch tool. Tread softly: sneaking makes no vibrations.",
+C1, C4, C6, C7 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_6_half_life/", "chapter_7_halcyon/"
+
+# The Deep Dark
+c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
+    "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk, and the ancient cities are in it. An Explorer's Compass set to ancient cities points the way.",
     "",
-    "The survey camp isn't built yet. Until it is, this quest gives you the Schematic."],
-    [biome("minecraft:deep_dark", "Find the Deep Dark"), item("minecraft:sculk_sensor")], deps=["journal"],
-    rewards=[give(EB + "schematic_lumen_lens"), levels(3)])
-c.q("glow", 2.5, 0.5, "Light in the Dark", [
-    "Glowstone dust (from the Nether's ceilings) pressed in the Osmium Compressor makes Refined Glowstone. Tinted glass is a glass block in four amethyst shards; a golden carrot, a carrot in eight gold nuggets. Glow squids, deep in dark water, drop glow ink sacs."],
-    [item("mekanism:ingot_refined_glowstone", 2), item("minecraft:tinted_glass", 2), item("minecraft:golden_carrot"), item("minecraft:glow_ink_sac")],
-    deps=["journal", "chapter_6_half_life/compressor", "chapter_1_salt_and_iron/amethyst"], rewards=[levels(3)])
-c.q("advanced_autocrafter", 2.5, 2.5, "Advanced Autocrafter", [
-    "Iron Vault's Advanced Autocrafter runs bigger jobs, faster. Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter."],
-    [item("ironvault:advanced_autocrafter")], deps=["journal", "chapter_4_ember_and_steam/netherite"], rewards=[levels(3)])
-relic_quest(c, "lumen_lens", "Lumen Lens", 7, -0.75, [
+    "The Meridian's survey camp isn't built yet. Until it is, this quest gives you Dov's Schematic."],
+    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)])
+c.q("camp", *P["camp"], "The Survey Camp", [
+    "The Meridian surveyed the Deep Dark from a camp at its edge, and Dov left his Schematic there when they pulled out."],
+    [item(EB + "schematic_lumen_lens")], deps=["deep_dark"], rewards=[levels(2)], shape="diamond")
+c.q("sensor", *P["sensor"], "Sculk Sensors", [
+    "A sculk sensor hears every vibration nearby (a footstep, a door, an arrow landing) and gives a redstone signal. It only drops whole to a Silk Touch tool. The Lens takes one."],
+    [item("minecraft:sculk_sensor")], deps=["deep_dark"], rewards=[levels(2)])
+c.q("softly", *P["softly"], "Treading Softly", [
+    "Sneaking makes no vibrations, and wool soaks them up: walk on carpet and nothing hears you. A sculk shrieker that hears you sends out a warning and covers you in Darkness, and at the fourth warning the Warden digs its way up.",
+    "",
+    "Ancient city chests hold Swift Sneak, an enchantment for leggings that lets you sneak at nearly a walk."],
+    [check("Got it")], deps=["deep_dark"], rewards=[levels(1)], icon="minecraft:sculk_shrieker")
+
+# Light in the dark
+c.q("glowstone", *P["glowstone"], "Refined Glowstone", [
+    "Glowstone dust, from the Nether's ceilings, pressed with osmium in the Osmium Compressor makes Refined Glowstone. The Lens takes two."],
+    [item("mekanism:ingot_refined_glowstone", 2)], deps=["journal", C6 + "compressor"], rewards=[levels(2)])
+c.q("tinted", *P["tinted"], "Tinted Glass", ["A glass block in four amethyst shards makes two tinted glass, which lets no light through. The Lens takes two."],
+    [item("minecraft:tinted_glass", 2)], deps=["journal", C1 + "amethyst"], rewards=[levels(1)])
+c.q("carrot", *P["carrot"], "Golden Carrots", [
+    "A carrot in eight gold nuggets. Brewed into an Awkward Potion it makes a Potion of Night Vision. The Lens takes one."],
+    [item("minecraft:golden_carrot", 2)], deps=["journal"], rewards=[levels(1)])
+c.q("glow_ink", *P["glow_ink"], "Glow Ink", ["Glow squids live in dark water deep underground, and drop glow ink sacs. The Lens takes one."],
+    [item("minecraft:glow_ink_sac")], deps=["journal"], rewards=[levels(1)])
+relic_quest(c, "lumen_lens", "Lumen Lens", *P["relic"], [
     "The Schematic, two tinted glass, two Refined Glowstone ingots, a golden carrot, a sculk sensor, a glow ink sac and an Ultimate Control Circuit.",
     "",
     "Night vision, no Darkness or Blindness, and the sculk can't hear you."],
-    ["deep_dark", "glow", "chapter_6_half_life/ultimate"])
-vault_quest(c, 9, 10, -0.75, "The Archive", ["Find an ancient city. The Archive is inside."],
+    ["camp", "sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
+vault_quest(c, 9, *P["vault"], "The Archive", ["Find an ancient city. The Archive is inside."],
     [structure("minecraft:ancient_city", "Enter an ancient city")], ["relic"])
-c.q("warden", 12.75, -2.5, "The Warden", [
+
+# The city
+c.q("warden", *P["warden"], "The Warden", [
     "The Warden is blind and hunts by sound and smell. It has 500 health, hits through any armor, and its sonic boom goes through walls and shields alike. Even a MekaSuit only softens it.",
     "",
     "With the Lens on, it can't hear you coming. It drops a Miniature Blue Heart."],
     [kill("minecraft:warden")], deps=["vault"], optional=True, rewards=[levels(10)])
-c.q("blue_canister", 14.5, -2.5, "Blue Heart Canister", [
+c.q("blue_canister", *P["blue_canister"], "Blue Heart Canister", [
     "The green canister, a Miniature Blue Heart, a block of netherite and an amethyst shard."],
-    [item("bhc:blue_heart_canister")], deps=["warden", "chapter_6_half_life/green_canister"], optional=True, rewards=[levels(3)])
-c.q("soul_canister", 16.25, -2.5, "Soul Heart Canister", [
+    [item("bhc:blue_heart_canister")], deps=["warden", C6 + "green_canister"], optional=True, rewards=[levels(3)])
+c.q("soul_canister", *P["soul_canister"], "Soul Heart Canister", [
     "At a smithing table: a heart as the template, the blue canister, and a Totem of Undying. The last canister there is."],
     [item("bhc:soul_heart_canister")], deps=["blue_canister"], optional=True, rewards=[levels(3)])
-c.q("sculk", 12.75, 1, "Sculk", ["Sculk is one of the Codex's squares. A sculk catalyst spreads it whenever something dies nearby."],
-    [item("minecraft:sculk", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("echo", *P["echo"], "Echo Shards", ["Echo shards turn up only in ancient city chests. Eight around a compass make a Recovery Compass."],
+    [item("minecraft:echo_shard", 8)], deps=["vault"], rewards=[levels(2)])
+c.q("recovery", *P["recovery"], "Recovery Compass", ["It points to where you last died. Down here, that's worth a lot."],
+    [item("minecraft:recovery_compass")], deps=["echo"], rewards=[levels(2)])
+c.q("sculk", *P["sculk"], "Sculk", [
+    "A sculk catalyst (mine it with Silk Touch) spreads sculk whenever something dies nearby, and the sculk soaks up the experience. Sculk is one of the Codex's squares: set a catalyst by your mob farm."],
+    [item("minecraft:sculk_catalyst"), item("minecraft:sculk", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("trims", *P["trims"], "Ward and Silence", [
+    "Ancient city chests hold the Ward armor trim, and very rarely Silence, the rarest of them all. Seven diamonds and cobbled deepslate copy a template."],
+    [item("minecraft:ward_armor_trim_smithing_template")], deps=["vault"], optional=True, rewards=[levels(2)])
+
+# The records
+c.q("netherite_disk", *P["netherite_disk"], "Bigger Disks", [
+    "Each storage chip is three chips of the tier below with a Vault Circuit, redstone and the tier's material: iron, gold, diamond, then netherite (diamonds and a netherite ingot). A Netherite Storage Disk holds 262,144 items of 256 kinds. Sneak-use an empty disk in the air to get its parts back."],
+    [item("ironvault:netherite_storage_disk")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
+c.q("stellar_disk", *P["stellar_disk"], "Stellar Disks", [
+    "Three Netherite Chips, four End Crystals, a Nether Star and a Vault Circuit make a Stellar Chip, and its disk holds 1,048,576 items of 512 kinds. A Fluid Disk Housing (copper, a glass pane and a bucket) makes a fluid disk from the same chip instead."],
+    [item("ironvault:stellar_storage_disk")], deps=["netherite_disk", C6 + "wither", C7 + "end_crystal"], rewards=[levels(5)])
+c.q("advanced_autocrafter", *P["advanced_autocrafter"], "Advanced Autocrafter", [
+    "Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter. It crafts four times as fast, works on up to four steps of a job at once, and queues 32 jobs."],
+    [item("ironvault:advanced_autocrafter")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
+c.q("upgrades", *P["upgrades"], "Speed and Stacks", [
+    "Up to four Speed Upgrades (redstone and sugar around a Vault Circuit) make the Advanced Autocrafter up to five times as fast. Up to four Stack Upgrades (redstone, iron and chests around a Vault Circuit) each open another row of patterns, up to 45."],
+    [item("ironvault:speed_upgrade"), item("ironvault:stack_upgrade")], deps=["advanced_autocrafter"], rewards=[levels(2)])
+c.q("job_requester", *P["job_requester"], "Keeping Stock", [
+    "A Job Requester (ferrite, a comparator, Vault Circuits, a Terminal and a clock) keeps items in stock by asking the Autocrafters for jobs. It crafts nothing itself, so the network needs patterns for everything it asks for. Keep circuits, alloys and pellets on hand for the Forge."],
+    [item("ironvault:job_requester")], deps=["advanced_autocrafter"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- Finale
@@ -2074,10 +2144,15 @@ REWARDS = {
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),
     },
     "chapter_9_deep_archive": {
-        "journal": (5, potion("night_vision", 2)), "deep_dark": (4, ("minecraft:white_wool", 16)), "glow": (4, ("minecraft:glowstone", 8)),
-        "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)), "relic": (20, "minecraft:recovery_compass"), "vault": (25,),
+        "journal": (5, potion("night_vision", 2)), "deep_dark": (4, ("minecraft:white_wool", 16)), "camp": (3, ("minecraft:white_carpet", 16)),
+        "sensor": (2, ("minecraft:amethyst_shard", 4)), "softly": (1, ("minecraft:white_wool", 16)), "glowstone": (2, ("minecraft:glowstone", 8)),
+        "tinted": (1, ("minecraft:amethyst_shard", 8)), "carrot": (1, ("minecraft:golden_carrot", 8)), "glow_ink": (1, ("minecraft:glow_ink_sac", 2)),
+        "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
         "warden": (10, ("minecraft:echo_shard", 4)), "blue_canister": (3, "minecraft:totem_of_undying"), "soul_canister": (3, ("minecraft:golden_apple", 4)),
-        "sculk": (5, ("minecraft:experience_bottle", 16)),
+        "echo": (3, "minecraft:compass"), "recovery": (2, ("minecraft:echo_shard", 2)), "sculk": (5, ("minecraft:experience_bottle", 16)),
+        "trims": (2, ("minecraft:diamond", 7)),
+        "netherite_disk": (3, "ironvault:disk_housing"), "stellar_disk": (5, "ironvault:fluid_disk_housing"),
+        "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)), "upgrades": (3, "ironvault:speed_upgrade"), "job_requester": (2, ("ironvault:vault_circuit", 4)),
     },
     "finale_the_fold": {
         "coordinates": (10, ("minecraft:netherite_ingot", 2)), "second_set": (25, ("minecraft:netherite_ingot", 4)),

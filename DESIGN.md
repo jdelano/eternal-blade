@@ -611,9 +611,9 @@ from the same list of mods.
 
 **Phase 1 (done):**
 
-- **The quest book:** the prologue, chapters 1 to 9 and the finale, 341 quests, plus the Exchange. Each chapter stays
+- **The quest book:** the prologue, chapters 1 to 9 and the finale, 385 quests, plus the Exchange. Each chapter stays
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
-  comes next, and **Meridian Marks** (`eternalblade:coin`), about 1,900 across the story. Every armor tier and heart
+  comes next, and **Meridian Marks** (`eternalblade:coin`), about 2,000 across the story. Every armor tier and heart
   canister has its quest, in the chapter the table above puts it.
 - **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
   chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
@@ -671,6 +671,11 @@ be completed yet. All textures are placeholders.
    recipe's other ingredients.
 7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
+8. **Armor on the Moon:** Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with an
+   Oxygen Module) or in a sealed room an Oxygen Distributor fills. The MekaSuit can't hold air, so it only works on the
+   Moon indoors. Either Ada's workshop is sealed and keeps its air (so the Breach is fought indoors, in any armor), or
+   the companion mod lets a MekaSuit helmet with a module count as a space suit. The Eternal Armor has the same
+   question if players take it to the Moon.
 
 ## Remind John later
 
