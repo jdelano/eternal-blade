@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.item.EngineHeartItem;
 import dev.eternalblade.item.JournalItem;
 import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
@@ -36,6 +37,9 @@ public final class ModItems {
     /** From the Archive's vault, the last in the story: picking it up reveals the Blend's last square. */
     public static final DeferredItem<LoreItem> FORGE_PLANS = lore("forge_plans", Rarity.EPIC, 1);
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
+    /** Torn out of the Maelstrom's wreck: Ilse Marrow's vault opens once it's set on the pedestal outside her door. */
+    public static final DeferredItem<EngineHeartItem> ENGINE_HEART = ITEMS.registerItem("engine_heart", EngineHeartItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** The Meridian Mark: what quests pay, and what the quest book's Exchange chapter takes. */
     public static final DeferredItem<LoreItem> COIN = lore("coin", Rarity.UNCOMMON, 64);
 
@@ -88,7 +92,7 @@ public final class ModItems {
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("maelstrom_hull", props -> new BlockItem(ModBlocks.MAELSTROM_HULL.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
-        ITEMS.registerItem("maelstrom_heart", props -> new BlockItem(ModBlocks.MAELSTROM_HEART.get(), props),
+        ITEMS.registerItem("heart_pedestal", props -> new BlockItem(ModBlocks.HEART_PEDESTAL.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",

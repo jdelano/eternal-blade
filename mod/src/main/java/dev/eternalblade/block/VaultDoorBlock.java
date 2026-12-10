@@ -19,7 +19,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A Meridian vault door. It opens only for a player wearing its chapter's Relic, closes itself again after a moment,
- * and can't be broken, pushed or opened with redstone, so no other gear gets a player past it.
+ * and can't be broken, pushed or opened with redstone, so no other gear gets a player past it. An empty
+ * {@link HeartPedestalBlock} beside it (Ilse Marrow's vault has one) keeps it shut even then.
  */
 public class VaultDoorBlock extends DoorBlock {
     /** How long the door stays open: long enough to step through, too short to hold it for a team. */
@@ -41,6 +42,10 @@ public class VaultDoorBlock extends DoorBlock {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!Relics.isWearing(player, relic)) {
             player.sendOverlayMessage(Component.translatable("message.eternalblade.vault_door_locked", Component.translatable(relic.item().getDescriptionId())));
+            return InteractionResult.SUCCESS;
+        }
+        if (HeartPedestalBlock.holdsShut(level, pos)) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.vault_door_heart"));
             return InteractionResult.SUCCESS;
         }
         setOpen(player, level, state, pos, true);

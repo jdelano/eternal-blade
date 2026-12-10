@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heart=false": {
+      "model": "eternalblade:block/heart_pedestal"
+    },
+    "heart=true": {
+      "model": "eternalblade:block/heart_pedestal_filled"
+    }
+  }
+}

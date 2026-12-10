@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.block.HeartPedestalBlock;
 import dev.eternalblade.block.MaelstromHeartBlock;
 import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.ReactorCoreBlock;
@@ -79,9 +80,13 @@ public final class ModBlocks {
     /** The broken hull of the engine that became Entropy, cracked through with its light (see {@link dev.eternalblade.halcyon.Maelstrom}). */
     public static final DeferredBlock<Block> MAELSTROM_HULL = BLOCKS.registerSimpleBlock("maelstrom_hull",
             () -> unbreakable().mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 7).sound(SoundType.NETHERITE_BLOCK));
-    /** The engine's heart, inside the hull: the ring of hull circles it. */
+    /** The engine's heart, inside the hull: the ring of hull circles it. A player wearing the Stormeye Anchor can tear it out. */
     public static final DeferredBlock<MaelstromHeartBlock> MAELSTROM_HEART = BLOCKS.registerBlock("maelstrom_heart", MaelstromHeartBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 15).sound(SoundType.NETHERITE_BLOCK));
+    /** Where the engine's heart goes, outside Ilse Marrow's vault door: the door stays shut until it's there. */
+    public static final DeferredBlock<HeartPedestalBlock> HEART_PEDESTAL = BLOCKS.registerBlock("heart_pedestal", HeartPedestalBlock::new,
+            () -> unbreakable().mapColor(MapColor.TERRACOTTA_GRAY).noOcclusion().sound(SoundType.TUFF_BRICKS)
+                    .lightLevel(state -> state.getValue(HeartPedestalBlock.HEART) ? 12 : 0));
 
     static {
         for (Relic relic : Relic.values()) {

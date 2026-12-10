@@ -220,7 +220,8 @@ right: back home it sets a chunk's weather, so it can keep the base clear, water
 chunk for a charged enderman farm.
 
 **The core:** the Maelstrom, a storm that never ends over the ruins of the engine that became Entropy. Its vault
-needs the **Stormeye Anchor**: wherever its wearer stands is the eye of the storm.
+needs the **Stormeye Anchor**: wherever its wearer stands is the eye of the storm. It also needs the engine's heart,
+torn out of the wreck and set on a pedestal outside the vault door.
 
 The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, with its ring of blocks):
 
@@ -234,8 +235,25 @@ The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, 
   (`client/MaelstromHeartRenderer`), glow through the storm and show from 320 blocks.
 - **The crater.** The crater floor is strewn with what fell: plates half buried, arcs of the ring standing on end,
   copper columns with lightning rods, and pipes of copper grate.
+- **Taking the heart.** A player wearing the Stormeye Anchor takes the heart bare-handed (right-click). It comes away
+  as the **Heart of the Engine** item; anyone else is thrown back. Getting to it means flying or building 58 blocks
+  up and climbing in through a broken corner of the hull.
+- **The ring falls.** With the heart gone, the ring stops dead and shudders, then gives way a piece at a time, round
+  from where it first breaks (`halcyon/MaelstromCollapse`). The plates hanging round the hull fall with it.
+  - Each piece is flung outward and on the way it was turning, and tumbles down onto the crater, where it bursts.
+  - The bigger pieces that land on the crater's floor stay there as hull blocks, at least 7 blocks from the middle.
+  - Lightning (for show only) strikes the hull as the heart comes out, and a few of the pieces as they land.
+  - The falling pieces are block displays, never saved. The ring's shape is shared with the client's renderer in
+    `halcyon/MaelstromRing`, so the pieces fall from exactly where they were drawn.
+  - The storms keep going.
+- **The heart item.** There's one, and it never despawns or burns. If it's lost, an operator can give another with
+  `/eternalblade maelstrom heart`.
 - **Ilse Marrow's vault.** Stairs at the crater's middle, between two Meridian pillars, lead down to it. Its
   antechamber is a hall of tuff and weathered copper lit by copper bulbs, and the vault walls are copper.
+  - The **Heart Pedestal** stands in the middle of the hall, under its lantern, and a sign by the door says what it's
+    for. Until the heart is set on it, the door won't open even for the Anchor. Once set, the heart stays.
+  - Any vault door with an empty Heart Pedestal within 5 blocks stays shut (`block/HeartPedestalBlock`).
+  - A Maelstrom built before the pedestal existed gets one, and the sign, the first time its vault's land loads.
 - **When it's built.** The wreck is too big to build piece by piece as land loads. When a player first comes within
   700 blocks, its land is loaded in the background and the wreck is built in one go.
 - **Getting there.** The Stormeye Anchor's quest gives a map to it.
@@ -839,7 +857,8 @@ from the same list of mods.
     vault is walled in books.
   - **Ilse Marrow (the Maelstrom, in Halcyon):** there is one, under the wreck at the Maelstrom's eye (see
     [Halcyon](#halcyon)). Stairs between two Meridian pillars in the crater's floor go down to a hall of tuff and
-    weathered copper, with copper columns and copper bulbs. The vault is walled in copper.
+    weathered copper, with copper columns and copper bulbs. The vault is walled in copper. The door stays shut until
+    the engine's heart is set on the pedestal in the middle of the hall.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
@@ -856,9 +875,9 @@ from the same list of mods.
     or show where both gates are.
   - `/eternalblade town here|list|map|signs`: build a town where they stand, list the towns, get a map to the nearest
     one, or point the capital's signposts with arrows.
-  - `/eternalblade maelstrom here|map|storms|info`: move the Maelstrom to where they stand and build it, get a map to
-    it, start its storms again, or show where it is. `here` and `storms` pin a new set of storms; the old set stays
-    until `/storms unpin` or `/storms clear`.
+  - `/eternalblade maelstrom here|map|storms|heart|info`: move the Maelstrom to where they stand and build it, get a
+    map to it, start its storms again, get a Heart of the Engine, or show where it is. `here` and `storms` pin a new
+    set of storms; the old set stays until `/storms unpin` or `/storms clear`.
 
 **Stopgap until the last vault exists:** chapter 8's vault quest asks players to reach the Fold Coordinates, and gives
 the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)

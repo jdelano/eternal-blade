@@ -198,8 +198,22 @@ lang.update({
     f"item.{NS}.town_map.hint": "A ruined Meridian town. Its storm cellar is by the well.",
     f"block.{NS}.maelstrom_hull": "Maelstrom Hull",
     f"block.{NS}.maelstrom_heart": "Heart of the Engine",
+    f"item.{NS}.engine_heart": "Heart of the Engine",
+    f"item.{NS}.engine_heart.lore.1": "Torn out of the engine that became Entropy. It's still beating.",
+    f"item.{NS}.engine_heart.lore.2": "Set it on the pedestal outside Ilse Marrow's vault, and her door will open.",
+    f"block.{NS}.heart_pedestal": "Heart Pedestal",
+    f"message.{NS}.maelstrom_heart_repels": "The heart's storm throws you back. Only someone wearing the %s could hold on to it.",
+    f"message.{NS}.maelstrom_heart_taken": "You tear the heart out of the engine, and its ring starts to fall!",
+    f"message.{NS}.heart_pedestal_empty": "The pedestal waits for the Heart of the Engine, still turning in the wreck above the crater.",
+    f"message.{NS}.heart_pedestal_full": "The heart is set fast. The door will open now for the Stormeye Anchor.",
+    f"message.{NS}.heart_set": "The heart settles onto the pedestal, and somewhere in the door a lock draws back.",
+    f"message.{NS}.vault_door_heart": "The door won't move: the pedestal before it is empty. Set the Heart of the Engine on it.",
+    f"sign.{NS}.heart_pedestal.0": "The door opens",
+    f"sign.{NS}.heart_pedestal.1": "for its heart.",
+    f"sign.{NS}.heart_pedestal.2": "Set it on the",
+    f"sign.{NS}.heart_pedestal.3": "pedestal. -I.M.",
     f"item.{NS}.maelstrom_map": "Map to the Maelstrom",
-    f"item.{NS}.maelstrom_map.hint": "Ilse's vault is under the engine's wreck, at the storm's eye.",
+    f"item.{NS}.maelstrom_map.hint": "Ilse's vault is under the engine's wreck, at the storm's eye. Its heart opens her door.",
 })
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
@@ -381,7 +395,7 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
-    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart"]
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
@@ -645,16 +659,37 @@ write(f"assets/{NS}/models/block/waygate_portal.json", {"ambientocclusion": Fals
 # The Maelstrom's hull: dark plates, and over them its cracks, glowing (a second, emissive layer of the same cube).
 # The heart glows through its plates the same way.
 SIDES = ("down", "up", "north", "south", "west", "east")
-def glowing_cube(name, base, glow):
+def glowing_cube(name, base, glow, item=True):
     write(f"assets/{NS}/models/block/{name}.json", {"parent": "minecraft:block/block",
           "textures": {"particle": f"{NS}:block/{base}", "base": f"{NS}:block/{base}", "glow": f"{NS}:block/{glow}"},
           "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#base", "cullface": d} for d in SIDES}},
                        {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False,
                         "faces": {d: {"texture": "#glow", "cullface": d} for d in SIDES}}]})
     write(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
-    item_def(name, f"{NS}:block/{name}")
+    if item: item_def(name, f"{NS}:block/{name}")
 glowing_cube("maelstrom_hull", "maelstrom_hull", "maelstrom_hull_cracks")
-glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow")
+# The heart has no block item: torn out, it's the Heart of the Engine, drawn as the block.
+glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow", item=False)
+item_def("engine_heart", f"{NS}:block/maelstrom_heart")
+# The heart's pedestal outside Ilse's vault, in her tuff and copper: a plinth, a copper column and a seat; set on it, the
+# heart, a small cube turned corner-on, glowing. The shapes in HeartPedestalBlock follow these models.
+pedestal = {"particle": "minecraft:block/polished_tuff", "tuff": "minecraft:block/polished_tuff",
+            "copper": "minecraft:block/weathered_cut_copper", "seat": "minecraft:block/chiseled_tuff_top"}
+pedestal_parts = [
+    box((1, 0, 1), (15, 2, 15), {d: "#tuff" for d in ALL6}),
+    box((4, 2, 4), (12, 8, 12), {d: "#copper" for d in SIDES4}),
+    box((2, 8, 2), (14, 10, 14), {"down": "#tuff", "up": "#seat", **{d: "#tuff" for d in SIDES4}},
+        {"up": [2, 2, 14, 14], "down": [2, 2, 14, 14], **{d: [2, 6, 14, 8] for d in SIDES4}})]
+write(f"assets/{NS}/models/block/heart_pedestal.json", {"parent": "minecraft:block/block", "textures": pedestal, "elements": pedestal_parts})
+heart_spin = {"origin": [8, 13, 8], "axis": "y", "angle": 45}
+whole = {d: [0, 0, 16, 16] for d in ALL6}
+write(f"assets/{NS}/models/block/heart_pedestal_filled.json", {"parent": "minecraft:block/block", "textures": {
+      **pedestal, "base": f"{NS}:block/maelstrom_hull", "glow": f"{NS}:block/maelstrom_heart_glow"}, "elements": pedestal_parts + [
+    box((5, 10, 5), (11, 16, 11), {d: "#base" for d in ALL6}, whole, rotation=heart_spin),
+    box((5, 10, 5), (11, 16, 11), {d: "#glow" for d in ALL6}, whole, rotation=heart_spin, light_emission=15, shade=False)]})
+write(f"assets/{NS}/blockstates/heart_pedestal.json", {"variants": {"heart=false": {"model": f"{NS}:block/heart_pedestal"},
+                                                                     "heart=true": {"model": f"{NS}:block/heart_pedestal_filled"}}})
+item_def("heart_pedestal", f"{NS}:block/heart_pedestal")
 write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
                                                                      "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
 print("lang entries:", len(lang))

@@ -1,20 +1,26 @@
 package dev.eternalblade.vault;
 
+import dev.eternalblade.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CopperBulbBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Ilse Marrow's vault, under the wreck of the engine at the Maelstrom's eye (see
  * {@link dev.eternalblade.halcyon.Maelstrom}): stairs down from the crater's floor into a hall of tuff and weathered
- * copper, the weather-watcher's materials, lit by copper bulbs, and the vault at its end.
+ * copper, the weather-watcher's materials, lit by copper bulbs, and the vault at its end. In the middle of the hall
+ * stands the pedestal for the engine's heart: the vault's door stays shut until the heart is on it.
  */
-final class MaelstromVault {
+public final class MaelstromVault {
     private static final int DEPTH = 7;
     private static final int FRONT = -DEPTH - 1;
     private static final int TOP = 14;
@@ -56,6 +62,34 @@ final class MaelstromVault {
 
         Palette palette = new Palette(copper, polished, oxidized, Blocks.WAXED_OXIDIZED_COPPER.defaultBlockState(), bulb, false,
                 Blocks.WAXED_CHISELED_COPPER.defaultBlockState(), Blocks.DARK_OAK_WALL_SIGN);
-        return Rooms.vault(c, VaultKind.MAELSTROM, palette, random);
+        BlockPos door = Rooms.vault(c, VaultKind.MAELSTROM, palette, random);
+        heart(c);
+        return door;
+    }
+
+    /**
+     * Adds the heart's pedestal and its sign to a vault built before it had them (whose door, its lower half, is at
+     * door), unless the hall has something else where the pedestal goes.
+     */
+    public static void addHeart(ServerLevel level, BlockPos door) {
+        BlockState state = level.getBlockState(door);
+        if (!state.hasProperty(DoorBlock.FACING)) return;
+        Canvas c = Canvas.at(level, door, state.getValue(DoorBlock.FACING), 5, 2, 0);
+        if (c.get(5, 2, -4).isAir()) heart(c);
+    }
+
+    /**
+     * The pedestal the engine's heart goes on, in the middle of the hall under its lantern (the door stays shut until
+     * the heart is on it), and a note from Ilse beside the door saying so.
+     */
+    private static void heart(Canvas c) {
+        c.set(5, 2, -4, ModBlocks.HEART_PEDESTAL.get().defaultBlockState());
+        c.set(3, 3, -1, Rooms.facing(Blocks.DARK_OAK_WALL_SIGN.defaultBlockState(), c.front));
+        if (c.level.getBlockEntity(c.pos(3, 3, -1)) instanceof SignBlockEntity sign) {
+            SignText text = sign.getFrontText();
+            for (int line = 0; line < 4; line++) text = text.setMessage(line, Component.translatable("sign.eternalblade.heart_pedestal." + line));
+            sign.setText(text, true);
+            sign.setWaxed(true);
+        }
     }
 }

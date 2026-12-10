@@ -962,12 +962,56 @@
 			]
 		},
 		{
+			id: "5608A335D3E9C4C6",
+			x: 14.5,
+			y: 1.5,
+			shape: "diamond",
+			size: 1.5,
+			dependencies: ["5A610DCF250D2B86"],
+			tasks: [
+				{
+					id: "22846BBA14AE0AAD",
+					type: "item",
+					item: {
+						id: "eternalblade:engine_heart",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "33C3B3D0B58E90CE",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "3B82559DF55C8E62",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10
+				},
+				{
+					id: "407E05B7E2821B2F",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
 			id: "0CD68AB99B8D5F6D",
-			x: 15,
+			x: 17,
 			y: 1.5,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["5A610DCF250D2B86"],
+			dependencies: ["5608A335D3E9C4C6"],
 			tasks: [
 				{
 					id: "57382BFDB891D6DC",
@@ -998,7 +1042,7 @@
 		},
 		{
 			id: "18D8B41B84112169",
-			x: 15,
+			x: 17,
 			y: -2.25,
 			dependencies: ["0CD68AB99B8D5F6D"],
 			optional: true,

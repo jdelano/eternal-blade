@@ -3,7 +3,9 @@ package dev.eternalblade.halcyon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.site.DigSites;
+import dev.eternalblade.vault.MaelstromVault;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -36,6 +38,9 @@ import org.jspecify.annotations.Nullable;
  * tornadoes of EF3 and up. They never weaken and never end. The wreck itself is too big to build as its land happens
  * to load, so when a player first comes within {@link #APPROACH} blocks its land is loaded on purpose, in the
  * background, and the wreck is built once it's all there (see {@link MaelstromBuilder}).
+ *
+ * <p>The vault's door stays shut until the engine's heart is set on the pedestal before it: a player wearing the
+ * Stormeye Anchor tears the heart out of the hull, and the ring round it comes down (see {@link MaelstromCollapse}).
  */
 public final class Maelstrom extends SavedData {
     private static final int MIN_DISTANCE = 1500, MAX_DISTANCE = 2400;
@@ -51,24 +56,28 @@ public final class Maelstrom extends SavedData {
             BlockPos.CODEC.optionalFieldOf("eye").forGetter(data -> Optional.ofNullable(data.eye)),
             Codec.STRING.optionalFieldOf("phase", CHOSEN).forGetter(data -> data.phase),
             Codec.BOOL.optionalFieldOf("storms", false).forGetter(data -> data.storms),
-            BlockPos.CODEC.optionalFieldOf("door").forGetter(data -> Optional.ofNullable(data.door))
-    ).apply(instance, (eye, phase, storms, door) -> new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null))));
+            BlockPos.CODEC.optionalFieldOf("door").forGetter(data -> Optional.ofNullable(data.door)),
+            Codec.BOOL.optionalFieldOf("pedestal", false).forGetter(data -> data.pedestal)
+    ).apply(instance, (eye, phase, storms, door, pedestal) -> new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null), pedestal)));
     private static final SavedDataType<Maelstrom> TYPE = new SavedDataType<>(EternalBlade.id("maelstrom"), Maelstrom::new, CODEC);
 
     private @Nullable BlockPos eye;
     private String phase;
     private boolean storms;
     private @Nullable BlockPos door;
+    /** Whether the vault has its pedestal for the engine's heart: vaults built before there was one get it added. */
+    private boolean pedestal;
 
     private Maelstrom() {
-        this(null, CHOSEN, false, null);
+        this(null, CHOSEN, false, null, false);
     }
 
-    private Maelstrom(@Nullable BlockPos eye, String phase, boolean storms, @Nullable BlockPos door) {
+    private Maelstrom(@Nullable BlockPos eye, String phase, boolean storms, @Nullable BlockPos door, boolean pedestal) {
         this.eye = eye;
         this.phase = phase;
         this.storms = storms;
         this.door = door;
+        this.pedestal = pedestal;
     }
 
     private static Maelstrom get(MinecraftServer server) {
@@ -147,6 +156,11 @@ public final class Maelstrom extends SavedData {
             if (!level.hasChunksAt(eye.getX() - REACH, eye.getZ() - REACH, eye.getX() + REACH, eye.getZ() + REACH)) return;
             data.build(level, Halcyon.groundAt(level, eye.getX(), eye.getZ()));
             data.force(level, false);
+        } else if (!data.pedestal && data.door != null && level.isLoaded(data.door)) {
+            MaelstromVault.addHeart(level, data.door);
+            data.pedestal = true;
+            data.setDirty();
+            EternalBlade.LOGGER.info("Added the heart's pedestal to the Maelstrom's vault at {}", data.door.toShortString());
         }
     }
 
@@ -168,6 +182,7 @@ public final class Maelstrom extends SavedData {
         }
         eye = builder.eye();
         phase = BUILT;
+        pedestal = true;
         setDirty();
         EternalBlade.LOGGER.info("Built the Maelstrom at {}, its vault's door at {} ({} ms)", eye.toShortString(),
                 door == null ? "nowhere" : door.toShortString(), (System.nanoTime() - start) / 1_000_000);
@@ -185,6 +200,10 @@ public final class Maelstrom extends SavedData {
                                         .executes(context -> map(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("here").executes(context -> here(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("storms").executes(context -> storms(context.getSource())))
+                        .then(Commands.literal("heart")
+                                .executes(context -> heart(List.of(context.getSource().getPlayerOrException())))
+                                .then(Commands.argument("targets", EntityArgument.players())
+                                        .executes(context -> heart(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))));
     }
 
@@ -201,6 +220,15 @@ public final class Maelstrom extends SavedData {
         for (ServerPlayer player : players) {
             ItemStack map = DigSites.siteMap(level, eye, "item.eternalblade.maelstrom_map", "item.eternalblade.maelstrom_map.hint");
             if (!player.getInventory().add(map)) player.drop(map, false);
+        }
+        return players.size();
+    }
+
+    /** Gives each player a Heart of the Engine: for testing, or to replace one that's been lost. */
+    private static int heart(Collection<ServerPlayer> players) {
+        for (ServerPlayer player : players) {
+            ItemStack heart = new ItemStack(ModItems.ENGINE_HEART.get());
+            if (!player.getInventory().add(heart)) player.drop(heart, false);
         }
         return players.size();
     }
@@ -238,7 +266,8 @@ public final class Maelstrom extends SavedData {
     private static int info(CommandSourceStack source) {
         Maelstrom data = get(source.getServer());
         String where = data.eye == null ? "not chosen yet" : data.eye.toShortString() + " in Halcyon, " + data.phase
-                + (data.door != null ? ", its vault's door at " + data.door.toShortString() : "") + (data.storms ? ", storms pinned" : "");
+                + (data.door != null ? ", its vault's door at " + data.door.toShortString() : "") + (data.storms ? ", storms pinned" : "")
+                + (data.pedestal ? "" : ", its vault's pedestal not added yet");
         source.sendSuccess(() -> Component.literal("The Maelstrom: " + where), false);
         return 1;
     }

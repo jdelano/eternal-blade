@@ -21,7 +21,8 @@ import org.jspecify.annotations.Nullable;
 final class MaelstromBuilder {
     static final int CRATER = 26;
     static final int HOVER = 58;
-    private static final int HALF = 5;
+    /** Half the hull's width: it runs from HALF one side of the heart to HALF the other. */
+    static final int HALF = 5;
 
     private final ServerLevel level;
     /** The middle of the crater, on the ground before it was dug. */

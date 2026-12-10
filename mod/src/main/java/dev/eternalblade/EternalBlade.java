@@ -6,6 +6,7 @@ import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.halcyon.Maelstrom;
+import dev.eternalblade.halcyon.MaelstromCollapse;
 import dev.eternalblade.halcyon.Towns;
 import dev.eternalblade.halcyon.WaygateAssembly;
 import dev.eternalblade.halcyon.Waygates;
@@ -62,6 +63,7 @@ public final class EternalBlade {
         WaygateAssembly.register(NeoForge.EVENT_BUS);
         Towns.register(NeoForge.EVENT_BUS);
         Maelstrom.register(NeoForge.EVENT_BUS);
+        MaelstromCollapse.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
     }
 

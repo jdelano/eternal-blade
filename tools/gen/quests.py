@@ -1354,7 +1354,8 @@ ch.append(c)
 # The way in runs right from the journal: the Waygate, then Halcyon, with the teleporters above it and the radar, the
 # siren and a primer on the storms below. From Halcyon, a column of what the storms leave behind (and the ruined towns
 # at its foot). Hail, rain, lightning, twisted wood and shaken sand make the Storm Core; the core, an End Crystal and
-# charged pearls the Weather Controller. The controller and the cellar's Schematic make the Anchor, then the Maelstrom.
+# charged pearls the Weather Controller. The controller and the cellar's Schematic make the Anchor; wearing it, take the
+# engine's heart out of the Maelstrom's wreck, and set it on the pedestal outside Ilse's vault.
 # Under the journal, Mystical Agriculture's last two tiers.
 P = {
     "waygate": (1.75, 0),
@@ -1377,8 +1378,9 @@ P = {
     "harbor": (12, -4),
     "cellar": (8, 4.5),
     "relic": (12, 1.5),
-    "vault": (15, 1.5),
-    "charged_farm": (15, -2.25),
+    "heart": (14.5, 1.5),
+    "vault": (17, 1.5),
+    "charged_farm": (17, -2.25),
     "imperium": (0, 6),
     "imperium_armor": (1.75, 6),
     "supremium": (1.75, 7.5),
@@ -1494,11 +1496,16 @@ relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "",
     "Here's a map to the Maelstrom."],
     ["cellar", "controller", C6 + "ultimate"], rewards=[maelstrom_map()])
-vault_quest(c, 7, *P["vault"], "The Maelstrom", [
+c.q("heart", *P["heart"], "The Heart of the Engine", [
     "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes of EF3 and up one after another. You'll see it from far off, under the storm: the hull of the engine that became Entropy, floating over its eye with the broken ring of its plates still circling it.",
     "",
-    "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to it, and its door opens for the Stormeye Anchor."],
-    [], ["relic"])
+    "The engine's heart is still turning inside that hull, nearly sixty blocks over the crater. Get up to it (fly, or build your way up) and climb in through one of its broken corners. Wearing the Stormeye Anchor you can take the heart bare-handed; anyone else, its storm throws back.",
+    "",
+    "Once it's out, nothing holds the ring up. Don't be standing under it."],
+    [item(EB + "engine_heart")], deps=["relic"], rewards=[levels(5)], shape="diamond", size=1.5)
+vault_quest(c, 7, *P["vault"], "The Maelstrom", [
+    "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to a hall with a pedestal in the middle. Set the Heart of the Engine on it, and the vault's door opens for the Stormeye Anchor."],
+    [], ["heart"])
 c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
     "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
     [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -2185,8 +2192,8 @@ REWARDS = {
         "lightning": (4, "storms:lightning_in_a_bottle"), "twisted": (3, ("storms:twisted_planks", 4)), "shaken": (3, ("storms:shaken_sand", 4)),
         "towns": (2, ("minecraft:torch", 32)), "storm_core": (5, ("storms:bottled_rain", 2)), "end_crystal": (2, ("minecraft:ghast_tear", 2)),
         "controller": (6, "storms:lightning_in_a_bottle"), "harbor": (2, ("minecraft:lightning_rod", 4)),
-        "cellar": (5, ("storms:charged_ender_pearl", 2)), "relic": (20, ("mekanism:ultimate_control_circuit", 2)), "vault": (25,),
-        "charged_farm": (5, "minecraft:ender_chest"),
+        "cellar": (5, ("storms:charged_ender_pearl", 2)), "relic": (20, ("mekanism:ultimate_control_circuit", 2)),
+        "heart": (10, ("minecraft:golden_apple", 2)), "vault": (25,), "charged_farm": (5, "minecraft:ender_chest"),
         "imperium": (3, "mysticalagriculture:infusion_crystal"), "imperium_armor": (5, ("mysticalagriculture:imperium_essence", 4)),
         "supremium": (4, ("mysticalagriculture:imperium_essence", 8)), "supremium_armor": (5, ("iceandfire:dragonsteel_fire_ingot", 2)),
         "master_crystal": (2, ("mysticalagriculture:supremium_essence", 8)),
