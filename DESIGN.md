@@ -525,8 +525,8 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 **Its look** is drawn by hand, pixel by pixel, in `tools/gen/eternium_art.py` (called by `gen_textures.py`), after
 John's concept sheet and his sample of the helm, in a dark, regal palette: blackened steel plate, deep royal-blue
 pauldrons and thigh plates, bronze trim and belt, a bronze-framed violet gem on the chest and violet seams down the legs. The Crown is
-a great helm with a crest running over its top and down its face to the black T of its visor (the eyes glow violet in
-the slit, a dark mouth runs down between the cheek plates), bronze straps with rivets down its sides, and nine bronze points tipped with violet standing on a bronze
+a great helm with a crest running over its top and down its face to the black T of its visor (a slit two pixels tall that
+stops short of the helm's edges, an eye glowing violet near each end; a dark mouth runs down between the cheek plates), bronze straps with rivets down its sides, and nine bronze points tipped with violet standing on a bronze
 circlet, one for each Relic fused into it. The other pieces' icons keep the shapes of vanilla armor's. The worn textures are the `eternalblade:eternium` equipment asset; the
 Crown's crest and points are real geometry, a model of its own (`client/CrownModel.java`) wrapped around whatever helmet
 model the wearer has. Until the armor is built, its four pieces can be worn to show the art, but do nothing.
