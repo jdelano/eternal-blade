@@ -1226,7 +1226,9 @@ c.q("fusion", 2.5, -1, "Fusion", [
      item("mekanism:laser", 3), item("mekanism:laser_amplifier")],
     deps=["journal", "chapter_5_half_life/waste", "chapter_5_half_life/ultimate", "chapter_2_shrouded_manor/energy_cube"], rewards=[levels(10)])
 c.q("sps", 4.5, -1, "Antimatter", [
-    "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser."],
+    "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser.",
+    "",
+    "Each MekaSuit piece takes an antimatter pellet. Make one and this quest gives you three more: enough for a whole suit."],
     [item("mekanism:sps_casing", 32), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil"), item("mekanism:pellet_antimatter")],
     deps=["fusion", "chapter_5_half_life/plastics"], rewards=[levels(10)])
 c.q("cores", 4.5, 1, "Cores and Tablets", [
@@ -1542,7 +1544,7 @@ REWARDS = {
     },
     "chapter_9_ninth_engine": {
         "journal": (5, ("mekanism:ultimate_control_circuit", 2)), "schematic": (5, "mekanism:teleportation_core"),
-        "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_polonium", 4)),
+        "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_antimatter", 3)),
         "cores": (5, ("stellaris:desh_ingot", 2)), "flux": (4, ("fluxnetworks:flux_point", 2)),
         "uplink": (5, ("minecraft:redstone_block", 8)), "relic": (20, ("mekanism:energy_tablet", 2)),
         "stabilizer": (5, "minecraft:netherite_ingot"), "vault": (25, ("minecraft:netherite_ingot", 2)),

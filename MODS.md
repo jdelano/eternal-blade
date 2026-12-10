@@ -59,14 +59,25 @@ upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so 
 Files in `kubegroovy/data/` override the mods' own data files. Each one below turns a recipe off with a
 `neoforge:conditions` entry of type `neoforge:never` (NeoForge 26.1 renamed `neoforge:false`, and a file with the old
 name fails to load). Creative flight is the Skyward Gyroscope's perk, so nothing else gives
-it during the chapters, and weather control is a Storms reward.
+it during the chapters.
 
 | What | File |
 |---|---|
 | Mystical Agriculture's Flight augment | `kubegroovy/data/mysticalagriculture/recipe/augment/flight.json` |
 | Every pylon but the Harvester Pylon (Expulsion, Infusion, Interdiction, Protection), and the filters they take | `kubegroovy/data/pylons/recipe/*.json`. They're also hidden from JEI by `kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json`. The Infusion Pylon gives permanent potion effects, which would undercut the armor progression |
 
-Checked in game: `/recipe give` reports each of these recipes as unknown.
+Checked in game: `/recipe give` reports the Flight augment's recipe as unknown. The pylon recipes still need the same
+check.
+
+## Changed recipes
+
+These replace a mod's recipe with one in `kubegroovy/data/` under the same name. Armor upgrades use Cucumber's
+`cucumber:shaped_transfer_damage` recipe (the one Mystical Agriculture uses for its own armor), which copies the old
+piece's enchantments, name and wear onto the new one, so players enchant once and keep it all the way up.
+
+| What | Change | File |
+|---|---|---|
+| MekaSuit (all four pieces) | A dragonsteel piece of the same slot, any element, in the middle instead of netherite, and an antimatter pellet instead of the Basic Induction Cell | `kubegroovy/data/mekanism/recipe/mekasuit_*.json` |
 
 ## Set in the pack's configs
 

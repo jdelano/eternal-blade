@@ -66,7 +66,7 @@ hash = "313c758d8afda5cd92f1e4a63ace13effee7055fe24f12a6fc4a3fc33c3eb808"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_ninth_engine.json5"
-hash = "d06944594f251a12c7e900e276453468899f98fc0f42bacf30af5a18a0632ea0"
+hash = "5a37d39c378605696029fd599d9000fa909b637881d788787d0e92cba5048ae6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
@@ -122,7 +122,7 @@ hash = "6439132304249410b3b9bd2db5e3c6741929d2899f05b3715563f40e04ecc993"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_ninth_engine.json5"
-hash = "46f31103b90d4dd380923e6375d3399b039184680f5e538cf9f592b1392c56da"
+hash = "c7112f3f7d4051b4445a8e8918f4fe917f8d79ed4638e3d57781c52cd5630a06"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
@@ -167,6 +167,22 @@ hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
 hash = "5d931edaca6bb0af52a901f4a0c5aa88a912b770d4770384b70f6ac772ea5e07"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/mekasuit_bodyarmor.json"
+hash = "d1ce020bbdea430a642c37e9041eff82ce25f7759f58ca9905dbda6963175e09"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/mekasuit_boots.json"
+hash = "d2094d1eb5917a21167b286436a593aa55acb2e99f08158ef26199da9210d229"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/mekasuit_helmet.json"
+hash = "1a4ae100d908d90465941c70493a1947faa100758216fc36d7a4464b50fc1d43"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/mekasuit_pants.json"
+hash = "f095701f2ce57e48924a168bf95b8f4c3df31780361e5e2ef81531fb20644814"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
