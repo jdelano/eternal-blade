@@ -1643,7 +1643,7 @@ c.q("lithium", *P["lithium"], "Lithium and Tritium", [
     "",
     picture("thermal_evaporation"),
     "",
-    "Three plants at full height, each crowned with four solar generators. The floor is solid and the rest of the inside is open all the way up: a stray floor partway up keeps a plant from forming. If one won't form, right-click it with a Configurator and it says why.",
+    "Three plants at full height, each crowned with four solar generators. The lines are chunk borders: the whole set sits inside one chunk, so it always loads as one. Each plant's floor is solid and the rest of its inside is open all the way up: a stray floor partway up keeps a plant from forming. If one won't form, right-click it with a Configurator and it says why.",
     "",
     "The Rotary Condensentrator turns the lithium into gas, and the Solar Neutron Activator turns that into tritium."],
     [item("mekanism:thermal_evaporation_controller"), item("mekanism:thermal_evaporation_valve", 2), item("mekanism:thermal_evaporation_block", 16)],
