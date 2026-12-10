@@ -13,8 +13,8 @@
 	quests: [
 		{
 			id: "5B1507B9843A5797",
-			x: 0,
-			y: 0,
+			x: -2.5,
+			y: 2.5,
 			shape: "rsquare",
 			size: 1.5,
 			dependencies: ["0CD68AB99B8D5F6D"],
@@ -1021,7 +1021,7 @@
 		},
 		{
 			id: "67339B5BBB2F0E68",
-			x: 7.75,
+			x: 9.5,
 			y: 0.5,
 			dependencies: ["353F077E502685CF"],
 			optional: true,
@@ -1104,8 +1104,8 @@
 		},
 		{
 			id: "1429733AE7148122",
-			x: -1.75,
-			y: -2.25,
+			x: 1.75,
+			y: 3.25,
 			dependencies: ["5B1507B9843A5797", "3E7555CF4D86A0BC"],
 			tasks: [
 				{
@@ -1155,8 +1155,8 @@
 		},
 		{
 			id: "5E675C5818E9DEA2",
-			x: -1.75,
-			y: -0.75,
+			x: 1.75,
+			y: 4.75,
 			dependencies: ["5B1507B9843A5797", "431E617FDB8578DA", "01FDD90C115730B9"],
 			tasks: [
 				{
@@ -1217,8 +1217,8 @@
 		},
 		{
 			id: "17937C8962776E56",
-			x: -1.75,
-			y: 0.75,
+			x: 1.75,
+			y: 6.25,
 			dependencies: ["5B1507B9843A5797", "1E4FAFC580843C52"],
 			tasks: [
 				{
@@ -1260,8 +1260,8 @@
 		},
 		{
 			id: "72DDDC347FA273D3",
-			x: -1.75,
-			y: 2.25,
+			x: 1.75,
+			y: 7.75,
 			dependencies: ["5B1507B9843A5797", "77366B8091776102", "6C375610FAE510EA"],
 			tasks: [
 				{
@@ -1320,8 +1320,8 @@
 		},
 		{
 			id: "539B83A4F50BA5B3",
-			x: -3.5,
-			y: -1.5,
+			x: 3.5,
+			y: 4,
 			dependencies: ["1429733AE7148122", "5E675C5818E9DEA2"],
 			tasks: [
 				{
@@ -1362,8 +1362,8 @@
 		},
 		{
 			id: "24EF437AB2186689",
-			x: -5.5,
-			y: 0,
+			x: 5.5,
+			y: 5.5,
 			size: 1.25,
 			dependencies: ["539B83A4F50BA5B3", "17937C8962776E56", "72DDDC347FA273D3", "6E71AED4B56D48EF"],
 			tasks: [
@@ -1425,8 +1425,8 @@
 		},
 		{
 			id: "4FCA60B20A990D78",
-			x: -7.5,
-			y: 0,
+			x: 7.5,
+			y: 5.5,
 			dependencies: ["24EF437AB2186689", "368053104139E97D"],
 			tasks: [
 				{
@@ -1496,8 +1496,8 @@
 		},
 		{
 			id: "26B901570FB17D89",
-			x: -9.25,
-			y: 0,
+			x: 9.25,
+			y: 5.5,
 			dependencies: ["4FCA60B20A990D78"],
 			optional: true,
 			tasks: [
@@ -1539,7 +1539,7 @@
 		{
 			id: "3B7ED76361CDE256",
 			x: 0,
-			y: 3.75,
+			y: 9.25,
 			dependencies: ["5B1507B9843A5797", "4676EA75E46A1660", "6B4CCB084F2B7750"],
 			icon: {
 				id: "iceandfire:dragonsteel_fire_chestplate",
@@ -1623,8 +1623,8 @@
 		},
 		{
 			id: "5333C3D796F58884",
-			x: -7.5,
-			y: 2,
+			x: 7.5,
+			y: 9.25,
 			size: 1.25,
 			dependencies: ["4FCA60B20A990D78", "3B7ED76361CDE256"],
 			tasks: [
@@ -1693,8 +1693,8 @@
 		},
 		{
 			id: "3A8C93BA4D8A6A1D",
-			x: -9.25,
-			y: 2,
+			x: 9.25,
+			y: 9.25,
 			dependencies: ["5333C3D796F58884"],
 			tasks: [
 				{
@@ -1745,8 +1745,8 @@
 		},
 		{
 			id: "066890DCFAA78F90",
-			x: -9.25,
-			y: 3.75,
+			x: 11,
+			y: 9.25,
 			dependencies: ["3A8C93BA4D8A6A1D"],
 			tasks: [
 				{
@@ -1788,8 +1788,8 @@
 		},
 		{
 			id: "6D21B1305D6F5B21",
-			x: -7.5,
-			y: 3.75,
+			x: 12.75,
+			y: 9.25,
 			dependencies: ["066890DCFAA78F90"],
 			tasks: [
 				{

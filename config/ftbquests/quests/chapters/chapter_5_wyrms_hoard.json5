@@ -13,7 +13,7 @@
 	quests: [
 		{
 			id: "18A8E39A3E53F916",
-			x: 0,
+			x: -2.5,
 			y: 0,
 			shape: "rsquare",
 			size: 1.5,
@@ -215,7 +215,7 @@
 		},
 		{
 			id: "46219EA5CE42DBA7",
-			x: 4.75,
+			x: 6.25,
 			y: -7.75,
 			dependencies: ["2B4233D4D7451F84"],
 			optional: true,
@@ -259,7 +259,7 @@
 		},
 		{
 			id: "1184F61F4FECEC33",
-			x: 3.25,
+			x: 4.75,
 			y: -7.75,
 			dependencies: ["2B4233D4D7451F84", "5D174559C8E35655"],
 			optional: true,
@@ -302,7 +302,7 @@
 		{
 			id: "3DE3AD95FB882157",
 			x: 6.25,
-			y: -7.75,
+			y: -4.75,
 			dependencies: ["2B4233D4D7451F84"],
 			optional: true,
 			tasks: [
@@ -595,8 +595,8 @@
 		},
 		{
 			id: "2680C8769D974DA2",
-			x: 6.25,
-			y: -4.5,
+			x: 7.75,
+			y: -3.25,
 			dependencies: ["56CEC581F85A76AA"],
 			optional: true,
 			tasks: [
@@ -1374,8 +1374,8 @@
 		},
 		{
 			id: "4A27AD41C36BEC19",
-			x: -1.75,
-			y: 0,
+			x: 0,
+			y: 8.5,
 			dependencies: ["18A8E39A3E53F916"],
 			icon: {
 				id: "mysticalagriculture:inferium_essence",
@@ -1431,8 +1431,8 @@
 		},
 		{
 			id: "10918563C427A1D2",
-			x: -3.5,
-			y: 0,
+			x: 1.75,
+			y: 8.5,
 			dependencies: ["4A27AD41C36BEC19"],
 			tasks: [
 				{
@@ -1484,8 +1484,8 @@
 		},
 		{
 			id: "42FD639097DF57DE",
-			x: -3.5,
-			y: 1.5,
+			x: 1.75,
+			y: 10,
 			dependencies: ["4A27AD41C36BEC19"],
 			tasks: [
 				{
@@ -1525,8 +1525,8 @@
 		},
 		{
 			id: "1DC36BBB80A26DA8",
-			x: -5.25,
-			y: 1.5,
+			x: 3.5,
+			y: 10,
 			dependencies: ["42FD639097DF57DE"],
 			icon: {
 				id: "mysticalagriculture:inferium_farmland",
@@ -1571,8 +1571,8 @@
 		},
 		{
 			id: "762C2BD508589E55",
-			x: -7,
-			y: 1.5,
+			x: 5.25,
+			y: 10,
 			dependencies: ["1DC36BBB80A26DA8"],
 			optional: true,
 			tasks: [
@@ -1614,8 +1614,8 @@
 		},
 		{
 			id: "7A2B29556C883109",
-			x: -5.25,
-			y: 0,
+			x: 3.5,
+			y: 8.5,
 			dependencies: ["10918563C427A1D2", "1DC36BBB80A26DA8"],
 			tasks: [
 				{
@@ -1667,8 +1667,8 @@
 		},
 		{
 			id: "76033724478A91FA",
-			x: -7,
-			y: 0,
+			x: 5.25,
+			y: 8.5,
 			dependencies: ["7A2B29556C883109", "16BE10E18426C0F1"],
 			tasks: [
 				{

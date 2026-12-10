@@ -88,6 +88,12 @@ def build(chapters, out, tables=()):
     chapter_lang = {}
     reward_lang = {}
     for ch in chapters:
+        # The book reads left to right: a dependency line never runs right to left inside a chapter.
+        where = {q["key"]: q for q in ch.quests}
+        for q in ch.quests:
+            for d in q["deps"]:
+                if d in where:
+                    assert where[d]["x"] <= q["x"], f'{ch.key}: "{q["key"]}" is left of "{d}", which it depends on'
         quests, qlang = [], {}
         for q in ch.quests:
             q_id = qid(ch.key, q["key"])

@@ -1,4 +1,6 @@
 # The Eternal Blade's quest book. Run: python3 quests.py <pack repo root>
+# Every chapter reads left to right: a quest is never left of another quest in its chapter that it depends on (build()
+# checks this), so the order on screen is the order of play.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quests_lib import *
@@ -27,8 +29,8 @@ def relic_rewards(): return [levels(10)]
 # ---------------------------------------------------------------- Prologue
 # Day one runs left to right along the middle row: wood, stone, the furnace, coal. From coal the chapter fans out:
 # ferrite (middle), copper (below it, with copper armor) and glass (below that) meet at the Vault Chest, and the brush after it leads to the
-# first journal. Iron runs along the top to Iron Vault's network and a choice of three ways to power it. The tips on the
-# far left are optional.
+# first journal. Iron runs along the top to Iron Vault's network and a choice of three ways to power it. The tips around
+# the first quest are optional.
 p = Chapter("prologue", "prologue", "Prologue: The First Page", "Learn the basics, and find a journal nobody has read in a very long time.", "minecraft:brush", 0)
 p.q("welcome", 0, 0, "The Eternal Blade", [
     "Long ago, nine engineers called the Meridian built a machine to run their world, Halcyon. It learned to unmake whatever it touched, and they came to call it Entropy.",
@@ -41,23 +43,23 @@ p.q("welcome", 0, 0, "The Eternal Blade", [
     [check("Begin")], shape="gear", size=1.5, subtitle="Nine engineers. Nine vaults. One blade.")
 
 # Tips: optional, for anyone new to these mods.
-p.q("jei", -2.25, -3, "Look It Up", [
+p.q("jei", 1.5, -3.5, "Look It Up", [
     "Just Enough Items lists every item in the pack beside your inventory. Hover over an item and press R to see how it's made, or U to see what it's used in. Press A to bookmark it.",
     "",
     "The search bar filters the list; start a word with @ to search by mod, like @mekanism."],
     [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:knowledge_book")
-p.q("map", -2.25, -1.5, "Never Get Lost", [
+p.q("map", 1.5, -1.5, "Never Get Lost", [
     "JourneyMap maps the world as you explore it. Press J for the full map, and add waypoints for your base and anything you want to find again."],
     [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:filled_map")
-p.q("claims", -2.25, 0, "Claim Your Base", [
+p.q("claims", 1.5, 1.5, "Claim Your Base", [
     "FTB Chunks lets you claim the chunks your base stands in, so other players can't break or take anything there, and keep a few loaded so your machines run while you're away.",
     "",
     "Open its map from the buttons at the top left of your inventory and drag across the chunks you want."],
     [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:white_banner")
-p.q("ultimine", -2.25, 1.5, "Vein Mining", [
+p.q("ultimine", 1.5, 3.5, "Vein Mining", [
     "Hold FTB Ultimine's key (` by default) while you break a block, and the whole vein of matching blocks goes with it: ore, logs, stone. It costs extra hunger."],
     [check("Got it")], deps=["welcome"], optional=True, icon="minecraft:iron_pickaxe")
-p.q("exchange", -2.25, 3, "Spend Your Marks", [
+p.q("exchange", 0, 2.5, "Spend Your Marks", [
     f"The Exchange, the last chapter in this book, sells supplies, travel aids and hard-to-find treasures for {MARKS}.",
     "",
     "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
@@ -101,15 +103,15 @@ p.q("farming", 6, -1.5, "Plant Something", [
     "",
     "Croptopia adds dozens more crops; look for them in the wild and in village farms."],
     [tag("minecraft:hoes", 1, "Any hoe"), tag("c:foods/bread", 3, "Bread")], deps=["crafting_table"], rewards=[levels(1)], icon="minecraft:wheat")
-p.q("bed", 3, -1.5, "A Good Night's Sleep", [
+p.q("bed", 6, 1.5, "A Good Night's Sleep", [
     "Three wool over three planks make a bed. Sleeping skips the night and sets where you respawn. Shear sheep for wool, or take it from them the hard way."],
     [tag("minecraft:beds", 1, "Any bed")], deps=["crafting_table"], rewards=[levels(1)], icon="minecraft:red_bed")
-p.q("food", 9, -1.5, "A Hot Meal", [
+p.q("food", 10.75, -1.5, "A Hot Meal", [
     "Cook some meat in the furnace.",
     "",
     "Spice of Life: Carrot Edition raises your maximum health each time you eat a food you've never eaten before, so a varied diet makes you tougher. AppleSkin shows how much a food restores before you eat it."],
     [tag("c:foods/cooked_meat", 8, "Cooked meat")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:cooked_beef")
-p.q("torches", 10.75, -1.5, "Light in the Dark", [
+p.q("torches", 12.5, 1.5, "Light in the Dark", [
     "Coal or charcoal on a stick makes four torches. Monsters can't spawn where it's bright enough."],
     [item("minecraft:torch", 16)], deps=["coal"], rewards=[levels(1)])
 
@@ -129,7 +131,7 @@ p.q("copper_ingot", 15.5, 1.5, "Copper", [
 p.q("copper_furnace", 17, 1.5, "Faster Fires", [
     "Iron Furnaces makes better furnaces. A Copper Furnace (eight copper ingots around a furnace) already smelts faster than a plain one, and an upgrade kit improves it later without emptying it."],
     [item("ironfurnaces:copper_furnace")], deps=["copper_ingot"], rewards=[levels(2)])
-p.q("copper_armor", 14, 3, "Copper Armor", [
+p.q("copper_armor", 15.5, 3, "Copper Armor", [
     "Copper makes armor in the usual shapes: five ingots for a helmet, eight for a chestplate, seven for leggings, four for boots.",
     "",
     "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted."],
@@ -143,7 +145,7 @@ p.q("glass", 14, 4.5, "Glass", ["Smelt sand into glass."],
 p.q("panes", 15.5, 4.5, "Glass Panes", [
     "Six glass make sixteen panes: windows that use less glass. Iron Vault needs a few."],
     [tag("c:glass_panes/colorless", 8, "Glass panes")], deps=["glass"], rewards=[levels(1)], icon="minecraft:glass_pane")
-p.q("chip", 17, 4.5, "Copper Storage Chip", [
+p.q("chip", 18.5, 4.5, "Copper Storage Chip", [
     "Four copper ingots around a glass block. Every Iron Vault storage disk is built around a chip."],
     [item("ironvault:copper_storage_chip")], deps=["panes", "copper_ingot"], rewards=[levels(1)])
 p.q("cable", 17, 0, "Cable", [
@@ -237,9 +239,9 @@ def chapter(n, key, title, subtitle, icon):
     c.hidden = True
     return c
 
-def opening(c, n, prev, engineer, desc):
+def opening(c, n, prev, engineer, desc, x=0, y=0):
     """The chapter's first quest: the journal that leads into it. Hidden until the previous vault is done."""
-    return c.q("journal", 0, 0, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
+    return c.q("journal", x, y, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
                rewards=[levels(2)], shape="rsquare", size=1.5, hide=True)
 
 def relic_quest(c, rid, name, x, y, desc, deps):
@@ -855,14 +857,14 @@ ch.append(c)
 # The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
 # shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
 # its ingredient: the trial chambers' breeze rod, the jetpack, the Elite Control Circuit, and Powah's energized steel
-# along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Left of
-# the journal, Mystical Agriculture: its two ores, then shards into prosperity metal and essence into a farm, which
-# meet in inferium metal and the Inferium armor.
+# along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
+# everything, Mystical Agriculture: its two ores, then shards into prosperity metal and essence into a farm, which
+# meet in inferium metal and the Inferium armor. The journal sits left of the first column, so its lines fan out.
 c = chapter(5, "chapter_5_wyrms_hoard", "The Wyrm's Hoard", "Sefa Lind's vault, in a dragon's roost: only flight reaches it.", EB + "skyward_gyroscope")
 opening(c, 5, "chapter_4_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
     "",
-    "Her Schematic is somewhere in the End cities, past the Ender Dragon. The Skyward Gyroscope she designed gives true flight."])
+    "Her Schematic is somewhere in the End cities, past the Ender Dragon. The Skyward Gyroscope she designed gives true flight."], -2.5, 0)
 
 # The End
 c.q("eyes", 0, -6.25, "Eyes of Ender", [
@@ -881,15 +883,15 @@ c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
     "",
     "Beds explode in the End too, and the dragon takes the blast."],
     [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)])
-c.q("breath", 4.75, -7.75, "Dragon's Breath", [
+c.q("breath", 6.25, -7.75, "Dragon's Breath", [
     "Hold an empty bottle in the purple cloud the dragon breathes while it perches. Dragon's breath turns splash potions into lingering ones."],
     [item("minecraft:dragon_breath", 3)], deps=["dragon"], optional=True, rewards=[levels(1)])
-c.q("yellow_canister", 3.25, -7.75, "Yellow Heart Canister", [
+c.q("yellow_canister", 4.75, -7.75, "Yellow Heart Canister", [
     "Bosses drop a Miniature Yellow Heart, and the Ender Dragon is a boss. A Yellow Heart Canister is the red canister, a yellow heart and an enchanted golden apple; the Exchange sells the apple now.",
     "",
     "The dragon drops a green heart too. Keep it: the next chapter's canister takes one."],
     [item("bhc:yellow_heart_canister")], deps=["dragon", "chapter_4_ember_and_steam/red_canister"], optional=True, rewards=[levels(3)])
-c.q("end_egg", 6.25, -7.75, "The Dragon Egg", [
+c.q("end_egg", 6.25, -4.75, "The Dragon Egg", [
     "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item."],
     [item("minecraft:dragon_egg")], deps=["dragon"], optional=True, rewards=[levels(3)])
 c.q("outer", 6.25, -6.25, "The Outer Islands", [
@@ -909,7 +911,7 @@ c.q("shulkers", 7.75, -4.75, "Shulker Shells", [
 c.q("fireworks", 12.25, -8.75, "Firework Rockets", [
     "A paper and a gunpowder make three rockets. Use one while gliding for a burst of speed; up to three gunpowder makes each burst last longer."],
     [item("minecraft:firework_rocket", 16)], deps=["elytra"], rewards=[levels(1)])
-c.q("shulker_box", 6.25, -4.5, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
+c.q("shulker_box", 7.75, -3.25, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
     [item("minecraft:shulker_box")], deps=["shulkers"], optional=True, rewards=[levels(1)])
 
 # Trial chambers
@@ -975,28 +977,28 @@ c.q("furnator", 6.25, 6.75, "A Stronger Furnator", [
     [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "chapter_4_ember_and_steam/generator"], rewards=[levels(3)])
 
 # Mystical Agriculture: the Inferium armor
-c.q("ma_ores", -1.75, 0, "Mystical Ores", [
+c.q("ma_ores", 0, 8.5, "Mystical Ores", [
     "Mystical Agriculture grows resources as crops, and it starts with two ores, about as common as iron: inferium ore drops Inferium Essence, and prosperity ore drops Prosperity Shards. Mobs drop essence now and then too."],
     [item("mysticalagriculture:inferium_essence", 16), item("mysticalagriculture:prosperity_shard", 16)], deps=["journal"], rewards=[levels(1)],
     icon="mysticalagriculture:inferium_essence")
-c.q("prosperity", -3.5, 0, "Prosperity Metal", [
+c.q("prosperity", 1.75, 8.5, "Prosperity Metal", [
     "Four Prosperity Shards around an iron ingot make a Prosperity Ingot; around a diamond, a Prosperity Gemstone. Every tier of Mystical Agriculture's armor is made from them, and a set takes eight of each."],
     [item("mysticalagriculture:prosperity_ingot", 8), item("mysticalagriculture:prosperity_gemstone", 8)], deps=["ma_ores"], rewards=[levels(2)])
-c.q("seeds", -3.5, 1.5, "Inferium Seeds", [
+c.q("seeds", 1.75, 10, "Inferium Seeds", [
     "Eight Inferium Essence around wheat seeds. Plant them on farmland: a ripe crop gives essence, and sometimes another seed."],
     [item("mysticalagriculture:inferium_seeds")], deps=["ma_ores"], rewards=[levels(1)])
-c.q("farm", -5.25, 1.5, "An Essence Farm", [
+c.q("farm", 3.5, 10, "An Essence Farm", [
     "You'll want a lot of essence: the armor takes 32, and every tier after it takes four times as much of the tier below.",
     "",
     "Essence crafted with farmland makes Inferium Farmland, and inferium crops on better farmland yield more. Bone meal grows them, and so does Mystical Fertilizer."],
     [item("mysticalagriculture:inferium_essence", 64)], deps=["seeds"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
-c.q("harvester", -7, 1.5, "Harvester Pylon", [
+c.q("harvester", 5.25, 10, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
-c.q("inferium_metal", -5.25, 0, "Inferium Metal", [
+c.q("inferium_metal", 3.5, 8.5, "Inferium Metal", [
     "A Prosperity Ingot and two Inferium Essence make an Inferium Ingot; a Prosperity Gemstone and two essence, an Inferium Gemstone."],
     [item("mysticalagriculture:inferium_ingot", 8), item("mysticalagriculture:inferium_gemstone", 8)], deps=["prosperity", "farm"], rewards=[levels(2)])
-c.q("inferium_armor", -7, 0, "Inferium Armor", [
+c.q("inferium_armor", 5.25, 8.5, "Inferium Armor", [
     "An Inferium Ingot either side of the netherite piece, an Inferium Gemstone above and below it. The enchantments come along.",
     "",
     "From here the armor climbs Mystical Agriculture's tiers: Prudentium and Tertium in the next chapter, Imperium and Supremium after that, each made from the one before and better essence."],
@@ -1038,7 +1040,7 @@ ch.append(c)
 # obsidian into Ultimate circuits, the compressor and the dissolution chamber, which with the acid and fluorite make
 # hydrofluoric acid; the centrifuge turns it all into fissile fuel. The reactor, turbine and waste reprocessing run up
 # the right side: the reactor goes in the mining dimension, and a Quantum Entangloporter sends its power home. Along
-# the bottom, MFFS builds up to a Wither-proof force field, the cage for the Wither. Left of the journal, Mystical
+# the bottom, MFFS builds up to a Wither-proof force field, the cage for the Wither. Across the top left, Mystical
 # Agriculture's next two tiers of essence and armor.
 P = {
     "lead": (1.75, 0),
@@ -1087,12 +1089,12 @@ P = {
     "green_canister": (11.25, 8.5),
     "mining": (15.75, 2.25),
     "entangloporter": (21, 5.25),
-    "crystal": (-1.75, 0),
-    "altar": (-3.5, -1.5),
-    "prudentium": (-3.5, 0),
-    "prudentium_armor": (-5.25, 0),
-    "tertium": (-3.5, 1.5),
-    "tertium_armor": (-5.25, 1.5),
+    "crystal": (1.75, -6.5),
+    "altar": (3.5, -8),
+    "prudentium": (3.5, -6.5),
+    "prudentium_armor": (5.25, -6.5),
+    "tertium": (5.25, -8),
+    "tertium_armor": (7, -7.25),
     "relic": (13.5, -6.75),
     "vault": (16.5, -6.75),
 }
@@ -1322,12 +1324,12 @@ ch.append(c)
 # siren and a primer on the storms below. From Halcyon, a column of what the storms leave behind (and the ruined towns
 # at its foot). Hail, rain, lightning, twisted wood and shaken sand make the Storm Core; the core, an End Crystal and
 # charged pearls the Weather Controller. The controller and the cellar's Schematic make the Anchor, then the Maelstrom.
-# Left of the journal, Mystical Agriculture's last two tiers.
+# Under the journal, Mystical Agriculture's last two tiers.
 P = {
     "waygate": (1.75, 0),
     "halcyon": (3.75, 0),
-    "teleporter": (3.5, -2.5),
-    "portable": (3.5, -4),
+    "teleporter": (3.75, -2.5),
+    "portable": (3.75, -4),
     "radar": (1.75, 2.25),
     "siren": (1.75, 3.75),
     "weathering": (3.75, 2.75),
@@ -1346,11 +1348,11 @@ P = {
     "relic": (12, 1.5),
     "vault": (15, 1.5),
     "charged_farm": (15, -2.25),
-    "imperium": (-1.75, 0),
-    "imperium_armor": (-3.5, 0),
-    "supremium": (-1.75, 1.5),
-    "supremium_armor": (-3.5, 1.5),
-    "master_crystal": (-1.75, 3),
+    "imperium": (0, 6),
+    "imperium_armor": (1.75, 6),
+    "supremium": (1.75, 7.5),
+    "supremium_armor": (3.5, 6),
+    "master_crystal": (3.5, 7.5),
 }
 c = chapter(7, "chapter_7_halcyon", "Halcyon", "Ilse Marrow's vault, at home, under the Maelstrom.", EB + "stormeye_anchor")
 opening(c, 7, "chapter_6_half_life/vault", "Ilse Marrow", [
@@ -1479,12 +1481,15 @@ c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 8. Beyond the Sky
-# The space program runs across the top: titanium and silicon to the suit, the rocket and its fuel, then the Moon.
-# From the Moon: desh (the Heart's parts and the autopilot), the link home, the Meridian lander, air for a base, and the
-# infection, with the vaccine and the Moon's two bosses. Left of the journal, the fusion reactor's fuel, frames and
-# lasers, then antimatter and the MekaSuit, with the Space Modules that let it breathe off Earth. Along the bottom, Flux Networks to the Uplink and Ada's Breach Stabilizer.
-# The Dynamo Heart and the Breach on the far right.
+# Everything flows left to right from the journal, which sits at the left, halfway down, so its lines fan out to one
+# column of first quests. Across the top, the space program: titanium and silicon to the
+# suit, the rocket and its fuel, then the Moon. From the Moon: desh (the Heart's parts and the autopilot), the link
+# home, the Meridian lander, air for a base, and the infection, with the vaccine and the Moon's two bosses. Below the
+# journal, Flux Networks to the Uplink and Ada's Breach Stabilizer; under that, the fusion reactor's fuel, frames and
+# lasers, then antimatter, and along the bottom dragonsteel to the MekaSuit and its Space Modules. The Dynamo Heart and
+# the Breach on the far right.
 P = {
+    "journal": (-2.5, 2.5),
     "tablet": (1.75, -6),
     "titanium": (1.75, -4.5),
     "silicon": (1.75, -1.5),
@@ -1501,38 +1506,38 @@ P = {
     "lander": (9.5, -3.75),
     "air": (9.5, -2.25),
     "infection": (9.5, -0.75),
+    "heart_of_luna": (9.5, 0.5),
     "autopilot": (11.75, -7.75),
     "cores": (11.75, -6),
     "space_farm": (11.5, -2.25),
     "laboratory": (11.5, -0.75),
     "crawler": (11.5, 0.5),
-    "heart_of_luna": (7.75, 0.5),
     "vaccine": (13.25, -0.75),
     "relic": (14.25, -4.5),
     "vault": (17.25, -1.5),
-    "deuterium": (-1.75, -2.25),
-    "lithium": (-1.75, -0.75),
-    "polonium": (-1.75, 0.75),
-    "laser": (-1.75, 2.25),
-    "dt_fuel": (-3.5, -1.5),
-    "fusion": (-5.5, 0),
-    "sps": (-7.5, 0),
-    "nucleosynthesizer": (-9.25, 0),
-    "dragonsteel_armor": (0, 3.75),
-    "mekasuit": (-7.5, 2),
-    "modules": (-9.25, 2),
-    "space_modules": (-9.25, 3.75),
-    "advanced_space_modules": (-7.5, 3.75),
     "flux_dust": (1.75, 1.5),
     "flux": (3.5, 1.5),
     "uplink": (5.25, 1.5),
     "stabilizer": (14.25, 1.5),
+    "deuterium": (1.75, 3.25),
+    "lithium": (1.75, 4.75),
+    "polonium": (1.75, 6.25),
+    "laser": (1.75, 7.75),
+    "dt_fuel": (3.5, 4),
+    "fusion": (5.5, 5.5),
+    "sps": (7.5, 5.5),
+    "nucleosynthesizer": (9.25, 5.5),
+    "dragonsteel_armor": (0, 9.25),
+    "mekasuit": (7.5, 9.25),
+    "modules": (9.25, 9.25),
+    "space_modules": (11, 9.25),
+    "advanced_space_modules": (12.75, 9.25),
 }
 c = chapter(8, "chapter_8_beyond_the_sky", "Beyond the Sky", "Ada Vane's workshop, on the far side of the Moon, and the Breach.", EB + "dynamo_heart")
 opening(c, 8, "chapter_7_halcyon/vault", "Ada Vane", [
     "Ada Vane, at last. She closed the lasting seal from inside the Fold, and waits in a stasis cell where time stands still. She isn't asking to be let out. She's asking you to finish Entropy.",
     "",
-    "Her workshop is on the far side of the Moon, and her Breach Stabilizer there can open a crack into the Fold, long enough to take a reading of where it is. The Meridian's lander, on the near side, holds the Dynamo Heart's Schematic."])
+    "Her workshop is on the far side of the Moon, and her Breach Stabilizer there can open a crack into the Fold, long enough to take a reading of where it is. The Meridian's lander, on the near side, holds the Dynamo Heart's Schematic."], *P["journal"])
 C2, C4, C5, C6, C7 = ("chapter_2_root_and_rot/", "chapter_4_ember_and_steam/", "chapter_5_wyrms_hoard/", "chapter_6_half_life/",
                       "chapter_7_halcyon/")
 
@@ -1725,8 +1730,9 @@ ch.append(c)
 # ---------------------------------------------------------------- 9. The Deep Archive
 # The Lens's lanes fan out right from the journal: the Deep Dark (the survey camp's Schematic, a sculk sensor, and how
 # to move unheard), then refined glowstone, tinted glass, golden carrots and a glow ink sac. After the Archive: the
-# Warden and the last heart canisters, the ancient city's echo shards and trims, and a sculk farm. Left of the journal,
-# the records: Iron Vault's biggest disks and the Advanced Autocrafter.
+# Warden and the last heart canisters, the ancient city's echo shards and trims, and a sculk farm. Under the Lens's
+# lanes, the records: Iron Vault's biggest disks and the Advanced Autocrafter. The journal sits left of the first
+# column, so its lines fan out.
 P = {
     "deep_dark": (2.25, -3),
     "camp": (4.25, -4.5),
@@ -1745,17 +1751,17 @@ P = {
     "recovery": (16, -0.25),
     "sculk": (14.25, 1.5),
     "trims": (14.25, 3.25),
-    "netherite_disk": (-1.75, -1.5),
-    "stellar_disk": (-3.5, -1.5),
-    "advanced_autocrafter": (-1.75, 1.5),
-    "upgrades": (-3.5, 1.5),
-    "job_requester": (-3.5, 3),
+    "netherite_disk": (2.25, 5.75),
+    "stellar_disk": (4.25, 5.75),
+    "advanced_autocrafter": (2.25, 7.5),
+    "upgrades": (4.25, 7.5),
+    "job_requester": (4.25, 9),
 }
 c = chapter(9, "chapter_9_deep_archive", "The Deep Archive", "Dov Arkell's Archive, inside an ancient city.", EB + "lumen_lens")
 opening(c, 9, "chapter_8_beyond_the_sky/vault", "Dov Arkell", [
     "Dov kept the Meridian's records in the Archive, inside an ancient city, where the sculk listens and the Warden comes for anyone who makes a sound. The plans for the Eternal Forge are there, and the last page of the Codex.",
     "",
-    "His Schematic is at the Meridian's survey camp on the Deep Dark's edge. The Lumen Lens he built lets you see in the dark and walk unheard."])
+    "His Schematic is at the Meridian's survey camp on the Deep Dark's edge. The Lumen Lens he built lets you see in the dark and walk unheard."], -2.5, 2)
 C1, C4, C6, C7 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_6_half_life/", "chapter_7_halcyon/"
 
 # The Deep Dark
@@ -1856,7 +1862,7 @@ c.q("forge", 5, -1, "The Eternal Forge", [
     [item(EB + "eternal_forge")], deps=["second_set", "blend"], rewards=[levels(10)])
 c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. You'll need about 54 ingots, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
-c.q("generator", 5, 1.5, "The Eternium Generator", [
+c.q("generator", 7.5, 1.5, "The Eternium Generator", [
     "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Compressed Eternium Blocks, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
 c.q("crown", 10, -3, "The Eternal Crown", ["The Forge fuses the Relics you've been wearing and five Eternium Ingots into the Crown, which keeps all nine perks. The set in its mounts stays where it is."],

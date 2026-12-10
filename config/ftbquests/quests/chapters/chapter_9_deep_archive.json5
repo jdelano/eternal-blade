@@ -13,8 +13,8 @@
 	quests: [
 		{
 			id: "0824A4FDF9BF90D8",
-			x: 0,
-			y: 0,
+			x: -2.5,
+			y: 2,
 			shape: "rsquare",
 			size: 1.5,
 			dependencies: ["02C9E124B9CA168E"],
@@ -790,8 +790,8 @@
 		},
 		{
 			id: "0A4282F2A3C6038F",
-			x: -1.75,
-			y: -1.5,
+			x: 2.25,
+			y: 5.75,
 			dependencies: ["0824A4FDF9BF90D8", "0BE2AC2FA86F0A37"],
 			tasks: [
 				{
@@ -831,8 +831,8 @@
 		},
 		{
 			id: "06A57B5F4788E1F8",
-			x: -3.5,
-			y: -1.5,
+			x: 4.25,
+			y: 5.75,
 			dependencies: ["0A4282F2A3C6038F", "3E7F61C4F19811F1", "247609F52FA9767F"],
 			tasks: [
 				{
@@ -872,8 +872,8 @@
 		},
 		{
 			id: "2B76D06F8E412252",
-			x: -1.75,
-			y: 1.5,
+			x: 2.25,
+			y: 7.5,
 			dependencies: ["0824A4FDF9BF90D8", "0BE2AC2FA86F0A37"],
 			tasks: [
 				{
@@ -914,8 +914,8 @@
 		},
 		{
 			id: "49E3CD4F0E8A556A",
-			x: -3.5,
-			y: 1.5,
+			x: 4.25,
+			y: 7.5,
 			dependencies: ["2B76D06F8E412252"],
 			tasks: [
 				{
@@ -964,8 +964,8 @@
 		},
 		{
 			id: "041B4232680567DF",
-			x: -3.5,
-			y: 3,
+			x: 4.25,
+			y: 9,
 			dependencies: ["2B76D06F8E412252"],
 			optional: true,
 			tasks: [

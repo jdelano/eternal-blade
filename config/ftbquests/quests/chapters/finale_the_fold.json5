@@ -310,7 +310,7 @@
 		},
 		{
 			id: "1D6FC496C513567B",
-			x: 5,
+			x: 7.5,
 			y: 1.5,
 			dependencies: ["423042222553E183"],
 			optional: true,

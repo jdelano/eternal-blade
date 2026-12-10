@@ -142,7 +142,7 @@
 		},
 		{
 			id: "2917F5610905CA7C",
-			x: 3.5,
+			x: 3.75,
 			y: -2.5,
 			dependencies: ["2B979AF508BE6855", "24569AAB8C6DDD3F", "18616B7EF3FB460C"],
 			tasks: [
@@ -193,7 +193,7 @@
 		},
 		{
 			id: "2A936E629D1BFC9F",
-			x: 3.5,
+			x: 3.75,
 			y: -4,
 			dependencies: ["2917F5610905CA7C"],
 			optional: true,
@@ -1009,8 +1009,8 @@
 		},
 		{
 			id: "208FFF63D07C5BCE",
-			x: -1.75,
-			y: 0,
+			x: 0,
+			y: 6,
 			dependencies: ["5329E411E4D2926A", "0DB998DA2AF87BF2"],
 			tasks: [
 				{
@@ -1051,8 +1051,8 @@
 		},
 		{
 			id: "225E16B8740BE4DE",
-			x: -3.5,
-			y: 0,
+			x: 1.75,
+			y: 6,
 			dependencies: ["208FFF63D07C5BCE", "2BDA821760C965B8"],
 			tasks: [
 				{
@@ -1120,8 +1120,8 @@
 		},
 		{
 			id: "4B3ECA4FAA07DFE6",
-			x: -1.75,
-			y: 1.5,
+			x: 1.75,
+			y: 7.5,
 			dependencies: ["208FFF63D07C5BCE"],
 			tasks: [
 				{
@@ -1163,8 +1163,8 @@
 		},
 		{
 			id: "4676EA75E46A1660",
-			x: -3.5,
-			y: 1.5,
+			x: 3.5,
+			y: 6,
 			dependencies: ["4B3ECA4FAA07DFE6", "225E16B8740BE4DE"],
 			tasks: [
 				{
@@ -1232,8 +1232,8 @@
 		},
 		{
 			id: "5E5414A90A345998",
-			x: -1.75,
-			y: 3,
+			x: 3.5,
+			y: 7.5,
 			dependencies: ["4B3ECA4FAA07DFE6"],
 			optional: true,
 			tasks: [

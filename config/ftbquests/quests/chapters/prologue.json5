@@ -45,8 +45,8 @@
 		},
 		{
 			id: "3C6DB5D9326AB5F4",
-			x: -2.25,
-			y: -3,
+			x: 1.5,
+			y: -3.5,
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
 			icon: {
@@ -81,7 +81,7 @@
 		},
 		{
 			id: "7060A7F67E634838",
-			x: -2.25,
+			x: 1.5,
 			y: -1.5,
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
@@ -116,8 +116,8 @@
 		},
 		{
 			id: "59AB849375012685",
-			x: -2.25,
-			y: 0,
+			x: 1.5,
+			y: 1.5,
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
 			icon: {
@@ -151,8 +151,8 @@
 		},
 		{
 			id: "1FA449AEDCADBF23",
-			x: -2.25,
-			y: 1.5,
+			x: 1.5,
+			y: 3.5,
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
 			icon: {
@@ -187,8 +187,8 @@
 		},
 		{
 			id: "0F46CFD637ADD61E",
-			x: -2.25,
-			y: 3,
+			x: 0,
+			y: 2.5,
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
 			icon: {
@@ -745,8 +745,8 @@
 		},
 		{
 			id: "6DEA853D0B6BCB5A",
-			x: 3,
-			y: -1.5,
+			x: 6,
+			y: 1.5,
 			dependencies: ["049C05C07640B63B"],
 			icon: {
 				id: "minecraft:red_bed",
@@ -793,7 +793,7 @@
 		},
 		{
 			id: "5611BD1529138170",
-			x: 9,
+			x: 10.75,
 			y: -1.5,
 			dependencies: ["58E4AA03DAB06D38"],
 			icon: {
@@ -843,8 +843,8 @@
 		},
 		{
 			id: "4A2A037E226C6BD2",
-			x: 10.75,
-			y: -1.5,
+			x: 12.5,
+			y: 1.5,
 			dependencies: ["42ADB6E68A0B4745"],
 			tasks: [
 				{
@@ -1118,7 +1118,7 @@
 		},
 		{
 			id: "045D9AB85FAD8BE9",
-			x: 14,
+			x: 15.5,
 			y: 3,
 			dependencies: ["3B68FFF160B74111"],
 			tasks: [
@@ -1334,7 +1334,7 @@
 		},
 		{
 			id: "0940F9DF2089A657",
-			x: 17,
+			x: 18.5,
 			y: 4.5,
 			dependencies: ["5F9FBC1811C75D4D", "3B68FFF160B74111"],
 			tasks: [
