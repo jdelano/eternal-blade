@@ -535,7 +535,10 @@ model the wearer has. Until the armor is built, its four pieces can be worn to s
 
 - The only weapon that can hurt Entropy.
 - **A hit does 10,000 damage, and an Arc Blade 15,000,** everywhere. Blade damage ignores armor and Protection, so
-  all of it lands. The toughest mobs found in the pack so far have hundreds of health, not thousands (the Warden has
+  all of it lands. *Built (melee):* the hit is its own damage type, `eternalblade:eternal_blade`, tagged
+  `bypasses_armor`, `bypasses_enchantments` and `is_player_attack`. The attack damage attribute caps at 2,048, so the
+  Blade adds the damage to the hit itself, scaled by the attack's recharge like any weapon's (a critical hit is 1.5×,
+  15,000). It swings at a sword's speed, 1.6. Only a player wields it so; a mob holding it hits bare-handed. The toughest mobs found in the pack so far have hundreds of health, not thousands (the Warden has
   500, Ice and Fire's Dread Queen 750), so outside the Fold the Blade kills anything in one hit, the way Modern
   Industrialization's Quantum Sword did in ATM 10.
 - **In the Fold it meets its match:** Entropy has about **1,000,000 health** (a draft), about a hundred hits, so
@@ -904,9 +907,10 @@ the next journal as its reward. The other vault quests are done when players hol
 from the vault's chest.
 
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
-Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
-items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
-be completed yet. All textures are placeholders.
+Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Blade's Arc Blade, the Fold and
+Entropy. Their items already exist as "not built yet" placeholders so the quests can show them, and the quests that
+need them can't be completed yet. The Eternal Armor can be worn for show. **The Blade's melee hit is built:** 10,000
+damage a hit (see [The Eternal Blade](#the-eternal-blade)).
 
 ## Still to decide
 

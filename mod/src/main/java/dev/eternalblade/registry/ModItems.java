@@ -2,6 +2,7 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.item.EngineHeartItem;
+import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.item.JournalItem;
 import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
@@ -109,6 +110,10 @@ public final class ModItems {
         for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
+            if (id.equals("eternal_blade")) { // built: 10,000 damage a hit (its Arc Blade comes later)
+                ITEMS.registerItem(id, EternalBladeItem::new, EternalBladeItem::properties);
+                continue;
+            }
             EquipmentSlot slot = WORN.get(id);
             NOT_BUILT_YET.add(slot == null ? lore(id, Rarity.EPIC, 1) : ITEMS.registerItem(id, LoreItem::new,
                     () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().component(DataComponents.EQUIPPABLE,
