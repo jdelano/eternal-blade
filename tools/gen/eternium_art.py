@@ -1,7 +1,8 @@
-"""The Eternal Armor and the Eternal Blade, drawn pixel by pixel after John's concept sheet: dark charcoal plate under
-silver, a great helm with violet eyes crowned with nine copper points (one for each Relic), sky-blue pauldrons and
-thigh plates, copper trim, a violet gem in a copper frame on the chest; and a long silver-blue blade with a violet
-fuller, a copper crossguard and pommel set with violet gems, that glimmers now and then.
+"""The Eternal Armor and the Eternal Blade, drawn pixel by pixel after John's concept sheet and his sample of the
+helm, in a dark, regal palette: dark steel plate; a great helm with a crest down its middle to one violet slit,
+crowned with nine bronze points (one for each Relic); royal-blue pauldrons and thigh plates, bronze trim, a violet gem
+in a bronze frame on the chest; and a long blade, silver and royal blue with a violet fuller, a bronze crossguard and
+pommel set with violet gems, that glimmers now and then.
 
 Each texture is a grid of characters, one a pixel, in the palette below ('.' is clear), so it can be edited by hand.
 The Crown's points are real geometry (mod/.../client/CrownModel.java); their faces are painted here, in the hat corner
@@ -11,24 +12,25 @@ preview and a GIF of the Blade's glimmer.
 import json, os, sys
 from PIL import Image
 
-# The concept sheet's swatches, with a shade or highlight beside some of them.
+# The concept sheet's colours, taken a few shades darker so the armor looks regal: dark steel, royal blue, bronze,
+# deep violet.
 PALETTE = {
-    "k": (22, 20, 32),     # outline
-    "D": (43, 43, 60),     # charcoal
-    "d": (61, 61, 85),     # dark slate
-    "s": (89, 92, 115),    # slate
-    "g": (159, 161, 179),  # steel
-    "G": (197, 200, 214),  # silver
-    "W": (230, 233, 241),  # highlight
-    "b": (84, 124, 170),   # blue, shaded
-    "B": (121, 168, 216),  # sky blue
-    "L": (172, 206, 236),  # blue, lit
-    "c": (150, 88, 64),    # copper, shaded
-    "C": (217, 131, 79),   # copper
-    "O": (242, 174, 120),  # copper, lit
-    "v": (98, 34, 170),    # violet, deep
-    "V": (155, 62, 240),   # violet
-    "P": (214, 165, 255),  # violet glow
+    "k": (16, 14, 24),     # outline
+    "D": (32, 32, 46),     # charcoal
+    "d": (46, 47, 66),     # dark slate
+    "s": (70, 73, 94),     # slate
+    "g": (126, 129, 148),  # steel
+    "G": (163, 166, 182),  # silver
+    "W": (203, 207, 220),  # highlight
+    "b": (30, 48, 92),     # royal blue, shaded
+    "B": (44, 72, 130),    # royal blue
+    "L": (70, 106, 166),   # royal blue, lit
+    "c": (110, 62, 34),    # bronze, shaded
+    "C": (170, 104, 50),   # bronze
+    "O": (214, 152, 84),   # bronze, lit
+    "v": (70, 20, 128),    # violet, deep
+    "V": (122, 42, 204),   # violet
+    "P": (184, 124, 246),  # violet glow
 }
 
 def paint(img, x0, y0, rows, mirror=False):
@@ -44,22 +46,22 @@ def sprite(rows):
 
 # --- Inventory sprites
 
-CROWN = [  # the great helm, crowned: nine copper points, one for each Relic, the front five tipped with violet
-    ".......kk.......",
+CROWN = [  # the great helm, crowned: nine bronze points, one for each Relic, the front five tipped with violet; a crest
+    ".......kk.......",  # down the middle to one glowing slit; cheek plates either side of a dark mouth
     ".....k.PV.k.....",
     "..kk.P.Vv.P.kk..",
     ".kVPkOkOCkOkPVk.",
     ".kCOcCcCCcCcOCk.",
     ".kOOOOOPVOOOOOk.",
     ".kcCCcCVvCcCCck.",
-    ".kdsgGGWWGGgsdk.",
-    ".kdsgGGWWGGgsdk.",
-    ".kCskkkGGkkksCk.",
-    ".kdkPVVgGVVPkdk.",
-    ".kCskkkggkkksCk.",
-    ".kdsgGGkkGGgsdk.",
-    ".kCsggskksggsCk.",
-    "..kdssskksssdk..",
+    ".kdgGGsWGsGGgdk.",
+    ".kCgGGsWGsGGgCk.",
+    ".kdgGGgWGgGGgdk.",
+    ".kkVPVvvvvVPVkk.",
+    ".kCgWGgDDgGWgCk.",
+    ".kdgGGgDDgGGgdk.",
+    ".kCsgGgDDgGgsCk.",
+    "..kdssgDDgssdk..",
     "...kkkkkkkkkk...",
 ]
 CHESTPLATE = [
@@ -98,27 +100,27 @@ LEGGINGS = [
     "..kkkkkkkkkkkk..",
     "................",
 ]
-BOOTS = [
+BOOTS = [  # a pair, side by side, toes out
     "................",
     "................",
     "................",
-    ".kkkkk....kkkkk.",
-    ".kGWGk....kGWGk.",
-    ".kBLBk....kBLBk.",
-    ".kBLBk....kBLBk.",
-    ".kBBbk....kbBBk.",
-    ".kbBbk....kbBbk.",
-    ".kCOCk....kCOCk.",
-    "kkDddk....kddDkk",
-    "kGgdDk....kDdgGk",
-    "kWGgsk....ksgGWk",
-    "kkkkkk....kkkkkk",
+    "..kkkkkkkkkkkk..",
+    "..kGWGgkkgGWGk..",
+    "..kBLBbkkbBLBk..",
+    "..kBLBbkkbBLBk..",
+    "..kbBbbkkbbBbk..",
+    "..kCOCckkcCOCk..",
+    ".kkDddDkkDddDkk.",
+    ".kGgdDDkkDDdgGk.",
+    ".kWGgsDkkDsgGWk.",
+    ".kkkkkkkkkkkkkk.",
+    "................",
     "................",
     "................",
 ]
 # The Blade, grip at the bottom left as Minecraft holds it, as long as the sprite allows: a clean point, edges lit
-# silver and sky blue, a violet fuller glowing up its middle; a copper crossguard curling toward the blade with a gem
-# at its heart; a short dark grip; a copper pommel around another gem.
+# silver and royal blue, a violet fuller glowing up its middle; a bronze crossguard curling toward the blade with a gem
+# at its heart; a short dark grip; a bronze pommel around another gem.
 BLADE = [
     "................",
     ".............kkk",
@@ -195,14 +197,14 @@ def worn():
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     paint(img, *HEAD["top"], ["sgGWWGgs", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "sgGWWGgs", "sgGWWGgs"])
     paint(img, *HEAD["bottom"], ["DDDDDDDD"] * 8)
-    paint(img, *HEAD["front"], ["cOCPVCOc", "sGGWWGGs", "sgGWWGgs", "kPVGGVPk", "kkkggkkk", "sGgkkgGs", "sggkkggs", "dsskkssd"])
-    side = ["cCCCCOCC", "dsggGGGs", "dCsggGgs", "dCssgkkk", "dCssggkk", "dssggGgs", "dsggggss", "Ddssssd"+"d"]
+    paint(img, *HEAD["front"], ["cOCCCCOc", "sgGssGgs", "gGWssWGg", "kVPvvPVk", "sGWDDWGs", "sgGDDGgs", "sggDDggs", "dssDDssd"])
+    side = ["cCCCCCCc", "dsgggCGg", "dsggGOgG", "cCCCCOkk", "dssggCgs", "dssggOgs", "dsgggCss", "DddssCdd"]
     paint(img, *HEAD["right"], side)                 # the front is at its right edge
     paint(img, *HEAD["left"], side, mirror=True)     # and at this one's left
     paint(img, *HEAD["back"], ["cCCCCCCc", "dsgGGgsd", "dsggggsd", "DdCCCCdD", "DdssssdD", "DdsddsdD", "DDddddDD", "DDDddDDD"])
 
-    # The Crown's nine points, in the corner a helmet's hat layer would use (see CrownModel): each a 3 x 2 base and a
-    # 1 x 2 tip, 1 thick, tipped with violet; the front one is taller, its base set with a gem.
+    # The Crown's nine points and its crest, in the corner a helmet's hat layer would use (see CrownModel): each point
+    # a 3 x 2 base and a 1 x 2 tip, 1 thick, tipped with violet; the front one is taller, its base set with a gem.
     for at, rows in ((faces(32, 0, 3, 2, 1), {"top": ["OOO"], "bottom": ["ccc"], "right": ["C", "c"], "front": ["COC", "cCc"],
                                               "left": ["C", "c"], "back": ["ccc", "DcD"]}),
                      (faces(40, 0, 1, 2, 1), {"top": ["P"], "bottom": ["c"], "right": ["V", "C"], "front": ["P", "O"],
@@ -211,7 +213,13 @@ def worn():
                                               "front": ["OCO", "CVC", "cCc"], "left": ["C", "C", "c"],
                                               "back": ["ccc", "cVc", "DcD"]}),
                      (faces(52, 0, 1, 2, 1), {"top": ["P"], "bottom": ["c"], "right": ["V", "V"], "front": ["P", "V"],
-                                              "left": ["V", "V"], "back": ["V", "v"]})):
+                                              "left": ["V", "V"], "back": ["V", "v"]}),
+                     # The crest: a ridge over the top from front to back, and down the face to the slit.
+                     (faces(32, 4, 2, 1, 10), {"top": ["WG"] * 10, "bottom": ["ss"] * 10, "right": ["G" * 10],
+                                               "front": ["WG"], "left": ["g" * 10], "back": ["gs"]}),
+                     (faces(56, 4, 2, 4, 1), {"top": ["WG"], "bottom": ["dd"], "right": ["g", "g", "g", "s"],
+                                              "front": ["WG", "WG", "WG", "gs"], "left": ["s", "s", "s", "d"],
+                                              "back": ["ss"] * 4})):
         for face, face_rows in rows.items():
             paint(img, *at[face], face_rows)
 
@@ -225,7 +233,7 @@ def worn():
     paint(img, *BODY["right"], flank)
     paint(img, *BODY["left"], flank, mirror=True)
 
-    # The arms: a sky-blue pauldron trimmed in copper, a silver band, the dark arm, a silver vambrace with a copper
+    # The arms: a royal-blue pauldron trimmed in bronze, a silver band, the dark arm, a silver vambrace with a bronze
     # band, and a dark gauntlet.
     paint(img, *ARM["top"], ["LBBL", "BLLB", "BLLB", "bBBb"])
     paint(img, *ARM["bottom"], ["DDDD"] * 4)
@@ -247,7 +255,7 @@ def worn_leggings():
     """Layer 2 (humanoid_leggings): the leggings, and their waist, under the chestplate."""
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     upper = ["...."] * 7
-    # The waist: below the chestplate's belt, a copper belt and a blue tasset between the legs.
+    # The waist: below the chestplate's belt, a bronze belt and a blue tasset between the legs.
     paint(img, *BODY["front"], ["........"] * 7 + ["DddddddD", "cCCOOCCc", "DdGBBGdD", "DdgBBgdD", "DDgbbgDD"])
     paint(img, *BODY["back"], ["........"] * 7 + ["DddddddD", "cCCCCCCc", "DddddddD", "DdsddsdD", "DDddddDD"])
     for side in ("right", "left"):

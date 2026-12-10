@@ -21,12 +21,13 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 /**
- * The Eternal Crown as worn: the armor helm, and standing on its rim nine copper points tipped with violet, one for
- * each Relic fused into the Crown. Three points face front (the middle one taller), two each face left, right and back.
+ * The Eternal Crown as worn: the armor helm with a crest down its middle, and standing on its rim nine bronze points
+ * tipped with violet, one for each Relic fused into the Crown. Three points face front (the middle one taller, rising
+ * from the crest), two each face left, right and back.
  *
  * <p>It wraps the helmet model of whatever wears it, so the head it sits on moves as that model's head does. The
- * texture is the Eternal Armor's own ({@code eternalblade:eternium}): the helm where any helmet's is, the points in the
- * corner a helmet's hat layer would use.
+ * texture is the Eternal Armor's own ({@code eternalblade:eternium}): the helm where any helmet's is, the crest and
+ * the points in the corner a helmet's hat layer would use.
  */
 public final class CrownModel<S extends HumanoidRenderState> extends Model<S> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(EternalBlade.id("eternal_crown"), "main");
@@ -78,6 +79,10 @@ public final class CrownModel<S extends HumanoidRenderState> extends Model<S> {
         PartDefinition head = mesh.getRoot().addOrReplaceChild("head",
             CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(1.0F)),
             PartPose.ZERO);
+        // The crest: a ridge over the top from front to back, and down the face to the eye slit, 1 proud of the helm.
+        head.addOrReplaceChild("crest", CubeListBuilder.create()
+            .texOffs(32, 4).addBox(-1.0F, -10.0F, -5.0F, 2.0F, 1.0F, 10.0F)
+            .texOffs(56, 4).addBox(-1.0F, -9.0F, -6.0F, 2.0F, 4.0F, 1.0F), PartPose.ZERO);
         // A point is a 3-wide base and a 1-wide tip, 1 thick, standing on the rim (y = -9) with its face outward.
         CubeListBuilder point = CubeListBuilder.create()
             .texOffs(32, 0).addBox(-1.5F, -2.0F, 0.0F, 3.0F, 2.0F, 1.0F)
@@ -86,11 +91,11 @@ public final class CrownModel<S extends HumanoidRenderState> extends Model<S> {
             .texOffs(44, 0).addBox(-1.5F, -3.0F, 0.0F, 3.0F, 3.0F, 1.0F)
             .texOffs(52, 0).addBox(-0.5F, -5.0F, 0.0F, 1.0F, 2.0F, 1.0F);
         float rim = -9.0F, edge = 5.0F, quarter = (float) (Math.PI / 2);
-        head.addOrReplaceChild("point_front", tallest, PartPose.offset(0.0F, rim, -edge));
+        head.addOrReplaceChild("point_front", tallest, PartPose.offset(0.0F, rim, -edge - 1.0F)); // on the crest
         head.addOrReplaceChild("point_front_right", point, PartPose.offset(-3.25F, rim, -edge));
         head.addOrReplaceChild("point_front_left", point, PartPose.offset(3.25F, rim, -edge));
         for (int i = 0; i < 2; i++) {
-            float along = i == 0 ? -2.25F : 2.25F;
+            float along = i == 0 ? -2.5F : 2.5F;
             head.addOrReplaceChild("point_back_" + i, point, PartPose.offsetAndRotation(along, rim, edge, 0, 2 * quarter, 0));
             head.addOrReplaceChild("point_right_" + i, point, PartPose.offsetAndRotation(-edge, rim, along, 0, quarter, 0));
             head.addOrReplaceChild("point_left_" + i, point, PartPose.offsetAndRotation(edge, rim, along, 0, -quarter, 0));
