@@ -112,12 +112,13 @@ for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
     lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
 # The Eternal Blade is built (EternalBladeItem): its hits do 10,000 damage, as their own damage type, through armor and
-# Protection. Its Arc Blade comes later.
+# Protection. A right-click throws an Arc Blade (entity/ArcBlade.java), 15,000 to everything it cuts through.
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
-lang[f"item.{NS}.eternal_blade.lore.2"] = "Its Arc Blade comes in a later version."
-lang.update({f"death.attack.{NS}.eternal_blade": "%1$s was cut down by %2$s's Eternal Blade",
-             f"death.attack.{NS}.eternal_blade.item": "%1$s was cut down by %2$s wielding %3$s",
-             f"death.attack.{NS}.eternal_blade.player": "%1$s was cut down by %2$s's Eternal Blade"})
+lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
+lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
+lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the help of %2$s's Eternal Blade",
+             f"death.attack.{NS}.eternal_blade.item": "%1$s met eternity with the help of %2$s's %3$s",
+             f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})
 write(f"data/{NS}/damage_type/eternal_blade.json", {"exhaustion": 0.1, "message_id": f"{NS}.eternal_blade", "scaling": "never"})
 for tag in ("bypasses_armor", "bypasses_enchantments", "is_player_attack"):
     write(f"data/minecraft/tags/damage_type/{tag}.json", {"values": [f"{NS}:eternal_blade"]})

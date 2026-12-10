@@ -543,8 +543,18 @@ model the wearer has. Until the armor is built, its four pieces can be worn to s
   Industrialization's Quantum Sword did in ATM 10.
 - **In the Fold it meets its match:** Entropy has about **1,000,000 health** (a draft), about a hundred hits, so
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
-- **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
+- **Arc Blade (secondary fire):** a right-click throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
+  *Built:* the Arc Blade (`entity/ArcBlade.java`) is a crescent about a block and a half across, silver-edged and
+  violet (drawn in `eternium_art.py`), that spins as it flies straight at 2 blocks a tick for 30 ticks (60 blocks),
+  leaving violet motes. It cuts through every creature in its path, each one once, for 15,000 Blade damage (the same
+  damage type as the melee hit, so the same death message), but never the thrower, its mount or its tamed animals,
+  and breaks on the first solid block. It's thrown with a right-click rather than a key of its own because the likely
+  keys are taken in the pack (R alone is bound by Iris, Building Gadgets, Crystalix and Ice and Fire, and every mod
+  bound to a key acts on it), and a right-click on a door, chest or villager still does that instead. The cooldown is
+  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. The FE each
+  throw draws waits on the Uplink.
+- **Its death message:** "*X* met eternity with the help of *Y*'s Eternal Blade", for a hit or an Arc Blade.
 - **Its look** is drawn by hand in `eternium_art.py` too: a long blade, steel and royal blue with a violet fuller, a
   straight bronze crossguard, a grip three wraps long and a bronze pommel, the guard and pommel each set with a violet
   gem; held like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and
@@ -740,7 +750,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
 
@@ -907,10 +917,10 @@ the next journal as its reward. The other vault quests are done when players hol
 from the vault's chest.
 
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
-Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Blade's Arc Blade, the Fold and
-Entropy. Their items already exist as "not built yet" placeholders so the quests can show them, and the quests that
-need them can't be completed yet. The Eternal Armor can be worn for show. **The Blade's melee hit is built:** 10,000
-damage a hit (see [The Eternal Blade](#the-eternal-blade)).
+Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
+already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
+completed yet. The Eternal Armor can be worn for show. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
+15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink.
 
 ## Still to decide
 

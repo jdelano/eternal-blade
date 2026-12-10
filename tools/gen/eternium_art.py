@@ -9,7 +9,7 @@ The Crown's points are real geometry (mod/.../client/CrownModel.java); their fac
 of the worn sheet. gen_textures.py calls draw(); run this on its own (python3 -I eternium_art.py <out dir>) for a large
 preview and a GIF of the Blade's glimmer.
 """
-import json, os, sys
+import json, math, os, sys
 from PIL import Image
 
 # The concept sheet's colours, taken well down so the armor looks regal: blackened steel, deep royal blue, bronze,
@@ -269,6 +269,28 @@ def worn_leggings():
     paint(img, *LEG["back"], ["DddD", "dbbd", "dbbd", "dbbd", "dddd", "sggs", "gggg", "DddD", "DdsD", "DddD", "DddD", "DDDD"])
     return img
 
+def arc_blade():
+    """The Arc Blade's crescent (textures/entity/arc_blade.png), 32 pixels square: a silver edge on the outside, violet
+    light behind it that fades toward the hollow. The renderer spins it and trails two fainter copies behind."""
+    img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            cx, cy = x + 0.5, y + 0.5
+            edge = 14.5 - math.hypot(cx - 16, cy - 16)    # inside the outer circle: how far in from the edge
+            hollow = math.hypot(cx - 11, cy - 16) - 12.0  # outside the bite taken out of it: how far out
+            if edge <= 0 or hollow <= 0:
+                continue
+            key = "W" if edge < 1.3 else "P" if edge < 2.8 else "V"
+            alpha = 255 if key in "WP" else 210 if hollow > 1.2 else 130
+            px[x, y] = PALETTE[key] + (alpha,)
+    # Drop the lone pixels the circles leave at the tips.
+    lone = [(x, y) for y in range(32) for x in range(32) if px[x, y][3] and not any(
+        0 <= x + dx < 32 and 0 <= y + dy < 32 and px[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for x, y in lone:
+        px[x, y] = (0, 0, 0, 0)
+    return img
+
 def draw(root):
     """Writes every texture under root (the mod's assets/eternalblade/textures)."""
     def save(img, path):
@@ -285,6 +307,7 @@ def draw(root):
         json.dump(blade_animation(), f, indent=2); f.write("\n")
     save(worn(), "entity/equipment/humanoid/eternium")
     save(worn_leggings(), "entity/equipment/humanoid_leggings/eternium")
+    save(arc_blade(), "entity/arc_blade")
 
 def preview(out):
     """The sprites, and the armor laid out flat from the front, back and side, all scaled up."""

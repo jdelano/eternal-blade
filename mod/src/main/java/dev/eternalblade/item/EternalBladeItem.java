@@ -1,11 +1,18 @@
 package dev.eternalblade.item;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.entity.ArcBlade;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
@@ -16,8 +23,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddAttributeTooltipsEvent;
@@ -31,13 +40,19 @@ import org.jspecify.annotations.Nullable;
  * the hit itself ({@link #getAttackDamageBonus}), scaled by how far the attack had recharged, as any weapon's damage
  * is. Its hits are their own damage type, {@code eternalblade:eternal_blade}, which the data pack tags to bypass armor
  * and enchantments and to count as a player's attack. Only a player wields it so: a mob that picks it up hits as
- * though bare-handed. The Arc Blade (DESIGN.md) comes later.
+ * though bare-handed.
+ *
+ * <p>Its secondary fire is a right-click: it throws an {@link ArcBlade}, then rests {@link #ARC_COOLDOWN} ticks. A
+ * right-click on a block or creature that does something (a door, a chest, a villager) does that instead, as with any
+ * item. The FE each throw draws through the Uplink waits on the Uplink.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID)
 public class EternalBladeItem extends LoreItem {
     public static final ResourceKey<DamageType> DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE, EternalBlade.id("eternal_blade"));
     public static final float DAMAGE = 10_000.0F;
     private static final double SPEED = 1.6;
+    /** Ticks between Arc Blades (a draft, to be set in play-testing against Entropy). */
+    public static final int ARC_COOLDOWN = 30;
 
     public EternalBladeItem(Properties properties) {
         super(properties);
@@ -48,6 +63,20 @@ public class EternalBladeItem extends LoreItem {
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, SPEED - Attributes.DEFAULT_ATTACK_SPEED,
                         AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build());
+    }
+
+    /** Throws an Arc Blade. The cooldown keeps this from being called again until it's done. */
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (level instanceof ServerLevel server) {
+            server.addFreshEntity(ArcBlade.thrownBy(player));
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.3F);
+        }
+        player.getCooldowns().addCooldown(stack, ARC_COOLDOWN);
+        player.awardStat(Stats.ITEM_USED.get(this));
+        return InteractionResult.SUCCESS;
     }
 
     @Override
