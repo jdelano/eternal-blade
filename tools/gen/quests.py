@@ -1318,65 +1318,164 @@ vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. Halcyon
+# The way in runs right from the journal: the Waygate, then Halcyon, with the teleporters above it and the radar, the
+# siren and a primer on the storms below. From Halcyon, a column of what the storms leave behind (and the ruined towns
+# at its foot). Hail, rain, lightning, twisted wood and shaken sand make the Storm Core; the core, an End Crystal and
+# charged pearls the Weather Controller. The controller and the cellar's Schematic make the Anchor, then the Maelstrom.
+# Left of the journal, Mystical Agriculture's last two tiers.
+P = {
+    "waygate": (1.75, 0),
+    "halcyon": (3.75, 0),
+    "teleporter": (3.5, -2.5),
+    "portable": (3.5, -4),
+    "radar": (1.75, 2.25),
+    "siren": (1.75, 3.75),
+    "weathering": (3.75, 2.75),
+    "endermen": (5.25, -4.5),
+    "hail": (6, -3),
+    "rain": (6, -1.5),
+    "lightning": (6, 0),
+    "twisted": (6, 1.5),
+    "shaken": (6, 3),
+    "towns": (5.25, 4.5),
+    "storm_core": (8, 0),
+    "end_crystal": (8, -2.25),
+    "controller": (10, -2.25),
+    "harbor": (12, -4),
+    "cellar": (8, 4.5),
+    "relic": (12, 1.5),
+    "vault": (15, 1.5),
+    "charged_farm": (15, -2.25),
+    "imperium": (-1.75, 0),
+    "imperium_armor": (-3.5, 0),
+    "supremium": (-1.75, 1.5),
+    "supremium_armor": (-3.5, 1.5),
+    "master_crystal": (-1.75, 3),
+}
 c = chapter(7, "chapter_7_halcyon", "Halcyon", "Ilse Marrow's vault, at home, under the Maelstrom.", EB + "stormeye_anchor")
 opening(c, 7, "chapter_6_half_life/vault", "Ilse Marrow", [
     "Ilse's vault is in Halcyon, the Meridian's own world, under the Maelstrom: a storm that never ends over the engine that became Entropy.",
     "",
     "Rebuild the Waygate that brought them here and power it from Oren's reactor."])
-c.q("waygate", 2.5, -1, "The Waygate", [
-    "The Meridian crossed into this world through a Waygate. Rebuild it, and power it from your fission plant's turbine."],
-    [item(EB + "waygate_core")], deps=["journal", "chapter_6_half_life/turbine"], rewards=[levels(5)])
-c.q("halcyon", 4.5, -1, "Halcyon", [
-    "Step through. Halcyon isn't sealed: once you've been there, a Mekanism teleporter will take you back.",
+C1, C4, C5, C6 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_5_wyrms_hoard/", "chapter_6_half_life/"
+
+# The way in
+c.q("waygate", *P["waygate"], "The Waygate", [
+    "The Meridian crossed into this world through a Waygate, and its ruins are still here. Rebuild it around a Waygate Core and feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too.",
     "",
-    "It storms without end: tornadoes, hail, hurricanes, blizzards, and earthquakes that open the ground to the void."],
-    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)])
-c.q("imperium", -1.75, 0, "Imperium", [
-    "Four Tertium Essence around an Infusion Crystal make an Imperium Essence, and a Prosperity Ingot or Gemstone with two of them makes an Imperium Ingot or Gemstone."],
-    [item("mysticalagriculture:imperium_essence", 32)], deps=["journal", "chapter_6_half_life/tertium"], rewards=[levels(3)])
-c.q("imperium_armor", -3.5, 0, "Imperium Armor", ["The Tertium piece between two Imperium Ingots, with two Imperium Gemstones."],
-    [item("mysticalagriculture:imperium_helmet"), item("mysticalagriculture:imperium_chestplate"), item("mysticalagriculture:imperium_leggings"),
-     item("mysticalagriculture:imperium_boots")], deps=["imperium", "chapter_6_half_life/tertium_armor"], rewards=[levels(5)])
-c.q("supremium", -1.75, 1.5, "Supremium", [
-    "Four Imperium Essence around the crystal make a Supremium Essence, the best there is. A Master Infusion Crystal (Supremium Essence, Prosperity Shards and a Supremium Gemstone) never wears out."],
-    [item("mysticalagriculture:supremium_essence", 32)], deps=["imperium"], rewards=[levels(3)])
-c.q("supremium_armor", -3.5, 1.5, "Supremium Armor", [
-    "The Imperium piece between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's tiers: dragonsteel comes next."],
-    [item("mysticalagriculture:supremium_helmet"), item("mysticalagriculture:supremium_chestplate"), item("mysticalagriculture:supremium_leggings"),
-     item("mysticalagriculture:supremium_boots")], deps=["supremium", "imperium_armor"], rewards=[levels(5)])
-c.q("radar", 2.5, 1.5, "Weather Radar", [
-    "A lightning rod over glass panes and a compass, on iron and redstone. The radar shows what's coming; a Tornado Siren (the radar, note blocks, iron and redstone) warns everyone nearby."],
-    [item("storms:weather_radar"), item("storms:tornado_siren")], deps=["journal"], rewards=[levels(3)])
-c.q("remnants", 6.5, -2, "Storm Remnants", [
-    "Halcyon's storms leave things behind that can't be found anywhere else.",
+    "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
+    [item(EB + "waygate_core")], deps=["journal", C6 + "entangloporter"], rewards=[levels(5)])
+c.q("halcyon", *P["halcyon"], "Halcyon", [
+    "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
     "",
-    "Hailstones fall from a supercell's hail core. Bottle rain as it falls. Catch lightning in a bottle from a charged creeper. Charged endermen roam in thunderstorms."],
-    [item("storms:hailstone", 2), item("storms:bottled_rain"), item("storms:lightning_in_a_bottle"), item("storms:charged_ender_pearl", 2)],
-    deps=["halcyon"], rewards=[levels(5)])
-c.q("twisted", 8.5, -3.5, "Twisted Planks", ["Wood a tornado has twisted makes Twisted Planks. The Storm Core takes two."],
-    [item("storms:twisted_planks", 2)], deps=["remnants"], rewards=[levels(2)])
-c.q("shaken", 8.5, -2, "Shaken Sand", [
-    "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Home is calm: only Halcyon's earthquakes make it. The Storm Core takes two."],
-    [tag(EB + "shaken_sand", 2, "Shaken sand")], deps=["remnants"], rewards=[levels(2)], icon="storms:shaken_sand")
-c.q("storm_core", 10.5, -2, "Storm Core", [
-    "Two hailstones, bottled rain, two twisted planks, a Nether Star, lightning in a bottle and two shaken sand. The Anchor is built around one."],
-    [item("storms:storm_core")], deps=["twisted", "shaken"], rewards=[levels(3)])
-c.q("controller", 12.5, -3.5, "Weather Controller", [
-    "A second Storm Core, four netherite ingots, an End Crystal (an Eye of Ender and a ghast tear in glass), two charged ender pearls and a Heart of the Sea.",
+    "Home stays calm. Only here do the storms leave things behind."],
+    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25)
+c.q("teleporter", *P["teleporter"], "A Way Back", [
+    "Halcyon isn't sealed, so once you've been there a Mekanism Teleporter can take you back.",
     "",
-    "The Weather Controller sets a chunk's weather: back home it can keep your base clear, water your crops, or make a thunderstorm for a charged enderman farm."],
-    [item("storms:weather_controller")], deps=["storm_core", "chapter_4_ember_and_steam/netherite"], rewards=[levels(5)])
-c.q("cellar", 6.5, 0, "The Storm Cellar", ["Ilse's Schematic is in a storm cellar under a ruined Meridian town."],
-    [item(EB + "schematic_stormeye")], deps=["halcyon"], rewards=[levels(3)], shape="diamond")
-relic_quest(c, "stormeye_anchor", "Stormeye Anchor", 13, 0.5, [
+    "Eight Refined Obsidian Ingots around a Refined Glowstone Ingot make nine Teleporter Frames. The Teleporter is a Teleportation Core (ender pearls, Atomic Alloy, gold and a diamond) in steel casings and Basic Control Circuits. Nine frames and the Teleporter make a doorway around a gap one block wide and two tall. Build one at home and one in Halcyon, put both on the same frequency, power them, and walk through. Crossing between worlds takes a lot of power."],
+    [item("mekanism:teleporter"), item("mekanism:teleporter_frame", 9)], deps=["halcyon", C6 + "atomic", C6 + "ro_ingots"], rewards=[levels(3)])
+c.q("portable", *P["portable"], "Portable Teleporter", [
+    "A Teleportation Core between two Basic Control Circuits, with an Energy Tablet above and below. It takes you to a Teleporter on any of your frequencies, from wherever you are: a way out of a storm."],
+    [item("mekanism:portable_teleporter")], deps=["teleporter"], optional=True, rewards=[levels(2)])
+
+# Seeing it coming
+c.q("radar", *P["radar"], "Weather Radar", [
+    "A lightning rod over glass panes and a compass, on iron and redstone. It shows every storm around it, which way each is heading and how fast, long before it arrives.",
+    "",
+    "Bright red right beside bright green on its wind view means the storm is spinning there: watch for a tornado. While one is near, the radar gives a redstone signal."],
+    [item("storms:weather_radar")], deps=["journal"], rewards=[levels(2)])
+c.q("siren", *P["siren"], "Tornado Siren", [
+    "The radar between note blocks, on iron and redstone. It wails while a tornado is near, or while it has a redstone signal, so everyone in earshot knows to take shelter. Use it to silence it; then only redstone sounds it."],
+    [item("storms:tornado_siren")], deps=["radar"], rewards=[levels(2)])
+c.q("weathering", *P["weathering"], "Weathering the Storm", [
+    "Tornadoes tear blocks loose and throw them: get underground or out of the path. A supercell's hail core hurts anything out in it. Storm lightning strikes the tallest thing around, so put up lightning rods.",
+    "",
+    "Hurricanes push storm surge up the coast. Blizzards drift snow deep and hide everything a few blocks away; sand storms do the same in the desert. Earthquakes from magnitude 7 split the ground open, down to the void, and big ones near the sea send tsunamis inland. Storm wind shoves anyone flying.",
+    "",
+    "You can still sleep in Halcyon, except while a tornado is on the ground nearby."],
+    [check("Got it")], deps=["halcyon", "siren"], rewards=[levels(2)], icon="storms:tornado_siren")
+
+# What the storms leave behind
+c.q("endermen", *P["endermen"], "Charged Endermen", [
+    "Lightning that strikes an enderman charges it, and charged endermen wander out of thunderstorms on their own. Unlike ordinary endermen they don't mind the rain. They have 60 health, hit for 10, and drop a Charged Ender Pearl when a player kills them.",
+    "",
+    "The Weather Controller takes two pearls and the Anchor two more."],
+    [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["halcyon"], rewards=[levels(3)])
+c.q("hail", *P["hail"], "Hailstones", [
+    "Hail falls from a supercell's hail core, the darkest part of the storm. Pick the stones up quickly: they melt within a few minutes, and none land in water. Wear a helmet; big hail hurts.",
+    "",
+    "Each Storm Core takes two, and the Anchor two more."],
+    [item("storms:hailstone", 6)], deps=["halcyon"], rewards=[levels(2)])
+c.q("rain", *P["rain"], "Bottled Rain", [
+    "Hold up an empty glass bottle out in a storm's rain (a supercell's rain core, or a thunderstorm) and use it. Plain rain doesn't count, and a bottle dipped in water is still just water."],
+    [item("storms:bottled_rain", 2)], deps=["halcyon"], rewards=[levels(2)])
+c.q("lightning", *P["lightning"], "Lightning in a Bottle", [
+    "Lightning that strikes a creeper charges it. Use an empty glass bottle on a charged creeper to take the charge away from it: it won't thank you, so step back.",
+    "",
+    "A trident with Channeling, thrown at a creeper in a thunderstorm, calls the lightning down for you. Each Storm Core takes one, and the Anchor one more."],
+    [item("storms:lightning_in_a_bottle", 3)], deps=["halcyon"], rewards=[levels(3)])
+c.q("twisted", *P["twisted"], "Twisted Wood", [
+    "When a tornado tears wood away, the logs and planks it was fixed to can be left twisted where they stand: logs into Twisted Logs, planks into Twisted Timber. The ruined towns' wooden houses are full of it after a tornado passes, or build a wooden shack in one's path.",
+    "",
+    "Mine Twisted Timber for Twisted Planks, or craft a Twisted Log into four. Each Storm Core takes two."],
+    [item("storms:twisted_planks", 4)], deps=["halcyon"], rewards=[levels(2)])
+c.q("shaken", *P["shaken"], "Shaken Sand", [
+    "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Each Storm Core takes two."],
+    [tag(EB + "shaken_sand", 4, "Shaken sand")], deps=["halcyon"], rewards=[levels(2)], icon="storms:shaken_sand")
+c.q("towns", *P["towns"], "Ruined Towns", [
+    "The Meridian's towns stand in ruins across Halcyon, battered by a hundred years of storms. They're worth a look: the people who lived there dug storm cellars, and one of them is Ilse's."],
+    [check("Got it")], deps=["halcyon"], rewards=[levels(2)], icon="minecraft:cracked_stone_bricks")
+
+# The Storm Core and the Weather Controller
+c.q("storm_core", *P["storm_core"], "Storm Core", [
+    "Two hailstones, bottled rain, two twisted planks, a Nether Star, lightning in a bottle and two shaken sand: a tiny storm sealed in an orb. The Anchor is built around one, and the Weather Controller around another, so make two."],
+    [item("storms:storm_core", 2)], deps=["hail", "rain", "lightning", "twisted", "shaken", C6 + "wither"], rewards=[levels(5)])
+c.q("end_crystal", *P["end_crystal"], "End Crystal", [
+    "The Weather Controller's other part. Seven glass around an Eye of Ender, with a ghast tear below. Ghasts drop tears; kill them over solid ground, or the tear falls into the lava."],
+    [item("minecraft:end_crystal")], deps=["storm_core", C5 + "eyes"], rewards=[levels(2)])
+c.q("controller", *P["controller"], "Weather Controller", [
+    "A Storm Core, four netherite ingots, an End Crystal, two charged ender pearls and a Heart of the Sea.",
+    "",
+    "It sets the weather in the chunk it stands in: clear, rain, thunderstorm or snowstorm. In Halcyon it can also call a storm (a tornado to watch, a supercell, a hurricane, an earthquake or a tsunami), so you can make your own hail and shaken sand. Back home it can keep your base dry, water your crops, or hold a thunderstorm for charged endermen."],
+    [item("storms:weather_controller")], deps=["end_crystal", "endermen", C4 + "netherite", C1 + "heart"], rewards=[levels(5)], size=1.25)
+c.q("harbor", *P["harbor"], "A Safe Harbor", [
+    "Set a Weather Controller to clear skies and its chunk is shielded: tornadoes, hail and storm lightning can't touch it. Put one under your Halcyon base, or under the Waygate, and you'll have somewhere safe to stand."],
+    [check("Got it")], deps=["controller"], optional=True, rewards=[levels(2)], icon="storms:weather_controller")
+
+# The Anchor and the Maelstrom
+c.q("cellar", *P["cellar"], "The Storm Cellar", [
+    "Ilse's Schematic is in a storm cellar under one of the ruined towns, behind a Meridian door."],
+    [item(EB + "schematic_stormeye")], deps=["towns"], rewards=[levels(3)], shape="diamond")
+relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",
     "",
     "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void."],
-    ["cellar", "storm_core", "radar", "chapter_6_half_life/ultimate"])
-vault_quest(c, 7, 15.5, 0.5, "The Maelstrom", ["Walk into the Maelstrom. Ilse's vault is at its eye."],
+    ["cellar", "controller", C6 + "ultimate"])
+vault_quest(c, 7, *P["vault"], "The Maelstrom", [
+    "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes up to EF5 one after another. Ilse's vault is at its eye."],
     [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"])
-c.q("charged_farm", 17.5, -1.5, "Charged Pearls", ["Charged ender pearls are one of the Codex's squares. A thunderstorm chunk from the Weather Controller makes a farm possible."],
+c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
+    "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
     [item("storms:charged_ender_pearl", 16)], deps=["vault", "controller"], optional=True, rewards=[levels(5)])
+
+# Mystical Agriculture's last tiers
+c.q("imperium", *P["imperium"], "Imperium", [
+    "Four Tertium Essence around an Infusion Crystal make an Imperium Essence, and a Prosperity Ingot or Gemstone with two of them makes an Imperium Ingot or Gemstone."],
+    [item("mysticalagriculture:imperium_essence", 32)], deps=["journal", C6 + "tertium"], rewards=[levels(3)])
+c.q("imperium_armor", *P["imperium_armor"], "Imperium Armor", ["The Tertium piece between two Imperium Ingots, with two Imperium Gemstones."],
+    [item("mysticalagriculture:imperium_helmet"), item("mysticalagriculture:imperium_chestplate"), item("mysticalagriculture:imperium_leggings"),
+     item("mysticalagriculture:imperium_boots")], deps=["imperium", C6 + "tertium_armor"], rewards=[levels(5)])
+c.q("supremium", *P["supremium"], "Supremium", [
+    "Four Imperium Essence around the crystal make a Supremium Essence, the best there is."],
+    [item("mysticalagriculture:supremium_essence", 32)], deps=["imperium"], rewards=[levels(3)])
+c.q("supremium_armor", *P["supremium_armor"], "Supremium Armor", [
+    "The Imperium piece between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's tiers: dragonsteel comes next."],
+    [item("mysticalagriculture:supremium_helmet"), item("mysticalagriculture:supremium_chestplate"), item("mysticalagriculture:supremium_leggings"),
+     item("mysticalagriculture:supremium_boots")], deps=["supremium", "imperium_armor"], rewards=[levels(5)])
+c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
+    "Supremium Essence, Prosperity Shards and a Supremium Gemstone. Unlike the Infusion Crystal, it never wears out."],
+    [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 8. Beyond the Sky
@@ -1807,15 +1906,19 @@ REWARDS = {
         "tertium": (3, "mysticalagriculture:infusion_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
     },
     "chapter_7_halcyon": {
-        "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),
-        "halcyon": (5, "minecraft:totem_of_undying"), "radar": (4, "storms:tornado_siren"), "remnants": (5, ("storms:hailstone", 4)),
-        "twisted": (3, ("storms:twisted_planks", 8)), "shaken": (3, ("storms:shaken_sand", 4)),
-        "storm_core": (4, ("storms:bottled_rain", 2)), "controller": (5, "storms:lightning_in_a_bottle"),
-        "cellar": (5, ("storms:charged_ender_pearl", 2)),
-        "relic": (20, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})), "vault": (25,),
+        "journal": (5, ("minecraft:lightning_rod", 4)),
+        "waygate": (5, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})),
+        "halcyon": (5, "minecraft:totem_of_undying"), "teleporter": (4, "mekanism:teleportation_core"), "portable": (2, ("mekanism:energy_tablet", 2)),
+        "radar": (3, ("minecraft:redstone", 16)), "siren": (2, ("minecraft:iron_ingot", 8)), "weathering": (2, ("minecraft:glass_bottle", 8)),
+        "endermen": (4, ("minecraft:ender_pearl", 8)), "hail": (3, ("storms:hailstone", 2)), "rain": (2, "storms:bottled_rain"),
+        "lightning": (4, "storms:lightning_in_a_bottle"), "twisted": (3, ("storms:twisted_planks", 4)), "shaken": (3, ("storms:shaken_sand", 4)),
+        "towns": (2, ("minecraft:torch", 32)), "storm_core": (5, ("storms:bottled_rain", 2)), "end_crystal": (2, ("minecraft:ghast_tear", 2)),
+        "controller": (6, "storms:lightning_in_a_bottle"), "harbor": (2, ("minecraft:lightning_rod", 4)),
+        "cellar": (5, ("storms:charged_ender_pearl", 2)), "relic": (20, ("mekanism:ultimate_control_circuit", 2)), "vault": (25,),
         "charged_farm": (5, "minecraft:ender_chest"),
         "imperium": (3, "mysticalagriculture:infusion_crystal"), "imperium_armor": (5, ("mysticalagriculture:imperium_essence", 4)),
         "supremium": (4, ("mysticalagriculture:imperium_essence", 8)), "supremium_armor": (5, ("iceandfire:dragonsteel_fire_ingot", 2)),
+        "master_crystal": (2, ("mysticalagriculture:supremium_essence", 8)),
     },
     "chapter_8_beyond_the_sky": {
         "journal": (5, ("mekanism:ultimate_control_circuit", 2)), "titanium": (2, ("stellaris:titanium_ingot", 4)), "silicon": (2, ("minecraft:quartz", 8)),

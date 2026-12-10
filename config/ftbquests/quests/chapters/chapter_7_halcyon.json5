@@ -58,9 +58,9 @@
 		},
 		{
 			id: "7648005F9C791634",
-			x: 2.5,
-			y: -1,
-			dependencies: ["5329E411E4D2926A", "7921F80074FF14B6"],
+			x: 1.75,
+			y: 0,
+			dependencies: ["5329E411E4D2926A", "38BC7B98C49A391A"],
 			tasks: [
 				{
 					id: "4E5E98B654AE3E43",
@@ -77,8 +77,13 @@
 					id: "5E5CAF8B31B5AD63",
 					type: "item",
 					item: {
-						id: "mekanism:teleportation_core",
-						count: 1
+						id: "minecraft:trident",
+						count: 1,
+						components: {
+							"minecraft:enchantments": {
+								"minecraft:channeling": 1
+							}
+						}
 					}
 				},
 				{
@@ -99,8 +104,9 @@
 		},
 		{
 			id: "2B979AF508BE6855",
-			x: 4.5,
-			y: -1,
+			x: 3.75,
+			y: 0,
+			size: 1.25,
 			dependencies: ["7648005F9C791634"],
 			tasks: [
 				{
@@ -129,6 +135,873 @@
 				},
 				{
 					id: "6E3F249AECF476C2",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "2917F5610905CA7C",
+			x: 3.5,
+			y: -2.5,
+			dependencies: ["2B979AF508BE6855", "24569AAB8C6DDD3F", "18616B7EF3FB460C"],
+			tasks: [
+				{
+					id: "07AF175C03FCB0B0",
+					type: "item",
+					item: {
+						id: "mekanism:teleporter",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2F9063768B292262",
+					type: "item",
+					item: {
+						id: "mekanism:teleporter_frame",
+						count: 1
+					},
+					count: 9,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "445D74B6C9B365B4",
+					type: "item",
+					item: {
+						id: "mekanism:teleportation_core",
+						count: 1
+					}
+				},
+				{
+					id: "664EFEBBC082E92B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "702DB1582C4253F7",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "2A936E629D1BFC9F",
+			x: 3.5,
+			y: -4,
+			dependencies: ["2917F5610905CA7C"],
+			optional: true,
+			tasks: [
+				{
+					id: "00B29AD9D85F986D",
+					type: "item",
+					item: {
+						id: "mekanism:portable_teleporter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "52B5BAC3A925F161",
+					type: "item",
+					item: {
+						id: "mekanism:energy_tablet",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "72B719D4891B6127",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "40A9EF9E95F3D4FB",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1367806E66AE29C9",
+			x: 1.75,
+			y: 2.25,
+			dependencies: ["5329E411E4D2926A"],
+			tasks: [
+				{
+					id: "728F026AA0BFAF49",
+					type: "item",
+					item: {
+						id: "storms:weather_radar",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5A5E1128A705C8EF",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "3A8A309781031100",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "58B5AAA070FE414E",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5BE45B7FD75E102C",
+			x: 1.75,
+			y: 3.75,
+			dependencies: ["1367806E66AE29C9"],
+			tasks: [
+				{
+					id: "1379A7F8F86831A3",
+					type: "item",
+					item: {
+						id: "storms:tornado_siren",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3519BDDD05E034DD",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "5F2DB93E7AF527A7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "04557D56B95DAF52",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0F14C3B973F2B5C7",
+			x: 3.75,
+			y: 2.75,
+			dependencies: ["2B979AF508BE6855", "5BE45B7FD75E102C"],
+			icon: {
+				id: "storms:tornado_siren",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6E0096265AD199F9",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "0BE941FF23E1005E",
+					type: "item",
+					item: {
+						id: "minecraft:glass_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "56A0A02E2F4B5260",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1EA1C10540E33CC1",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "182156CE436DDDB2",
+			x: 5.25,
+			y: -4.5,
+			dependencies: ["2B979AF508BE6855"],
+			tasks: [
+				{
+					id: "4DA62998FFF201DF",
+					type: "kill",
+					entity: "storms:charged_enderman",
+					value: 1
+				},
+				{
+					id: "5ACFE336619B6998",
+					type: "item",
+					item: {
+						id: "storms:charged_ender_pearl",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "447F23FDBBD8E404",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "5C34DED3261815AA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4FDAE7A25D864C52",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "190A90C39AE79C7D",
+			x: 6,
+			y: -3,
+			dependencies: ["2B979AF508BE6855"],
+			tasks: [
+				{
+					id: "421337030AEB2507",
+					type: "item",
+					item: {
+						id: "storms:hailstone",
+						count: 1
+					},
+					count: 6,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "210A65F17E63C07D",
+					type: "item",
+					item: {
+						id: "storms:hailstone",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "409F16CBA981F8E9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "1F556EA97F61ACE9",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5F2D02CF675FB89C",
+			x: 6,
+			y: -1.5,
+			dependencies: ["2B979AF508BE6855"],
+			tasks: [
+				{
+					id: "204EE2BC1E05B014",
+					type: "item",
+					item: {
+						id: "storms:bottled_rain",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "217AE8B5F7A5D56B",
+					type: "item",
+					item: {
+						id: "storms:bottled_rain",
+						count: 1
+					}
+				},
+				{
+					id: "1C089A00714DAF2D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "52ADD896FECE08F3",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2AECF417F719B07D",
+			x: 6,
+			y: 0,
+			dependencies: ["2B979AF508BE6855"],
+			tasks: [
+				{
+					id: "2790086B48B1E359",
+					type: "item",
+					item: {
+						id: "storms:lightning_in_a_bottle",
+						count: 1
+					},
+					count: 3,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "47989F2390B111A5",
+					type: "item",
+					item: {
+						id: "storms:lightning_in_a_bottle",
+						count: 1
+					}
+				},
+				{
+					id: "07C29B466728D631",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "067290A17DB2A80A",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "2599DF57625FA344",
+			x: 6,
+			y: 1.5,
+			dependencies: ["2B979AF508BE6855"],
+			tasks: [
+				{
+					id: "6757CF7E2C47EA3A",
+					type: "item",
+					item: {
+						id: "storms:twisted_planks",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "16EFA1CD8046D6F3",
+					type: "item",
+					item: {
+						id: "storms:twisted_planks",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "012D57F7E746E9A0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "4E53C80F405BDF1B",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0C396C6C9E04B15F",
+			x: 6,
+			y: 3,
+			dependencies: ["2B979AF508BE6855"],
+			icon: {
+				id: "storms:shaken_sand",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "272FE2F4B267B3C3",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(eternalblade:shaken_sand)"
+						}
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "648690D338F25930",
+					type: "item",
+					item: {
+						id: "storms:shaken_sand",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1FF2EEFA4EC22381",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "70CE3677A83DC384",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "777984D8F35F2F27",
+			x: 5.25,
+			y: 4.5,
+			dependencies: ["2B979AF508BE6855"],
+			icon: {
+				id: "minecraft:cracked_stone_bricks",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1CFB79E4AF5A5769",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "6F4028A9BF5120F3",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "2F455EF75C0D77ED",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "71D62D884A1BD671",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5C120DFA2A693499",
+			x: 8,
+			y: 0,
+			dependencies: ["190A90C39AE79C7D", "5F2D02CF675FB89C", "2AECF417F719B07D", "2599DF57625FA344", "0C396C6C9E04B15F", "3E7F61C4F19811F1"],
+			tasks: [
+				{
+					id: "24D9377249EC0D6D",
+					type: "item",
+					item: {
+						id: "storms:storm_core",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "40FDAF12C2F3D610",
+					type: "item",
+					item: {
+						id: "storms:bottled_rain",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0A0449F37A416778",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "708B6EE93D6E88EA",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "247609F52FA9767F",
+			x: 8,
+			y: -2.25,
+			dependencies: ["5C120DFA2A693499", "0E5327930D3D9E53"],
+			tasks: [
+				{
+					id: "507C696CA9A2DC94",
+					type: "item",
+					item: {
+						id: "minecraft:end_crystal",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "707570A3EB455D62",
+					type: "item",
+					item: {
+						id: "minecraft:ghast_tear",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0519D658CC363373",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "390F3685EAAAF408",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "070476C941A48577",
+			x: 10,
+			y: -2.25,
+			size: 1.25,
+			dependencies: ["247609F52FA9767F", "182156CE436DDDB2", "0BE2AC2FA86F0A37", "73FF6EC9B08CD53C"],
+			tasks: [
+				{
+					id: "092C6D5E1C816D12",
+					type: "item",
+					item: {
+						id: "storms:weather_controller",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "38601316FDBE9805",
+					type: "item",
+					item: {
+						id: "storms:lightning_in_a_bottle",
+						count: 1
+					}
+				},
+				{
+					id: "68A3B272FD687B8D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "593401F57BDFA05B",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "0CD30283D3FACB0B",
+			x: 12,
+			y: -4,
+			dependencies: ["070476C941A48577"],
+			optional: true,
+			icon: {
+				id: "storms:weather_controller",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7A616DB250F2E0FD",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "14816F3200C177C2",
+					type: "item",
+					item: {
+						id: "minecraft:lightning_rod",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "69C8A28ECD772C14",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "3EFF5376D118629D",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5E824F4321C5C451",
+			x: 8,
+			y: 4.5,
+			shape: "diamond",
+			dependencies: ["777984D8F35F2F27"],
+			tasks: [
+				{
+					id: "717E94F3356B2E44",
+					type: "item",
+					item: {
+						id: "eternalblade:schematic_stormeye",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5C039966541B5C6C",
+					type: "item",
+					item: {
+						id: "storms:charged_ender_pearl",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7E2D4C230839B1D8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "0A2A854A3476B4B6",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "5A610DCF250D2B86",
+			x: 12,
+			y: 1.5,
+			shape: "gear",
+			size: 2,
+			dependencies: ["5E824F4321C5C451", "070476C941A48577", "6E71AED4B56D48EF"],
+			tasks: [
+				{
+					id: "3E4559D5667D2911",
+					type: "item",
+					item: {
+						id: "eternalblade:stormeye_anchor",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6B5C5EF9061E596D",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_control_circuit",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "38575921AEE5E135",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 20
+				},
+				{
+					id: "39BCBE267DD2AA96",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "0CD68AB99B8D5F6D",
+			x: 15,
+			y: 1.5,
+			shape: "hexagon",
+			size: 2.5,
+			dependencies: ["5A610DCF250D2B86"],
+			tasks: [
+				{
+					id: "57382BFDB891D6DC",
+					type: "structure",
+					structure: "eternalblade:maelstrom"
+				}
+			],
+			rewards: [
+				{
+					id: "508AD08A9CB7E7DB",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_8",
+						count: 1
+					}
+				},
+				{
+					id: "377D7BF6DD188B19",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "2598924BB71BB1AF",
+					type: "xp_levels",
+					xp_levels: 15
+				}
+			]
+		},
+		{
+			id: "18D8B41B84112169",
+			x: 15,
+			y: -2.25,
+			dependencies: ["0CD68AB99B8D5F6D", "070476C941A48577"],
+			optional: true,
+			tasks: [
+				{
+					id: "15014AEF6BF841BF",
+					type: "item",
+					item: {
+						id: "storms:charged_ender_pearl",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0747D880BB2DEC02",
+					type: "item",
+					item: {
+						id: "minecraft:ender_chest",
+						count: 1
+					}
+				},
+				{
+					id: "476C324CB870D349",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "6BA89640B6B2E02F",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -358,25 +1231,17 @@
 			]
 		},
 		{
-			id: "1367806E66AE29C9",
-			x: 2.5,
-			y: 1.5,
-			dependencies: ["5329E411E4D2926A"],
+			id: "5E5414A90A345998",
+			x: -1.75,
+			y: 3,
+			dependencies: ["4B3ECA4FAA07DFE6"],
+			optional: true,
 			tasks: [
 				{
-					id: "728F026AA0BFAF49",
+					id: "2765E74B335D21CB",
 					type: "item",
 					item: {
-						id: "storms:weather_radar",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "4417F889F2E471B3",
-					type: "item",
-					item: {
-						id: "storms:tornado_siren",
+						id: "mysticalagriculture:master_infusion_crystal",
 						count: 1
 					},
 					consume_items: false
@@ -384,446 +1249,27 @@
 			],
 			rewards: [
 				{
-					id: "5A5E1128A705C8EF",
+					id: "3A155B9E57C6DFDB",
 					type: "item",
 					item: {
-						id: "storms:tornado_siren",
-						count: 1
-					}
-				},
-				{
-					id: "3A8A309781031100",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "58B5AAA070FE414E",
-					type: "xp_levels",
-					xp_levels: 3
-				}
-			]
-		},
-		{
-			id: "01FE76D128EA2EBA",
-			x: 6.5,
-			y: -2,
-			dependencies: ["2B979AF508BE6855"],
-			tasks: [
-				{
-					id: "6BFBDB7BA036728B",
-					type: "item",
-					item: {
-						id: "storms:hailstone",
-						count: 1
-					},
-					count: 2,
-					consume_items: false
-				},
-				{
-					id: "19D5DDC680D6C17B",
-					type: "item",
-					item: {
-						id: "storms:bottled_rain",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "245E759628FE687D",
-					type: "item",
-					item: {
-						id: "storms:lightning_in_a_bottle",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "0F161A7D9921214E",
-					type: "item",
-					item: {
-						id: "storms:charged_ender_pearl",
-						count: 1
-					},
-					count: 2,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "2AC36149B9A1E98F",
-					type: "item",
-					item: {
-						id: "storms:hailstone",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "34E562EE9F66578F",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 5
-				},
-				{
-					id: "01D6BEAC472959F7",
-					type: "xp_levels",
-					xp_levels: 5
-				}
-			]
-		},
-		{
-			id: "2599DF57625FA344",
-			x: 8.5,
-			y: -3.5,
-			dependencies: ["01FE76D128EA2EBA"],
-			tasks: [
-				{
-					id: "6757CF7E2C47EA3A",
-					type: "item",
-					item: {
-						id: "storms:twisted_planks",
-						count: 1
-					},
-					count: 2,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "16EFA1CD8046D6F3",
-					type: "item",
-					item: {
-						id: "storms:twisted_planks",
+						id: "mysticalagriculture:supremium_essence",
 						count: 1
 					},
 					count: 8
 				},
 				{
-					id: "012D57F7E746E9A0",
+					id: "0B64F0C39FBFDCCF",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 3
-				},
-				{
-					id: "4E53C80F405BDF1B",
-					type: "xp_levels",
-					xp_levels: 2
-				}
-			]
-		},
-		{
-			id: "0C396C6C9E04B15F",
-			x: 8.5,
-			y: -2,
-			dependencies: ["01FE76D128EA2EBA"],
-			icon: {
-				id: "storms:shaken_sand",
-				count: 1
-			},
-			tasks: [
-				{
-					id: "272FE2F4B267B3C3",
-					type: "item",
-					item: {
-						id: "ftbfiltersystem:smart_filter",
-						count: 1,
-						components: {
-							"ftbfiltersystem:filter": "item_tag(eternalblade:shaken_sand)"
-						}
-					},
-					count: 2,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "648690D338F25930",
-					type: "item",
-					item: {
-						id: "storms:shaken_sand",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "1FF2EEFA4EC22381",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 3
-				},
-				{
-					id: "70CE3677A83DC384",
-					type: "xp_levels",
-					xp_levels: 2
-				}
-			]
-		},
-		{
-			id: "5C120DFA2A693499",
-			x: 10.5,
-			y: -2,
-			dependencies: ["2599DF57625FA344", "0C396C6C9E04B15F"],
-			tasks: [
-				{
-					id: "24D9377249EC0D6D",
-					type: "item",
-					item: {
-						id: "storms:storm_core",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "40FDAF12C2F3D610",
-					type: "item",
-					item: {
-						id: "storms:bottled_rain",
 						count: 1
 					},
 					count: 2
 				},
 				{
-					id: "0A0449F37A416778",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "708B6EE93D6E88EA",
+					id: "0D3A8486B7807DCD",
 					type: "xp_levels",
 					xp_levels: 3
-				}
-			]
-		},
-		{
-			id: "070476C941A48577",
-			x: 12.5,
-			y: -3.5,
-			dependencies: ["5C120DFA2A693499", "0BE2AC2FA86F0A37"],
-			tasks: [
-				{
-					id: "092C6D5E1C816D12",
-					type: "item",
-					item: {
-						id: "storms:weather_controller",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "38601316FDBE9805",
-					type: "item",
-					item: {
-						id: "storms:lightning_in_a_bottle",
-						count: 1
-					}
-				},
-				{
-					id: "68A3B272FD687B8D",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 5
-				},
-				{
-					id: "593401F57BDFA05B",
-					type: "xp_levels",
-					xp_levels: 5
-				}
-			]
-		},
-		{
-			id: "5E824F4321C5C451",
-			x: 6.5,
-			y: 0,
-			shape: "diamond",
-			dependencies: ["2B979AF508BE6855"],
-			tasks: [
-				{
-					id: "717E94F3356B2E44",
-					type: "item",
-					item: {
-						id: "eternalblade:schematic_stormeye",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "5C039966541B5C6C",
-					type: "item",
-					item: {
-						id: "storms:charged_ender_pearl",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "7E2D4C230839B1D8",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 5
-				},
-				{
-					id: "0A2A854A3476B4B6",
-					type: "xp_levels",
-					xp_levels: 3
-				}
-			]
-		},
-		{
-			id: "5A610DCF250D2B86",
-			x: 13,
-			y: 0.5,
-			shape: "gear",
-			size: 2,
-			dependencies: ["5E824F4321C5C451", "5C120DFA2A693499", "1367806E66AE29C9", "6E71AED4B56D48EF"],
-			tasks: [
-				{
-					id: "3E4559D5667D2911",
-					type: "item",
-					item: {
-						id: "eternalblade:stormeye_anchor",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "6B5C5EF9061E596D",
-					type: "item",
-					item: {
-						id: "minecraft:trident",
-						count: 1,
-						components: {
-							"minecraft:enchantments": {
-								"minecraft:channeling": 1
-							}
-						}
-					}
-				},
-				{
-					id: "38575921AEE5E135",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 20
-				},
-				{
-					id: "39BCBE267DD2AA96",
-					type: "xp_levels",
-					xp_levels: 10
-				}
-			]
-		},
-		{
-			id: "0CD68AB99B8D5F6D",
-			x: 15.5,
-			y: 0.5,
-			shape: "hexagon",
-			size: 2.5,
-			dependencies: ["5A610DCF250D2B86"],
-			tasks: [
-				{
-					id: "57382BFDB891D6DC",
-					type: "structure",
-					structure: "eternalblade:maelstrom"
-				}
-			],
-			rewards: [
-				{
-					id: "508AD08A9CB7E7DB",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_8",
-						count: 1
-					}
-				},
-				{
-					id: "377D7BF6DD188B19",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 25
-				},
-				{
-					id: "2598924BB71BB1AF",
-					type: "xp_levels",
-					xp_levels: 15
-				}
-			]
-		},
-		{
-			id: "18D8B41B84112169",
-			x: 17.5,
-			y: -1.5,
-			dependencies: ["0CD68AB99B8D5F6D", "070476C941A48577"],
-			optional: true,
-			tasks: [
-				{
-					id: "15014AEF6BF841BF",
-					type: "item",
-					item: {
-						id: "storms:charged_ender_pearl",
-						count: 1
-					},
-					count: 16,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "0747D880BB2DEC02",
-					type: "item",
-					item: {
-						id: "minecraft:ender_chest",
-						count: 1
-					}
-				},
-				{
-					id: "476C324CB870D349",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 5
-				},
-				{
-					id: "6BA89640B6B2E02F",
-					type: "xp_levels",
-					xp_levels: 5
 				}
 			]
 		}
