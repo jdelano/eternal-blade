@@ -14,6 +14,7 @@ import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.registry.ModTabs;
 import dev.eternalblade.relic.RelicEvents;
 import dev.eternalblade.site.DigSites;
+import dev.eternalblade.vault.VaultSites;
 import dev.eternalblade.world.WorldDefaults;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -48,6 +49,7 @@ public final class EternalBlade {
         MapCharting.register(NeoForge.EVENT_BUS);
         MapPreviews.register(NeoForge.EVENT_BUS);
         DigSites.register(NeoForge.EVENT_BUS);
+        VaultSites.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
     }
 

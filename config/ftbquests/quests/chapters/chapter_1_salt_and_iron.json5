@@ -1549,19 +1549,20 @@
 					id: "74F4EC1B18C8269B",
 					type: "structure",
 					structure: "minecraft:monument"
+				},
+				{
+					id: "7E3B796200834E3E",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_2",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "7E738CAB239C7BE9",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_2",
-						count: 1
-					}
-				},
-				{
-					id: "7906CEBC3BAABF48",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1570,7 +1571,7 @@
 					count: 25
 				},
 				{
-					id: "70092F4CCD68399F",
+					id: "7906CEBC3BAABF48",
 					type: "xp_levels",
 					xp_levels: 15
 				}

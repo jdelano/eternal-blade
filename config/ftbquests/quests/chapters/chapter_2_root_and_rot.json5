@@ -986,19 +986,20 @@
 					id: "334F1FD4830FBE3F",
 					type: "biome",
 					biome: "undergarden:infected_depths"
+				},
+				{
+					id: "0683551B1C65998D",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_3",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "069BFDA493BD269A",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_3",
-						count: 1
-					}
-				},
-				{
-					id: "7E16653EAD93B317",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1007,7 +1008,7 @@
 					count: 25
 				},
 				{
-					id: "0F257BFA2B803E47",
+					id: "7E16653EAD93B317",
 					type: "xp_levels",
 					xp_levels: 15
 				}

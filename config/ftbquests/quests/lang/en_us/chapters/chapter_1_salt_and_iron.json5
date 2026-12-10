@@ -41,7 +41,7 @@
 	"quest.612DA12C0B265BB7.title": "Tidewalker's Astrolabe",
 	"quest.614BF787A703C501.quest_desc": ["A redstone dust between two steel ingots makes eight. Now the generator can stand anywhere: cable carries power to every machine it touches, and on to the next."],
 	"quest.614BF787A703C501.title": "Universal Cable",
-	"quest.61585161008CF8A4.quest_desc": ["Find an ocean monument and go down. Corin's vault is sealed beneath it.", "", "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer.", "", "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."],
+	"quest.61585161008CF8A4.quest_desc": ["Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.", "", "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer.", "", "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."],
 	"quest.61585161008CF8A4.title": "Beneath the Monument",
 	"quest.62959F291A43DA23.quest_desc": ["Write a processing pattern: three raw iron in, four iron dust out. Put it in the Pattern Provider and set the provider against any face of the Enrichment Chamber, with both on the network.", "", "Now ask any Terminal for iron dust: the network sends the ore in and brings the dust back. Add a smelting pattern in a provider on a furnace, and you can ask for ingots straight from raw ore."],
 	"quest.62959F291A43DA23.title": "Let the Network Do It",
@@ -82,5 +82,6 @@
 	"task.47927754E59663F1.title": "Raw osmium",
 	"task.5C03687CDAE7294B.title": "Any boat",
 	"task.7093319962113E44.title": "My network enriches ore",
-	"task.74F4EC1B18C8269B.title": "Enter an ocean monument"
+	"task.74F4EC1B18C8269B.title": "Enter an ocean monument",
+	"task.7E3B796200834E3E.title": "The next journal, from the vault"
 }

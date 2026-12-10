@@ -1,7 +1,7 @@
 {
 	"quest.05FA79502E3AF7DA.quest_desc": ["Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
 	"quest.05FA79502E3AF7DA.title": "Tin",
-	"quest.0774ACF66955B780.quest_desc": ["Find a dragon's roost (fire, ice or lightning) and get inside.", "", "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."],
+	"quest.0774ACF66955B780.quest_desc": ["Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air.", "", "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."],
 	"quest.0774ACF66955B780.title": "The Roost",
 	"quest.0E5327930D3D9E53.quest_desc": ["An ender pearl and blaze powder make an Eye of Ender. Throw one and it flies a few blocks toward the nearest stronghold, then drops back to you, or shatters, about one time in five. The End portal holds twelve, and usually has a few already."],
 	"quest.0E5327930D3D9E53.title": "Eyes of Ender",
@@ -102,5 +102,6 @@
 	"task.5DC33407341935EB.title": "My jetpack has hydrogen in it",
 	"task.6DB6CFFE7AB8B93E.title": "Find trial chambers",
 	"task.72036F17816B1761.title": "A dragon heart",
+	"task.7585BCC952132B25.title": "The next journal, from the vault",
 	"task.7C045BC9E44A4012.title": "Find a dragon roost"
 }

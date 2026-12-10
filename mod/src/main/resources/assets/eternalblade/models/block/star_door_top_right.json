@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "eternalblade:block/star_door_bottom",
+    "top": "eternalblade:block/star_door_top"
+  }
+}

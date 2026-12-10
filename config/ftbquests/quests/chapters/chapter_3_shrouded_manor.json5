@@ -1177,19 +1177,20 @@
 					id: "1E571CFE0DD01BB0",
 					type: "structure",
 					structure: "minecraft:mansion"
+				},
+				{
+					id: "0A13E1B72B02EA75",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_4",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "79AB2E14105C586A",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_4",
-						count: 1
-					}
-				},
-				{
-					id: "09F65C4DABFA6F0A",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1198,7 +1199,7 @@
 					count: 25
 				},
 				{
-					id: "00A8C77BBE58DD25",
+					id: "09F65C4DABFA6F0A",
 					type: "xp_levels",
 					xp_levels: 15
 				}

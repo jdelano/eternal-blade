@@ -2,6 +2,8 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.MiningTeleporterBlock;
+import dev.eternalblade.block.ReactorCoreBlock;
+import dev.eternalblade.block.StarDoorBlock;
 import dev.eternalblade.block.VaultDoorBlock;
 import dev.eternalblade.relic.Relic;
 import java.util.EnumMap;
@@ -41,6 +43,13 @@ public final class ModBlocks {
                     .strength(5.0f, 6.0f)
                     .lightLevel(state -> 7)
                     .sound(SoundType.METAL));
+
+    /** The sealed door of the bunker's reactor hall, which a Nether Star opens (see {@link dev.eternalblade.vault.BunkerVault}). */
+    public static final DeferredBlock<StarDoorBlock> STAR_DOOR = BLOCKS.registerBlock("star_door", StarDoorBlock::new,
+            () -> unbreakable().noOcclusion().sound(SoundType.METAL));
+    /** The bunker reactor's core, still running: it keeps the hall radioactive. */
+    public static final DeferredBlock<ReactorCoreBlock> REACTOR_CORE = BLOCKS.registerBlock("reactor_core", ReactorCoreBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_LIGHT_GREEN).lightLevel(state -> 15).sound(SoundType.METAL));
 
     static {
         for (Relic relic : Relic.values()) {

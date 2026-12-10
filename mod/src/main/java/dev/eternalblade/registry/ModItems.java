@@ -71,6 +71,10 @@ public final class ModItems {
             JOURNALS.add(journal("journal_" + i));
         }
         FINAL_JOURNAL = journal("final_journal");
+        ITEMS.registerItem("star_door", props -> new VaultDoorItem(ModBlocks.STAR_DOOR.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("reactor_core", props -> new LoreBlockItem(ModBlocks.REACTOR_CORE.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         for (Relic relic : Relic.values()) {
             var door = ModBlocks.VAULT_DOORS.get(relic);
             ITEMS.registerItem("vault_door_" + relic.chapter(), props -> new VaultDoorItem(door.get(), props),

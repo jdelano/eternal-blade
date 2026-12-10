@@ -2539,23 +2539,15 @@
 					id: "426BC99B932828F9",
 					type: "item",
 					item: {
-						id: "minecraft:nether_star",
+						id: "eternalblade:journal_7",
 						count: 1
 					},
-					consume_items: true
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "6D70925DD6BDBF9A",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_7",
-						count: 1
-					}
-				},
-				{
-					id: "3F0FE0B204C52E93",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -2564,7 +2556,7 @@
 					count: 25
 				},
 				{
-					id: "46A569F9138C6D57",
+					id: "3F0FE0B204C52E93",
 					type: "xp_levels",
 					xp_levels: 15
 				}

@@ -1492,19 +1492,20 @@
 					id: "3043DE0A1C08B995",
 					type: "structure",
 					structure: "minecraft:fortress"
+				},
+				{
+					id: "6DFB3D344A45A39F",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_5",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "5525ABD7BB5806DD",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_5",
-						count: 1
-					}
-				},
-				{
-					id: "2F2F49EE629E6816",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1513,7 +1514,7 @@
 					count: 25
 				},
 				{
-					id: "5E756CFF240BA963",
+					id: "2F2F49EE629E6816",
 					type: "xp_levels",
 					xp_levels: 15
 				}

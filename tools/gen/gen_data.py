@@ -80,6 +80,20 @@ lang.update({
     f"message.{NS}.mining_missing": "The mining dimension isn't there: is the companion mod's data loaded?",
     f"dimension.{NS}.mining": "Mining Dimension",
 })
+# The vaults (vault/ in the mod): the bunker's two blocks, and the plaque in each vault.
+lang.update({
+    f"block.{NS}.star_door": "Sealed Reactor Door",
+    f"block.{NS}.star_door.lore.1": "A Nether Star opens it, for good.",
+    f"block.{NS}.star_door.lore.2": chapter_line(6),
+    f"block.{NS}.reactor_core": "Meridian Reactor Core",
+    f"block.{NS}.reactor_core.lore.1": "Still running, and still hot.",
+    f"block.{NS}.reactor_core.lore.2": chapter_line(6),
+    f"message.{NS}.star_door_locked": "Sealed. In the middle of the door is a socket the shape of a Nether Star.",
+    f"message.{NS}.star_door_opened": "The star sinks into the socket, and the seal gives.",
+    f"vault.{NS}.plaque": "Meridian Vault",
+})
+for n in range(1, 10):
+    lang[f"vault.{NS}.plaque.{n}"] = ENGINEERS[n-1]
 for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}"] = "Meridian Vault Door"
     lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
@@ -262,8 +276,6 @@ MODIFIERS = {
     "schematic_ember_core": (f"{NS}:schematic_ember_core", False, [table("minecraft:chests/ruined_portal"),
                              {"condition": "minecraft:location_check", "predicate": {"dimension": "minecraft:the_nether"}}, chance(0.5)]),
     "schematic_gyroscope": (f"{NS}:schematic_gyroscope", False, [table("minecraft:chests/end_city_treasure"), chance(0.25)]),
-    # Until the Meridian bunker exists: the deepest stage of a Dungeon Crawl dungeon.
-    "schematic_leadheart": (f"{NS}:schematic_leadheart", False, [table("dungeoncrawl:chests/stage_5"), chance(0.5)]),
     "schematic_purity_censer": (f"{NS}:schematic_purity_censer", False, [table("undergarden:chests/catacombs"), chance(0.5)]),
     # Until the Meridian lander exists: Stellaris's lunar outposts. (Until the survey camp on the Deep Dark's edge
     # exists, the Lumen Lens's Schematic is a quest reward.)
@@ -276,8 +288,43 @@ for name, (item, replace, conds) in MODIFIERS.items():
 # NeoForge 26.1 loads every file in loot_modifiers/ itself; there's no global_loot_modifiers.json list any more.
 
 
+# --- The vaults' chests (vault/ in the mod): the next journal (the Archive's: the Forge's plans), Marks, and two
+# handfuls of what the place is rich in. Lootr gives each player their own. Chapters 7 and 8's vaults come later.
+def counted(item, weight, lo, hi):
+    return {"type": "minecraft:item", "name": item, "weight": weight,
+            "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
+def chest_table(path, pools):
+    write(f"data/{NS}/loot_table/chests/{path}.json", {"type": "minecraft:chest", "pools": pools,
+                                                       "random_sequence": f"{NS}:chests/{path}"})
+def one(item):
+    return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": item}]}
+VAULT_LOOT = {
+    1: ("journal_2", [("minecraft:prismarine_shard", 8, 16), ("minecraft:prismarine_crystals", 6, 12), ("minecraft:sponge", 2, 4),
+                      ("minecraft:nautilus_shell", 1, 2)]),
+    2: ("journal_3", [("undergarden:cloggrum_ingot", 4, 8), ("undergarden:utherium_crystal", 4, 8),
+                      ("undergarden:regalium_crystal", 1, 3)]),
+    3: ("journal_4", [("minecraft:emerald", 8, 16), ("minecraft:diamond", 2, 4), ("minecraft:totem_of_undying", 1, 1)]),
+    4: ("journal_5", [("minecraft:gold_ingot", 8, 16), ("minecraft:quartz", 16, 32), ("minecraft:netherite_scrap", 1, 2)]),
+    5: ("journal_6", [("iceandfire:dragonbone", 4, 8), ("minecraft:gold_ingot", 8, 16), ("iceandfire:silver_ingot", 4, 8)]),
+    6: ("journal_7", [("mekanism:ingot_lead", 8, 16), ("mekanism:alloy_reinforced", 4, 8), ("mekanism:alloy_atomic", 1, 2)]),
+    9: ("forge_plans", [("minecraft:echo_shard", 4, 8), ("minecraft:experience_bottle", 8, 16), ("minecraft:amethyst_shard", 8, 16)]),
+}
+for n, (first, extras) in VAULT_LOOT.items():
+    chest_table(f"vault_{n}", [one(f"{NS}:{first}"),
+                               {"rolls": 1, "entries": [counted(f"{NS}:coin", 1, 10, 20)]},
+                               {"rolls": 2, "entries": [counted(i, 1, lo, hi) for i, lo, hi in extras]}])
+# Oren Vask's lab holds the Leadheart Filter's Schematic; the bunk room's barrels, a crew's supplies.
+chest_table("bunker_lab", [one(f"{NS}:schematic_leadheart"), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
+    counted("mekanism:alloy_infused", 3, 2, 6), counted("mekanism:ingot_lead", 3, 4, 8), counted("mekanism:basic_control_circuit", 2, 1, 3),
+    counted("mekanism:yellow_cake_uranium", 1, 1, 3), counted("mekanism:hazmat_mask", 1, 1, 1), counted("mekanism:hazmat_gown", 1, 1, 1),
+    counted("mekanism:hazmat_pants", 1, 1, 1), counted("mekanism:hazmat_boots", 1, 1, 1)]}])
+chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
+    counted("minecraft:bread", 3, 2, 6), counted("minecraft:cooked_beef", 2, 2, 5), counted("minecraft:iron_ingot", 2, 2, 6),
+    counted("minecraft:redstone", 2, 4, 12), counted(f"{NS}:coin", 2, 2, 5), counted("minecraft:torch", 1, 8, 16),
+    counted("minecraft:paper", 1, 2, 6)]}])
+
 # --- Block tags
-VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
+VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
@@ -475,4 +522,14 @@ write(f"assets/{NS}/models/item/vault_door.json", {"parent": "minecraft:item/gen
 for i in range(1, 10):
     write(f"assets/{NS}/blockstates/vault_door_{i}.json", vanilla)
     item_def(f"vault_door_{i}", f"{NS}:item/vault_door")
+# The bunker's sealed door, on the same door models, and its reactor core.
+for part in ["bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open", "top_left", "top_left_open", "top_right", "top_right_open"]:
+    write(f"assets/{NS}/models/block/star_door_{part}.json", {"parent": f"minecraft:block/door_{part}",
+          "textures": {"bottom": f"{NS}:block/star_door_bottom", "top": f"{NS}:block/star_door_top"}})
+star = json.loads(json.dumps(vanilla).replace(f"{NS}:block/vault_door_", f"{NS}:block/star_door_"))
+write(f"assets/{NS}/blockstates/star_door.json", star)
+flat_item("star_door")
+write(f"assets/{NS}/blockstates/reactor_core.json", {"variants": {"": {"model": f"{NS}:block/reactor_core"}}})
+write(f"assets/{NS}/models/block/reactor_core.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reactor_core"}})
+item_def("reactor_core", f"{NS}:block/reactor_core")
 print("lang entries:", len(lang))

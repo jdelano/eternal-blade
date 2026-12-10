@@ -1790,19 +1790,20 @@
 					id: "7C045BC9E44A4012",
 					type: "structure",
 					structure: "#eternalblade:dragon_roosts"
+				},
+				{
+					id: "7585BCC952132B25",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_6",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "69FAE7127C8E03F6",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_6",
-						count: 1
-					}
-				},
-				{
-					id: "12DCC760903CBA03",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1811,7 +1812,7 @@
 					count: 25
 				},
 				{
-					id: "4EEABDAD6360EEA8",
+					id: "12DCC760903CBA03",
 					type: "xp_levels",
 					xp_levels: 15
 				}

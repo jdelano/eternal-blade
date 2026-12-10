@@ -456,19 +456,20 @@
 					id: "5A89C9C94D88DB4B",
 					type: "structure",
 					structure: "minecraft:ancient_city"
+				},
+				{
+					id: "2BFDC701884822EB",
+					type: "item",
+					item: {
+						id: "eternalblade:forge_plans",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "0A5233CFC040234B",
-					type: "item",
-					item: {
-						id: "eternalblade:forge_plans",
-						count: 1
-					}
-				},
-				{
-					id: "1F40D37ED6CA553D",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -477,7 +478,7 @@
 					count: 25
 				},
 				{
-					id: "174D385F24C049F4",
+					id: "1F40D37ED6CA553D",
 					type: "xp_levels",
 					xp_levels: 15
 				}

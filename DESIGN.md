@@ -601,9 +601,10 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
   off Mystical Agriculture's Flight augment (see MODS.md). Jetpacks (Iron Jetpacks,
   Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
   chapter easier but can't open its vault.
-- **Explorer's Compass** can't find the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's
-  ruined towns): `config/explorerscompass-common.toml` sets `structureBlacklist = ["eternalblade:*"]`, which assumes
-  the companion mod's ID is `eternalblade`. It still finds everything else.
+- **Explorer's Compass** can't find the companion mod's structures (the Waygate, Halcyon's ruined towns):
+  `config/explorerscompass-common.toml` sets `structureBlacklist = ["eternalblade:*"]`, which assumes the companion
+  mod's ID is `eternalblade`. It still finds everything else, including the structures the Meridian vaults are built
+  under (they aren't structures of their own), which is how the quests expect players to find them.
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
@@ -621,7 +622,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), Meridian vault doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade, key bind), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
 
@@ -703,8 +704,9 @@ from the same list of mods.
   the site once its chunks load: a pit of suspicious gravel (sand in a desert) among broken stone pillars, with a
   signal fire. The middle of the pit always holds journal 1; the rest hold Marks, nuggets and sherds. Desert temples
   sometimes needed travelling thousands of blocks, and their few suspicious blocks hide under the floor.
-- **Loot:** journal 1 also in trail ruins, desert temples and desert wells, and seven Schematics in their chapters'
-  structures; the Dynamo Heart's is in Stellaris's lunar outposts until the Meridian lander is built. A buried
+- **Loot:** journal 1 also in trail ruins, desert temples and desert wells, and five Schematics in their chapters'
+  structures; the Leadheart Filter's is in Oren Vask's bunker (see the vaults, below), and the Dynamo Heart's in
+  Stellaris's lunar outposts until the Meridian lander is built. A buried
   treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The Stormeye Anchor's Schematic comes
   with Halcyon, and the Lumen Lens's with the survey camp; until the camp is built, the Deep Dark quest gives it.
 - **The Space Modules** for the MekaSuit, in two tiers (see [Breathing on the Moon](#breathing-on-the-moon)), loaded
@@ -727,12 +729,47 @@ from the same list of mods.
 - **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
 - **The mining dimension and its teleporter** (`world/MiningDimension`, `block/MiningTeleporterBlock`; the world itself
   is data from `tools/gen/gen_data.py`).
+- **The Meridian vaults** (`vault/`), for every chapter but 7 and 8. Every host structure gets one: each ocean
+  monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress, dragon roost, Dungeon
+  Crawl dungeon and ancient city. A host is noticed when the chunk holding its start loads (in old worlds too), and its
+  vault is built once the chunks around it are loaded, like the dig site. Each is the same unbreakable room of Meridian
+  stone (the chapter's door in front; a chest with the next journal, Marks and some of the place's riches at the back,
+  which Lootr gives each player their own copy of; a plaque with the engineer's name), lined and approached to suit
+  where it's hidden:
+  - **Corin Hale (monument):** a flooded shaft in the core room's floor, beside the gold, to a flooded prismarine
+    antechamber with two guardians in it. The vault is flooded too.
+  - **Petra Quill (Infected Depths):** four lantern-topped dreadrock pillars around a stairway in the cave floor, in a
+    patch of coarse deepsoil and utherium, with a rotbelcher by it. Below, a cracked depthrock antechamber with two
+    rotwalkers, and a clean vault of depthrock tiles and cloggrum. The Undergarden is cut into 16-chunk regions, and
+    each region with some Infected Depths gets one, placed from the biome layout before its chunks exist.
+  - **Mirela Ost (mansion):** a dark oak trapdoor in the ground floor near the middle of the house, over a ladder down
+    to a hidden gallery (shelves, log pillars, a red runner, cobwebs) with an evoker and two vindicators. The vault is
+    panelled in dark oak.
+  - **Tobias Krell (fortress):** a hole ringed in red nether brick in the middle of the first crossing, and a shaft
+    down to a lava cistern 23 blocks deep (basalt where it meets open air). The vault sits on its floor, cased in
+    blackstone and gilded blackstone, its door on a ledge. Dry inside: lava can't get past a door.
+  - **Sefa Lind (roost):** an island floating 45 blocks over the roost, scorched, frozen or crackled to match the
+    dragon, with dragon bones and its hoard's piles on it. The vault on top is cased in the same stone, and inside the
+    hoard is piled around the chest. Only reachable by air.
+  - **Oren Vask (dungeon):** a bunker under the dungeon's lowest floor. A ladder drops into a concrete entry room; a
+    corridor runs past a lab (the Leadheart Filter's Schematic, in a chest) and a bunk room (supply barrels) to the
+    reactor hall's sealed door (`block/StarDoorBlock`), which a Nether Star opens for good. In the hall the reactor's
+    core (`block/ReactorCoreBlock`) is still running: while Mekanism is loaded it keeps the radiation at 1,000 Sv/h at
+    the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms), which a
+    Hazmat suit or the Filter keeps out. The vault is at the hall's far end.
+  - **Dov Arkell (ancient city):** deepslate stairs from the city's floor, near the middle, down to a reading room of
+    shelves the sculk has got into, with two shriekers that can still call the Warden, two sensors and candles. The
+    vault is walled in books.
 
-**Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
-in (for Petra's, the Undergarden's Infected Depths), and gives the next journal as its reward. The Archive's gives the
-Forge's plans.
+  `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
+  one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
+  lava cistern under their feet).
 
-**Later phases:** the vault structures, the Meridian lander and survey camp, the
+**Stopgaps until the last two vaults exist:** chapter 7's vault quest asks players to reach the Maelstrom, and
+chapter 8's the Fold Coordinates, and each gives the next journal as its reward. The other vault quests are done when
+players hold the journal (or the Forge's plans) from the vault's chest.
+
+**Later phases:** the Meridian lander and survey camp, the
 Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.

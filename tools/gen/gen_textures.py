@@ -228,6 +228,21 @@ for face in ("top", "side", "bottom"):
 img = new(); d = ImageDraw.Draw(img)
 d.rectangle([4, 1, 11, 14], fill=(45, 48, 62, 255)); d.line([(7, 1), (7, 14)], fill=(70, 200, 210, 255)); d.ellipse([5, 3, 10, 8], outline=(70, 200, 210, 255))
 save(outline(img), "item/vault_door")
+# The bunker's sealed door: hazard-striped steel with a star-shaped socket; and the reactor core, glowing green.
+for half in ("top", "bottom"):
+    img = Image.new("RGBA", (16, 16)); d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], fill=(150, 152, 150, 255)); d.rectangle([0, 0, 15, 15], outline=(95, 97, 95, 255))
+    if half == "top":
+        d.polygon([(8, 3), (9, 7), (13, 8), (9, 9), (8, 13), (7, 9), (3, 8), (7, 7)], fill=(235, 240, 225, 255), outline=(60, 60, 70, 255))
+    else:
+        for i in range(-16, 16, 4):
+            d.polygon([(i, 15), (i + 2, 15), (i + 8, 9), (i + 6, 9)], fill=(230, 190, 40, 255))
+        d.line([(0, 8), (15, 8)], fill=(95, 97, 95, 255))
+    save(img, "block/star_door_" + half)
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([4, 1, 11, 14], fill=(150, 152, 150, 255)); d.polygon([(8, 3), (9, 6), (11, 7), (9, 8), (8, 11), (7, 8), (5, 7), (7, 6)], fill=(235, 240, 225, 255))
+save(outline(img), "item/star_door")
+noise_block("reactor_core", (90, 210, 90), 0.1, border=(40, 70, 45), sparkle=(220, 255, 200))
 # The Relic slot's empty icon: a faint gem outline.
 img = new(); d = ImageDraw.Draw(img); d.polygon([(8, 2), (13, 7), (8, 14), (3, 7)], outline=(255, 255, 255, 90)); d.line([(3, 7), (13, 7)], fill=(255, 255, 255, 60))
 save(img, "slot/relic")

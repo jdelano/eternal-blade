@@ -248,12 +248,20 @@ def relic_quest(c, rid, name, x, y, desc, deps):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
                [item(EB + rid)], deps=deps, rewards=relic_rewards(), shape="gear", size=2)
 
-def vault_quest(c, n, x, y, title, desc, task, deps):
-    """The chapter's vault: it gives the next journal, or in the last chapter the Forge's plans, each of which reveals a square of the Codex."""
+def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
+    """The chapter's vault. Its chest holds the next journal, or in the last chapter the Forge's plans, each of which
+    reveals a square of the Codex; the quest is done when you have it. Vaults the mod doesn't build yet (built=False)
+    give it as the quest's reward instead."""
+    paper = EB + (f"journal_{n + 1}" if n < 9 else "forge_plans")
     if n < 9:
-        rewards, inside = [give(EB + f"journal_{n + 1}")], "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."
+        inside = "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."
     else:
-        rewards, inside = [give(EB + "forge_plans")], "Inside, take the plans for the Eternal Forge and check the Codex: its last square is revealed."
+        inside = "Inside, take the plans for the Eternal Forge from the chest and check the Codex: its last square is revealed."
+    if built:
+        task = task + [item(paper, title="The next journal, from the vault" if n < 9 else "The Forge's plans, from the Archive")]
+        rewards = []
+    else:
+        rewards = [give(paper)]
     return c.q("vault", x, y, title, desc + ["", inside], task, deps=deps, rewards=rewards + [levels(15)], shape="hexagon", size=2.5)
 
 # ---------------------------------------------------------------- 1. Salt and Iron
@@ -395,7 +403,7 @@ relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 15.25, -1.5, [
     "Wearing it you breathe underwater, swim fast, mine at full speed underwater, and shrug off the guardians' Mining Fatigue."],
     ["heart", "schematic", "north", "clock", "spyglass", "steel", "prologue/vault_circuit"])
 vault_quest(c, 1, 18, -1.5, "Beneath the Monument", [
-    "Find an ocean monument and go down. Corin's vault is sealed beneath it.",
+    "Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.",
     "",
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer."],
     [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
@@ -502,7 +510,7 @@ relic_quest(c, "purity_censer", "Purity Censer", 15.75, 3, [
     "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it."],
     ["schematic", "regalium", "paste", "utherium", "energy_tablet"])
 vault_quest(c, 2, 18.75, 3, "Into the Rot", [
-    "Petra's vault lies in the Infected Depths, where the rot runs thickest. Wear the Censer and go down."],
+    "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic"])
 c.q("gloomgourds", 18.75, 5.75, "Gloomgourds", [
     "The Codex's second square calls for Gloomgourds. They grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
@@ -641,7 +649,8 @@ relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -3, [
     "",
     "Once every 10 minutes, a blow that would kill you leaves you on one heart instead."],
     ["schematic", "emeralds", "golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
-vault_quest(c, 3, 13.5, -2, "The Secret Rooms", ["Find the woodland mansion and search it for Mirela's vault."],
+vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
+    "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below."],
     [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
 c.q("evokers", 13.5, 0.75, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it.",
@@ -816,7 +825,8 @@ relic_quest(c, "ember_core", "Ember Core", 9.75, -2.5, [
     "",
     "Fire and lava can't hurt you, and lava is as clear as water."],
     ["schematic", "deltas", "quartz", "circuit", "chapter_1_salt_and_iron/steel"])
-vault_quest(c, 4, 12.25, -2.5, "The Lava Sea", ["Find a Nether fortress: dark brick bridges and halls over the lava. Tobias's vault is sunk in the lava below it."],
+vault_quest(c, 4, 12.25, -2.5, "The Lava Sea", [
+    "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],
     [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
 
 # The fortress
@@ -1010,7 +1020,8 @@ relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0, [
     "",
     "Creative flight, no fall damage, and nothing knocks you back."],
     ["elytra", "schematic", "shulkers", "breeze", "jetpack", "circuit", "energized"])
-vault_quest(c, 5, 15, 0, "The Roost", ["Find a dragon's roost (fire, ice or lightning) and get inside."],
+vault_quest(c, 5, 15, 0, "The Roost", [
+    "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
     [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
 
 # Ice and Fire's dragons
@@ -1120,9 +1131,9 @@ c.q("hazmat", *P["hazmat"], "Hazmat Suit", [
     [item("mekanism:hazmat_mask"), item("mekanism:hazmat_gown"), item("mekanism:hazmat_pants"), item("mekanism:hazmat_boots")],
     deps=["lead"], rewards=[levels(3)])
 c.q("dungeon", *P["dungeon"], "Into the Deep", [
-    "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one."],
+    "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one: a ladder down from somewhere on its lowest floor."],
     [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)])
-c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in the upper rooms of his bunker. Keep the suit on."],
+c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep the suit on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
 # Plastics
@@ -1317,8 +1328,8 @@ relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     "Radiation, poison and wither can't hurt you."],
     ["schematic", "plastics", C5 + "reinforced", C5 + "circuit"])
 vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
-    "Go back down to Oren's bunker. The hall door takes a Nether Star."],
-    [structure("dungeoncrawl:dungeon", "Return to the dungeon"), item("minecraft:nether_star", consume=True, title="A Nether Star for the door")], ["relic"])
+    "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
+    [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["relic"])
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. Halcyon
@@ -1458,7 +1469,7 @@ relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     ["cellar", "controller", C6 + "ultimate"])
 vault_quest(c, 7, *P["vault"], "The Maelstrom", [
     "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes up to EF5 one after another. Ilse's vault is at its eye."],
-    [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"])
+    [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"], built=False)
 c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
     "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
     [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -1730,7 +1741,7 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
     "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
-    [item(EB + "fold_coordinates")], ["relic", "stabilizer"])
+    [item(EB + "fold_coordinates")], ["relic", "stabilizer"], built=False)
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive
@@ -1804,7 +1815,8 @@ relic_quest(c, "lumen_lens", "Lumen Lens", *P["relic"], [
     "",
     "Night vision, no Darkness or Blindness, and the sculk can't hear you."],
     ["camp", "sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
-vault_quest(c, 9, *P["vault"], "The Archive", ["Find an ancient city. The Archive is inside."],
+vault_quest(c, 9, *P["vault"], "The Archive", [
+    "Find an ancient city. In its middle, near the great portal, deepslate stairs lead down into the Archive's reading room. The sculk has got into it: its shriekers can still call the Warden."],
     [structure("minecraft:ancient_city", "Enter an ancient city")], ["relic"])
 
 # The city

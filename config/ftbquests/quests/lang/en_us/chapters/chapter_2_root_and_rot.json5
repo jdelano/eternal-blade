@@ -37,7 +37,7 @@
 	"quest.544CF395EAFB56D1.title": "Purity Censer",
 	"quest.566F268D7E82E936.quest_desc": ["Red crystal glints in the depthrock: utherium ore. It drops Utheric Clusters, which are no use until they're purified."],
 	"quest.566F268D7E82E936.title": "Utherium Ore",
-	"quest.666D23D3DC413AE6.quest_desc": ["Petra's vault lies in the Infected Depths, where the rot runs thickest. Wear the Censer and go down.", "", "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."],
+	"quest.666D23D3DC413AE6.quest_desc": ["Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down.", "", "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."],
 	"quest.666D23D3DC413AE6.title": "Into the Rot",
 	"quest.6A986D5900C4BFC8.quest_desc": ["A Utheric Cluster, six dreadrock and a rogdorium, in a U. It has two fuel slots, one for rogdorium and one for utherium: rogdorium purifies what goes in, and utherium corrupts it."],
 	"quest.6A986D5900C4BFC8.title": "The Infuser",
@@ -46,6 +46,7 @@
 	"quest.77B12DAEBF04F225.quest_desc": ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
 	"quest.77B12DAEBF04F225.title": "The Censer's Schematic",
 	"task.01A3A56E698DFBAE.title": "Cloggrum ingots",
+	"task.0683551B1C65998D.title": "The next journal, from the vault",
 	"task.334F1FD4830FBE3F.title": "Reach the Infected Depths",
 	"task.46DB79FD5EAD94A5.title": "Enter the Undergarden",
 	"task.6E30975B2D420B7F.title": "Find the catacombs"

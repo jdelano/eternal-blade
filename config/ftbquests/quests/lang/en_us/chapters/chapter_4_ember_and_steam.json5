@@ -35,7 +35,7 @@
 	"quest.3BFCD65F8A97D775.title": "Potions",
 	"quest.3E7555CF4D86A0BC.quest_desc": ["Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.", "", "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen fills a jetpack in the next chapter."],
 	"quest.3E7555CF4D86A0BC.title": "Electrolytic Separator",
-	"quest.3EB8CC16D26F4835.quest_desc": ["Find a Nether fortress: dark brick bridges and halls over the lava. Tobias's vault is sunk in the lava below it.", "", "Inside, take the next journal and check the Codex: one more square of the Eternium Blend is revealed."],
+	"quest.3EB8CC16D26F4835.quest_desc": ["Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in.", "", "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."],
 	"quest.3EB8CC16D26F4835.title": "The Lava Sea",
 	"quest.416013BFD6BC33E0.quest_desc": ["A raw ore purifies into two clumps, a block of raw ore into eighteen, and an ore block mined with Silk Touch into three. The Enrichment Chamber alone gets four dust from three raw ore, so this is half as much again."],
 	"quest.416013BFD6BC33E0.title": "Clumps",
@@ -88,5 +88,6 @@
 	"task.3043DE0A1C08B995.title": "Enter a Nether fortress",
 	"task.461B20FC3502E841.title": "Visit the basalt deltas",
 	"task.4A41A34A07617555.title": "Dirty dust",
+	"task.6DFB3D344A45A39F.title": "The next journal, from the vault",
 	"task.763BBC722D47846C.title": "Potions of Strength"
 }
