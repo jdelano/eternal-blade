@@ -183,6 +183,11 @@ you edit the quest book in game, treat those files as the source and stop using 
 there first). Quest IDs come from each quest's key in `quests.py`, so regenerating keeps everyone's quest progress. The textures
 need Pillow (`pip install pillow`). After regenerating the quests, run `packwiz refresh`.
 
+Screenshots in quests (such as the Thermal Evaporation Plants in "Lithium and Tritium") are PNGs in
+`mod/src/main/resources/assets/eternalblade/textures/quests/`, so they ship inside the companion mod. To add one, scale it
+to about 1000 pixels wide, save it there as `<name>.png`, and put `picture("<name>")` on its own line in the quest's
+description in `quests.py`. The picture fills the quest panel's width. Hide the hand and HUD with F1 before taking it.
+
 ## Releasing
 
 1. Set `version` in `pack.toml`.

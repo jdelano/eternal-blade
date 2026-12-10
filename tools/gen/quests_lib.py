@@ -49,6 +49,18 @@ def give(i, count=1, components=None, title=None):
     r = {"type": "item", "item": stack(i, 1, components)}
     if count > 1: r["count"] = count
     return (r, title)
+# A screenshot in a quest's description: mod/src/main/resources/assets/eternalblade/textures/quests/<name>.png, shipped in
+# the companion mod. FTB Quests scales it to the width of the quest panel (fit:true); width and height only give the shape,
+# so they're read from the file.
+PICTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../mod/src/main/resources/assets/eternalblade/textures/quests")
+
+def picture(name):
+    with open(os.path.join(PICTURES, name + ".png"), "rb") as f:
+        head = f.read(24)
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", name
+    w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    return f"{{image:eternalblade:textures/quests/{name}.png width:200 height:{round(200 * h / w)} align:center fit:true}}"
+
 def levels(n): return ({"type": "xp_levels", "xp_levels": n}, None)
 def random_from(table_key, title=None):
     """One reward picked at random from a reward table (see Table)."""
