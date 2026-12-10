@@ -475,97 +475,12 @@
 			]
 		},
 		{
-			id: "3B347E3377E012B8",
-			x: 2.5,
-			y: 3.5,
-			dependencies: ["11FF2C1B304526B8", "5DF07F49165074D2"],
-			tasks: [
-				{
-					id: "34CEAEF0EB89795A",
-					type: "item",
-					item: {
-						id: "mekanism:dust_refined_obsidian",
-						count: 1
-					},
-					count: 8,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "04E0415B27C58FA5",
-					type: "item",
-					item: {
-						id: "mekanism:enriched_diamond",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "55F4071623C72875",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 3
-				},
-				{
-					id: "10000F3807C46F20",
-					type: "xp_levels",
-					xp_levels: 2
-				}
-			]
-		},
-		{
-			id: "0FF99D2528F12C11",
-			x: 4.5,
-			y: 3.5,
-			dependencies: ["3B347E3377E012B8", "6337B7A9CDEED4EC"],
-			tasks: [
-				{
-					id: "27709D699A383408",
-					type: "item",
-					item: {
-						id: "mekanism:ultimate_control_circuit",
-						count: 1
-					},
-					count: 4,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "699937DDE9D41EE0",
-					type: "item",
-					item: {
-						id: "mekanism:ultimate_control_circuit",
-						count: 1
-					}
-				},
-				{
-					id: "5C9F35D7A4C3DD82",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "50543417B4647BAD",
-					type: "xp_levels",
-					xp_levels: 3
-				}
-			]
-		},
-		{
 			id: "09BAE4F7B53F0C12",
 			x: 13,
 			y: 0.5,
 			shape: "gear",
 			size: 2,
-			dependencies: ["17E8D0545854E184", "4780A961D0569416", "1D605AFA7631E3F7", "0FF99D2528F12C11"],
+			dependencies: ["17E8D0545854E184", "4780A961D0569416", "1D605AFA7631E3F7", "362FCDB3BA07BE52"],
 			tasks: [
 				{
 					id: "443A635EEB07638D",

@@ -54,23 +54,23 @@ hash = "e88aecdeb9d1098e0c7f321561e7be8db93044a741a3b57d27d884f26e81974e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
-hash = "5a9e64cbf5e6f4a3e18deb4598b1a30d7fd931d5a3261cc1d4e76d715560910a"
+hash = "c595101bec52e0684aeb93351388cf5cfa4ac199d718c9c9271c87d63e91d46a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_halcyon.json5"
-hash = "1a4509cd95ebc1fd1c4d68f6ba79c113bbf3fed3ffa8a5ff9b62b159946ba012"
+hash = "791c867dfa79a9d0060ddef8abe0554f39d37b8879399d654293d1ab1f331861"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_deep_archive.json5"
-hash = "e727a75eb998174a8cb5883454458d8ac2487146ca63247ec0cf36b43581c388"
+hash = "e61a22086c9b8bb3e09827e0c67d58496b3e775bae66b66292612be50981d8de"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "68b9bd1f7c6e74454b2f09b3e8eefc8877405a7c64af7f825f08f326a6cd082b"
+hash = "313c758d8afda5cd92f1e4a63ace13effee7055fe24f12a6fc4a3fc33c3eb808"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_ninth_engine.json5"
-hash = "cb3f0175672304e8b6f19621ba96d4bca1be61c8f5b30bc55d1bf99f824b977d"
+hash = "d06944594f251a12c7e900e276453468899f98fc0f42bacf30af5a18a0632ea0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
@@ -110,15 +110,15 @@ hash = "bc4458da3ae2f78aebafbc1db9a7974ed2aea9c7c45ab637b45ceca9330bd07c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"
-hash = "4d2f87e9c3a7f31738b77c0c588ef116f64ec52286d715bbf6a05460d71935f7"
+hash = "a44f96128982c39ff15e1996400cd88b745232112a075ea32c03881425befe3e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_halcyon.json5"
-hash = "41163b782be4be3b4cc0e1472f2ec6e894aeaed0f33247c213699261c2df434e"
+hash = "d82bd31d09f91dfccf6101140704b3eed65447a533a556c12625d7c43e43ea5e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_deep_archive.json5"
-hash = "d1726c463be57bd9804e752f2b96e1eca7279e473ece57fc04d6ef5c26cbade6"
+hash = "5d95ce5e9d7e909e5224e20c299978b58fbdee50da8e0b847d922ed4bff3d3b6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"

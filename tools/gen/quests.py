@@ -874,64 +874,212 @@ c.q("shulker_farm", 17.25, 1.5, "Shulker Farm", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 5. Half-Life
+# Chemistry runs across the top: the reaction chamber makes substrate, the condensentrator liquefies its ethene for
+# plastics (up to the Filter), and sulfur turns into sulfuric acid through the oxidizer and infuser. The Filter's own
+# lane is the middle row: lead, the suit, the dungeon and the Schematic. Below it, uranium to yellowcake, then refined
+# obsidian into Ultimate circuits, the compressor and the dissolution chamber, which with the acid and fluorite make
+# hydrofluoric acid; the centrifuge turns it all into fissile fuel. The reactor, turbine and waste reprocessing run up
+# the right side, and the Wither sits apart at the bottom left.
+P = {
+    "lead": (1.75, 0),
+    "geiger": (3.5, 0),
+    "hazmat": (3.5, -1.5),
+    "dungeon": (7, -1.5),
+    "schematic": (10.5, -1.5),
+    "dynamic_tank": (1.75, -3.25),
+    "prc": (3.5, -4.75),
+    "bio_fuel": (1.75, -1.5),
+    "substrate": (5.25, -4.75),
+    "condensentrator": (8.75, -4.75),
+    "plastics": (10.5, -6.25),
+    "sulfur": (5.25, -3.25),
+    "oxidizer": (7, -3.25),
+    "chem_infuser": (8.75, -3.25),
+    "acid": (10.5, -3.25),
+    "refined_obsidian": (1.75, 3.5),
+    "atomic": (3.5, 3.75),
+    "ultimate": (5.25, 3.75),
+    "compressor": (3.5, 5.25),
+    "ro_ingots": (5.25, 5.25),
+    "dissolution": (7, 5.25),
+    "fluorite": (12.25, -1.5),
+    "hf": (12.25, 5.25),
+    "uranium": (1.75, 1.5),
+    "yellowcake": (3.5, 2.25),
+    "centrifuge": (7, 3.75),
+    "fissile": (14, 3.75),
+    "reactor_casing": (15.75, 3.75),
+    "fission": (17.5, 3.75),
+    "turbine_shell": (17.5, 5.25),
+    "turbine": (19.25, 5.25),
+    "barrel": (19.25, 2.25),
+    "bronze": (17.5, -3.5),
+    "activator": (19.25, -1.75),
+    "waste": (19.25, 0),
+    "cage": (0, 5.5),
+    "wither": (1.75, 7),
+    "wither_model": (3.5, 7),
+    "relic": (13.5, -6.75),
+    "vault": (16.5, -6.75),
+}
 c = chapter(5, "chapter_5_half_life", "Half-Life", "Oren Vask's bunker, at the bottom of a dungeon, and its sealed reactor hall.", EB + "leadheart_filter")
 opening(c, 5, "chapter_4_wyrms_hoard/vault", "Oren Vask", [
     "Oren's bunker lies at the bottom of the deepest dungeon he could find. Its reactor hall is sealed, and the air inside burns with radiation.",
     "",
-    "The hall door takes a Nether Star, so you'll have to summon the Wither."])
-c.q("lead", 2.5, -3, "Lead", [
-    "Lead ore lies underground, from the deepslate up to about sea level. Smelt or enrich it: the hazmat suit, the reactor and the Filter all take lead."],
+    "The hall door takes a Nether Star, so you'll have to summon the Wither. Oren also left the plans for the reactor he built down there: the Waygate in the next chapter runs on its power."])
+C1, C2, C3, C4 = "chapter_1_salt_and_iron/", "chapter_2_shrouded_manor/", "chapter_3_ember_and_steam/", "chapter_4_wyrms_hoard/"
+
+# The Filter's own lane: lead, the suit and the bunker
+c.q("lead", *P["lead"], "Lead", [
+    "Lead ore is common underground, from deep in the deepslate up to about sea level. Smelt it, or enrich it for twice as much. The suit, the Filter, the reactor and the centrifuge all take lead, so keep digging."],
     [tag("c:ingots/lead", 32, "Lead ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_lead")
-c.q("hazmat", 4.5, -3, "Hazmat Suit", [
-    "Lead ingots and an orange dye in each piece. Radiation goes straight through ordinary armor; a full hazmat suit keeps you safe in the upper rooms."],
+c.q("geiger", *P["geiger"], "Measuring Radiation", [
+    "A Geiger Counter (four lead around a Basic Control Circuit) reads the radiation where you stand. A Dosimeter (four lead around redstone) reads how much you've taken in.",
+    "",
+    "Radioactive gas or waste that escapes a pipe or tank leaves the ground around it radioactive for a long time. Keep both in your pocket once you start working with uranium."],
+    [item("mekanism:geiger_counter"), item("mekanism:dosimeter")], deps=["lead", C1 + "circuit"], rewards=[levels(1)])
+c.q("hazmat", *P["hazmat"], "Hazmat Suit", [
+    "Five lead and an orange dye make the mask, eight the gown, seven the pants; the boots take four lead and a black dye. Radiation goes straight through ordinary armor. A full hazmat suit keeps you safe in the bunker's upper rooms."],
     [item("mekanism:hazmat_mask"), item("mekanism:hazmat_gown"), item("mekanism:hazmat_pants"), item("mekanism:hazmat_boots")],
     deps=["lead"], rewards=[levels(3)])
-c.q("dungeon", 6.5, -3, "Into the Deep", ["Find a Dungeon Crawl dungeon and go all the way down."],
+c.q("dungeon", *P["dungeon"], "Into the Deep", [
+    "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one."],
     [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)])
-c.q("schematic", 8.5, -3, "The Filter's Schematic", ["Oren left it in the upper rooms of his bunker."],
+c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in the upper rooms of his bunker. Keep the suit on."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
-c.q("bio_fuel", 2.5, -1, "Bio Fuel", ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
-    [item("mekanism:bio_fuel", 16)], deps=["journal", "chapter_3_ember_and_steam/crusher"], rewards=[levels(1)])
-c.q("prc", 2.5, 0.5, "Pressurized Reaction Chamber", [
+
+# Plastics
+c.q("dynamic_tank", *P["dynamic_tank"], "Dynamic Tank", [
+    "A bucket in four steel. Stacked into a hollow box, these make a tank as big as you like; one on its own is a part in two of this chapter's machines."],
+    [item("mekanism:dynamic_tank", 2)], deps=["journal", C1 + "steel"], rewards=[levels(1)])
+c.q("prc", *P["prc"], "Pressurized Reaction Chamber", [
     "An Enrichment Chamber, a Dynamic Tank, two Basic Chemical Tanks, two steel ingots, two Basic Control Circuits and an Infused Alloy. It works an item, a fluid and a gas together into something new."],
-    [item("mekanism:pressurized_reaction_chamber")], deps=["journal"], rewards=[levels(2)])
-c.q("substrate", 6.5, -0.25, "Substrate", [
-    "In the reaction chamber, two Bio Fuel, water and hydrogen from the Electrolytic Separator make Substrate, and ethene gas besides. A Rotary Condensentrator turns the ethene into liquid for the next step."],
-    [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", "chapter_3_ember_and_steam/separator"], rewards=[levels(2)])
-c.q("plastics", 8.5, -0.25, "Plastics", [
-    "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich the pellets into sheets. The Filter takes two, and so do the Supercritical Phase Shifter's casings later on."],
-    [item("mekanism:hdpe_sheet", 2)], deps=["substrate"], rewards=[levels(3)])
-c.q("cage", 2.5, 2.5, "A Cage for the Wither", [
-    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops), and so does an MFFS force field with a Reinforcement Module."],
-    [check("My arena is ready")], deps=["journal"], optional=True, rewards=[levels(2)], icon="mysticalagriculture:witherproof_block")
-c.q("wither", 4.5, 2.5, "The Wither", [
-    "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
-    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["journal", "chapter_3_ember_and_steam/skulls"], rewards=[levels(10)])
-c.q("wither_model", 6.5, 2.5, "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
-    [item("minecraft:nether_star", 4)], deps=["wither", "chapter_3_ember_and_steam/totems"], optional=True, rewards=[levels(5)])
-c.q("uranium", 0.75, -4.75, "Uranium", [
-    "Uranium ore is buried deep, below about Y 56. Fissile fuel is a long road from it: enrich an ingot into two yellowcake, oxidize that into uranium oxide, add hydrofluoric acid (from fluorite) for uranium hexafluoride, and spin that in an Isotopic Centrifuge."],
-    [tag("c:raw_materials/uranium", 16, "Raw uranium")], deps=["journal"], rewards=[levels(1)], icon="mekanism:raw_uranium")
-c.q("fission", 2.5, -4.75, "Fission", [
-    "A fission reactor: casing (lead around a Steel Casing), fuel assemblies, a port (with an Elite Control Circuit), fed fissile fuel. Keep it cooled, and watch its temperature.",
+    [item("mekanism:pressurized_reaction_chamber")],
+    deps=["dynamic_tank", C1 + "enrichment", C1 + "circuit", C1 + "alloy", C4 + "tank"], rewards=[levels(2)])
+c.q("bio_fuel", *P["bio_fuel"], "Bio Fuel", ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
+    [item("mekanism:bio_fuel", 16)], deps=["journal", C3 + "crusher"], rewards=[levels(1)])
+c.q("substrate", *P["substrate"], "Substrate", [
+    "In the reaction chamber, two Bio Fuel, a little water and hydrogen from the Electrolytic Separator make Substrate, with ethene gas besides. Keep the ethene: the plastic needs it."],
+    [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", C3 + "separator"], rewards=[levels(2)])
+c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
+    "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again: set it to condense your ethene."],
+    [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet", C4 + "tank"], rewards=[levels(2)])
+c.q("plastics", *P["plastics"], "Plastics", [
+    "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich the pellets into sheets. The Filter takes two, and so does the Solar Neutron Activator."],
+    [item("mekanism:hdpe_sheet", 2)], deps=["condensentrator", C3 + "oxygen"], rewards=[levels(3)])
+
+# Sulfuric acid
+c.q("sulfur", *P["sulfur"], "Sulfur", [
+    "Coal, water and oxygen in the reaction chamber give sulfur dust, and hydrogen besides. Charcoal and coal blocks work too."],
+    [tag("c:dusts/sulfur", 16, "Sulfur dust")], deps=["prc", C3 + "oxygen"], rewards=[levels(1)], icon="mekanism:dust_sulfur")
+c.q("oxidizer", *P["oxidizer"], "Chemical Oxidizer", [
+    "A Dynamic Tank, four Infused Alloy, two Basic Control Circuits, a Basic Chemical Tank and a Personal Chest (five steel, glass, two chests and a Basic Control Circuit). It burns a solid into a gas: sulfur dust into sulfur dioxide, and later, yellowcake into uranium oxide."],
+    [item("mekanism:chemical_oxidizer")], deps=["sulfur", C4 + "tank"], rewards=[levels(2)])
+c.q("chem_infuser", *P["chem_infuser"], "Chemical Infuser", [
+    "Four Infused Alloy, two Basic Control Circuits, two Basic Chemical Tanks and a Steel Casing. It mixes two gases into a third. You'll want two of them: one for the acid, and one for the uranium later."],
+    [item("mekanism:chemical_infuser")], deps=["oxidizer", C1 + "steel_casing"], rewards=[levels(2)])
+c.q("acid", *P["acid"], "Sulfuric Acid", [
+    "Three steps, all gas. In a Chemical Infuser, sulfur dioxide and oxygen make sulfur trioxide. A Rotary Condensentrator set to decondense turns water into water vapor. Then sulfur trioxide and water vapor, in an infuser, make sulfuric acid.",
     "",
-    "At a high burn rate it boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
-    [item("mekanismgenerators:fission_reactor_casing", 32), item("mekanismgenerators:fission_fuel_assembly", 4), item("mekanismgenerators:fission_reactor_port", 2)],
-    deps=["lead", "uranium", "chapter_4_wyrms_hoard/circuit"], rewards=[levels(5)])
-c.q("turbine", 4.5, -4.75, "Turbine", [
-    "Steam from the reactor spins an industrial turbine. Its electromagnetic coil takes an Energy Tablet; its rotational complex, Advanced Control Circuits."],
-    [item("mekanismgenerators:turbine_casing", 32), item("mekanismgenerators:turbine_rotor", 4), item("mekanismgenerators:turbine_blade", 8),
-     item("mekanismgenerators:rotational_complex"), item("mekanismgenerators:electromagnetic_coil")],
-    deps=["fission", "chapter_2_shrouded_manor/energy_tablet"], rewards=[levels(5)])
-c.q("waste", 4.5, -6.25, "Waste Reprocessing", [
-    "Fission makes nuclear waste. Process it into plutonium and polonium pellets: the next chapters need both, and polonium is one of the Codex's squares. The pellets take fluorite dust, from fluorite ore deep underground."],
-    [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["fission"], rewards=[levels(5)])
-relic_quest(c, "leadheart_filter", "Leadheart Filter", 11, 0, [
+    "Each sulfur dust comes out as 100 mB of acid."],
+    [check("Sulfuric acid is flowing")], deps=["chem_infuser", "condensentrator"], rewards=[levels(3)], icon="mekanism:basic_chemical_tank")
+
+# Refined obsidian and Ultimate circuits
+c.q("refined_obsidian", *P["refined_obsidian"], "Refined Obsidian", [
+    "Crush obsidian into dust, then infuse the dust with 10 diamond for Refined Obsidian Dust. In the infuser each dust is worth 10 refined obsidian, or 80 once enriched."],
+    [item("mekanism:dust_refined_obsidian", 16)], deps=["journal", C3 + "crusher", C4 + "enriched"], rewards=[levels(2)])
+c.q("atomic", *P["atomic"], "Atomic Alloy", ["Reinforced Alloy infused with 40 refined obsidian."],
+    [item("mekanism:alloy_atomic", 8)], deps=["refined_obsidian", C4 + "reinforced"], rewards=[levels(2)])
+c.q("ultimate", *P["ultimate"], "Ultimate Control Circuit", [
+    "An Elite Control Circuit between two Atomic Alloy. Infusing the elite circuit with 240 refined obsidian works too, at three times the cost.",
+    "",
+    "The centrifuge and the dissolution chamber take two each, and the next two relics one each, so make extra."],
+    [item("mekanism:ultimate_control_circuit", 4)], deps=["atomic", C4 + "circuit"], rewards=[levels(3)])
+c.q("compressor", *P["compressor"], "Osmium Compressor", [
+    "Infused Alloy in the corners, an Advanced Control Circuit above and below a Steel Casing, a bucket on either side. It presses dusts into ingots with liquid osmium: put osmium ingots in its lower slot for that."],
+    [item("mekanism:osmium_compressor")], deps=["refined_obsidian", C3 + "circuit", C1 + "steel_casing"], rewards=[levels(2)])
+c.q("ro_ingots", *P["ro_ingots"], "Refined Obsidian Ingots", ["Refined Obsidian Dust in the Osmium Compressor. The dissolution chamber takes four."],
+    [item("mekanism:ingot_refined_obsidian", 4)], deps=["compressor"], rewards=[levels(2)])
+c.q("dissolution", *P["dissolution"], "Chemical Dissolution Chamber", [
+    "Two Ultimate Control Circuits, four Refined Obsidian Ingots, two Basic Chemical Tanks and a Steel Casing. It dissolves solids in sulfuric acid."],
+    [item("mekanism:chemical_dissolution_chamber")], deps=["ultimate", "ro_ingots", C4 + "tank"], rewards=[levels(3)])
+
+# Fuel
+c.q("fluorite", *P["fluorite"], "Fluorite", [
+    "Fluorite ore lies below Y 23, most of it in the deepslate and much of it buried, out of sight from any cave. Enrich it into gems."],
+    [item("mekanism:fluorite_gem", 8)], deps=["acid"], rewards=[levels(1)])
+c.q("hf", *P["hf"], "Hydrofluoric Acid", [
+    "A fluorite gem dissolved in sulfuric acid gives a thousand mB of hydrofluoric acid: enough for four yellowcake."],
+    [check("Hydrofluoric acid is flowing")], deps=["fluorite", "dissolution"], rewards=[levels(3)], icon="mekanism:fluorite_gem")
+c.q("uranium", *P["uranium"], "Uranium", [
+    "Uranium ore is deep, below Y 8, and most of it is buried, out of sight from any cave. Smelt the raw uranium, or process it, into ingots."],
+    [tag("c:raw_materials/uranium", 16, "Raw uranium")], deps=["journal"], rewards=[levels(1)], icon="mekanism:raw_uranium")
+c.q("yellowcake", *P["yellowcake"], "Yellowcake", ["Enrich a uranium ingot into two yellowcake."],
+    [item("mekanism:yellow_cake_uranium", 8)], deps=["uranium", C1 + "enrichment"], rewards=[levels(1)])
+c.q("centrifuge", *P["centrifuge"], "Isotopic Centrifuge", [
+    "Two Ultimate Control Circuits, six lead and a Basic Chemical Tank. It spins one isotope out of a gas: fissile fuel from uranium hexafluoride, and plutonium from nuclear waste."],
+    [item("mekanism:isotopic_centrifuge")], deps=["ultimate", "lead", C4 + "tank"], rewards=[levels(3)])
+c.q("fissile", *P["fissile"], "Fissile Fuel", [
+    "Oxidize yellowcake into uranium oxide. In a Chemical Infuser, uranium oxide and hydrofluoric acid make twice as much uranium hexafluoride, and the centrifuge turns that into fissile fuel, one for one. One yellowcake comes out as 500 mB of fuel.",
+    "",
+    "All of these gases are radioactive. Pipe them, don't spill them."],
+    [check("I have fissile fuel")], deps=["hf", "yellowcake", "centrifuge"], rewards=[levels(3)], icon="mekanism:yellow_cake_uranium")
+
+# The reactor and turbine
+c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
+    "Four lead around a Steel Casing. The smallest reactor that forms is a box 3 wide, 3 deep and 4 tall: 31 casings for the shell, and 12 more for its three ports."],
+    [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", C1 + "steel_casing"], rewards=[levels(2)])
+c.q("fission", *P["fission"], "Fission", [
+    "Inside the box goes a Fission Fuel Assembly (six lead, two steel and a Basic Chemical Tank) with a Control Rod Assembly (an Elite Control Circuit, four lead and four steel) on top. The edges must be casing; the three ports (an Elite Control Circuit in four casings) go in the faces. With a Configurator, set one port to input (fuel and water), one to output waste and one to output steam.",
+    "",
+    "Start the burn rate low and watch the temperature. At a high burn rate the reactor boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
+    [item("mekanismgenerators:fission_fuel_assembly"), item("mekanismgenerators:control_rod_assembly"), item("mekanismgenerators:fission_reactor_port", 3)],
+    deps=["reactor_casing", C4 + "circuit", C4 + "tank"], rewards=[levels(5)])
+c.q("turbine_shell", *P["turbine_shell"], "Turbine Casing", [
+    "Turbine Casing is four steel around an osmium ingot. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars.",
+    "",
+    "The smallest turbine that forms is 5 by 5 by 5. Its shell takes 87 casings, 2 valves low in the walls, and 9 vents across the top."],
+    [item("mekanismgenerators:turbine_casing", 87), item("mekanismgenerators:turbine_valve", 2), item("mekanismgenerators:turbine_vent", 9)],
+    deps=["fission", C3 + "circuit"], rewards=[levels(3)])
+c.q("turbine", *P["turbine"], "Turbine", [
+    "Inside, a Turbine Rotor rises from the middle of the floor with two Turbine Blades on it (use the blades on the rotor). On top of the rotor sits the Rotational Complex, ringed by eight Pressure Dispersers that fill the rest of that layer, and an Electromagnetic Coil sits on the complex.",
+    "",
+    "Blade: an Infused Alloy in four steel. Rotor: three Infused Alloy and six steel. Complex: three Infused Alloy, two Advanced Control Circuits and four steel. Disperser: an Infused Alloy, four steel and four iron bars. Coil: an Energy Tablet, four gold and four steel. Pipe the reactor's steam into a valve, and run cable from a valve for the power."],
+    [item("mekanismgenerators:turbine_rotor"), item("mekanismgenerators:turbine_blade", 2), item("mekanismgenerators:rotational_complex"),
+     item("mekanism:pressure_disperser", 8), item("mekanismgenerators:electromagnetic_coil")],
+    deps=["turbine_shell", C2 + "energy_tablet"], rewards=[levels(5)])
+
+# Waste
+c.q("barrel", *P["barrel"], "Radioactive Waste", [
+    "Every mB of fuel burned leaves a mB of nuclear waste. A Radioactive Waste Barrel (four lead, four steel) holds it safely while it decays. Better still, reprocess it."],
+    [item("mekanism:radioactive_waste_barrel", 2)], deps=["fission"], rewards=[levels(2)])
+c.q("bronze", *P["bronze"], "Bronze", ["Infuse copper with tin: three copper ingots and 10 tin make four bronze."],
+    [tag("c:ingots/bronze", 3, "Bronze ingots")], deps=["plastics", C4 + "tin"], rewards=[levels(1)], icon="mekanism:ingot_bronze")
+c.q("activator", *P["activator"], "Solar Neutron Activator", [
+    "An HDPE sheet, two Reinforced Alloy, two Elite Control Circuits, three bronze and a Steel Casing. It needs open sky and daylight: in the sun it turns nuclear waste into polonium, ten to one."],
+    [item("mekanism:solar_neutron_activator")], deps=["bronze", C4 + "reinforced", C4 + "circuit"], rewards=[levels(2)])
+c.q("waste", *P["waste"], "Waste Reprocessing", [
+    "The centrifuge turns nuclear waste into plutonium, ten to one; the activator, into polonium. In the reaction chamber, 1000 mB of either with fluorite dust (a crushed gem) and water makes a pellet, and leaves spent waste for the barrel.",
+    "",
+    "The next chapters need both pellets, and polonium is one of the Codex's squares."],
+    [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["barrel", "activator"], rewards=[levels(5)])
+
+# The Wither
+c.q("cage", *P["cage"], "A Cage for the Wither", [
+    "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops), and so does an MFFS force field with a Reinforcement Module."],
+    [check("My arena is ready")], deps=["journal"], rewards=[levels(2)], icon="mysticalagriculture:witherproof_block")
+c.q("wither", *P["wither"], "The Wither", [
+    "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
+    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C3 + "skulls"], rewards=[levels(10)])
+c.q("wither_model", *P["wither_model"], "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
+    [item("minecraft:nether_star", 4)], deps=["wither", C3 + "totems"], optional=True, rewards=[levels(5)])
+
+relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     "The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.",
     "",
     "Radiation, poison and wither can't hurt you."],
-    ["schematic", "plastics", "chapter_4_wyrms_hoard/circuit"])
-vault_quest(c, 5, 13.5, 0, "The Reactor Hall", [
+    ["schematic", "plastics", C4 + "reinforced", C4 + "circuit"])
+vault_quest(c, 5, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. The hall door takes a Nether Star."],
     [structure("dungeoncrawl:dungeon", "Return to the dungeon"), item("minecraft:nether_star", consume=True, title="A Nether Star for the door")], ["relic"])
 ch.append(c)
@@ -974,17 +1122,11 @@ c.q("controller", 12.5, -3.5, "Weather Controller", [
     [item("storms:weather_controller")], deps=["storm_core", "chapter_3_ember_and_steam/netherite"], rewards=[levels(5)])
 c.q("cellar", 6.5, 0, "The Storm Cellar", ["Ilse's Schematic is in a storm cellar under a ruined Meridian town."],
     [item(EB + "schematic_stormeye")], deps=["halcyon"], rewards=[levels(3)], shape="diamond")
-c.q("refined_obsidian", 2.5, 3.5, "Refined Obsidian", [
-    "Crush obsidian into dust, then infuse the dust with 10 diamond for Refined Obsidian Dust. Each dust is worth 10 refined obsidian in the infuser, or 80 once enriched."],
-    [item("mekanism:dust_refined_obsidian", 8)], deps=["journal", "chapter_3_ember_and_steam/crusher"], rewards=[levels(2)])
-c.q("circuit", 4.5, 3.5, "Ultimate Control Circuit", [
-    "Infuse an Elite Control Circuit with 240 refined obsidian, or put it between two Atomic Alloy (Reinforced Alloy soaked in 40 refined obsidian). Make a few: the next chapters need them too."],
-    [item("mekanism:ultimate_control_circuit", 4)], deps=["refined_obsidian", "chapter_4_wyrms_hoard/circuit"], rewards=[levels(3)])
 relic_quest(c, "stormeye_anchor", "Stormeye Anchor", 13, 0.5, [
     "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",
     "",
     "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void."],
-    ["cellar", "storm_core", "radar", "circuit"])
+    ["cellar", "storm_core", "radar", "chapter_5_half_life/ultimate"])
 vault_quest(c, 6, 15.5, 0.5, "The Maelstrom", ["Walk into the Maelstrom. Ilse's vault is at its eye."],
     [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"])
 c.q("charged_farm", 17.5, -1.5, "Charged Pearls", ["Charged ender pearls are one of the Codex's squares. A thunderstorm chunk from the Weather Controller makes a farm possible."],
@@ -1008,13 +1150,10 @@ c.q("forgotten", 6.5, -1, "Forgotten Metal", ["The Forgotten Guardian's metal."]
 c.q("deep_dark", 2.5, 0.5, "The Deep Dark's Edge", [
     "At the edge of the Deep Dark, take a sculk sensor: it only drops whole to a Silk Touch tool. Tread softly."],
     [biome("minecraft:deep_dark", "Find the Deep Dark"), item("minecraft:sculk_sensor")], deps=["journal"], rewards=[levels(3)])
-c.q("compressor", 2.5, 2.5, "Osmium Compressor", [
-    "Infused Alloy in the corners, an Advanced Control Circuit above and below a Steel Casing, a bucket on either side. It presses dusts into ingots with liquid osmium: feed it osmium ingots for that."],
-    [item("mekanism:osmium_compressor")], deps=["journal", "chapter_3_ember_and_steam/circuit"], rewards=[levels(2)])
-c.q("glow", 4.5, 2.5, "Light in the Dark", [
+c.q("glow", 2.5, 2.5, "Light in the Dark", [
     "Glowstone dust (from the Nether's ceilings) pressed in the Osmium Compressor makes Refined Glowstone. Tinted glass is a glass block in four amethyst shards; a golden carrot, a carrot in eight gold nuggets."],
     [item("mekanism:ingot_refined_glowstone", 2), item("minecraft:tinted_glass", 2), item("minecraft:golden_carrot")],
-    deps=["compressor", "chapter_1_salt_and_iron/amethyst"], rewards=[levels(3)])
+    deps=["journal", "chapter_5_half_life/compressor", "chapter_1_salt_and_iron/amethyst"], rewards=[levels(3)])
 c.q("advanced_autocrafter", 2.5, 4.5, "Advanced Autocrafter", [
     "Iron Vault's Advanced Autocrafter runs bigger jobs, faster. Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter."],
     [item("ironvault:advanced_autocrafter")], deps=["journal", "chapter_3_ember_and_steam/netherite"], rewards=[levels(3)])
@@ -1022,7 +1161,7 @@ relic_quest(c, "lumen_lens", "Lumen Lens", 9, 0, [
     "The Schematic, two tinted glass, two Refined Glowstone ingots, a golden carrot, a sculk sensor, a forgotten ingot and an Ultimate Control Circuit.",
     "",
     "Night vision, no Darkness or Blindness, and the sculk can't hear you."],
-    ["schematic", "forgotten", "deep_dark", "glow", "chapter_6_halcyon/circuit"])
+    ["schematic", "forgotten", "deep_dark", "glow", "chapter_5_half_life/ultimate"])
 vault_quest(c, 7, 11.5, 0, "The Archive", ["Find an ancient city. The Archive is inside."],
     [structure("minecraft:ancient_city", "Enter an ancient city")], ["relic"])
 c.q("sculk", 11.5, 3, "Sculk", ["Sculk is one of the Codex's squares. A sculk catalyst spreads it whenever something dies nearby."],
@@ -1064,7 +1203,7 @@ c.q("wireless", 10.5, 1.5, "A Link to Home", [
 c.q("parts", 6.5, 2, "Cold and Clean", ["An Electrolytic Core, two blue ice, a Nether Star, a plutonium pellet and two Ultimate Control Circuits."],
     [item("mekanism:electrolytic_core"), item("minecraft:blue_ice", 2), item("minecraft:nether_star"), item("mekanism:pellet_plutonium"),
      item("mekanism:ultimate_control_circuit", 2)],
-    deps=["journal", "chapter_3_ember_and_steam/electrolytic_core", "chapter_5_half_life/waste", "chapter_6_halcyon/circuit"], rewards=[levels(3)])
+    deps=["journal", "chapter_3_ember_and_steam/electrolytic_core", "chapter_5_half_life/waste", "chapter_5_half_life/ultimate"], rewards=[levels(3)])
 relic_quest(c, "starbreath_regulator", "Starbreath Regulator", 13, -1, [
     "The Schematic, a space suit helmet, an Electrolytic Core, two blue ice, a Nether Star, a plutonium pellet and two Ultimate Control Circuits.",
     "",
@@ -1087,7 +1226,7 @@ c.q("fusion", 2.5, -1, "Fusion", [
     "Its frames take polonium pellets and Atomic Alloy, its controller and ports Ultimate Control Circuits. A Laser takes Reinforced Alloy and Energy Tablets; the Laser Amplifier that stores its charge, an Energy Cube."],
     [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 32), item("mekanismgenerators:fusion_reactor_port", 2),
      item("mekanism:laser", 3), item("mekanism:laser_amplifier")],
-    deps=["journal", "chapter_5_half_life/waste", "chapter_2_shrouded_manor/energy_cube"], rewards=[levels(10)])
+    deps=["journal", "chapter_5_half_life/waste", "chapter_5_half_life/ultimate", "chapter_2_shrouded_manor/energy_cube"], rewards=[levels(10)])
 c.q("sps", 4.5, -1, "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser."],
     [item("mekanism:sps_casing", 32), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil"), item("mekanism:pellet_antimatter")],
@@ -1095,7 +1234,7 @@ c.q("sps", 4.5, -1, "Antimatter", [
 c.q("cores", 4.5, 1, "Cores and Tablets", [
     "Two Teleportation Cores (ender pearls, Atomic Alloy, a diamond and gold), two Energy Tablets, a Dimensional Upgrade and two desh ingots."],
     [item("mekanism:teleportation_core", 2), item("mekanism:energy_tablet", 2), item("ironvault:dimensional_upgrade"), item("stellaris:desh_ingot", 2)],
-    deps=["journal", "chapter_8_beyond_the_sky/desh", "chapter_8_beyond_the_sky/wireless"], rewards=[levels(3)])
+    deps=["journal", "chapter_5_half_life/atomic", "chapter_8_beyond_the_sky/desh", "chapter_8_beyond_the_sky/wireless"], rewards=[levels(3)])
 c.q("flux", 2.5, 3, "Flux Networks", [
     "Drop redstone on bedrock, set an obsidian block two above it with the gap left empty, and hit the obsidian: the redstone turns into flux dust. Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points, which move power anywhere, between dimensions too. Set them to Unlimited."],
     [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["journal"], rewards=[levels(3)])
@@ -1360,23 +1499,30 @@ REWARDS = {
         "dragonsteel": (5, "iceandfire:dragonsteel_fire_ingot"), "shulker_farm": (5, "minecraft:shulker_box"),
     },
     "chapter_5_half_life": {
-        "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "hazmat": (4, "mekanism:geiger_counter"),
-        "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),
-        "bio_fuel": (2, ("minecraft:kelp", 16)), "prc": (3, "mekanism:basic_chemical_tank"),
-        "substrate": (3, ("mekanism:substrate", 4)), "plastics": (4, ("mekanism:hdpe_sheet", 2)),
+        "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "geiger": (2, ("minecraft:orange_dye", 3)),
+        "hazmat": (4, potion("night_vision", 2)), "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),
+        "dynamic_tank": (2, ("mekanism:ingot_steel", 4)), "prc": (3, "mekanism:basic_chemical_tank"), "bio_fuel": (2, ("minecraft:kelp", 16)),
+        "substrate": (3, ("mekanism:substrate", 4)), "condensentrator": (3, ("minecraft:glass", 8)), "plastics": (4, ("mekanism:hdpe_sheet", 2)),
+        "sulfur": (2, ("minecraft:coal_block", 4)), "oxidizer": (3, ("mekanism:alloy_infused", 4)), "chem_infuser": (3, "mekanism:basic_chemical_tank"),
+        "acid": (4, ("mekanism:ingot_osmium", 8)),
+        "refined_obsidian": (3, ("mekanism:enriched_diamond", 4)), "atomic": (3, ("mekanism:alloy_reinforced", 2)),
+        "ultimate": (4, "mekanism:ultimate_control_circuit"), "compressor": (3, ("mekanism:ingot_osmium", 8)),
+        "ro_ingots": (3, ("mekanism:ingot_refined_obsidian", 2)), "dissolution": (4, ("minecraft:obsidian", 16)),
+        "fluorite": (2, ("mekanism:fluorite_gem", 4)), "hf": (4, ("mekanism:ingot_lead", 8)), "uranium": (2, ("mekanism:ingot_uranium", 2)),
+        "yellowcake": (2, ("mekanism:yellow_cake_uranium", 4)), "centrifuge": (4, ("mekanism:ingot_lead", 12)),
+        "fissile": (5, ("mekanismgenerators:fission_reactor_casing", 8)), "reactor_casing": (3, ("mekanism:ingot_lead", 16)),
+        "fission": (8, "mekanismgenerators:fission_reactor_logic_adapter"), "turbine_shell": (4, ("mekanism:ingot_steel", 16)),
+        "turbine": (6, ("mekanism:advanced_universal_cable", 8)), "barrel": (3, ("mekanism:ingot_lead", 8)),
+        "bronze": (2, ("mekanism:ingot_tin", 8)), "activator": (4, ("mekanism:alloy_reinforced", 2)), "waste": (6, "mekanism:pellet_plutonium"),
         "cage": (3, ("mysticalagriculture:witherproof_glass", 8)), "wither": (15, "minecraft:beacon"),
-        "wither_model": (5, ("minecraft:iron_block", 9)), "uranium": (2, ("mekanism:fluorite_gem", 8)),
-        "fission": (5, ("mekanismgenerators:fission_reactor_casing", 8)),
-        "turbine": (5, ("mekanismgenerators:turbine_blade", 4)), "waste": (5, "mekanism:pellet_plutonium"),
-        "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
+        "wither_model": (5, ("minecraft:iron_block", 9)), "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
     },
     "chapter_6_halcyon": {
         "journal": (5, ("minecraft:lightning_rod", 4)), "waygate": (5, "mekanism:teleportation_core"),
         "halcyon": (5, "minecraft:totem_of_undying"), "radar": (4, "storms:tornado_siren"), "remnants": (5, ("storms:hailstone", 4)),
         "twisted": (3, ("storms:twisted_planks", 8)), "shaken": (3, ("storms:shaken_sand", 4)),
         "storm_core": (4, ("storms:bottled_rain", 2)), "controller": (5, "storms:lightning_in_a_bottle"),
-        "cellar": (5, ("storms:charged_ender_pearl", 2)), "refined_obsidian": (3, ("mekanism:enriched_diamond", 4)),
-        "circuit": (4, "mekanism:ultimate_control_circuit"),
+        "cellar": (5, ("storms:charged_ender_pearl", 2)),
         "relic": (20, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})), "vault": (25,),
         "charged_farm": (5, "minecraft:ender_chest"),
     },
@@ -1384,7 +1530,7 @@ REWARDS = {
         "journal": (5, potion("night_vision", 2)), "undergarden": (4, ("minecraft:lantern", 8)),
         "catacombs": (10, ("undergarden:froststeel_ingot", 4)), "schematic": (5, ("minecraft:tinted_glass", 2)),
         "forgotten": (4, ("undergarden:forgotten_nugget", 4)), "deep_dark": (4, ("minecraft:white_wool", 16)),
-        "compressor": (3, ("mekanism:ingot_osmium", 8)), "glow": (4, ("minecraft:glowstone", 8)),
+        "glow": (4, ("minecraft:glowstone", 8)),
         "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)),
         "relic": (20, "minecraft:recovery_compass"), "vault": (25,), "sculk": (5, ("minecraft:experience_bottle", 16)),
     },
