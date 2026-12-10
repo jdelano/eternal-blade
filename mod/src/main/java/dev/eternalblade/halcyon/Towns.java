@@ -51,6 +51,8 @@ public final class Towns extends SavedData {
     private static final int CAPITAL_REACH = 56;
     /** How near the capital another town may be. */
     private static final int CAPITAL_ROOM = 320;
+    /** How near the Maelstrom's eye a town may be: none stands in its eyewall. */
+    private static final int MAELSTROM_ROOM = 450;
     private static final int INTERVAL = 20;
 
     private static final String[] FIRST = {"Ash", "Bright", "Calder", "Dun", "Ever", "Fair", "Gale", "Hollow", "Kest", "Lark",
@@ -123,6 +125,7 @@ public final class Towns extends SavedData {
         }
         Town capital = new Town(data.name(random), center, true, true);
         data.towns.add(capital);
+        Maelstrom.choose(level, center, random);
         int regionX = Math.floorDiv(center.getX(), REGION), regionZ = Math.floorDiv(center.getZ(), REGION);
         data.regions.add(ChunkPos.pack(regionX, regionZ));
         for (int dx = -1; dx <= 1; dx++) {
@@ -173,12 +176,14 @@ public final class Towns extends SavedData {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         RandomState randomState = level.getChunkSource().randomState();
         Town capital = capital();
+        BlockPos eye = Maelstrom.eye(level.getServer());
         Map<Long, Boolean> explored = new HashMap<>();
         for (int attempt = 0; attempt < 6; attempt++) {
             int x = regionX * REGION + MARGIN + random.nextInt(REGION - 2 * MARGIN);
             int z = regionZ * REGION + MARGIN + random.nextInt(REGION - 2 * MARGIN);
             BlockPos pos = new BlockPos(x, 0, z);
             if (capital != null && capital.distanceSqr(pos) < (double) CAPITAL_ROOM * CAPITAL_ROOM) continue;
+            if (eye != null && eye.distSqr(pos.atY(eye.getY())) < (double) MAELSTROM_ROOM * MAELSTROM_ROOM) continue;
             if (DigSites.explored(level, x, z, REACH, explored)) continue;
             Integer y = DigSites.dryGround(level, generator, randomState, x, z);
             if (y == null || y <= level.getSeaLevel()) continue;

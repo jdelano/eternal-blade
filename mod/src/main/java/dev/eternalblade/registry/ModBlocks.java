@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.block.MaelstromHeartBlock;
 import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
@@ -73,6 +74,13 @@ public final class ModBlocks {
     public static final DeferredBlock<WaygatePortalBlock> WAYGATE_PORTAL = BLOCKS.registerBlock("waygate_portal", WaygatePortalBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().lightLevel(state -> 11)
                     .sound(SoundType.GLASS).forceSolidOff());
+
+    /** The broken hull of the engine that became Entropy, cracked through with its light (see {@link dev.eternalblade.halcyon.Maelstrom}). */
+    public static final DeferredBlock<Block> MAELSTROM_HULL = BLOCKS.registerSimpleBlock("maelstrom_hull",
+            () -> unbreakable().mapColor(MapColor.COLOR_BLACK).lightLevel(state -> 7).sound(SoundType.NETHERITE_BLOCK));
+    /** The engine's heart, inside the hull: the ring of hull circles it. */
+    public static final DeferredBlock<MaelstromHeartBlock> MAELSTROM_HEART = BLOCKS.registerBlock("maelstrom_heart", MaelstromHeartBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 15).sound(SoundType.NETHERITE_BLOCK));
 
     static {
         for (Relic relic : Relic.values()) {

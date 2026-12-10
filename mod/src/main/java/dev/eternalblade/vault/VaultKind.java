@@ -17,8 +17,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The Meridian vaults, one for each chapter whose vault is hidden in a structure of this world, and what each is
- * built under. Chapter 7's is in the Maelstrom on Halcyon and chapter 8's is Ada's workshop on the Moon: they come with
- * those places.
+ * built under. Chapter 7's is in the Maelstrom on Halcyon and is built with it; chapter 8's is Ada's workshop on the
+ * Moon, which comes with that place.
  */
 public enum VaultKind {
     /** Corin Hale's, under an ocean monument's core room. */
@@ -35,7 +35,9 @@ public enum VaultKind {
     /** Oren Vask's, at the end of a bunker below a Dungeon Crawl dungeon. */
     BUNKER(Relic.LEADHEART_FILTER, 56, BunkerVault::build, "dungeoncrawl:dungeon"),
     /** Dov Arkell's Archive, under an ancient city. */
-    ARCHIVE(Relic.LUMEN_LENS, 48, ArchiveVault::build, "minecraft:ancient_city");
+    ARCHIVE(Relic.LUMEN_LENS, 48, ArchiveVault::build, "minecraft:ancient_city"),
+    /** Ilse Marrow's, under the engine's wreck at the Maelstrom's eye; built with the Maelstrom, not by {@link VaultSites}. */
+    MAELSTROM(Relic.STORMEYE_ANCHOR, 40, MaelstromVault::build);
 
     /** Where to build a vault, and what with. */
     record Host(ServerLevel level, @Nullable StructureStart start, @Nullable Identifier structure, BlockPos anchor,
@@ -88,6 +90,14 @@ public enum VaultKind {
 
     ResourceKey<LootTable> loot() {
         return Rooms.loot("chests/vault_" + chapter());
+    }
+
+    /**
+     * Builds this vault with its stairs coming up through the floor block at anchor, heading down toward back; returns
+     * where its door is. For places the companion mod builds itself, like the Maelstrom.
+     */
+    public @Nullable BlockPos buildAt(ServerLevel level, BlockPos anchor, @Nullable Direction back, RandomSource random) {
+        return builder.build(new Host(level, null, null, anchor, back, random));
     }
 
     static @Nullable VaultKind byId(String id) {

@@ -5,6 +5,7 @@ import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
+import dev.eternalblade.halcyon.Maelstrom;
 import dev.eternalblade.halcyon.Towns;
 import dev.eternalblade.halcyon.Waygates;
 import dev.eternalblade.registry.ModAttachments;
@@ -58,6 +59,7 @@ public final class EternalBlade {
         VaultSites.register(NeoForge.EVENT_BUS);
         Waygates.register(NeoForge.EVENT_BUS);
         Towns.register(NeoForge.EVENT_BUS);
+        Maelstrom.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
     }
 

@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.block.entity.MaelstromHeartBlockEntity;
 import dev.eternalblade.block.entity.WaygateCoreBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -15,6 +16,9 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<WaygateCoreBlockEntity>> WAYGATE_CORE = BLOCK_ENTITIES.register("waygate_core",
             () -> new BlockEntityType<>(WaygateCoreBlockEntity::new, ModBlocks.WAYGATE_CORE.get()));
+
+    public static final Supplier<BlockEntityType<MaelstromHeartBlockEntity>> MAELSTROM_HEART = BLOCK_ENTITIES.register("maelstrom_heart",
+            () -> new BlockEntityType<>(MaelstromHeartBlockEntity::new, ModBlocks.MAELSTROM_HEART.get()));
 
     private ModBlockEntities() {}
 

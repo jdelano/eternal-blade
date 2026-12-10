@@ -86,6 +86,10 @@ public final class ModItems {
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("waygate_socket", props -> new BlockItem(ModBlocks.WAYGATE_SOCKET.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("maelstrom_hull", props -> new BlockItem(ModBlocks.MAELSTROM_HULL.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("maelstrom_heart", props -> new BlockItem(ModBlocks.MAELSTROM_HEART.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {

@@ -289,6 +289,26 @@ for f in range(FRAMES):
 save(img, "block/waygate_portal")
 with open(os.path.join(ROOT, "block/waygate_portal.png.mcmeta"), "w") as fh:
     fh.write('{"animation": {"frametime": 3, "interpolate": true}}\n')
+# The Maelstrom's hull: dark plates with seams, and its cracks (a separate, see-through layer the model makes glow);
+# the heart's glow, a violet core showing through the same plates.
+H = (34, 30, 44)
+img = Image.new("RGBA", (16, 16)); px = img.load()
+for x in range(16):
+    for y in range(16):
+        px[x, y] = shade(H, 1 + random.uniform(-0.1, 0.1))
+d = ImageDraw.Draw(img)
+d.rectangle([0, 0, 15, 15], outline=shade(H, 0.6)); d.line([(0, 8), (15, 8)], fill=shade(H, 0.7)); d.line([(8, 0), (8, 7)], fill=shade(H, 0.7))
+for x, y in ((2, 2), (13, 2), (2, 13), (13, 13), (5, 10), (11, 5)): d.point((x, y), shade(H, 1.6))
+save(img, "block/maelstrom_hull")
+img = new(); d = ImageDraw.Draw(img)
+crack = [(1, 3), (3, 4), (4, 6), (6, 7), (7, 9), (9, 10), (10, 12), (12, 13), (14, 15)]
+d.line(crack, fill=(205, 110, 255, 255)); d.line([(6, 7), (8, 5), (10, 4), (13, 1)], fill=(170, 80, 240, 255))
+d.line([(9, 10), (6, 12), (4, 15)], fill=(150, 70, 230, 255)); d.point((7, 9), (250, 220, 255, 255)); d.point((10, 4), (240, 200, 255, 255))
+save(img, "block/maelstrom_hull_cracks")
+img = new(); d = ImageDraw.Draw(img)
+disc(d, 8, 8, 5.5, (120, 50, 200), False); disc(d, 8, 8, 3.5, (200, 120, 255), False); disc(d, 8, 8, 1.6, (255, 235, 255), False)
+for line in ([(0, 0), (4, 4)], [(15, 0), (11, 4)], [(0, 15), (4, 11)], [(15, 15), (11, 11)]): d.line(line, fill=(190, 100, 255, 255))
+save(img, "block/maelstrom_heart_glow")
 # The Relic slot's empty icon: a faint gem outline.
 img = new(); d = ImageDraw.Draw(img); d.polygon([(8, 2), (13, 7), (8, 14), (3, 7)], outline=(255, 255, 255, 90)); d.line([(3, 7), (13, 7)], fill=(255, 255, 255, 60))
 save(img, "slot/relic")

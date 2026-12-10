@@ -32,6 +32,12 @@ def town_map():
     return ({"_key": "town_map", "type": "command", "command": "/eternalblade town map", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def maelstrom_map():
+    """A reward that runs /eternalblade maelstrom map as the player: a map to the Maelstrom's eye."""
+    title = "A map to the Maelstrom"
+    return ({"_key": "maelstrom_map", "type": "command", "command": "/eternalblade maelstrom map", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
     return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
@@ -256,9 +262,9 @@ def opening(c, n, prev, engineer, desc, x=0, y=0, rewards=()):
     return c.q("journal", x, y, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
                rewards=[levels(2), *rewards], shape="rsquare", size=1.5, hide=True)
 
-def relic_quest(c, rid, name, x, y, desc, deps):
+def relic_quest(c, rid, name, x, y, desc, deps, rewards=()):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
-               [item(EB + rid)], deps=deps, rewards=relic_rewards(), shape="gear", size=2)
+               [item(EB + rid)], deps=deps, rewards=relic_rewards() + list(rewards), shape="gear", size=2)
 
 def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
     """The chapter's vault. Its chest holds the next journal, or in the last chapter the Forge's plans, each of which
@@ -1482,11 +1488,15 @@ c.q("cellar", *P["cellar"], "The Storm Cellar", [
 relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",
     "",
-    "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void."],
-    ["cellar", "controller", C6 + "ultimate"])
+    "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void.",
+    "",
+    "Here's a map to the Maelstrom."],
+    ["cellar", "controller", C6 + "ultimate"], rewards=[maelstrom_map()])
 vault_quest(c, 7, *P["vault"], "The Maelstrom", [
-    "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes up to EF5 one after another. Ilse's vault is at its eye."],
-    [structure(EB + "maelstrom", "Reach the Maelstrom's vault")], ["relic"], built=False)
+    "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes of EF3 and up one after another. You'll see it from far off, under the storm: the hull of the engine that became Entropy, floating over its eye with the broken ring of its plates still circling it.",
+    "",
+    "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to it, and its door opens for the Stormeye Anchor."],
+    [], ["relic"])
 c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
     "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
     [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])

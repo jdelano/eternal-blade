@@ -925,7 +925,19 @@
 			],
 			rewards: [
 				{
-					id: "6B5C5EF9061E596D",
+					id: "6730F290FBD79D3B",
+					type: "command",
+					command: "/eternalblade maelstrom map",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "A map to the Maelstrom",
+					icon: {
+						id: "minecraft:filled_map",
+						count: 1
+					}
+				},
+				{
+					id: "38575921AEE5E135",
 					type: "item",
 					item: {
 						id: "mekanism:ultimate_control_circuit",
@@ -934,7 +946,7 @@
 					count: 2
 				},
 				{
-					id: "38575921AEE5E135",
+					id: "39BCBE267DD2AA96",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -943,7 +955,7 @@
 					count: 20
 				},
 				{
-					id: "39BCBE267DD2AA96",
+					id: "068B35695E946105",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -959,21 +971,17 @@
 			tasks: [
 				{
 					id: "57382BFDB891D6DC",
-					type: "structure",
-					structure: "eternalblade:maelstrom"
+					type: "item",
+					item: {
+						id: "eternalblade:journal_8",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "508AD08A9CB7E7DB",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_8",
-						count: 1
-					}
-				},
-				{
-					id: "377D7BF6DD188B19",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -982,7 +990,7 @@
 					count: 25
 				},
 				{
-					id: "2598924BB71BB1AF",
+					id: "377D7BF6DD188B19",
 					type: "xp_levels",
 					xp_levels: 15
 				}

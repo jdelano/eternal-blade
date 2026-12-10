@@ -195,6 +195,10 @@ lang.update({
     f"sign.{NS}.cellar.3": "whoever comes. -I.M.",
     f"item.{NS}.town_map": "Map to %s",
     f"item.{NS}.town_map.hint": "A ruined Meridian town. Its storm cellar is by the well.",
+    f"block.{NS}.maelstrom_hull": "Maelstrom Hull",
+    f"block.{NS}.maelstrom_heart": "Heart of the Engine",
+    f"item.{NS}.maelstrom_map": "Map to the Maelstrom",
+    f"item.{NS}.maelstrom_map.hint": "Ilse's vault is under the engine's wreck, at the storm's eye.",
 })
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
@@ -341,6 +345,7 @@ VAULT_LOOT = {
     4: ("journal_5", [("minecraft:gold_ingot", 8, 16), ("minecraft:quartz", 16, 32), ("minecraft:netherite_scrap", 1, 2)]),
     5: ("journal_6", [("iceandfire:dragonbone", 4, 8), ("minecraft:gold_ingot", 8, 16), ("iceandfire:silver_ingot", 4, 8)]),
     6: ("journal_7", [("mekanism:ingot_lead", 8, 16), ("mekanism:alloy_reinforced", 4, 8), ("mekanism:alloy_atomic", 1, 2)]),
+    7: ("journal_8", [("storms:charged_ender_pearl", 2, 4), ("storms:lightning_in_a_bottle", 1, 2), ("minecraft:diamond", 3, 6)]),
     9: ("forge_plans", [("minecraft:echo_shard", 4, 8), ("minecraft:experience_bottle", 8, 16), ("minecraft:amethyst_shard", 8, 16)]),
 }
 for n, (first, extras) in VAULT_LOOT.items():
@@ -375,7 +380,7 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
-    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal"]
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart"]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
@@ -589,7 +594,7 @@ write(f"assets/{NS}/blockstates/reactor_core.json", {"variants": {"": {"model": 
 write(f"assets/{NS}/models/block/reactor_core.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reactor_core"}})
 item_def("reactor_core", f"{NS}:block/reactor_core")
 # The Waygate: the ring, the socket its core sits on (turned to face through the ring), and the light in the ring, a
-# thin translucent pane like a Nether portal's, turned for the Z axis.
+# thin pane like a Nether portal's (translucent because its texture is), turned for the Z axis.
 for b in ["waygate_frame", "waygate_core"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})
     write(f"assets/{NS}/models/block/{b}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{b}"}})
@@ -601,8 +606,21 @@ write(f"assets/{NS}/blockstates/waygate_socket.json", {"variants": {f"facing={d}
 item_def("waygate_socket", f"{NS}:block/waygate_socket")
 pane = {"from": [0, 0, 6], "to": [16, 16, 10], "faces": {
     "north": {"uv": [0, 0, 16, 16], "texture": "#portal"}, "south": {"uv": [0, 0, 16, 16], "texture": "#portal"}}}
-write(f"assets/{NS}/models/block/waygate_portal.json", {"render_type": "minecraft:translucent", "ambientocclusion": False,
+write(f"assets/{NS}/models/block/waygate_portal.json", {"ambientocclusion": False,
       "textures": {"particle": f"{NS}:block/waygate_portal", "portal": f"{NS}:block/waygate_portal"}, "elements": [pane]})
+# The Maelstrom's hull: dark plates, and over them its cracks, glowing (a second, emissive layer of the same cube).
+# The heart glows through its plates the same way.
+SIDES = ("down", "up", "north", "south", "west", "east")
+def glowing_cube(name, base, glow):
+    write(f"assets/{NS}/models/block/{name}.json", {"parent": "minecraft:block/block",
+          "textures": {"particle": f"{NS}:block/{base}", "base": f"{NS}:block/{base}", "glow": f"{NS}:block/{glow}"},
+          "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#base", "cullface": d} for d in SIDES}},
+                       {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False,
+                        "faces": {d: {"texture": "#glow", "cullface": d} for d in SIDES}}]})
+    write(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+    item_def(name, f"{NS}:block/{name}")
+glowing_cube("maelstrom_hull", "maelstrom_hull", "maelstrom_hull_cracks")
+glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow")
 write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
                                                                      "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
 print("lang entries:", len(lang))
