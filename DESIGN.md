@@ -523,9 +523,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   challenge: fusion, fission turbines, Powah reactors, or all of them.
 
 **Its look** is drawn by hand, pixel by pixel, in `tools/gen/eternium_art.py` (called by `gen_textures.py`), after
-John's concept sheet: dark plate under silver, a ridged great helm with violet eye slits, sky-blue pauldrons and thigh
-plates, copper trim and belt, a copper-framed violet gem on the chest and violet seams down the legs, as inventory
-sprites and as worn. The worn textures are the `eternalblade:eternium` equipment asset.
+John's concept sheet: dark plate under silver, a great helm with violet eye slits crowned with nine copper points tipped
+with violet (one for each Relic fused into it), sky-blue pauldrons and thigh plates, copper trim and belt, a copper-framed violet gem on the chest and violet seams down the legs, as inventory
+sprites and as worn. The worn textures are the `eternalblade:eternium` equipment asset; the Crown's points are real
+geometry, a model of its own (`client/CrownModel.java`) wrapped around whatever helmet model the wearer has.
 Until the armor is built, its four pieces can be worn to show the art, but do nothing.
 
 ### The Eternal Blade
@@ -539,8 +540,10 @@ Until the armor is built, its four pieces can be worn to show the art, but do no
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
-- **Its look** is drawn by hand in `eternium_art.py` too: a long silver-blue blade with a dark fuller, a copper
-  crossguard and pommel set with violet gems, held like a sword.
+- **Its look** is drawn by hand in `eternium_art.py` too: a blade as long as the sprite allows, silver and sky blue
+  with a violet fuller, a copper crossguard curling toward it and a copper pommel, each set with a violet gem; held
+  like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and sparks fly off
+  the edges (an animated texture, two glimmers at uneven gaps).
 
 ### Eternium power
 

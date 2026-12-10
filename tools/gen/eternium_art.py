@@ -1,11 +1,14 @@
 """The Eternal Armor and the Eternal Blade, drawn pixel by pixel after John's concept sheet: dark charcoal plate under
-silver, a great helm with violet eyes, sky-blue pauldrons and thigh plates, copper trim, a violet gem in a copper frame
-on the chest; and a long silver-blue blade with a dark fuller, a copper crossguard and pommel set with violet gems.
+silver, a great helm with violet eyes crowned with nine copper points (one for each Relic), sky-blue pauldrons and
+thigh plates, copper trim, a violet gem in a copper frame on the chest; and a long silver-blue blade with a violet
+fuller, a copper crossguard and pommel set with violet gems, that glimmers now and then.
 
 Each texture is a grid of characters, one a pixel, in the palette below ('.' is clear), so it can be edited by hand.
-gen_textures.py calls draw(); run this on its own (python3 -I eternium_art.py <out dir>) for a large preview.
+The Crown's points are real geometry (mod/.../client/CrownModel.java); their faces are painted here, in the hat corner
+of the worn sheet. gen_textures.py calls draw(); run this on its own (python3 -I eternium_art.py <out dir>) for a large
+preview and a GIF of the Blade's glimmer.
 """
-import os, sys
+import json, os, sys
 from PIL import Image
 
 # The concept sheet's swatches, with a shade or highlight beside some of them.
@@ -41,23 +44,23 @@ def sprite(rows):
 
 # --- Inventory sprites
 
-CROWN = [  # the great helm, face on
-    "................",
-    "................",
-    ".....kkkkkk.....",
-    "...kkgGWWGgkk...",
-    "..kdgGGWWGGgsk..",
-    "..kdgGGWWGGgsk..",
+CROWN = [  # the great helm, crowned: nine copper points, one for each Relic, the front five tipped with violet
+    ".......kk.......",
+    ".....k.PV.k.....",
+    "..kk.P.Vv.P.kk..",
+    ".kVPkOkOCkOkPVk.",
+    ".kCOcCcCCcCcOCk.",
+    ".kOOOOOPVOOOOOk.",
+    ".kcCCcCVvCcCCck.",
+    ".kdsgGGWWGGgsdk.",
     ".kdsgGGWWGGgsdk.",
     ".kCskkkGGkkksCk.",
     ".kdkPVVgGVVPkdk.",
     ".kCskkkggkkksCk.",
     ".kdsgGGkkGGgsdk.",
-    ".kdsgGgkkgGgsdk.",
     ".kCsggskksggsCk.",
     "..kdssskksssdk..",
     "...kkkkkkkkkk...",
-    "................",
 ]
 CHESTPLATE = [
     "................",
@@ -113,26 +116,69 @@ BOOTS = [
     "................",
     "................",
 ]
-# The Blade, grip at the bottom left as Minecraft holds it: a long blade, its edges lit, a dark fuller down its
-# middle; a copper crossguard with a violet gem; a dark wrapped grip; a copper pommel with a gem of its own.
+# The Blade, grip at the bottom left as Minecraft holds it, as long as the sprite allows: a clean point, edges lit
+# silver and sky blue, a violet fuller glowing up its middle; a copper crossguard curling toward the blade with a gem
+# at its heart; a short dark grip; a copper pommel around another gem.
 BLADE = [
-    "..............kG",
-    "............kkGk",
-    "...........kWGgk",
-    "..........kWGgk.",
-    ".........kWgsLk.",
-    "..k.....kWgsLk..",
-    ".kck...kWgsLk...",
-    ".kcCk.kWgsLk....",
-    "..kCOkWgsLk.....",
-    "...kCCgsLk......",
-    "....kVPkk.......",
-    "...ksDCOk.......",
-    "..ksDkkCck......",
-    ".kODk..kck......",
-    "kCVCk...k.......",
-    ".kck............",
+    "................",
+    ".............kkk",
+    "............kWWk",
+    "...........kWGLk",
+    "..........kWGBk.",
+    ".........kWVBk..",
+    "........kWvBk...",
+    ".kk....kWvBk....",
+    "kOCk..kWvBk.....",
+    ".kcCkkWvBk......",
+    "..kcOWvBk.......",
+    "...kCVPk........",
+    "...kDkOCk.......",
+    "..kskkkcCkk.....",
+    ".kOVk...kcCk....",
+    ".kck.....kk.....",
 ]
+
+# Every now and then the Blade glimmers: a pulse of violet runs up the fuller from the guard to the point, which
+# flares, and sparks fly off the edges as it passes. Two glimmers, the sparks on different sides, at uneven gaps.
+GLIMMER_SPARKS = [
+    [(3, 2, -1), (4, 3, 1), (6, 5, -1), (7, 6, 1), (9, 8, -1)],
+    [(3, 3, 1), (5, 4, -1), (6, 6, 1), (8, 7, -1), (9, 8, 1)],
+]
+GLIMMER_FRAMES, GLIMMER_TICKS, RESTS = 12, 2, (160, 90)
+
+def glimmer(sparks, f):
+    """Frame f (1 to 12) of a glimmer, as rows."""
+    g = [list(r) for r in BLADE]
+    def put(x, y, c, empty_only=False):
+        if 0 <= x < 16 and 0 <= y < 16 and (not empty_only or g[y][x] == "."): g[y][x] = c
+    head = f - 1  # the pulse, at the i-th fuller cell (6 + i, 10 - i) from the guard
+    if head <= 8:
+        x, y = 6 + head, 10 - head
+        put(x, y, "P"); put(x - 1, y, "W"); put(x + 1, y, "L")
+        if head > 0: put(x - 1, y + 1, "V")
+    if f == 10:  # the point flares
+        put(14, 2, "P"); put(13, 2, "P"); put(14, 3, "W"); put(14, 1, "V"); put(15, 2, "V")
+    if f == 11:
+        put(14, 2, "V"); put(13, 2, "P")
+    for born, i, side in sparks:  # a spark leaves the edge at the pulse and fades as it flies off
+        age = f - born
+        if 0 <= age < 3:
+            x, y = 6 + i, 10 - i
+            sx, sy = (x - 2 - age, y - 1 - age) if side < 0 else (x + 1 + age, y + 2 + age)
+            put(sx, sy, "PVv"[age], empty_only=True)
+    return ["".join(r) for r in g]
+
+def blade_frames():
+    """The Blade's frames: the still blade, then each glimmer's frames."""
+    return [BLADE] + [glimmer(sparks, f) for sparks in GLIMMER_SPARKS for f in range(1, GLIMMER_FRAMES + 1)]
+
+def blade_animation():
+    """The .mcmeta for the frames: the still blade between glimmers."""
+    frames = []
+    for n, rest in enumerate(RESTS):
+        frames.append({"index": 0, "time": rest})
+        frames += [1 + n * GLIMMER_FRAMES + f for f in range(GLIMMER_FRAMES)]
+    return {"animation": {"frametime": GLIMMER_TICKS, "frames": frames}}
 
 # --- As worn: the 64 x 32 humanoid sheets. A box's faces lie in the sheet as Minecraft lays them out.
 def faces(u, v, w, h, d):
@@ -149,11 +195,25 @@ def worn():
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     paint(img, *HEAD["top"], ["sgGWWGgs", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "sgGWWGgs", "sgGWWGgs"])
     paint(img, *HEAD["bottom"], ["DDDDDDDD"] * 8)
-    paint(img, *HEAD["front"], ["gGGWWGGg", "sGGWWGGs", "sgGWWGgs", "kPVGGVPk", "kkkggkkk", "sGgkkgGs", "sggkkggs", "dsskkssd"])
-    side = ["dsggGGGg", "dsggGGGs", "dCsggGgs", "dCssgkkk", "dCssggkk", "dssggGgs", "dsggggss", "Ddssssd"+"d"]
+    paint(img, *HEAD["front"], ["cOCPVCOc", "sGGWWGGs", "sgGWWGgs", "kPVGGVPk", "kkkggkkk", "sGgkkgGs", "sggkkggs", "dsskkssd"])
+    side = ["cCCCCOCC", "dsggGGGs", "dCsggGgs", "dCssgkkk", "dCssggkk", "dssggGgs", "dsggggss", "Ddssssd"+"d"]
     paint(img, *HEAD["right"], side)                 # the front is at its right edge
     paint(img, *HEAD["left"], side, mirror=True)     # and at this one's left
-    paint(img, *HEAD["back"], ["sgGGGGgs", "dsgGGgsd", "dsggggsd", "DdCCCCdD", "DdssssdD", "DdsddsdD", "DDddddDD", "DDDddDDD"])
+    paint(img, *HEAD["back"], ["cCCCCCCc", "dsgGGgsd", "dsggggsd", "DdCCCCdD", "DdssssdD", "DdsddsdD", "DDddddDD", "DDDddDDD"])
+
+    # The Crown's nine points, in the corner a helmet's hat layer would use (see CrownModel): each a 3 x 2 base and a
+    # 1 x 2 tip, 1 thick, tipped with violet; the front one is taller, its base set with a gem.
+    for at, rows in ((faces(32, 0, 3, 2, 1), {"top": ["OOO"], "bottom": ["ccc"], "right": ["C", "c"], "front": ["COC", "cCc"],
+                                              "left": ["C", "c"], "back": ["ccc", "DcD"]}),
+                     (faces(40, 0, 1, 2, 1), {"top": ["P"], "bottom": ["c"], "right": ["V", "C"], "front": ["P", "O"],
+                                              "left": ["V", "C"], "back": ["V", "c"]}),
+                     (faces(44, 0, 3, 3, 1), {"top": ["OOO"], "bottom": ["ccc"], "right": ["C", "C", "c"],
+                                              "front": ["OCO", "CVC", "cCc"], "left": ["C", "C", "c"],
+                                              "back": ["ccc", "cVc", "DcD"]}),
+                     (faces(52, 0, 1, 2, 1), {"top": ["P"], "bottom": ["c"], "right": ["V", "V"], "front": ["P", "V"],
+                                              "left": ["V", "V"], "back": ["V", "v"]})):
+        for face, face_rows in rows.items():
+            paint(img, *at[face], face_rows)
 
     paint(img, *BODY["top"], ["gGGddGGg", "gGdDDdGg", "gGdDDdGg", "gGGddGGg"])
     paint(img, *BODY["bottom"], ["DDDDDDDD"] * 4)
@@ -206,8 +266,15 @@ def draw(root):
     def save(img, path):
         full = os.path.join(root, path + ".png"); os.makedirs(os.path.dirname(full), exist_ok=True); img.save(full)
     for name, rows in [("eternal_crown", CROWN), ("eternal_chestplate", CHESTPLATE), ("eternal_leggings", LEGGINGS),
-                       ("eternal_boots", BOOTS), ("eternal_blade", BLADE)]:
+                       ("eternal_boots", BOOTS)]:
         save(sprite(rows), "item/" + name)
+    frames = blade_frames()
+    strip = Image.new("RGBA", (16, 16 * len(frames)), (0, 0, 0, 0))
+    for n, rows in enumerate(frames):
+        strip.alpha_composite(sprite(rows), (0, 16 * n))
+    save(strip, "item/eternal_blade")
+    with open(os.path.join(root, "item/eternal_blade.png.mcmeta"), "w") as f:
+        json.dump(blade_animation(), f, indent=2); f.write("\n")
     save(worn(), "entity/equipment/humanoid/eternium")
     save(worn_leggings(), "entity/equipment/humanoid_leggings/eternium")
 
@@ -239,6 +306,15 @@ def preview(out):
     for i, view in enumerate(("front", "back", "side")):
         figure(view, 10 + i * (16 * S + 10), 16 * S + 30)
     sheet.save(out)
+    # The Blade's glimmer, as it plays, scaled up.
+    gif, ticks = [], []
+    for entry in blade_animation()["animation"]["frames"]:
+        index, time = (entry["index"], entry["time"]) if isinstance(entry, dict) else (entry, GLIMMER_TICKS)
+        gif.append(sprite(blade_frames()[index]).resize((16 * S, 16 * S), Image.NEAREST)); ticks.append(time)
+    backed = [Image.alpha_composite(Image.new("RGBA", f.size, (32, 34, 58, 255)), f).convert("P", palette=Image.ADAPTIVE)
+              for f in gif]
+    backed[0].save(os.path.splitext(out)[0] + "_blade.gif", save_all=True, append_images=backed[1:],
+                   duration=[t * 50 for t in ticks], loop=0)
 
 if __name__ == "__main__":
     os.makedirs(sys.argv[1], exist_ok=True)
