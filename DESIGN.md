@@ -142,20 +142,63 @@ has Evoker, Guardian, Blaze, Shulker and Warden models, which cover several Eter
 
 Halcyon is the Meridian's own world, half unmade when they sealed Entropy away. It is a second overworld from the
 companion mod, with every climate the **Storms** mod (jdelano/storms) needs: snowy land for blizzards, deserts and
-badlands for sand storms, warm ocean for hurricanes, and plains and forests for supercells and tornadoes. It should
-be generated differently from home (amplified terrain, for example) so it doesn't look like a copy, with ruined
-Meridian towns.
+badlands for sand storms, warm ocean for hurricanes, and plains and forests for supercells and tornadoes.
+
+**How it looks** (after the purple world in the loading screen's corner):
+
+- **Ground and islands.** The ground is vanilla's overworld terrain, every climate in it. The pack's Tectonic and
+  Terralith rewrite the overworld in place, so Halcyon uses its own copy of vanilla's terrain files and looks
+  different from home.
+- **Floating islands** hang over the ground, 20 to 80 blocks across, their tops around y 170 to 225. Their undersides
+  hang down in ragged cones, trailing cave vines, hanging roots and glow lichen. Some island tops (one island chunk in
+  seven) hold the ruin of something the Meridian built: an arch, a colonnade, a ring of pillars or the stump of a
+  tower, in weathered stone brick with a glint of amethyst. A ring or a tower may keep a chest.
+- **Endless dusk,** like the Twilight Forest's: a dark blue sky going to violet, a violet haze, lavender clouds and a
+  pink glow in the west where the sun has just gone down. The stars are out and the moon is low in the east. No clock
+  moves any of it.
+- **Light and sleep.** The sky gives light 8 of 15. That is enough to see by and too bright for monsters to spawn in
+  the open, so they spawn in the shade of forests and islands, in caves and under roofs. It counts as dark, so beds
+  work, but sleeping only passes the storms.
+- **Solar panels make nothing in Halcyon,** since it is never day.
+- **Structures.** Halcyon keeps only a forgotten world's leftovers: mineshafts, buried treasure, shipwrecks, ocean and
+  trail ruins, and ruined portals. It has no villages, temples, monuments, or other mods' dungeons
+  (`mixin/world/ChunkGeneratorMixin` and the `eternalblade:in_halcyon` structure tag).
+
+**The capital and the towns:**
+
+- **The capital.** Halcyon's Waygate stands near the middle of the world, on the ground and never on an island. The
+  ruined **capital** is built around it: ten to thirteen houses and a signpost by the gate reading "Capital of
+  Halcyon". Signposts point the way to the nearest towns, with their distance in blocks.
+- **The towns.** Halcyon is cut into regions 512 blocks across, and three regions in four hold a ruined **town**. Each
+  sits on dry, level ground nobody has seen yet, with a plaza and well, a name signpost, and five to eight houses with
+  broken walls and roofs.
+- **Built to fit the climate.** The houses are built in the local wood and stone: spruce and stone brick in the cold,
+  sandstone with flat roofs in deserts, terracotta and red sandstone in badlands, mangrove and mud brick in swamps,
+  and so on. They are thick with moss, vines and cobwebs.
+- **Storm cellars.** Every town but the capital has a storm cellar: a hatch beside the well and a ladder down to a
+  room of Meridian brick. Its chest holds the Stormeye Anchor's Schematic and supplies.
 
 **Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
 tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
-calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the assumed IDs) in
+calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the Fold's assumed ID) in
 Storms' `dimensions` setting. Its `dimensionFrequencies` setting brings natural weather to Halcyon three times as often
 as Storms' defaults and never to the Fold, where Entropy calls up its own. Three is a first guess; tune it once Halcyon
 can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 6's
-reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
-behind that can't be found anywhere else, and players collect them to build Storms' **Weather Controller**:
+reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been).
+
+- **Finding the ruin.** Claiming chapter 7's first quest gives a map to the ruined gate. It stands in unexplored land
+  500 to 2,500 blocks from spawn: a platform with a broken ring of Waygate Frame and an empty socket beside it.
+- **Powering the gate.** A **Waygate Core** (Mekanism parts) goes in the socket. It holds 5,000,000 FE, so the reactor
+  fills it fast.
+- **Opening the ring.** Once the core is full, the gate repairs the ring and opens it. It burns 50,000 FE a tick while
+  open, and closes when the core runs dry.
+- **The other side.** Halcyon's gate is always open, and leads back to the home gate, open or not (or to world spawn,
+  if no home gate has been built, as when an operator goes there by command).
+
+Halcyon's storms leave things behind that can't be found anywhere else, and players collect them to build Storms'
+**Weather Controller**:
 
 - **Hailstones** from a supercell's hail core.
 - **Bottled Rain** from a storm's rain.
@@ -171,11 +214,36 @@ chunk for a charged enderman farm.
 **The core:** the Maelstrom, a storm that never ends over the ruins of the engine that became Entropy. Its vault
 needs the **Stormeye Anchor**: wherever its wearer stands is the eye of the storm.
 
+The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, with its ring of blocks):
+
+- **Where it is.** There is one Maelstrom, 1,500 to 2,400 blocks from the capital, on dry, level ground. The site is
+  chosen when the capital is founded, and its storms start then.
+- **The hull.** The engine hangs 58 blocks over a scorched crater 26 blocks across. Its hull is a broken cube, 11
+  blocks a side, of **Maelstrom Hull**: black plates with glowing purple cracks. Its corners and edges are knocked
+  out, and fragments drift around it.
+- **The heart.** The **Heart of the Engine** still turns at the hull's middle. Two tilted rings of tumbling hull
+  pieces circle it, turning opposite ways, with gaps where pieces have broken away. The rings are drawn by the client
+  (`client/MaelstromHeartRenderer`), glow through the storm and show from 320 blocks.
+- **The crater.** The crater floor is strewn with what fell: plates half buried, arcs of the ring standing on end,
+  copper columns with lightning rods, and pipes of copper grate.
+- **Ilse Marrow's vault.** Stairs at the crater's middle, between two Meridian pillars, lead down to it. Its
+  antechamber is a hall of tuff and weathered copper lit by copper bulbs, and the vault walls are copper.
+- **When it's built.** The wreck is too big to build piece by piece as land loads. When a player first comes within
+  700 blocks, its land is loaded in the background and the wreck is built in one go.
+- **Getting there.** The Stormeye Anchor's quest gives a map to it.
+
 The Maelstrom's hurricane and supercells are Storms' **pinned storms**, placed with `/storms ... pinned <radius>`: they
-stay over the ruins, never weaken and never end. Its supercells are given a lowest rating, so they put down strong
-tornadoes, up to EF5, one after another. Pinned storms put out no tornado watch and sleeping doesn't clear them, so players
-can still sleep near the Maelstrom, except while one of its tornadoes is on the ground within 900 blocks (Storms'
-tornado warning, which `alertsPreventSleep` keeps on).
+stay over the ruins, never weaken and never end:
+
+- **The hurricane.** A category 5 hurricane is held over the eye.
+- **The supercells.** Three supercells are held in its outer bands, 300 blocks out, and each may wander 200 blocks.
+  They have a lowest rating of EF3, so they put down tornadoes of EF3 to EF5, one after another.
+- **Setting them going.** The companion mod starts the storms with these commands when the Maelstrom's site is chosen,
+  if Storms is loaded. `/eternalblade maelstrom storms` sets them going again.
+
+Pinned storms put out no tornado watch and sleeping doesn't clear them, so players can still sleep near the
+Maelstrom, except while one of its tornadoes is on the ground within 900 blocks (Storms' tornado warning, which
+`alertsPreventSleep` keeps on).
 
 ### The Breach
 
@@ -601,10 +669,11 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
   off Mystical Agriculture's Flight augment (see MODS.md). Jetpacks (Iron Jetpacks,
   Mekanism's, Stellaris's jet module) stay: they run on fuel or power and aren't creative flight. Other perk gear, like Mystical Agriculture's fire resistance augment, stays too: it makes a
   chapter easier but can't open its vault.
-- **Explorer's Compass** can't find the companion mod's structures (the Waygate, Halcyon's ruined towns):
-  `config/explorerscompass-common.toml` sets `structureBlacklist = ["eternalblade:*"]`, which assumes the companion
-  mod's ID is `eternalblade`. It still finds everything else, including the structures the Meridian vaults are built
-  under (they aren't structures of their own), which is how the quests expect players to find them.
+- **Explorer's Compass** can't find the companion mod's places (the Waygate, Halcyon's ruined towns, the Maelstrom):
+  they aren't structures, but built by the mod's own code once their land loads, and chapter 7's quests give maps to
+  them. `config/explorerscompass-common.toml` also sets `structureBlacklist = ["eternalblade:*"]`, in case the mod
+  ever adds a structure of its own. The compass still finds everything else, including the structures the Meridian
+  vaults are built under (they aren't structures of their own), which is how the quests expect players to find them.
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
@@ -706,9 +775,9 @@ from the same list of mods.
   sometimes needed travelling thousands of blocks, and their few suspicious blocks hide under the floor.
 - **Loot:** journal 1 also in trail ruins, desert temples and desert wells, and five Schematics in their chapters'
   structures; the Leadheart Filter's is in Oren Vask's bunker (see the vaults, below), and the Dynamo Heart's in
-  Stellaris's lunar outposts until the Meridian lander is built. A buried
-  treasure map (`loot_table/maps/`), which the Exchange sells through `/loot`. The Stormeye Anchor's Schematic comes
-  with Halcyon, and the Lumen Lens's with the survey camp; until the camp is built, the Deep Dark quest gives it.
+  Stellaris's lunar outposts until the Meridian lander is built. A buried treasure map (`loot_table/maps/`), which the
+  Exchange sells through `/loot`. The Stormeye Anchor's Schematic is in Halcyon's storm cellars, and the Lumen Lens's
+  comes with the survey camp; until the camp is built, the Deep Dark quest gives it.
 - **The Space Modules** for the MekaSuit, in two tiers (see [Breathing on the Moon](#breathing-on-the-moon)), loaded
   only when Mekanism is.
 - **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
@@ -729,13 +798,13 @@ from the same list of mods.
 - **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
 - **The mining dimension and its teleporter** (`world/MiningDimension`, `block/MiningTeleporterBlock`; the world itself
   is data from `tools/gen/gen_data.py`).
-- **The Meridian vaults** (`vault/`), for every chapter but 7 and 8. Every host structure gets one: each ocean
-  monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress, dragon roost, Dungeon
-  Crawl dungeon and ancient city. A host is noticed when the chunk holding its start loads (in old worlds too), and its
-  vault is built once the chunks around it are loaded, like the dig site. Each is the same unbreakable room of Meridian
-  stone (the chapter's door in front; a chest with the next journal, Marks and some of the place's riches at the back,
-  which Lootr gives each player their own copy of; a plaque with the engineer's name), lined and approached to suit
-  where it's hidden:
+- **The Meridian vaults** (`vault/`), for every chapter but 8. Every host structure gets one (chapter 7's, in Halcyon,
+  has no host): each ocean monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress,
+  dragon roost, Dungeon Crawl dungeon and ancient city. A host is noticed when the chunk holding its start loads (in
+  old worlds too), and its vault is built once the chunks around it are loaded, like the dig site. Each is the same
+  unbreakable room of Meridian stone (the chapter's door in front; a chest with the next journal, Marks and some of
+  the place's riches at the back, which Lootr gives each player their own copy of; a plaque with the engineer's name),
+  lined and approached to suit where it's hidden:
   - **Corin Hale (monument):** a flooded shaft in the core room's floor, beside the gold, to a flooded prismarine
     antechamber with two guardians in it. The vault is flooded too.
   - **Petra Quill (Infected Depths):** four lantern-topped dreadrock pillars around a stairway in the cave floor, in a
@@ -760,17 +829,35 @@ from the same list of mods.
   - **Dov Arkell (ancient city):** deepslate stairs from the city's floor, near the middle, down to a reading room of
     shelves the sculk has got into, with two shriekers that can still call the Warden, two sensors and candles. The
     vault is walled in books.
+  - **Ilse Marrow (the Maelstrom, in Halcyon):** there is one, under the wreck at the Maelstrom's eye (see
+    [Halcyon](#halcyon)). Stairs between two Meridian pillars in the crater's floor go down to a hall of tuff and
+    weathered copper, with copper columns and copper bulbs. The vault is walled in copper.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
   lava cistern under their feet).
 
-**Stopgaps until the last two vaults exist:** chapter 7's vault quest asks players to reach the Maelstrom, and
-chapter 8's the Fold Coordinates, and each gives the next journal as its reward. The other vault quests are done when
-players hold the journal (or the Forge's plans) from the vault's chest.
+- **Halcyon** (`halcyon/`; the world itself is data from `tools/gen/halcyon.py`): the dimension with its ground,
+  floating islands and their ruins, and endless dusk. Also:
+  - the Waygate (the ruin at home, its Core, and Halcyon's open gate);
+  - the ruined capital and towns with their storm cellars;
+  - the Maelstrom's wreck, its storms and Ilse's vault.
 
-**Later phases:** the Meridian lander and survey camp, the
-Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
+  Chapter 7's quests give a map to each in turn. Operators can look at and test them with these commands:
+  - `/eternalblade waygate here|travel|info`: build the ruined gate where they stand, cross as if through the gate,
+    or show where both gates are.
+  - `/eternalblade town here|list|map`: build a town where they stand, list the towns, or get a map to the nearest
+    one.
+  - `/eternalblade maelstrom here|map|storms|info`: move the Maelstrom to where they stand and build it, get a map to
+    it, start its storms again, or show where it is. `here` and `storms` pin a new set of storms; the old set stays
+    until `/storms unpin` or `/storms clear`.
+
+**Stopgap until the last vault exists:** chapter 8's vault quest asks players to reach the Fold Coordinates, and gives
+the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
+from the vault's chest.
+
+**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
+Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.
 

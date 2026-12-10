@@ -1402,7 +1402,9 @@ c.q("waygate", *P["waygate"], "The Waygate", [
     "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
     [item(EB + "waygate_core")], deps=["journal", C6 + "entangloporter"], rewards=[levels(5)])
 c.q("halcyon", *P["halcyon"], "Halcyon", [
-    "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
+    "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns and islands of rock floating overhead, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
+    "",
+    "The sun never rises here. It's always dusk, light enough to see by and dark enough to sleep, so solar panels make nothing; bring your power with you or make it here.",
     "",
     "Home stays calm. Only here do the storms leave things behind."],
     [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25)
