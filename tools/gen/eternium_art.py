@@ -12,25 +12,25 @@ preview and a GIF of the Blade's glimmer.
 import json, os, sys
 from PIL import Image
 
-# The concept sheet's colours, taken a few shades darker so the armor looks regal: dark steel, royal blue, bronze,
-# deep violet.
+# The concept sheet's colours, taken well down so the armor looks regal: blackened steel, deep royal blue, bronze,
+# deep violet that glows.
 PALETTE = {
-    "k": (16, 14, 24),     # outline
-    "D": (32, 32, 46),     # charcoal
-    "d": (46, 47, 66),     # dark slate
-    "s": (70, 73, 94),     # slate
-    "g": (126, 129, 148),  # steel
-    "G": (163, 166, 182),  # silver
-    "W": (203, 207, 220),  # highlight
-    "b": (30, 48, 92),     # royal blue, shaded
-    "B": (44, 72, 130),    # royal blue
-    "L": (70, 106, 166),   # royal blue, lit
-    "c": (110, 62, 34),    # bronze, shaded
-    "C": (170, 104, 50),   # bronze
-    "O": (214, 152, 84),   # bronze, lit
-    "v": (70, 20, 128),    # violet, deep
-    "V": (122, 42, 204),   # violet
-    "P": (184, 124, 246),  # violet glow
+    "k": (10, 9, 14),      # outline, and the black of the visor
+    "D": (20, 20, 28),     # charcoal
+    "d": (30, 31, 42),     # dark slate
+    "s": (45, 47, 61),     # slate
+    "g": (72, 75, 92),     # dark steel
+    "G": (102, 106, 124),  # steel
+    "W": (146, 150, 168),  # highlight
+    "b": (14, 20, 46),     # royal blue, shaded
+    "B": (22, 34, 74),     # royal blue
+    "L": (38, 56, 104),    # royal blue, lit
+    "c": (72, 46, 20),     # bronze, shaded
+    "C": (126, 88, 36),    # bronze
+    "O": (176, 132, 62),   # bronze, lit
+    "v": (48, 12, 90),     # violet, deep
+    "V": (100, 30, 176),   # violet
+    "P": (166, 100, 236),  # violet glow
 }
 
 def paint(img, x0, y0, rows, mirror=False):
@@ -47,7 +47,7 @@ def sprite(rows):
 # --- Inventory sprites
 
 CROWN = [  # the great helm, crowned: nine bronze points, one for each Relic, the front five tipped with violet; a crest
-    ".......kk.......",  # down the middle to one glowing slit; cheek plates either side of a dark mouth
+    ".......kk.......",  # down the middle to the black T of its visor, the eyes glowing in the slit
     ".....k.PV.k.....",
     "..kk.P.Vv.P.kk..",
     ".kVPkOkOCkOkPVk.",
@@ -57,70 +57,70 @@ CROWN = [  # the great helm, crowned: nine bronze points, one for each Relic, th
     ".kdgGGsWGsGGgdk.",
     ".kCgGGsWGsGGgCk.",
     ".kdgGGgWGgGGgdk.",
-    ".kkVPVvvvvVPVkk.",
-    ".kCgWGgDDgGWgCk.",
-    ".kdgGGgDDgGGgdk.",
-    ".kCsgGgDDgGgsCk.",
-    "..kdssgDDgssdk..",
+    ".kkPVVkkkkVVPkk.",
+    ".kCgWGgkkgGWgCk.",
+    ".kdgGGgkkgGGgdk.",
+    ".kCsgGgkkgGgsCk.",
+    "..kdssgkkgssdk..",
     "...kkkkkkkkkk...",
 ]
 CHESTPLATE = [
     "................",
-    ".kkkk......kkkk.",
-    "kLLBBkkkkkkBBLLk",
-    "kLBBbkGWWGkbBBLk",
-    "kBBbCdgGGgdCbBBk",
-    "kCCCkDgGGgDkCCCk",
-    ".kkkDGgCCgGDkkk.",
-    "...kDGCVPCGDk...",
+    "................",
+    ".kkkkk....kkkkk.",
+    ".kLLBk....kBLLk.",
+    ".kBBbOk..kObBBk.",
+    ".kbbCsOkkOsCbbk.",
+    ".kCCcgGOOGgcCCk.",
+    ".kkDsgCVPCgsDkk.",
     "...kDgCvVCgDk...",
-    "...kDdgCCgdDk...",
-    "...kDdgGGgdDk...",
-    "...kDsdggdsDk...",
+    "...kDsgCCgsDk...",
+    "...kDdsGGsdDk...",
+    "...kDdgggsdDk...",
     "...kcCCOOCCck...",
-    "...kDdcCCcdDk...",
-    "...kkkkkkkkkk...",
+    "....kDdccdDk....",
+    ".....kkkkkk.....",
     "................",
 ]
 LEGGINGS = [
     "................",
-    "..kkkkkkkkkkkk..",
-    "..kcCCCOOCCCck..",
-    "..kDdgGBBGgdDk..",
-    "..kVBBDkkDBBVk..",
-    "..kVLBdkkdBLVk..",
-    "..kVLBdkkdBLVk..",
-    "..kvbbdkkdbbvk..",
-    "..kgGGgkkgGGgk..",
-    "..kGWGgkkgGWGk..",
-    "..kDddDkkDddDk..",
-    "..kDsdDkkDdsDk..",
-    "..kDdsDkkDsdDk..",
-    "..kDDDDkkDDDDk..",
-    "..kkkkkkkkkkkk..",
     "................",
-]
-BOOTS = [  # a pair, side by side, toes out
-    "................",
-    "................",
-    "................",
-    "..kkkkkkkkkkkk..",
-    "..kGWGgkkgGWGk..",
-    "..kBLBbkkbBLBk..",
-    "..kBLBbkkbBLBk..",
-    "..kbBbbkkbbBbk..",
-    "..kCOCckkcCOCk..",
-    ".kkDddDkkDddDkk.",
-    ".kGgdDDkkDDdgGk.",
-    ".kWGgsDkkDsgGWk.",
-    ".kkkkkkkkkkkkkk.",
-    "................",
+    "....kkkkkkkk....",
+    "...kcCCOOCCck...",
+    "...kDdgGGgdDk...",
+    "...kVLBddBLVk...",
+    "...kVBbkkbBVk...",
+    "...kVBk..kBVk...",
+    "...kvbk..kbvk...",
+    "...kgGk..kGgk...",
+    "...kGWk..kWGk...",
+    "...kdsk..ksdk...",
+    "...kDdk..kdDk...",
+    "...kkkk..kkkk...",
     "................",
     "................",
 ]
-# The Blade, grip at the bottom left as Minecraft holds it, as long as the sprite allows: a clean point, edges lit
-# silver and royal blue, a violet fuller glowing up its middle; a bronze crossguard curling toward the blade with a gem
-# at its heart; a short dark grip; a bronze pommel around another gem.
+BOOTS = [  # a pair, toes out
+    "................",
+    "................",
+    "................",
+    "....kkk..kkk....",
+    "...kGWk..kWGk...",
+    "...kLBk..kBLk...",
+    "...kBbk..kbBk...",
+    "...kBbk..kbBk...",
+    "...kOCk..kCOk...",
+    "..kDdsk..ksdDk..",
+    ".kGgddk..kddgGk.",
+    ".kWGgkk..kkgGWk.",
+    ".kkkk......kkkk.",
+    "................",
+    "................",
+    "................",
+]
+# The Blade, grip at the bottom left as Minecraft holds it: a long blade with a clean point, edges lit silver and royal
+# blue, a violet fuller glowing up its middle; a straight bronze crossguard with a gem where it crosses the blade; a
+# grip three wraps long; a bronze pommel around another gem.
 BLADE = [
     "................",
     ".............kkk",
@@ -128,23 +128,23 @@ BLADE = [
     "...........kWGLk",
     "..........kWGBk.",
     ".........kWVBk..",
-    "........kWvBk...",
-    ".kk....kWvBk....",
-    "kOCk..kWvBk.....",
-    ".kcCkkWvBk......",
-    "..kcOWvBk.......",
-    "...kCVPk........",
-    "...kDkOCk.......",
-    "..kskkkcCkk.....",
-    ".kOVk...kcCk....",
-    ".kck.....kk.....",
+    "..kk....kWvBk...",
+    "..kCk..kWvBk....",
+    "..kcOkkWvBk.....",
+    "...kCOWvBk......",
+    "....kCPBk.......",
+    "....kgVOk.......",
+    "...kskkCOk......",
+    ".kkgk..kcCk.....",
+    "kOVk....kkk.....",
+    "kCck............",
 ]
 
 # Every now and then the Blade glimmers: a pulse of violet runs up the fuller from the guard to the point, which
 # flares, and sparks fly off the edges as it passes. Two glimmers, the sparks on different sides, at uneven gaps.
 GLIMMER_SPARKS = [
-    [(3, 2, -1), (4, 3, 1), (6, 5, -1), (7, 6, 1), (9, 8, -1)],
-    [(3, 3, 1), (5, 4, -1), (6, 6, 1), (8, 7, -1), (9, 8, 1)],
+    [(3, 2, -1), (4, 3, 1), (6, 5, -1), (7, 6, 1), (8, 7, -1)],
+    [(3, 2, 1), (5, 4, -1), (6, 5, 1), (7, 6, -1), (8, 7, 1)],
 ]
 GLIMMER_FRAMES, GLIMMER_TICKS, RESTS = 12, 2, (160, 90)
 
@@ -153,19 +153,19 @@ def glimmer(sparks, f):
     g = [list(r) for r in BLADE]
     def put(x, y, c, empty_only=False):
         if 0 <= x < 16 and 0 <= y < 16 and (not empty_only or g[y][x] == "."): g[y][x] = c
-    head = f - 1  # the pulse, at the i-th fuller cell (6 + i, 10 - i) from the guard
-    if head <= 8:
-        x, y = 6 + head, 10 - head
+    head = f - 1  # the pulse, at the i-th fuller cell (7 + i, 9 - i) from the guard
+    if head <= 7:
+        x, y = 7 + head, 9 - head
         put(x, y, "P"); put(x - 1, y, "W"); put(x + 1, y, "L")
         if head > 0: put(x - 1, y + 1, "V")
-    if f == 10:  # the point flares
+    if f in (9, 10):  # the point flares
         put(14, 2, "P"); put(13, 2, "P"); put(14, 3, "W"); put(14, 1, "V"); put(15, 2, "V")
     if f == 11:
         put(14, 2, "V"); put(13, 2, "P")
     for born, i, side in sparks:  # a spark leaves the edge at the pulse and fades as it flies off
         age = f - born
         if 0 <= age < 3:
-            x, y = 6 + i, 10 - i
+            x, y = 7 + i, 9 - i
             sx, sy = (x - 2 - age, y - 1 - age) if side < 0 else (x + 1 + age, y + 2 + age)
             put(sx, sy, "PVv"[age], empty_only=True)
     return ["".join(r) for r in g]
@@ -197,7 +197,7 @@ def worn():
     img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
     paint(img, *HEAD["top"], ["sgGWWGgs", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "gGGWWGGg", "sgGWWGgs", "sgGWWGgs"])
     paint(img, *HEAD["bottom"], ["DDDDDDDD"] * 8)
-    paint(img, *HEAD["front"], ["cOCCCCOc", "sgGssGgs", "gGWssWGg", "kVPvvPVk", "sGWDDWGs", "sgGDDGgs", "sggDDggs", "dssDDssd"])
+    paint(img, *HEAD["front"], ["cOCCCCOc", "sgGssGgs", "gGWssWGg", "kPVkkVPk", "sGWkkWGs", "sgGkkGgs", "sggkkggs", "dsskkssd"])
     side = ["cCCCCCCc", "dsgggCGg", "dsggGOgG", "cCCCCOkk", "dssggCgs", "dssggOgs", "dsgggCss", "DddssCdd"]
     paint(img, *HEAD["right"], side)                 # the front is at its right edge
     paint(img, *HEAD["left"], side, mirror=True)     # and at this one's left

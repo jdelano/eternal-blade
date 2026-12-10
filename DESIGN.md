@@ -523,11 +523,11 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   challenge: fusion, fission turbines, Powah reactors, or all of them.
 
 **Its look** is drawn by hand, pixel by pixel, in `tools/gen/eternium_art.py` (called by `gen_textures.py`), after
-John's concept sheet and his sample of the helm, in a dark, regal palette: dark steel plate, royal-blue pauldrons and
-thigh plates, bronze trim and belt, a bronze-framed violet gem on the chest and violet seams down the legs. The Crown is
-a great helm with a crest running over its top and down its face to one glowing violet slit, cheek plates either side of
-a dark mouth, bronze straps with rivets down its sides, and nine bronze points tipped with violet standing on a bronze
-circlet, one for each Relic fused into it. The worn textures are the `eternalblade:eternium` equipment asset; the
+John's concept sheet and his sample of the helm, in a dark, regal palette: blackened steel plate, deep royal-blue
+pauldrons and thigh plates, bronze trim and belt, a bronze-framed violet gem on the chest and violet seams down the legs. The Crown is
+a great helm with a crest running over its top and down its face to the black T of its visor (the eyes glow violet in
+the slit, a dark mouth runs down between the cheek plates), bronze straps with rivets down its sides, and nine bronze points tipped with violet standing on a bronze
+circlet, one for each Relic fused into it. The other pieces' icons keep the shapes of vanilla armor's. The worn textures are the `eternalblade:eternium` equipment asset; the
 Crown's crest and points are real geometry, a model of its own (`client/CrownModel.java`) wrapped around whatever helmet
 model the wearer has. Until the armor is built, its four pieces can be worn to show the art, but do nothing.
 
@@ -542,10 +542,10 @@ model the wearer has. Until the armor is built, its four pieces can be worn to s
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
-- **Its look** is drawn by hand in `eternium_art.py` too: a blade as long as the sprite allows, silver and royal blue
-  with a violet fuller, a bronze crossguard curling toward it and a bronze pommel, each set with a violet gem; held
-  like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and sparks fly off
-  the edges (an animated texture, two glimmers at uneven gaps).
+- **Its look** is drawn by hand in `eternium_art.py` too: a long blade, steel and royal blue with a violet fuller, a
+  straight bronze crossguard, a grip three wraps long and a bronze pommel, the guard and pommel each set with a violet
+  gem; held like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and
+  sparks fly off the edges (an animated texture, two glimmers at uneven gaps).
 
 ### Eternium power
 
