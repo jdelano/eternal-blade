@@ -1,10 +1,8 @@
 {
-	"quest.01EE08FCFB54D38E.quest_desc": ["Crush seeds, saplings, crops, kelp: almost anything that grows."],
+	"quest.01EE08FCFB54D38E.quest_desc": ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
 	"quest.01EE08FCFB54D38E.title": "Bio Fuel",
 	"quest.0AD79795E2F8AAA4.quest_desc": ["Lead ore lies underground, from the deepslate up to about sea level. Smelt or enrich it: the hazmat suit, the reactor and the Filter all take lead."],
 	"quest.0AD79795E2F8AAA4.title": "Lead",
-	"quest.0D5F738EE0F91272.quest_desc": ["Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, a lava bucket on either side.", "", "It grinds ingots into dust, obsidian into obsidian dust, and almost any plant into Bio Fuel."],
-	"quest.0D5F738EE0F91272.title": "Crusher",
 	"quest.16B62C7125A47866.quest_desc": ["Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon it by hand, and wall it in first: the Wither breaks almost anything it touches. Mystical Agriculture's witherproof blocks hold it (they take wither skeleton essence, from that mod's crops), and so does an MFFS force field with a Reinforcement Module."],
 	"quest.16B62C7125A47866.title": "A Cage for the Wither",
 	"quest.19D5732686F21008.quest_desc": ["The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.", "", "Radiation, poison and wither can't hurt you.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],

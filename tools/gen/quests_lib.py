@@ -28,9 +28,11 @@ def stack(item, count=1, components=None):
     return s
 
 # Tasks: each returns (dict without id, title or None)
-def item(i, count=1, consume=False, title=None, components=None):
+def item(i, count=1, consume=False, title=None, components=None, match=None):
+    """match="fuzzy" makes the task check the given components (any others the stack has are ignored)."""
     t = {"type": "item", "item": stack(i, 1, components)}
     if count > 1: t["count"] = count
+    if match: t["match_components"] = match
     t["consume_items"] = consume  # explicit: the book's default (data.json5) is not to consume
     return (t, title)
 def tag(t, count=1, title=None):
