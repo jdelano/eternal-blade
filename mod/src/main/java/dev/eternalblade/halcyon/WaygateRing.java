@@ -4,6 +4,8 @@ import dev.eternalblade.block.WaygatePortalBlock;
 import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.vault.Canvas;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -72,6 +74,44 @@ public final class WaygateRing {
     /** The way through the ring. */
     public Direction back() {
         return c.back;
+    }
+
+    /** The middle of the ring. */
+    public BlockPos center() {
+        return c.pos(0, CENTER_Y, PLANE_Z);
+    }
+
+    /** The ring's empty places, lowest first. */
+    public List<BlockPos> gaps() {
+        List<BlockPos> gaps = new ArrayList<>();
+        for (int y = 0; y <= 2 * RADIUS; y++) {
+            for (int x = -RADIUS; x <= RADIUS; x++) {
+                if (ring(x, y) && !c.get(x, y, PLANE_Z).is(ModBlocks.WAYGATE_FRAME.get())) gaps.add(c.pos(x, y, PLANE_Z));
+            }
+        }
+        return gaps;
+    }
+
+    /** The pieces of the ring lying on the platform. */
+    public List<BlockPos> fallen() {
+        List<BlockPos> fallen = new ArrayList<>();
+        for (int x = -PLATFORM - 1; x <= PLATFORM + 1; x++) {
+            for (int z = -PLATFORM - 1; z <= PLATFORM + 1; z++) {
+                for (int y = 1; y <= 2; y++) {
+                    if (c.get(x, y, z).is(ModBlocks.WAYGATE_FRAME.get()) && !(z == PLANE_Z && ring(x, y))) fallen.add(c.pos(x, y, z));
+                }
+            }
+        }
+        return fallen;
+    }
+
+    /** A clear spot on the platform, off the ring's line, for a lost piece to rise out of. */
+    public BlockPos rubbleSpot(RandomSource random) {
+        for (int tries = 0; tries < 30; tries++) {
+            int x = random.nextInt(2 * PLATFORM - 1) - PLATFORM + 1, z = random.nextInt(2 * PLATFORM - 1) - PLATFORM + 1;
+            if (Math.abs(z - PLANE_Z) > 1 && x * x + z * z < (PLATFORM - 1) * (PLATFORM - 1) && c.get(x, 1, z).isAir()) return c.pos(x, 1, z);
+        }
+        return c.pos(0, 1, -3);
     }
 
     /** Puts the ring back together and clears its fallen pieces off the platform. */

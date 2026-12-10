@@ -168,7 +168,9 @@ badlands for sand storms, warm ocean for hurricanes, and plains and forests for 
 
 - **The capital.** Halcyon's Waygate stands near the middle of the world, on the ground and never on an island. The
   ruined **capital** is built around it: ten to thirteen houses and a signpost by the gate reading "Capital of
-  Halcyon". Signposts point the way to the nearest towns, with their distance in blocks.
+  Halcyon". At the platform's edge a signpost for each of the nearest towns gives its name, its distance and a row of
+  arrows (`>>>` or `<<<`). Each sign stands edge-on to its town, so the arrows point the way from either side.
+  `/eternalblade town signs` turns and rewrites the signposts of a capital built before the arrows.
 - **The towns.** Halcyon is cut into regions 512 blocks across, and three regions in four hold a ruined **town**. Each
   sits on dry, level ground nobody has seen yet, with a plaza and well, a name signpost, and five to eight houses with
   broken walls and roofs.
@@ -181,9 +183,9 @@ badlands for sand storms, warm ocean for hurricanes, and plains and forests for 
 **Storms run only here** (and in the Fold, for Entropy), much more often than Storms' defaults: supercells and
 tornadoes, rain storms, blizzards, sand storms, hurricanes with storm surge, and earthquakes with tsunamis. Home stays
 calm: `config/storms-server.toml` lists only `eternalblade:halcyon` and `eternalblade:fold` (the Fold's assumed ID) in
-Storms' `dimensions` setting. Its `dimensionFrequencies` setting brings natural weather to Halcyon three times as often
-as Storms' defaults and never to the Fold, where Entropy calls up its own. Three is a first guess; tune it once Halcyon
-can be played.
+Storms' `dimensions` setting. Its `dimensionFrequencies` setting brings natural weather to Halcyon three times as
+often as Storms' defaults and never to the Fold, where Entropy calls up its own. Three is a first guess; tune it once
+Halcyon can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 6's
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been).
@@ -193,7 +195,12 @@ reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been)
   pedestal with violet sparks rising from it.
 - **Powering the gate.** A **Waygate Core** (Mekanism parts), a violet crystal in a cradle, goes on the socket. It
   holds 5,000,000 FE, so the reactor fills it fast.
-- **Opening the ring.** Once the core is full, the gate repairs the ring and opens it. It burns 50,000 FE a tick while
+- **Rebuilding the ring.** As soon as the core is set on the socket, the ring pulls itself back together
+  (`halcyon/WaygateAssembly`). The fallen pieces shake and rattle where they lie, and lost ones rise out of the
+  platform. Then one by one, lowest place first, they lift, tumble through the air and settle into the ring with a
+  chime. It takes about six seconds. The moving pieces are block displays that are never saved: if the game stops
+  partway, the ring is finished at once.
+- **Opening the ring.** Once the ring is whole and the core is full, the ring opens. It burns 50,000 FE a tick while
   open, and closes when the core runs dry.
 - **The other side.** Halcyon's gate is always open, and leads back to the home gate, open or not (or to world spawn,
   if no home gate has been built, as when an operator goes there by command).
@@ -847,8 +854,8 @@ from the same list of mods.
   Chapter 7's quests give a map to each in turn. Operators can look at and test them with these commands:
   - `/eternalblade waygate here|travel|info`: build the ruined gate where they stand, cross as if through the gate,
     or show where both gates are.
-  - `/eternalblade town here|list|map`: build a town where they stand, list the towns, or get a map to the nearest
-    one.
+  - `/eternalblade town here|list|map|signs`: build a town where they stand, list the towns, get a map to the nearest
+    one, or point the capital's signposts with arrows.
   - `/eternalblade maelstrom here|map|storms|info`: move the Maelstrom to where they stand and build it, get a map to
     it, start its storms again, or show where it is. `here` and `storms` pin a new set of storms; the old set stays
     until `/storms unpin` or `/storms clear`.

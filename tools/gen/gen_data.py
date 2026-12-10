@@ -180,7 +180,7 @@ lang.update({
     f"message.{NS}.waygate_charging": "Waygate Core: %1$s / %2$s FE. The ring opens when it's full, then draws %3$s FE a tick.",
     f"message.{NS}.waygate_open": "Waygate Core: open, %1$s / %2$s FE, drawing %3$s FE a tick.",
     f"message.{NS}.waygate_no_socket": "A Waygate Core works only on a Waygate's socket: the pedestal beside its ring, with violet sparks rising from it.",
-    f"message.{NS}.waygate_repaired": "The ring pulls itself back together. Fill the core with %s FE to open it.",
+    f"message.{NS}.waygate_repaired": "The ring shakes, and starts pulling itself back together. Fill the core with %s FE to open it.",
     f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
     f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })

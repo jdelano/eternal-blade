@@ -131,11 +131,21 @@ public final class Towns extends SavedData {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) data.examine(level, regionX + dx, regionZ + dz);
         }
-        List<Town> nearest = data.towns.stream().filter(town -> !town.capital())
-                .sorted(Comparator.comparingDouble(town -> town.distanceSqr(center))).limit(4).toList();
-        new TownBuilder(level, center, random).buildCapital(capital.name(), ring, nearest);
+        new TownBuilder(level, center, random).buildCapital(capital.name(), ring, data.signposted(center));
         data.setDirty();
         EternalBlade.LOGGER.info("Built Halcyon's capital, {}, round the Waygate ({} ms)", capital.name(), (System.nanoTime() - start) / 1_000_000);
+    }
+
+    /**
+     * The towns the capital's signposts point to: the nearest four in the regions round it, which are the ones chosen
+     * as it was founded.
+     */
+    private List<Town> signposted(BlockPos center) {
+        int regionX = Math.floorDiv(center.getX(), REGION), regionZ = Math.floorDiv(center.getZ(), REGION);
+        return towns.stream().filter(town -> !town.capital())
+                .filter(town -> Math.abs(Math.floorDiv(town.center().getX(), REGION) - regionX) <= 1
+                        && Math.abs(Math.floorDiv(town.center().getZ(), REGION) - regionZ) <= 1)
+                .sorted(Comparator.comparingDouble(town -> town.distanceSqr(center))).limit(4).toList();
     }
 
     // --- Choosing and building
@@ -249,7 +259,26 @@ public final class Towns extends SavedData {
                                 .then(Commands.argument("targets", EntityArgument.players())
                                         .executes(context -> map(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("here").executes(context -> here(context.getSource().getPlayerOrException())))
-                        .then(Commands.literal("list").executes(context -> list(context.getSource())))));
+                        .then(Commands.literal("list").executes(context -> list(context.getSource())))
+                        .then(Commands.literal("signs").executes(context -> signs(context.getSource())))));
+    }
+
+    /** Turns and rewrites the capital's signposts so their arrows point the way: for capitals built before they did. */
+    private static int signs(CommandSourceStack source) {
+        MinecraftServer server = source.getServer();
+        ServerLevel level = server.getLevel(Halcyon.HALCYON);
+        Towns data = get(server);
+        Town capital = data.capital();
+        if (level == null || capital == null) {
+            source.sendFailure(Component.literal("Halcyon's capital hasn't been built yet"));
+            return 0;
+        }
+        WaygateRing ring = Waygates.halcyonGate(server);
+        if (ring == null) return 0;
+        List<Town> towns = data.signposted(capital.center());
+        new TownBuilder(level, capital.center(), level.getRandom()).pointTo(ring, towns);
+        source.sendSuccess(() -> Component.literal("Pointed " + capital.name() + "'s signposts at " + towns.size() + " towns"), false);
+        return towns.size();
     }
 
     /**

@@ -1,8 +1,8 @@
 package dev.eternalblade.block.entity;
 
-import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.halcyon.Halcyon;
+import dev.eternalblade.halcyon.WaygateAssembly;
 import dev.eternalblade.halcyon.WaygateRing;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModBlocks;
@@ -24,8 +24,9 @@ import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A Waygate Core's charge, and whether its ring is open. It takes power on any side, as fast as it comes. Once full it
- * opens the ring; the open ring draws {@link #UPKEEP} FE a tick, and closes when the charge runs out.
+ * A Waygate Core's charge, and whether its ring is open. Set on a socket, it first has the broken ring pull itself back
+ * together ({@link WaygateAssembly}). It takes power on any side, as fast as it comes. Once full it opens the ring; the
+ * open ring draws {@link #UPKEEP} FE a tick, and closes when the charge runs out.
  *
  * <p>Halcyon's own Waygate is always open, from the Meridian's side, so a core there does nothing.
  */
@@ -39,7 +40,6 @@ public class WaygateCoreBlockEntity extends BlockEntity {
             setChanged();
         }
     };
-    private boolean repaired;
     private boolean open;
 
     public WaygateCoreBlockEntity(BlockPos pos, BlockState state) {
@@ -57,7 +57,12 @@ public class WaygateCoreBlockEntity extends BlockEntity {
             if (core.open) core.setOpen(server, null, false);
             return;
         }
-        if (!core.repaired) core.repair(server, ring);
+        // A ring with pieces missing pulls itself together first (checked once a second), and opens only once whole.
+        if (WaygateAssembly.busy(server, ring)) return;
+        if (level.getGameTime() % 20 == 0 && !ring.gaps().isEmpty()) {
+            WaygateAssembly.start(server, ring);
+            return;
+        }
         int stored = core.energy.getAmountAsInt();
         if (core.open) {
             if (stored >= UPKEEP) {
@@ -73,21 +78,13 @@ public class WaygateCoreBlockEntity extends BlockEntity {
         }
     }
 
-    /** Pulls the ring back together, the first time the core finds itself on a socket. */
-    private void repair(ServerLevel level, WaygateRing ring) {
-        ring.repair();
-        repaired = true;
-        setChanged();
-        level.playSound(null, worldPosition, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.5f, 0.6f);
-        EternalBlade.LOGGER.info("A Waygate Core at {} repaired the Waygate at {}", worldPosition.toShortString(), ring.origin().toShortString());
-    }
-
-    /** Just set down by player (if a player set it down): repairs the ring now, and says whether it's on a socket. */
+    /** Just set down by player (if a player set it down): the ring starts pulling itself together, and they're told. */
     public void placed(ServerLevel level, @Nullable ServerPlayer player) {
         WaygateRing ring = Halcyon.is(level) ? null : ring(level, worldPosition);
-        if (ring != null && !repaired) repair(level, ring);
+        boolean broken = ring != null && !ring.gaps().isEmpty();
+        if (broken) WaygateAssembly.start(level, ring);
         if (player != null) {
-            player.sendOverlayMessage(ring != null ? Component.translatable("message.eternalblade.waygate_repaired",
+            player.sendOverlayMessage(broken ? Component.translatable("message.eternalblade.waygate_repaired",
                     NumberFormat.getIntegerInstance(Locale.ROOT).format(CAPACITY)) : status());
         }
     }
@@ -131,7 +128,6 @@ public class WaygateCoreBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         energy.serialize(output);
-        output.putBoolean("repaired", repaired);
         output.putBoolean("open", open);
     }
 
@@ -139,7 +135,6 @@ public class WaygateCoreBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         energy.deserialize(input);
-        repaired = input.getBooleanOr("repaired", false);
         open = input.getBooleanOr("open", false);
     }
 }

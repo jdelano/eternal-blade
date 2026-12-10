@@ -4,6 +4,8 @@
   "package": "dev.eternalblade.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "display.BlockDisplayInvoker",
+    "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",
     "world.ChunkGeneratorMixin",
     "world.LevelMixin"

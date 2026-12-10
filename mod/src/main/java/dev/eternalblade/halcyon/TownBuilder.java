@@ -5,6 +5,7 @@ import dev.eternalblade.vault.Canvas;
 import dev.eternalblade.vault.Rooms;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -87,19 +88,59 @@ final class TownBuilder {
         BlockPos front = ring.arrival().relative(ring.facing(), 3).below();
         signpost(front, angleTo(center, front), Component.literal("~ " + name + " ~"), Component.translatable("sign.eternalblade.capital.1"),
                 Component.translatable("sign.eternalblade.capital.2"), Component.empty());
-        for (Towns.Town town : nearest) {
-            double angle = Math.atan2(town.center().getZ() - center.getZ(), town.center().getX() - center.getX());
-            int distance = (int) Math.round(Math.sqrt(town.center().distSqr(center.atY(town.center().getY()))));
-            for (int radius = 7; radius >= 6; radius--) {
-                BlockPos post = center.offset((int) Math.round(Math.cos(angle) * radius), 0, (int) Math.round(Math.sin(angle) * radius));
-                if (!level.getBlockState(post.above()).isAir() || !level.getBlockState(post.above(2)).isAir()) continue;
-                signpost(post, angle, Component.literal(town.name()), Component.translatable("sign.eternalblade.blocks_away", distance),
-                        Component.empty(), Component.empty());
-                break;
-            }
-        }
+        pointTo(ring, nearest);
         taken.add(new int[] {center.getX(), center.getZ(), 11});
         houses(10 + random.nextInt(4), 17, 42);
+    }
+
+    /**
+     * Signposts at the edge of the capital's platform, one toward each of the nearest towns: its name, a row of arrows
+     * and how far it is. Each sign stands edge-on to its town, so the arrows point the way, on both faces; the face whose
+     * arrows say {@code >>>} or {@code <<<} is the one turned toward the gate's arrival point. A signpost already there
+     * toward a town is turned and rewritten in place, which is how {@code /eternalblade town signs} fixes capitals built
+     * before the arrows.
+     */
+    void pointTo(WaygateRing ring, List<Towns.Town> towns) {
+        List<BlockPos> used = new ArrayList<>();
+        used.add(ring.arrival().relative(ring.facing(), 3).below());
+        for (Towns.Town town : towns) {
+            double angle = angleTo(center, town.center());
+            int distance = (int) Math.round(Math.sqrt(town.center().distSqr(center.atY(town.center().getY()))));
+            BlockPos post = null;
+            // An old signpost toward this town first, then a clear spot for a new one.
+            for (int pass = 0; pass < 2 && post == null; pass++) {
+                for (int radius = 7; radius >= 6 && post == null; radius--) {
+                    BlockPos spot = center.offset((int) Math.round(Math.cos(angle) * radius), 0, (int) Math.round(Math.sin(angle) * radius));
+                    if (used.contains(spot)) continue;
+                    boolean old = level.getBlockState(spot.above(2)).getBlock() instanceof StandingSignBlock;
+                    boolean clear = level.getBlockState(spot.above()).isAir() && level.getBlockState(spot.above(2)).isAir();
+                    if (pass == 0 ? old : clear) post = spot;
+                }
+            }
+            if (post == null) continue;
+            used.add(post);
+            arrowSign(post, angle, ring.arrival(), Component.literal(town.name()),
+                    Component.translatable("sign.eternalblade.blocks_away", distance));
+        }
+    }
+
+    /**
+     * A signpost on the ground at pos whose arrows point along angle (radians, from +x toward +z): the sign stands
+     * edge-on to that way, its front toward whichever side is nearer the viewer's spot.
+     */
+    private void arrowSign(BlockPos ground, double angle, BlockPos viewer, Component name, Component distance) {
+        // Someone looking along angle - 90 degrees has the way on their right; along angle + 90, on their left.
+        double right = angle - Math.PI / 2, left = angle + Math.PI / 2;
+        double fromRight = viewer.distToCenterSqr(ground.getX() + 0.5 - Math.cos(right), viewer.getY(), ground.getZ() + 0.5 - Math.sin(right));
+        double fromLeft = viewer.distToCenterSqr(ground.getX() + 0.5 - Math.cos(left), viewer.getY(), ground.getZ() + 0.5 - Math.sin(left));
+        boolean pointsRight = fromRight <= fromLeft;
+        signpost(ground, pointsRight ? right : left, name, arrows(pointsRight), distance, Component.empty());
+        // Seen from behind, the way is on the other hand.
+        write(ground.above(2), false, name, arrows(!pointsRight), distance, Component.empty());
+    }
+
+    private static Component arrows(boolean right) {
+        return Component.literal((right ? ">" : "<").repeat(11)).withStyle(ChatFormatting.BOLD);
     }
 
     // --- The plaza
@@ -200,10 +241,15 @@ final class TownBuilder {
     }
 
     private void write(BlockPos pos, Component... lines) {
+        write(pos, true, lines);
+    }
+
+    /** A sign's front or back text, and waxes it. */
+    private void write(BlockPos pos, boolean front, Component... lines) {
         if (!(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) return;
-        SignText text = sign.getFrontText();
+        SignText text = sign.getText(front);
         for (int i = 0; i < lines.length && i < 4; i++) text = text.setMessage(i, lines[i]);
-        sign.setText(text, true);
+        sign.setText(text, front);
         sign.setWaxed(true);
     }
 

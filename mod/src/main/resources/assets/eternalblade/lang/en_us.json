@@ -307,7 +307,7 @@
   "message.eternalblade.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
   "message.eternalblade.waygate_no_socket": "A Waygate Core works only on a Waygate's socket: the pedestal beside its ring, with violet sparks rising from it.",
   "message.eternalblade.waygate_open": "Waygate Core: open, %1$s / %2$s FE, drawing %3$s FE a tick.",
-  "message.eternalblade.waygate_repaired": "The ring pulls itself back together. Fill the core with %s FE to open it.",
+  "message.eternalblade.waygate_repaired": "The ring shakes, and starts pulling itself back together. Fill the core with %s FE to open it.",
   "module.eternalblade.advanced_space_module": "Advanced Space Module",
   "module.eternalblade.space_module": "Space Module",
   "sign.eternalblade.blocks_away": "%s blocks",
