@@ -26,6 +26,12 @@ def waygate_map():
     return ({"_key": "waygate_map", "type": "command", "command": "/eternalblade waygate", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def town_map():
+    """A reward that runs /eternalblade town map as the player: a map to the nearest of Halcyon's ruined towns."""
+    title = "A map to the nearest ruined town"
+    return ({"_key": "town_map", "type": "command", "command": "/eternalblade town map", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
     return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
@@ -1448,8 +1454,10 @@ c.q("shaken", *P["shaken"], "Shaken Sand", [
     "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Each Storm Core takes two."],
     [tag(EB + "shaken_sand", 4, "Shaken sand")], deps=["halcyon"], rewards=[levels(2)], icon="storms:shaken_sand")
 c.q("towns", *P["towns"], "Ruined Towns", [
-    "The Meridian's towns stand in ruins across Halcyon, battered by a hundred years of storms. They're worth a look: the people who lived there dug storm cellars, and one of them is Ilse's."],
-    [check("Got it")], deps=["halcyon"], rewards=[levels(2)], icon="minecraft:cracked_stone_bricks")
+    "The Meridian's towns stand in ruins across Halcyon, battered by a hundred years of storms. The Waygate stands in the middle of their capital, and the signposts on its platform point the way to the nearest.",
+    "",
+    "The people who lived there dug storm cellars beside their wells, and Ilse left something in every one of them. Here's a map to the nearest town."],
+    [check("Got it")], deps=["halcyon"], rewards=[levels(2), town_map()], icon="minecraft:cracked_stone_bricks")
 
 # The Storm Core and the Weather Controller
 c.q("storm_core", *P["storm_core"], "Storm Core", [
@@ -1469,7 +1477,7 @@ c.q("harbor", *P["harbor"], "A Safe Harbor", [
 
 # The Anchor and the Maelstrom
 c.q("cellar", *P["cellar"], "The Storm Cellar", [
-    "Ilse's Schematic is in a storm cellar under one of the ruined towns, behind a Meridian door."],
+    "Every ruined town but the capital has a storm cellar under its plaza: a hatch beside the well, and a ladder down into a room the Meridian built to outlast any storm. Ilse left a copy of her Schematic in the chest in every one, for whoever came."],
     [item(EB + "schematic_stormeye")], deps=["towns"], rewards=[levels(3)], shape="diamond")
 relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",

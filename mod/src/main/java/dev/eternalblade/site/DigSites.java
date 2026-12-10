@@ -135,11 +135,16 @@ public final class DigSites extends SavedData {
 
     /** A map centred on pos with a red X on it, named and captioned by the given translation keys. */
     public static ItemStack siteMap(ServerLevel level, BlockPos pos, String nameKey, String hintKey) {
+        return siteMap(level, pos, Component.translatable(nameKey), Component.translatable(hintKey));
+    }
+
+    /** A map centred on pos with a red X on it, with the given name and caption. */
+    public static ItemStack siteMap(ServerLevel level, BlockPos pos, Component name, Component hint) {
         ItemStack map = MapItem.create(level, pos.getX(), pos.getZ(), (byte) 2, true, true);
         MapPreviews.render(level, map);
         MapItemSavedData.addTargetDecoration(map, pos, "+", MapDecorationTypes.RED_X);
-        map.set(DataComponents.ITEM_NAME, Component.translatable(nameKey));
-        map.set(DataComponents.LORE, new ItemLore(List.of(Component.translatable(hintKey)
+        map.set(DataComponents.ITEM_NAME, name);
+        map.set(DataComponents.LORE, new ItemLore(List.of(hint.copy()
                 .withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false)))));
         return map;
     }
@@ -189,7 +194,7 @@ public final class DigSites extends SavedData {
     }
 
     /** Whether any chunk the site at x, z would cover has been generated (fully: not just looked at by a map's search). */
-    private static boolean explored(ServerLevel level, int x, int z, int radius, Map<Long, Boolean> cache) {
+    public static boolean explored(ServerLevel level, int x, int z, int radius, Map<Long, Boolean> cache) {
         for (int dx = -1; dx <= 1; dx += 2) {
             for (int dz = -1; dz <= 1; dz += 2) {
                 ChunkPos chunk = ChunkPos.containing(new BlockPos(x + dx * radius, 0, z + dz * radius));
@@ -210,7 +215,7 @@ public final class DigSites extends SavedData {
     }
 
     /** The top of the terrain's base shape at x, z (in Halcyon, under any floating island), or null if water or lava covers it. */
-    private static @Nullable Integer dryGround(ServerLevel level, ChunkGenerator generator, RandomState randomState, int x, int z) {
+    public static @Nullable Integer dryGround(ServerLevel level, ChunkGenerator generator, RandomState randomState, int x, int z) {
         NoiseColumn column = generator.getBaseColumn(x, z, level, randomState);
         int y = Halcyon.ground(column::getBlock, level.getMaxY(), level.getMinY(), BlockState::isAir, Halcyon.is(level));
         if (y < level.getMinY()) return null;

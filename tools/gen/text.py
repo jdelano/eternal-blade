@@ -79,7 +79,7 @@ JOURNALS = {
         "Rebuild the Waygate that brought us here and power it from Oren's reactor. Halcyon isn't sealed: once you've been, a teleporter will take you back.",
         "Halcyon storms without end. Tornadoes, hail, hurricanes, blizzards, and quakes that open the ground to the void. Watch the radar. Listen for the sirens.",
         "The storms leave things behind: hailstones, bottled rain, lightning in a bottle, charged ender pearls. Gather them and build a Weather Controller.",
-        "My Schematic is in a storm cellar under a ruined Meridian town. The Stormeye Anchor makes wherever you stand the eye of the storm.",
+        "I left copies of my Schematic in the storm cellars under the ruined towns, one in every cellar. The Stormeye Anchor makes wherever you stand the eye of the storm.",
         "A storm core, two charged ender pearls, two hailstones, lightning in a bottle, a weather radar and an ultimate control circuit.\n\n" + A + "Ilse named every storm, once. -A." + R,
     ],
     "journal_8": [

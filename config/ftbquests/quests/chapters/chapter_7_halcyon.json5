@@ -657,7 +657,19 @@
 			],
 			rewards: [
 				{
-					id: "6F4028A9BF5120F3",
+					id: "548CCF1AB713CDB3",
+					type: "command",
+					command: "/eternalblade town map",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "A map to the nearest ruined town",
+					icon: {
+						id: "minecraft:filled_map",
+						count: 1
+					}
+				},
+				{
+					id: "2F455EF75C0D77ED",
 					type: "item",
 					item: {
 						id: "minecraft:torch",
@@ -666,7 +678,7 @@
 					count: 32
 				},
 				{
-					id: "2F455EF75C0D77ED",
+					id: "71D62D884A1BD671",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -675,7 +687,7 @@
 					count: 2
 				},
 				{
-					id: "71D62D884A1BD671",
+					id: "5E50ED6391B60DD0",
 					type: "xp_levels",
 					xp_levels: 2
 				}

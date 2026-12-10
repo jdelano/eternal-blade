@@ -20,12 +20,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -40,7 +37,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Claiming chapter 7's Waygate quest runs {@code /eternalblade waygate}, which picks the home gate's place the first
  * time (in unexplored land 500 to 2500 blocks from world spawn, like a dig site) and gives a map to it. The ruin is
  * built once its chunks are loaded. Halcyon's gate is made the first time anyone steps through: near the middle of
- * Halcyon, on its ground and never on an island, its chunks generated there and then.
+ * Halcyon, on its ground and never on an island, its chunks generated there and then, with Halcyon's capital round it
+ * (see {@link Towns}).
  */
 public final class Waygates extends SavedData {
     private static final int HOME_MIN = 500, HOME_MAX = 2500;
@@ -93,12 +91,11 @@ public final class Waygates extends SavedData {
         bus.addListener(Waygates::onServerTick);
     }
 
-    /** Where Halcyon's gate is, building it first if nobody has been yet; null if there's no Halcyon. */
-    public static @Nullable BlockPos halcyonGate(MinecraftServer server) {
-        Waygates data = get(server);
+    /** Halcyon's gate, building it first if nobody has been yet; null if there's no Halcyon. */
+    public static @Nullable WaygateRing halcyonGate(MinecraftServer server) {
         ServerLevel level = server.getLevel(Halcyon.HALCYON);
         if (level == null) return null;
-        return data.halcyonGate(level).origin();
+        return get(server).halcyonGate(level);
     }
 
     // --- Crossing
@@ -154,6 +151,7 @@ public final class Waygates extends SavedData {
         ring.build(false, random);
         halcyon = new Gate(level.dimension(), origin, ring.back(), true);
         setDirty();
+        Towns.foundCapital(level, ring, random);
         EternalBlade.LOGGER.info("Built Halcyon's Waygate at {} ({} ms)", origin.toShortString(), (System.nanoTime() - start) / 1_000_000);
         return ring;
     }
@@ -181,12 +179,12 @@ public final class Waygates extends SavedData {
     }
 
     /** Where to build: the ground at pos, or the first spot near it that's dry and outside any structure. */
-    private static BlockPos site(ServerLevel level, BlockPos pos) {
+    static BlockPos site(ServerLevel level, BlockPos pos) {
         BlockPos first = null;
         for (int distance = 0; distance <= SHIFT; distance += SHIFT / 2) {
             for (int step = 0; step < (distance == 0 ? 1 : 8); step++) {
                 double angle = step * Math.PI / 4;
-                BlockPos ground = groundAt(level, pos.getX() + (int) Math.round(Math.cos(angle) * distance),
+                BlockPos ground = Halcyon.groundAt(level, pos.getX() + (int) Math.round(Math.cos(angle) * distance),
                         pos.getZ() + (int) Math.round(Math.sin(angle) * distance));
                 if (first == null) first = ground;
                 if (level.getFluidState(ground).isEmpty() && level.getFluidState(ground.above()).isEmpty()
@@ -196,19 +194,6 @@ public final class Waygates extends SavedData {
             }
         }
         return first;
-    }
-
-    /** The top block of the ground at x, z: below plants, trees and (in Halcyon) floating islands. */
-    private static BlockPos groundAt(ServerLevel level, int x, int z) {
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(x, 0, z);
-        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-        int y = Halcyon.ground(h -> level.getBlockState(cursor.setY(h)), top, level.getMinY(), Waygates::open, Halcyon.is(level));
-        return new BlockPos(x, Math.max(y, level.getMinY()), z);
-    }
-
-    private static boolean open(BlockState state) {
-        return state.isAir() || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
-                || (state.canBeReplaced() && state.getFluidState().isEmpty());
     }
 
     // --- Commands

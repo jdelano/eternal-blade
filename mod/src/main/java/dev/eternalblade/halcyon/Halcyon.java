@@ -3,14 +3,18 @@ package dev.eternalblade.halcyon;
 import dev.eternalblade.EternalBlade;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
@@ -53,6 +57,20 @@ public final class Halcyon {
             }
             if (gap < 6 || underside <= ISLANDS_BELOW - 30 || y < bottom) return surface;
         }
+    }
+
+    /** The top block of the ground at x, z, as built: below plants, trees and (in Halcyon) floating islands. */
+    public static BlockPos groundAt(ServerLevel level, int x, int z) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(x, 0, z);
+        int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+        int y = ground(h -> level.getBlockState(cursor.setY(h)), top, level.getMinY(), Halcyon::open, is(level));
+        return new BlockPos(x, Math.max(y, level.getMinY()), z);
+    }
+
+    /** Whether a block is no part of the ground: air, a plant, a tree. */
+    public static boolean open(BlockState state) {
+        return state.isAir() || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
+                || (state.canBeReplaced() && state.getFluidState().isEmpty());
     }
 
     /**

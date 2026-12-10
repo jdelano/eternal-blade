@@ -183,6 +183,19 @@ lang.update({
     f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
     f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })
+# Halcyon's ruined towns (halcyon/Towns and TownBuilder): signposts, the storm cellars' notes, and the map to a town.
+lang.update({
+    f"sign.{NS}.town": "A Meridian town",
+    f"sign.{NS}.capital.1": "Capital of",
+    f"sign.{NS}.capital.2": "Halcyon",
+    f"sign.{NS}.blocks_away": "%s blocks",
+    f"sign.{NS}.cellar.0": "Storm cellar.",
+    f"sign.{NS}.cellar.1": "A copy of my",
+    f"sign.{NS}.cellar.2": "Schematic, for",
+    f"sign.{NS}.cellar.3": "whoever comes. -I.M.",
+    f"item.{NS}.town_map": "Map to %s",
+    f"item.{NS}.town_map.hint": "A ruined Meridian town. Its storm cellar is by the well.",
+})
 
 write(f"assets/{NS}/lang/en_us.json", dict(sorted(lang.items())))
 
@@ -339,6 +352,17 @@ chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "
     counted(f"{NS}:coin", 4, 3, 8), counted("minecraft:iron_ingot", 3, 2, 6), counted("minecraft:gold_ingot", 2, 1, 4),
     counted("minecraft:emerald", 2, 1, 3), counted("minecraft:lapis_lazuli", 2, 4, 10), counted("minecraft:amethyst_shard", 3, 2, 6),
     counted("minecraft:experience_bottle", 2, 1, 3), counted("minecraft:ender_pearl", 1, 1, 2)]}])
+# Halcyon's towns: every storm cellar holds a copy of Ilse's Schematic, with a crew's storm supplies; the houses'
+# barrels, what their people left behind.
+chest_table("storm_cellar", [one(f"{NS}:schematic_stormeye"), {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
+    counted(f"{NS}:coin", 3, 3, 8), counted("minecraft:bread", 3, 2, 6), counted("minecraft:cooked_mutton", 2, 2, 5),
+    counted("minecraft:torch", 2, 8, 16), counted("minecraft:candle", 1, 2, 4), counted("minecraft:iron_ingot", 2, 2, 5),
+    counted("minecraft:spyglass", 1, 1, 1), counted("minecraft:lightning_rod", 1, 1, 2), counted("minecraft:experience_bottle", 1, 1, 3)]}])
+chest_table("halcyon_house", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
+    counted(f"{NS}:coin", 2, 1, 4), counted("minecraft:wheat", 3, 3, 8), counted("minecraft:bread", 2, 1, 3),
+    counted("minecraft:string", 2, 2, 6), counted("minecraft:leather", 2, 1, 4), counted("minecraft:iron_nugget", 2, 3, 9),
+    counted("minecraft:paper", 2, 2, 6), counted("minecraft:book", 1, 1, 2), counted("minecraft:emerald", 1, 1, 2),
+    counted("minecraft:flint", 1, 1, 4), counted("minecraft:candle", 1, 1, 3)]}])
 # Oren Vask's lab holds the Leadheart Filter's Schematic; the bunk room's barrels, a crew's supplies.
 chest_table("bunker_lab", [one(f"{NS}:schematic_leadheart"), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
     counted("mekanism:alloy_infused", 3, 2, 6), counted("mekanism:ingot_lead", 3, 4, 8), counted("mekanism:basic_control_circuit", 2, 1, 3),
