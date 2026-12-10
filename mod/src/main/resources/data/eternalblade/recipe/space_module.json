@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "stellaris"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "D": "#c:ingots/desh",
+    "E": "mekanism:electrolytic_core",
+    "T": "#c:ingots/titanium",
+    "M": "mekanism:module_base",
+    "O": "stellaris:space_suit_oxygen_module_tier_1"
+  },
+  "pattern": [
+    "DED",
+    "TMT",
+    "DOD"
+  ],
+  "result": {
+    "id": "eternalblade:space_module"
+  }
+}

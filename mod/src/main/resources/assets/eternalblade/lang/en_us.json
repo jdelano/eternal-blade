@@ -55,6 +55,7 @@
   "block.eternalblade.vault_door_9.lore.2": "Chapter IX: The Deep Archive",
   "curios.identifier.relic": "Relic",
   "curios.modifiers.relic": "When worn as a Relic:",
+  "description.eternalblade.space_module": "Lets the MekaSuit breathe where there's no air, on its own power. Fit one in every piece.",
   "item.eternalblade.breach_stabilizer": "Breach Stabilizer",
   "item.eternalblade.breach_stabilizer.lore.1": "Not built yet: it arrives in a later",
   "item.eternalblade.breach_stabilizer.lore.2": "version of the companion mod.",
@@ -196,6 +197,7 @@
   "item.eternalblade.skyward_gyroscope.perk.1": "Creative flight",
   "item.eternalblade.skyward_gyroscope.perk.2": "No fall damage",
   "item.eternalblade.skyward_gyroscope.perk.3": "Immune to knockback",
+  "item.eternalblade.space_module": "Space Module",
   "item.eternalblade.stormeye_anchor": "Stormeye Anchor",
   "item.eternalblade.stormeye_anchor.perk.1": "Hail, storm lightning and tornadoes can't hurt you",
   "item.eternalblade.stormeye_anchor.perk.2": "Pulls you back up if you fall into the void",
@@ -273,5 +275,6 @@
   "message.eternalblade.map_blank": "%s leads nowhere: nothing within %s blocks.",
   "message.eternalblade.map_charted": "%s is ready.",
   "message.eternalblade.map_charting": "Charting the map: searched %s of %s blocks out",
-  "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s."
+  "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s.",
+  "module.eternalblade.space_module": "Space Module"
 }

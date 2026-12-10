@@ -1696,7 +1696,6 @@
 			x: -9.25,
 			y: 2,
 			dependencies: ["5333C3D796F58884"],
-			optional: true,
 			tasks: [
 				{
 					id: "40899B2BC0B453C2",
@@ -1741,6 +1740,48 @@
 					id: "44A8ED29FB942790",
 					type: "xp_levels",
 					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "066890DCFAA78F90",
+			x: -9.25,
+			y: 3.75,
+			dependencies: ["3A8C93BA4D8A6A1D"],
+			tasks: [
+				{
+					id: "1F32BF7DD65F3125",
+					type: "item",
+					item: {
+						id: "eternalblade:space_module",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2A9D2866609038A8",
+					type: "item",
+					item: {
+						id: "mekanism:module_energy_unit",
+						count: 1
+					}
+				},
+				{
+					id: "6FF2A8DE9BB1FE84",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "6A6ACC6A8124352F",
+					type: "xp_levels",
+					xp_levels: 5
 				}
 			]
 		},

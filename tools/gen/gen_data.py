@@ -90,6 +90,12 @@ for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
     lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
     lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
+# The Space Module (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
+lang.update({
+    f"item.{NS}.space_module": "Space Module",
+    f"module.{NS}.space_module": "Space Module",
+    f"description.{NS}.space_module": "Lets the MekaSuit breathe where there's no air, on its own power. Fit one in every piece.",
+})
 lang.update({
     "message.eternalblade.vault_door_locked": "The door won't move. It opens only for someone wearing the %s.",
     "message.eternalblade.locket_saved": "The Last Breath Locket holds. It needs 10 minutes to recover.",
@@ -208,6 +214,11 @@ for n, rid, sid, *_ in RELICS:
     parts, mods = RELIC_RECIPES[rid]
     assert len(parts) == 8, rid
     shapeless(rid, [f"{NS}:{sid}"] + parts, f"{NS}:{rid}", mods)
+
+# Four of them, one for each MekaSuit piece.
+shaped("space_module", ["DED", "TMT", "DOD"], {"D": "#c:ingots/desh", "E": "mekanism:electrolytic_core", "T": "#c:ingots/titanium",
+       "M": "mekanism:module_base", "O": "stellaris:space_suit_oxygen_module_tier_1"}, f"{NS}:space_module",
+       category="equipment", mods=("mekanism", "stellaris"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
@@ -352,7 +363,7 @@ for n, rid, sid, *_ in RELICS:
 for i in range(1, 10):
     flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module"] + list(LATER):
     flat_item(iid)
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})

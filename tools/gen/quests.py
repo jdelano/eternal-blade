@@ -1482,7 +1482,7 @@ ch.append(c)
 # The space program runs across the top: titanium and silicon to the suit, the rocket and its fuel, then the Moon.
 # From the Moon: desh (the Heart's parts and the autopilot), the link home, the Meridian lander, air for a base, and the
 # infection, with the vaccine and the Moon's two bosses. Left of the journal, the fusion reactor's fuel, frames and
-# lasers, then antimatter and the MekaSuit. Along the bottom, Flux Networks to the Uplink and Ada's Breach Stabilizer.
+# lasers, then antimatter and the MekaSuit, with the Space Modules that let it breathe off Earth. Along the bottom, Flux Networks to the Uplink and Ada's Breach Stabilizer.
 # The Dynamo Heart and the Breach on the far right.
 P = {
     "tablet": (1.75, -6),
@@ -1521,6 +1521,7 @@ P = {
     "dragonsteel_armor": (0, 3.75),
     "mekasuit": (-7.5, 2),
     "modules": (-9.25, 2),
+    "space_modules": (-9.25, 3.75),
     "flux_dust": (1.75, 1.5),
     "flux": (3.5, 1.5),
     "uplink": (5.25, 1.5),
@@ -1549,7 +1550,7 @@ c.q("tablet", *P["tablet"], "The Tablet", [
 c.q("suit", *P["suit"], "Space Suit", [
     "Copper and titanium in every piece; the helmet takes a glass block too.",
     "",
-    "Off Earth there's no air, and anything that breathes takes damage every second. Wear all four pieces, with air in the helmet: three protect you from nothing. Your other armor can't hold air, so outside on the Moon you wear this. On its own the suit is life support, not armor: its modules do the rest."],
+    "Off Earth there's no air, and anything that breathes takes damage every second. Wear all four pieces, with air in the helmet: three protect you from nothing. Your other armor can't hold air (the MekaSuit can, once it has Space Modules), so outside on the Moon you wear this. On its own the suit is life support, not armor: its modules do the rest."],
     [item("stellaris:space_suit_helmet"), item("stellaris:space_suit_chestplate"), item("stellaris:space_suit_leggings"), item("stellaris:space_suit_boots")],
     deps=["titanium"], rewards=[levels(3)])
 c.q("station", *P["station"], "Engineering Station", [
@@ -1674,12 +1675,17 @@ c.q("dragonsteel_armor", *P["dragonsteel_armor"], "Dragonsteel Armor", [
 c.q("mekasuit", *P["mekasuit"], "The MekaSuit", [
     "Each piece is the dragonsteel piece in the middle, HDPE sheets around it, an Ultimate Control Circuit, polonium pellets and an antimatter pellet. The enchantments come along.",
     "",
-    "Powered, the suit blocks the damage itself. It can't hold air, though: on the Moon, wear it indoors. Keep it charged: the Dynamo Heart will help."],
+    "Powered, the suit blocks the damage itself. It can't hold air until it has Space Modules, one in every piece. Keep it charged: the Dynamo Heart will help."],
     [item("mekanism:mekasuit_helmet"), item("mekanism:mekasuit_bodyarmor"), item("mekanism:mekasuit_pants"), item("mekanism:mekasuit_boots")],
     deps=["sps", "dragonsteel_armor"], rewards=[levels(10)], size=1.25)
 c.q("modules", *P["modules"], "MekaSuit Modules", [
     "The Modification Station (HDPE, a chest, two Ultimate Control Circuits, a Steel Casing and a polonium pellet) fits modules to the MekaSuit. Every module starts from a Module Base (HDPE, tin and bronze nuggets). The Gravitational Modulating Unit gives flight; the Hydraulic Propulsion Unit, big jumps; the Magnetic Attraction Unit pulls in what you drop."],
-    [item("mekanism:modification_station"), item("mekanism:module_base", 4)], deps=["mekasuit"], optional=True, rewards=[levels(3)])
+    [item("mekanism:modification_station"), item("mekanism:module_base", 4)], deps=["mekasuit"], rewards=[levels(3)])
+c.q("space_modules", *P["space_modules"], "Space Modules", [
+    "Four desh ingots in the corners, an Electrolytic Core over a Module Base, titanium either side and a space suit Oxygen Module underneath. Make four and fit one in every MekaSuit piece at the Modification Station.",
+    "",
+    "With all four in, the suit breathes where there's no air, on its own power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units holds about four and a half hours of air. When the power runs out, so does the air. In the Breach, Entropy drains it, and only the Dynamo Heart puts it back."],
+    [item(EB + "space_module", 4)], deps=["modules"], rewards=[levels(5)])
 
 # Flux, the Uplink and the Stabilizer
 c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
@@ -1704,7 +1710,7 @@ relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
     ["lander", "cores"])
 vault_quest(c, 8, *P["vault"], "The Breach", [
-    "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running.",
+    "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and a MekaSuit with no power has no air.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
     [item(EB + "fold_coordinates")], ["relic", "stabilizer"])
@@ -2139,6 +2145,7 @@ REWARDS = {
         "laser": (3, "mekanism:energy_tablet"), "dt_fuel": (2, ("mekanism:dust_gold", 4)),
         "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_antimatter", 3)), "nucleosynthesizer": (3, ("mekanism:pellet_antimatter", 1)),
         "dragonsteel_armor": (5, ("mekanism:hdpe_sheet", 8)), "mekasuit": (10, ("mekanism:ultimate_control_circuit", 2)), "modules": (3, ("mekanism:module_base", 4)),
+        "space_modules": (5, "mekanism:module_energy_unit"),
         "flux_dust": (1, ("minecraft:redstone", 32)), "flux": (3, ("fluxnetworks:flux_point", 2)), "uplink": (5, ("minecraft:redstone_block", 8)),
         "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),

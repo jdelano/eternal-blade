@@ -147,10 +147,12 @@ Build it (the jar lands in `mod/build/libs/`):
 cd mod && ./gradlew build
 ```
 
-The build compiles against Curios, the only other mod it needs. Gradle downloads Curios from CurseForge's file server
-at exactly the version in `mods/curios.pw.toml`, checking its hash, so updating Curios in the pack updates it here too.
+The build compiles against Curios, the only other mod it needs, and Mekanism, which it uses only when Mekanism is
+loaded (the MekaSuit's Space Module). Gradle downloads both from CurseForge's file server at exactly the versions in
+`mods/curios.pw.toml` and `mods/modern-mekanism.pw.toml`, checking their hashes, so updating them in the pack updates
+them here too.
 
-Start a test game with only this mod and Curios loaded:
+Start a test game with only this mod and Curios loaded (so without the Space Module):
 
 ```bash
 cd mod && ./gradlew runClient

@@ -1,6 +1,7 @@
 package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
+import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.registry.ModBlocks;
@@ -14,6 +15,7 @@ import dev.eternalblade.site.DigSites;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -28,6 +30,10 @@ public final class EternalBlade {
 
     public EternalBlade(IEventBus modBus, ModContainer container) {
         ModBlocks.BLOCKS.register(modBus);
+        if (ModList.get().isLoaded("mekanism")) {
+            // Registers the Space Module's item too, so it has to come before the items are registered.
+            SpaceModule.register(modBus);
+        }
         ModItems.ITEMS.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
