@@ -1922,9 +1922,9 @@ c.q("generator", 7.5, 1.5, "The Eternium Generator", [
 c.q("crown", 10, -3, "The Eternal Crown", ["The Forge fuses the Relics you've been wearing and five Eternium Ingots into the Crown, which keeps all nine perks. The set in its mounts stays where it is."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
-    "Everything a fully upgraded MekaSuit gives, and creative flight, and an energy shield charged through the Uplink. Entropy drains a full shield in a handful of hits, so keep the power flowing."],
+    "Wear all four pieces, Crown included, and nothing can hurt you anywhere but the Fold. It also gives everything a fully upgraded MekaSuit gives, creative flight, and an energy shield charged through the Uplink. In the Fold, Entropy drains a full shield in a handful of hits, so keep the power flowing."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A key bind throws an Arc Blade; each throw draws power through the Uplink."],
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw draws power through the Uplink."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Fourteen Eternium Frame blocks, shaped like a full Nether portal frame, one of them the Gate Controller with the Fold Coordinates in its slot.",

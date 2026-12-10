@@ -4,6 +4,7 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModEntities;
 import dev.eternalblade.registry.ModItems;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -28,7 +29,6 @@ public final class ClientRenderers {
 
     @SubscribeEvent
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-        ModItems.NOT_BUILT_YET.stream().filter(item -> item.getId().getPath().equals("eternal_crown"))
-            .forEach(crown -> event.registerItem(CrownModel.EXTENSIONS, crown.get()));
+        event.registerItem(CrownModel.EXTENSIONS, ModItems.ETERNAL_ARMOR.get(EquipmentSlot.HEAD).get());
     }
 }

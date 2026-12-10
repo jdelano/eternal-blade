@@ -515,7 +515,14 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 - **Invincible, except in the Fold:** once built, the armor should feel all-powerful, like Modern
   Industrialization's Quantum Armor in ATM 10. A fully charged full set blocks all damage from every source in every
   dimension but the Fold. In the Fold the shield takes hits first; once it's empty, the armor protects about as well
-  as dragonsteel did in the chapters before, so Entropy's hits hurt.
+  as dragonsteel did in the chapters before, so Entropy's hits hurt. *Built* (`armor/EternalArmor.java`): a player
+  wearing all four pieces can't be hurt outside the Fold (`eternalblade:fold`), the way a player in creative mode
+  can't: no damage at all, from falls, fire, lava, drowning, starving, poison and wither included, and no knockback
+  from blows (an explosion still pushes). Only
+  what gets through creative mode gets through: falling out of the world, and `/kill`. With any piece off, it's just
+  armor. Each piece carries dragonsteel's numbers (5, 15, 11 and 5 armor; 5 toughness each), which is all the set has
+  in the Fold until the shield is built. Until the Uplink exists, the set needs no charge. Only players get this: a mob
+  that picks up the pieces wears them as armor.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
   Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, so
@@ -529,7 +536,7 @@ a great helm with a crest running over its top and down its face to the black T 
 stops short of the helm's edges, black across its top row, an eye glowing violet near each end of its bottom row; a dark mouth runs down between the cheek plates), bronze straps with rivets down its sides, and nine bronze points tipped with violet standing on a bronze
 circlet, one for each Relic fused into it. The other pieces' icons keep the shapes of vanilla armor's. The worn textures are the `eternalblade:eternium` equipment asset; the
 Crown's crest and points are real geometry, a model of its own (`client/CrownModel.java`) wrapped around whatever helmet
-model the wearer has. Until the armor is built, its four pieces can be worn to show the art, but do nothing.
+model the wearer has.
 
 ### The Eternal Blade
 
@@ -919,7 +926,8 @@ from the vault's chest.
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
 Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
-completed yet. The Eternal Armor can be worn for show. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
+completed yet. **The Eternal Armor's defense is built:** a full set can't be hurt outside the Fold; its flight, the
+MekaSuit's perks, the Relic perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink.
 
 ## Still to decide

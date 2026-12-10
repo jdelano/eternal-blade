@@ -116,15 +116,16 @@ for iid, name in LATER.items():
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
+# The Eternal Armor is built as far as its defense (armor/EternalArmor): a full set can't be hurt outside the Fold.
+for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
+    lang[f"item.{NS}.{iid}.lore.1"] = "Wear all four pieces: nothing can hurt you, except in the Fold."
+    lang[f"item.{NS}.{iid}.lore.2"] = "Its other powers come in a later version."
 lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the help of %2$s's Eternal Blade",
              f"death.attack.{NS}.eternal_blade.item": "%1$s met eternity with the help of %2$s's %3$s",
              f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})
 write(f"data/{NS}/damage_type/eternal_blade.json", {"exhaustion": 0.1, "message_id": f"{NS}.eternal_blade", "scaling": "never"})
 for tag in ("bypasses_armor", "bypasses_enchantments", "is_player_attack"):
     write(f"data/minecraft/tags/damage_type/{tag}.json", {"values": [f"{NS}:eternal_blade"]})
-# The armor can be worn already (ModItems), to show its art, but does nothing yet.
-for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
-    lang[f"item.{NS}.{iid}.lore.3"] = "Worn, it's only for show so far."
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
 for mid, name, desc in [("space_module", "Space Module",
                          "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
