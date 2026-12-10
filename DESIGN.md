@@ -20,7 +20,7 @@ road to that vault, so whoever followed could build the Relic before they needed
 engineer's journal, so the trail can only be followed in order, and one piece of the recipe for **Eternium**, the
 only alloy Entropy can't unmake.
 
-The ninth engineer, **Ada Vane**, designed the lock on the way into the Fold. The first seal, closed from this side,
+One engineer, **Ada Vane**, designed the lock on the way into the Fold. The first seal, closed from this side,
 was failing, and a lasting one could only be closed from the Fold's side, by someone who would be shut in with
 Entropy. Ada went in and closed it behind her. Nothing lasts long beside Entropy, so she sealed herself in a **stasis
 cell** where time stands still: unmaking takes time, so Entropy can't touch anything inside. She built the cell to
@@ -32,9 +32,9 @@ Entropy. It can't get past her lock, but it has been wearing away the Fold's wal
 loose in this world. Better that someone opens a way in on their own terms, with the Eternal Blade in hand, than wait
 for Entropy to choose its moment. Freeing her is the last step, not the reason for the trip.
 
-Hers is the last journal the players find, left in her workshop before she went in. She also wrote notes in the
-margins of the other eight journals (hints, warnings, the odd joke), so players get to know her long before they meet
-her. At [the Breach](#the-breach) they see her cell for the first time: still whole, its light still on.
+Hers is the eighth journal. It leads to her workshop and the Breach, and from there to the last of the Meridian's
+places: Dov Arkell's Archive, which holds the plans for the Eternal Forge. She also wrote notes in the margins of the
+other eight journals (hints, warnings, the odd joke), so players get to know her long before they meet her. At [the Breach](#the-breach) they see her cell for the first time: still whole, its light still on.
 
 The Fold is failing. The players find the first journal and follow the trail.
 
@@ -64,21 +64,23 @@ well-geared team can't skip the Relic and force its way through. Inside the vaul
 ## The nine chapters
 
 A short prologue teaches the basics before the first Relic. After that the chapters get harder in an order players
-can handle: the Woodland Mansion early, the Wither (which players summon when they're ready, and can cage) well
-before the Warden, and Halcyon's storms once players can fly.
+can handle: the Woodland Mansion early, the Wither (which players summon when they're ready, and can cage) in the
+middle, Halcyon's storms once players can fly, and the Warden last. It has the most health of anything before the
+finale, and even a MekaSuit lets a quarter of its sonic boom through, so players meet it with their best armor and
+come back later to see what the Eternal Armor makes of it.
 
 | # | Chapter | The approach, and where the Schematic is | The core, and the danger its Relic handles | Build (mods) | Relic |
 |---|---|---|---|---|---|
 | | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), Iron Furnaces, a first Iron Vault network (Vault Chest, Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery) | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
-| 2 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator) and powered smelting (Energized Smelter, Smelting Factory, upgrades); an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
-| 3 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
-| 4 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Mekanism Jetpack and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
-| 5 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid, fissile fuel, a fission reactor and turbine (see [Half-Life notes](#half-life-notes)), waste reprocessing | Leadheart Filter |
-| 6 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 5's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller | Stormeye Anchor |
-| 7 | The Deep Archive | The Undergarden, where the Meridian studied the deep before they built the Archive, then the edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | The Archive inside an Ancient City: darkness, sculk shriekers and the Warden | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
-| 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on a distant frozen world, colder and emptier than a space suit can handle | An off-world base joined to home with an Iron Vault Advanced Wireless Hub | Starbreath Regulator |
-| 9 | The Ninth Engine | Building the power for the end. Schematic: in Ada's workshop | [The Breach](#the-breach): Entropy drains the power from everything nearby | A fusion reactor, antimatter (SPS), the Uplink, Flux Network Recreated | Dynamo Heart |
+| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (copper, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
+| 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
+| 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
+| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Mekanism Jetpack and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
+| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid, fissile fuel, a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
+| 7 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 6's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller | Stormeye Anchor |
+| 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on the far side of the Moon, and [the Breach](#the-breach): Entropy drains the power from everything nearby | Dragonsteel armor; a fusion reactor, antimatter (SPS) and the MekaSuit; the Uplink, Flux Network Recreated, and an off-world base joined to home with an Iron Vault Advanced Wireless Hub | Dynamo Heart |
+| 9 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: at a Meridian survey camp on the Deep Dark's edge, outside the city | Dov Arkell's Archive inside an Ancient City: darkness, sculk shriekers and the Warden, whose sonic boom gets through even a MekaSuit | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
 | | The finale | The Fold | Entropy, and keeping the Eternal Armor's shield charged | The Eternal Forge, Eternium, the Fold Gate | |
 
 Relics keep working after their chapter, so they stack: by the Deep Archive a player can fly, can't burn and survives
@@ -90,21 +92,21 @@ Relics end up fused into the Eternal Crown.
 | Relic | Perk | Counters in the fight |
 |---|---|---|
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
+| Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (Virulence and Brittleness at once, so the heaviest armor suffers most) |
 | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
 | Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
 | Stormeye Anchor | The wind can't move you; hail and storm lightning can't hit you; earthquakes can't throw you; you see clearly through blizzards, sand storms and eyewalls; you're pulled back up if you fall into the void | **Tempest** (tornadoes, an eyewall and earthquakes called up in the arena) |
-| Lumen Lens | Night vision, immune to Darkness and Blindness, sculk can't hear you | **Blackout** |
-| Starbreath Regulator | Breathe without air, immune to freezing | **Vacuum** |
 | Dynamo Heart | Wireless power: draws FE from an Uplink into worn armor and held items, in any dimension | **Siphon** (drains the Eternal Armor's shield) |
+| Lumen Lens | Night vision, immune to Darkness and Blindness, sculk can't hear you | **Blackout** |
 
-Creative flight arrives in the middle of chapter 4, for the dragon fight, and stays for the rest of the story. A fully
+Creative flight arrives in the middle of chapter 5, for the dragon fight, and stays for the rest of the story. A fully
 upgraded MekaSuit is a second way to get it.
 
 Iron Vault grows with the story: a Vault Chest and a first powered network in the prologue, Pattern Providers and
-autocrafting driving Mekanism in chapter 1, a Wireless Terminal in chapter 3, the Advanced Autocrafter in chapter 7, a
-cross-dimension Advanced Wireless link in chapter 8, and the Eternium Blend job in the finale.
+autocrafting driving Mekanism in chapter 1, a Wireless Terminal in chapter 4, a cross-dimension Advanced Wireless link
+in chapter 8, the Advanced Autocrafter in chapter 9, and the Eternium Blend job in the finale.
 
 ### Half-Life notes
 
@@ -119,6 +121,11 @@ already in the pack supply water as fast as pipes can pull it, and the quests po
 Saturating Condensers on the turbine can return some water, but they are hard to size: if the turbine's energy
 buffer fills, it stops taking steam and the loop stalls. They stay optional. The fission settings have no "water per
 tick" value; lowering the heat per mB of fuel would cut the water needed, but it cuts the power along with it.
+
+**Where the reactor goes.** The mining dimension opens in this chapter, and the quests send players there to build
+the reactor, where a meltdown or leaked radiation can't touch their base. A Mekanism Quantum Entangloporter (Refined
+Obsidian, Ultimate Control Circuits, Atomic Alloy and a Teleportation Core, all made in this chapter) carries the
+power home across dimensions.
 
 **The Wither.** Industrial Foregoing isn't in the pack: it has no 26.1.2 release (its newest is for 1.21.1), so
 there's no Wither Builder. Players summon the Wither by hand, and can wall it in first with blocks it can't break:
@@ -146,7 +153,7 @@ Storms' `dimensions` setting. Its `dimensionFrequencies` setting brings natural 
 as Storms' defaults and never to the Fold, where Entropy calls up its own. Three is a first guess; tune it once Halcyon
 can be played.
 
-**The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 5's
+**The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 6's
 reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been). Halcyon's storms leave things
 behind that can't be found anywhere else, and players collect them to build Storms' **Weather Controller**:
 
@@ -178,8 +185,8 @@ from every machine, battery and worn item nearby, and sends its constructs throu
 powered and defend it until the reading completes (draft: 5 minutes). Their gear keeps running only because the
 Dynamo Heart refills it from the Uplink.
 
-The reward is the **Fold Coordinates** card the Fold Gate needs, the plans for the Eternal Forge and the last Codex
-page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
+The reward is the **Fold Coordinates** card the Fold Gate needs and the last journal, Dov Arkell's, which leads to the
+Archive. The Archive's vault holds the plans for the Eternal Forge and the last Codex page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
 Ada's stasis cell, still whole and lit: proof that she's alive.
 
 ## The Relic recipes
@@ -191,14 +198,14 @@ needed once.
 | # | Relic | Recipe (9 slots) | Where the parts come from |
 |---|---|---|---|
 | 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, 2 Ferrite Ingots, Vault Circuit | Buried treasure, the prologue's Iron Vault, Mekanism steel |
-| 2 | Last Breath Locket | Schematic, Golden Apple, Glistering Melon Slice, 2 Emeralds, Gold Ingot, 2 Steel Ingots, Basic Control Circuit | Village trading, farming, Mekanism |
-| 3 | Ember Core | Schematic, 2 Magma Cream, 2 Nether Quartz, 2 Steel Ingots, Lava Bucket, Advanced Control Circuit | The Nether's wastes and basalt deltas, Mekanism |
-| 4 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
-| 5 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
-| 6 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 5's Nether Star), Mekanism |
-| 7 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Forgotten Ingot, Ultimate Control Circuit | The Undergarden's catacombs, the Deep Dark's edge, Mekanism |
-| 8 | Starbreath Regulator | Schematic, Stellaris space suit helmet, Electrolytic Core, 2 Blue Ice, Nether Star, Plutonium Pellet, 2 Ultimate Control Circuits | Chapter 5's Wither and reactor, Stellaris, Mekanism |
-| 9 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Desh Ingots | The SPS, Mekanism, Iron Vault, chapter 8's worlds |
+| 2 | Purity Censer | Schematic, Regalium Crystal, 2 Utherium Crystals, 2 Cloggrum Ingots, 2 Ditchbulb Paste, Energy Tablet | The Undergarden's ores and plants, Mekanism |
+| 3 | Last Breath Locket | Schematic, Golden Apple, Glistering Melon Slice, 2 Emeralds, Gold Ingot, 2 Steel Ingots, Basic Control Circuit | Village trading, farming, Mekanism |
+| 4 | Ember Core | Schematic, 2 Magma Cream, 2 Nether Quartz, 2 Steel Ingots, Lava Bucket, Advanced Control Circuit | The Nether's wastes and basalt deltas, Mekanism |
+| 5 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
+| 6 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
+| 7 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 6's Nether Star), Mekanism |
+| 8 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Desh Ingots | The SPS, Mekanism, Iron Vault, the Moon |
+| 9 | Lumen Lens | Schematic, 2 Tinted Glass, 2 Refined Glowstone Ingots, Golden Carrot, Sculk Sensor, Glow Ink Sac, Ultimate Control Circuit | The Deep Dark's edge, glow squid, Mekanism |
 
 The Lava and Milk Buckets give their buckets back. The Storm Core is Storms' own recipe, the first step of the Weather
 Controller. It takes two Shaken Sand, so earthquakes count toward the Anchor along with every other kind of storm. No
@@ -229,27 +236,33 @@ Elytra (one per End ship). The second set needs one more of each.
 Each tier of armor is crafted from the tier before it: the previous piece goes in the recipe, usually in the hole
 where it sits on a player. So nothing in the chain is a step back, and nothing can be skipped by crafting.
 
-| Tier | Chapter | Made from |
-|---|---|---|
-| Copper | Prologue | Copper ingots (vanilla) |
-| Iron | Salt and Iron | The copper piece and iron |
-| Cloggrum | The Undergarden chapter (new, after Salt and Iron) | The iron piece and cloggrum |
-| Utherium | The Undergarden chapter | The cloggrum piece and utherium |
-| Diamond | The Shrouded Manor | The utherium piece and diamonds |
-| Netherite | Ember and Steam | The diamond piece at a smithing table (vanilla) |
-| Inferium | The Wyrm's Hoard | Mystical Agriculture's recipe with the netherite piece instead of the diamond one |
-| Prudentium, Tertium | Half-Life | Mystical Agriculture's recipes |
-| Imperium, Supremium | Halcyon | Mystical Agriculture's recipes |
-| Dragonsteel (one element) | Beyond the Sky | The supremium piece and dragonsteel |
-| MekaSuit | The Ninth Engine | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) |
-| Eternal Armor | The finale | The MekaSuit piece and Eternium |
+| Tier | Chapter | Made from | Armor / toughness (full set) | Damage taken from a 22-damage hit |
+|---|---|---|---|---|
+| Copper | Prologue | Copper ingots (vanilla) | 10 / 0 | 20.2 |
+| Iron | Salt and Iron | The copper piece and iron | 15 / 0 | 18.5 |
+| Cloggrum | Root and Rot | The iron piece and cloggrum | 20 / 2 | 12.1 |
+| Utherium | Root and Rot | The cloggrum piece and utherium | 21 / 3 | 10.6 |
+| Diamond | The Shrouded Manor | The utherium piece and diamonds | 22 / 4 | 9.1 |
+| Netherite | Ember and Steam | The diamond piece at a smithing table (vanilla) | 23 / 6 | 7.3 |
+| Inferium | The Wyrm's Hoard | Mystical Agriculture's recipe with the netherite piece instead of the diamond one | 24 / 8 | 5.7 |
+| Prudentium | Half-Life | Mystical Agriculture's recipe | 26 / 10 | 4.4 |
+| Tertium | Half-Life | Mystical Agriculture's recipe | 28 / 12 | 4.4 |
+| Imperium | Halcyon | Mystical Agriculture's recipe | 30 / 14 | 4.4 |
+| Supremium | Halcyon | Mystical Agriculture's recipe | 32 / 16 | 4.4 |
+| Dragonsteel (one element) | Beyond the Sky | The supremium piece and dragonsteel | 36 / 20 | 4.4 |
+| MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
+| Eternal Armor | The finale | The MekaSuit piece and Eternium | Blocks everything outside the Fold | 0 |
 
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
-- **Stats:** the companion mod sets each tier's armor and toughness, so every tier is a clear step up. Mystical
-  Agriculture has no setting for it; dragonsteel's are in Ice and Fire's config. AttributeFix already lifts the
-  vanilla caps (30 armor, 20 toughness). The numbers are still to decide.
+- **Stats:** the companion mod sets each tier's armor and toughness to the table's numbers, split across the four
+  pieces the way vanilla splits them, so every tier is a clear step up. Mystical Agriculture has no setting for it;
+  dragonsteel's are in Ice and Fire's config. AttributeFix already lifts the vanilla caps (30 armor, 20 toughness).
+  From Prudentium up, armor already cuts a 22-damage hit by the most it can (80%), so the higher tiers keep that cut
+  against harder hits. Diamond and netherite have less toughness than vanilla's (8 and 12), but more armor, and
+  against a hit that size they protect a little better than vanilla's.
+- **Protection enchantments and heart canisters** stack on top of these numbers.
 - **Froststeel is out.** The Undergarden has no setting for it, so data overrides turn off its recipes and its ore.
 - **The antimatter quest gives three antimatter pellets,** so the pellet a player makes plus the gift build a whole
   MekaSuit. The MekaSuit modules that take antimatter aren't part of the story.
@@ -317,14 +330,14 @@ scavenged. The companion mod's recipe:
 | Square | Chapter | Component |
 |---|---|---|
 | 1 | Salt and Iron | Prismarine Crystals (a guardian farm) |
-| 2 | The Shrouded Manor | Totem of Undying (the Evoker data model) |
-| 3 | Ember and Steam | Blaze Powder |
-| 4 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
-| 5 | Half-Life | Polonium Pellet (fission waste) |
-| 6 | Halcyon | Charged Ender Pearl (a charged enderman farm in a Weather Controller's thunderstorm chunk) |
-| 7 | The Deep Archive | Sculk, from a sculk catalyst farm |
-| 8 | Beyond the Sky | Desh Ingot (desh ore is only on the Moon) |
-| 9 | The Ninth Engine | Antimatter Pellet (SPS) |
+| 2 | Root and Rot | Gloomgourd (an Undergarden crop farm; check in game that it grows outside the Undergarden) |
+| 3 | The Shrouded Manor | Totem of Undying (the Evoker data model) |
+| 4 | Ember and Steam | Blaze Powder |
+| 5 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
+| 6 | Half-Life | Polonium Pellet (fission waste) |
+| 7 | Halcyon | Charged Ender Pearl (a charged enderman farm in a Weather Controller's thunderstorm chunk) |
+| 8 | Beyond the Sky | Antimatter Pellet (SPS) |
+| 9 | The Deep Archive | Sculk, from a sculk catalyst farm |
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
 recipe puts the whole cost on power. The Blend adds a cost from every chapter, keeps the Codex reveal meaningful,
@@ -368,9 +381,12 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 ### The Eternal Blade
 
 - The only weapon that can hurt Entropy.
-- **All-powerful, except in the Fold:** outside the Fold it matches Modern Industrialization's Quantum Sword in
-  ATM 10 and kills anything in one hit. In the Fold it hits about as hard as a dragonsteel sword did in the chapters
-  before.
+- **A hit does 10,000 damage, and an Arc Blade 15,000,** everywhere. Blade damage ignores armor and Protection, so
+  all of it lands. The toughest mobs found in the pack so far have hundreds of health, not thousands (the Warden has
+  500, Ice and Fire's Dread Queen 750), so outside the Fold the Blade kills anything in one hit, the way Modern
+  Industrialization's Quantum Sword did in ATM 10.
+- **In the Fold it meets its match:** Entropy has about **1,000,000 health** (a draft), about a hundred hits, so
+  there the Blade feels about as strong as dragonsteel did against the bosses before it.
 - **Arc Blade (secondary fire):** a key bind throws a spinning arc blade in the direction the player is looking. It
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
 
@@ -428,7 +444,7 @@ there's still a reason to have built it. This is a draft list:
 
 - **The frame:** 14 **Eternium Frame** blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners
   included, around a 2×3 opening. One of them is the **Gate Controller**, with a power input and a slot for the
-  **Fold Coordinates**, the data card recorded at [the Breach](#the-breach) in chapter 9.
+  **Fold Coordinates**, the data card recorded at [the Breach](#the-breach) in chapter 8.
 - **Why it's safe to open:** Entropy can't unmake Eternium or pass through it, and the Gate's opening is a field
   strung between Eternium frames. Players can go through; Entropy can't.
 - **Opening it:** a charge of **90 billion FE** (5 minutes of the reference plant).
@@ -459,10 +475,10 @@ arena.
 A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 
 - **Untouchable without the Blade:** every other damage source does nothing.
-- **Unmaking damage:** its attacks ignore all armor except the Eternal Armor's shield. With the shield down, a hit
-  is close to lethal.
+- **Unmaking damage:** its attacks ignore every armor but the Eternal Armor. The shield takes them first; once it's
+  empty, the armor protects about as well as dragonsteel did, so a few hits in a row can kill.
 - **The nine weapons:** as its health drops it cycles through Flood, the Verdict, Inferno, Shockwave, Fallout,
-  Tempest, Blackout, Vacuum and Siphon. Each applies its own effect that only the Crown blocks, so other mods' gear
+  Tempest, Blackout, Blight and Siphon. Each applies its own effect that only the Crown blocks, so other mods' gear
   can't stand in for it.
 - **Shield pylons:** four pylons around the arena shield Entropy. They must all be destroyed within a set window or
   they rebuild. The window depends on how many players are in the Fold when the first pylon falls:
@@ -475,7 +491,8 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   | 4 or more | 8 seconds |
 
   A solo player with creative flight and the Arc Blade can make the rounds in 30 seconds; a team has to split up.
-- **Health scales with the team, within limits:** base health is tuned for a solo fight of about 10 to 15 minutes,
+- **Health scales with the team, within limits:** base health (about 1,000,000 to start) is tuned for a solo fight of
+  about 10 to 15 minutes,
   across three stages with the pylons rebuilding between stages. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
 - **Victory:** the first time Entropy falls, Ada's cell can open at last. A player offers it a **Block of
@@ -628,10 +645,14 @@ from the same list of mods.
   100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks). It rules out spots by
   biome before working out the terrain's height there, which in this pack's worlds takes tens of milliseconds.
 
+**Built to the old chapter order:** the quest book and the companion mod's Relics still follow the order from
+before Root and Rot: the Undergarden inside the Deep Archive, Petra Quill's Starbreath Regulator in Beyond the Sky,
+and a separate Ninth Engine chapter. Moving them to the order above is the next step.
+
 **Stopgaps until the vaults exist:** each chapter's vault quest asks players to find the structure the vault will be
 in, and gives the next journal as its reward.
 
-**Later phases:** the vault structures, the Waygate and Halcyon, Ada's workshop world, the Breach and the Uplink, the
+**Later phases:** the vault structures, the Waygate and Halcyon, Ada's workshop on the Moon, the Breach and the Uplink, the
 Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor and Blade, the Fold and Entropy. Their
 items already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't
 be completed yet. All textures are placeholders.
@@ -641,16 +662,13 @@ be completed yet. All textures are placeholders.
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
    well built), then set the shield and Arc Blade costs to match.
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
-3. **Entropy's health, the shield's size and the Arc Blade's cooldown:** play testing.
+3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
+   testing.
 4. **The Breach:** how long players hold it and how hard the constructs hit.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.
-7. **Ada's workshop world:** Stellaris on 26.1.2 has only the Moon and Earth orbit, with no colder world for chapter 8.
-   Either the companion mod adds a frozen world of its own (reached by Stellaris rocket if Stellaris allows it), or
-   the workshop moves to the far side of the Moon.
-8. **Armor numbers:** each tier's armor and toughness (see [The armor chain](#the-armor-chain)).
-9. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
+7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
 
 ## Remind John later
