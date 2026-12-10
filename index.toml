@@ -50,7 +50,7 @@ hash = "394a0a73c49549b512b9570182524f96c14f12c321c377931d41f8a18e5e2af0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_wyrms_hoard.json5"
-hash = "59dad13d0417828af05b5910070fa55d8a550f515af1a0f0f86f546dddd59e26"
+hash = "e88aecdeb9d1098e0c7f321561e7be8db93044a741a3b57d27d884f26e81974e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_half_life.json5"
@@ -106,7 +106,7 @@ hash = "0f579e7dde69776f3ddc79ebc274208daa093e08ceb20d789198f8f11f389551"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_wyrms_hoard.json5"
-hash = "32c0577e9ee3f79618d88d9bedf38bef32422f47ec4c2b76f66240235c131182"
+hash = "bc4458da3ae2f78aebafbc1db9a7974ed2aea9c7c45ab637b45ceca9330bd07c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_half_life.json5"

@@ -730,50 +730,146 @@ c.q("skulls", 14.5, -1, "Wither Skeletons", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. The Wyrm's Hoard
+# The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
+# shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
+# its ingredient: the trial chambers' breeze rod, the jetpack, the Elite Control Circuit, and Powah's energized steel
+# along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons.
 c = chapter(4, "chapter_4_wyrms_hoard", "The Wyrm's Hoard", "Sefa Lind's vault, in a dragon's roost: only flight reaches it.", EB + "skyward_gyroscope")
 opening(c, 4, "chapter_3_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
     "",
-    "Her Schematic waits in the End, on a ship beside the elytra. The Skyward Gyroscope she designed gives true flight."])
-c.q("eyes", 2.5, -3, "Eyes of Ender", [
-    "Blaze powder (from the fortress's blazes) and an ender pearl make an Eye of Ender. Throw one and follow it: it flies toward the nearest stronghold and sinks into the ground above it. The End portal inside needs up to twelve."],
-    [item("minecraft:ender_eye", 12)], deps=["journal"], rewards=[levels(2)])
-c.q("end", 4.5, -3, "The End", ["Find the stronghold, fill the portal and go through."],
-    [dimension("minecraft:the_end", "Enter the End")], deps=["eyes"], rewards=[levels(3)])
-c.q("dragon", 6.5, -3, "The Ender Dragon", ["The dragon guards the island. Beat it to open the way to the outer islands."],
+    "Her Schematic is somewhere in the End cities, past the Ender Dragon. The Skyward Gyroscope she designed gives true flight."])
+
+# The End
+c.q("eyes", 0, -6.25, "Eyes of Ender", [
+    "An ender pearl and blaze powder make an Eye of Ender. Throw one and it flies a few blocks toward the nearest stronghold, then drops back to you, or shatters, about one time in five. The End portal holds twelve, and usually has a few already."],
+    [item("minecraft:ender_eye", 12)], deps=["journal", "chapter_3_ember_and_steam/pearls", "chapter_3_ember_and_steam/blazes"], rewards=[levels(2)])
+c.q("stronghold", 1.75, -6.25, "The Stronghold", [
+    "Follow the eyes until one sinks into the ground, then dig. A stronghold is a maze of stone-brick corridors, cells and libraries, with silverfish in the walls. The portal room has a pool of lava under the frame and a silverfish spawner on the stairs."],
+    [structure("minecraft:stronghold", "Find a stronghold")], deps=["eyes"], rewards=[levels(2)])
+c.q("end", 3.25, -6.25, "The End", [
+    "Fill the empty frames with eyes and the portal opens. The only ways home are beating the dragon or dying, so go in ready: good armor, food, blocks to climb with, a bow and plenty of arrows.",
+    "",
+    "Endermen are everywhere. A carved pumpkin on your head lets you look at them safely."],
+    [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)])
+c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
+    "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; climb up to break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
+    "",
+    "Beds explode in the End too, and the dragon takes the blast."],
     [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)])
-c.q("city", 8.5, -3, "End Cities", ["The outer islands are dotted with End cities. Some have a ship. Shulkers guard them; the Gyroscope takes two of their shells."],
-    [structure("minecraft:end_city", "Find an End city"), item("minecraft:shulker_shell", 2)], deps=["dragon"], rewards=[levels(3)])
-c.q("elytra", 10.5, -4, "Elytra", ["Every End ship carries a pair of elytra."], [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
-c.q("schematic", 10.5, -2, "The Gyroscope's Schematic", ["On the ship, beside the elytra."],
+c.q("breath", 4.75, -7.75, "Dragon's Breath", [
+    "Hold an empty bottle in the purple cloud the dragon breathes while it perches. Dragon's breath turns splash potions into lingering ones."],
+    [item("minecraft:dragon_breath", 3)], deps=["dragon"], optional=True, rewards=[levels(1)])
+c.q("end_egg", 6.25, -7.75, "The Dragon Egg", [
+    "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item."],
+    [item("minecraft:dragon_egg")], deps=["dragon"], optional=True, rewards=[levels(3)])
+c.q("outer", 6.25, -6.25, "The Outer Islands", [
+    "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands."],
+    [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)])
+c.q("city", 7.75, -6.25, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
+    [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)])
+c.q("elytra", 10.75, -8.25, "Elytra", [
+    "Every End ship carries a pair, in an item frame at its stern. Wear them in the chest slot and press jump while falling to glide. Phantom membranes mend them at an anvil."],
+    [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
+c.q("schematic", 9.25, -6.25, "The Gyroscope's Schematic", [
+    "Sefa left it in an End city. About one treasure chest in four holds it, so search the towers and the ships until it turns up."],
     [item(EB + "schematic_gyroscope")], deps=["city"], rewards=[levels(3)], shape="diamond")
-c.q("trial", 2.5, -0.5, "Trial Chambers", ["Breezes guard the trial chambers. One breeze rod is enough."],
-    [structure("minecraft:trial_chambers", "Find trial chambers"), item("minecraft:breeze_rod")], deps=["journal"], rewards=[levels(3)])
-c.q("energizing", 2.5, 1.5, "Energizing", [
-    "Powah's Energizing Orb (a dielectric casing, glass and dielectric rods), surrounded by Energizing Rods, charges items with power: an iron ingot and a gold ingot become two energized steel. A starter rod takes two small capacitors, a casing, a rod and nether quartz; a basic rod, two capacitors, a casing, a starter rod and a block of quartz."],
-    [item("powah:energizing_orb"), item("powah:energizing_rod_basic", 2), item("powah:steel_energized", 2)],
-    deps=["journal", "chapter_3_ember_and_steam/casing", "chapter_3_ember_and_steam/capacitors", "chapter_3_ember_and_steam/quartz"], rewards=[levels(3)])
-c.q("tin", 2.5, 3.5, "Tin", [
+c.q("shulkers", 7.75, -4.75, "Shulker Shells", [
+    "Shulkers hide in purpur shells on the towers and fire homing bullets that make you float. Fight them where a fall won't kill you, and drink milk to come down. Each drops its shell half the time; the Gyroscope takes two."],
+    [item("minecraft:shulker_shell", 2)], deps=["city"], rewards=[levels(2)])
+c.q("fireworks", 12.25, -8.75, "Firework Rockets", [
+    "A paper and a gunpowder make three rockets. Use one while gliding for a burst of speed; up to three gunpowder makes each burst last longer."],
+    [item("minecraft:firework_rocket", 16)], deps=["elytra"], rewards=[levels(1)])
+c.q("shulker_box", 6.25, -4.5, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
+    [item("minecraft:shulker_box")], deps=["shulkers"], optional=True, rewards=[levels(1)])
+
+# Trial chambers
+c.q("trial", 1.75, -3.25, "Trial Chambers", [
+    "Copper and tuff halls deep underground, usually between Y -40 and -20. A Trial Explorer map from a journeyman cartographer leads to one. Their spawners release a wave of mobs for every player nearby, and pay out when the wave is beaten."],
+    [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["journal"], rewards=[levels(2)])
+c.q("breeze", 3.25, -3.25, "Breezes", [
+    "Breezes hop around, shrug off arrows, and fire gusts that knock you back, so close in with a sword. Each drops a breeze rod or two. The Gyroscope takes one, and a rod crafts into four wind charges, which launch you up when thrown at your feet."],
+    [kill("minecraft:breeze"), item("minecraft:breeze_rod", 2)], deps=["trial"], rewards=[levels(3)])
+c.q("keys", 3.25, -4.5, "Trial Keys", [
+    "A beaten trial spawner drops trial keys. Each opens one of the chambers' vaults once, for diamonds, emeralds, enchanted gear, golden apples, even a trident."],
+    [item("minecraft:trial_key")], deps=["trial"], optional=True, rewards=[levels(2)])
+c.q("mace", 4.75, -4.5, "The Mace", [
+    "A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.",
+    "",
+    "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
+    [item("minecraft:mace")], deps=["breeze"], optional=True, rewards=[levels(3)])
+
+# Mekanism: the jetpack
+c.q("tin", 1.75, -1.5, "Tin", [
     "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
     [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_tin")
-c.q("jetpack", 4.5, 3.5, "Jetpack", [
-    "Three tin ingots, two steel ingots, a Basic Control Circuit and a Basic Chemical Tank (osmium and redstone). Fill it with hydrogen from the Electrolytic Separator. It's no replacement for flight, but it's a start, and the Gyroscope is built around one."],
-    [item("mekanism:jetpack")], deps=["tin", "chapter_3_ember_and_steam/separator"], rewards=[levels(2)])
-c.q("reinforced", 2.5, 5.5, "Reinforced Alloy", [
-    "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: Enriched Diamond is worth 80 diamond in the infuser. Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
-    [item("mekanism:alloy_reinforced", 2)], deps=["journal", "chapter_1_salt_and_iron/enrichment"], rewards=[levels(2)])
-c.q("circuit", 4.5, 5.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
+c.q("tank", 1.75, 0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and the jetpack is built around one."],
+    [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)])
+c.q("jetpack", 3.25, -0.75, "Jetpack", [
+    "Three tin ingots, two steel ingots, a Basic Control Circuit and the Basic Chemical Tank. It's no replacement for flight, but it gets you up a cliff, and the Gyroscope is built around one."],
+    [item("mekanism:jetpack")], deps=["tin", "tank", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"], rewards=[levels(2)])
+c.q("hydrogen", 4.75, -1.75, "Fuelled Up", [
+    "The jetpack burns hydrogen. Put it in the slot under the Electrolytic Separator's hydrogen tank and it fills. Hold jump to rise; the mode key cycles its modes, hover among them."],
+    [check("My jetpack has hydrogen in it")], deps=["jetpack", "chapter_3_ember_and_steam/separator"], rewards=[levels(1)], icon="mekanism:jetpack")
+
+# Mekanism: diamond infusion
+c.q("enriched", 1.75, 1.5, "Enriched Diamond", [
+    "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: an Enriched Diamond is worth 80 diamond in the infuser."],
+    [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "prologue/diamonds"], rewards=[levels(1)])
+c.q("reinforced", 3.25, 1.5, "Reinforced Alloy", ["Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
+    [item("mekanism:alloy_reinforced", 2)], deps=["enriched", "chapter_1_salt_and_iron/alloy"], rewards=[levels(2)])
+c.q("circuit", 4.75, 1.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
     [item("mekanism:elite_control_circuit", 2)], deps=["reinforced", "chapter_3_ember_and_steam/circuit"], rewards=[levels(2)])
-relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0.5, [
+c.q("runners", 1.75, 3.5, "Free Runners", [
+    "Two Infused Alloy, two Basic Control Circuits and two Energy Tablets. While they hold a charge, they cancel fall damage and step you up full blocks. Charge them in an Energy Cube's slot."],
+    [item("mekanism:free_runners")], deps=["journal", "chapter_1_salt_and_iron/alloy", "chapter_2_shrouded_manor/energy_tablet"], rewards=[levels(2)])
+
+# Powah: energizing
+c.q("orb", 0, 5.5, "Energizing Orb", [
+    "Three glass across the top, glass either side of a dielectric casing, three horizontal dielectric rods along the bottom.",
+    "",
+    "Put the ingredients of a recipe into the orb and Energizing Rods pour power into them until they become something new."],
+    [item("powah:energizing_orb")], deps=["journal", "chapter_3_ember_and_steam/casing", "chapter_3_ember_and_steam/rods"], rewards=[levels(2)])
+c.q("energizing_rods", 1.75, 5.5, "Energizing Rods", [
+    "Two Tiny Capacitors, a casing, a dielectric rod and a nether quartz. Set rods within four blocks of the orb and power them by cable; each starter rod passes on 100 FE/t."],
+    [item("powah:energizing_rod_starter", 2)], deps=["orb", "chapter_3_ember_and_steam/capacitors", "chapter_3_ember_and_steam/quartz"], rewards=[levels(2)])
+c.q("energized", 3.25, 5.5, "Energized Steel", [
+    "An iron ingot and a gold ingot in the orb become two energized steel, for 10,000 FE. The Gyroscope takes two, and Powah's hardened tier many more."],
+    [item("powah:steel_energized", 4)], deps=["energizing_rods"], rewards=[levels(2)])
+c.q("hardened", 4.75, 6.75, "Hardened Capacitors", [
+    "Craft two Basic Capacitors together into a Large one, then set it among four energized steel and four dielectric paste."],
+    [item("powah:capacitor_hardened", 2)], deps=["energized"], rewards=[levels(2)])
+c.q("furnator", 6.25, 6.75, "A Stronger Furnator", [
+    "Two Basic Capacitors, a casing, five iron ingots and your starter Furnator make a Basic Furnator: 80 FE/t. Two Hardened Capacitors, a casing, five energized steel and the Basic Furnator make a Hardened one: 200 FE/t.",
+    "",
+    "Every Powah machine climbs the tiers the same way."],
+    [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "chapter_3_ember_and_steam/generator"], rewards=[levels(3)])
+
+relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0, [
     "The Schematic, an elytra, a jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
     "",
     "Creative flight, no fall damage, and nothing knocks you back."],
-    ["elytra", "schematic", "trial", "energizing", "jetpack", "circuit"])
-vault_quest(c, 4, 15, 0.5, "The Roost", ["Find a dragon's roost (fire, ice or lightning) and get inside."],
+    ["elytra", "schematic", "shulkers", "breeze", "jetpack", "circuit", "energized"])
+vault_quest(c, 4, 15, 0, "The Roost", ["Find a dragon's roost (fire, ice or lightning) and get inside."],
     [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
-c.q("dragonsteel", 15, 3, "Dragonsteel", ["Dragon blood and iron make dragonsteel, the best gear Ice and Fire has."],
-    [item("iceandfire:dragonsteel_fire_ingot", title="Any dragonsteel ingot")], deps=["vault"], optional=True, rewards=[levels(5)])
-c.q("shulker_farm", 17, 3, "Shulker Farm", ["Shulker shells are one of the Codex's squares. A farm, or a Shulker data model, keeps them coming."],
+
+# Ice and Fire's dragons
+c.q("slayer", 17.25, -1.5, "Dragon Slayer", [
+    "Every roost has its dragon. With the Gyroscope you can fight it in the air. Its body stays where it falls: right-click it to strip it for scales, bones and its heart, and use an empty bottle on it for blood. A female drops an egg."],
+    [tag("iceandfire:dragon_hearts", 1, "A dragon heart")], deps=["vault"], optional=True, rewards=[levels(10)], icon="iceandfire:fire_dragon_heart")
+c.q("hatch", 18.75, -1.5, "A Dragon of Your Own", [
+    "Set the egg in an open flame if it's a fire dragon's, underwater if it's an ice dragon's, or out in the rain if it's a lightning dragon's, and wait a long time. The hatchling bonds with the nearest player. Feed it meat and it grows."],
+    [check("My dragon has hatched")], deps=["slayer"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonegg_red")
+c.q("forge", 20.25, -1.5, "Dragonforge", [
+    "Nine dragon scales make a scale block. Scale blocks and stone bricks make Dragonforge Bricks, and eight bricks around the heart of a dragon make a Dragonforge Core. Build the Core into the middle of a 3×3×3 of bricks, with an Aperture (bricks and iron) where your dragon can see it.",
+    "",
+    "A dragon of the same kind breathing into the Aperture fires the forge."],
+    [check("My dragonforge is built")], deps=["hatch"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonforge_fire_brick")
+c.q("dragonsteel", 20.25, 0, "Dragonsteel", [
+    "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has."],
+    [tag("iceandfire:dragon_steels", 1, "Any dragonsteel ingot")], deps=["forge"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonsteel_fire_ingot")
+c.q("shulker_farm", 17.25, 1.5, "Shulker Farm", [
+    "Shulker shells are one of the Codex's squares. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
@@ -1247,12 +1343,20 @@ REWARDS = {
         "skulls": (4, ("wstweaks:fragment", 4)),
     },
     "chapter_4_wyrms_hoard": {
-        "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "end": (5, "minecraft:carved_pumpkin"),
-        "dragon": (15, ("minecraft:ender_pearl", 8)), "city": (5, potion("slow_falling", 2)), "elytra": (5, ("minecraft:firework_rocket", 32)),
-        "schematic": (5, ("minecraft:shulker_shell", 2)), "trial": (5, ("minecraft:trial_key", 2)),
-        "energizing": (4, ("powah:energizing_rod_basic", 2)), "tin": (2, ("mekanism:ingot_tin", 3)),
-        "jetpack": (3, ("mekanism:advanced_control_circuit", 2)), "reinforced": (3, ("minecraft:diamond", 2)),
-        "circuit": (3, "mekanism:elite_control_circuit"), "relic": (20, ("minecraft:wind_charge", 16)), "vault": (25,),
+        "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "stronghold": (3, ("minecraft:arrow", 32)),
+        "end": (5, "minecraft:carved_pumpkin"), "dragon": (15, ("minecraft:ender_pearl", 8)), "breath": (2, ("minecraft:glass_bottle", 6)),
+        "end_egg": (3, ("minecraft:experience_bottle", 8)), "outer": (3, ("minecraft:ender_pearl", 4)), "city": (5, potion("slow_falling", 2)),
+        "elytra": (5, ("minecraft:phantom_membrane", 4)), "schematic": (5, ("mekanism:ingot_steel", 2)), "shulkers": (3, "minecraft:milk_bucket"),
+        "fireworks": (2, ("minecraft:gunpowder", 8)), "shulker_box": (2, ("minecraft:chest", 2)),
+        "trial": (4, ("minecraft:golden_carrot", 8)), "breeze": (4, ("minecraft:wind_charge", 8)), "keys": (3, "minecraft:ominous_bottle"),
+        "mace": (4, ("minecraft:experience_bottle", 8)),
+        "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)), "jetpack": (3, ("mekanism:advanced_control_circuit", 2)),
+        "hydrogen": (2, ("mekanism:basic_pressurized_tube", 8)), "enriched": (2, "minecraft:diamond"), "reinforced": (3, ("minecraft:diamond", 2)),
+        "circuit": (3, "mekanism:elite_control_circuit"), "runners": (3, "mekanism:energy_tablet"),
+        "orb": (3, ("minecraft:glass", 8)), "energizing_rods": (3, ("minecraft:quartz", 8)), "energized": (3, ("minecraft:gold_ingot", 4)),
+        "hardened": (3, ("powah:dielectric_paste", 16)), "furnator": (4, ("minecraft:coal_block", 8)),
+        "relic": (20, ("minecraft:wind_charge", 16)), "vault": (25,),
+        "slayer": (10, ("minecraft:glass_bottle", 4)), "hatch": (5, ("minecraft:cooked_beef", 16)), "forge": (5, ("minecraft:stone_bricks", 32)),
         "dragonsteel": (5, "iceandfire:dragonsteel_fire_ingot"), "shulker_farm": (5, "minecraft:shulker_box"),
     },
     "chapter_5_half_life": {
