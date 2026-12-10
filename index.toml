@@ -178,19 +178,27 @@ hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
 
 [[files]]
 file = "config/tombstone-common.toml"
-hash = "76e3854e59f28506c084273d31a1ddc70dcc57c117563c30a4f81dd55c6260c5"
+hash = "45982c465f34415d16493b42985de7d5016febfb31978d52d8bfa2439c7c132b"
 
 [[files]]
 file = "config/tombstone-server.toml"
-hash = "e79b5c16f7736a5def605c9baa05932944f69725a2ec689556e7fdd99eca4fb8"
+hash = "a60e5ecd4c23f9d823af0ae3f9410346d32289a16c443f200224301d310ec323"
 
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
-hash = "1eae2e61af7666111c96362ef0ee2209faf7e4e03e9847c251ab0542e51135fe"
+hash = "123407e64f1696d5cc1d1b0291d790ba5d0f0c5671f650460cab363776b3914c"
 
 [[files]]
 file = "kubegroovy/data/constructionstick/tags/block/non_placable.json"
 hash = "f77b3246802d566888bc393d5648a65ae0cd720b6764d20cdd1c80b3d844dd3a"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/loot_modifiers/remove_removed_items.json"
+hash = "16b75dc689474a347cd22e38f3fe243ffa16ce56c821b3b3e458b9b6cd9c6a30"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/tags/item/removed.json"
+hash = "3e270af49cb4f900229490692e38518cd4e3a50ae62909afc4fc73adf278edb0"
 
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_boots.json"
@@ -359,6 +367,46 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/pylons/recipe/protection_pylon.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/ankh_of_prayer.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/bone_needle.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/bone_scepter.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/fishing_rod_of_misadventure.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/impregnated_diamond.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/receptacle_capturable_type.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/strange_scroll.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/recipe/strange_tablet.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/tombstone/tags/worldgen/biome/has_structure/abandoned_grave_land.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubegroovy/data/tombstone/tags/worldgen/biome/has_structure/abandoned_grave_ocean.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/blast_froststeel_item.json"

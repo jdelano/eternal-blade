@@ -1,0 +1,212 @@
+{
+  "values": [
+    {
+      "id": "tombstone:ankh_of_prayer",
+      "required": false
+    },
+    {
+      "id": "tombstone:bag_of_seeds",
+      "required": false
+    },
+    {
+      "id": "tombstone:bone_needle",
+      "required": false
+    },
+    {
+      "id": "tombstone:bone_scepter",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_disenchantment",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_magic_impregnation",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_oblivion",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_recycling",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_repairing",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_scribe",
+      "required": false
+    },
+    {
+      "id": "tombstone:book_of_soulbound",
+      "required": false
+    },
+    {
+      "id": "tombstone:christmas_gift",
+      "required": false
+    },
+    {
+      "id": "tombstone:christmas_hat",
+      "required": false
+    },
+    {
+      "id": "tombstone:dust_of_frost",
+      "required": false
+    },
+    {
+      "id": "tombstone:dust_of_vanishing",
+      "required": false
+    },
+    {
+      "id": "tombstone:fishing_rod_of_misadventure",
+      "required": false
+    },
+    {
+      "id": "tombstone:flying_carpet",
+      "required": false
+    },
+    {
+      "id": "tombstone:gemstone_of_familiar",
+      "required": false
+    },
+    {
+      "id": "tombstone:gemstone_of_guardian",
+      "required": false
+    },
+    {
+      "id": "tombstone:gemstone_of_merchant",
+      "required": false
+    },
+    {
+      "id": "tombstone:gemstone_of_prayer",
+      "required": false
+    },
+    {
+      "id": "tombstone:impregnated_diamond",
+      "required": false
+    },
+    {
+      "id": "tombstone:lollipop",
+      "required": false
+    },
+    {
+      "id": "tombstone:lost_tablet",
+      "required": false
+    },
+    {
+      "id": "tombstone:magic_scroll",
+      "required": false
+    },
+    {
+      "id": "tombstone:readable_scroll",
+      "required": false
+    },
+    {
+      "id": "tombstone:receptacle_of_familiar",
+      "required": false
+    },
+    {
+      "id": "tombstone:receptacle_of_soul",
+      "required": false
+    },
+    {
+      "id": "tombstone:ritual_flute",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_aquatic_life",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_feather_fall",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_frost_resistance",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_knowledge",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_lightning_resistance",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_mercy",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_preservation",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_projectile_reflection",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_purification",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_reach",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_true_sight",
+      "required": false
+    },
+    {
+      "id": "tombstone:scroll_of_unstable_intangibility",
+      "required": false
+    },
+    {
+      "id": "tombstone:seeker_rod",
+      "required": false
+    },
+    {
+      "id": "tombstone:smoke_ball",
+      "required": false
+    },
+    {
+      "id": "tombstone:strange_scroll",
+      "required": false
+    },
+    {
+      "id": "tombstone:strange_tablet",
+      "required": false
+    },
+    {
+      "id": "tombstone:tablet_of_assistance",
+      "required": false
+    },
+    {
+      "id": "tombstone:tablet_of_cupidity",
+      "required": false
+    },
+    {
+      "id": "tombstone:tablet_of_guard",
+      "required": false
+    },
+    {
+      "id": "tombstone:tablet_of_home",
+      "required": false
+    },
+    {
+      "id": "tombstone:tablet_of_recall",
+      "required": false
+    },
+    {
+      "id": "tombstone:villager_gift",
+      "required": false
+    },
+    {
+      "id": "tombstone:voodoo_poppet",
+      "required": false
+    }
+  ]
+}

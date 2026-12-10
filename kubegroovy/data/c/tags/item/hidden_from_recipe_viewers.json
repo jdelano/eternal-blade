@@ -73,6 +73,10 @@
     {
       "id": "undergarden:froststeel_sword",
       "required": false
+    },
+    {
+      "id": "#eternalblade:removed",
+      "required": false
     }
   ]
 }

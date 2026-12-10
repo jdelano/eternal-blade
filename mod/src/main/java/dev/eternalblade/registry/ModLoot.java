@@ -3,6 +3,7 @@ package dev.eternalblade.registry;
 import com.mojang.serialization.MapCodec;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.loot.AddItemModifier;
+import dev.eternalblade.loot.RemoveItemsModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -14,6 +15,8 @@ public final class ModLoot {
 
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddItemModifier>> ADD_ITEM =
             MODIFIERS.register("add_item", () -> AddItemModifier.CODEC);
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<RemoveItemsModifier>> REMOVE_ITEMS =
+            MODIFIERS.register("remove_items", () -> RemoveItemsModifier.CODEC);
 
     private ModLoot() {}
 }

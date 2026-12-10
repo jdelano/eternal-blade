@@ -1,0 +1,5 @@
+{
+  "type": "eternalblade:remove_items",
+  "conditions": [],
+  "tag": "eternalblade:removed"
+}

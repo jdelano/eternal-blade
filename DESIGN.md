@@ -487,9 +487,24 @@ into or out of the Fold: Mekanism teleporters, Waystones, FTB Essentials' `/home
 Otherwise players could build a teleporter inside on their first visit and never need the Gate again, or step out
 mid-fight and come back to a weakened Entropy. Teleporting within the Fold (ender pearls, chorus fruit) still works,
 and players who die respawn at home as usual. Each teleport mod needs a test, to confirm it goes through the event
-the companion mod cancels. Corail Tombstone's don't: its Grave's Key and tablets move the player themselves and fire
-only `PlayerChangedDimensionEvent`, after the move, never the cancelable `EntityTravelToDimensionEvent`. So the seal
-also listens for that event and sends straight back anyone who reached or left the Fold any way but the Gate.
+the companion mod cancels.
+
+**Coming back by Grave's Key.** One way in skips the Gate on purpose. A player who dies in the Fold can teleport back
+to their grave with Corail Tombstone's Grave's Key (crafted with an ender pearl). Tombstone moves them itself, firing
+only `PlayerChangedDimensionEvent` after the move and never the cancelable `EntityTravelToDimensionEvent`, so the
+seal can't stop it, and lets it happen:
+
+- **While they're a ghost, Entropy can't see them.** They arrive with Tombstone's Ghostly Shape (a key's teleport
+  cuts it to 10 seconds) and can reach their grave. A player whose ghost has already worn off (it lasts two minutes
+  after respawning) gets 10 seconds of it from the seal on arrival.
+- **Once the ghost fades, Entropy sees them.** Recovering the grave cuts Ghostly Shape to 5 seconds; when it ends, a
+  message says that Entropy finds them unworthy, because they didn't come through the Gate, and it **banishes them to
+  a random spot in the Overworld**, like an `/rtp`: safe ground on the surface, 1,000 to 5,000 blocks from world
+  spawn (a draft). Their things go with them. A key gets back what was lost in the Fold, never a way into the fight;
+  `/home` gets them home from wherever they land.
+- **Every other move into the Fold that skips the cancelable event** is banished the same way at once, and a move out
+  of it that skips the event is undone. Tombstone's other teleports (its tablets) are off in this pack, so this is a
+  safety net.
 
 During the fight the base's power plant has to feed the Gate and the Uplink at the same time, which makes the power
 build part of the finale.
@@ -579,14 +594,14 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).
-- **Graves in the Fold:** a player who dies in the Fold leaves their grave there, and Corail Tombstone's Grave's Key,
-  once crafted with an ender pearl, teleports you to your grave. The seal sends a key user straight back (see
-  [the Fold](#the-finale-the-fold)), so the way back to a grave in the Fold is the Gate; test it.
-- **Corail Tombstone's teleports:** a Lost Tablet finds places only in the world it's used in, so it can't open
-  Halcyon, the Moon or the Fold early, and never the companion mod's structures (`config/tombstone-common.toml`). The
-  Tablet of Cupidity is off (`config/tombstone-server.toml`): it teleports to a random loaded loot chest, which could
-  be one inside a Meridian vault, past the Relic's door. The Grave's Key and the Tablets of Home, Recall and
-  Assistance stay: they go only where a player has been, like `/home`, `/back` and `/tpa`.
+- **Graves in the Fold:** a player who dies in the Fold leaves their grave there. Their Grave's Key takes them back to
+  it, and once they've recovered it Entropy banishes them to a random spot in the Overworld (see
+  [Coming back by Grave's Key](#the-finale-the-fold)); test it.
+- **Corail Tombstone without its magic:** the pack keeps its graves, Ghostly Shape, the Grave's Key, its enchantments
+  and its decorative blocks, and takes out everything else (see MODS.md). Its tablets could teleport into a Meridian
+  vault past the Relic's door (Cupidity), find a Halcyon or Moon structure before the story gets there (Lost
+  Tablets), or move a player into the Fold; its Flying Carpet gave creative flight before the Skyward Gyroscope, and
+  its Receptacle of Soul and Voodoo Poppet stood in for the Last Breath Locket.
 
 ## How it's built
 

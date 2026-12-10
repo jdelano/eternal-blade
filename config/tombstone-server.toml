@@ -3,7 +3,57 @@
 
 #Allows to disable some magic items
 [allowedMagicItems]
-	#Tablet of Cupidity [false/true|default:true]
-	#The pack: false. The tablet teleports its holder to a random loaded loot chest, Lootr's included, which could be one
-	#inside a Meridian vault, past a door that only opens for the chapter's Relic.
+	#The pack: every magic item off but the Grave's Key (allow_grave_key stays true). With an item off, Tombstone drops
+	#its recipe, its trades and its loot.
+	allow_grave_key = true
+	allow_voodoo_poppet = false
+	allow_receptacle_of_familiar = false
+	allow_book_of_disenchantment = false
+	allow_scroll_of_preservation = false
+	allow_scroll_of_knowledge = false
+	allow_tablet_of_recall = false
+	allow_tablet_of_home = false
+	allow_tablet_of_assistance = false
 	allow_tablet_of_cupidity = false
+	allow_tablet_of_guard = false
+	allow_scroll_of_unstable_intangibility = false
+	allow_scroll_of_feather_fall = false
+	allow_scroll_of_purification = false
+	allow_scroll_of_true_sight = false
+	allow_lost_tablet = false
+	allow_scroll_of_reach = false
+	allow_scroll_of_lightning_resistance = false
+	allow_scroll_of_frost_resistance = false
+	allow_scroll_of_aquatic_life = false
+	allow_scroll_of_mercy = false
+	allow_scroll_of_projectile_reflection = false
+	allow_dust_of_vanishing = false
+	allow_dust_of_frost = false
+	allow_book_of_recycling = false
+	allow_book_of_repairing = false
+	allow_book_of_magic_impregnation = false
+	allow_book_of_scribe = false
+	allow_book_of_soulbound = false
+	allow_book_of_oblivion = false
+	allow_smoke_ball = false
+	allow_seeker_rod = false
+	allow_christmas_hat = false
+	allow_bag_of_seeds = false
+	allow_magic_scroll = false
+	allow_gemstone_of_familiar = false
+	allow_gemstone_of_merchant = false
+	allow_gemstone_of_prayer = false
+	allow_gemstone_of_guardian = false
+
+#Allows to disable some potions
+[potions]
+	#The pack: Tombstone's potions and brewing recipes off.
+	allow_earthly_garden = false
+	allow_bait = false
+	allow_frostbite = false
+	allow_darkness = false
+	allow_discretion = false
+	allow_restoration = false
+	allow_weaver_walk = false
+	allow_giant_strength = false
+	allow_little_world = false

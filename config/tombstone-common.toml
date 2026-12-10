@@ -1,10 +1,25 @@
 # Only the settings the pack changes. NeoForge fills in every other setting with Corail Tombstone's default.
+# The pack keeps Tombstone's graves, Ghostly Shape, the Grave's Key and its enchantments, and takes out its magic: see
+# tombstone-server.toml, and tools/gen/tombstone.py for what no setting covers.
 
-#For settings related to magic items
-[magic_item]
-	#Allows lost tablets to find locations outside the current world [false/true|default:true]
-	#The pack: false, so a Lost Tablet can't take a player to a dimension they haven't reached yet (Halcyon, the Moon, the Fold).
-	lost_tablet_search_outside_world = false
-	#The structures that can't be discovered by lost tablets
-	#The pack: none of the companion mod's (the Meridian vaults, the Waygate, Halcyon's ruined towns). A name without a colon matches a whole namespace.
-	lost_tablet_denied_structures = ["eternalblade"]
+#For settings related to village sieges
+[village_siege]
+	#The pack: false. Vanilla's rare zombie siege happens instead of Tombstone's undead sieges.
+	handle_village_siege = false
+
+#For settings related to decorative graves
+[decorative_grave]
+	#Allows the merchant grave gardian [false/true|default:true]
+	#The pack: false. The Grave Guardian sells Tombstone's magic.
+	allow_grave_gardian = false
+	#Chance on 1000 that a soul appears on a grave [0..100|default:25]
+	#The pack: 0. Grave Souls enchant magic items and teach rituals (one gives a flying carpet: creative flight).
+	#The Grave's Key still takes an ender pearl to teleport.
+	soul_chance = 0
+
+#For settings related to special events
+[special_events]
+	#The pack: no holiday events (Halloween's lollipops, Christmas's gifts and hats, Spring Bloom).
+	allow_halloween = false
+	allow_christmas = false
+	allow_spring_bloom = false
