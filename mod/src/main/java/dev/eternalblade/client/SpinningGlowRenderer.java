@@ -16,28 +16,40 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.world.entity.Entity;
 
 /**
- * Draws an {@link ArcBlade}: its crescent (textures/entity/arc_blade.png, drawn in eternium_art.py) facing the
- * camera, glowing at full brightness and spinning, with two fainter copies trailing the spin.
+ * Draws a glowing projectile as a sprite facing the camera, at full brightness and spinning, with two fainter copies
+ * trailing the spin: the Blade's {@link ArcBlade} (textures/entity/arc_blade.png, drawn in eternium_art.py), and
+ * Entropy's bolts and arcs (textures/entity/entropy/, drawn in entropy_art.py).
  */
-public class ArcBladeRenderer extends EntityRenderer<ArcBlade, EntityRenderState> {
-    private static final Identifier TEXTURE = EternalBlade.id("textures/entity/arc_blade.png");
-    private static final RenderType RENDER_TYPE = RenderTypes.entityTranslucentEmissive(TEXTURE);
+public class SpinningGlowRenderer<T extends Entity> extends EntityRenderer<T, EntityRenderState> {
+    private final RenderType renderType;
     /** Blocks across. */
-    private static final float SIZE = 1.5F;
+    private final float size;
     /** Degrees a tick. */
-    private static final float SPIN = 45.0F;
+    private final float spin;
     /** The blade, then each trailing copy: how far behind in the spin, and how opaque. */
     private static final float[] LAG = {0.0F, 28.0F, 56.0F};
     private static final int[] ALPHA = {255, 110, 45};
 
-    public ArcBladeRenderer(EntityRendererProvider.Context context) {
+    public SpinningGlowRenderer(EntityRendererProvider.Context context, Identifier texture, float size, float spin) {
         super(context);
+        this.renderType = RenderTypes.entityTranslucentEmissive(texture);
+        this.size = size;
+        this.spin = spin;
+    }
+
+    public static SpinningGlowRenderer<ArcBlade> arcBlade(EntityRendererProvider.Context context) {
+        return new SpinningGlowRenderer<>(context, EternalBlade.id("textures/entity/arc_blade.png"), 1.5F, 45.0F);
+    }
+
+    public static <T extends Entity> EntityRendererProvider<T> entropy(String texture, float size, float spin) {
+        return context -> new SpinningGlowRenderer<>(context, EternalBlade.id("textures/entity/entropy/" + texture + ".png"), size, spin);
     }
 
     @Override
-    protected int getBlockLightLevel(ArcBlade entity, BlockPos blockPos) {
+    protected int getBlockLightLevel(T entity, BlockPos blockPos) {
         return 15;
     }
 
@@ -46,14 +58,14 @@ public class ArcBladeRenderer extends EntityRenderer<ArcBlade, EntityRenderState
         poseStack.pushPose();
         poseStack.translate(0.0F, state.boundingBoxHeight / 2, 0.0F);
         poseStack.mulPose(camera.orientation);
-        float spin = state.ageInTicks * SPIN;
+        float turn = state.ageInTicks * spin;
         for (int i = LAG.length - 1; i >= 0; i--) {
             int color = ARGB.color(ALPHA[i], 255, 255, 255);
             poseStack.pushPose();
             poseStack.translate(0.0F, 0.0F, i * 0.01F);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(LAG[i] - spin));
-            poseStack.scale(SIZE, SIZE, SIZE);
-            submitNodeCollector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> {
+            poseStack.mulPose(Axis.ZP.rotationDegrees(LAG[i] - turn));
+            poseStack.scale(size, size, size);
+            submitNodeCollector.submitCustomGeometry(poseStack, renderType, (pose, buffer) -> {
                 vertex(buffer, pose, state.lightCoords, color, -0.5F, -0.5F, 0, 1);
                 vertex(buffer, pose, state.lightCoords, color, 0.5F, -0.5F, 1, 1);
                 vertex(buffer, pose, state.lightCoords, color, 0.5F, 0.5F, 1, 0);

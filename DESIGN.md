@@ -737,6 +737,15 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 
 All the numbers above are config values, tuned in play testing.
 
+*Built so far: its body* (`entropy/Entropy.java`, drawn from John's concept art), about eight blocks tall: hunched,
+one arm massive and hanging to the ground, the other broken into pieces held together by violet beams, stones
+circling it. Only Blade damage hurts it (the swing and the Arc Blade); other hits ring off it. Vanilla health stops at
+1,024, so it counts its 1,000,000 itself, and its health and its purple boss bar show the share that's left. Effects
+don't take on it, it can't be pushed, it never despawns, and when it falls it comes apart standing over three
+seconds. Its one attack so far is a stand-in until its real ones are decided: it raises the great arm for a second
+and slams it down three blocks ahead, 30 damage and a throw to everything within four and a half blocks. The nine
+weapons, the pylons, the stages and the scaling come later; a spawn egg puts it anywhere for testing.
+
 ### Fighting Entropy again
 
 Entropy can't be destroyed, only broken apart, and the Cores are the pieces that break off. Broken, it can't unmake
@@ -750,6 +759,29 @@ repeated as often as players like, and only when they choose:
 - **What repeats:** the fight itself, its scaling and the Cores. Each rematch gives one Core to each player who hit
   Entropy with the Blade, so a team of four that wins three times has twelve Cores.
 - **What doesn't:** the final journal, the ending and Ada's rescue happen once. Her cell stays open and empty.
+
+### Entropy's creatures
+
+Entropy builds its constructs out of what it has unmade: stone split with its violet light, and copper. Five are built
+(`entropy/`; their models and textures are drawn in `tools/gen/entropy_art.py`, from John's concept art). None spawns
+on its own yet: they wait on the Breach and the Fold. Until then each has a spawn egg, for testing.
+
+| Creature | Health | Armor | Damage | What it does |
+|---|---|---|---|---|
+| Entropy Zombie | 40 | 6 | 7 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
+| Entropy Skeleton | 30 | 4 | 8 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
+| Entropy Blaze | 40 | 4 | 6 up close | Hovers and fights like a blaze, but its volleys are violet Entropy Bolts (8 each) that don't burn, so fire resistance and the Ember Core don't help. Water doesn't hurt it. |
+| Entropy Resonator | 60 | 8 | 10 (a punch) | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 4 damage and 3 seconds of Paralysis. Drops copper ingots. |
+| Entropy | 1,000,000 | | 30 (the slam) | See [Entropy](#entropy). |
+
+All five breathe underwater, and the Blaze, the Resonator and Entropy take no falls. Their bolts and arcs pass through
+one another, and none turns on another. All the numbers are first guesses.
+
+**Paralysis** (`entropy/Paralysis.java`): while it lasts, nothing moves, jumps, flies, attacks, mines or uses an
+item. A player's movement keys and clicks are dropped by their own game, and the server refuses what those would do
+anyway. A shield that blocks the arc blocks the paralysis too, and so does anything that keeps the hit from landing
+(the Eternal Armor outside the Fold). An arc punched back, as a ghast's fireball can be, paralyzes what it hits next,
+a Resonator included.
 
 ## Making it a team challenge
 
@@ -965,7 +997,9 @@ the Fold, and the Crown alone gives every Relic's perk (creative flight among th
 MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink. **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
-recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next.
+recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next. **Entropy's creatures and
+Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet,
+and Entropy has one stand-in attack.
 
 ## Still to decide
 
@@ -982,6 +1016,8 @@ recipes for the other armor pieces, the Blade and the Gate's frames, which take 
    out of trades and loot.
 8. **The Eternium Furnace:** to be built. What it does (how fast it smelts, what powers it, anything only it can
    make) and its recipe are still open.
+9. **Entropy's own attacks,** besides the nine weapons the Relics counter. It has a stand-in slam until then.
+10. **Where Entropy's creatures appear,** and how many: the Breach, the Fold, and anywhere else (the Archive?).
 
 ## Remind John later
 

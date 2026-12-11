@@ -116,6 +116,16 @@ for iid, name in LATER.items():
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
+# Entropy's creatures (entropy/): stone-split constructs, the flying Resonator and Entropy's own body. Nothing spawns
+# them yet but their spawn eggs. Their models and textures are drawn in entropy_art.py.
+ENTROPY_MOBS = {"entropy_zombie": "Entropy Zombie", "entropy_skeleton": "Entropy Skeleton", "entropy_blaze": "Entropy Blaze",
+                "resonator": "Entropy Resonator", "entropy": "Entropy"}
+for eid, name in ENTROPY_MOBS.items():
+    lang[f"entity.{NS}.{eid}"] = name
+    lang[f"item.{NS}.{eid}_spawn_egg"] = f"{name} Spawn Egg"
+lang[f"entity.{NS}.entropy_bolt"] = "Entropy Bolt"
+lang[f"entity.{NS}.resonant_arc"] = "Resonant Arc"
+lang[f"effect.{NS}.paralysis"] = "Paralysis"
 # The Eternal Armor is built as far as its defense (armor/EternalArmor): a full set can't be hurt outside the Fold.
 # The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere.
 for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
@@ -503,6 +513,20 @@ for b in FORGE_BLOCKS:
 block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
                                   "properties": {"natural": "false"}}])
 
+# Entropy's creatures: stone doesn't drown, and the fliers and Entropy itself don't take falls. What they drop.
+write("data/minecraft/tags/entity_type/can_breathe_under_water.json", {"values": [f"{NS}:{e}" for e in ENTROPY_MOBS]})
+write("data/minecraft/tags/entity_type/fall_damage_immune.json", {"values": [f"{NS}:entropy_blaze", f"{NS}:resonator", f"{NS}:entropy"]})
+write("data/c/tags/entity_type/bosses.json", {"values": [f"{NS}:entropy"]})
+def mob_loot(eid, item, most):
+    write(f"data/{NS}/loot_table/entities/{eid}.json", {"type": "minecraft:entity", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+          "entries": [{"type": "minecraft:item", "name": item, "functions": [
+              {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 0.0, "max": float(most)}, "add": False},
+              {"function": "minecraft:enchanted_count_increase", "enchantment": "minecraft:looting",
+               "count": {"type": "minecraft:uniform", "min": 0.0, "max": 1.0}}]}]}], "random_sequence": f"{NS}:entities/{eid}"})
+mob_loot("entropy_zombie", "minecraft:rotten_flesh", 2)
+mob_loot("entropy_skeleton", "minecraft:bone", 2)
+mob_loot("resonator", "minecraft:copper_ingot", 3)
+
 # Structures the quests point at.
 write(f"data/{NS}/tags/worldgen/structure/dragon_roosts.json",
       {"values": [opt(f"iceandfire:{k}_dragon_roost") for k in ("fire", "ice", "lightning")]})
@@ -650,6 +674,8 @@ for n, rid, sid, *_ in RELICS:
 for i in range(1, 10):
     flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
+for eid in ENTROPY_MOBS:
+    flat_item(f"{eid}_spawn_egg")
 for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
     flat_item(iid, parent="minecraft:item/handheld" if iid == "eternal_blade" else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).

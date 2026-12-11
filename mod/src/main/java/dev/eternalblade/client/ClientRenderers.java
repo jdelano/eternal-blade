@@ -1,6 +1,12 @@
 package dev.eternalblade.client;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.client.entropy.EntropyBlazeRenderer;
+import dev.eternalblade.client.entropy.EntropyModels;
+import dev.eternalblade.client.entropy.EntropyRenderer;
+import dev.eternalblade.client.entropy.EntropySkeletonRenderer;
+import dev.eternalblade.client.entropy.EntropyZombieRenderer;
+import dev.eternalblade.client.entropy.ResonatorRenderer;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModEntities;
 import dev.eternalblade.registry.ModItems;
@@ -13,7 +19,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** The companion mod's block entity and entity renderers, its screens, and the Eternal Crown's model. */
+/** The companion mod's block entity and entity renderers, its screens, and the Eternal Crown's and Entropy's creatures' models. */
 @EventBusSubscriber(modid = EternalBlade.MODID, value = Dist.CLIENT)
 public final class ClientRenderers {
     private ClientRenderers() {}
@@ -22,7 +28,14 @@ public final class ClientRenderers {
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.MAELSTROM_HEART.get(), MaelstromHeartRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RELIC_MOUNT.get(), RelicMountRenderer::new);
-        event.registerEntityRenderer(ModEntities.ARC_BLADE.get(), ArcBladeRenderer::new);
+        event.registerEntityRenderer(ModEntities.ARC_BLADE.get(), SpinningGlowRenderer::arcBlade);
+        event.registerEntityRenderer(ModEntities.ENTROPY_ZOMBIE.get(), EntropyZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_SKELETON.get(), EntropySkeletonRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_BLAZE.get(), EntropyBlazeRenderer::new);
+        event.registerEntityRenderer(ModEntities.RESONATOR.get(), ResonatorRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY.get(), EntropyRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_BOLT.get(), SpinningGlowRenderer.entropy("entropy_bolt", 0.6F, 20.0F));
+        event.registerEntityRenderer(ModEntities.RESONANT_ARC.get(), SpinningGlowRenderer.entropy("resonant_arc", 1.3F, 50.0F));
     }
 
     @SubscribeEvent
@@ -33,6 +46,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
+        EntropyModels.register(event);
     }
 
     @SubscribeEvent

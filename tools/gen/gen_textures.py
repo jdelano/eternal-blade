@@ -324,4 +324,8 @@ eternium_art.draw(ROOT)
 # The Eternal Forge's blocks, and their glow once the Forge is whole: drawn by hand in forge_art.py.
 import forge_art
 forge_art.draw(ROOT)
+# Entropy's creatures: their models (assets/eternalblade/geometry/), textures and glow, spawn eggs, the Paralysis
+# icon, and the Entropy Blaze's bolt and the Resonator's arc: drawn in entropy_art.py.
+import entropy_art
+entropy_art.draw(ROOT)
 print("textures written")

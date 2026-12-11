@@ -14,6 +14,7 @@ import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModComponents;
+import dev.eternalblade.registry.ModEffects;
 import dev.eternalblade.registry.ModEntities;
 import dev.eternalblade.registry.ModFeatures;
 import dev.eternalblade.registry.ModItems;
@@ -50,6 +51,7 @@ public final class EternalBlade {
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.register(modBus);
         ModEntities.ENTITIES.register(modBus);
+        ModEffects.EFFECTS.register(modBus);
         ModMenus.MENUS.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
