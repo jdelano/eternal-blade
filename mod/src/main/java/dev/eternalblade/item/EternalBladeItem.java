@@ -4,9 +4,11 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalShield;
 import dev.eternalblade.entity.ArcBlade;
 import dev.eternalblade.power.GearPower;
+import dev.eternalblade.registry.ModItems;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -30,12 +32,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddAttributeTooltipsEvent;
 import net.neoforged.neoforge.event.GatherSkippedAttributeTooltipsEvent;
+import mekanism.api.energy.IEnergyContainer;
+import mekanism.api.energy.IEnergyConversionHelper;
+import mekanism.common.util.StorageUtils;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -72,6 +78,23 @@ public class EternalBladeItem extends LoreItem {
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, SPEED - Attributes.DEFAULT_ATTACK_SPEED,
                         AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build());
+    }
+
+    /**
+     * The Blade forged from {@code disassembler} (the Eternal Forge's Blade job), the last step of the sword chain: it
+     * keeps the Atomic Disassembler's enchantments and name, which the chain has carried up from the first sword, and
+     * its power goes into the Blade's own charge.
+     */
+    public static ItemStack forgedFrom(ItemStack disassembler) {
+        ItemStack blade = new ItemStack(ModItems.ETERNAL_BLADE.get());
+        ItemEnchantments enchantments = disassembler.get(DataComponents.ENCHANTMENTS);
+        if (enchantments != null && !enchantments.isEmpty()) blade.set(DataComponents.ENCHANTMENTS, enchantments);
+        Component name = disassembler.get(DataComponents.CUSTOM_NAME);
+        if (name != null) blade.set(DataComponents.CUSTOM_NAME, name);
+        IEnergyContainer energy = StorageUtils.getEnergyContainer(disassembler, 0);
+        long fe = energy == null ? 0 : IEnergyConversionHelper.INSTANCE.feConversion().convertTo(energy.getEnergy());
+        GearPower.setCharge(blade, fe);
+        return blade;
     }
 
     /** Throws an Arc Blade. The cooldown keeps this from being called again until it's done. */

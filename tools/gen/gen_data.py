@@ -283,7 +283,7 @@ lang.update({
     f"message.{NS}.forge_part.output": "Forge Output Hatch", f"message.{NS}.forge_part.panel": "Eternal Forge",
     f"message.{NS}.forge_part.heart": "Block of Nether Star",
     f"gui.{NS}.forge.button": "Forge",
-    f"gui.{NS}.forge.button.tooltip": "Forge the piece of the Eternal Armor whose ingredients are in: its MekaSuit piece and Eternium Ingots (the Crown 5 and the nine Relics, the chestplate 8, the leggings 7, the boots 4). It keeps the MekaSuit piece's modules, tanks, enchantments and power.",
+    f"gui.{NS}.forge.button.tooltip": "Forge the piece of the Eternal Armor, or the Eternal Blade, whose ingredients are in: a piece's MekaSuit piece and Eternium Ingots (the Crown 5 and the nine Relics, the chestplate 8, the leggings 7, the boots 4), or an Atomic Disassembler and 2 Eternium Ingots for the Blade. It keeps their modules, tanks, enchantments and power.",
     f"gui.{NS}.forge.relics": "Relics: %s / 9",
     f"gui.{NS}.forge.status.broken": "The Forge isn't whole",
     f"gui.{NS}.forge.status.relics": "Mount all nine Relics",

@@ -1,0 +1,24 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "AEA",
+    "ASA",
+    "#I#"
+  ],
+  "key": {
+    "A": "#mekanism:alloys/infused",
+    "E": "mekanism:energy_tablet",
+    "#": "#mekanism:alloys/atomic",
+    "I": "#c:ingots/refined_obsidian",
+    "S": [
+      "iceandfire:dragonsteel_fire_sword",
+      "iceandfire:dragonsteel_ice_sword",
+      "iceandfire:dragonsteel_lightning_sword"
+    ]
+  },
+  "result": {
+    "id": "mekanism:atomic_disassembler"
+  }
+}

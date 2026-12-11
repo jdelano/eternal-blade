@@ -1,6 +1,7 @@
 package dev.eternalblade.forge;
 
 import dev.eternalblade.armor.EternalMekaSuit;
+import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.relic.Relic;
@@ -8,6 +9,7 @@ import dev.eternalblade.relic.RelicItem;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import mekanism.common.registries.MekanismItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -63,12 +65,12 @@ public class EternalForgeBlockEntity extends BlockEntity {
      * Two minutes of the same plant. The armor's cost is mostly in its Eternium; forging the pieces is a step, not a wait.
      */
     public static final long CROWN_COST = 36_000_000_000L;
-    /** A minute of the same plant: the chestplate, leggings and boots each. */
+    /** A minute of the same plant: the chestplate, leggings and boots each, and the Blade. */
     public static final long PIECE_COST = 18_000_000_000L;
 
     /**
      * What the Forge is working on. The armor jobs each take their MekaSuit piece and Eternium Ingots, the Crown the nine
-     * Relics too. The costs are drafts.
+     * Relics too; the Blade takes an Atomic Disassembler and two Eternium Ingots. The costs are drafts.
      */
     public enum Job {
         NONE(0, null, 0),
@@ -76,10 +78,13 @@ public class EternalForgeBlockEntity extends BlockEntity {
         CROWN(CROWN_COST, EquipmentSlot.HEAD, 5),
         CHESTPLATE(PIECE_COST, EquipmentSlot.CHEST, 8),
         LEGGINGS(PIECE_COST, EquipmentSlot.LEGS, 7),
-        BOOTS(PIECE_COST, EquipmentSlot.FEET, 4);
+        BOOTS(PIECE_COST, EquipmentSlot.FEET, 4),
+        BLADE(PIECE_COST, null, 2);
 
-        /** The armor jobs, in the order the Forge button picks between them. */
+        /** The armor jobs. */
         public static final List<Job> ARMOR = List.of(CROWN, CHESTPLATE, LEGGINGS, BOOTS);
+        /** What the Forge button orders: the armor pieces and the Blade, in the order it picks between them. */
+        public static final List<Job> FORGED = List.of(CROWN, CHESTPLATE, LEGGINGS, BOOTS, BLADE);
 
         public final long cost;
         /** The armor piece it makes, or null. */
@@ -96,9 +101,14 @@ public class EternalForgeBlockEntity extends BlockEntity {
             return slot != null;
         }
 
+        /** Whether the Forge button orders it: an armor piece or the Blade. */
+        public boolean forged() {
+            return armor() || this == BLADE;
+        }
+
         /** The piece it makes. */
         public Item piece() {
-            return ModItems.ETERNAL_ARMOR.get(slot).get();
+            return this == BLADE ? ModItems.ETERNAL_BLADE.get() : ModItems.ETERNAL_ARMOR.get(slot).get();
         }
     }
 
@@ -148,10 +158,11 @@ public class EternalForgeBlockEntity extends BlockEntity {
         super(ModBlockEntities.ETERNAL_FORGE.get(), pos, state);
     }
 
-    /** What the input slots take: the Blend, netherite ingots, Eternium Ingots, Relics and MekaSuit pieces. */
+    /** What the input slots take: the Blend, netherite ingots, Eternium Ingots, Relics, MekaSuit pieces and Atomic Disassemblers. */
     public static boolean isIngredient(ItemResource resource) {
         if (resource.is(ModItems.ETERNIUM_BLEND.get()) || resource.is(Items.NETHERITE_INGOT)
-                || resource.is(ModItems.ETERNIUM_INGOT.get()) || resource.getItem() instanceof RelicItem) return true;
+                || resource.is(ModItems.ETERNIUM_INGOT.get()) || resource.getItem() instanceof RelicItem
+                || resource.is(MekanismItems.ATOMIC_DISASSEMBLER.get())) return true;
         for (Job job : Job.ARMOR) {
             if (resource.is(EternalMekaSuit.mekaSuitPiece(job.slot))) return true;
         }
@@ -200,9 +211,9 @@ public class EternalForgeBlockEntity extends BlockEntity {
         boolean working = formed && mounted == Relic.values().length;
         ready = Job.NONE;
         if (working) {
-            for (Job armor : Job.ARMOR) {
-                if (canForge(level, armor)) {
-                    ready = armor;
+            for (Job piece : Job.FORGED) {
+                if (canForge(level, piece)) {
+                    ready = piece;
                     break;
                 }
             }
@@ -276,8 +287,9 @@ public class EternalForgeBlockEntity extends BlockEntity {
     }
 
     /**
-     * Takes an armor job's ingredients: its Eternium Ingots, the nine Relics for the Crown, and its MekaSuit piece, as it
-     * is (modules, tanks, enchantments, power), which it gives back; null if any is missing.
+     * Takes a forging job's ingredients: its Eternium Ingots, the nine Relics for the Crown, and what it's forged from (a
+     * MekaSuit piece, or the Blade's Atomic Disassembler), as it is (modules, tanks, enchantments, power), which it
+     * gives back; null if any is missing.
      */
     private @Nullable ItemResource takeArmorIngredients(Job armor, TransactionContext tx) {
         if (armor == Job.CROWN) {
@@ -286,18 +298,22 @@ public class EternalForgeBlockEntity extends BlockEntity {
             }
         }
         if (inputs.extract(ItemResource.of(ModItems.ETERNIUM_INGOT.get()), armor.ingots, tx) != armor.ingots) return null;
-        Item mekaSuit = EternalMekaSuit.mekaSuitPiece(armor.slot);
+        Item from = armor == Job.BLADE ? MekanismItems.ATOMIC_DISASSEMBLER.get() : EternalMekaSuit.mekaSuitPiece(armor.slot);
         for (int i = 0; i < inputs.size(); i++) {
             ItemResource resource = inputs.getResource(i);
-            if (resource.is(mekaSuit) && inputs.extract(i, resource, 1, tx) == 1) return resource;
+            if (resource.is(from) && inputs.extract(i, resource, 1, tx) == 1) return resource;
         }
         return null;
     }
 
-    /** Takes an armor job's ingredients and puts the piece, and any modules it gave back, in the output. */
+    /** Takes a forging job's ingredients and puts the piece (and any modules an armor piece gave back) in the output. */
     private boolean forgeArmor(ServerLevel level, Job armor, TransactionContext tx) {
         ItemResource mekaSuit = takeArmorIngredients(armor, tx);
         if (mekaSuit == null) return false;
+        if (armor == Job.BLADE) {
+            ItemStack blade = EternalBladeItem.forgedFrom(mekaSuit.toStack(1));
+            return outputs.insert(ItemResource.of(blade), 1, tx) == 1;
+        }
         EternalMekaSuit.Forged forged = EternalMekaSuit.forge(mekaSuit.toStack(1), armor.slot, level.registryAccess());
         if (outputs.insert(ItemResource.of(forged.piece()), 1, tx) != 1) return false;
         for (ItemStack back : forged.returned()) {
@@ -308,7 +324,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
     private void finish(ServerLevel level, Job done) {
         try (Transaction tx = Transaction.openRoot()) {
-            boolean ok = done.armor() ? forgeArmor(level, done, tx)
+            boolean ok = done.forged() ? forgeArmor(level, done, tx)
                     : takeEterniumIngredients(tx) && outputs.insert(ItemResource.of(ModItems.ETERNIUM_INGOT.get()), 1, tx) == 1;
             if (!ok) return;
             tx.commit();
@@ -316,18 +332,18 @@ public class EternalForgeBlockEntity extends BlockEntity {
         stored -= done.cost;
         setChanged();
         BlockPos pos = getBlockPos();
-        if (done.armor()) {
+        if (done.forged()) {
             ordered = null;
             level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0f, 1.0f);
-            level.playSound(null, pos, done == Job.CROWN ? SoundEvents.TOTEM_USE : SoundEvents.ARMOR_EQUIP_NETHERITE.value(),
-                    SoundSource.BLOCKS, 1.0f, 0.8f);
+            level.playSound(null, pos, done == Job.CROWN ? SoundEvents.TOTEM_USE : done == Job.BLADE ? SoundEvents.TRIDENT_RETURN
+                    : SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.BLOCKS, 1.0f, 0.8f);
         } else {
             level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0f, 0.6f);
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
         }
     }
 
-    /** The Forge button: forge the armor piece whose ingredients are in next (the first, if more than one's are). */
+    /** The Forge button: forge the armor piece or Blade whose ingredients are in next (the first, if more than one's are). */
     public boolean orderArmor() {
         if (ready == Job.NONE || ordered != null) return false;
         ordered = ready;
@@ -453,6 +469,6 @@ public class EternalForgeBlockEntity extends BlockEntity {
         items.deserialize(input);
         stored = Math.max(0, input.getLongOr("stored", 0));
         String order = input.getStringOr("ordered", input.getBooleanOr("crown_ordered", false) ? Job.CROWN.name() : "");
-        ordered = Job.ARMOR.stream().filter(armor -> armor.name().equals(order)).findFirst().orElse(null);
+        ordered = Job.FORGED.stream().filter(piece -> piece.name().equals(order)).findFirst().orElse(null);
     }
 }

@@ -457,6 +457,27 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 - **The antimatter quest gives three antimatter pellets,** so the pellet a player makes plus the gift build a whole
   MekaSuit. The MekaSuit modules that take antimatter aren't part of the story.
 
+### The sword chain
+
+The swords climb the same tiers as the armor, each crafted from the one before, so the Eternal Blade is the top of a
+line that starts with the first copper sword. Each sword is two of its tier's material over the sword before it, in
+the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments, name
+and wear, so a sword enchanted early keeps its enchantments all the way up, into the Blade.
+
+| Tier | Made from |
+|---|---|
+| Copper | Copper ingots (vanilla) |
+| Iron, cloggrum, utherium, diamond | Two of the tier's material over the sword before it |
+| Netherite | The diamond sword at a smithing table (vanilla) |
+| Inferium | Mystical Agriculture's recipe with the netherite sword instead of the diamond one |
+| Prudentium, tertium, imperium, supremium | Mystical Agriculture's own, each from the sword before |
+| Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt |
+| Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle |
+| Eternal Blade | The Atomic Disassembler and two Eternium Ingots, in the Eternal Forge |
+
+*Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
+mod). The swords' damage is still each mod's own; unlike the armor, nothing evens it out tier by tier yet.
+
 ### Breathing on the Moon
 
 Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with air in the helmet's Oxygen
@@ -545,7 +566,7 @@ the way an item frame shows an item. It works like a powered furnace:
 - **Items out on the right**, next to a control panel with a **Forge** button.
 
 It only works with a full set of Relics in its mounts. Mounted Relics are never used up (see
-[Two sets of Relics](#two-sets-of-relics)). It does two kinds of job:
+[Two sets of Relics](#two-sets-of-relics)). It does three kinds of job:
 
 1. **Eternium:** it turns one **Eternium Blend** and one **Netherite Ingot** into one **Eternium Ingot**, for
    **18 billion FE** each (a minute of the reference plant).
@@ -563,6 +584,11 @@ It only works with a full set of Relics in its mounts. Mounted Relics are never 
    [the armor chain](#the-armor-chain)) and its name. The MekaSuit piece's power goes into the piece's own charge, or
    the shield's on the chestplate. Modules an Eternal piece doesn't take (Energy Units) come out of the Output Hatch
    as items beside it.
+3. **The Eternal Blade:** with an **Atomic Disassembler** (the top of [the sword chain](#the-sword-chain)) and **two
+   Eternium Ingots** in the input, pressing Forge forges the Blade, for **18 billion FE** (a minute of the reference
+   plant). The button orders the armor pieces first, then the Blade. *Built:* the Blade keeps the Disassembler's
+   enchantments and name, carried up the chain from the first sword, and its power goes into the Blade's own charge
+   (`EternalBladeItem.forgedFrom`).
 
 *Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
 
@@ -1325,7 +1351,8 @@ shield first, in every dimension, and the Crown alone gives every Relic's perk (
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece is a MekaSuit underneath, taking the MekaSuit's modules. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
-pieces from their MekaSuit pieces, keeping their modules. The Blade's recipe, which takes its Eternium, comes next. **The Fold Gate is built** (see
+pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Atomic Disassembler at the top of
+[the sword chain](#the-sword-chain). **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.

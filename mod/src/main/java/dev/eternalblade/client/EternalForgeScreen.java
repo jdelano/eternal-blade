@@ -103,9 +103,9 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
         if (menu.mounted() < 9) return Component.translatable("gui.eternalblade.forge.status.relics");
         EternalForgeBlockEntity.Job job = menu.job(), ordered = menu.ordered();
         if (job == EternalForgeBlockEntity.Job.CROWN) return Component.translatable("gui.eternalblade.forge.status.crown");
-        if (job.armor()) return Component.translatable("gui.eternalblade.forge.status.armor", Component.translatable(job.piece().getDescriptionId()));
+        if (job.forged()) return Component.translatable("gui.eternalblade.forge.status.armor", Component.translatable(job.piece().getDescriptionId()));
         if (job == EternalForgeBlockEntity.Job.ETERNIUM) return Component.translatable("gui.eternalblade.forge.status.eternium");
-        if (ordered.armor()) return Component.translatable("gui.eternalblade.forge.status.waiting", Component.translatable(ordered.piece().getDescriptionId()));
+        if (ordered.forged()) return Component.translatable("gui.eternalblade.forge.status.waiting", Component.translatable(ordered.piece().getDescriptionId()));
         return Component.translatable("gui.eternalblade.forge.status.idle");
     }
 

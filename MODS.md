@@ -93,9 +93,13 @@ piece's enchantments, name and wear onto the new one, so players enchant once an
 | Cloggrum and utherium armor (the Undergarden) | The iron piece (for cloggrum) or the cloggrum piece (for utherium) in the armor's gap | `kubegroovy/data/undergarden/recipe/cloggrum_*.json`, `utherium_*.json` |
 | Inferium armor | Mystical Agriculture's recipe with the netherite piece instead of the diamond one | `kubegroovy/data/mysticalagriculture/recipe/gear/inferium_*.json` |
 | Dragonsteel armor (fire, ice and lightning) | The supremium piece in the armor's gap | `kubegroovy/data/iceandfire/recipe/dragonsteel_*.json` |
+| Iron, cloggrum, utherium and diamond swords | Two of the tier's material over the sword before it (copper, iron, cloggrum, utherium), in the hilt | `kubegroovy/data/minecraft/recipe/iron_sword.json`, `diamond_sword.json`, `kubegroovy/data/undergarden/recipe/cloggrum_sword.json`, `utherium_sword.json` |
+| Inferium sword | Mystical Agriculture's recipe with the netherite sword instead of the diamond one | `kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json` |
+| Dragonsteel swords (fire, ice and lightning) | The supremium sword in place of the wither bone hilt | `kubegroovy/data/iceandfire/recipe/dragonsteel_*_sword.json` |
+| Atomic Disassembler | A dragonsteel sword of any element in the middle, the atomic alloy moved beside the handle; the Eternal Forge forges the Eternal Blade from it | `kubegroovy/data/mekanism/recipe/atomic_disassembler.json` |
 
-`tools/gen/armor_chain.py` writes the armor rows above (all but the MekaSuit). Copper armor, the netherite smithing
-upgrade and Mystical Agriculture's prudentium to supremium recipes are the mods' own.
+`tools/gen/armor_chain.py` writes the armor and sword rows above (all but the MekaSuit). Copper armor and swords, the
+netherite smithing upgrades and Mystical Agriculture's prudentium to supremium recipes are the mods' own.
 
 ## Set in the pack's configs
 

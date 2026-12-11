@@ -1,0 +1,17 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "#",
+    "#",
+    "S"
+  ],
+  "key": {
+    "#": "undergarden:cloggrum_ingot",
+    "S": "minecraft:iron_sword"
+  },
+  "result": {
+    "id": "undergarden:cloggrum_sword"
+  }
+}

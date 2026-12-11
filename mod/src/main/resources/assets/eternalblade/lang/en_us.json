@@ -173,7 +173,7 @@
   "entity.eternalblade.resonant_arc": "Resonant Arc",
   "entity.eternalblade.resonator": "Entropy Resonator",
   "gui.eternalblade.forge.button": "Forge",
-  "gui.eternalblade.forge.button.tooltip": "Forge the piece of the Eternal Armor whose ingredients are in: its MekaSuit piece and Eternium Ingots (the Crown 5 and the nine Relics, the chestplate 8, the leggings 7, the boots 4). It keeps the MekaSuit piece's modules, tanks, enchantments and power.",
+  "gui.eternalblade.forge.button.tooltip": "Forge the piece of the Eternal Armor, or the Eternal Blade, whose ingredients are in: a piece's MekaSuit piece and Eternium Ingots (the Crown 5 and the nine Relics, the chestplate 8, the leggings 7, the boots 4), or an Atomic Disassembler and 2 Eternium Ingots for the Blade. It keeps their modules, tanks, enchantments and power.",
   "gui.eternalblade.forge.charge": "%s / %s billion FE",
   "gui.eternalblade.forge.charge.none": "%s billion FE stored",
   "gui.eternalblade.forge.power": "Power in: %s FE/t",

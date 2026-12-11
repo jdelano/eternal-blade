@@ -130,7 +130,7 @@ hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "86abfdd3e9ccd8f42b8caf647480d9f39301ca2270b5c4ace9056ee03abfbfe1"
+hash = "77841c491a856a657755eefd5b439af18f178d3adbdada70ca4a8e94ca0f3e42"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
@@ -217,6 +217,10 @@ file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_leggings.json"
 hash = "fddd213bbeccee93c722f96295db3d77058756b496de7c78e9d7d4b375150c77"
 
 [[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_sword.json"
+hash = "b93c61cd0f7b8151751ed6c97163657b8e4c8ba03de750dee4f70381c2230645"
+
+[[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_boots.json"
 hash = "4194ef281dc2c228545e836b9389e59ad3d6a699cfeb5b2d3334112ba28fcbbf"
 
@@ -233,6 +237,10 @@ file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_leggings.json"
 hash = "9a80efca391d3908ec1685667653196fb7c071a204247c1cc5a2894c5a8cd089"
 
 [[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_sword.json"
+hash = "4801b1213145020214fefbf4a2b170d92583ac382f60e57f5d4fbea0e67399ef"
+
+[[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_boots.json"
 hash = "61f17da8a8db8c759a305ba5ebfb3a576c42c7cb63d1fdf10bb24d648c9069f1"
 
@@ -247,6 +255,14 @@ hash = "90effd3ae35fb6fda3d7816c3fc8a83302101d12f5dd5e6b03c12eb594fe637a"
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_leggings.json"
 hash = "69c39675fec607bd4bed963e7ac42245303a183512fd7397e5eafa0fc523a3b2"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_sword.json"
+hash = "f0ae3680e9f3e3bbf97f6bd4a1d9bfd7da5eab2cb6fef33e81929fa04e7c3c52"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
+hash = "ba56bde6e5a0d9a98e1511766bfbb6ab8db4a1c8f63e1c81bbe63ad7fe4417f6"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/mekasuit_bodyarmor.json"
@@ -285,6 +301,10 @@ file = "kubegroovy/data/minecraft/recipe/diamond_leggings.json"
 hash = "48de7862aac475f8397962adeeb941b65e16b5ac09e17f54260f16c7213bf81b"
 
 [[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_sword.json"
+hash = "9f4c75a039c0e7be0d12f199b66f7132c72f17f75c4860e195e9bf9f102e4806"
+
+[[files]]
 file = "kubegroovy/data/minecraft/recipe/iron_boots.json"
 hash = "e7c007af1b96128a32dd56ef61150ea6c3d511e2ce84c4c21e1badf25fbe05c7"
 
@@ -299,6 +319,10 @@ hash = "1e36b4a872ca5b8988445114e70883f753cee275c2bc3e090f2ee753b9e70b91"
 [[files]]
 file = "kubegroovy/data/minecraft/recipe/iron_leggings.json"
 hash = "568b1f40320a141f7824a57c94431787cade53f26f833d19968885b18b03cac4"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_sword.json"
+hash = "e5a8c0b7f8d060d3164e6420bf5df3b06d74c3629f183f2afaf1dc19ca0d98a4"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
@@ -319,6 +343,10 @@ hash = "c6d228056d182599ad07609e0df454248cc84047e03d48cbba22e44888eb7a1e"
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_leggings.json"
 hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json"
+hash = "388399b18ce907641d226b34ea91edc3543b5dca1797fafb466993e7ef0f4a39"
 
 [[files]]
 file = "kubegroovy/data/pylons/recipe/block_filter.json"
@@ -437,6 +465,10 @@ file = "kubegroovy/data/undergarden/recipe/cloggrum_leggings.json"
 hash = "64b702643441c3caf20c31904dd3850e37f822abe249b4853217ce163c9a0784"
 
 [[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_sword.json"
+hash = "e929a6d0de35a53f54e30dc98ea77b2b54de9f293ae34ea37cbe382f90c3a242"
+
+[[files]]
 file = "kubegroovy/data/undergarden/recipe/froststeel_axe.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
@@ -527,6 +559,10 @@ hash = "4b63a07c3cad55a9320c7ec6a3ba3148430b87504b4131c5e1d3c795e68a2401"
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/utherium_leggings.json"
 hash = "452a0962650ff7a510da0defb61a83e47178d4202abbefa02f59096f0ab8c668"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_sword.json"
+hash = "3ee11cc8fd0405b56c75b9d026d40e5081ea63819356b6dc0a27e0fe6b7a2ceb"
 
 [[files]]
 file = "kubegroovy/data/undergarden/worldgen/placed_feature/froststeel_ore.json"

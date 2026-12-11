@@ -1,9 +1,11 @@
-# The armor chain's recipes and Froststeel's removal, written into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
+# The armor and sword chains' recipes and Froststeel's removal, written into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
 #
-# Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player, and Cucumber's
-# shaped_transfer_damage recipe (the one Mystical Agriculture uses for its own armor) copies its enchantments, name and
-# wear onto the new piece. Netherite stays vanilla's smithing upgrade; prudentium to supremium stay Mystical
-# Agriculture's own; the MekaSuit's recipes are hand-written in kubegroovy/data/mekanism.
+# Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player (a sword's in
+# its hilt, where the stick goes), and Cucumber's shaped_transfer_damage recipe (the one Mystical Agriculture uses for
+# its own gear) copies its enchantments, name and wear onto the new piece. Netherite stays vanilla's smithing upgrade;
+# prudentium to supremium stay Mystical Agriculture's own; the MekaSuit's recipes are hand-written in
+# kubegroovy/data/mekanism. The sword chain ends in Mekanism's Atomic Disassembler, made here from a dragonsteel sword;
+# the Eternal Forge forges the Eternal Blade from it (the companion mod's EternalForgeBlockEntity).
 import json, os, sys
 
 ROOT = os.path.join(sys.argv[1], "kubegroovy/data")
@@ -43,6 +45,29 @@ for slot in SLOTS:
     upgrade(f"mysticalagriculture/recipe/gear/inferium_{slot}.json", [" G ", "ISI", " G "],
             {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": f"minecraft:netherite_{slot}"},
             f"mysticalagriculture:inferium_{slot}")
+
+# The sword chain: copper, iron, cloggrum, utherium, diamond, netherite, the five Mystical Agriculture tiers, dragonsteel,
+# then the Atomic Disassembler. Each sword is two of its material over the sword before it.
+SWORD = ["#", "#", "S"]
+def sword(file_ns, name, material, old, new):
+    upgrade(f"{file_ns}/recipe/{name}.json", SWORD, {"#": material, "S": old}, new)
+sword("minecraft", "iron_sword", "#c:ingots/iron", "minecraft:copper_sword", "minecraft:iron_sword")
+sword("undergarden", "cloggrum_sword", "undergarden:cloggrum_ingot", "minecraft:iron_sword", "undergarden:cloggrum_sword")
+sword("undergarden", "utherium_sword", "undergarden:utherium_crystal", "undergarden:cloggrum_sword", "undergarden:utherium_sword")
+sword("minecraft", "diamond_sword", "#c:gems/diamond", "undergarden:utherium_sword", "minecraft:diamond_sword")
+# Inferium: Mystical Agriculture's own recipe, with the netherite sword where it takes the diamond one.
+upgrade("mysticalagriculture/recipe/gear/inferium_sword.json", [" G ", "ISI", " G "],
+        {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": "minecraft:netherite_sword"},
+        "mysticalagriculture:inferium_sword")
+for element in ["fire", "ice", "lightning"]:
+    sword("iceandfire", f"dragonsteel_{element}_sword", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_sword",
+          f"iceandfire:dragonsteel_{element}_sword")
+# The Atomic Disassembler: Mekanism's recipe, with a dragonsteel sword of any element in the middle where the atomic alloy
+# was (the alloy moves to the corners beside the handle). Cucumber copies from the sword, the grid's one item that wears.
+upgrade("mekanism/recipe/atomic_disassembler.json", ["AEA", "ASA", "#I#"],
+        {"A": "#mekanism:alloys/infused", "E": "mekanism:energy_tablet", "#": "#mekanism:alloys/atomic", "I": "#c:ingots/refined_obsidian",
+         "S": [f"iceandfire:dragonsteel_{e}_sword" for e in ["fire", "ice", "lightning"]]},
+        "mekanism:atomic_disassembler")
 
 # Froststeel: the Undergarden has no setting for it. Its recipes are turned off and its ore never generates; the raw
 # froststeel and nuggets its loot still holds can't be made into anything.

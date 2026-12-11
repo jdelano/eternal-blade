@@ -1950,7 +1950,9 @@ c.q("armor", 10, -1, "The Eternal Armor", [
     "",
     "Each piece is a MekaSuit underneath. Fit more at the Modification Station: any module its MekaSuit piece takes, but Energy Units: the modules run on the piece's own power, a billion FE, and on the chestplate the shield's. The shield can't give you air. Off Earth, fit a Space Module in every piece, or you suffocate however full the shield is. The Crown gives creative flight."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: put an Atomic Disassembler and two Eternium Ingots in the Forge's input and press Forge. It keeps the enchantments your swords have carried up from the first, and the Disassembler's power.",
+    "",
+    "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Right-click the Controller to open it: put the Fold Coordinates in its slot, and feed it power on any side. Its screen shows what's wrong with the frame, the charge and the power coming in.",
