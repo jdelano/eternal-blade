@@ -193,6 +193,16 @@ public final class FoldArena extends SavedData {
         populate(level);
     }
 
+    /**
+     * A Fold Gate collapsed with no one left fighting in here: Entropy recovers, as {@link #reset} starts the fight over.
+     * Once it has fallen, it stays fallen. Returns whether it recovered.
+     */
+    boolean recover(ServerLevel level) {
+        if (built == 0 || defeated) return false;
+        reset(level);
+        return true;
+    }
+
     /** {@link #reset}, and Ada's story too: she's asleep in her sealed cell again, and Entropy has never fallen. */
     void resetStory(ServerLevel level) {
         cell = SEALED;

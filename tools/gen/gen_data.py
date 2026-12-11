@@ -102,8 +102,7 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
     "breach_stabilizer": "Breach Stabilizer",
-    "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
-    "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
+    "eternium_generator": "Eternium Generator", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
     "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
 }
@@ -124,6 +123,38 @@ for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side"
     lang[f"block.{NS}.uplink.lore.{n}"] = line
 lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
+# The Fold Gate (fold/FoldGate*): fourteen blocks like a Nether portal's frame, one the controller, which takes the Fold
+# Coordinates and FE, opens at 90B and takes 4M a tick to stay open. When it collapses, the Fold throws its players out.
+lang[f"block.{NS}.eternium_frame"] = "Eternium Frame"
+for n, line in enumerate(["Fourteen make the Fold Gate: a frame like a Nether", "portal's, 4 wide and 5 tall, corners included.",
+                          "One of them must be the Fold Gate Controller."], 1):
+    lang[f"block.{NS}.eternium_frame.lore.{n}"] = line
+lang[f"block.{NS}.fold_gate_controller"] = "Fold Gate Controller"
+for n, line in enumerate(["One block of the Fold Gate's frame. Use the Fold", "Coordinates on it; it takes FE on any side.",
+                          "It opens at 90B FE, and takes 4M FE a tick to stay open."], 1):
+    lang[f"block.{NS}.fold_gate_controller.lore.{n}"] = line
+lang.update({
+    f"message.{NS}.gate.card_in": "The Fold Coordinates click into the controller's slot.",
+    f"message.{NS}.gate.card_out": "You take the Fold Coordinates out of the controller.",
+    f"message.{NS}.gate.card_full": "The controller already holds the Fold Coordinates.",
+    f"message.{NS}.gate.status.no_frame": "The Fold Gate's frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s.",
+    f"message.{NS}.gate.status.no_frame.unknown": "The Fold Gate's frame isn't whole.",
+    f"message.{NS}.gate.part.frame": "an Eternium Frame is missing",
+    f"message.{NS}.gate.part.opening": "something blocks the opening",
+    f"message.{NS}.gate.status.no_card": "The Fold Gate's frame is whole. Use the Fold Coordinates on the controller to put them in its slot.",
+    f"message.{NS}.gate.status.charging": "The Fold Gate is charging: %1$s of %2$s, %3$s a tick coming in.",
+    f"message.{NS}.gate.status.time": "About %s to go.",
+    f"message.{NS}.gate.status.open": "The Fold Gate is open. It takes %1$s a tick; %2$s a tick is coming in, and it holds %3$s of a %4$s reserve.",
+    f"message.{NS}.gate.opened": "The Fold Gate opens.",
+    f"message.{NS}.gate.failing": "The Fold Gate is losing power: it collapses in about %s seconds!",
+    f"message.{NS}.gate.closed.power": "The Fold Gate collapses: its power ran short!",
+    f"message.{NS}.gate.closed.frame": "The Fold Gate collapses: its frame is broken!",
+    f"message.{NS}.gate.closed.card": "The Fold Gate closes: the Fold Coordinates were taken out.",
+    f"message.{NS}.gate.closed.broken": "The Fold Gate collapses: its controller is broken!",
+    f"message.{NS}.gate.thrown_out": "The Fold throws you out through the Gate.",
+    f"message.{NS}.gate.entropy_recovers": "With no one left in the Fold, Entropy recovers its strength.",
+    f"message.{NS}.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",
+})
 lang[f"tooltip.{NS}.shield"] = "Shield: %s / %s"
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
 # Entropy's creatures (entropy/): stone-split constructs, the flying Resonator and Entropy's own body. Nothing spawns
@@ -327,7 +358,7 @@ lang.update({
     f"block.{NS}.fold_bricks": "Fold Stone Bricks",
     f"block.{NS}.fold_rift": "Fold Rift",
     f"block.{NS}.sealed_eternium_frame": "Sealed Eternium Frame",
-    f"block.{NS}.fold_portal": "Ada's Lock",
+    f"block.{NS}.fold_portal": "Fold Gate Field",
     f"block.{NS}.stasis_field": "Stasis Field",
     f"entity.{NS}.fold_crystal": "Fold Crystal",
     f"message.{NS}.fold.missing": "The Fold isn't there: is the companion mod's data loaded?",
@@ -522,6 +553,12 @@ shapeless("forge_input_hatch", [FCASING, "minecraft:hopper"], f"{NS}:forge_input
 shapeless("forge_output_hatch", [FCASING, "minecraft:dropper"], f"{NS}:forge_output_hatch", category="building")
 shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_control_circuit"], f"{NS}:eternal_forge",
           ("mekanism",), "building")
+# The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
+# Teleportation Core, an Ultimate Control Circuit and a cable for its power.
+shaped("eternium_frame", ["OEO", "OAO", "OEO"], {"O": "#c:ingots/refined_obsidian", "E": f"{NS}:eternium_ingot",
+       "A": "mekanism:alloy_atomic"}, f"{NS}:eternium_frame", category="building", mods=("mekanism",))
+shapeless("fold_gate_controller", [f"{NS}:eternium_frame", "mekanism:teleportation_core", "mekanism:ultimate_control_circuit",
+          "mekanism:ultimate_universal_cable"], f"{NS}:fold_gate_controller", ("mekanism",), "building")
 
 # --- Loot: the first journal, and the Schematics that already have a home in an existing structure
 def table(t): return {"condition": "neoforge:loot_table_id", "loot_table_id": t}
@@ -609,9 +646,10 @@ VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
                                        "forge_output_hatch")]
-write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:mining_teleporter", f"{NS}:waygate_core",
-                                                                     f"{NS}:uplink"]})
-write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:uplink"]})
+GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller"]
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS
+                                                          + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink"]})
+write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
     write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
@@ -640,6 +678,8 @@ for b in METAL:
     block_loot(b.split(":")[1])
 block_loot("waygate_core")
 block_loot("uplink")
+block_loot("eternium_frame")
+block_loot("fold_gate_controller")
 for b in FORGE_BLOCKS:
     block_loot(b.split(":")[1])
 block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
@@ -989,6 +1029,22 @@ write(f"assets/{NS}/blockstates/sealed_eternium_frame.json", {"variants": {"": {
 write(f"assets/{NS}/models/block/sealed_eternium_frame.json", {"parent": "minecraft:block/cube_all",
       "textures": {"all": f"{NS}:block/sealed_eternium_frame"}})
 item_def("sealed_eternium_frame", f"{NS}:block/sealed_eternium_frame")
+# The Fold Gate: the frame, and the controller, whose seam and lens light while the Gate is open.
+write(f"assets/{NS}/blockstates/eternium_frame.json", {"variants": {"": {"model": f"{NS}:block/eternium_frame"}}})
+write(f"assets/{NS}/models/block/eternium_frame.json", {"parent": "minecraft:block/cube_all",
+      "textures": {"all": f"{NS}:block/eternium_frame"}})
+item_def("eternium_frame", f"{NS}:block/eternium_frame")
+write(f"assets/{NS}/models/block/fold_gate_controller.json", {"parent": "minecraft:block/cube_all",
+      "textures": {"all": f"{NS}:block/fold_gate_controller"}})
+write(f"assets/{NS}/models/block/fold_gate_controller_open.json", {"parent": "minecraft:block/block",
+      "textures": {"particle": f"{NS}:block/fold_gate_controller", "base": f"{NS}:block/fold_gate_controller",
+                   "glow": f"{NS}:block/fold_gate_controller_glow"},
+      "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#base", "cullface": d} for d in SIDES}},
+                   {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False,
+                    "faces": {d: {"texture": "#glow", "cullface": d} for d in SIDES}}]})
+write(f"assets/{NS}/blockstates/fold_gate_controller.json", {"variants": {
+      "open=false": {"model": f"{NS}:block/fold_gate_controller"}, "open=true": {"model": f"{NS}:block/fold_gate_controller_open"}}})
+item_def("fold_gate_controller", f"{NS}:block/fold_gate_controller")
 write(f"assets/{NS}/blockstates/fold_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
                                                                   "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
 write(f"assets/{NS}/blockstates/stasis_field.json", {"variants": {"": {"model": f"{NS}:block/stasis_field"}}})

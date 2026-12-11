@@ -29,5 +29,13 @@ public final class ModAttachments {
             () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
                     .serialize(GlobalPos.MAP_CODEC).copyOnDeath().build());
 
+    /**
+     * On a player in the Fold: the controller of the Fold Gate they came through, so the Fold throws them out when it
+     * collapses. See {@link dev.eternalblade.fold.Fold}. Lost on death: they respawn at home.
+     */
+    public static final Supplier<AttachmentType<GlobalPos>> FOLD_GATE = ATTACHMENTS.register("fold_gate",
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
+                    .serialize(GlobalPos.MAP_CODEC).build());
+
     private ModAttachments() {}
 }

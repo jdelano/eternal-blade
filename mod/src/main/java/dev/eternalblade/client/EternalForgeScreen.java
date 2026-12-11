@@ -1,6 +1,7 @@
 package dev.eternalblade.client;
 
 import dev.eternalblade.forge.EternalForgeMenu;
+import dev.eternalblade.power.Power;
 import java.text.NumberFormat;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -116,9 +117,7 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     private @Nullable Component timeLeft() {
         long rate = menu.rate(), cost = menu.cost(), left = cost - menu.stored();
         if (rate <= 0 || cost <= 0 || left <= 0) return null;
-        long seconds = Math.max(1, left / rate / 20);
-        String time = seconds < 120 ? seconds + " s" : seconds < 7200 ? seconds / 60 + " min" : seconds / 3600 + " h";
-        return Component.translatable("gui.eternalblade.forge.time", time);
+        return Component.translatable("gui.eternalblade.forge.time", Power.time(left / rate));
     }
 
     /** FE in billions, to one decimal place. */

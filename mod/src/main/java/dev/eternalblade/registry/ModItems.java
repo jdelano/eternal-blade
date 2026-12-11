@@ -126,8 +126,11 @@ public final class ModItems {
         }
         ITEMS.registerItem("uplink", props -> new LoreBlockItem(ModBlocks.UPLINK.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
-        for (String id : List.of("breach_stabilizer", "eternium_generator",
-                "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
+        for (var block : List.of(ModBlocks.ETERNIUM_FRAME, ModBlocks.FOLD_GATE_CONTROLLER)) {
+            ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),
+                    () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
+        }
+        for (String id : List.of("breach_stabilizer", "eternium_generator", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
             if (id.equals("eternal_blade")) { // built: 10,000 damage a hit, and the Arc Blade
                 ITEMS.registerItem(id, EternalBladeItem::new, EternalBladeItem::properties);

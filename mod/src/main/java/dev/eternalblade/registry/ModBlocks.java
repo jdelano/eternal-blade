@@ -10,6 +10,7 @@ import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
 import dev.eternalblade.block.StasisFieldBlock;
 import dev.eternalblade.block.VaultDoorBlock;
+import dev.eternalblade.fold.FoldGateBlock;
 import dev.eternalblade.block.WaygateCoreBlock;
 import dev.eternalblade.block.WaygatePortalBlock;
 import dev.eternalblade.block.WaygateSocketBlock;
@@ -113,6 +114,13 @@ public final class ModBlocks {
     public static final DeferredBlock<FoldPortalBlock> FOLD_PORTAL = BLOCKS.registerBlock("fold_portal", FoldPortalBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().lightLevel(state -> 11)
                     .sound(SoundType.GLASS).forceSolidOff());
+    /** The Fold Gate's frame: Eternium, which Entropy can't unmake or pass (see dev.eternalblade.fold.FoldGateFrame). */
+    public static final DeferredBlock<Block> ETERNIUM_FRAME = BLOCKS.registerSimpleBlock("eternium_frame",
+            () -> metal(MapColor.COLOR_CYAN).strength(5.0f, 1200.0f).pushReaction(PushReaction.BLOCK).lightLevel(state -> 3));
+    /** The Fold Gate's controller: one block of the frame, with the card slot and the power going in. Its lens lights while the Gate is open. */
+    public static final DeferredBlock<FoldGateBlock> FOLD_GATE_CONTROLLER = BLOCKS.registerBlock("fold_gate_controller", FoldGateBlock::new,
+            () -> metal(MapColor.COLOR_CYAN).strength(5.0f, 1200.0f).pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(FoldGateBlock.OPEN) ? 12 : 3));
     /** The walls of Ada's stasis cell: solid light. */
     public static final DeferredBlock<StasisFieldBlock> STASIS_FIELD = BLOCKS.registerBlock("stasis_field", StasisFieldBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().lightLevel(state -> 12).sound(SoundType.GLASS)

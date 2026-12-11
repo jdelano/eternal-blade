@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/fold_gate_controller"
+    "model": "eternalblade:block/fold_gate_controller"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "eternalblade:block/fold_gate_controller"
+    },
+    "open=true": {
+      "model": "eternalblade:block/fold_gate_controller_open"
+    }
+  }
+}

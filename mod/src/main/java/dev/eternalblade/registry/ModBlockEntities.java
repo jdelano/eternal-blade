@@ -3,6 +3,7 @@ package dev.eternalblade.registry;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.entity.MaelstromHeartBlockEntity;
 import dev.eternalblade.block.entity.WaygateCoreBlockEntity;
+import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.forge.EternalForgeBlockEntity;
 import dev.eternalblade.forge.ForgePortBlock;
 import dev.eternalblade.forge.RelicMountBlockEntity;
@@ -32,6 +33,8 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<UplinkBlockEntity>> UPLINK = BLOCK_ENTITIES.register("uplink",
             () -> new BlockEntityType<>(UplinkBlockEntity::new, ModBlocks.UPLINK.get()));
+    public static final Supplier<BlockEntityType<FoldGateBlockEntity>> FOLD_GATE = BLOCK_ENTITIES.register("fold_gate",
+            () -> new BlockEntityType<>(FoldGateBlockEntity::new, ModBlocks.FOLD_GATE_CONTROLLER.get()));
 
     private ModBlockEntities() {}
 
@@ -43,11 +46,12 @@ public final class ModBlockEntities {
     /**
      * The Waygate Core takes power on every side. A whole Eternal Forge takes power through its Power Port, takes its
      * ingredients through the Input Hatch and gives up what it made through the Output Hatch, on every side of each.
-     * The Uplink takes power on every side.
+     * The Uplink and the Fold Gate Controller take power on every side.
      */
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, WAYGATE_CORE.get(), (core, side) -> core.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, UPLINK.get(), (uplink, side) -> uplink.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, FOLD_GATE.get(), (gate, side) -> gate.energy());
         event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> {
             EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
             return forge == null ? null : forge.energy();

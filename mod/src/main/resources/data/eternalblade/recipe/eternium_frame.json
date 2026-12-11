@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "O": "#c:ingots/refined_obsidian",
+    "E": "eternalblade:eternium_ingot",
+    "A": "mekanism:alloy_atomic"
+  },
+  "pattern": [
+    "OEO",
+    "OAO",
+    "OEO"
+  ],
+  "result": {
+    "id": "eternalblade:eternium_frame"
+  }
+}

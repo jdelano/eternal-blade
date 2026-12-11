@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.fold.Fold;
+import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
@@ -77,6 +78,7 @@ public final class EternalBlade {
         WorldDefaults.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         FoldNet.register(modBus);
+        FoldGateBlockEntity.registerTickets(modBus);
     }
 
     public static Identifier id(String path) {

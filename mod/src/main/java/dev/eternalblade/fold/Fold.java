@@ -3,12 +3,15 @@ package dev.eternalblade.fold;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalArmor;
 import dev.eternalblade.registry.ModAttachments;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -17,11 +20,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jspecify.annotations.Nullable;
@@ -30,13 +38,21 @@ import org.jspecify.annotations.Nullable;
  * The Fold, where Entropy is held: a pocket dimension (data/eternalblade/dimension/fold.json, a void) holding the arena
  * {@link FoldBuilder} lays out, built the first time anyone goes in. The fight's rules are in {@link FoldArena}.
  *
- * <p>Until the Fold Gate is built, commands take players in and out ({@code /eternalblade fold enter}, {@code leave},
- * {@code reset [story]} and {@code info}). Going in remembers where a player was; walking back out through Ada's lock, the field
- * on the arena's south side, takes them there.
+ * <p>The way in is the Fold Gate ({@link FoldGateBlockEntity}): walking into its field takes a player in, just in front
+ * of Ada's lock, the field on the arena's south side. Going in remembers where a player was (in front of the Gate, on
+ * the side they came from), and walking back out through Ada's lock takes them there. When a Gate collapses, the Fold
+ * throws out everyone who came through it, and with no one left inside, Entropy recovers.
+ *
+ * <p>The Fold is sealed: every other move into it or out of it that goes through NeoForge's travel event (Mekanism
+ * teleporters, Waystones, {@code /home}, a Nether portal built inside) is cancelled. Players in creative or spectator
+ * mode pass, for testing. For game masters, commands also take players in and out ({@code /eternalblade fold enter},
+ * {@code leave}, {@code reset [story]} and {@code info}), and {@code /eternalblade gate charge} fills the Gates nearby.
  */
 public final class Fold {
     public static final ResourceKey<Level> FOLD = EternalArmor.FOLD;
     private static final int COOLDOWN = 60;
+    /** Set while the Fold moves a player itself, so the seal lets it through. */
+    private static boolean passing;
 
     private Fold() {}
 
@@ -50,23 +66,65 @@ public final class Fold {
         bus.addListener(Fold::onChangedDimension);
         bus.addListener(Fold::onRespawn);
         bus.addListener(Fold::onLoggedIn);
+        bus.addListener(Fold::onTravel);
     }
 
     private static @Nullable ServerLevel level(MinecraftServer server) {
         return server.getLevel(FOLD);
     }
 
-    /** Takes a player into the Fold, through Ada's lock, building the arena first if it isn't. */
+    /** Takes a player into the Fold (a game master's command), through Ada's lock, building the arena first if it isn't. */
     public static boolean enter(ServerPlayer player) {
+        if (!is(player.level())) player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(player.level().dimension(), player.blockPosition()));
+        player.removeData(ModAttachments.FOLD_GATE);
+        return arrive(player);
+    }
+
+    /**
+     * A player walked into an open Fold Gate's field at {@code field}: they go in, and will come back out in front of
+     * the Gate, on the side they came from. A field no open Gate holds is a stray, and goes.
+     */
+    public static void enterThrough(ServerPlayer player, ServerLevel level, BlockPos field) {
+        if (player.isOnPortalCooldown() || player.isPassenger()) return;
+        FoldGateBlockEntity gate = gateHolding(level, field);
+        if (gate == null) {
+            level.setBlock(field, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            return;
+        }
+        FoldGateFrame frame = gate.openFrame();
+        Direction normal = frame.normal();
+        // The side they came from: the side of the field they're on as they touch it, or behind them, if they're dead on it.
+        Vec3 middle = Vec3.atCenterOf(frame.at(1, 1));
+        double side = (player.getX() - middle.x) * normal.getStepX() + (player.getZ() - middle.z) * normal.getStepZ();
+        if (Math.abs(side) < 0.05) side = -(player.getLookAngle().x * normal.getStepX() + player.getLookAngle().z * normal.getStepZ());
+        Direction back = side >= 0 ? normal : normal.getOpposite();
+        BlockPos out = frame.at(1, 1).relative(back);
+        player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(level.dimension(), out));
+        player.setData(ModAttachments.FOLD_GATE, GlobalPos.of(level.dimension(), gate.getBlockPos()));
+        arrive(player);
+    }
+
+    /** The open Gate whose field takes in {@code field}, if any: its controller is on the frame round it. */
+    private static @Nullable FoldGateBlockEntity gateHolding(ServerLevel level, BlockPos field) {
+        for (BlockPos pos : BlockPos.betweenClosed(field.offset(-3, -4, -3), field.offset(3, 4, 3))) {
+            if (level.getBlockEntity(pos) instanceof FoldGateBlockEntity gate && gate.openFrame() != null
+                    && gate.openFrame().inOpening(field)) {
+                return gate;
+            }
+        }
+        return null;
+    }
+
+    /** Takes a player to the Fold's arrival spot, in front of Ada's lock, building the arena first if it isn't. */
+    private static boolean arrive(ServerPlayer player) {
         ServerLevel fold = level(player.level().getServer());
         if (fold == null) {
             player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.missing"));
             return false;
         }
         FoldArena.get(fold).ensureBuilt(fold);
-        if (!is(player.level())) player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(player.level().dimension(), player.blockPosition()));
         Vec3 at = FoldBuilder.ARRIVAL;
-        player.teleportTo(fold, at.x, at.y, at.z, Set.of(), FoldBuilder.ARRIVAL_YAW, 0.0F, false);
+        pass(() -> player.teleportTo(fold, at.x, at.y, at.z, Set.of(), FoldBuilder.ARRIVAL_YAW, 0.0F, false));
         player.setPortalCooldown(COOLDOWN);
         fold.playSound(null, at.x, at.y, at.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.0F, 0.6F);
         FoldArena.get(fold).sendState(fold);
@@ -83,19 +141,73 @@ public final class Fold {
     public static void leave(ServerPlayer player) {
         if (!is(player.level())) return;
         MinecraftServer server = player.level().getServer();
+        player.removeData(ModAttachments.FOLD_GATE);
         if (player.hasData(ModAttachments.FOLD_RETURN)) {
             GlobalPos back = player.getData(ModAttachments.FOLD_RETURN);
             ServerLevel level = server.getLevel(back.dimension());
             if (level != null && !is(level)) {
-                player.teleportTo(level, back.pos().getX() + 0.5, back.pos().getY(), back.pos().getZ() + 0.5, Set.of(),
-                        player.getYRot(), player.getXRot(), false);
+                pass(() -> player.teleportTo(level, back.pos().getX() + 0.5, back.pos().getY(), back.pos().getZ() + 0.5, Set.of(),
+                        player.getYRot(), player.getXRot(), false));
                 player.setPortalCooldown(COOLDOWN);
                 level.playSound(null, back.pos(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.0F, 1.2F);
                 return;
             }
         }
-        player.teleport(TeleportTransition.createDefault(player, TeleportTransition.DO_NOTHING));
+        pass(() -> player.teleport(TeleportTransition.createDefault(player, TeleportTransition.DO_NOTHING)));
         player.setPortalCooldown(COOLDOWN);
+    }
+
+    private static void pass(Runnable move) {
+        passing = true;
+        try {
+            move.run();
+        } finally {
+            passing = false;
+        }
+    }
+
+    // --- The Gate
+
+    /** The players in the Fold who came through the Gate at {@code gate}. */
+    public static List<ServerPlayer> travelers(MinecraftServer server, GlobalPos gate) {
+        ServerLevel fold = level(server);
+        if (fold == null) return List.of();
+        List<ServerPlayer> list = new ArrayList<>();
+        for (ServerPlayer player : fold.players()) {
+            if (gate.equals(player.getExistingDataOrNull(ModAttachments.FOLD_GATE))) list.add(player);
+        }
+        return list;
+    }
+
+    /**
+     * The Gate at {@code gate} closed: the Fold throws out everyone who came through it. If no one is left fighting in
+     * there, Entropy recovers.
+     */
+    static void gateClosed(MinecraftServer server, GlobalPos gate, FoldGateBlockEntity.Reason reason) {
+        ServerLevel fold = level(server);
+        if (fold == null) return;
+        List<ServerPlayer> out = travelers(server, gate);
+        for (ServerPlayer player : out) {
+            player.sendSystemMessage(reason.message());
+            player.sendSystemMessage(Component.translatable("message.eternalblade.gate.thrown_out"));
+            leave(player);
+        }
+        boolean anyone = fold.players().stream().anyMatch(p -> !p.isSpectator() && !p.isCreative());
+        if (!anyone && FoldArena.get(fold).recover(fold)) {
+            for (ServerPlayer player : out) player.sendSystemMessage(Component.translatable("message.eternalblade.gate.entropy_recovers"));
+        }
+    }
+
+    // --- The seal
+
+    /** Every move into or out of the Fold but its own is cancelled, except a player's in creative or spectator mode. */
+    private static void onTravel(EntityTravelToDimensionEvent event) {
+        if (passing) return;
+        Entity entity = event.getEntity();
+        if (!is(entity.level()) && !event.getDimension().equals(FOLD)) return;
+        if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return;
+        event.setCanceled(true);
+        if (entity instanceof ServerPlayer player) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.sealed"));
     }
 
     private static void onLevelTick(LevelTickEvent.Post event) {
@@ -121,7 +233,7 @@ public final class Fold {
         if (fold != null) FoldArena.get(fold).deliverEnding(player);
     }
 
-    // --- Commands, for testing until the Fold Gate exists
+    // --- Commands, for game masters and testing
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
@@ -137,7 +249,9 @@ public final class Fold {
                                         .executes(context -> leave(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("reset").executes(context -> reset(context.getSource(), false))
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
-                        .then(Commands.literal("info").executes(context -> info(context.getSource())))));
+                        .then(Commands.literal("info").executes(context -> info(context.getSource()))))
+                .then(Commands.literal("gate")
+                        .then(Commands.literal("charge").executes(context -> chargeGates(context.getSource())))));
     }
 
     private static int enter(Collection<ServerPlayer> players) {
@@ -174,6 +288,23 @@ public final class Fold {
             source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, and Entropy waits in it again, shielded."), true);
         }
         return 1;
+    }
+
+    /** Fills every Fold Gate Controller within 16 blocks of the command's source, so one with its frame and card opens. */
+    private static int chargeGates(CommandSourceStack source) {
+        ServerLevel level = source.getLevel();
+        BlockPos at = BlockPos.containing(source.getPosition());
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-16, -8, -16), at.offset(16, 8, 16))) {
+            if (level.getBlockEntity(pos) instanceof FoldGateBlockEntity gate) {
+                gate.fill();
+                count++;
+            }
+        }
+        int found = count;
+        if (found == 0) source.sendFailure(Component.literal("No Fold Gate Controller within 16 blocks."));
+        else source.sendSuccess(() -> Component.literal("Charged " + found + " Fold Gate" + (found == 1 ? "" : "s") + "."), true);
+        return found;
     }
 
     private static int info(CommandSourceStack source) {

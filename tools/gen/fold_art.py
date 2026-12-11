@@ -5,6 +5,9 @@ violet cracks, here as the blocks the arena is built of, and the light of the fi
 - Fold Stone Bricks: the same stone cut into blocks, glowing in a few of its joints.
 - Fold Rift: the stone split wide open, cracks of light from its middle to each edge.
 - Sealed Eternium Frame: an Eternium block (eternium_art.py) with a violet seal round its edge.
+- The Fold Gate's Eternium Frame and Controller: the Eternium block's rim round a dark recess, a pale blue seam inside
+  it; the frame's recess crossed by a brace, the controller's holding the card's slot and a lens that lights (with
+  the seam) while the Gate is open.
 - Stasis Field: see-through pale violet light, shimmering (an animated strip).
 - The Fold's crystals (entity/fold/crystal.png and crystal_dark.png), laid out for the end crystal's model: glass
   frames and a glowing core; dark grey once put out.
@@ -155,6 +158,82 @@ def sealed_frame(root):
     return img
 
 
+# The Fold Gate's blocks, in the Eternium block's palette (eternium_art.py), with the Gate's pale blue for its seams.
+GATE = {"o": (44, 58, 79), "H": (200, 229, 239), "m": (150, 184, 200), "s": (126, 160, 180), "d": (87, 117, 143),
+        "k": (28, 37, 54), "p": (90, 120, 146), "q": (71, 96, 124), "b": (186, 120, 84), "B": (128, 78, 58),
+        "C": (60, 110, 170), "c": (143, 216, 255), "v": (150, 96, 220), "V": (100, 60, 170), "w": (196, 150, 250),
+        "W": (240, 250, 255)}
+GATE_RIM = [  # the Eternium block's bevelled rim round a 10 by 10 recess; "." is the recess, drawn by each block
+    "oooooooooooooooo",
+    "oddHHHHHHHHHHddo",
+    "odHmmmmmmmmmmmdo",
+    "oHmm........mmso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHm..........mso",
+    "oHmm........mmso",
+    "odmmmmmmmmmmmmdo",
+    "oddssssssssssddo",
+    "oooooooooooooooo",
+]
+FRAME_RECESS = [  # a pale blue seam round the recess, bronze rivets at its corners, an X brace across it
+    "kkkkkkkkkk",
+    "kbCCCCCCbk",
+    "kCpqkkqpCk",
+    "kCqpqqpqCk",
+    "kCkqppqkCk",
+    "kCkqppqkCk",
+    "kCqpqqpqCk",
+    "kCpqkkqpCk",
+    "kbCCCCCCbk",
+    "kkkkkkkkkk",
+]
+CONTROLLER_RECESS = [  # the seam; the card's slot along the top, in bronze; the lens below it, violet and dark
+    "kkkkkkkkkk",
+    "kCCCCCCCCk",
+    "kCbbbbbbCk",
+    "kCBooooBCk",
+    "kCkkkkkkCk",
+    "kCkbvvbkCk",
+    "kCkvwvVkCk",
+    "kCkvVVVkCk",
+    "kCkbVVbkCk",
+    "kCCCCCCCCk",
+]
+CONTROLLER_GLOW = [  # lit while the Gate is open: the seam and the lens
+    "..........",
+    ".cccccccc.",
+    ".c......c.",
+    ".c......c.",
+    ".c......c.",
+    ".c..cc..c.",
+    ".c.cWWc.c.",
+    ".c.cWcc.c.",
+    ".c..cc..c.",
+    ".cccccccc.",
+]
+
+
+def gate_block(recess, glow=None):
+    """The rim with a recess drawn in it; with glow, the see-through layer the model lights at full brightness."""
+    img = clear(); px = img.load()
+    for y, row in enumerate(GATE_RIM):
+        for x, ch in enumerate(row):
+            if ch == ".": ch = recess[y - 3][x - 3]
+            px[x, y] = GATE[ch] + (255,)
+    if glow is None: return img
+    lit = clear(); gp = lit.load()
+    for y, row in enumerate(glow):
+        for x, ch in enumerate(row):
+            if ch != ".": gp[x + 3, y + 3] = GATE[ch] + (255,)
+    return img, lit
+
+
 def stasis_field(frames=8):
     """Pale light, see-through, with bright lines drifting up it and a brighter rim: frames stacked for animation."""
     img = Image.new("RGBA", (N, N * frames)); px = img.load()
@@ -223,6 +302,10 @@ def draw(root):
         base.save(os.path.join(root, f"block/{name}.png"))
         glow.save(os.path.join(root, f"block/{name}_glow.png"))
     sealed_frame(root).save(os.path.join(root, "block/sealed_eternium_frame.png"))
+    gate_block(FRAME_RECESS).save(os.path.join(root, "block/eternium_frame.png"))
+    controller, lit = gate_block(CONTROLLER_RECESS, CONTROLLER_GLOW)
+    controller.save(os.path.join(root, "block/fold_gate_controller.png"))
+    lit.save(os.path.join(root, "block/fold_gate_controller_glow.png"))
     stasis_field().save(os.path.join(root, "block/stasis_field.png"))
     with open(os.path.join(root, "block/stasis_field.png.mcmeta"), "w") as fh:
         fh.write('{"animation": {"frametime": 3, "interpolate": true}}\n')

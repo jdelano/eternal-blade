@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eternalblade:eternium_frame",
+    "mekanism:teleportation_core",
+    "mekanism:ultimate_control_circuit",
+    "mekanism:ultimate_universal_cable"
+  ],
+  "result": {
+    "id": "eternalblade:fold_gate_controller"
+  }
+}

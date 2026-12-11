@@ -725,12 +725,39 @@ there's still a reason to have built it. This is a draft list:
   power runs short, the Gate collapses: everyone inside is thrown back out through it, and Entropy recovers to
   full health. Reopening takes a full charge again.
 
+*Built* (`fold/FoldGate*.java`, `fold/Fold.java`):
+- **The blocks:** the **Eternium Frame** (two Eternium Ingots in refined obsidian round atomic alloy) and the **Fold
+  Gate Controller** (a frame with a Teleportation Core, an Ultimate Control Circuit and an Ultimate Universal Cable).
+  The controller can be any block of the frame, which can face either way. Both break with a diamond pickaxe and
+  stand up to blasts like netherite.
+- **The controller:** using the Fold Coordinates on it puts the card in its slot; using it empty-handed tells how the
+  Gate stands (what's wrong with the frame and where, the card, the charge, the power coming in and the time left);
+  sneaking takes the card back out. It takes FE on every side, in a 64-bit count, and only what it can use: nothing
+  until the frame is whole and the card is in.
+- **Opening:** at 90 billion FE, plus five seconds of upkeep (400M FE) held on top, it opens: the field (the same
+  light as Ada's lock) fills the opening, the controller's seam and lens light, and it keeps its own chunk loaded.
+- **Upkeep:** 4M FE every tick from what it holds, which the power coming in tops up to the five seconds. While that
+  runs down, it warns the players it let in, and anyone near it, how many seconds are left.
+- **Going in:** walking into the field takes a player to the arrival spot in front of Ada's lock. They come back out,
+  through the lock, just in front of the Gate on the side they went in from.
+- **Collapse:** when the upkeep runs out, the frame breaks, the card comes out or the controller is broken, the field
+  goes and the charge with it. Everyone in the Fold who came through that Gate is thrown out in front of it. If no one
+  is left fighting in the Fold (players in creative or spectator mode don't count), Entropy recovers: the arena is
+  rebuilt and the fight starts over, as `/eternalblade fold reset` does. Once Entropy has fallen it stays fallen.
+- **Testing:** `/eternalblade gate charge` (game masters) fills every controller within 16 blocks, so one with its
+  frame and card opens at once; its upkeep still has to come in.
+- **Chunk loading:** an open Gate keeps only its own chunk loaded. The power plant feeding it, and the Uplink, have to
+  be kept loaded by the players, or the Gate starves while everyone is in the Fold.
+
 **The Fold is sealed.** The Gate is the only way in or out. The companion mod cancels every other dimension change
 into or out of the Fold: Mekanism teleporters, Waystones, FTB Essentials' `/home` and `/back`, and anything else.
 Otherwise players could build a teleporter inside on their first visit and never need the Gate again, or step out
 mid-fight and come back to a weakened Entropy. Teleporting within the Fold (ender pearls, chorus fruit) still works,
 and players who die respawn at home as usual. Each teleport mod needs a test, to confirm it goes through the event
-the companion mod cancels.
+the companion mod cancels. *Built* (`Fold.onTravel`): every move into or out of the Fold through NeoForge's
+cancelable `EntityTravelToDimensionEvent` is cancelled, with a message, except the Fold's own (the Gate, Ada's lock
+and the game masters' `/eternalblade fold enter` and `leave`) and a player's in creative or spectator mode, so game
+masters can still `/tp` in to look. Moves that skip the event (the Grave's Key, below) aren't handled yet.
 
 **Coming back by Grave's Key.** One way in skips the Gate on purpose. A player who dies in the Fold can teleport back
 to their grave with Corail Tombstone's Grave's Key (crafted with an ender pearl). Tombstone moves them itself, firing
@@ -1193,7 +1220,9 @@ shield first, in every dimension, and the Crown alone gives every Relic's perk (
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's perks come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE from the Uplink (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
-recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next. **Entropy's creatures and
+recipes for the other armor pieces and the Blade, which take its Eternium, come next. **The Fold Gate is built** (see
+[The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
+seal; the Fold Coordinates still come from creative until the Breach is built. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
 The constructs take two to five Blade hits. Entropy has its own six attacks, calls more constructs as it breaks, and
 turns its nine weapons on the fight every 100,000 of its body, the Verdict last (see [Entropy](#entropy)).
