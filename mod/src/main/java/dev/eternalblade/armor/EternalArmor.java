@@ -8,36 +8,27 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
- * The Eternal Armor's defense (DESIGN.md, "The Eternal Armor"). A player wearing all four pieces can't be hurt, the
- * way a player in creative mode can't, in every dimension but the Fold. Only what gets through creative mode gets
- * through: falling out of the world, and {@code /kill}.
- *
- * <p>With a piece off, or in the Fold, damage is worked out as for any armor, from the pieces' armor and toughness:
- * each piece a point of each above its dragonsteel counterpart ({@link ArmorStats}), so it's never a step back. In
- * the Fold, the shield on the chestplate takes hits before the armor does ({@link EternalShield}).
+ * The Eternal Armor's defense (DESIGN.md, "The Eternal Armor"), the same in every dimension. A player wearing all four
+ * pieces takes every hit on the chestplate's shield first ({@link EternalShield}); what the shield can't cover is
+ * worked out as for any armor, from the pieces' armor and toughness: each piece a point of each above its dragonsteel
+ * counterpart ({@link ArmorStats}), so it's never a step back. With a piece off, there's no shield, only the armor.
  */
-@EventBusSubscriber(modid = EternalBlade.MODID)
 public final class EternalArmor {
-    /** The Fold, not built yet: the ID config/storms-server.toml already assumes for it. */
+    /** The Fold's dimension (fold/Fold), the ID config/storms-server.toml assumes for it. */
     public static final ResourceKey<Level> FOLD = ResourceKey.create(Registries.DIMENSION, EternalBlade.id("fold"));
     /** The full set's armor and toughness: 6, 16, 12 and 6 armor and 6 toughness a piece, to dragonsteel's 5, 15, 11, 5 and 5. */
     private static final int ARMOR = 40;
@@ -67,18 +58,11 @@ public final class EternalArmor {
                         .build());
     }
 
-    /** All four pieces: any one missing, and the set protects only as armor does. */
+    /** All four pieces: any one missing, and the set protects only as armor does, with no shield. */
     public static boolean wearsFullSet(LivingEntity entity) {
         for (Map.Entry<EquipmentSlot, DeferredItem<EternalArmorItem>> piece : ModItems.ETERNAL_ARMOR.entrySet()) {
             if (!entity.getItemBySlot(piece.getKey()).is(piece.getValue().get())) return false;
         }
         return true;
-    }
-
-    @SubscribeEvent
-    public static void onInvulnerabilityCheck(EntityInvulnerabilityCheckEvent event) {
-        if (event.isInvulnerable() || !(event.getEntity() instanceof Player player)) return;
-        if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || player.level().dimension().equals(FOLD)) return;
-        if (wearsFullSet(player)) event.setInvulnerable(true);
     }
 }

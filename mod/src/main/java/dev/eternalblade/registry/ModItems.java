@@ -76,7 +76,7 @@ public final class ModItems {
     public static final List<DeferredItem<SpawnEggItem>> SPAWN_EGGS = new ArrayList<>();
     /** How the Eternal Armor looks worn (assets/eternalblade/equipment/eternium.json). */
     public static final ResourceKey<EquipmentAsset> ETERNIUM_ARMOR = ResourceKey.create(EquipmentAssets.ROOT_ID, EternalBlade.id("eternium"));
-    /** The Eternal Armor's pieces by slot: a full set can't be hurt outside the Fold (armor/EternalArmor). */
+    /** The Eternal Armor's pieces by slot: a full set takes hits on the chestplate's shield first (armor/EternalShield). */
     public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
     private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
             "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);

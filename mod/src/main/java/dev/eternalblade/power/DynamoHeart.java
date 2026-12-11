@@ -139,7 +139,7 @@ public final class DynamoHeart {
             source.sendSuccess(() -> Component.literal(player.getGameProfile().name() + ": reserve "
                     + Power.format(reserves.reserve(player.getUUID())) + " of " + Power.format(UplinkReserves.CAP)
                     + "; shield " + shield + "; Dynamo Heart " + (Relics.isWearing(player, Relic.DYNAMO_HEART) ? "on" : "off")
-                    + "; " + (EternalShield.guards(player) ? "guarded by the shield" : "not guarded (only in the Fold, in the full set)")), false);
+                    + "; " + (EternalShield.guards(player) ? "guarded by the shield" : "not guarded (needs the full set)")), false);
         }
         return players.size();
     }

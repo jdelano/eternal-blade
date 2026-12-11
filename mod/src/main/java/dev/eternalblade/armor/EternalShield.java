@@ -1,7 +1,6 @@
 package dev.eternalblade.armor;
 
 import dev.eternalblade.EternalBlade;
-import dev.eternalblade.fold.Fold;
 import dev.eternalblade.registry.ModComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -25,10 +23,11 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * ({@link dev.eternalblade.power.DynamoHeart}). A full shield is {@link #POINTS} points of damage, {@link #FE_PER_POINT}
  * FE a point (drafts, to be tuned in play).
  *
- * <p>In the Fold, a player in the full set takes hits on the shield first: each point of damage a hit does, before
- * armor, costs a point of shield, and only what the shield can't cover reaches the armor. It takes what armor would
- * take (blows, arrows, blasts, fire); what goes through armor (falls, drowning, poison, wither, and Entropy's weapons,
- * the Verdict among them) goes through the shield too. Outside the Fold the full set can't be hurt anyway.
+ * <p>A player in the full set takes every hit on the shield first, in every dimension: each point of damage a hit
+ * does, before armor, costs a point of shield, and only what the shield can't cover reaches the armor. Nothing gets
+ * past it while it holds: blows, arrows, blasts and fire, and what goes through armor too (falls, drowning, poison,
+ * wither, the void, Entropy's weapons and the Verdict). A hit it soaks still lands: it knocks back, and it grabs,
+ * throws or paralyzes if it would.
  *
  * <p>It soaks the hit at the armor step of the damage, so the moment's grace after a hit works as usual: a second hit
  * inside it costs the shield only what it does beyond the first, as it would cost health.
@@ -66,17 +65,17 @@ public final class EternalShield {
         return charge(chest) / (float) FE_PER_POINT;
     }
 
-    /** Whether the shield stands between this player and harm: in the Fold, in the full set. */
+    /** Whether the shield stands between this player and harm: in the full set, in any dimension. */
     public static boolean guards(Player player) {
-        return Fold.is(player.level()) && EternalArmor.wearsFullSet(player);
+        return EternalArmor.wearsFullSet(player);
     }
 
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !guards(player)) return;
-        if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) return;
         if (charge(player.getItemBySlot(EquipmentSlot.CHEST)) <= 0) return;
-        // The armor step: the damage arriving there is what's left after the moment's grace, before armor.
+        // The armor step, which every hit passes through (a hit that goes through armor has no armor share): the damage
+        // arriving there is what's left after the moment's grace, before armor.
         event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, armorReduction) -> {
             float incoming = container.getNewDamage();
             ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);

@@ -137,12 +137,12 @@ lang[f"entity.{NS}.entropy_bolt"] = "Entropy Bolt"
 lang[f"entity.{NS}.resonant_arc"] = "Resonant Arc"
 lang[f"entity.{NS}.entropy_stone"] = "Entropy Stone"
 lang[f"effect.{NS}.paralysis"] = "Paralysis"
-# The Eternal Armor (armor/): a full set can't be hurt outside the Fold, and in the Fold the chestplate's shield takes
-# hits first. The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere, the Dynamo Heart's included.
+# The Eternal Armor (armor/): a full set takes every hit on the chestplate's shield first, in every dimension, and
+# armor takes what the shield can't cover. The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere, the Dynamo Heart's included.
 for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
     lines = (["The nine Relics, fused: it gives every Relic's perk."] if iid == "eternal_crown" else []) + [
-        "Wear all four pieces: nothing can hurt you, except in the Fold."] + (
-        ["In the Fold, its shield takes hits before the armor.", "The Dynamo Heart fills it from your Uplink."]
+        "Wear all four pieces: the shield takes every hit first."] + (
+        ["Nothing gets past the shield until it's drained.", "The Dynamo Heart fills it from your Uplink."]
         if iid == "eternal_chestplate" else []) + ["Its other powers come in a later version."]
     for n, line in enumerate(lines, 1):
         lang[f"item.{NS}.{iid}.lore.{n}"] = line
@@ -192,8 +192,8 @@ write(f"data/{NS}/damage_type/eternal_blade.json", {"exhaustion": 0.1, "message_
 
 # --- Entropy's nine weapons (entropy/EntropyWeapon): one each 100,000 of its body, named on screen first. Five hurt
 # with their own damage types, which go through armor and Protection; only the countering Relic (its relic_immune
-# tag below) stops them. The Verdict also goes through Resistance and shields, but not the Eternal Armor's
-# invulnerability outside the Fold: it isn't tagged bypasses_invulnerability.
+# tag below) stops them. The Verdict also goes through Resistance and held shields. The Eternal Armor's shield takes it
+# as it takes every hit, and it's big enough to empty a full one (armor/EternalShield).
 WEAPON_DAMAGE = ("blight", "inferno", "shockwave", "siphon", "verdict")
 for did in WEAPON_DAMAGE:
     write(f"data/{NS}/damage_type/{did}.json", {"exhaustion": 0.0, "message_id": f"{NS}.{did}", "scaling": "never"})

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * The Eternal Armor's shield on the screen: in the Fold, in the full set, a pale blue bar the width of the armor row,
+ * The Eternal Armor's shield on the screen: in the full set, a pale blue bar the width of the armor row,
  * just over it, shows the shield's charge. It pulses once it's below a quarter; empty, only its dark track is left.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID, value = Dist.CLIENT)

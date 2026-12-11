@@ -381,7 +381,7 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 | Supremium | Halcyon | Mystical Agriculture's recipe | 32 / 16 | 4.4 |
 | Dragonsteel (one element) | Beyond the Sky | The supremium piece and dragonsteel | 36 / 20 | 4.4 |
 | MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
-| Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set blocks everything outside the Fold | 0 (4.4 in the Fold) |
+| Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set's shield takes every hit first, in every dimension | 0 while the shield holds (4.4 once it's empty) |
 
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
@@ -575,19 +575,18 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   Relic counters one of Entropy's weapons) and without the other three pieces. It opens every vault door and takes the
   Maelstrom's heart, as the matching Relic does. Wearing a Relic as well changes nothing, except that the Astrolabe's
   swim speed and underwater mining speed add to the Crown's. The Dynamo Heart's part works through the Uplink, as it does for the Relic (see the shield, below).
-- **Invincible, except in the Fold:** once built, the armor should feel all-powerful, like Modern
-  Industrialization's Quantum Armor in ATM 10. A fully charged full set blocks all damage from every source in every
-  dimension but the Fold. In the Fold the shield takes hits first; once it's empty, the armor protects about as well
-  as dragonsteel did in the chapters before, so Entropy's hits hurt. *Built* (`armor/EternalArmor.java`): a player
-  wearing all four pieces can't be hurt outside the Fold (`eternalblade:fold`), the way a player in creative mode
-  can't: no damage at all, from falls, fire, lava, drowning, starving, poison and wither included, and no knockback
-  from blows (an explosion still pushes). Only
-  what gets through creative mode gets through: falling out of the world, and `/kill`. With any piece off, or in the
-  Fold, damage is worked out as for any armor: the set has 40 armor and 24 toughness (6, 16, 12 and 6 armor and 6
+- **The same defense everywhere:** once built, the armor should feel all-powerful, like Modern Industrialization's
+  Quantum Armor in ATM 10, and damage works the same way in every dimension. A player in the full set takes every hit
+  on the shield first (below), and nothing gets past it, from any source, until it's drained. Nothing in the
+  Overworld comes close to draining it, so there the set feels invincible; Entropy and its constructs drain it in a
+  handful of hits. Once it's empty, the armor protects about as well as dragonsteel did in the chapters before, so
+  Entropy's hits hurt. (It used to make its wearer unhurtable outside the Fold instead, the way creative mode does;
+  John replaced that with the shield everywhere.) *Built* (`armor/EternalArmor.java`): what the shield can't cover,
+  or everything with any piece off, is worked out as for any armor: the set has 40 armor and 24 toughness (6, 16, 12 and 6 armor and 6
   toughness a piece), each piece a point of each above its dragonsteel counterpart (5, 15, 11 and 5; 5), so it's never
   a step back. Against hits the size of the chapters' it cuts no more than dragonsteel (both reach the 80% most armor
   can); against far bigger ones it holds up better (a 200-damage hit: 60% cut, to dragonsteel's 30%), which matters
-  when setting Entropy's damage. In the Fold, the shield (below) stands in front of all this. Outside the Fold the set needs no charge. Only players get this: a mob
+  when setting Entropy's damage. The shield (below) stands in front of all this. Only players get the shield: a mob
   that picks up the pieces wears them as armor.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
@@ -596,14 +595,17 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   challenge: fusion, fission turbines, Powah reactors, or all of them.
   *Built* (`armor/EternalShield.java`, `power/`; all the numbers are drafts):
   - **The shield** is FE kept on the Eternal Chestplate: **1,000 points of damage, 5,000,000 FE a point**, so five
-    billion FE full. In the Fold, a player in the full set takes hits on it first: each point of damage a hit does,
-    before armor, costs a point, and only what it can't cover reaches the armor, which takes its usual share of that.
-    It takes what armor would (blows, arrows, blasts, fire); what goes through armor goes through it too (falls,
-    drowning, poison, wither, and Entropy's weapons, which the Crown stops anyway, the Verdict among them). It soaks
-    hits at the armor step of the damage, so the moment's grace after a hit works as usual. A hit on it throws pale
+    billion FE full. A player in the full set takes every hit on it first, in every dimension: each point of damage a
+    hit does, before armor, costs a point, and only what it can't cover reaches the armor, which takes its usual share
+    of that. Nothing gets past it until it's drained: blows, arrows, blasts and fire, and what goes through armor too
+    (falls, drowning, starving, poison, wither, the void; `/kill` empties it and kills anyway). Entropy's first eight
+    weapons never reach it, since the Crown stops them first; the Verdict's billion damage does, and empties a full
+    shield before the Crown's Locket perk brings the player back. A hit it soaks still lands: it knocks back, and
+    Entropy's grabs and throws and the arcs' paralysis still take hold. It soaks hits at the armor step of the
+    damage, which every hit passes through, so the moment's grace after a hit works as usual. A hit on it throws pale
     blue sparks with a chime; when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
     construct's hit (120 to 150) about a seventh. The chestplate shows the charge as a bar under its icon and a
-    tooltip line, and in the Fold a pale blue bar just over the armor row shows it, pulsing below a quarter.
+    tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter.
   - **The Uplink** is a block (`power/UplinkBlock.java`), bound to whoever places it (one a machine placed is bound to
     the first player who uses it). It takes FE on every side with no cap and puts it straight into its owner's
     **reserve** (`UplinkReserves`, saved with the world), which holds up to **two billion FE**; every Uplink a player
@@ -881,8 +883,8 @@ It fights with one attack at a time, a second's breath between them, each on its
 | **The call** | It throws its head and arm up and calls its constructs through rifts six to twelve blocks from its target, more as it breaks (below). | | |
 
 The last column is for a full set with Protection IV on every piece, on Normal (Hard adds half again to every hit,
-before armor, so the slam's 200 becomes 73 there); without Protection, about three times as much. A player who can't be
-hurt (the Eternal Armor outside the Fold) is never grabbed, thrown or knocked back.
+before armor, so the slam's 200 becomes 73 there); without Protection, about three times as much. A hit the Eternal
+Armor's shield soaks still lands, so it still grabs, throws and knocks back.
 
 **It fights harder as it breaks.** Its three stages are its thirds: in the second its cooldowns and breaths are
 four-fifths as long, in the last three-fifths. And it calls more of its constructs:
@@ -922,10 +924,9 @@ big the fight is, and the server sends only the start.
 | 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
 | 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (it never reaches the Eternal Armor's shield: the shield guards only the full set, whose Crown stops it) | Dynamo Heart |
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
-| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it | The Last Breath Locket brings its wearer back, whatever its cooldown, with Regeneration and Absorption, and its cooldown isn't spent |
+| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it. The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, with Regeneration and Absorption, and its cooldown isn't spent |
 
-Like everything else, none of it touches a player in the full Eternal Armor outside the Fold. All the numbers are
-first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
+All the numbers are first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
 body).
 
 ### Fighting Entropy again
@@ -969,8 +970,8 @@ one another, and none turns on another. All the numbers are first guesses.
 
 **Paralysis** (`entropy/Paralysis.java`): while it lasts, nothing moves, jumps, flies, attacks, mines or uses an
 item. A player's movement keys and clicks are dropped by their own game, and the server refuses what those would do
-anyway. A shield that blocks the arc blocks the paralysis too, and so does anything that keeps the hit from landing
-(the Eternal Armor outside the Fold). An arc punched back, as a ghast's fireball can be, paralyzes what it hits next,
+anyway. A shield that blocks the arc blocks the paralysis too, and so does anything that keeps the hit from landing.
+The Eternal Armor's shield doesn't: a hit it soaks still lands. An arc punched back, as a ghast's fireball can be, paralyzes what it hits next,
 a Resonator included. Paralysis can't be stacked: an arc that lands while it lasts doesn't add to it, and for two
 seconds after it wears off nothing can paralyze that player again, so a crowd of Resonators and Blazes can't keep
 someone frozen.
@@ -1184,8 +1185,8 @@ from the vault's chest.
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach, the
 Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
-completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set can't be hurt outside
-the Fold, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
+completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
+shield first, in every dimension, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's perks come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE from the Uplink (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The

@@ -76,8 +76,7 @@ import org.jspecify.annotations.Nullable;
  * <li><b>The call:</b> from the second third of its body down, it calls its constructs through rifts around its
  *     target, Resonators among them.</li>
  * </ul>
- * None of them can touch a player whose hits nothing can land on (the Eternal Armor outside the Fold): a hit that
- * doesn't land grabs and throws no one.
+ * A hit that doesn't land grabs and throws no one; one the Eternal Armor's shield soaks still lands.
  *
  * <p>In the Fold, four crystals shield it (see {@link FoldArena}): while any is lit, nothing hurts it, not even the
  * Blade, and an arc of light crawls over its body, as over a charged creeper's. Its body stops at half until the
