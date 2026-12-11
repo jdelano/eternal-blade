@@ -813,8 +813,10 @@ Not yet: the Gate and its power, the seal against other teleports, the scaling w
 rematch.
 
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her skin in
-`tools/gen/ada_art.py`). She's on the slim player model in her own skin: a Meridian engineer in a long navy coat, auburn
-hair in a low bun, flying goggles pushed up on her head, the Meridian's violet badge over her heart. In her cell she
+`tools/gen/ada_art.py`). She's on the slim player model in her own skin, drawn so she can't be taken for Steve at a distance:
+copper-red hair, long at the back, in a thick braid over her right shoulder tied with a pale blue ribbon; a long ivory
+engineer's coat to her shins, trimmed in pale blue, open over a charcoal waistcoat; flying goggles pushed up on her
+head; tall boots; a fair, freckled face; the Meridian's violet badge over her heart. In her cell she
 stands asleep a little above the floor, eyes closed, head bowed, perfectly still; nothing moves her or hurts her. Using
 the cell's field shows what it waits for, and a Block of Eternium offered before Entropy falls is refused. The first
 time Entropy falls, every player in the Fold (not spectators) gets its trophy, a figure of it a block and a bit tall on
