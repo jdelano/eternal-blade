@@ -767,9 +767,10 @@ there's still a reason to have built it. This is a draft list:
   Gate Controller** (a frame with a Teleportation Core, an Ultimate Control Circuit and an Ultimate Universal Cable).
   The controller is the middle of the bottom row; the frame can face either way. Both break with a diamond pickaxe and
   stand up to blasts like netherite.
-- **The controller:** using it opens its screen: the card's slot, how the Gate stands (what's wrong with the frame
-  and where, the card, charging or open), the charge (or, open, the reserve) as a pale blue bar, and the power coming
-  in. Using the Fold Coordinates on it puts them straight in the slot. Taking the card out closes an open Gate. It takes FE on every side, in a 64-bit count, and only what it can use: nothing
+- **The controller:** using it opens its screen: the card's slot; how the Gate stands (what's wrong with the frame
+  and where, the card, charging or open); two bars with their numbers: the FE it holds against what it needs (90.4B
+  to open, or, open, its 400M reserve), and the FE a tick coming in against the 4M a tick it takes to stay open, amber
+  while that's short; and under them, when it opens at that rate, or how long it holds. Using the Fold Coordinates on it puts them straight in the slot. Taking the card out closes an open Gate. It takes FE on every side, in a 64-bit count, and only what it can use: nothing
   until the frame is whole and the card is in.
 - **Opening:** at 90 billion FE, plus five seconds of upkeep (400M FE) held on top, it opens: the field (the same
   light as Ada's lock) fills the opening, the controller's seam and lens light, and it keeps its own chunk loaded.

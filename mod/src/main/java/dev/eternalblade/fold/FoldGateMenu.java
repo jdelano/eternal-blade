@@ -21,7 +21,7 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
  * {@link FoldGateBlockEntity#data()}).
  */
 public class FoldGateMenu extends AbstractContainerMenu {
-    public static final int CARD_X = 8, CARD_Y = 22;
+    public static final int CARD_X = 8, CARD_Y = 22, INVENTORY_Y = 136;
     private final ContainerData data;
     private final ContainerLevelAccess access;
 
@@ -49,7 +49,7 @@ public class FoldGateMenu extends AbstractContainerMenu {
         this.data = data;
         this.access = access;
         addSlot(new ResourceHandlerSlot(card, card::set, 0, CARD_X, CARD_Y));
-        addStandardInventorySlots(inventory, 8, 108);
+        addStandardInventorySlots(inventory, 8, INVENTORY_Y);
         addDataSlots(data);
     }
 

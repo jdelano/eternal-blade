@@ -185,16 +185,19 @@ lang.update({
     # The controller's screen (client/FoldGateScreen).
     f"gui.{NS}.gate.card": "Fold Coordinates",
     f"gui.{NS}.gate.card.empty": "Put the Fold Coordinates here",
-    f"gui.{NS}.gate.status.open": "The Gate is open. Keep its power coming, or it collapses and throws everyone out.",
+    f"gui.{NS}.gate.status.open": "The Gate is open. Keep the power coming, or it collapses and throws everyone out.",
     f"gui.{NS}.gate.status.frame": "The frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s.",
     f"gui.{NS}.gate.status.frame.unknown": "The frame isn't whole: the controller is the middle of its bottom row.",
     f"gui.{NS}.gate.status.card": "The frame is whole. It needs the Fold Coordinates in its slot.",
-    f"gui.{NS}.gate.status.no_power": "Ready to charge: feed it power on any side.",
-    f"gui.{NS}.gate.status.charging": "Charging: it opens in about %s.",
-    f"gui.{NS}.gate.charge": "%s / %s",
-    f"gui.{NS}.gate.reserve": "Reserve: %s / %s",
-    f"gui.{NS}.gate.power": "Power in: %s a tick",
-    f"gui.{NS}.gate.power.open": "Power in: %1$s a tick (it takes %2$s)",
+    f"gui.{NS}.gate.status.charging": "It opens once it's charged, and 4M FE/t then keeps it open.",
+    f"gui.{NS}.gate.held": "Charge: %s / %s FE",
+    f"gui.{NS}.gate.held.open": "Reserve: %s / %s FE",
+    f"gui.{NS}.gate.rate": "Power in: %s / %s FE/t",
+    f"gui.{NS}.gate.note.none": "No power coming in.",
+    f"gui.{NS}.gate.note.opens": "Opens in about %s.",
+    f"gui.{NS}.gate.note.ready": "Charged: opening now.",
+    f"gui.{NS}.gate.note.holding": "The power holds it open.",
+    f"gui.{NS}.gate.note.failing": "Short: collapses in about %s!",
 })
 lang[f"tooltip.{NS}.shield"] = "Shield: %s / %s"
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
