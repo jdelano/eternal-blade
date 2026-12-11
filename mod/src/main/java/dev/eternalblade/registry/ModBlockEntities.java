@@ -3,6 +3,9 @@ package dev.eternalblade.registry;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.entity.MaelstromHeartBlockEntity;
 import dev.eternalblade.block.entity.WaygateCoreBlockEntity;
+import dev.eternalblade.forge.EternalForgeBlockEntity;
+import dev.eternalblade.forge.ForgePortBlock;
+import dev.eternalblade.forge.RelicMountBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +23,12 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<MaelstromHeartBlockEntity>> MAELSTROM_HEART = BLOCK_ENTITIES.register("maelstrom_heart",
             () -> new BlockEntityType<>(MaelstromHeartBlockEntity::new, ModBlocks.MAELSTROM_HEART.get()));
 
+    public static final Supplier<BlockEntityType<RelicMountBlockEntity>> RELIC_MOUNT = BLOCK_ENTITIES.register("relic_mount",
+            () -> new BlockEntityType<>(RelicMountBlockEntity::new, ModBlocks.RELIC_MOUNT.get()));
+
+    public static final Supplier<BlockEntityType<EternalForgeBlockEntity>> ETERNAL_FORGE = BLOCK_ENTITIES.register("eternal_forge",
+            () -> new BlockEntityType<>(EternalForgeBlockEntity::new, ModBlocks.ETERNAL_FORGE.get()));
+
     private ModBlockEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -27,8 +36,23 @@ public final class ModBlockEntities {
         modBus.addListener(ModBlockEntities::onRegisterCapabilities);
     }
 
-    /** The Waygate Core takes power on every side. */
+    /**
+     * The Waygate Core takes power on every side. A whole Eternal Forge takes power through its Power Port, takes its
+     * ingredients through the Input Hatch and gives up what it made through the Output Hatch, on every side of each.
+     */
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, WAYGATE_CORE.get(), (core, side) -> core.energy());
+        event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> {
+            EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
+            return forge == null ? null : forge.energy();
+        }, ModBlocks.FORGE_POWER_PORT.get());
+        event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, be, side) -> {
+            EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
+            return forge == null ? null : forge.inputHatch();
+        }, ModBlocks.FORGE_INPUT_HATCH.get());
+        event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, be, side) -> {
+            EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
+            return forge == null ? null : forge.outputHatch();
+        }, ModBlocks.FORGE_OUTPUT_HATCH.get());
     }
 }

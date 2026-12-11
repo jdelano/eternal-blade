@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eternalblade:forge_casing",
+    "minecraft:glow_item_frame",
+    "minecraft:echo_shard"
+  ],
+  "result": {
+    "id": "eternalblade:relic_mount"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "eternalblade:block/relic_mount"
+    },
+    "facing=north,formed=true": {
+      "model": "eternalblade:block/relic_mount_formed"
+    },
+    "facing=east,formed=false": {
+      "model": "eternalblade:block/relic_mount",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "eternalblade:block/relic_mount_formed",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "eternalblade:block/relic_mount",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "eternalblade:block/relic_mount_formed",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "eternalblade:block/relic_mount",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "eternalblade:block/relic_mount_formed",
+      "y": 270
+    }
+  }
+}

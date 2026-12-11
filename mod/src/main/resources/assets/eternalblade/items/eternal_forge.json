@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/eternal_forge"
+    "model": "eternalblade:block/eternal_forge_formed"
   }
 }

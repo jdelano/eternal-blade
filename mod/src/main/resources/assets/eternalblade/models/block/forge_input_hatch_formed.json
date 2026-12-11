@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "eternalblade:block/forge_casing",
+    "casing": "eternalblade:block/forge_casing",
+    "casing_glow": "eternalblade:block/forge_casing_glow",
+    "own": "eternalblade:block/forge_input_hatch",
+    "own_glow": "eternalblade:block/forge_input_hatch_glow"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#casing",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#own",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#casing",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#casing",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#casing",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#casing",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "light_emission": 15,
+      "shade": false,
+      "faces": {
+        "down": {
+          "texture": "#casing_glow",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#own_glow",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#casing_glow",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#casing_glow",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#casing_glow",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#casing_glow",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

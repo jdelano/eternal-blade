@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "eternalblade:block/eternal_forge"
+    },
+    "facing=north,formed=true": {
+      "model": "eternalblade:block/eternal_forge_formed"
+    },
+    "facing=east,formed=false": {
+      "model": "eternalblade:block/eternal_forge",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "eternalblade:block/eternal_forge_formed",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "eternalblade:block/eternal_forge",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "eternalblade:block/eternal_forge_formed",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "eternalblade:block/eternal_forge",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "eternalblade:block/eternal_forge_formed",
+      "y": 270
+    }
+  }
+}

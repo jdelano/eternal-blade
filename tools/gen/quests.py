@@ -1910,16 +1910,20 @@ c.q("second_set", 2.5, -2.5, "The Forge's Key", [
 c.q("blend", 2.5, 0, "Eternium Blend", ["Craft the Blend from the pattern in the Codex. Then automate it."],
     [item(EB + "eternium_blend")], deps=["coordinates"], rewards=[levels(5)])
 c.q("forge", 5, -1, "The Eternal Forge", [
-    "A 3 by 3 multiblock with nine Relic mounts on its face. Power in on the left, items in through the top, Eternium out on the right.",
+    "A 3 by 3 by 3 cube. Its front is nine Relic Mounts. Behind them, Forge Casing all round a Block of Nether Star, with a Power Port in the middle of the left side, an Input Hatch in the middle of the top, an Output Hatch in the middle of the right side, and the Eternal Forge itself behind the Output Hatch. Casing is netherite and refined obsidian round an Ultimate Control Circuit, four at a time; every other part is a casing and one thing more, and the plans come back.",
     "",
-    "Each ingot takes one Blend, one netherite ingot and 18 billion FE."],
-    [item(EB + "eternal_forge")], deps=["second_set", "blend"], rewards=[levels(10)])
+    "Use the Forge to see what's missing. Once the cube is whole its seams light up. Set your second set of Relics on the mounts, one each.",
+    "",
+    "Power in on the left, with no cap: the more FE a tick, the faster it works. Blend and netherite in through the top; Eternium out on the right. Each ingot takes one Blend, one netherite ingot and 18 billion FE."],
+    [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 13), item(EB + "forge_power_port"),
+     item(EB + "forge_input_hatch"), item(EB + "forge_output_hatch"), item(EB + "nether_star_block")],
+    deps=["second_set", "blend"], rewards=[levels(10)])
 c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. You'll need about 54 ingots, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
 c.q("generator", 7.5, 1.5, "The Eternium Generator", [
     "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Compressed Eternium Blocks, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
-c.q("crown", 10, -3, "The Eternal Crown", ["The Forge fuses the Relics you've been wearing and five Eternium Ingots into the Crown, which keeps all nine perks. The set in its mounts stays where it is."],
+c.q("crown", 10, -3, "The Eternal Crown", ["Put the Relics you've been wearing and five Eternium Ingots in the Forge's input and press Forge. It fuses them into the Crown, which keeps all nine perks, for 360 billion FE: twenty minutes of a 15M FE/t plant. The set on its mounts stays where it is."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
     "Wear all four pieces, Crown included, and nothing can hurt you anywhere but the Fold. It also gives everything a fully upgraded MekaSuit gives, creative flight, and an energy shield charged through the Uplink. In the Fold, Entropy drains a full shield in a handful of hits, so keep the power flowing."],

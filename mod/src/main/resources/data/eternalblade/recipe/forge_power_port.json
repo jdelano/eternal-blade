@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eternalblade:forge_casing",
+    "mekanism:ultimate_universal_cable"
+  ],
+  "result": {
+    "id": "eternalblade:forge_power_port"
+  }
+}

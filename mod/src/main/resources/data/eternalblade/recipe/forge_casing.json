@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "O": "#c:ingots/refined_obsidian",
+    "C": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "NON",
+    "OCO",
+    "NON"
+  ],
+  "result": {
+    "id": "eternalblade:forge_casing",
+    "count": 4
+  }
+}

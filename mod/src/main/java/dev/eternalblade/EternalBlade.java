@@ -18,6 +18,7 @@ import dev.eternalblade.registry.ModEntities;
 import dev.eternalblade.registry.ModFeatures;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModLoot;
+import dev.eternalblade.registry.ModMenus;
 import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.registry.ModTabs;
 import dev.eternalblade.relic.RelicEvents;
@@ -49,6 +50,7 @@ public final class EternalBlade {
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.register(modBus);
         ModEntities.ENTITIES.register(modBus);
+        ModMenus.MENUS.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);

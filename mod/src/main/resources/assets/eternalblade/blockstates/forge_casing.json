@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "eternalblade:block/forge_casing"
+    },
+    "formed=true": {
+      "model": "eternalblade:block/forge_casing_formed"
+    }
+  }
+}

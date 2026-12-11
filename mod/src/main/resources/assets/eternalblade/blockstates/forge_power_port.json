@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "eternalblade:block/forge_power_port"
+    },
+    "facing=north,formed=true": {
+      "model": "eternalblade:block/forge_power_port_formed"
+    },
+    "facing=east,formed=false": {
+      "model": "eternalblade:block/forge_power_port",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "eternalblade:block/forge_power_port_formed",
+      "y": 90
+    },
+    "facing=south,formed=false": {
+      "model": "eternalblade:block/forge_power_port",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "eternalblade:block/forge_power_port_formed",
+      "y": 180
+    },
+    "facing=west,formed=false": {
+      "model": "eternalblade:block/forge_power_port",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "eternalblade:block/forge_power_port_formed",
+      "y": 270
+    }
+  }
+}

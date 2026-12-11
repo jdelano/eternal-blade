@@ -10,6 +10,11 @@ import dev.eternalblade.block.VaultDoorBlock;
 import dev.eternalblade.block.WaygateCoreBlock;
 import dev.eternalblade.block.WaygatePortalBlock;
 import dev.eternalblade.block.WaygateSocketBlock;
+import dev.eternalblade.forge.EternalForgeBlock;
+import dev.eternalblade.forge.ForgeCasingBlock;
+import dev.eternalblade.forge.ForgePortBlock;
+import dev.eternalblade.forge.ForgeStructure;
+import dev.eternalblade.forge.RelicMountBlock;
 import dev.eternalblade.relic.Relic;
 import java.util.EnumMap;
 import java.util.Map;
@@ -88,6 +93,20 @@ public final class ModBlocks {
             () -> unbreakable().mapColor(MapColor.TERRACOTTA_GRAY).noOcclusion().sound(SoundType.TUFF_BRICKS)
                     .lightLevel(state -> state.getValue(HeartPedestalBlock.HEART) ? 12 : 0));
 
+    // The Eternal Forge (see dev.eternalblade.forge.ForgeStructure): a 3×3×3 of these and a Block of Nether Star.
+    public static final DeferredBlock<ForgeCasingBlock> FORGE_CASING = BLOCKS.registerBlock("forge_casing", ForgeCasingBlock::new,
+            () -> forge(3));
+    public static final DeferredBlock<RelicMountBlock> RELIC_MOUNT = BLOCKS.registerBlock("relic_mount", RelicMountBlock::new,
+            () -> forge(7));
+    public static final DeferredBlock<ForgePortBlock> FORGE_POWER_PORT = BLOCKS.registerBlock("forge_power_port",
+            props -> new ForgePortBlock(ForgeStructure.Role.POWER, props), () -> forge(5));
+    public static final DeferredBlock<ForgePortBlock> FORGE_INPUT_HATCH = BLOCKS.registerBlock("forge_input_hatch",
+            props -> new ForgePortBlock(ForgeStructure.Role.INPUT, props), () -> forge(5));
+    public static final DeferredBlock<ForgePortBlock> FORGE_OUTPUT_HATCH = BLOCKS.registerBlock("forge_output_hatch",
+            props -> new ForgePortBlock(ForgeStructure.Role.OUTPUT, props), () -> forge(5));
+    public static final DeferredBlock<EternalForgeBlock> ETERNAL_FORGE = BLOCKS.registerBlock("eternal_forge", EternalForgeBlock::new,
+            () -> forge(9));
+
     static {
         for (Relic relic : Relic.values()) {
             VAULT_DOORS.put(relic, BLOCKS.registerBlock("vault_door_" + relic.chapter(),
@@ -107,6 +126,17 @@ public final class ModBlocks {
                 .isValidSpawn((state, level, pos, type) -> false)
                 .pushReaction(PushReaction.BLOCK)
                 .sound(SoundType.DEEPSLATE_BRICKS);
+    }
+
+    /** The Forge's parts: tough and blast-proof like netherite, quick to take down with a pickaxe; lit once the Forge is whole. */
+    private static BlockBehaviour.Properties forge(int light) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_BLACK)
+                .requiresCorrectToolForDrops()
+                .strength(5.0f, 1200.0f)
+                .pushReaction(PushReaction.BLOCK)
+                .lightLevel(state -> state.getValue(ForgeStructure.FORMED) ? light : 0)
+                .sound(SoundType.NETHERITE_BLOCK);
     }
 
     private static BlockBehaviour.Properties metal(MapColor color) {

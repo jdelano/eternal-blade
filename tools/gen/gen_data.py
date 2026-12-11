@@ -102,7 +102,7 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
     "breach_stabilizer": "Breach Stabilizer", "uplink": "Uplink",
-    "eternal_forge": "Eternal Forge", "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
+    "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
     "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
     "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
@@ -123,6 +123,45 @@ for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_
         "Wear all four pieces: nothing can hurt you, except in the Fold.", "Its other powers come in a later version."]
     for n, line in enumerate(lines, 1):
         lang[f"item.{NS}.{iid}.lore.{n}"] = line
+# The Eternal Forge (mod/.../forge/): a 3×3×3 multiblock, with these parts and a Block of Nether Star in the middle.
+FORGE_PARTS = {
+    "eternal_forge": ("Eternal Forge", ["The Forge's panel: on its right side,", "behind the Output Hatch.",
+                                        "The only machine that can work Eternium."]),
+    "relic_mount": ("Relic Mount", ["Nine make the Eternal Forge's face.", "Use one with a Relic to mount it."]),
+    "forge_casing": ("Forge Casing", ["Thirteen make the Eternal Forge's walls."]),
+    "forge_power_port": ("Forge Power Port", ["The middle of the Eternal Forge's left side.", "Takes FE with no cap."]),
+    "forge_input_hatch": ("Forge Input Hatch", ["The middle of the Eternal Forge's top.",
+                                                "Takes Blend, netherite, Eternium and Relics."]),
+    "forge_output_hatch": ("Forge Output Hatch", ["The middle of the Eternal Forge's right side.", "Gives up what the Forge made."]),
+}
+for bid, (name, lines) in FORGE_PARTS.items():
+    lang[f"block.{NS}.{bid}"] = name
+    for n, line in enumerate(lines, 1):
+        lang[f"block.{NS}.{bid}.lore.{n}"] = line
+lang[f"item.{NS}.forge_plans.lore.3"] = "Crafting the Eternal Forge gives them back."
+lang.update({
+    f"container.{NS}.eternal_forge": "Eternal Forge",
+    f"message.{NS}.mount_empty": "Use a Relic on this mount to set it in place.",
+    f"message.{NS}.mount_full": "This mount holds the %s. Sneak and use it with an empty hand to take it back.",
+    f"message.{NS}.forge_incomplete": "The Eternal Forge isn't whole yet (%s blocks wrong or missing): it needs a %s at %s, %s, %s.",
+    f"message.{NS}.forge_part.mount": "Relic Mount", f"message.{NS}.forge_part.casing": "Forge Casing",
+    f"message.{NS}.forge_part.power": "Forge Power Port", f"message.{NS}.forge_part.input": "Forge Input Hatch",
+    f"message.{NS}.forge_part.output": "Forge Output Hatch", f"message.{NS}.forge_part.panel": "Eternal Forge",
+    f"message.{NS}.forge_part.heart": "Block of Nether Star",
+    f"gui.{NS}.forge.button": "Forge",
+    f"gui.{NS}.forge.button.tooltip": "Fuse the nine Relics and five Eternium Ingots in the input into the Eternal Crown, for 360 billion FE.",
+    f"gui.{NS}.forge.relics": "Relics: %s / 9",
+    f"gui.{NS}.forge.status.broken": "The Forge isn't whole",
+    f"gui.{NS}.forge.status.relics": "Mount all nine Relics",
+    f"gui.{NS}.forge.status.eternium": "Forging Eternium",
+    f"gui.{NS}.forge.status.crown": "Fusing the Eternal Crown",
+    f"gui.{NS}.forge.status.crown_waiting": "No room for the Crown",
+    f"gui.{NS}.forge.status.idle": "Needs a Blend and netherite",
+    f"gui.{NS}.forge.charge": "%s / %s billion FE",
+    f"gui.{NS}.forge.charge.none": "%s billion FE stored",
+    f"gui.{NS}.forge.power": "Power in: %s FE/t",
+    f"gui.{NS}.forge.time": "Done in about %s",
+})
 lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the help of %2$s's Eternal Blade",
              f"death.attack.{NS}.eternal_blade.item": "%1$s met eternity with the help of %2$s's %3$s",
              f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})
@@ -333,6 +372,17 @@ shaped("waygate_core", ["ATA", "UNU", "RRR"], {"A": "mekanism:alloy_atomic", "T"
 shaped("mining_teleporter", ["RER", "EPE", "RRR"], {"R": "#c:ingots/refined_obsidian", "E": "minecraft:ender_pearl",
        "P": "minecraft:diamond_pickaxe"}, f"{NS}:mining_teleporter", mods=("mekanism",))
 storage(f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block", "compressed_nether_star_block")
+# The Eternal Forge (the finale): its casing is netherite and refined obsidian round an Ultimate Control Circuit, four at
+# a time; every other part is a casing and one thing more. The Forge's plans come back, like a Schematic.
+FCASING = f"{NS}:forge_casing"
+shaped("forge_casing", ["NON", "OCO", "NON"], {"N": "minecraft:netherite_ingot", "O": "#c:ingots/refined_obsidian",
+       "C": "mekanism:ultimate_control_circuit"}, FCASING, count=4, category="building", mods=("mekanism",))
+shapeless("relic_mount", [FCASING, "minecraft:glow_item_frame", "minecraft:echo_shard"], f"{NS}:relic_mount", category="building")
+shapeless("forge_power_port", [FCASING, "mekanism:ultimate_universal_cable"], f"{NS}:forge_power_port", ("mekanism",), "building")
+shapeless("forge_input_hatch", [FCASING, "minecraft:hopper"], f"{NS}:forge_input_hatch", category="building")
+shapeless("forge_output_hatch", [FCASING, "minecraft:dropper"], f"{NS}:forge_output_hatch", category="building")
+shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_control_circuit"], f"{NS}:eternal_forge",
+          ("mekanism",), "building")
 
 # --- Loot: the first journal, and the Schematics that already have a home in an existing structure
 def table(t): return {"condition": "neoforge:loot_table_id", "loot_table_id": t}
@@ -417,8 +467,10 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
     + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
-write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
-write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL})
+FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
+                                       "forge_output_hatch")]
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
+write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
     write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
@@ -446,6 +498,8 @@ def block_loot(block, conditions=()):
 for b in METAL:
     block_loot(b.split(":")[1])
 block_loot("waygate_core")
+for b in FORGE_BLOCKS:
+    block_loot(b.split(":")[1])
 block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
                                   "properties": {"natural": "false"}}])
 
@@ -691,6 +745,34 @@ def glowing_cube(name, base, glow, item=True):
     write(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
     if item: item_def(name, f"{NS}:block/{name}")
 glowing_cube("maelstrom_hull", "maelstrom_hull", "maelstrom_hull_cracks")
+# The Eternal Forge's parts: a casing cube with one face of its own (north, turned by the blockstate to the way the part
+# faces; the Input Hatch's is its top). On a whole Forge (formed=true) each part's glow layer (forge_art.py) is drawn over
+# it at full brightness, the way the Maelstrom's hull glows. Items show the lit model.
+def forge_part(name, face):
+    for formed in (False, True):
+        def faces(glow):
+            suffix = "_glow" if glow else ""
+            return {d: {"texture": ("#own" if d == face else "#casing") + suffix, "cullface": d} for d in SIDES}
+        textures = {"particle": f"{NS}:block/forge_casing", "casing": f"{NS}:block/forge_casing",
+                    "casing_glow": f"{NS}:block/forge_casing_glow"}
+        if face: textures.update({"own": f"{NS}:block/{name}", "own_glow": f"{NS}:block/{name}_glow"})
+        elements = [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces(False)}]
+        if formed:
+            elements.append({"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False, "faces": faces(True)})
+        write(f"assets/{NS}/models/block/{name}{'_formed' if formed else ''}.json",
+              {"parent": "minecraft:block/block", "textures": textures, "elements": elements})
+    model = lambda formed: f"{NS}:block/{name}{'_formed' if formed == 'true' else ''}"
+    if face is None:
+        variants = {f"formed={f}": {"model": model(f)} for f in ("false", "true")}
+    else:
+        turn = [("north", 0), ("east", 90), ("south", 180), ("west", 270)]
+        variants = {f"facing={d},formed={f}": {"model": model(f), **({"y": r} if r and face == "north" else {})}
+                    for d, r in turn for f in ("false", "true")}
+    write(f"assets/{NS}/blockstates/{name}.json", {"variants": variants})
+    item_def(name, f"{NS}:block/{name}_formed")
+for name, face in [("forge_casing", None), ("relic_mount", "north"), ("forge_power_port", "north"), ("forge_input_hatch", "up"),
+                   ("forge_output_hatch", "north"), ("eternal_forge", "north")]:
+    forge_part(name, face)
 # The heart has no block item: torn out, it's the Heart of the Engine, drawn as the block.
 glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow", item=False)
 item_def("engine_heart", f"{NS}:block/maelstrom_heart")

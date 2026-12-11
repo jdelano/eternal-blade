@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "eternalblade:block/forge_input_hatch"
+    },
+    "facing=north,formed=true": {
+      "model": "eternalblade:block/forge_input_hatch_formed"
+    },
+    "facing=east,formed=false": {
+      "model": "eternalblade:block/forge_input_hatch"
+    },
+    "facing=east,formed=true": {
+      "model": "eternalblade:block/forge_input_hatch_formed"
+    },
+    "facing=south,formed=false": {
+      "model": "eternalblade:block/forge_input_hatch"
+    },
+    "facing=south,formed=true": {
+      "model": "eternalblade:block/forge_input_hatch_formed"
+    },
+    "facing=west,formed=false": {
+      "model": "eternalblade:block/forge_input_hatch"
+    },
+    "facing=west,formed=true": {
+      "model": "eternalblade:block/forge_input_hatch_formed"
+    }
+  }
+}

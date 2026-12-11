@@ -40,8 +40,12 @@ public final class ModItems {
     public static final DeferredItem<LoreItem> ETERNIUM_BLEND = lore("eternium_blend", Rarity.RARE, 64);
     public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
     public static final DeferredItem<LoreItem> FOLD_COORDINATES = lore("fold_coordinates", Rarity.EPIC, 1);
-    /** From the Archive's vault, the last in the story: picking it up reveals the Blend's last square. */
-    public static final DeferredItem<LoreItem> FORGE_PLANS = lore("forge_plans", Rarity.EPIC, 1);
+    /**
+     * From the Archive's vault, the last in the story: picking it up reveals the Blend's last square. Like a Schematic,
+     * it comes back after crafting the Eternal Forge, so a team can share it.
+     */
+    public static final DeferredItem<SchematicItem> FORGE_PLANS = ITEMS.registerItem("forge_plans", SchematicItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
     /** Torn out of the Maelstrom's wreck: Ilse Marrow's vault opens once it's set on the pedestal outside her door. */
     public static final DeferredItem<EngineHeartItem> ENGINE_HEART = ITEMS.registerItem("engine_heart", EngineHeartItem::new,
@@ -106,7 +110,12 @@ public final class ModItems {
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("heart_pedestal", props -> new BlockItem(ModBlocks.HEART_PEDESTAL.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
-        for (String id : List.of("breach_stabilizer", "uplink", "eternal_forge", "eternium_generator",
+        for (var block : List.of(ModBlocks.ETERNAL_FORGE, ModBlocks.RELIC_MOUNT, ModBlocks.FORGE_CASING, ModBlocks.FORGE_POWER_PORT,
+                ModBlocks.FORGE_INPUT_HATCH, ModBlocks.FORGE_OUTPUT_HATCH)) {
+            ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),
+                    () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
+        }
+        for (String id : List.of("breach_stabilizer", "uplink", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
             if (id.equals("eternal_blade")) { // built: 10,000 damage a hit, and the Arc Blade

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "eternalblade:forge_casing",
+    "minecraft:hopper"
+  ],
+  "result": {
+    "id": "eternalblade:forge_input_hatch"
+  }
+}

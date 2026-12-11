@@ -462,6 +462,37 @@ It only works with a full set of Relics in its mounts. Mounted Relics are never 
    fuses them into the Crown. That takes **360 billion FE** (20 minutes of the reference plant). The Relics in the
    input are used up; the Crown keeps all nine perks.
 
+*Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
+
+| Block | How many | Where | Recipe |
+|---|---|---|---|
+| Relic Mount | 9 | The whole front | Forge Casing, a Glow Item Frame and an Echo Shard |
+| Forge Casing | 13 | Everywhere else | 4 netherite ingots, 4 refined obsidian ingots and an Ultimate Control Circuit, making 4 |
+| Forge Power Port | 1 | Middle of the left side | Forge Casing and an Ultimate Universal Cable |
+| Forge Input Hatch | 1 | Middle of the top | Forge Casing and a Hopper |
+| Forge Output Hatch | 1 | Middle of the right side | Forge Casing and a Dropper |
+| Eternal Forge (the panel) | 1 | Right side, behind the Output Hatch | The Forge's plans, Forge Casing and an Ultimate Control Circuit; the plans come back, like a Schematic |
+| Block of Nether Star | 1 | Hidden in the middle | 9 nether stars |
+
+A whole Forge takes 26 casings (7 crafts: 28 netherite and 28 refined obsidian ingots, 7 circuits). Its blocks are
+drawn by hand in `tools/gen/forge_art.py` in the Eternal Armor's palette (blackened steel, bronze rivets, violet seams),
+each with a glow layer the models draw at full brightness once the Forge is whole.
+
+- **Building it:** the panel checks the cube once a second, in whichever of the four ways round it fits, so the parts
+  can be set down facing any way. Once it's whole, it turns each part to face its way, lights them, and plays a
+  beacon's sound; breaking any part puts it out again. Using the panel opens the Forge, or, until the cube is whole,
+  says how many blocks are wrong and which block goes where.
+- **The mounts:** use one with a Relic to set it in place, where it shows like an item in a frame (glowing on a whole
+  Forge); sneak and use it with an empty hand to take it back, so the Forge can be moved. Any Relic goes on any mount;
+  the Forge needs the nine different ones. Breaking a mount drops its Relic.
+- **The screen:** twelve input slots, three output slots, the job's charge (a violet arrow and bar, in billions of
+  FE), the FE a tick coming in, the time left at that rate, the Relics mounted, and the **Forge** button, which works
+  once the Crown's ingredients are in.
+- **Power and items:** the Power Port takes FE with no cap and the panel counts it in 64 bits, taking only what the job
+  still needs (none with nothing to do, so no power is wasted; FE already in stays if the work stops). The Input Hatch
+  takes only the Forge's ingredients (Blends, netherite ingots, Eternium Ingots and Relics) and gives nothing back; the
+  Output Hatch gives up what it made and takes nothing. Breaking the panel drops what's in it.
+
 ### Eternium
 
 **The recipe is unlocked chapter by chapter.** The **Eternium Blend** is a 3×3 shaped recipe with one component from
@@ -801,7 +832,7 @@ whatever its sky; only the wildcards need a sky and no ceiling.
 **Big energy numbers:** NeoForge's energy API counts FE in 32-bit integers (about 2.1 billion at most), so the
 Forge, Gate and Uplink keep their own progress in 64-bit counters and take power in whatever amount arrives each tick.
 
-**Moving the power:** the Forge, the Gate and the Uplink take power on any face with no cap, so the simplest setup
+**Moving the power:** the Forge (through its Power Port), the Gate and the Uplink take power with no cap, so the simplest setup
 puts each one right against an Induction Matrix port. Over distance and between dimensions, the pack has **Flux
 Network Recreated**, a port of Flux Networks whose Plugs and Points can be set to "Unlimited". It is new, so testing
 it at 15 to 100M FE/t is the first thing to do. If it can't keep up, the companion mod can add its own uncapped link,
@@ -927,12 +958,14 @@ the next journal as its reward. The other vault quests are done when players hol
 from the vault's chest.
 
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
-Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
+Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
 completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set can't be hurt outside
 the Fold, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's); the
 MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
-15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink.
+15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink. **The
+Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
+recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next.
 
 ## Still to decide
 
