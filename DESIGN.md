@@ -825,7 +825,7 @@ middle of the arena to her lock, waits there a moment for whoever is following, 
 Until the Gate exists, her lock is the way out, and she leaves through it. Everyone who was in the Fold when the cell
 opened, or when she stepped out, is owed the ending: the moment they're out of the Fold after her (walking through the
 lock, the command, dying, or logging back in outside it), it rolls up the screen like the credits (the Meridian's
-names, a thank-you), and the final journal goes into their inventory. Her lines and the ending are lang entries
+names, the pack's creator, a thank-you), and the final journal goes into their inventory. Her lines and the ending are lang entries
 (`message.eternalblade.ada.*`, `ending.eternalblade.*`). Rebuilding the arena leaves her cell open and empty once she's
 gone. If she's ever missing while the cell is sealed, the arena puts her back.
 

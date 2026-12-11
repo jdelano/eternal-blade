@@ -352,6 +352,8 @@ ENDING = [
     "them. Ada says they'll clear one day, and when they do, she'd like to show you home.",
     "# The Meridian",
 ] + ["* " + name for name in ENGINEERS] + [
+    "# Created by",
+    "* Dr_Delano",
     "# Thank you for playing",
     "The Eternal Blade is built on the work of every mod in it, and of the people who made them.",
     "# The End",
