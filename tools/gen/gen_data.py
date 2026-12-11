@@ -143,8 +143,8 @@ lang.update({
     f"workshop.{NS}.bench.4": "in the chest.",
     f"workshop.{NS}.prototype.1": "Stabilizer I",
     f"workshop.{NS}.prototype.2": "Burnt out.",
-    f"workshop.{NS}.prototype.3": "Mind the",
-    f"workshop.{NS}.prototype.4": "drain. -A",
+    f"workshop.{NS}.prototype.3": "Use the pad",
+    f"workshop.{NS}.prototype.4": "out front. -A",
 })
 # The Breach (breach/): Ada's Stabilizer opens a crack into the Fold on the Moon, and the players hold it off until the
 # reading is done.
@@ -156,6 +156,18 @@ lang[f"entity.{NS}.breach_rift"] = "The Breach"
 lang.update({
     f"message.{NS}.breach.not_moon": "The Fold is too far from here. Ada's notes say the Stabilizer can only reach it from her pad on the Moon.",
     f"message.{NS}.breach.not_pad": "The Fold is only near enough at Ada's pad, outside her workshop on the Moon's far side. Set the Stabilizer in the middle of it.",
+    f"message.{NS}.breach.pad_near": "Not here: the Stabilizer only reaches the Fold from Ada's pad, the stone disc with the blue ring out in front of her workshop's door, %1$s blocks %2$s of here. Set it in the middle of the pad.",
+    f"message.{NS}.breach.pad_far": "The Fold is only near enough at Ada's pad, outside her workshop, %1$s blocks %2$s of here. Set the Stabilizer in the middle of it.",
+    f"message.{NS}.breach.pad_below": "Ada's pad is %s blocks below here. Set the Stabilizer in the middle of the pad itself.",
+    f"message.{NS}.breach.pad_above": "Ada's pad is %s blocks above here. Set the Stabilizer in the middle of the pad itself.",
+    f"message.{NS}.compass.north": "north",
+    f"message.{NS}.compass.northeast": "northeast",
+    f"message.{NS}.compass.east": "east",
+    f"message.{NS}.compass.southeast": "southeast",
+    f"message.{NS}.compass.south": "south",
+    f"message.{NS}.compass.southwest": "southwest",
+    f"message.{NS}.compass.west": "west",
+    f"message.{NS}.compass.northwest": "northwest",
     f"message.{NS}.breach.status.charging": "The Breach Stabilizer holds %1$s of the %2$s it needs to open a crack, %3$s a tick coming in.",
     f"message.{NS}.breach.blocked": "The crack needs room: clear the space over the Stabilizer, three blocks across and six up (something is at %1$s, %2$s, %3$s).",
     f"message.{NS}.breach.confirm": "The Stabilizer is charged. Use it again within five seconds to open the Breach. Only a sliver of each of Entropy's constructs gets through the crack, and a sliver can be broken. Keep them off the Stabilizer until the reading is done.",

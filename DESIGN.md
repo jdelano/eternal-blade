@@ -330,12 +330,15 @@ them off the Stabilizer for five minutes. The game says so up front:
   if Stellaris is missing) with a skylight, entered through a short passage between two copper doors: Ada's bench
   along the back wall (crafting, smithing and cartography tables, a lectern, and the chest with her **Stabilizer
   plans**, a copy for each player, with her note over it), her books, bed and a dead plant, her first Stabilizer burnt
-  out in a cage, solar panels and an antenna on the roof. In front, open to the sky, **her pad**: a disc of polished
+  out in a cage (its sign says "Use the pad out front", so no one takes the cage for the place to put theirs), solar
+  panels and an antenna on the roof. In front, open to the sky, **her pad**: a disc of polished
   stone round a chiseled middle, a ring of her blue, a rim of bricks and lights, and a sign: set the Stabilizer in the
   middle. `/eternalblade workshop here` builds it where a game master stands; `/eternalblade workshop info` says where.
 - **The Stabilizer** (Ada's plans, which come back, with desh, two Teleportation Cores, an antimatter pellet and an
   Ultimate Control Circuit) takes FE on every side: **1B FE** to open the crack, plus five seconds of upkeep held on
-  top. It only reaches the Fold **at Ada's pad**: within 8 blocks of its middle, on the Moon. It needs room over it,
+  top. It only reaches the Fold **at Ada's pad**: within 8 blocks of its middle, on the Moon. Used anywhere else on the
+  Moon, it says how far the pad is and which way (near the workshop, that it's the disc with the blue ring out in front
+  of the door), or how far up or down when it's over or under it. It needs room over it,
   three blocks across and six up. Using it says how it stands; charged, it warns what's coming, and using it again
   within five seconds opens the Breach.
 - **The crack** (`BreachRift`, drawn by `client/BreachRiftRenderer`) hangs three to seven blocks over the Stabilizer,

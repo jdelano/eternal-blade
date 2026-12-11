@@ -171,7 +171,7 @@ public class BreachStabilizerBlockEntity extends BlockEntity {
     /** What keeps it from opening a crack now, if anything. */
     private @Nullable Component problem(ServerLevel level) {
         if (!level.dimension().equals(MOON)) return Component.translatable("message.eternalblade.breach.not_moon");
-        if (!AdaWorkshop.atPad(level, getBlockPos())) return Component.translatable("message.eternalblade.breach.not_pad");
+        if (!AdaWorkshop.atPad(level, getBlockPos())) return AdaWorkshop.offPad(level, getBlockPos());
         if (stored < OPEN_COST + RESERVE) {
             Component charge = Component.translatable("message.eternalblade.breach.status.charging",
                     Component.literal(Power.format(stored)).withStyle(ChatFormatting.AQUA), Component.literal(Power.format(OPEN_COST + RESERVE)),

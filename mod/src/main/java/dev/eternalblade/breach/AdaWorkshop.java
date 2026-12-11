@@ -40,6 +40,9 @@ public final class AdaWorkshop extends SavedData {
     public static final int PAD_REACH = 8, PAD_HEIGHT = 6;
     /** How far the workshop reaches from its pad, for choosing its place and for its land to be loaded before it's built. */
     private static final int RADIUS = 24, REACH = 40;
+    /** Within this many blocks of the pad, a Stabilizer off it is at the workshop, and is told the pad is the disc out front. */
+    private static final int NEAR = 48;
+    private static final String[] COMPASS = {"north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"};
 
     /** Where the pad's middle is (its floor, once built), which way is the hall behind it, and whether it's built. */
     private record Site(BlockPos pad, Direction back, boolean built) {
@@ -82,6 +85,36 @@ public final class AdaWorkshop extends SavedData {
         BlockPos pad = site.pad();
         double dx = pos.getX() - pad.getX(), dz = pos.getZ() - pad.getZ();
         return dx * dx + dz * dz <= PAD_REACH * PAD_REACH && Math.abs(pos.getY() - pad.getY()) <= PAD_HEIGHT;
+    }
+
+    /** Where the pad's middle is, once the workshop is built; null before. */
+    public static @Nullable BlockPos pad(ServerLevel level) {
+        Site site = get(level.getServer()).site;
+        return site == null || !site.built() ? null : site.pad();
+    }
+
+    /**
+     * What a Stabilizer at {@code pos} on the Moon, but not at the pad, tells the player: how far the pad is and which
+     * way, or how far up or down when it's over or under it; that it's the disc out front, near the workshop; or, before
+     * the workshop is built, only that it has to be at Ada's pad.
+     */
+    public static Component offPad(ServerLevel level, BlockPos pos) {
+        BlockPos pad = pad(level);
+        if (pad == null) return Component.translatable("message.eternalblade.breach.not_pad");
+        int dx = pad.getX() - pos.getX(), dz = pad.getZ() - pos.getZ();
+        long across = Math.round(Math.sqrt((double) dx * dx + (double) dz * dz));
+        if (across <= PAD_REACH) {
+            int dy = pad.getY() - pos.getY();
+            return Component.translatable("message.eternalblade.breach.pad_" + (dy < 0 ? "below" : "above"), Math.abs(dy));
+        }
+        Component way = Component.translatable("message.eternalblade.compass." + compass(dx, dz));
+        return Component.translatable("message.eternalblade.breach.pad_" + (across <= NEAR ? "near" : "far"), across, way);
+    }
+
+    /** The way (dx, dz) points, as one of eight compass points: north is -z, east +x. */
+    static String compass(int dx, int dz) {
+        double degrees = Math.toDegrees(Math.atan2(dx, -dz));
+        return COMPASS[Math.floorMod((int) Math.round(degrees / 45.0), COMPASS.length)];
     }
 
     // --- Building
