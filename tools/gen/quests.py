@@ -1036,7 +1036,7 @@ c.q("inferium_armor", 5.25, 8.5, "Inferium Armor", [
 relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0, [
     "The Schematic, an elytra, a jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
     "",
-    "Creative flight, no fall damage, and nothing knocks you back."],
+    "Creative flight, and you mine as fast in the air as on the ground. No fall damage, and nothing knocks you back."],
     ["elytra", "schematic", "shulkers", "breeze", "jetpack", "circuit", "energized"])
 vault_quest(c, 5, 15, 0, "The Roost", [
     "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
@@ -1492,7 +1492,7 @@ c.q("cellar", *P["cellar"], "The Storm Cellar", [
 relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "The Schematic, a Storm Core, two charged ender pearls, two hailstones, lightning in a bottle, a Weather Radar and an Ultimate Control Circuit.",
     "",
-    "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, and it pulls you back if you fall into the void.",
+    "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, storms can't blind you, and it pulls you back if you fall into the void.",
     "",
     "Here's a map to the Maelstrom."],
     ["cellar", "controller", C6 + "ultimate"], rewards=[maelstrom_map()])

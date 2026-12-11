@@ -95,7 +95,7 @@ Relics end up fused into the Eternal Crown.
 | Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (Virulence and Brittleness at once, so the heaviest armor suffers most) |
 | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
 | Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
-| Skyward Gyroscope | **Creative flight**, no fall damage, immune to knockback | **Shockwave** |
+| Skyward Gyroscope | **Creative flight**, mining in the air as fast as on the ground, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
 | Stormeye Anchor | The wind can't move you; hail and storm lightning can't hit you; earthquakes can't throw you; you see clearly through blizzards, sand storms and eyewalls; you're pulled back up if you fall into the void | **Tempest** (tornadoes, an eyewall and earthquakes called up in the arena) |
 | Dynamo Heart | Wireless power: draws FE from an Uplink into worn armor and held items, in any dimension | **Siphon** (drains the Eternal Armor's shield) |

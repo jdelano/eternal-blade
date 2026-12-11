@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.VanillaGameEvent;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** The Relic perks that work through game events rather than a worn item's tick. */
 public final class RelicEvents {
@@ -24,6 +26,8 @@ public final class RelicEvents {
     private static final String LOCKET_READY = "eternalblade:locket_ready";
     /** The tag Storms puts on the lightning bolts its storms throw. */
     private static final String STORM_LIGHTNING = "storms.storm_lightning";
+    /** How much slower Minecraft mines off the ground ({@code Player.getDestroySpeed}). */
+    private static final float AIRBORNE_PENALTY = 5.0F;
 
     private RelicEvents() {}
 
@@ -34,6 +38,7 @@ public final class RelicEvents {
         bus.addListener(RelicEvents::onDeath);
         bus.addListener(RelicEvents::onGameEvent);
         bus.addListener(RelicEvents::onStruckByLightning);
+        bus.addListener(RelicEvents::onBreakSpeed);
     }
 
     /** Damage types in a worn Relic's {@code relic_immune} tag do nothing. */
@@ -84,6 +89,18 @@ public final class RelicEvents {
         player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
         player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
         player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_saved"));
+    }
+
+    /**
+     * The Skyward Gyroscope: its wearer mines as fast off the ground (flying, jumping, falling, floating) as on it.
+     * Minecraft otherwise mines at a fifth of the speed, which would make building and mining in flight a chore. This
+     * runs on both sides, as the speed has to agree between them.
+     */
+    private static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        Player player = event.getEntity();
+        if (!player.onGround() && Relics.isWearing(player, Relic.SKYWARD_GYROSCOPE)) {
+            event.setNewSpeed(event.getNewSpeed() * AIRBORNE_PENALTY);
+        }
     }
 
     /**
