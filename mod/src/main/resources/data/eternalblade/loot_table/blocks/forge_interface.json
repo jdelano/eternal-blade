@@ -12,10 +12,10 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternalblade:forge_input_hatch"
+          "name": "eternalblade:forge_interface"
         }
       ]
     }
   ],
-  "random_sequence": "eternalblade:blocks/forge_input_hatch"
+  "random_sequence": "eternalblade:blocks/forge_interface"
 }

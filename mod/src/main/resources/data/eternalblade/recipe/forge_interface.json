@@ -3,9 +3,10 @@
   "category": "building",
   "ingredients": [
     "eternalblade:forge_casing",
-    "minecraft:hopper"
+    "minecraft:hopper",
+    "minecraft:dropper"
   ],
   "result": {
-    "id": "eternalblade:forge_input_hatch"
+    "id": "eternalblade:forge_interface"
   }
 }

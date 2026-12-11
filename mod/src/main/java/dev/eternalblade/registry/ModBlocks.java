@@ -17,6 +17,7 @@ import dev.eternalblade.block.WaygatePortalBlock;
 import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.forge.EternalForgeBlock;
 import dev.eternalblade.forge.ForgeCasingBlock;
+import dev.eternalblade.forge.ForgeInterfaceBlock;
 import dev.eternalblade.forge.ForgePortBlock;
 import dev.eternalblade.forge.ForgeStructure;
 import dev.eternalblade.forge.RelicMountBlock;
@@ -144,10 +145,8 @@ public final class ModBlocks {
             () -> forge(7));
     public static final DeferredBlock<ForgePortBlock> FORGE_POWER_PORT = BLOCKS.registerBlock("forge_power_port",
             props -> new ForgePortBlock(ForgeStructure.Role.POWER, props), () -> forge(5));
-    public static final DeferredBlock<ForgePortBlock> FORGE_INPUT_HATCH = BLOCKS.registerBlock("forge_input_hatch",
-            props -> new ForgePortBlock(ForgeStructure.Role.INPUT, props), () -> forge(5));
-    public static final DeferredBlock<ForgePortBlock> FORGE_OUTPUT_HATCH = BLOCKS.registerBlock("forge_output_hatch",
-            props -> new ForgePortBlock(ForgeStructure.Role.OUTPUT, props), () -> forge(5));
+    public static final DeferredBlock<ForgeInterfaceBlock> FORGE_INTERFACE = BLOCKS.registerBlock("forge_interface",
+            ForgeInterfaceBlock::new, () -> forge(5));
     public static final DeferredBlock<EternalForgeBlock> ETERNAL_FORGE = BLOCKS.registerBlock("eternal_forge", EternalForgeBlock::new,
             () -> forge(9));
 

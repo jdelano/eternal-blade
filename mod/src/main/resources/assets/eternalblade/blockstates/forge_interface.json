@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,formed=false,powered=false": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=north,formed=false,powered=true": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=north,formed=true,powered=false": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=north,formed=true,powered=true": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=east,formed=false,powered=false": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=east,formed=false,powered=true": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=east,formed=true,powered=false": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=east,formed=true,powered=true": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=south,formed=false,powered=false": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=south,formed=false,powered=true": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=south,formed=true,powered=false": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=south,formed=true,powered=true": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=west,formed=false,powered=false": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=west,formed=false,powered=true": {
+      "model": "eternalblade:block/forge_interface"
+    },
+    "facing=west,formed=true,powered=false": {
+      "model": "eternalblade:block/forge_interface_formed"
+    },
+    "facing=west,formed=true,powered=true": {
+      "model": "eternalblade:block/forge_interface_formed"
+    }
+  }
+}

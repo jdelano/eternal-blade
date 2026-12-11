@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "III",
+    "IMI",
+    " R "
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "M": "mekanism:mekasuit_helmet",
+    "R": "eternalblade:relic_core"
+  },
+  "result": "eternalblade:eternal_crown",
+  "energy": 18000000000,
+  "from": "mekanism:mekasuit_helmet"
+}

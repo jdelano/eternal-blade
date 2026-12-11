@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "IMI",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "M": "mekanism:mekasuit_bodyarmor"
+  },
+  "result": "eternalblade:eternal_chestplate",
+  "energy": 18000000000,
+  "from": "mekanism:mekasuit_bodyarmor"
+}

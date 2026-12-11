@@ -15,8 +15,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The Eternal Forge's shape: a 3×3×3 cube whose front is nine Relic Mounts, with a Power Port in the middle of its left
- * side, an Input Hatch in the middle of its top, an Output Hatch in the middle of its right side and the Forge's panel
- * (the Eternal Forge block) behind it, a Block of Nether Star hidden in the middle, and Forge Casing everywhere else.
+ * side, the Forge Interface in the middle of its top, the Forge's panel (the Eternal Forge block) at the back of its
+ * right side, a Block of Nether Star hidden in the middle, and Forge Casing everywhere else.
  *
  * <p>Places in the cube are given as (x, y, z), seen from the front: x from left to right, y from the bottom up, z from
  * the front back, each 0 to 2. The panel, at (2, 1, 2), works out where the rest should be from the way it faces: its
@@ -28,7 +28,7 @@ public final class ForgeStructure {
     public static final BooleanProperty FORMED = BooleanProperty.create("formed");
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 
-    public enum Role { MOUNT, CASING, POWER, INPUT, OUTPUT, PANEL, HEART }
+    public enum Role { MOUNT, CASING, POWER, INTERFACE, PANEL, HEART }
 
     /** One place in the cube that holds the wrong block. */
     public record Problem(BlockPos pos, Role role) {}
@@ -39,8 +39,7 @@ public final class ForgeStructure {
         if (z == 0) return Role.MOUNT;
         if (x == 1 && y == 1 && z == 1) return Role.HEART;
         if (x == 0 && y == 1 && z == 1) return Role.POWER;
-        if (x == 1 && y == 2 && z == 1) return Role.INPUT;
-        if (x == 2 && y == 1 && z == 1) return Role.OUTPUT;
+        if (x == 1 && y == 2 && z == 1) return Role.INTERFACE;
         if (x == 2 && y == 1 && z == 2) return Role.PANEL;
         return Role.CASING;
     }
@@ -84,8 +83,7 @@ public final class ForgeStructure {
     public static BlockPos panelFrom(Role role, BlockPos pos, Direction facing) {
         return switch (role) {
             case POWER -> pos.relative(facing.getOpposite(), 2).relative(back(facing.getOpposite()), 1);
-            case INPUT -> pos.relative(facing, 1).below().relative(back(facing), 1);
-            case OUTPUT -> pos.relative(back(facing), 1);
+            case INTERFACE -> pos.relative(facing, 1).below().relative(back(facing), 1);
             default -> pos;
         };
     }
@@ -95,8 +93,7 @@ public final class ForgeStructure {
             case MOUNT -> ModBlocks.RELIC_MOUNT.get();
             case CASING -> ModBlocks.FORGE_CASING.get();
             case POWER -> ModBlocks.FORGE_POWER_PORT.get();
-            case INPUT -> ModBlocks.FORGE_INPUT_HATCH.get();
-            case OUTPUT -> ModBlocks.FORGE_OUTPUT_HATCH.get();
+            case INTERFACE -> ModBlocks.FORGE_INTERFACE.get();
             case PANEL -> ModBlocks.ETERNAL_FORGE.get();
             case HEART -> ModBlocks.NETHER_STAR_BLOCK.get();
         };
@@ -167,7 +164,7 @@ public final class ForgeStructure {
                     BlockState next = state.setValue(FORMED, formed);
                     if (formed && next.hasProperty(FACING)) next = next.setValue(FACING, facing(role, right));
                     if (next != state) level.setBlock(pos, next, Block.UPDATE_ALL);
-                    if (role == Role.POWER || role == Role.INPUT || role == Role.OUTPUT) level.invalidateCapabilities(pos);
+                    if (role == Role.POWER || role == Role.INTERFACE) level.invalidateCapabilities(pos);
                 }
             }
         }

@@ -60,7 +60,7 @@ public final class EternalBlade {
         ModMenus.MENUS.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
-        ModRecipes.SERIALIZERS.register(modBus);
+        ModRecipes.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModFeatures.FEATURES.register(modBus);
         ModTabs.TABS.register(modBus);

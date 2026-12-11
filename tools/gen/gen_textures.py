@@ -147,6 +147,13 @@ d.line([(8, 4), (8, 11)], fill=shade(BRASS, 0.75)); d.polygon([(8, 6), (10, 8), 
 d.point((5, 5), WHITE + (255,)); save(outline(img), "item/coin")
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6.5, (40, 20, 50)); disc(d, 8, 8, 3, (200, 30, 60), False)
 d.point((6, 6), WHITE + (255,)); save(outline(img), "item/entropys_core")
+# The Relic Core: the nine Relics fused in the Forge, a violet core in a bronze ring set with each Relic's colour.
+img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 7.2, 1.8, BRASS); disc(d, 8, 8, 4.3, PURPLE)
+assert len(COLORS) == 9, COLORS
+for k, c in enumerate(COLORS.values()):
+    a = -math.pi / 2 + k * 2 * math.pi / 9
+    d.point((int(8 + 6.2 * math.cos(a)), int(8 + 6.2 * math.sin(a))), shade(c, 1.2))
+d.point((7, 6), WHITE + (255,)); save(outline(img), "item/relic_core")
 
 # Space Modules: a MekaSuit module chip with a visor and a star; orange (an air tank) for the first tier, cyan (power)
 # with desh-gold corners for the Advanced one.

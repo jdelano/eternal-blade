@@ -106,7 +106,8 @@ upgraded MekaSuit is a second way to get it.
 
 Iron Vault grows with the story: a Vault Chest in the prologue, a first powered network, Pattern Providers and
 autocrafting driving Mekanism in chapter 1, a Wireless Terminal in chapter 4, a cross-dimension Advanced Wireless link
-in chapter 8, the Advanced Autocrafter in chapter 9, and the Eternium Blend job in the finale.
+in chapter 8, the Advanced Autocrafter in chapter 9, and in the finale the Eternium Blend, and the Eternal Forge
+turning Blends into ingots through its Interface (see [Automating the Forge](#automating-the-forge)).
 
 ### Half-Life notes
 
@@ -405,7 +406,7 @@ the Moon, so the Dynamo Heart's two off-world metals are Desh Ingots.
 
 The finale needs **two sets**:
 
-- **The set players wore through the chapters** is fused into the Eternal Crown.
+- **The set players wore through the chapters** is fused into the Relic Core, which the Eternal Crown is forged round.
 - **A second set** is mounted in the Eternal Forge for good. It is the Forge's key and is never used up.
 
 Players make the second set at the very end, when the materials are already automated, so it is a production goal
@@ -580,47 +581,69 @@ the figures scale together.
 ### The Eternal Forge
 
 A 3×3 multiblock. Its front face is nine **Relic Mounts** in a 3×3 grid; a Relic placed on a mount shows on its face,
-the way an item frame shows an item. It works like a powered furnace:
+the way an item frame shows an item. Inside, it's a **3×3 crafting grid that runs on FE**: lay a recipe in the grid,
+press **Craft**, and an arrow fills as the power comes in; when it's full, the Forge uses up one of each item in the
+grid and puts what it made in the output, to be taken out.
 
-- **Power in on the left.** There is no cap on input: the more FE per tick it gets, the faster it works.
-- **Items in through the top**, so pipes and Iron Vault Exporters can feed it.
-- **Items out on the right**, next to a control panel with a **Forge** button.
+- **Power in on the left,** through the Power Port. There is no cap on input: the more FE per tick, the sooner it's done.
+- **One Forge Interface on top,** for pipes and Iron Vault: it puts items into the grid and takes what the Forge made
+  out of the output, and a redstone pulse on it presses Craft (see [Automating it](#automating-the-forge)).
+- **Nothing starts on its own.** A recipe in the grid waits for Craft or a pulse, so an ingot laid in the wrong place
+  is never used up by accident: it just isn't a recipe. Each press makes one; presses wait while the output has no
+  room for what the grid makes, and are dropped as soon as the grid stops holding a recipe.
 
 It only works with a full set of Relics in its mounts. Mounted Relics are never used up (see
-[Two sets of Relics](#two-sets-of-relics)). It does three kinds of job:
+[Two sets of Relics](#two-sets-of-relics)). Its recipes (`I` an Eternium Ingot; the costs are drafts, in minutes of the
+reference plant):
 
-1. **Eternium:** it turns one **Eternium Blend** and one **Netherite Ingot** into one **Eternium Ingot**, for
-   **18 billion FE** each (a minute of the reference plant).
-2. **The Eternal Armor:** with a piece's MekaSuit piece and its Eternium Ingots in the input, pressing Forge forges
-   that piece of the Eternal Armor. The **Crown** takes the MekaSuit helmet, the other set of nine Relics and five
-   Eternium Ingots, and fuses them for **36 billion FE** (2 minutes of the reference plant); the Relics in the input
-   are used up, and the Crown keeps all nine perks. The **chestplate** takes the MekaSuit bodyarmor and 8 ingots, the
-   **leggings** the MekaSuit pants and 7, the **boots** the MekaSuit boots and 4, for **18 billion FE** each (a minute
-   of the reference plant). The armor's cost is in its Eternium and the MekaSuit under it: forging the pieces is a
-   step, not a wait (the numbers are drafts). With more than one piece's ingredients in, the button
-   forges the first of the Crown, chestplate, leggings and boots.
+| Makes | Grid | From | FE |
+|---|---|---|---|
+| **Eternium Ingot** | An Eternium Blend over a netherite ingot | | 18 billion (1 minute) |
+| **Relic Core** | The nine Relics, in chapter order, as the Blend's squares and the mounts read | | 36 billion (2 minutes) |
+| **Eternal Crown** | `I I I` / `I H I` / `. R .`: the MekaSuit helmet (H) under five ingots, the Relic Core (R) below | The helmet | 18 billion (1 minute) |
+| **Eternal Chestplate** | `I B I` / `I I I` / `I I I`: the MekaSuit bodyarmor (B) in the chestplate's gap | The bodyarmor | 18 billion (1 minute) |
+| **Eternal Leggings** | `I I I` / `I P I` / `I . I`: the MekaSuit pants (P) in the leggings' gap | The pants | 18 billion (1 minute) |
+| **Eternal Boots** | `I . I` / `I M I`: the MekaSuit boots (M) between them | The boots | 18 billion (1 minute) |
+| **Eternal Blade** | `I` / `I` / `D`: two ingots on an Atomic Disassembler (D), the top of [the sword chain](#the-sword-chain) | The Disassembler | 18 billion (1 minute) |
 
-   *Built* (`forge/EternalForgeBlockEntity.java`, `armor/EternalMekaSuit.java`): each piece is a MekaSuit underneath,
-   so it keeps what its MekaSuit piece carried: its modules and their settings, its tanks, its enchantments (see
-   [the armor chain](#the-armor-chain)) and its name. The MekaSuit piece's power goes into the piece's own charge, or
-   the shield's on the chestplate. Modules an Eternal piece doesn't take (Energy Units) come out of the Output Hatch
-   as items beside it.
-3. **The Eternal Blade:** with an **Atomic Disassembler** (the top of [the sword chain](#the-sword-chain)) and **two
-   Eternium Ingots** in the input, pressing Forge forges the Blade, for **18 billion FE** (a minute of the reference
-   plant). The button orders the armor pieces first, then the Blade. *Built:* the Blade keeps the Disassembler's
-   enchantments and name, carried up the chain from the first sword, and its power goes into the Blade's own charge
-   (`EternalBladeItem.forgedFrom`).
+The armor's Eternium counts are vanilla armor's (5, 8, 7, 4), and each piece's MekaSuit piece fills the gap vanilla's
+shape leaves. A pattern smaller than the grid can go anywhere in it, as at a crafting table. The armor's cost is in its
+Eternium and the MekaSuit under it: forging the pieces is a step, not a wait. A full set and the Blade take 558 billion
+FE from Blends to Blade, 31 minutes of the reference plant (about 5 at 100M FE/t), most of it the 26 ingots.
+
+*Built* (`forge/EternalForgeBlockEntity.java`, `recipe/ForgingRecipe.java`, recipes in
+`data/eternalblade/recipe/forging/`, written by `gen_data.py`): each recipe is a data file (`eternalblade:forging`) with
+its pattern, result and FE, so a new one needs no code. A recipe made **from** an item keeps what that carried: an
+Eternal Armor piece keeps its MekaSuit piece's modules and their settings, its tanks, its enchantments (see
+[the armor chain](#the-armor-chain)) and its name, and its power goes into the piece's own charge, or the shield's on the
+chestplate (`armor/EternalMekaSuit.java`); the Blade keeps the Disassembler's enchantments, name and power
+(`EternalBladeItem.forgedFrom`). Modules an Eternal piece doesn't take (Energy Units) come back into the grid, where the
+MekaSuit piece was. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
+
+#### Automating the Forge
+
+The **Forge Interface** is the Forge's one way in and out for pipes and Iron Vault. Its item handler has ten slots:
+**0 to 8 are the grid in reading order** (top-left to bottom-right, as the screen shows it), which take the Forge's
+ingredients in and give nothing back, and **9 is the output**, which gives up what the Forge made and takes nothing. A
+grid slot holds a stack of one item, so a batch can be delivered ahead. A **rising redstone signal** on the Interface is
+a press of Craft: each rising edge is one craft, and a signal that stays on doesn't repeat.
+
+For **Iron Vault**, the Forge asks for one thing, through the block tag `ironvault:keeps_pattern_layout` (which lists
+the Interface): put each of a pattern's items in the slot it has in the pattern, instead of the first slot that takes
+it. Iron Vault's patterns already keep their nine inputs in grid order; only its delivery merges them. With that, and
+a redstone pulse after each delivery (an option for Iron Vault's Pattern Provider), a Pattern Provider on the Interface
+lays the Blend over the netherite, pulses, and takes the ingot back out: it already collects the results it's waiting
+for. *Not built yet:* those two Iron Vault changes, which belong to Iron Vault.
 
 *Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
 
 | Block | How many | Where | Recipe |
 |---|---|---|---|
 | Relic Mount | 9 | The whole front | Forge Casing, a Glow Item Frame and an Echo Shard |
-| Forge Casing | 13 | Everywhere else | 4 netherite ingots, 4 refined obsidian ingots and an Ultimate Control Circuit, making 4 |
+| Forge Casing | 14 | Everywhere else | 4 netherite ingots, 4 refined obsidian ingots and an Ultimate Control Circuit, making 4 |
 | Forge Power Port | 1 | Middle of the left side | Forge Casing and an Ultimate Universal Cable |
-| Forge Input Hatch | 1 | Middle of the top | Forge Casing and a Hopper |
-| Forge Output Hatch | 1 | Middle of the right side | Forge Casing and a Dropper |
-| Eternal Forge (the panel) | 1 | Right side, behind the Output Hatch | The Forge's plans, Forge Casing and an Ultimate Control Circuit; the plans come back, like a Schematic |
+| Forge Interface | 1 | Middle of the top | Forge Casing, a Hopper and a Dropper |
+| Eternal Forge (the panel) | 1 | Back of the right side | The Forge's plans, Forge Casing and an Ultimate Control Circuit; the plans come back, like a Schematic |
 | Block of Nether Star | 1 | Hidden in the middle | 9 nether stars |
 
 A whole Forge takes 26 casings (7 crafts: 28 netherite and 28 refined obsidian ingots, 7 circuits). Its blocks are
@@ -634,13 +657,15 @@ each with a glow layer the models draw at full brightness once the Forge is whol
 - **The mounts:** use one with a Relic to set it in place, where it shows like an item in a frame (glowing on a whole
   Forge); sneak and use it with an empty hand to take it back, so the Forge can be moved. Any Relic goes on any mount;
   the Forge needs the nine different ones. Breaking a mount drops its Relic.
-- **The screen:** twelve input slots, three output slots, the job's charge (a violet arrow and bar, in billions of
-  FE), the FE a tick coming in, the time left at that rate, the Relics mounted, and the **Forge** button, which works
-  once an armor piece's ingredients are in, and says which piece it's forging (or that there's no room for it).
-- **Power and items:** the Power Port takes FE with no cap and the panel counts it in 64 bits, taking only what the job
-  still needs (none with nothing to do, so no power is wasted; FE already in stays if the work stops). The Input Hatch
-  takes only the Forge's ingredients (Blends, netherite ingots, Eternium Ingots, Relics and MekaSuit pieces) and gives nothing back; the
-  Output Hatch gives up what it made and takes nothing. Breaking the panel drops what's in it.
+- **The screen:** the 3×3 grid, an arrow filling with the craft's charge, and the output in a bronze frame, which shows
+  faintly what the grid makes while it's empty; the **Craft** button, which works once the grid holds a recipe the
+  output has room for; what it's doing (ready, forging and how many more presses wait, or no room); the charge as a
+  violet bar in billions of FE, the FE a tick coming in, the time left at that rate, and the Relics mounted.
+- **Power and items:** the Power Port takes FE with no cap and the panel counts it in 64 bits, taking power only while
+  it's crafting and only what the craft still needs (none with nothing to do, so no power is wasted; FE already in stays
+  if the work stops). The Interface lets in only items some forging recipe takes. Breaking the panel drops what's in
+  it. A Forge built before the grid needs its two hatches swapped for an Interface and a Forge Casing; what its hatches
+  held goes into the grid (or drops) the first time it ticks.
 
 ### Eternium
 

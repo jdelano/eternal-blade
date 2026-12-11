@@ -151,9 +151,10 @@ The build compiles against the two other mods it needs: Curios (the Relics) and 
 MekaSuit underneath, and the Space Modules are MekaSuit modules). Gradle downloads both from CurseForge's file server at
 exactly the versions in `mods/curios.pw.toml` and `mods/modern-mekanism.pw.toml`, checking their hashes, so updating
 them in the pack updates them here too. The Eternal Armor builds on Modern Mekanism's own classes, not only its API, so
-after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield.
+after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield. It also
+compiles against JEI (`mods/jei.pw.toml`) for the Eternal Forge's recipe page, which loads only when JEI is installed.
 
-Start a test game with only this mod, Curios and Mekanism loaded:
+Start a test game with only this mod, Curios, Mekanism and JEI (with Mezz Config, which JEI needs) loaded:
 
 ```bash
 cd mod && ./gradlew runClient

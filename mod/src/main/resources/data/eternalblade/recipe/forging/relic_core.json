@@ -1,0 +1,21 @@
+{
+  "type": "eternalblade:forging",
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GHI"
+  ],
+  "key": {
+    "A": "eternalblade:tidewalkers_astrolabe",
+    "B": "eternalblade:purity_censer",
+    "C": "eternalblade:last_breath_locket",
+    "D": "eternalblade:ember_core",
+    "E": "eternalblade:skyward_gyroscope",
+    "F": "eternalblade:leadheart_filter",
+    "G": "eternalblade:stormeye_anchor",
+    "H": "eternalblade:dynamo_heart",
+    "I": "eternalblade:lumen_lens"
+  },
+  "result": "eternalblade:relic_core",
+  "energy": 36000000000
+}

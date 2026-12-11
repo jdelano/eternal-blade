@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "I",
+    "I",
+    "D"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "D": "mekanism:atomic_disassembler"
+  },
+  "result": "eternalblade:eternal_blade",
+  "energy": 18000000000,
+  "from": "mekanism:atomic_disassembler"
+}

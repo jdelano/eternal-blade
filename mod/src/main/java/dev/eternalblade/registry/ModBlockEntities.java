@@ -47,8 +47,8 @@ public final class ModBlockEntities {
     }
 
     /**
-     * The Waygate Core takes power on every side. A whole Eternal Forge takes power through its Power Port, takes its
-     * ingredients through the Input Hatch and gives up what it made through the Output Hatch, on every side of each.
+     * The Waygate Core takes power on every side. A whole Eternal Forge takes power through its Power Port, and takes its
+     * ingredients and gives up what it made through its Interface, on every side of each.
      * The Uplink, the Fold Gate Controller and the Breach Stabilizer take power on every side.
      */
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
@@ -62,11 +62,7 @@ public final class ModBlockEntities {
         }, ModBlocks.FORGE_POWER_PORT.get());
         event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, be, side) -> {
             EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
-            return forge == null ? null : forge.inputHatch();
-        }, ModBlocks.FORGE_INPUT_HATCH.get());
-        event.registerBlock(Capabilities.Item.BLOCK, (level, pos, state, be, side) -> {
-            EternalForgeBlockEntity forge = ForgePortBlock.forge(level, pos, state);
-            return forge == null ? null : forge.outputHatch();
-        }, ModBlocks.FORGE_OUTPUT_HATCH.get());
+            return forge == null ? null : forge.interfaceHandler();
+        }, ModBlocks.FORGE_INTERFACE.get());
     }
 }

@@ -1,34 +1,35 @@
 package dev.eternalblade.forge;
 
-import dev.eternalblade.armor.EternalMekaSuit;
-import dev.eternalblade.item.EternalBladeItem;
+import dev.eternalblade.armor.EternalArmorItem;
+import dev.eternalblade.recipe.ForgingRecipe;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModItems;
+import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.relic.Relic;
-import dev.eternalblade.relic.RelicItem;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
-import mekanism.common.registries.MekanismItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
@@ -40,116 +41,64 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Eternal Forge's panel: the Forge's inventory, power and work. It works like a powered furnace whose fuel is FE:
+ * The Eternal Forge's panel: a 3×3 crafting grid that runs on FE (DESIGN.md, "The Eternal Forge"). Lay a forging
+ * recipe ({@link ForgingRecipe}) in the grid and press Craft, or pulse the Forge Interface with redstone: the Forge
+ * takes the recipe's FE through its Power Port, the arrow filling as it comes in, and when it's all in, uses up one of
+ * each item in the grid and puts what it made in the output. Nothing starts on its own, so nothing laid in the grid is
+ * used up by accident. A piece made from another item keeps what that carried (an Eternal Armor piece its MekaSuit
+ * piece's modules); modules it can't take come back into the grid where the MekaSuit piece was.
  *
- * <ul>
- * <li>One Eternium Blend and one netherite ingot make one Eternium Ingot, for {@link #ETERNIUM_COST} FE. It does this on
- * its own whenever both are in the input.</li>
- * <li>Once the Forge button is pressed, it forges a piece of the Eternal Armor from its MekaSuit piece and Eternium
- * Ingots in the input ({@link Job}): the Crown also fuses the nine Relics into it. The piece keeps what the MekaSuit
- * piece carried, its modules among them ({@link EternalMekaSuit#forge}).</li>
- * </ul>
- *
- * <p>It works only while the cube is whole and all nine different Relics are on its mounts (which it never uses up).
- * Power goes in through the Power Port with no cap: the more FE a tick, the sooner the job is done. It counts the FE put
- * toward the job in a 64-bit counter, since a job takes far more than an int holds, and takes only what the job still
- * needs, so nothing is wasted while it has nothing to do. FE already put in stays when the work stops for a while.
+ * <p>Each press makes one; presses wait while there's no room in the output, and are dropped once the grid stops
+ * holding a recipe, so a stray pulse can't later make something a player is still laying out. It works only while the
+ * cube is whole and all nine different Relics are on its mounts (which it never uses up). Power goes in with no cap: the
+ * more FE a tick, the sooner it's done. It counts the FE in 64 bits and takes only what the craft still needs, so none
+ * is wasted while it has nothing to do; FE already put in stays when the work stops for a while.
  */
 public class EternalForgeBlockEntity extends BlockEntity {
-    public static final int INPUTS = 12;
-    public static final int OUTPUTS = 3;
-    public static final int SLOTS = INPUTS + OUTPUTS;
-    /** A minute of a 15M FE/t fusion plant. */
-    public static final long ETERNIUM_COST = 18_000_000_000L;
-    /**
-     * Two minutes of the same plant. The armor's cost is mostly in its Eternium; forging the pieces is a step, not a wait.
-     */
-    public static final long CROWN_COST = 36_000_000_000L;
-    /** A minute of the same plant: the chestplate, leggings and boots each, and the Blade. */
-    public static final long PIECE_COST = 18_000_000_000L;
-
-    /**
-     * What the Forge is working on. The armor jobs each take their MekaSuit piece and Eternium Ingots, the Crown the nine
-     * Relics too; the Blade takes an Atomic Disassembler and two Eternium Ingots. The costs are drafts.
-     */
-    public enum Job {
-        NONE(0, null, 0),
-        ETERNIUM(ETERNIUM_COST, null, 0),
-        CROWN(CROWN_COST, EquipmentSlot.HEAD, 5),
-        CHESTPLATE(PIECE_COST, EquipmentSlot.CHEST, 8),
-        LEGGINGS(PIECE_COST, EquipmentSlot.LEGS, 7),
-        BOOTS(PIECE_COST, EquipmentSlot.FEET, 4),
-        BLADE(PIECE_COST, null, 2);
-
-        /** The armor jobs. */
-        public static final List<Job> ARMOR = List.of(CROWN, CHESTPLATE, LEGGINGS, BOOTS);
-        /** What the Forge button orders: the armor pieces and the Blade, in the order it picks between them. */
-        public static final List<Job> FORGED = List.of(CROWN, CHESTPLATE, LEGGINGS, BOOTS, BLADE);
-
-        public final long cost;
-        /** The armor piece it makes, or null. */
-        public final @Nullable EquipmentSlot slot;
-        public final int ingots;
-
-        Job(long cost, @Nullable EquipmentSlot slot, int ingots) {
-            this.cost = cost;
-            this.slot = slot;
-            this.ingots = ingots;
-        }
-
-        public boolean armor() {
-            return slot != null;
-        }
-
-        /** Whether the Forge button orders it: an armor piece or the Blade. */
-        public boolean forged() {
-            return armor() || this == BLADE;
-        }
-
-        /** The piece it makes. */
-        public Item piece() {
-            return this == BLADE ? ModItems.ETERNAL_BLADE.get() : ModItems.ETERNAL_ARMOR.get(slot).get();
-        }
-    }
+    /** The grid's slots, in reading order, then the output. */
+    public static final int GRID = 9, OUTPUT = 9, SLOTS = 10;
+    /** The most presses it keeps waiting. */
+    public static final int MAX_QUEUED = 64;
+    /** The size of the inventory a Forge kept before it had a grid (twelve inputs and three outputs). */
+    private static final int OLD_SLOTS = 15;
 
     private final ItemStacksResourceHandler items = new ItemStacksResourceHandler(SLOTS) {
         @Override
-        public boolean isValid(int index, ItemResource resource) {
-            // The outputs take whatever the Forge makes (the hatch and the screen let nothing else in).
-            return index >= INPUTS || isIngredient(resource);
-        }
-
-        @Override
         protected void onContentsChanged(int index, ItemStack previousContents) {
+            changed = true;
             setChanged();
         }
     };
-    private final ResourceHandler<ItemResource> inputs = RangedResourceHandler.of(items, 0, INPUTS);
-    private final ResourceHandler<ItemResource> outputs = RangedResourceHandler.of(items, INPUTS, SLOTS);
-    /** What the Input Hatch offers: the input slots, which take only the Forge's ingredients and give nothing back. */
-    private final ResourceHandler<ItemResource> inputHatch = new DelegatingResourceHandler<>(inputs) {
-        @Override
-        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
-            return 0;
-        }
-    };
-    /** What the Output Hatch offers: the output slots, which give up what the Forge made and take nothing. */
-    private final ResourceHandler<ItemResource> outputHatch = new DelegatingResourceHandler<>(outputs) {
+    /**
+     * What the Forge Interface offers: slots 0 to 8 are the grid in reading order (as the screen shows it), which take
+     * the Forge's ingredients in and give nothing back; slot 9 is the output, which gives up what the Forge made and
+     * takes nothing.
+     */
+    private final ResourceHandler<ItemResource> interfaceHandler = new DelegatingResourceHandler<>(items) {
         @Override
         public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
-            return 0;
+            return index < GRID && isIngredient(resource) ? super.insert(index, resource, amount, transaction) : 0;
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            return index == OUTPUT ? super.extract(index, resource, amount, transaction) : 0;
         }
     };
     private final Energy energy = new Energy();
 
-    /** FE put toward the job. */
+    /** FE put toward the craft. */
     private long stored;
-    /** The armor piece the Forge button ordered, made before any more Eternium; null if none. */
-    private @Nullable Job ordered;
+    /** Presses of Craft (or pulses on the Interface) waiting. */
+    private int queued;
+    /** What a Forge saved before it had a grid held, put back on its first tick. */
+    private List<ItemStack> old = List.of();
+    /** The grid or output changed (or a second went by) since the recipe was last worked out. */
+    private boolean changed = true;
     // Worked out each tick, for the energy handler and the screen.
-    private Job job = Job.NONE;
-    /** The first armor piece whose ingredients are in, with room for it, which the Forge button would order. */
-    private Job ready = Job.NONE;
+    private @Nullable RecipeHolder<ForgingRecipe> recipe;
+    private boolean room;
+    private @Nullable RecipeHolder<ForgingRecipe> job;
     private int mounted;
     private long received;
     private long rate;
@@ -158,27 +107,12 @@ public class EternalForgeBlockEntity extends BlockEntity {
         super(ModBlockEntities.ETERNAL_FORGE.get(), pos, state);
     }
 
-    /** What the input slots take: the Blend, netherite ingots, Eternium Ingots, Relics, MekaSuit pieces and Atomic Disassemblers. */
-    public static boolean isIngredient(ItemResource resource) {
-        if (resource.is(ModItems.ETERNIUM_BLEND.get()) || resource.is(Items.NETHERITE_INGOT)
-                || resource.is(ModItems.ETERNIUM_INGOT.get()) || resource.getItem() instanceof RelicItem
-                || resource.is(MekanismItems.ATOMIC_DISASSEMBLER.get())) return true;
-        for (Job job : Job.ARMOR) {
-            if (resource.is(EternalMekaSuit.mekaSuitPiece(job.slot))) return true;
-        }
-        return false;
-    }
-
     public ItemStacksResourceHandler items() {
         return items;
     }
 
-    public ResourceHandler<ItemResource> inputHatch() {
-        return inputHatch;
-    }
-
-    public ResourceHandler<ItemResource> outputHatch() {
-        return outputHatch;
+    public ResourceHandler<ItemResource> interfaceHandler() {
+        return interfaceHandler;
     }
 
     public EnergyHandler energy() {
@@ -194,6 +128,18 @@ public class EternalForgeBlockEntity extends BlockEntity {
         return getBlockState().getValue(ForgeStructure.FACING);
     }
 
+    /** Whether some forging recipe takes the item: what the Interface lets into the grid. */
+    private boolean isIngredient(ItemResource resource) {
+        if (!(level instanceof ServerLevel server)) return false;
+        ItemStack stack = resource.toStack(1);
+        for (RecipeHolder<ForgingRecipe> holder : server.recipeAccess().recipeMap().byType(ModRecipes.FORGING_TYPE.get())) {
+            for (Optional<Ingredient> ingredient : holder.value().pattern().ingredients()) {
+                if (ingredient.isPresent() && ingredient.get().test(stack)) return true;
+            }
+        }
+        return false;
+    }
+
     // --- Work
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, EternalForgeBlockEntity forge) {
@@ -201,28 +147,97 @@ public class EternalForgeBlockEntity extends BlockEntity {
     }
 
     private void tick(ServerLevel level) {
+        if (!old.isEmpty()) putBackOld(level);
         if (level.getGameTime() % 20 == 0) {
             checkStructure(level);
             rate = received / 20;
             received = 0;
+            changed = true; // the recipes may have been reloaded
         }
         boolean formed = isFormed();
         mounted = formed ? countMounted(level) : 0;
         boolean working = formed && mounted == Relic.values().length;
-        ready = Job.NONE;
-        if (working) {
-            for (Job piece : Job.FORGED) {
-                if (canForge(level, piece)) {
-                    ready = piece;
-                    break;
-                }
-            }
+        if (changed) {
+            changed = false;
+            recipe = level.recipeAccess().getRecipeFor(ModRecipes.FORGING_TYPE.get(), input(), level).orElse(null);
+            room = recipe != null && canCraft(level, recipe.value());
         }
-        boolean orderedFits = ordered != null && working && canForge(level, ordered);
-        // An order stands while its ingredients are in, even with no room for the piece yet.
-        if (ordered != null && !orderedFits && !hasIngredients(ordered)) ordered = null;
-        job = !working ? Job.NONE : orderedFits ? ordered : canForgeEternium() ? Job.ETERNIUM : Job.NONE;
-        if (job != Job.NONE && stored >= job.cost) finish(level, job);
+        if (recipe == null && queued > 0) {
+            queued = 0;
+            setChanged();
+        }
+        job = working && queued > 0 && room ? recipe : null;
+        if (job != null && stored >= job.value().energy()) finish(level, job.value());
+    }
+
+    /** The grid's items, as stacks in reading order. */
+    private List<ItemStack> grid() {
+        List<ItemStack> grid = new ArrayList<>(GRID);
+        for (int i = 0; i < GRID; i++) grid.add(items.getResource(i).toStack(items.getAmountAsInt(i)));
+        return grid;
+    }
+
+    /** The grid as a crafting input, trimmed to the rows and columns that hold anything, as a crafting table's is. */
+    private CraftingInput input() {
+        return CraftingInput.ofPositioned(3, 3, grid()).input();
+    }
+
+    private boolean canCraft(ServerLevel level, ForgingRecipe recipe) {
+        try (Transaction tx = Transaction.openRoot()) {
+            return craft(level, recipe, tx);
+        }
+    }
+
+    /**
+     * Uses up one of each item in the grid and puts what the recipe makes in the output, and anything that comes back
+     * (a MekaSuit piece's Energy Units) in the grid, where the MekaSuit piece was if there's room.
+     */
+    private boolean craft(ServerLevel level, ForgingRecipe recipe, TransactionContext tx) {
+        List<ItemStack> grid = grid();
+        ForgingRecipe.Forged forged = recipe.forge(grid, level.registryAccess());
+        int from = recipe.fromIndex(grid);
+        for (int i = 0; i < GRID; i++) {
+            ItemResource resource = items.getResource(i);
+            if (!resource.isEmpty() && items.extract(i, resource, 1, tx) != 1) return false;
+        }
+        ItemStack made = forged.result();
+        if (items.insert(OUTPUT, ItemResource.of(made), made.getCount(), tx) != made.getCount()) return false;
+        for (ItemStack back : forged.returned()) {
+            int left = back.getCount();
+            if (from >= 0) left -= items.insert(from, ItemResource.of(back), left, tx);
+            for (int i = 0; i < GRID && left > 0; i++) left -= items.insert(i, ItemResource.of(back), left, tx);
+            if (left > 0) return false;
+        }
+        return true;
+    }
+
+    private void finish(ServerLevel level, ForgingRecipe done) {
+        try (Transaction tx = Transaction.openRoot()) {
+            if (!craft(level, done, tx)) return;
+            tx.commit();
+        }
+        stored -= done.energy();
+        queued--;
+        setChanged();
+        BlockPos pos = getBlockPos();
+        ItemStack made = done.result();
+        if (made.is(ModItems.ETERNIUM_INGOT.get())) {
+            level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0f, 0.6f);
+            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
+        } else {
+            level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, made.is(ModItems.ETERNAL_BLADE.get()) ? SoundEvents.TRIDENT_RETURN
+                    : made.getItem() instanceof EternalArmorItem ? SoundEvents.ARMOR_EQUIP_NETHERITE.value() : SoundEvents.TOTEM_USE,
+                    SoundSource.BLOCKS, 1.0f, 0.8f);
+        }
+    }
+
+    /** The Craft button, or a redstone pulse on the Interface: make what's in the grid, once more. */
+    public void press() {
+        if (queued >= MAX_QUEUED) return;
+        queued++;
+        changed = true;
+        setChanged();
     }
 
     /** Checks the cube once a second: lights a Forge that has just been made whole, and puts out one that has broken. */
@@ -263,100 +278,28 @@ public class EternalForgeBlockEntity extends BlockEntity {
         return relics.size();
     }
 
-    private boolean canForgeEternium() {
-        try (Transaction tx = Transaction.openRoot()) {
-            return takeEterniumIngredients(tx) && outputs.insert(ItemResource.of(ModItems.ETERNIUM_INGOT.get()), 1, tx) == 1;
-        }
-    }
-
-    private boolean canForge(ServerLevel level, Job armor) {
-        try (Transaction tx = Transaction.openRoot()) {
-            return forgeArmor(level, armor, tx);
-        }
-    }
-
-    private boolean hasIngredients(Job armor) {
-        try (Transaction tx = Transaction.openRoot()) {
-            return takeArmorIngredients(armor, tx) != null;
-        }
-    }
-
-    private boolean takeEterniumIngredients(TransactionContext tx) {
-        return inputs.extract(ItemResource.of(ModItems.ETERNIUM_BLEND.get()), 1, tx) == 1
-                && inputs.extract(ItemResource.of(Items.NETHERITE_INGOT), 1, tx) == 1;
-    }
-
-    /**
-     * Takes a forging job's ingredients: its Eternium Ingots, the nine Relics for the Crown, and what it's forged from (a
-     * MekaSuit piece, or the Blade's Atomic Disassembler), as it is (modules, tanks, enchantments, power), which it
-     * gives back; null if any is missing.
-     */
-    private @Nullable ItemResource takeArmorIngredients(Job armor, TransactionContext tx) {
-        if (armor == Job.CROWN) {
-            for (Relic relic : Relic.values()) {
-                if (inputs.extract(ItemResource.of(relic.item()), 1, tx) != 1) return null;
-            }
-        }
-        if (inputs.extract(ItemResource.of(ModItems.ETERNIUM_INGOT.get()), armor.ingots, tx) != armor.ingots) return null;
-        Item from = armor == Job.BLADE ? MekanismItems.ATOMIC_DISASSEMBLER.get() : EternalMekaSuit.mekaSuitPiece(armor.slot);
-        for (int i = 0; i < inputs.size(); i++) {
-            ItemResource resource = inputs.getResource(i);
-            if (resource.is(from) && inputs.extract(i, resource, 1, tx) == 1) return resource;
-        }
-        return null;
-    }
-
-    /** Takes a forging job's ingredients and puts the piece (and any modules an armor piece gave back) in the output. */
-    private boolean forgeArmor(ServerLevel level, Job armor, TransactionContext tx) {
-        ItemResource mekaSuit = takeArmorIngredients(armor, tx);
-        if (mekaSuit == null) return false;
-        if (armor == Job.BLADE) {
-            ItemStack blade = EternalBladeItem.forgedFrom(mekaSuit.toStack(1));
-            return outputs.insert(ItemResource.of(blade), 1, tx) == 1;
-        }
-        EternalMekaSuit.Forged forged = EternalMekaSuit.forge(mekaSuit.toStack(1), armor.slot, level.registryAccess());
-        if (outputs.insert(ItemResource.of(forged.piece()), 1, tx) != 1) return false;
-        for (ItemStack back : forged.returned()) {
-            if (outputs.insert(ItemResource.of(back), back.getCount(), tx) != back.getCount()) return false;
-        }
-        return true;
-    }
-
-    private void finish(ServerLevel level, Job done) {
-        try (Transaction tx = Transaction.openRoot()) {
-            boolean ok = done.forged() ? forgeArmor(level, done, tx)
-                    : takeEterniumIngredients(tx) && outputs.insert(ItemResource.of(ModItems.ETERNIUM_INGOT.get()), 1, tx) == 1;
-            if (!ok) return;
-            tx.commit();
-        }
-        stored -= done.cost;
-        setChanged();
+    /** Puts what a Forge saved before it had a grid held into the grid and output, dropping what doesn't fit. */
+    private void putBackOld(ServerLevel level) {
         BlockPos pos = getBlockPos();
-        if (done.forged()) {
-            ordered = null;
-            level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0f, 1.0f);
-            level.playSound(null, pos, done == Job.CROWN ? SoundEvents.TOTEM_USE : done == Job.BLADE ? SoundEvents.TRIDENT_RETURN
-                    : SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.BLOCKS, 1.0f, 0.8f);
-        } else {
-            level.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1.0f, 0.6f);
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
+        for (ItemStack stack : old) {
+            int left = stack.getCount();
+            try (Transaction tx = Transaction.openRoot()) {
+                for (int i = 0; i < SLOTS && left > 0; i++) left -= items.insert(i, ItemResource.of(stack), left, tx);
+                tx.commit();
+            }
+            if (left > 0) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, stack.copyWithCount(left));
         }
-    }
-
-    /** The Forge button: forge the armor piece or Blade whose ingredients are in next (the first, if more than one's are). */
-    public boolean orderArmor() {
-        if (ready == Job.NONE || ordered != null) return false;
-        ordered = ready;
+        old = List.of();
         setChanged();
-        return true;
     }
 
     /** Drops what's in the Forge when the panel is broken. */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level == null) return;
-        for (int i = 0; i < SLOTS; i++) {
-            ItemStack stack = items.getResource(i).toStack(items.getAmountAsInt(i));
+        List<ItemStack> drops = new ArrayList<>(old);
+        for (int i = 0; i < SLOTS; i++) drops.add(items.getResource(i).toStack(items.getAmountAsInt(i)));
+        for (ItemStack stack : drops) {
             if (!stack.isEmpty()) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
         }
     }
@@ -364,8 +307,8 @@ public class EternalForgeBlockEntity extends BlockEntity {
     // --- Power
 
     /**
-     * The Forge's power: it takes FE only while it has a job, and only as much as the job still needs, in a 64-bit count.
-     * Nothing can be taken back out.
+     * The Forge's power: it takes FE only while it's crafting, and only as much as the craft still needs, in a 64-bit
+     * count. Nothing can be taken back out.
      */
     private final class Energy extends SnapshotJournal<Long> implements EnergyHandler {
         @Override
@@ -375,14 +318,14 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
         @Override
         public long getCapacityAsLong() {
-            return Math.max(stored, job.cost);
+            return Math.max(stored, job == null ? 0 : job.value().energy());
         }
 
         @Override
         public int insert(int amount, TransactionContext transaction) {
             TransferPreconditions.checkNonNegative(amount);
-            if (job == Job.NONE) return 0;
-            int accepted = (int) Math.min(amount, Math.max(0, job.cost - stored));
+            if (job == null) return 0;
+            int accepted = (int) Math.min(amount, Math.max(0, job.value().energy() - stored));
             if (accepted > 0) {
                 updateSnapshots(transaction);
                 stored += accepted;
@@ -417,27 +360,30 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
     // --- What the screen shows
 
-    public static final int DATA_COUNT = 14;
-    public static final int FLAG_FORMED = 1;
-    /** Where the flags value keeps the job, the piece ready to order and the piece ordered: three bits each. */
-    public static final int JOB_SHIFT = 1, READY_SHIFT = 4, ORDERED_SHIFT = 7;
+    public static final int DATA_COUNT = 16;
+    public static final int FLAG_FORMED = 1, FLAG_RECIPE = 2, FLAG_ROOM = 4, FLAG_CRAFTING = 8;
+    /** Where the flags value keeps the presses waiting. */
+    public static final int QUEUED_SHIFT = 8;
 
     /**
-     * For the screen: the FE stored, the job's cost and the FE a tick coming in (16 bits a value), flags (with the job, the
-     * piece ready to order and the piece ordered, {@link Job#NONE} for none) and the Relics mounted.
+     * For the screen: the FE stored, what the recipe in the grid takes and the FE a tick coming in (16 bits a value),
+     * flags (with the presses waiting), the Relics mounted, and what the recipe in the grid makes (its item's number, in
+     * two halves, or -1).
      */
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
             if (index < 12) {
-                long value = index < 4 ? stored : index < 8 ? job.cost : rate;
+                long value = index < 4 ? stored : index < 8 ? (recipe == null ? 0 : recipe.value().energy()) : rate;
                 return (int) ((value >>> (16 * (index % 4))) & 0xFFFF);
             }
             if (index == 12) {
-                return (isFormed() ? FLAG_FORMED : 0) | job.ordinal() << JOB_SHIFT | ready.ordinal() << READY_SHIFT
-                        | (ordered == null ? Job.NONE : ordered).ordinal() << ORDERED_SHIFT;
+                return (isFormed() ? FLAG_FORMED : 0) | (recipe != null ? FLAG_RECIPE : 0) | (room ? FLAG_ROOM : 0)
+                        | (job != null ? FLAG_CRAFTING : 0) | queued << QUEUED_SHIFT;
             }
-            return mounted;
+            if (index == 13) return mounted;
+            int item = recipe == null ? -1 : BuiltInRegistries.ITEM.getId(recipe.value().result().getItem());
+            return index == 14 ? item & 0xFFFF : (item >> 16) & 0xFFFF;
         }
 
         @Override
@@ -458,17 +404,31 @@ public class EternalForgeBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        items.serialize(output);
+        items.serialize(output.child("forge"));
+        if (!old.isEmpty()) output.store("old_items", ItemStack.CODEC.listOf(), old);
         output.putLong("stored", stored);
-        if (ordered != null) output.putString("ordered", ordered.name());
+        output.putInt("queued", queued);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        items.deserialize(input);
+        Optional<ValueInput> forge = input.child("forge");
+        List<ItemStack> kept = new ArrayList<>(input.read("old_items", ItemStack.CODEC.listOf()).orElse(List.of()));
+        if (forge.isPresent()) {
+            items.deserialize(forge.get());
+        } else {
+            // A Forge saved before it had a grid: its inputs and outputs go back in on its first tick.
+            ItemStacksResourceHandler before = new ItemStacksResourceHandler(OLD_SLOTS);
+            before.deserialize(input);
+            for (int i = 0; i < before.size(); i++) {
+                ItemStack stack = before.getResource(i).toStack(before.getAmountAsInt(i));
+                if (!stack.isEmpty()) kept.add(stack);
+            }
+        }
+        old = kept;
         stored = Math.max(0, input.getLongOr("stored", 0));
-        String order = input.getStringOr("ordered", input.getBooleanOr("crown_ordered", false) ? Job.CROWN.name() : "");
-        ordered = Job.FORGED.stream().filter(piece -> piece.name().equals(order)).findFirst().orElse(null);
+        queued = Math.clamp(input.getIntOr("queued", 0), 0, MAX_QUEUED);
+        changed = true;
     }
 }

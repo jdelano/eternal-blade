@@ -57,6 +57,9 @@ lang.update({
     f"item.{NS}.eternium_blend.lore.2": "The Eternal Forge turns it into Eternium.",
     f"item.{NS}.eternium_ingot": "Eternium Ingot",
     f"item.{NS}.eternium_ingot.lore.1": "The only alloy Entropy can't unmake.",
+    f"item.{NS}.relic_core": "Relic Core",
+    f"item.{NS}.relic_core.lore.1": "The nine Relics, fused in the Eternal Forge.",
+    f"item.{NS}.relic_core.lore.2": "The Eternal Crown is forged round it.",
     f"item.{NS}.fold_coordinates": "Fold Coordinates",
     f"item.{NS}.fold_coordinates.lore.1": "Where the Fold is, read through the Breach.",
     f"item.{NS}.fold_coordinates.lore.2": "The Fold Gate needs it.",
@@ -259,14 +262,13 @@ for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_
         lang[f"item.{NS}.{iid}.lore.{n}"] = line
 # The Eternal Forge (mod/.../forge/): a 3×3×3 multiblock, with these parts and a Block of Nether Star in the middle.
 FORGE_PARTS = {
-    "eternal_forge": ("Eternal Forge", ["The Forge's panel: on its right side,", "behind the Output Hatch.",
+    "eternal_forge": ("Eternal Forge", ["The Forge's panel: at the back of its right side.",
                                         "The only machine that can work Eternium."]),
     "relic_mount": ("Relic Mount", ["Nine make the Eternal Forge's face.", "Use one with a Relic to mount it."]),
-    "forge_casing": ("Forge Casing", ["Thirteen make the Eternal Forge's walls."]),
+    "forge_casing": ("Forge Casing", ["Fourteen make the Eternal Forge's walls."]),
     "forge_power_port": ("Forge Power Port", ["The middle of the Eternal Forge's left side.", "Takes FE with no cap."]),
-    "forge_input_hatch": ("Forge Input Hatch", ["The middle of the Eternal Forge's top.",
-                                                "Takes Blend, netherite, Eternium and Relics."]),
-    "forge_output_hatch": ("Forge Output Hatch", ["The middle of the Eternal Forge's right side.", "Gives up what the Forge made."]),
+    "forge_interface": ("Forge Interface", ["The middle of the Eternal Forge's top.", "Pipes and Pattern Providers fill the grid",
+                                            "and take what the Forge made.", "A redstone pulse on it presses Craft."]),
 }
 for bid, (name, lines) in FORGE_PARTS.items():
     lang[f"block.{NS}.{bid}"] = name
@@ -279,19 +281,21 @@ lang.update({
     f"message.{NS}.mount_full": "This mount holds the %s. Sneak and use it with an empty hand to take it back.",
     f"message.{NS}.forge_incomplete": "The Eternal Forge isn't whole yet (%s blocks wrong or missing): it needs a %s at %s, %s, %s.",
     f"message.{NS}.forge_part.mount": "Relic Mount", f"message.{NS}.forge_part.casing": "Forge Casing",
-    f"message.{NS}.forge_part.power": "Forge Power Port", f"message.{NS}.forge_part.input": "Forge Input Hatch",
-    f"message.{NS}.forge_part.output": "Forge Output Hatch", f"message.{NS}.forge_part.panel": "Eternal Forge",
+    f"message.{NS}.forge_part.power": "Forge Power Port", f"message.{NS}.forge_part.interface": "Forge Interface",
+    f"message.{NS}.forge_part.panel": "Eternal Forge",
     f"message.{NS}.forge_part.heart": "Block of Nether Star",
-    f"gui.{NS}.forge.button": "Forge",
-    f"gui.{NS}.forge.button.tooltip": "Forge the piece of the Eternal Armor, or the Eternal Blade, whose ingredients are in: a piece's MekaSuit piece and Eternium Ingots (the Crown 5 and the nine Relics, the chestplate 8, the leggings 7, the boots 4), or an Atomic Disassembler and 2 Eternium Ingots for the Blade. It keeps their modules, tanks, enchantments and power.",
+    f"gui.{NS}.forge.button": "Craft",
+    f"gui.{NS}.forge.button.tooltip": "Forge what the grid holds, once. It takes the recipe's FE through the Power Port, and uses up the grid's items only when it's done. A redstone pulse on the Forge Interface does the same.",
     f"gui.{NS}.forge.relics": "Relics: %s / 9",
     f"gui.{NS}.forge.status.broken": "The Forge isn't whole",
     f"gui.{NS}.forge.status.relics": "Mount all nine Relics",
-    f"gui.{NS}.forge.status.eternium": "Forging Eternium",
-    f"gui.{NS}.forge.status.crown": "Fusing the Eternal Crown",
-    f"gui.{NS}.forge.status.armor": "Forging the %s",
-    f"gui.{NS}.forge.status.waiting": "No room for the %s",
-    f"gui.{NS}.forge.status.idle": "Needs a Blend and netherite",
+    f"gui.{NS}.forge.status.idle": "Lay a recipe in the grid",
+    f"gui.{NS}.forge.status.ready": "Ready: %s",
+    f"gui.{NS}.forge.status.forging": "Forging: %s",
+    f"gui.{NS}.forge.status.forging_more": "Forging: %s (%s more)",
+    f"gui.{NS}.forge.status.waiting": "No room for: %s",
+    f"gui.{NS}.jei.forging": "Eternal Forge",
+    f"gui.{NS}.jei.energy": "%s billion FE",
     f"gui.{NS}.forge.charge": "%s / %s billion FE",
     f"gui.{NS}.forge.charge.none": "%s billion FE stored",
     f"gui.{NS}.forge.power": "Power in: %s FE/t",
@@ -631,10 +635,30 @@ shaped("forge_casing", ["NON", "OCO", "NON"], {"N": "minecraft:netherite_ingot",
        "C": "mekanism:ultimate_control_circuit"}, FCASING, count=4, category="building", mods=("mekanism",))
 shapeless("relic_mount", [FCASING, "minecraft:glow_item_frame", "minecraft:echo_shard"], f"{NS}:relic_mount", category="building")
 shapeless("forge_power_port", [FCASING, "mekanism:ultimate_universal_cable"], f"{NS}:forge_power_port", ("mekanism",), "building")
-shapeless("forge_input_hatch", [FCASING, "minecraft:hopper"], f"{NS}:forge_input_hatch", category="building")
-shapeless("forge_output_hatch", [FCASING, "minecraft:dropper"], f"{NS}:forge_output_hatch", category="building")
+shapeless("forge_interface", [FCASING, "minecraft:hopper", "minecraft:dropper"], f"{NS}:forge_interface", category="building")
 shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_control_circuit"], f"{NS}:eternal_forge",
           ("mekanism",), "building")
+# What the Eternal Forge makes (recipe/ForgingRecipe): shaped in its 3×3 grid, each with the FE it takes. One made from
+# another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade the
+# Disassembler's enchantments. The Eternium counts are vanilla armor's, and each piece's MekaSuit piece fills the gap.
+def forging(name, pattern, key, result, energy, from_=None, mods=()):
+    r = {"type": f"{NS}:forging", "pattern": pattern, "key": key, "result": result, "energy": energy}
+    if from_: r["from"] = from_
+    if mods: r = {"neoforge:conditions": cond(*mods), **r}
+    write(f"data/{NS}/recipe/forging/{name}.json", r)
+MINUTE = 18_000_000_000  # a minute of the reference 15M FE/t plant
+INGOT = f"{NS}:eternium_ingot"
+forging("eternium_ingot", ["B", "N"], {"B": f"{NS}:eternium_blend", "N": "minecraft:netherite_ingot"}, INGOT, MINUTE)
+# The Relic Core: the nine Relics in chapter order, as the Blend's squares and the Forge's mounts read.
+forging("relic_core", ["ABC", "DEF", "GHI"], {"ABCDEFGHI"[n - 1]: f"{NS}:{rid}" for n, rid, *_ in RELICS}, f"{NS}:relic_core",
+        2 * MINUTE)
+for piece, pattern, meka in [("eternal_crown", ["III", "IMI", " R "], "helmet"), ("eternal_chestplate", ["IMI", "III", "III"], "bodyarmor"),
+                             ("eternal_leggings", ["III", "IMI", "I I"], "pants"), ("eternal_boots", ["I I", "IMI"], "boots")]:
+    key = {"I": INGOT, "M": f"mekanism:mekasuit_{meka}"}
+    if piece == "eternal_crown": key["R"] = f"{NS}:relic_core"
+    forging(piece, pattern, key, f"{NS}:{piece}", MINUTE, from_=f"mekanism:mekasuit_{meka}", mods=("mekanism",))
+forging("eternal_blade", ["I", "I", "D"], {"I": INGOT, "D": "mekanism:atomic_disassembler"}, f"{NS}:eternal_blade", MINUTE,
+        from_="mekanism:atomic_disassembler", mods=("mekanism",))
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
 # Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
@@ -736,13 +760,15 @@ VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{
     + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"] \
     + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
-FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
-                                       "forge_output_hatch")]
+FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_interface")]
 GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller", f"{NS}:breach_stabilizer"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS
                                                           + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
+# Iron Vault's Pattern Provider puts each of a pattern's items in the slot it has in the pattern, for blocks with this tag:
+# the Forge Interface's slots 0 to 8 are the Forge's grid in reading order.
+write("data/ironvault/tags/block/keeps_pattern_layout.json", {"replace": False, "values": [f"{NS}:forge_interface"]})
 # The Eternal Blade is a sword: enchanted as one, at a table or an anvil (Sharpness, Looting, Sweeping Edge and the rest),
 # and it sweeps.
 write("data/minecraft/tags/item/swords.json", {"values": [f"{NS}:eternal_blade"]})
@@ -961,7 +987,7 @@ for i in range(1, 10):
 flat_item("final_journal", "journal_ada")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
     flat_item(iid, parent="minecraft:item/handheld" if iid == "eternal_blade" else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
 write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],
@@ -1057,9 +1083,9 @@ def glowing_cube(name, base, glow, item=True):
     if item: item_def(name, f"{NS}:block/{name}")
 glowing_cube("maelstrom_hull", "maelstrom_hull", "maelstrom_hull_cracks")
 # The Eternal Forge's parts: a casing cube with one face of its own (north, turned by the blockstate to the way the part
-# faces; the Input Hatch's is its top). On a whole Forge (formed=true) each part's glow layer (forge_art.py) is drawn over
+# faces; the Forge Interface's is its top). On a whole Forge (formed=true) each part's glow layer (forge_art.py) is drawn over
 # it at full brightness, the way the Maelstrom's hull glows. Items show the lit model.
-def forge_part(name, face):
+def forge_part(name, face, powered=False):
     for formed in (False, True):
         def faces(glow):
             suffix = "_glow" if glow else ""
@@ -1079,11 +1105,13 @@ def forge_part(name, face):
         turn = [("north", 0), ("east", 90), ("south", 180), ("west", 270)]
         variants = {f"facing={d},formed={f}": {"model": model(f), **({"y": r} if r and face == "north" else {})}
                     for d, r in turn for f in ("false", "true")}
+        if powered:  # the Forge Interface's redstone input: the same look either way
+            variants = {f"{k},powered={p}": v for k, v in variants.items() for p in ("false", "true")}
     write(f"assets/{NS}/blockstates/{name}.json", {"variants": variants})
     item_def(name, f"{NS}:block/{name}_formed")
-for name, face in [("forge_casing", None), ("relic_mount", "north"), ("forge_power_port", "north"), ("forge_input_hatch", "up"),
-                   ("forge_output_hatch", "north"), ("eternal_forge", "north")]:
-    forge_part(name, face)
+for name, face in [("forge_casing", None), ("relic_mount", "north"), ("forge_power_port", "north"), ("forge_interface", "up"),
+                   ("eternal_forge", "north")]:
+    forge_part(name, face, powered=name == "forge_interface")
 # The Uplink: the Forge's plate on its sides (a mast sending out arcs) and top (a dish), its arcs and dish glowing
 # (forge_art.py), a plain casing underneath.
 write(f"assets/{NS}/models/block/uplink.json", {"parent": "minecraft:block/block", "textures": {

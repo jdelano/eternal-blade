@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "III",
+    "IMI",
+    "I I"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "M": "mekanism:mekasuit_pants"
+  },
+  "result": "eternalblade:eternal_leggings",
+  "energy": 18000000000,
+  "from": "mekanism:mekasuit_pants"
+}

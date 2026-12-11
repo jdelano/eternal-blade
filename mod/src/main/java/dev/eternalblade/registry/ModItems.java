@@ -41,6 +41,8 @@ public final class ModItems {
 
     public static final DeferredItem<LoreItem> ETERNIUM_BLEND = lore("eternium_blend", Rarity.RARE, 64);
     public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
+    /** The nine Relics fused in the Eternal Forge: the heart of the Eternal Crown. */
+    public static final DeferredItem<LoreItem> RELIC_CORE = lore("relic_core", Rarity.EPIC, 1);
     public static final DeferredItem<LoreItem> FOLD_COORDINATES = lore("fold_coordinates", Rarity.EPIC, 1);
     /**
      * From the Archive's vault, the last in the story: picking it up reveals the Blend's last square. Like a Schematic,
@@ -125,7 +127,7 @@ public final class ModItems {
                     () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         }
         for (var block : List.of(ModBlocks.ETERNAL_FORGE, ModBlocks.RELIC_MOUNT, ModBlocks.FORGE_CASING, ModBlocks.FORGE_POWER_PORT,
-                ModBlocks.FORGE_INPUT_HATCH, ModBlocks.FORGE_OUTPUT_HATCH)) {
+                ModBlocks.FORGE_INTERFACE)) {
             ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),
                     () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
         }

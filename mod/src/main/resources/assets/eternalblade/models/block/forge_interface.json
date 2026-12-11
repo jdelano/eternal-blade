@@ -4,8 +4,8 @@
     "particle": "eternalblade:block/forge_casing",
     "casing": "eternalblade:block/forge_casing",
     "casing_glow": "eternalblade:block/forge_casing_glow",
-    "own": "eternalblade:block/forge_output_hatch",
-    "own_glow": "eternalblade:block/forge_output_hatch_glow"
+    "own": "eternalblade:block/forge_interface",
+    "own_glow": "eternalblade:block/forge_interface_glow"
   },
   "elements": [
     {
@@ -25,11 +25,11 @@
           "cullface": "down"
         },
         "up": {
-          "texture": "#casing",
+          "texture": "#own",
           "cullface": "up"
         },
         "north": {
-          "texture": "#own",
+          "texture": "#casing",
           "cullface": "north"
         },
         "south": {

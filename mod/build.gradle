@@ -78,6 +78,11 @@ dependencies {
     var mekanism = packModJar('modern-mekanism.pw.toml')
     compileOnly mekanism
     localRuntime mekanism
+    // JEI: the Eternal Forge's recipes have a page of their own (client/jei/). JEI needs Mezz Config to run.
+    var jei = packModJar('jei.pw.toml')
+    compileOnly jei
+    localRuntime jei
+    localRuntime packModJar('mezzconfig.pw.toml')
 }
 
 neoForge {

@@ -247,7 +247,7 @@
 						id: "eternalblade:forge_casing",
 						count: 1
 					},
-					count: 13,
+					count: 14,
 					consume_items: false
 				},
 				{
@@ -263,22 +263,13 @@
 					id: "31C3E865774F6BE9",
 					type: "item",
 					item: {
-						id: "eternalblade:forge_input_hatch",
+						id: "eternalblade:forge_interface",
 						count: 1
 					},
 					consume_items: false
 				},
 				{
 					id: "3BCFD6A8238DC578",
-					type: "item",
-					item: {
-						id: "eternalblade:forge_output_hatch",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "648612E8A62C7A6D",
 					type: "item",
 					item: {
 						id: "eternalblade:nether_star_block",

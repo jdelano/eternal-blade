@@ -12,12 +12,13 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Eternal Forge's screen, drawn in the armor's colours: the input on the left, what it made on the right, the job's
- * charge as a violet bar, the power coming in and the time left, and the Forge button that forges a piece of the Eternal
- * Armor: whichever piece's ingredients are in.
+ * The Eternal Forge's screen, drawn in the armor's colours: the 3×3 grid on the left, an arrow filling with the craft's
+ * charge to the output on the right (showing, faintly, what the grid makes while the output is empty), the Craft
+ * button, the charge as a violet bar, the power coming in and the time left.
  */
 public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu> {
     private static final int PANEL = 0xFF1C1B26, EDGE_LIGHT = 0xFF4A4C5E, EDGE_DARK = 0xFF0A090E, SLOT = 0xFF0E0D14,
@@ -25,7 +26,7 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
             TEXT = 0xFFE6DEFF, MUTED = 0xFFA9A3C2;
     private static final int BAR_X = 8, BAR_Y = 92, BAR_W = 160, BAR_H = 10;
 
-    private Button forge;
+    private Button craft;
 
     public EternalForgeScreen(EternalForgeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 176, 222);
@@ -34,9 +35,9 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     @Override
     protected void init() {
         super.init();
-        forge = addRenderableWidget(Button.builder(Component.translatable("gui.eternalblade.forge.button"),
-                        button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, EternalForgeMenu.BUTTON_FORGE))
-                .bounds(leftPos + 84, topPos + 56, 62, 18)
+        craft = addRenderableWidget(Button.builder(Component.translatable("gui.eternalblade.forge.button"),
+                        button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, EternalForgeMenu.BUTTON_CRAFT))
+                .bounds(leftPos + 114, topPos + 60, 56, 18)
                 .tooltip(Tooltip.create(Component.translatable("gui.eternalblade.forge.button.tooltip")))
                 .build());
         updateButton();
@@ -49,7 +50,7 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     }
 
     private void updateButton() {
-        if (forge != null) forge.active = menu.ready() != EternalForgeBlockEntity.Job.NONE && menu.ordered() == EternalForgeBlockEntity.Job.NONE;
+        if (craft != null) craft.active = menu.formed() && menu.mounted() == 9 && menu.hasRecipe() && menu.room();
     }
 
     @Override
@@ -65,8 +66,19 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
             graphics.fill(sx, sy, sx + 18, sy + 18, SLOT_EDGE);
             graphics.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
         }
-        // The arrow from the input to what it makes, filling with the job's charge.
-        int ax = x + 84, ay = y + 38, aw = 62;
+        // The output, framed in bronze like a crafting table's result.
+        int ox = x + EternalForgeMenu.OUTPUT_X - 5, oy = y + EternalForgeMenu.OUTPUT_Y - 5;
+        graphics.fill(ox, oy, ox + 26, oy + 26, BRONZE);
+        graphics.fill(ox + 1, oy + 1, ox + 25, oy + 25, SLOT);
+        // What the grid makes, faintly, while the output is empty.
+        ItemStack preview = menu.preview();
+        if (!preview.isEmpty() && !menu.getSlot(EternalForgeBlockEntity.OUTPUT).hasItem()) {
+            int px = x + EternalForgeMenu.OUTPUT_X, py = y + EternalForgeMenu.OUTPUT_Y;
+            graphics.item(preview, px, py);
+            graphics.fill(px, py, px + 16, py + 16, 0xA00E0D14);
+        }
+        // The arrow from the grid to what it makes, filling with the craft's charge.
+        int ax = x + 66, ay = y + 38, aw = 50;
         graphics.fill(ax, ay + 5, ax + aw - 6, ay + 11, VIOLET_DEEP);
         for (int i = 0; i < 8; i++) graphics.fill(ax + aw - 8 + i, ay + i, ax + aw - 7 + i, ay + 16 - i, VIOLET_DEEP);
         long stored = menu.stored(), cost = menu.cost();
@@ -95,18 +107,21 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
         Component time = timeLeft();
         if (time != null) graphics.text(font, time, 8, 116, MUTED, false);
         Component relics = Component.translatable("gui.eternalblade.forge.relics", menu.mounted());
-        graphics.text(font, relics, 84, 22, menu.mounted() == 9 ? MUTED : 0xFFE07070, false);
+        graphics.text(font, relics, 66, 22, menu.mounted() == 9 ? MUTED : 0xFFE07070, false);
     }
 
     private Component status() {
         if (!menu.formed()) return Component.translatable("gui.eternalblade.forge.status.broken");
         if (menu.mounted() < 9) return Component.translatable("gui.eternalblade.forge.status.relics");
-        EternalForgeBlockEntity.Job job = menu.job(), ordered = menu.ordered();
-        if (job == EternalForgeBlockEntity.Job.CROWN) return Component.translatable("gui.eternalblade.forge.status.crown");
-        if (job.forged()) return Component.translatable("gui.eternalblade.forge.status.armor", Component.translatable(job.piece().getDescriptionId()));
-        if (job == EternalForgeBlockEntity.Job.ETERNIUM) return Component.translatable("gui.eternalblade.forge.status.eternium");
-        if (ordered.forged()) return Component.translatable("gui.eternalblade.forge.status.waiting", Component.translatable(ordered.piece().getDescriptionId()));
-        return Component.translatable("gui.eternalblade.forge.status.idle");
+        if (!menu.hasRecipe()) return Component.translatable("gui.eternalblade.forge.status.idle");
+        Component name = menu.preview().getHoverName();
+        if (menu.crafting()) {
+            int more = menu.queued() - 1;
+            return more > 0 ? Component.translatable("gui.eternalblade.forge.status.forging_more", name, more)
+                    : Component.translatable("gui.eternalblade.forge.status.forging", name);
+        }
+        if (!menu.room()) return Component.translatable("gui.eternalblade.forge.status.waiting", name);
+        return Component.translatable("gui.eternalblade.forge.status.ready", name);
     }
 
     private Component charge() {
@@ -115,10 +130,10 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
         return Component.translatable("gui.eternalblade.forge.charge", billions(menu.stored()), billions(cost));
     }
 
-    /** How long the job will take at the power coming in now, or null if nothing is coming in. */
+    /** How long the craft will take at the power coming in now, or null if it isn't crafting or nothing is coming in. */
     private @Nullable Component timeLeft() {
         long rate = menu.rate(), cost = menu.cost(), left = cost - menu.stored();
-        if (rate <= 0 || cost <= 0 || left <= 0) return null;
+        if (!menu.crafting() || rate <= 0 || cost <= 0 || left <= 0) return null;
         return Component.translatable("gui.eternalblade.forge.time", Power.time(left / rate));
     }
 

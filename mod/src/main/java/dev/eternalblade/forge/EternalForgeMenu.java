@@ -2,6 +2,7 @@ package dev.eternalblade.forge;
 
 import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModMenus;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -9,17 +10,20 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Eternal Forge's screen on both sides: twelve input slots, three output slots, the player's inventory, and the
- * Forge's numbers (see {@link EternalForgeBlockEntity#data()}). Button 0 is the Forge button.
+ * The Eternal Forge's screen on both sides: the 3×3 grid (slots 0 to 8, in reading order), the output (slot 9), the
+ * player's inventory, and the Forge's numbers (see {@link EternalForgeBlockEntity#data()}). Button 0 is Craft.
  */
 public class EternalForgeMenu extends AbstractContainerMenu {
-    public static final int BUTTON_FORGE = 0;
+    public static final int BUTTON_CRAFT = 0;
+    /** Where the grid's top-left slot and the output are drawn. */
+    public static final int GRID_X = 8, GRID_Y = 20, OUTPUT_X = 124, OUTPUT_Y = 38;
     private static final int INVENTORY_START = EternalForgeBlockEntity.SLOTS;
 
     private final ContainerData data;
@@ -28,12 +32,8 @@ public class EternalForgeMenu extends AbstractContainerMenu {
 
     /** The client's copy. */
     public EternalForgeMenu(int id, Inventory inventory) {
-        this(id, inventory, new ItemStacksResourceHandler(EternalForgeBlockEntity.SLOTS) {
-            @Override
-            public boolean isValid(int index, net.neoforged.neoforge.transfer.item.ItemResource resource) {
-                return index >= EternalForgeBlockEntity.INPUTS || EternalForgeBlockEntity.isIngredient(resource);
-            }
-        }, new SimpleContainerData(EternalForgeBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, null);
+        this(id, inventory, new ItemStacksResourceHandler(EternalForgeBlockEntity.SLOTS),
+                new SimpleContainerData(EternalForgeBlockEntity.DATA_COUNT), ContainerLevelAccess.NULL, null);
     }
 
     public EternalForgeMenu(int id, Inventory inventory, EternalForgeBlockEntity forge, ContainerLevelAccess access) {
@@ -46,17 +46,15 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         this.data = data;
         this.access = access;
         this.forge = forge;
-        for (int i = 0; i < EternalForgeBlockEntity.INPUTS; i++) {
-            addSlot(new ResourceHandlerSlot(items, items::set, i, 8 + (i % 4) * 18, 20 + (i / 4) * 18));
+        for (int i = 0; i < EternalForgeBlockEntity.GRID; i++) {
+            addSlot(new ResourceHandlerSlot(items, items::set, i, GRID_X + (i % 3) * 18, GRID_Y + (i / 3) * 18));
         }
-        for (int i = 0; i < EternalForgeBlockEntity.OUTPUTS; i++) {
-            addSlot(new ResourceHandlerSlot(items, items::set, EternalForgeBlockEntity.INPUTS + i, 152, 20 + i * 18) {
-                @Override
-                public boolean mayPlace(ItemStack stack) {
-                    return false;
-                }
-            });
-        }
+        addSlot(new ResourceHandlerSlot(items, items::set, EternalForgeBlockEntity.OUTPUT, OUTPUT_X, OUTPUT_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+        });
         addStandardInventorySlots(inventory, 8, 140);
         addDataSlots(data);
     }
@@ -67,12 +65,12 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         return value;
     }
 
-    /** FE put toward the job so far. */
+    /** FE put toward the craft so far. */
     public long stored() {
         return value(0);
     }
 
-    /** The job's cost in FE, or 0 with no job. */
+    /** What the recipe in the grid takes, in FE, or 0 with none. */
     public long cost() {
         return value(4);
     }
@@ -90,34 +88,43 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         return flag(EternalForgeBlockEntity.FLAG_FORMED);
     }
 
-    private EternalForgeBlockEntity.Job job(int shift) {
-        int n = (data.get(12) >> shift) & 7;
-        EternalForgeBlockEntity.Job[] jobs = EternalForgeBlockEntity.Job.values();
-        return jobs[Math.min(n, jobs.length - 1)];
+    /** The grid holds a forging recipe. */
+    public boolean hasRecipe() {
+        return flag(EternalForgeBlockEntity.FLAG_RECIPE);
     }
 
-    /** What the Forge is working on. */
-    public EternalForgeBlockEntity.Job job() {
-        return job(EternalForgeBlockEntity.JOB_SHIFT);
+    /** The output has room for what it makes. */
+    public boolean room() {
+        return flag(EternalForgeBlockEntity.FLAG_ROOM);
     }
 
-    /** The armor piece the Forge button would order, or {@code NONE}. */
-    public EternalForgeBlockEntity.Job ready() {
-        return job(EternalForgeBlockEntity.READY_SHIFT);
+    /** It's been told to make it, and is taking power. */
+    public boolean crafting() {
+        return flag(EternalForgeBlockEntity.FLAG_CRAFTING);
     }
 
-    /** The armor piece the Forge button ordered, or {@code NONE}. */
-    public EternalForgeBlockEntity.Job ordered() {
-        return job(EternalForgeBlockEntity.ORDERED_SHIFT);
+    /** Presses of Craft (or redstone pulses) waiting. */
+    public int queued() {
+        return (data.get(12) >> EternalForgeBlockEntity.QUEUED_SHIFT) & 0x7F;
     }
 
     public int mounted() {
         return data.get(13);
     }
 
+    /** What the recipe in the grid makes, as a new item, or empty. */
+    public ItemStack preview() {
+        int id = (data.get(14) & 0xFFFF) | (data.get(15) & 0xFFFF) << 16;
+        if (id < 0) return ItemStack.EMPTY;
+        Item item = BuiltInRegistries.ITEM.byId(id);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item);
+    }
+
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        return id == BUTTON_FORGE && forge != null && forge.orderArmor();
+        if (id != BUTTON_CRAFT || forge == null) return false;
+        forge.press();
+        return true;
     }
 
     @Override
@@ -128,7 +135,7 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         ItemStack original = stack.copy();
         if (index < INVENTORY_START) {
             if (!moveItemStackTo(stack, INVENTORY_START, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (!moveItemStackTo(stack, 0, EternalForgeBlockEntity.INPUTS, false)) {
+        } else if (!moveItemStackTo(stack, 0, EternalForgeBlockEntity.GRID, false)) {
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);

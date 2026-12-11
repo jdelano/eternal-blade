@@ -67,8 +67,9 @@ POWER_GLOW = glow([CLEAR, CLEAR] + [".." + r.replace("k", ".").replace("D", ".")
 GRATE = ["kkkkkkkk", "kgkgkgkk", "kskskskk", "kskskskk", "kskskskk", "kskskskk", "kdkdkdkk", "kkkkkkkk"]
 def hatch_glow(lit, dark):
     return glow([CLEAR, "." + lit * 9 + dark + "."] + ["." + lit + "." * 8 + dark + "."] * 8 + ["." + dark * 10 + ".", CLEAR])
-INPUT, INPUT_GLOW = framed("I", "i", GRATE), hatch_glow("I", "i")
-OUTPUT, OUTPUT_GLOW = framed("Q", "o", GRATE), hatch_glow("Q", "o")
+# The Forge Interface: the grate of the old Input Hatch, lit in its violet and the Output Hatch's colour, since it does
+# both: items go into the grid through it and come back out.
+INTERFACE, INTERFACE_GLOW = framed("I", "o", GRATE), hatch_glow("I", "Q")
 
 FORGE = plate(["k" * 12, "kDDDDDDDDDDk", "kDDDDDDDDDDk", "kDDDDDDDDDDk", "k" * 12, G12,
                "gggcCCCCcggg", "ggcvvvvvvcgg", "ggcvvvvvvcgg", "ggcvvvvvvcgg", "gggccccccggg", G12])
@@ -101,8 +102,7 @@ BLOCKS = {
     "forge_casing": (CASING, CASING_GLOW),
     "relic_mount": (MOUNT, MOUNT_GLOW),
     "forge_power_port": (POWER, POWER_GLOW),
-    "forge_input_hatch": (INPUT, INPUT_GLOW),
-    "forge_output_hatch": (OUTPUT, OUTPUT_GLOW),
+    "forge_interface": (INTERFACE, INTERFACE_GLOW),
     "eternal_forge": (FORGE, FORGE_GLOW),
     "uplink_side": (UPLINK_SIDE, UPLINK_SIDE_GLOW),
     "uplink_top": (UPLINK_TOP, UPLINK_TOP_GLOW),
@@ -176,8 +176,7 @@ def preview(tex_root, out):
         m.alpha_composite(Image.open(os.path.join(tex_root, "item", relic + ".png")).convert("RGBA").crop((0, 0, 16, 16)), (8, 8))
         blocks[(n % 3, 2 - n // 3, 0)]["front"] = m
     blocks[(0, 1, 1)]["left"] = big("forge_power_port")
-    blocks[(1, 2, 1)]["top"] = big("forge_input_hatch")
-    blocks[(2, 1, 1)]["right"] = big("forge_output_hatch")
+    blocks[(1, 2, 1)]["top"] = big("forge_interface")
     blocks[(2, 1, 2)]["right"] = big("eternal_forge")
     a, b = render("left", blocks, 84), render("right", blocks, 84)
     sheet = Image.new("RGBA", (a.width + b.width + 120, max(a.height, b.height) + 60), (28, 28, 40, 255))

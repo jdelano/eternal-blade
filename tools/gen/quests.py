@@ -1928,29 +1928,33 @@ c.q("second_set", 2.5, -2.5, "The Forge's Key", [
 c.q("blend", 2.5, 0, "Eternium Blend", ["Craft the Blend from the pattern in the Codex. Then automate it."],
     [item(EB + "eternium_blend")], deps=["coordinates"], rewards=[levels(5)])
 c.q("forge", 5, -1, "The Eternal Forge", [
-    "A 3 by 3 by 3 cube. Its front is nine Relic Mounts. Behind them, Forge Casing all round a Block of Nether Star, with a Power Port in the middle of the left side, an Input Hatch in the middle of the top, an Output Hatch in the middle of the right side, and the Eternal Forge itself behind the Output Hatch. Casing is netherite and refined obsidian round an Ultimate Control Circuit, four at a time; every other part is a casing and one thing more, and the plans come back.",
+    "A 3 by 3 by 3 cube. Its front is nine Relic Mounts. Behind them, Forge Casing all round a Block of Nether Star, with a Power Port in the middle of the left side, the Forge Interface in the middle of the top, and the Eternal Forge itself at the back of the right side. Casing is netherite and refined obsidian round an Ultimate Control Circuit, four at a time; every other part is a casing and one thing more, and the plans come back.",
     "",
     "Use the Forge to see what's missing. Once the cube is whole its seams light up. Set your second set of Relics on the mounts, one each.",
     "",
-    "Power in on the left, with no cap: the more FE a tick, the faster it works. Blend and netherite in through the top; Eternium out on the right. Each ingot takes one Blend, one netherite ingot and 18 billion FE."],
-    [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 13), item(EB + "forge_power_port"),
-     item(EB + "forge_input_hatch"), item(EB + "forge_output_hatch"), item(EB + "nether_star_block")],
+    "Inside it's a 3 by 3 crafting grid that runs on FE. Lay a recipe in the grid and press Craft: the arrow fills as power comes in on the left (no cap: the more FE a tick, the sooner it's done), and then you take out what it made. Nothing starts until you press Craft, so a misplaced ingot is never used up. JEI shows every recipe, and its + button lays one in the grid.",
+    "",
+    "An Eternium Ingot is a Blend over a netherite ingot, for 18 billion FE. To automate it, feed the grid through the Forge Interface (its slots 0 to 8 are the grid, in reading order), pulse it with redstone to press Craft, and take the ingot from its output."],
+    [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 14), item(EB + "forge_power_port"),
+     item(EB + "forge_interface"), item(EB + "nether_star_block")],
     deps=["second_set", "blend"], rewards=[levels(10)])
 c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. You'll need about 54 ingots, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
 c.q("generator", 7.5, 1.5, "The Eternium Generator", [
     "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Compressed Eternium Blocks, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
-c.q("crown", 10, -3, "The Eternal Crown", ["Put your MekaSuit helmet, the Relics you've been wearing and five Eternium Ingots in the Forge's input and press Forge. It fuses them into the Crown, which keeps all nine perks, for 36 billion FE: two minutes of a 15M FE/t plant. The set on its mounts stays where it is. The Crown keeps the helmet's modules, enchantments and power."],
+c.q("crown", 10, -3, "The Eternal Crown", ["Lay the Relics you've been wearing in the Forge's grid in chapter order, the way the Blend's squares read, and press Craft: they fuse into the Relic Core, for 36 billion FE (two minutes of a 15M FE/t plant). The set on its mounts stays where it is.",
+    "",
+    "Then five Eternium Ingots across the top and down the sides, your MekaSuit helmet in the middle and the Relic Core below it make the Crown, for 18 billion FE. It keeps all nine perks, and the helmet's modules, enchantments and power."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
-    "Forge each piece from its MekaSuit piece: the bodyarmor and 8 Eternium Ingots make the chestplate, the pants and 7 the leggings, the boots and 4 the boots. Put them in the Forge's input and press Forge; each takes 18 billion FE, a minute of a 15M FE/t plant. Each piece keeps its MekaSuit piece's modules, enchantments and power. Energy Units don't fit an Eternal piece, so they come back out beside it.",
+    "Forge each piece from its MekaSuit piece, laid in the Forge's grid in the armor's own shape with the MekaSuit piece in its gap: 8 Eternium Ingots round the bodyarmor for the chestplate, 7 round the pants for the leggings, 4 round the boots for the boots. Each takes 18 billion FE, a minute of a 15M FE/t plant, and keeps its MekaSuit piece's modules, enchantments and power. Energy Units don't fit an Eternal piece, so they come back into the grid.",
     "",
     "Wear all four pieces, Crown included, for an energy shield charged through the Uplink. It takes every hit before you do, anywhere, and nothing gets past it until it's drained: a thousand points of damage, five billion FE when full. Nothing in the Overworld comes close to draining it, but Entropy does it in a handful of hits. The Dynamo Heart in the Crown refills the shield from your Uplink reserve as fast as power arrives, so keep the power flowing.",
     "",
     "Each piece is a MekaSuit underneath. Fit more at the Modification Station: any module its MekaSuit piece takes, but Energy Units: the modules run on the piece's own power, a billion FE, and on the chestplate the shield's. The shield can't give you air. Off Earth, fit a Space Module in every piece, or you suffocate however full the shield is. The Crown gives creative flight."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: put an Atomic Disassembler and two Eternium Ingots in the Forge's input and press Forge. It keeps the enchantments your swords have carried up from the first, and the Disassembler's power.",
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: lay two Eternium Ingots on an Atomic Disassembler in the Forge's grid, like a sword, and press Craft. It keeps the enchantments your swords have carried up from the first, and the Disassembler's power.",
     "",
     "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
