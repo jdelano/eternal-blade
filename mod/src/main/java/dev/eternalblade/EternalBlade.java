@@ -3,6 +3,7 @@ package dev.eternalblade;
 import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
+import dev.eternalblade.breach.AdaWorkshop;
 import dev.eternalblade.fold.Fold;
 import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.power.GearPower;
@@ -78,6 +79,7 @@ public final class EternalBlade {
         MaelstromCollapse.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
+        AdaWorkshop.register(NeoForge.EVENT_BUS);
         FoldNet.register(modBus);
         FoldGateBlockEntity.registerTickets(modBus);
         GearPower.register(modBus);

@@ -52,12 +52,13 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Ada's Breach Stabilizer (DESIGN.md, "The Breach"): it opens a crack into the Fold, on the Moon, long enough to take a
- * reading of where the Fold is. All the numbers are drafts, to be tuned in play.
+ * Ada's Breach Stabilizer (DESIGN.md, "The Breach"): it opens a crack into the Fold, on the pad at Ada's workshop on the
+ * Moon ({@link AdaWorkshop}), the one place the Fold is near enough, long enough to take a reading of where the Fold is.
+ * All the numbers are drafts, to be tuned in play.
  *
  * <ul>
  * <li><b>Opening:</b> it takes FE on every side, up to {@link #OPEN_COST} and five seconds of upkeep on top. Charged,
- * on the Moon, with room over it for the crack, a player uses it twice (the second time to confirm) and the crack
+ * on Ada's pad, with room over it for the crack, a player uses it twice (the second time to confirm) and the crack
  * opens over it ({@link BreachRift}). Everyone near sees "Hold the Breach", and two boss bars: the reading and the
  * Stabilizer's strength.</li>
  * <li><b>The reading</b> takes {@link #READING} ticks, each with {@link #UPKEEP} FE; while the power is short, it
@@ -169,6 +170,7 @@ public class BreachStabilizerBlockEntity extends BlockEntity {
     /** What keeps it from opening a crack now, if anything. */
     private @Nullable Component problem(ServerLevel level) {
         if (!level.dimension().equals(MOON)) return Component.translatable("message.eternalblade.breach.not_moon");
+        if (!AdaWorkshop.atPad(level, getBlockPos())) return Component.translatable("message.eternalblade.breach.not_pad");
         if (stored < OPEN_COST + RESERVE) {
             Component charge = Component.translatable("message.eternalblade.breach.status.charging",
                     Component.literal(Power.format(stored)).withStyle(ChatFormatting.AQUA), Component.literal(Power.format(OPEN_COST + RESERVE)),

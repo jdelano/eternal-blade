@@ -132,6 +132,15 @@ for i in range(3):
     for j in range(3): d.point((5 + 2*i + (i > 0), 5 + 2*j + (j > 0)), CYAN + (255,))
 d.line([(1, 14), (14, 14)], fill=(220, 210, 180, 255)); d.line([(15, 2), (15, 13)], fill=(220, 210, 180, 255))
 save(outline(img), "item/forge_plans")
+# Ada's plans for the Breach Stabilizer: a blueprint of the Stabilizer with its crack drawn over it.
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([1, 2, 14, 13], fill=(30, 70, 140, 255))
+for y in range(4, 13, 3): d.line([(2, y), (13, y)], fill=(60, 105, 180, 255))
+d.rectangle([5, 9, 10, 12], outline=(220, 210, 180, 255))
+d.point((5, 9), (143, 216, 255, 255)); d.point((10, 9), (143, 216, 255, 255))
+d.line([(8, 3), (7, 5), (8, 6), (7, 7)], fill=PURPLE + (255,))
+d.line([(1, 14), (14, 14)], fill=(220, 210, 180, 255)); d.line([(15, 2), (15, 13)], fill=(220, 210, 180, 255))
+save(outline(img), "item/stabilizer_plans")
 # Meridian Mark: a gold coin stamped with a meridian line and a small diamond.
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6, GOLD); ring(d, 8, 8, 6, 1.2, (200, 150, 40))
 d.line([(8, 4), (8, 11)], fill=shade(BRASS, 0.75)); d.polygon([(8, 6), (10, 8), (8, 10), (6, 8)], outline=shade(BRASS, 0.7))

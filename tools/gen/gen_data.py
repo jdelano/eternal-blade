@@ -125,6 +125,27 @@ for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side"
     lang[f"block.{NS}.uplink.lore.{n}"] = line
 lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
+# Ada's workshop on the Moon (breach/AdaWorkshop): her plans on her bench, signs, and the map landing on the Moon gives.
+lang.update({
+    f"item.{NS}.stabilizer_plans": "Ada's Stabilizer Plans",
+    f"item.{NS}.stabilizer_plans.lore.1": "From Ada Vane's workshop on the Moon.",
+    f"item.{NS}.stabilizer_plans.lore.2": "Crafting the Breach Stabilizer gives them back.",
+    f"item.{NS}.workshop_map": "Map to Ada's Workshop",
+    f"item.{NS}.workshop_map.hint": "On the Moon's far side. Her plans are on her bench.",
+    f"message.{NS}.workshop.no_moon": "There's no Moon in this world to find Ada's workshop on.",
+    f"workshop.{NS}.pad.1": "ADA'S PAD",
+    f"workshop.{NS}.pad.2": "Set the",
+    f"workshop.{NS}.pad.3": "Stabilizer in",
+    f"workshop.{NS}.pad.4": "the middle.",
+    f"workshop.{NS}.bench.1": "Ada Vane",
+    f"workshop.{NS}.bench.2": "the Meridian",
+    f"workshop.{NS}.bench.3": "My plans are",
+    f"workshop.{NS}.bench.4": "in the chest.",
+    f"workshop.{NS}.prototype.1": "Stabilizer I",
+    f"workshop.{NS}.prototype.2": "Burnt out.",
+    f"workshop.{NS}.prototype.3": "Mind the",
+    f"workshop.{NS}.prototype.4": "drain. -A",
+})
 # The Breach (breach/): Ada's Stabilizer opens a crack into the Fold on the Moon, and the players hold it off until the
 # reading is done.
 lang[f"block.{NS}.breach_stabilizer"] = "Breach Stabilizer"
@@ -133,7 +154,8 @@ for n, line in enumerate(["Ada's machine: on the Moon, it opens a crack into", "
     lang[f"block.{NS}.breach_stabilizer.lore.{n}"] = line
 lang[f"entity.{NS}.breach_rift"] = "The Breach"
 lang.update({
-    f"message.{NS}.breach.not_moon": "The Fold is too far from here. Ada's notes say the Stabilizer can only reach it from the Moon.",
+    f"message.{NS}.breach.not_moon": "The Fold is too far from here. Ada's notes say the Stabilizer can only reach it from her pad on the Moon.",
+    f"message.{NS}.breach.not_pad": "The Fold is only near enough at Ada's pad, outside her workshop on the Moon's far side. Set the Stabilizer in the middle of it.",
     f"message.{NS}.breach.status.charging": "The Breach Stabilizer holds %1$s of the %2$s it needs to open a crack, %3$s a tick coming in.",
     f"message.{NS}.breach.blocked": "The crack needs room: clear the space over the Stabilizer, three blocks across and six up (something is at %1$s, %2$s, %3$s).",
     f"message.{NS}.breach.confirm": "The Stabilizer is charged. Use it again within five seconds to open the Breach. What comes through can't be destroyed, only held off until the reading is done.",
@@ -599,11 +621,11 @@ shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_con
           ("mekanism",), "building")
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
-# Ada's Breach Stabilizer (chapter 8): desh round a Flux Core, Teleportation Cores, an antimatter pellet and an
-# Ultimate Control Circuit.
-shaped("breach_stabilizer", ["DFD", "TPT", "DCD"], {"D": "#c:ingots/desh", "F": "fluxnetworks:flux_core",
+# Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
+# and an Ultimate Control Circuit.
+shaped("breach_stabilizer", ["DSD", "TPT", "DCD"], {"D": "#c:ingots/desh", "S": f"{NS}:stabilizer_plans",
        "T": "mekanism:teleportation_core", "P": "mekanism:pellet_antimatter", "C": "mekanism:ultimate_control_circuit"},
-       f"{NS}:breach_stabilizer", mods=("mekanism", "fluxnetworks", "stellaris"))
+       f"{NS}:breach_stabilizer", mods=("mekanism", "stellaris"))
 shaped("eternium_frame", ["OEO", "OAO", "OEO"], {"O": "#c:ingots/refined_obsidian", "E": f"{NS}:eternium_ingot",
        "A": "mekanism:alloy_atomic"}, f"{NS}:eternium_frame", category="building", mods=("mekanism",))
 shapeless("fold_gate_controller", [f"{NS}:eternium_frame", "mekanism:teleportation_core", "mekanism:ultimate_control_circuit",
@@ -678,6 +700,11 @@ chest_table("halcyon_house", [{"rolls": {"type": "minecraft:uniform", "min": 2, 
     counted("minecraft:string", 2, 2, 6), counted("minecraft:leather", 2, 1, 4), counted("minecraft:iron_nugget", 2, 3, 9),
     counted("minecraft:paper", 2, 2, 6), counted("minecraft:book", 1, 1, 2), counted("minecraft:emerald", 1, 1, 2),
     counted("minecraft:flint", 1, 1, 4), counted("minecraft:candle", 1, 1, 3)]}])
+# Ada's bench, in her workshop on the Moon: her Stabilizer plans, and what she left of her supplies.
+chest_table("ada_workshop", [one(f"{NS}:stabilizer_plans"), {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 4}, "entries": [
+    counted(f"{NS}:coin", 3, 5, 10), counted("stellaris:desh_ingot", 3, 2, 4), counted("mekanism:teleportation_core", 1, 1, 1),
+    counted("mekanism:ultimate_control_circuit", 1, 1, 1), counted("mekanism:alloy_atomic", 2, 1, 2),
+    counted("minecraft:experience_bottle", 2, 2, 4), counted("minecraft:golden_carrot", 2, 4, 8)]}])
 # Oren Vask's lab holds the Leadheart Filter's Schematic; the bunk room's barrels, a crew's supplies.
 chest_table("bunker_lab", [one(f"{NS}:schematic_leadheart"), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
     counted("mekanism:alloy_infused", 3, 2, 6), counted("mekanism:ingot_lead", 3, 4, 8), counted("mekanism:basic_control_circuit", 2, 1, 3),
@@ -912,7 +939,7 @@ for i in range(1, 10):
 flat_item("final_journal", "journal_ada")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
-for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
+for iid in ["eternium_blend", "eternium_ingot", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
     flat_item(iid, parent="minecraft:item/handheld" if iid == "eternal_blade" else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
 write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],

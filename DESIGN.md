@@ -316,11 +316,21 @@ says so, so no one thinks it's hopeless:
 - The reading's length, the waves, the Stabilizer's strength and the drain are drafts, tuned in play.
 
 *Built* (`breach/`, `entropy/EntropyMonster.java`; every number a draft):
-- **The Stabilizer** (desh round a Flux Core, two Teleportation Cores, an antimatter pellet and an Ultimate Control
-  Circuit) takes FE on every side: **1B FE** to open the crack, plus five seconds of upkeep held on top. It only reaches
-  the Fold **on the Moon** (`stellaris:moon`), and it needs room over it, three blocks across and six up. Using it says
-  how it stands; charged, it warns what's coming, and using it again within five seconds opens the Breach. Ada's
-  workshop isn't built yet, so for now it works anywhere on the Moon.
+- **Ada's workshop** (`breach/AdaWorkshop.java`, `WorkshopBuilder.java`) stands on the Moon's far side. Landing on
+  the Moon (its quest's reward runs `/eternalblade workshop`) picks its place the first time, in land nobody has
+  explored, 1,500 to 2,500 blocks from where that player is, and gives a map to it; it's built once its land loads, on
+  a levelled foundation of moon stone. A plated hall (Stellaris's titanium plating and moon stone, with vanilla blocks
+  if Stellaris is missing) with a skylight, entered through a short passage between two copper doors: Ada's bench
+  along the back wall (crafting, smithing and cartography tables, a lectern, and the chest with her **Stabilizer
+  plans**, a copy for each player, with her note over it), her books, bed and a dead plant, her first Stabilizer burnt
+  out in a cage, solar panels and an antenna on the roof. In front, open to the sky, **her pad**: a disc of polished
+  stone round a chiseled middle, a ring of her blue, a rim of bricks and lights, and a sign: set the Stabilizer in the
+  middle. `/eternalblade workshop here` builds it where a game master stands; `/eternalblade workshop info` says where.
+- **The Stabilizer** (Ada's plans, which come back, with desh, two Teleportation Cores, an antimatter pellet and an
+  Ultimate Control Circuit) takes FE on every side: **1B FE** to open the crack, plus five seconds of upkeep held on
+  top. It only reaches the Fold **at Ada's pad**: within 8 blocks of its middle, on the Moon. It needs room over it,
+  three blocks across and six up. Using it says how it stands; charged, it warns what's coming, and using it again
+  within five seconds opens the Breach.
 - **The crack** (`BreachRift`, drawn by `client/BreachRiftRenderer`) hangs three to seven blocks over the Stabilizer,
   three wide and four tall, always turned to whoever looks at it: a ragged tear of violet light with Ada asleep in her
   cell seen through it (`fold_art.rift`). Blocks put in it are unmade. Everyone within 32 blocks sees **Hold the
@@ -342,7 +352,7 @@ says so, so no one thinks it's hopeless:
 - The constructs need no air on the Moon and take no infection there (Stellaris's tags).
 - **Testing:** `/eternalblade breach charge` fills every Stabilizer within 16 blocks; `/eternalblade breach finish`
   finishes the reading of each that's open.
-- Dov Arkell's journal is still the quest's reward for the card, until Ada's workshop is built.
+- Dov Arkell's journal is the Breach quest's reward for the card.
 
 The reward is the **Fold Coordinates** card the Fold Gate needs and the last journal, Dov Arkell's, which leads to the
 Archive. The Archive's vault holds the plans for the Eternal Forge and the last Codex page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
@@ -1250,7 +1260,7 @@ from the same list of mods.
 the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
 from the vault's chest.
 
-**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon (the Breach itself is built: see
+**Later phases:** the Meridian lander and survey camp (Ada's workshop and the Breach are built: see
 [The Breach](#the-breach)), the
 Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
