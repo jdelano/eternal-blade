@@ -290,8 +290,12 @@ public final class Fold {
             source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, Entropy waits in it again, shielded, "
                     + "and Ada sleeps in her sealed cell. Entropy has never fallen."), true);
         } else {
-            FoldArena.get(fold).reset(fold);
-            source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, and Entropy waits in it again, shielded."), true);
+            FoldArena arena = FoldArena.get(fold);
+            arena.reset(fold);
+            String ada = arena.cell() == FoldArena.SEALED ? ""
+                    : " Ada's story stays where it is (" + (arena.cell() == FoldArena.OPEN ? "her cell is open" : "she's gone")
+                    + "): /eternalblade fold reset story puts her back asleep in her sealed cell.";
+            source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, and Entropy waits in it again, shielded." + ada), true);
         }
         return 1;
     }
