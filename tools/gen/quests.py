@@ -1943,15 +1943,15 @@ c.q("fold", 15, 0, "The Fold", [
     "Go through. The Fold is sealed: nothing but the Gate gets you in or out."],
     [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)])
 c.q("entropy", 17.5, 0, "Entropy", [
-    "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four pylons shield it; destroy them all within the window or they rebuild.",
+    "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more.",
     "",
     "When it falls, each player who hit it with the Blade gets one of its Cores."],
     [item(EB + "entropys_core")], deps=["fold"], rewards=[levels(30)], shape="hexagon", size=3)
 c.q("ada", 20.5, 0, "Ada Vane", [
-    "Her stasis cell opens for one key: a Block of Eternium, offered once Entropy has fallen.",
+    "Her stasis cell opens for one key: a Block of Eternium, offered to its walls once Entropy has fallen.",
     "",
-    "Walk out through the Gate together."],
-    [item(EB + "eternium_block")], deps=["entropy"], rewards=[give(EB + "final_journal"), levels(30)], shape="heart", size=2)
+    "Then follow her out. Her last page is waiting on the other side."],
+    [item(EB + "final_journal")], deps=["entropy"], rewards=[levels(30)], shape="heart", size=2)
 c.q("engine", 17.5, 3, "The Meridian Engine", [
     "Entropy can be broken again whenever you open the Gate. Each Core becomes one creative item; the Meridian Engine gives unlimited power, the machine the Meridian built, finally doing its job."],
     [item(EB + "meridian_engine")], deps=["entropy"], optional=True, rewards=[levels(10)])

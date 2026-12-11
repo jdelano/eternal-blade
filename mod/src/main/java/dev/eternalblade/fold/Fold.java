@@ -22,6 +22,7 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jspecify.annotations.Nullable;
 
@@ -30,7 +31,7 @@ import org.jspecify.annotations.Nullable;
  * {@link FoldBuilder} lays out, built the first time anyone goes in. The fight's rules are in {@link FoldArena}.
  *
  * <p>Until the Fold Gate is built, commands take players in and out ({@code /eternalblade fold enter}, {@code leave},
- * {@code reset} and {@code info}). Going in remembers where a player was; walking back out through Ada's lock, the field
+ * {@code reset [story]} and {@code info}). Going in remembers where a player was; walking back out through Ada's lock, the field
  * on the arena's south side, takes them there.
  */
 public final class Fold {
@@ -46,6 +47,9 @@ public final class Fold {
     public static void register(IEventBus bus) {
         bus.addListener(Fold::onRegisterCommands);
         bus.addListener(Fold::onLevelTick);
+        bus.addListener(Fold::onChangedDimension);
+        bus.addListener(Fold::onRespawn);
+        bus.addListener(Fold::onLoggedIn);
     }
 
     private static @Nullable ServerLevel level(MinecraftServer server) {
@@ -98,6 +102,25 @@ public final class Fold {
         if (event.getLevel() instanceof ServerLevel level && is(level)) FoldArena.get(level).tick(level);
     }
 
+    // --- The ending, for whoever was there when Ada walked out, once they're out too
+
+    private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getFrom().equals(FOLD) && event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+    }
+
+    private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+    }
+
+    private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+    }
+
+    private static void deliverEnding(ServerPlayer player) {
+        ServerLevel fold = level(player.level().getServer());
+        if (fold != null) FoldArena.get(fold).deliverEnding(player);
+    }
+
     // --- Commands, for testing until the Fold Gate exists
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
@@ -112,7 +135,8 @@ public final class Fold {
                                 .executes(context -> leave(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
                                         .executes(context -> leave(EntityArgument.getPlayers(context, "targets")))))
-                        .then(Commands.literal("reset").executes(context -> reset(context.getSource())))
+                        .then(Commands.literal("reset").executes(context -> reset(context.getSource(), false))
+                                .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))));
     }
 
@@ -134,14 +158,21 @@ public final class Fold {
         return count;
     }
 
-    private static int reset(CommandSourceStack source) {
+    /** Starts the fight over; with {@code story}, Ada's story too: she's asleep in her sealed cell again. */
+    private static int reset(CommandSourceStack source, boolean story) {
         ServerLevel fold = level(source.getServer());
         if (fold == null) {
             source.sendFailure(Component.translatable("message.eternalblade.fold.missing"));
             return 0;
         }
-        FoldArena.get(fold).reset(fold);
-        source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, and Entropy waits in it again, shielded."), true);
+        if (story) {
+            FoldArena.get(fold).resetStory(fold);
+            source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, Entropy waits in it again, shielded, "
+                    + "and Ada sleeps in her sealed cell. Entropy has never fallen."), true);
+        } else {
+            FoldArena.get(fold).reset(fold);
+            source.sendSuccess(() -> Component.literal("The Fold's arena is rebuilt, and Entropy waits in it again, shielded."), true);
+        }
         return 1;
     }
 

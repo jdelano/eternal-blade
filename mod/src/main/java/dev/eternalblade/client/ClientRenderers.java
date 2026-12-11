@@ -8,6 +8,7 @@ import dev.eternalblade.client.entropy.EntropySkeletonRenderer;
 import dev.eternalblade.client.entropy.EntropyStoneRenderer;
 import dev.eternalblade.client.entropy.EntropyZombieRenderer;
 import dev.eternalblade.client.entropy.ResonatorRenderer;
+import dev.eternalblade.client.fold.AdaRenderer;
 import dev.eternalblade.client.fold.FoldCrystalRenderer;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModEntities;
@@ -40,6 +41,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.RESONANT_ARC.get(), SpinningGlowRenderer.entropy("resonant_arc", 1.3F, 50.0F));
         event.registerEntityRenderer(ModEntities.ENTROPY_STONE.get(), EntropyStoneRenderer::new);
         event.registerEntityRenderer(ModEntities.FOLD_CRYSTAL.get(), FoldCrystalRenderer::new);
+        event.registerEntityRenderer(ModEntities.ADA.get(), AdaRenderer::new);
     }
 
     @SubscribeEvent

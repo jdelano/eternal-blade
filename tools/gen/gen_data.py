@@ -17,7 +17,7 @@ def write(path, obj):
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
           "assets/eternalblade/equipment",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
-          "data/storms", "data/c", "data/iceandfire"]:
+          "data/storms", "data/c", "data/iceandfire", "data/trophymanager"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
@@ -327,6 +327,37 @@ lang.update({
     f"message.{NS}.fold.recharge": "Entropy draws on the crystals: they light again, and its shield is back!",
     f"hud.{NS}.fold_window": "%1$s of 4 crystals lit: %2$s s",
 })
+# Ada (fold/Ada and FoldArena): her cell, what she says as she wakes and at her lock, and the ending
+# (client/fold/EndingScreen: a paragraph a line; "# " for a heading, "* " for a centered line under it).
+lang.update({
+    f"entity.{NS}.ada": "Ada Vane",
+    f"message.{NS}.ada.cell": "Ada's stasis cell. It opens for one key, a Block of Eternium, and only once Entropy has fallen.",
+    f"message.{NS}.ada.not_yet": "The cell won't open while Entropy stands.",
+    f"message.{NS}.ada.ready": "Entropy has fallen. Ada's cell flickers: it will take its key now.",
+    f"message.{NS}.ada.gone": "Ada stepped through her lock. Follow her home.",
+    f"message.{NS}.ada.1": "The cell opened. So it's fallen. You did it.",
+    f"message.{NS}.ada.2": "For me, no time has passed at all. For you, it was every step from the first journal to here.",
+    f"message.{NS}.ada.3": "Thank you for coming all this way. I'll write it all down for you once we're out.",
+    f"message.{NS}.ada.4": "Now let's go home. I've seen enough of the Fold to last me.",
+    f"message.{NS}.ada.5": "After you. No, wait: after me. I've waited long enough.",
+    f"ending.{NS}.title": "The Eternal Blade",
+})
+ENDING = [
+    "Ada Vane stepped out of the Fold, and you came after her.",
+    "Behind you, Entropy lies in pieces, held by a lock it can never open. Without its Cores it can't unmake "
+    "anything, and the Fold will hold.",
+    "The Meridian built a machine to run their world, and spent the rest of their lives making sure someone could stop "
+    "it: nine journals, nine vaults, nine Relics, one piece of Eternium's recipe at a time. You followed every one.",
+    "Halcyon still storms. Storms that were weapons for so long won't calm in a day, but there's no one left to aim "
+    "them. Ada says they'll clear one day, and when they do, she'd like to show you home.",
+    "# The Meridian",
+] + ["* " + name for name in ENGINEERS] + [
+    "# Thank you for playing",
+    "The Eternal Blade is built on the work of every mod in it, and of the people who made them.",
+    "# The End",
+]
+for i, text in enumerate(ENDING, 1):
+    lang[f"ending.{NS}.{i}"] = text
 # Halcyon's ruined towns (halcyon/Towns and TownBuilder): signposts, the storm cellars' notes, and the map to a town.
 lang.update({
     f"sign.{NS}.town": "A Meridian town",
@@ -598,6 +629,12 @@ block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property",
 write("data/minecraft/tags/entity_type/can_breathe_under_water.json", {"values": [f"{NS}:{e}" for e in ENTROPY_MOBS]})
 write("data/minecraft/tags/entity_type/fall_damage_immune.json", {"values": [f"{NS}:entropy_blaze", f"{NS}:resonator", f"{NS}:entropy"]})
 write("data/c/tags/entity_type/bosses.json", {"values": [f"{NS}:entropy"]})
+# Jonn's Trophies: Entropy's trophy comes once, from the first victory (FoldArena), not by chance at every fall; and
+# drawn eight times smaller than Entropy, like the one the arena gives.
+# (Without Jonn's Trophies its data maps don't exist, and these files are passed over.)
+write("data/trophymanager/data_maps/entity_type/drop_rate_map.json", {"values": {f"{NS}:entropy": {"dropRate": 0.0}}})
+write("data/trophymanager/data_maps/entity_type/properties_map.json",
+      {"values": {f"{NS}:entropy": {"offset": 0.5, "rot": 0.0, "scale": 0.15}}})
 def mob_loot(eid, item, most):
     write(f"data/{NS}/loot_table/entities/{eid}.json", {"type": "minecraft:entity", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
           "entries": [{"type": "minecraft:item", "name": item, "functions": [

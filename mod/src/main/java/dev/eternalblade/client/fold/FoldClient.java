@@ -2,6 +2,7 @@ package dev.eternalblade.client.fold;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.fold.FoldNet;
+import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -10,7 +11,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 
-/** The Fold on players' games: the window's bar and Entropy's weapon clouds, from what the server sends (FoldNet). */
+/** The Fold on players' games: the window's bar, Entropy's weapon clouds and the ending, from what the server sends (FoldNet). */
 @EventBusSubscriber(modid = EternalBlade.MODID, value = Dist.CLIENT)
 public final class FoldClient {
     private FoldClient() {}
@@ -19,6 +20,7 @@ public final class FoldClient {
     public static void onRegisterPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
         event.register(FoldNet.State.TYPE, (state, context) -> FoldHud.update(state));
         event.register(FoldNet.Cloud.TYPE, (cloud, context) -> WeaponClouds.start(cloud));
+        event.register(FoldNet.Ending.TYPE, (ending, context) -> EndingScreen.queue());
     }
 
     /** Drawn after the air bubbles: the last of the rows over the hotbar, so it goes over all of them. */
@@ -31,5 +33,6 @@ public final class FoldClient {
     public static void onClientTick(ClientTickEvent.Post event) {
         FoldHud.tick();
         WeaponClouds.tick();
+        EndingScreen.tick(Minecraft.getInstance());
     }
 }

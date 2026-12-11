@@ -6,13 +6,20 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.entropy.Entropy;
 import dev.eternalblade.entropy.EntropyMonster;
 import dev.eternalblade.registry.ModEntities;
+import dev.eternalblade.registry.ModItems;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -21,6 +28,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.Vec3;
@@ -38,6 +49,11 @@ import org.jspecify.annotations.Nullable;
  * back, once. Its body stops at half until then, so no hit carries it past that point.
  *
  * <p>Every player in the Fold gets the state for the window's bar (see {@link FoldNet.State}).
+ *
+ * <p>The arena also keeps Ada ({@link Ada}) in her cell. The first time Entropy falls, every player in the Fold gets a
+ * trophy of it (if Jonn's Trophies is in the game). While Entropy is down, a Block of Eternium opens her cell; she wakes
+ * and walks out through her lock. Everyone who was in the Fold for that is owed the ending: it plays, and her last
+ * page comes with it, once they're out of the Fold after her. All that happens once; the cell stays open and empty.
  */
 public final class FoldArena extends SavedData {
     public static final int CRYSTALS = 4, ALL_LIT = (1 << CRYSTALS) - 1;
@@ -56,6 +72,16 @@ public final class FoldArena extends SavedData {
     private boolean recharged;
     /** Whether this arena's Entropy has fallen. */
     private boolean defeated;
+    /** Whether Entropy has ever fallen here: the trophy is given the first time. */
+    private boolean won;
+    /** Ada's cell: {@link #SEALED}, {@link #OPEN} (she's awake and on her way out) or {@link #EMPTY}. */
+    private int cell;
+    public static final int SEALED = 0, OPEN = 1, EMPTY = 2;
+    private @Nullable UUID ada;
+    /** Counts the times Ada was put in her cell: an Ada from an earlier one takes herself away. */
+    private int adaGeneration;
+    /** The players owed the ending and Ada's last page, for when they're out of the Fold after her. */
+    private final Set<UUID> owed = new LinkedHashSet<>();
 
     private static final Codec<FoldArena> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("built", 0).forGetter(a -> a.built),
@@ -65,7 +91,12 @@ public final class FoldArena extends SavedData {
             Codec.LONG.optionalFieldOf("window_end", 0L).forGetter(a -> a.windowEnd),
             Codec.INT.optionalFieldOf("window_length", 0).forGetter(a -> a.windowLength),
             Codec.BOOL.optionalFieldOf("recharged", false).forGetter(a -> a.recharged),
-            Codec.BOOL.optionalFieldOf("defeated", false).forGetter(a -> a.defeated)
+            Codec.BOOL.optionalFieldOf("defeated", false).forGetter(a -> a.defeated),
+            Codec.BOOL.optionalFieldOf("won", false).forGetter(a -> a.won),
+            Codec.INT.optionalFieldOf("cell", SEALED).forGetter(a -> a.cell),
+            UUIDUtil.CODEC.optionalFieldOf("ada").forGetter(a -> Optional.ofNullable(a.ada)),
+            Codec.INT.optionalFieldOf("ada_generation", 0).forGetter(a -> a.adaGeneration),
+            UUIDUtil.CODEC.listOf().optionalFieldOf("owed", List.of()).forGetter(a -> List.copyOf(a.owed))
     ).apply(instance, FoldArena::new));
     private static final SavedDataType<FoldArena> TYPE = new SavedDataType<>(EternalBlade.id("fold_arena"), FoldArena::new, CODEC);
 
@@ -73,7 +104,7 @@ public final class FoldArena extends SavedData {
     }
 
     private FoldArena(int built, int generation, Optional<UUID> entropy, int lit, long windowEnd, int windowLength, boolean recharged,
-                      boolean defeated) {
+                      boolean defeated, boolean won, int cell, Optional<UUID> ada, int adaGeneration, List<UUID> owed) {
         this.built = built;
         this.generation = generation;
         this.entropy = entropy.orElse(null);
@@ -82,6 +113,11 @@ public final class FoldArena extends SavedData {
         this.windowLength = windowLength;
         this.recharged = recharged;
         this.defeated = defeated;
+        this.won = won;
+        this.cell = cell;
+        this.ada = ada.orElse(null);
+        this.adaGeneration = adaGeneration;
+        this.owed.addAll(owed);
     }
 
     /** The Fold's arena; {@code level} must be the Fold. */
@@ -129,19 +165,25 @@ public final class FoldArena extends SavedData {
 
     // --- Building and resetting
 
-    /** Builds the arena if it isn't built in the current layout, with its Entropy and crystals the first time. */
+    /** Builds the arena if it isn't built in the current layout, with its Entropy, crystals and Ada the first time. */
     void ensureBuilt(ServerLevel level) {
         if (built >= FoldBuilder.LAYOUT) return;
         boolean first = built == 0;
-        FoldBuilder.build(level);
+        FoldBuilder.build(level, cell != SEALED);
         built = FoldBuilder.LAYOUT;
         setDirty();
-        if (first) populate(level);
+        if (first) {
+            populate(level);
+            putAdaInHerCell(level);
+        }
     }
 
-    /** Builds the arena afresh and starts the fight over: a new Entropy, the crystals lit, no window. */
+    /**
+     * Builds the arena afresh and starts the fight over: a new Entropy, the crystals lit, no window. Ada's story stays
+     * where it is, as it will for a rematch.
+     */
     void reset(ServerLevel level) {
-        FoldBuilder.build(level);
+        FoldBuilder.build(level, cell != SEALED);
         built = FoldBuilder.LAYOUT;
         List<Entity> old = new ArrayList<>();
         for (Entity e : level.getAllEntities()) {
@@ -149,6 +191,15 @@ public final class FoldArena extends SavedData {
         }
         old.forEach(Entity::discard);
         populate(level);
+    }
+
+    /** {@link #reset}, and Ada's story too: she's asleep in her sealed cell again, and Entropy has never fallen. */
+    void resetStory(ServerLevel level) {
+        cell = SEALED;
+        won = false;
+        owed.clear();
+        reset(level);
+        putAdaInHerCell(level);
     }
 
     private void populate(ServerLevel level) {
@@ -218,6 +269,7 @@ public final class FoldArena extends SavedData {
             relight(level, Component.translatable("message.eternalblade.fold.relit"));
         }
         if (now % 10 == 0) sendState(level);
+        if (now % 40 == 0) keepAda(level);
     }
 
     /** All four crystals light again, and the shield is whole. */
@@ -237,13 +289,132 @@ public final class FoldArena extends SavedData {
         sendState(level);
     }
 
-    /** The arena's Entropy fell: its crystals go dark for good. */
+    /**
+     * The arena's Entropy fell: its crystals go dark for good. The first time, everyone here gets its trophy; and while
+     * Ada's cell is sealed, it will take its key now.
+     */
     public void defeat(ServerLevel level) {
         defeated = true;
         lit = 0;
         windowEnd = 0;
+        if (!won) {
+            won = true;
+            ItemStack trophy = entropyTrophy();
+            if (!trophy.isEmpty()) {
+                for (ServerPlayer player : level.getPlayers(p -> !p.isSpectator())) give(player, trophy.copy());
+            }
+        }
         setDirty();
         sendState(level);
+        if (cell == SEALED) {
+            Vec3 at = FoldBuilder.ADA_AT.add(0.0, 1.0, 0.0);
+            level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 60, 1.5, 1.5, 1.5, 0.05);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 3.0F, 1.4F);
+            tell(level, Component.translatable("message.eternalblade.ada.ready"));
+        }
+    }
+
+    // --- Ada
+
+    /** Ada, if she's here and loaded. */
+    public @Nullable Ada ada(ServerLevel level) {
+        return ada != null && level.getEntity(ada) instanceof Ada a ? a : null;
+    }
+
+    /** Whether {@code a} is left over: from before a story reset, or after she's gone. */
+    boolean isStray(Ada a) {
+        return cell == EMPTY || a.generation() != adaGeneration || ada != null && !a.getUUID().equals(ada);
+    }
+
+    public int cell() {
+        return cell;
+    }
+
+    /** Puts a new Ada asleep in her cell, in place of any other. */
+    private Ada putAdaInHerCell(ServerLevel level) {
+        adaGeneration++;
+        Ada a = new Ada(level, adaGeneration);
+        Vec3 at = FoldBuilder.ADA_AT;
+        a.snapTo(at.x, at.y, at.z, 0.0F, 0.0F);
+        level.addFreshEntity(a);
+        ada = a.getUUID();
+        setDirty();
+        return a;
+    }
+
+    /**
+     * A player offers Ada's cell a Block of Eternium. Returns whether it took it: only once Entropy is down, and only
+     * while the cell is sealed.
+     */
+    public boolean offerKey(ServerLevel level, ServerPlayer player) {
+        if (cell != SEALED) return false;
+        if (!defeated) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.ada.not_yet"));
+            level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1.0F, 0.5F);
+            return false;
+        }
+        FoldBuilder.openCell(level);
+        cell = OPEN;
+        for (ServerPlayer p : level.players()) owed.add(p.getUUID());
+        Ada a = ada(level);
+        if (a == null) a = putAdaInHerCell(level);
+        a.wake();
+        setDirty();
+        return true;
+    }
+
+    /** Ada stepped through her lock: the cell is empty for good, and the ending waits for everyone here. */
+    void adaLeft(ServerLevel level) {
+        cell = EMPTY;
+        ada = null;
+        for (ServerPlayer p : level.players()) owed.add(p.getUUID());
+        setDirty();
+        tell(level, Component.translatable("message.eternalblade.ada.gone"));
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) deliverEnding(player);
+    }
+
+    /** If {@code player} is owed the ending and out of the Fold after Ada: it plays, and her last page is theirs. */
+    void deliverEnding(ServerPlayer player) {
+        if (cell != EMPTY || Fold.is(player.level()) || !owed.remove(player.getUUID())) return;
+        setDirty();
+        give(player, new ItemStack(ModItems.FINAL_JOURNAL.get()));
+        PacketDistributor.sendToPlayer(player, FoldNet.Ending.INSTANCE);
+    }
+
+    /** Puts Ada back if she's gone missing while the cell is sealed; and if she has while she's out, she's gone. */
+    private void keepAda(ServerLevel level) {
+        if (cell == EMPTY || ada(level) != null) return;
+        for (int cx = 0; cx * 16 < FoldBuilder.SIZE; cx++) {
+            for (int cz = 0; cz * 16 < FoldBuilder.SIZE; cz++) {
+                if (!level.areEntitiesLoaded(ChunkPos.pack(cx, cz))) return;
+            }
+        }
+        if (cell == SEALED) putAdaInHerCell(level);
+        else adaLeft(level);
+    }
+
+    /** A trophy of Entropy, from Jonn's Trophies; empty without it. */
+    private static ItemStack entropyTrophy() {
+        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(Identifier.fromNamespaceAndPath("trophymanager", "trophy"));
+        if (item.isEmpty()) return ItemStack.EMPTY;
+        CompoundTag entity = new CompoundTag();
+        entity.putString("entityType", BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.ENTROPY.get()).toString());
+        CompoundTag data = new CompoundTag();
+        data.putString("TrophyType", "entity");
+        data.put("TrophyEntity", entity);
+        data.putFloat("Scale", TROPHY_SCALE);
+        data.putDouble("OffsetY", 0.5);
+        data.putString("Subject", ModEntities.ENTROPY.get().getDescriptionId());
+        ItemStack stack = new ItemStack(item.get());
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+        return stack;
+    }
+
+    /** Entropy, eight blocks tall, as a trophy a block and a bit tall. */
+    private static final float TROPHY_SCALE = 0.15F;
+
+    private static void give(ServerPlayer player, ItemStack stack) {
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
     }
 
     /** The players in the Fold who count for the window: everyone but spectators. */
@@ -267,7 +438,9 @@ public final class FoldArena extends SavedData {
         Entropy e = entropy(level);
         return "layout " + built + ", crystals lit " + Integer.bitCount(lit) + "/4, window "
                 + (windowEnd == 0 ? "none" : (windowEnd - level.getGameTime()) / 20 + "s left of " + windowLength / 20 + "s")
-                + ", recharged " + recharged + ", defeated " + defeated
+                + ", recharged " + recharged + ", defeated " + defeated + ", ever won " + won
+                + ", Ada's cell " + (cell == SEALED ? "sealed" : cell == OPEN ? "open, Ada on her way out" : "empty")
+                + ", owed the ending " + owed.size()
                 + ", Entropy " + (e == null ? (entropy == null ? "none" : "not loaded") : (int) e.getBody() + "/" + (int) e.getMaxBody());
     }
 }

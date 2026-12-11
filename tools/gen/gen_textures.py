@@ -332,4 +332,7 @@ entropy_art.draw(ROOT)
 # The Fold's blocks, its crystals and Entropy's shield: drawn in fold_art.py.
 import fold_art
 fold_art.draw(ROOT)
+# Ada Vane's skin, awake and asleep: drawn in ada_art.py.
+import ada_art
+ada_art.draw(ROOT)
 print("textures written")

@@ -697,7 +697,7 @@
 					id: "4854E635E8844F4D",
 					type: "item",
 					item: {
-						id: "eternalblade:eternium_block",
+						id: "eternalblade:final_journal",
 						count: 1
 					},
 					consume_items: false
@@ -708,20 +708,12 @@
 					id: "571E58DDEC7D881D",
 					type: "item",
 					item: {
-						id: "eternalblade:final_journal",
-						count: 1
-					}
-				},
-				{
-					id: "524690A8EFC5BA70",
-					type: "item",
-					item: {
 						id: "minecraft:cake",
 						count: 1
 					}
 				},
 				{
-					id: "2DF465A25AF936DB",
+					id: "524690A8EFC5BA70",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -730,7 +722,7 @@
 					count: 100
 				},
 				{
-					id: "46120AD69956063C",
+					id: "2DF465A25AF936DB",
 					type: "xp_levels",
 					xp_levels: 30
 				}

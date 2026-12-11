@@ -10,6 +10,7 @@ import dev.eternalblade.entropy.EntropyStone;
 import dev.eternalblade.entropy.EntropyZombie;
 import dev.eternalblade.entropy.ResonantArc;
 import dev.eternalblade.entropy.Resonator;
+import dev.eternalblade.fold.Ada;
 import dev.eternalblade.fold.FoldCrystal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -58,6 +59,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<FoldCrystal>> FOLD_CRYSTAL = ENTITIES.registerEntityType(
             "fold_crystal", FoldCrystal::new, MobCategory.MISC, builder -> builder.sized(2.0F, 2.0F).noLootTable().fireImmune()
                     .clientTrackingRange(16).updateInterval(Integer.MAX_VALUE));
+    /** Ada Vane, asleep in her stasis cell in the Fold until it opens (see dev.eternalblade.fold.Ada). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Ada>> ADA = ENTITIES.registerEntityType(
+            "ada", Ada::new, MobCategory.MISC, builder -> builder.sized(0.6F, 1.8F).eyeHeight(1.62F).noLootTable().fireImmune()
+                    .noSummon().clientTrackingRange(10));
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {
@@ -66,6 +71,7 @@ public final class ModEntities {
         event.put(ENTROPY_BLAZE.get(), EntropyBlaze.createAttributes().build());
         event.put(RESONATOR.get(), Resonator.createAttributes().build());
         event.put(ENTROPY.get(), Entropy.createAttributes().build());
+        event.put(ADA.get(), Ada.createAttributes().build());
     }
 
     private ModEntities() {}

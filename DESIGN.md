@@ -784,9 +784,10 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   about 10 to 15 minutes,
   in two halves, the crystals lighting again between them. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
-- **Victory:** the first time Entropy falls, Ada's cell can open at last. A player offers it a **Block of
-  Eternium**, the cell opens, and Ada walks out through the Gate with the players: the final journal, a trophy
-  (Jonn's Trophies) and the ending. Every time it falls: one **Entropy's Core** for each player in the Fold who hit
+- **Victory:** the first time Entropy falls, every player in the Fold gets its trophy (Jonn's Trophies), and Ada's
+  cell can open at last. A player offers it a **Block of Eternium**, the cell opens, and Ada wakes, speaks to them,
+  and walks out through the Gate. When the players follow her out, the ending plays, and her last page, the final
+  journal, is in their packs. Every time it falls: one **Entropy's Core** for each player in the Fold who hit
   it with the Blade during that fight, put straight into their inventory so no one can pick up someone else's (see [What the Cores
   make](#what-the-cores-make)).
 
@@ -800,12 +801,33 @@ and its return at half all work as described. Until the Gate is built, commands 
 - `/eternalblade fold enter [players]`: into the Fold, arriving in front of Ada's lock. Walking into the lock's field,
   or `/eternalblade fold leave [players]`, takes a player back to where they went in from.
 - `/eternalblade fold reset`: puts back every block of the arena, and starts the fight over with a new Entropy and
-  all four crystals lit.
-- `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, and Entropy's
-  body.
+  all four crystals lit. Ada's story stays where it is, as it will for a rematch.
+- `/eternalblade fold reset story`: the same, and Ada is asleep in her sealed cell again, as if Entropy had never
+  fallen.
+- `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
+  whether it has ever fallen, and Ada's cell.
 
-Not yet: the Gate and its power, the seal against other teleports, the scaling with the team, Ada herself in her
-cell, the Cores and the rematch.
+To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it.
+
+Not yet: the Gate and its power, the seal against other teleports, the scaling with the team, the Cores and the
+rematch.
+
+*Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her skin in
+`tools/gen/ada_art.py`). She's on the slim player model in her own skin: a Meridian engineer in a long navy coat, auburn
+hair in a low bun, flying goggles pushed up on her head, the Meridian's violet badge over her heart. In her cell she
+stands asleep a little above the floor, eyes closed, head bowed, perfectly still; nothing moves her or hurts her. Using
+the cell's field shows what it waits for, and a Block of Eternium offered before Entropy falls is refused. The first
+time Entropy falls, every player in the Fold (not spectators) gets its trophy, a figure of it a block and a bit tall on
+the trophy's stand (only if Jonn's Trophies is in the game); the trophy never drops by chance, so that's the only one.
+Once Entropy is down, a Block of Eternium on any wall of the cell is used up, the walls of light go out, and Ada wakes:
+she drops to the floor, opens her eyes, turns to the nearest player and says four lines in chat, then walks down the
+middle of the arena to her lock, waits there a moment for whoever is following, says one last line and steps through.
+Until the Gate exists, her lock is the way out, and she leaves through it. Everyone who was in the Fold when the cell
+opened, or when she stepped out, is owed the ending: the moment they're out of the Fold after her (walking through the
+lock, the command, dying, or logging back in outside it), it rolls up the screen like the credits (the Meridian's
+names, a thank-you), and the final journal goes into their inventory. Her lines and the ending are lang entries
+(`message.eternalblade.ada.*`, `ending.eternalblade.*`). Rebuilding the arena leaves her cell open and empty once she's
+gone. If she's ever missing while the cell is sealed, the arena puts her back.
 
 *Built so far: its body and its own attacks* (`entropy/Entropy.java`, drawn from John's concept art), about eight
 blocks tall: hunched, one arm massive and hanging to the ground, the other broken into pieces held together by violet

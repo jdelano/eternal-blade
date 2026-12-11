@@ -4,7 +4,11 @@ import dev.eternalblade.block.WaygatePortalBlock;
 import dev.eternalblade.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ColorParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +29,8 @@ import net.minecraft.world.phys.Vec3;
  * <li>Four towers of different heights, a crystal floating over each one (see {@link FoldArena}).</li>
  * <li>Ada's lock, the way home, in the middle of the south side: a frame of sealed Eternium, four wide and five tall,
  *     the field across it. Players arrive just in front of it, facing the arena.</li>
- * <li>Ada's stasis cell across the arena on the north side: walls of solid light in an Eternium frame.</li>
+ * <li>Ada's stasis cell across the arena on the north side: walls of solid light in an Eternium frame, Ada asleep in
+ *     it (see {@link Ada}). Once it's opened, building again leaves it open.</li>
  * <li>A few islands of the same stone floating in the void outside the border.</li>
  * </ul>
  * Building again puts back every block, so it repairs whatever the fight did.
@@ -47,6 +52,8 @@ final class FoldBuilder {
     private static final int LOCK_Z = 77, LOCK_X = 38;
     /** Ada's cell: its frame from (CELL_X, CELL_Z), five by five. */
     private static final int CELL_X = 38, CELL_Z = 2;
+    /** Where Ada stands asleep, in the air over the middle of her cell, facing the arena. */
+    static final Vec3 ADA_AT = new Vec3(CELL_X + 2.5, GROUND + 0.25, CELL_Z + 2.5);
     /** Islands outside the border: x, top, z, radius. */
     private static final int[][] ISLANDS = {{-22, 14, 10, 5}, {-15, 32, 58, 4}, {100, 22, 24, 6}, {104, 10, 66, 4},
             {58, 40, -22, 5}, {22, 26, 103, 5}, {-28, 46, -24, 3}, {108, 52, 104, 4}};
@@ -59,7 +66,8 @@ final class FoldBuilder {
         return new Vec3(TOWERS[i][0] + 0.5, GROUND + TOWER_HEIGHT[i] + 0.5, TOWERS[i][1] + 0.5);
     }
 
-    static void build(ServerLevel level) {
+    /** Builds the arena; Ada's cell open if {@code cellOpen}, its walls of light gone. */
+    static void build(ServerLevel level, boolean cellOpen) {
         RandomSource random = RandomSource.create(0xF01DL);
         BlockState stone = ModBlocks.FOLD_STONE.get().defaultBlockState();
         BlockState bricks = ModBlocks.FOLD_BRICKS.get().defaultBlockState();
@@ -93,7 +101,7 @@ final class FoldBuilder {
         rim(level, random, stone, bricks, rift);
         for (int i = 0; i < TOWERS.length; i++) tower(level, TOWERS[i][0], TOWERS[i][1], TOWER_HEIGHT[i], bricks, rift);
         lock(level, bricks, rift);
-        cell(level, rift);
+        cell(level, rift, cellOpen);
         for (int[] island : ISLANDS) island(level, random, island[0], island[1], island[2], island[3], stone, bricks, rift);
 
         WorldBorder border = level.getWorldBorder();
@@ -206,10 +214,10 @@ final class FoldBuilder {
     }
 
     /** Ada's stasis cell on the north side: an Eternium frame round walls of solid light, a rift glowing in its floor. */
-    private static void cell(ServerLevel level, BlockState rift) {
+    private static void cell(ServerLevel level, BlockState rift, boolean open) {
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         BlockState frame = ModBlocks.SEALED_ETERNIUM_FRAME.get().defaultBlockState();
-        BlockState field = ModBlocks.STASIS_FIELD.get().defaultBlockState();
+        BlockState field = open ? Blocks.AIR.defaultBlockState() : ModBlocks.STASIS_FIELD.get().defaultBlockState();
         for (int dx = -1; dx <= 5; dx++) {
             for (int dz = -1; dz <= 5; dz++) set(level, at.set(CELL_X + dx, FLOOR, CELL_Z + dz), frame);
         }
@@ -224,6 +232,25 @@ final class FoldBuilder {
                 set(level, at.set(CELL_X + dx, GROUND + 4, CELL_Z + dz), frame);
             }
         }
+    }
+
+    /** Ada's cell opens: its walls of light go out, each with a flash. */
+    static void openCell(ServerLevel level) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < 5; dx++) {
+            for (int dz = 0; dz < 5; dz++) {
+                for (int y = GROUND; y < GROUND + 4; y++) {
+                    if (!level.getBlockState(at.set(CELL_X + dx, y, CELL_Z + dz)).is(ModBlocks.STASIS_FIELD.get())) continue;
+                    level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    level.sendParticles(ParticleTypes.END_ROD, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.05);
+                }
+            }
+        }
+        Vec3 middle = ADA_AT.add(0.0, 1.0, 0.0);
+        level.sendParticles(ColorParticleOption.create(ParticleTypes.FLASH, 0xFFC9A6FF), middle.x, middle.y, middle.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+        level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 2.0F, 0.7F);
+        level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 2.0F, 0.8F);
     }
 
     /** An island hanging in the void: a rough cone of stone, rifts on its top, sometimes the stump of a pillar. */
