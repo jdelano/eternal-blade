@@ -275,7 +275,7 @@
 			id: "1721C98319BE1A41",
 			x: 5.25,
 			y: -10.25,
-			dependencies: ["6C9D2A5C21B4BF6A", "23CEEFC310C47165"],
+			dependencies: ["6C9D2A5C21B4BF6A", "5620BA7B2801AFD6"],
 			tasks: [
 				{
 					id: "262F952FE19FB8A8",
@@ -316,7 +316,7 @@
 			id: "64E1A8148B8B36B3",
 			x: 7,
 			y: -10.25,
-			dependencies: ["1721C98319BE1A41", "4F652E1D019935B9"],
+			dependencies: ["1721C98319BE1A41", "1BBFA32A66E7419E"],
 			tasks: [
 				{
 					id: "7BB37FF47B1D4DCC",
@@ -540,7 +540,7 @@
 			id: "697A809179DEE1A0",
 			x: 3.5,
 			y: -7.25,
-			dependencies: ["4863FF8CD4738974", "64803CA024A25F82"],
+			dependencies: ["4863FF8CD4738974", "46C8B9BB8B03C98B"],
 			icon: {
 				id: "minecraft:ancient_debris",
 				count: 1

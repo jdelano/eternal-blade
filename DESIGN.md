@@ -71,8 +71,8 @@ come back later to see what the Eternal Armor makes of it.
 
 | # | Chapter | The approach, and where the Schematic is | The core, and the danger its Relic handles | Build (mods) | Relic |
 |---|---|---|---|---|---|
-| | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), Iron Furnaces, a first Iron Vault network (Vault Chest, Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery) | |
-| 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | First Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
+| | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), copper (a Copper Furnace, copper armor), and Iron Vault's first storage, a Vault Chest | |
+| 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (copper, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
 | 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
@@ -104,7 +104,7 @@ Relics end up fused into the Eternal Crown.
 Creative flight arrives in the middle of chapter 5, for the dragon fight, and stays for the rest of the story. A fully
 upgraded MekaSuit is a second way to get it.
 
-Iron Vault grows with the story: a Vault Chest and a first powered network in the prologue, Pattern Providers and
+Iron Vault grows with the story: a Vault Chest in the prologue, a first powered network, Pattern Providers and
 autocrafting driving Mekanism in chapter 1, a Wireless Terminal in chapter 4, a cross-dimension Advanced Wireless link
 in chapter 8, the Advanced Autocrafter in chapter 9, and the Eternium Blend job in the finale.
 
@@ -299,7 +299,7 @@ needed once.
 
 | # | Relic | Recipe (9 slots) | Where the parts come from |
 |---|---|---|---|
-| 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, 2 Ferrite Ingots, Vault Circuit | Buried treasure, the prologue's Iron Vault, Mekanism steel |
+| 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, 2 Ferrite Ingots, Vault Circuit | Buried treasure, chapter 1's Iron Vault network, Mekanism steel |
 | 2 | Purity Censer | Schematic, Regalium Crystal, 2 Utherium Crystals, 2 Cloggrum Ingots, 2 Ditchbulb Paste, Energy Tablet | The Undergarden's ores and plants, Mekanism |
 | 3 | Last Breath Locket | Schematic, Golden Apple, Glistering Melon Slice, 2 Emeralds, Gold Ingot, 2 Steel Ingots, Basic Control Circuit | Village trading, farming, Mekanism |
 | 4 | Ember Core | Schematic, 2 Magma Cream, 2 Nether Quartz, 2 Steel Ingots, Lava Bucket, Advanced Control Circuit | The Nether's wastes and basalt deltas, Mekanism |
@@ -980,6 +980,8 @@ recipes for the other armor pieces, the Blade and the Gate's frames, which take 
    recipe's other ingredients.
 7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
+8. **The Eternium Furnace:** to be built. What it does (how fast it smelts, what powers it, anything only it can
+   make) and its recipe are still open.
 
 ## Remind John later
 
