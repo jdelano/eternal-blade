@@ -94,6 +94,7 @@ public class Resonator extends EntropyMonster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new HuntGoal());
+        this.goalSelector.addGoal(2, new StabilizerGoal());
         this.goalSelector.addGoal(8, new DriftGoal());
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
@@ -110,7 +111,7 @@ public class Resonator extends EntropyMonster {
         return false;
     }
 
-    /** It hunts players at a Breach too, as everywhere. */
+    /** It hunts players at a Breach too, as everywhere; with no one to hunt there, it goes for the Stabilizer instead. */
     @Override
     protected boolean huntsAtBreach() {
         return true;
@@ -280,6 +281,37 @@ public class Resonator extends EntropyMonster {
             Vec3 at = target.getBoundingBox().getCenter().add(target.getDeltaMovement().scale(distance / (ResonantArc.SPEED)));
             level().addFreshEntity(new ResonantArc(level(), Resonator.this, from, at.subtract(from)));
             playSound(SoundEvents.TRIDENT_RIPTIDE_1.value(), 1.5F, 1.4F);
+        }
+    }
+
+    /**
+     * At a Breach, with no player to hunt (none in reach and sight, or only players in creative mode), it circles low
+     * over the Stabilizer, close enough to wear it down, as the others do on foot (see BreachStabilizerBlockEntity).
+     */
+    private class StabilizerGoal extends Goal {
+        StabilizerGoal() {
+            setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            return breach() != null && getTarget() == null;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void tick() {
+            BlockPos at = breach();
+            if (at == null) return;
+            // Round and round it, two and a half blocks out, its feet a block over the Stabilizer's top: in reach.
+            double angle = (tickCount + getId() * 37) * 0.03;
+            double x = at.getX() + 0.5 + Math.cos(angle) * 2.5, z = at.getZ() + 0.5 + Math.sin(angle) * 2.5;
+            getMoveControl().setWantedPosition(x, at.getY() + 1.5, z, 0.6);
+            getLookControl().setLookAt(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5);
         }
     }
 
