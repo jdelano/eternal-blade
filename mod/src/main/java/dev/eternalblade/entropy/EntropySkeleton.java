@@ -24,6 +24,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public class EntropySkeleton extends EntropyMonster {
     /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
     public static final float BODY = 25_000.0F;
+    /** Its body when it comes through a Breach: four hits at the most any weapon but the Blade does (see EntropyMonster). */
+    public static final float BREACH_BODY = 75.0F;
     public EntropySkeleton(EntityType<? extends EntropySkeleton> type, Level level) {
         super(type, level, BODY);
         this.xpReward = 10;
@@ -36,6 +38,11 @@ public class EntropySkeleton extends EntropyMonster {
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MOVEMENT_SPEED, 0.27)
             .add(Attributes.FOLLOW_RANGE, 35.0);
+    }
+
+    @Override
+    protected float breachBody() {
+        return BREACH_BODY;
     }
 
     @Override

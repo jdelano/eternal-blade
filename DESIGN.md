@@ -287,28 +287,35 @@ powered and defend it until the reading completes (draft: 5 minutes). Their gear
 Dynamo Heart refills it from the Uplink; a MekaSuit breathing on Advanced Space Modules also stops
 [breathing](#breathing-on-the-moon) when it runs dry.
 
-**A siege to survive, not a fight to win.** Players reach the Breach before they have the Blade, and nothing else can
-break Entropy's constructs (see [Entropy's creatures](#entropys-creatures)). So the goal is to hold out, and the game
-says so, so no one thinks it's hopeless:
+**Only a sliver gets through.** Players reach the Breach before they have the Blade, and nothing else can break a
+whole construct (see [Entropy's creatures](#entropys-creatures)). But the crack is narrow, and only a sliver of each
+squeezes through: a body of 50 to 140 instead of tens of thousands, three to eight hits at the 20 a hit that's the
+most any weapon but the Blade does. So the Breach is a fight players can win with chapter 8's weapons (a dragonsteel
+sword hits for 25, cut to 20), and a first look at the constructs before they meet them whole in the Fold. It was
+first a siege to survive, with nothing that could be broken, but with no way to thin the waves, players couldn't keep
+them off the Stabilizer for five minutes. The game says so up front:
 
-- **Told up front:** the Breach quest says it before they start (built: "You can't destroy what comes through...
-  this is a siege to survive, not a fight to win"). When the crack opens, everyone nearby sees a title, **Hold the
-  Breach**, under it *Nothing you carry can destroy them. Keep them off the Stabilizer until the reading is done.*
-  One boss bar shows the reading's progress, and a second the Stabilizer's strength.
+- **Told up front:** the Breach quest says it before they start (built: "The crack is narrow, and only a sliver of
+  each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and
+  nothing you carry now will break that"). When the crack opens, everyone nearby sees a title, **Hold the Breach**,
+  under it *Only a sliver of each gets through. Break them before they wear the Stabilizer down.* One boss bar shows
+  the reading's progress, and a second the Stabilizer's strength.
 - **Where they come from:** the crack opens right above the Stabilizer, and the constructs climb out of it, in waves
   that grow as the reading goes on: zombies, skeletons and blazes first, Resonators later. So no wall or force field
   can stand between them and the Stabilizer. Blocks put in the crack itself are unmade.
 - **What they want:** zombies, skeletons and blazes go for the Stabilizer, and every construct within four blocks of
   it wears it down, whether or not it can reach it. A construct a player hits turns on that player for ten seconds,
-  so players draw them off and lead them away: knockback, pits, water currents, cobwebs and Slowness all buy time.
-  Resonators hunt players, as they always do.
+  so players can also draw them off while they break the rest: knockback, pits, water currents, cobwebs and Slowness
+  all buy time. Resonators hunt players, as they always do.
 - **If the Stabilizer breaks,** the crack snaps shut, the constructs crumble and the reading starts over. When the
   reading completes, the crack closes, every construct crumbles to dust and the Stabilizer prints the card.
-- **No shortcuts:** only the Blade does real harm to a construct. Any other hit lands, so it knocks the construct back
-  and draws it, but does at most 20 (built: `EntropyMonster.OTHER_HIT`). Without that cap, MFFS's Interdiction Matrix
+- **No shortcuts:** only the Blade does real harm to a whole construct. Any other hit lands, so it knocks the
+  construct back and draws it, but does at most 20 (built: `EntropyMonster.OTHER_HIT`), at the Breach too, so a
+  sliver takes a few hits whatever hits it. Without that cap, MFFS's Interdiction Matrix
   with an Exterminating Module (2,147,483,647 damage a shock) would kill them outright, here and in the Fold. And
   constructs walk through force fields, because Entropy unmakes them: MFFS can't dome the Stabilizer or cage them.
-- **Staying alive:** construct hits are made for the Fold (100 to 150 damage). A full, powered MekaSuit takes all of
+- **Staying alive:** construct hits are made for the Fold (100 to 150 damage), and a sliver hits as hard as the
+  whole. A full, powered MekaSuit takes all of
   it as power instead, 100,000 J a point of damage (12 MJ for a zombie's hit, three-quarters of what a piece with no
   Energy Units holds), on top of what the Breach drains; with the Dynamo Heart refilling it from a well-fed Uplink, it
   holds. Dragonsteel alone, even with Protection IV, takes 7 to 23 a hit (a Resonator's punch is the 23) and won't last
@@ -329,10 +336,13 @@ says so, so no one thinks it's hopeless:
 - **The waves** climb out of the crack every 30 seconds (the first at once), each bigger than the last (3, 4, 5... up
   to 8) and drawn from zombies, skeletons and blazes, with one Resonator a wave from a third of the reading on and two
   from two thirds; at most 14 at a time.
+- **The slivers:** what comes through has its Breach body (`BREACH_BODY` in each), not its whole one: a zombie 50, a
+  skeleton 75, a blaze 75 and a Resonator 140, which is three, four, four and eight hits at 20, after their armor. It
+  shows as their health. Their hits, armor and speed are as in the Fold.
 - **The walkers** (zombies, skeletons, blazes) make for the Stabilizer and won't take a player as a target unless that
   player hits them, and then for **10 seconds**. Resonators hunt players, as everywhere. Every construct within **4
   blocks** of the Stabilizer wears it down, **10 a second** each, from **20,000**. Left alone, it falls about 60%
-  of the way through a powered reading; with half of the constructs kept off it, it holds. (At 1,000 it fell at about
+  of the way through a powered reading; with half of the constructs broken or kept off it, it holds. (At 1,000 it fell at about
   10%, and even with three-quarters kept off, at about a quarter.)
 - **The drain:** once a second, Entropy takes **2M FE** from every machine and battery within 16 blocks that gives
   power up, and **1M FE** from every powered thing each player within 32 blocks wears or holds (armor, off hand,
@@ -1022,16 +1032,17 @@ They're built to stand up to the Eternal Blade: the Blade's 10,000 a hit (15,000
 takes two to five hits to break one. Each counts its own body, as Entropy does (`entropy/EntropyMonster.java`), and
 its max health is its body, so its health is what's left of it; nothing heals them. Any other hit
 lands (it knocks them back and draws them) but does at most 20, however hard it hits, so only the Blade can break
-them. At [the Breach](#the-breach), before the Blade, they can only be held off. Their hits are made for the
+them. At [the Breach](#the-breach), before the Blade, only a sliver of each gets through the crack, a few hits to
+break (the table's Breach column). Their hits are made for the
 Fold, where the Eternal Armor is at its weakest; outside it they can't touch a player in a full set.
 
-| Creature | Body | Blade hits | Armor | Damage | Through the Eternal Armor in the Fold | What it does |
-|---|---|---|---|---|---|---|
-| Entropy Zombie | 20,000 | 2 | 6 | 120 | 9 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
-| Entropy Skeleton | 25,000 | 3 (2 critical) | 4 | 140 | 10 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
-| Entropy Blaze | 30,000 | 3 (2 Arc Blades) | 4 | 100 up close, 100 a bolt, 60 an arc | 7, 4 | Hovers like a blaze but fights harder: volleys of four violet Entropy Bolts (which don't burn, so fire resistance and the Ember Core don't help) a quarter of a second apart, a second's wind-up and two seconds' rest. It closes in when its target is more than 14 blocks off and climbs fast after a flier. Every 8 to 10 seconds it crackles for three-quarters of a second and throws a Resonant Arc, as a Resonator does. Water doesn't hurt it. |
-| Entropy Resonator | 50,000 | 5 (4 Arc Blades) | 8 | 150 (a punch), 60 an arc | 11, 4 | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 3 seconds of Paralysis. Drops copper ingots. |
-| Entropy | 1,000,000 | about 100 | | See [Entropy](#entropy) | | |
+| Creature | Body | Blade hits | At the Breach | Armor | Damage | Through the Eternal Armor in the Fold | What it does |
+|---|---|---|---|---|---|---|---|
+| Entropy Zombie | 20,000 | 2 | 50 (3 hits at 20) | 6 | 120 | 9 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
+| Entropy Skeleton | 25,000 | 3 (2 critical) | 75 (4) | 4 | 140 | 10 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
+| Entropy Blaze | 30,000 | 3 (2 Arc Blades) | 75 (4) | 4 | 100 up close, 100 a bolt, 60 an arc | 7, 4 | Hovers like a blaze but fights harder: volleys of four violet Entropy Bolts (which don't burn, so fire resistance and the Ember Core don't help) a quarter of a second apart, a second's wind-up and two seconds' rest. It closes in when its target is more than 14 blocks off and climbs fast after a flier. Every 8 to 10 seconds it crackles for three-quarters of a second and throws a Resonant Arc, as a Resonator does. Water doesn't hurt it. |
+| Entropy Resonator | 50,000 | 5 (4 Arc Blades) | 140 (8) | 8 | 150 (a punch), 60 an arc | 11, 4 | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 3 seconds of Paralysis. Drops copper ingots. |
+| Entropy | 1,000,000 | about 100 | never comes through | | See [Entropy](#entropy) | | |
 
 The Fold column is for a full set with Protection IV on every piece, on Normal; see [Entropy](#entropy). All five
 breathe underwater, and the Blaze, the Resonator and Entropy take no falls. Their bolts, arcs and stones pass through
@@ -1275,8 +1286,9 @@ turns its nine weapons on the fight every 100,000 of its body, the Verdict last 
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
    testing.
-4. **The Breach's numbers:** it's a siege to survive (decided; see [The Breach](#the-breach)). Still open: how long
-   the reading takes (draft 5 minutes), the waves, the Stabilizer's strength, and how fast Entropy drains worn gear.
+4. **The Breach's numbers:** slivers of the constructs come through, a few hits each (decided; see
+   [The Breach](#the-breach)). Still open: how long the reading takes (draft 5 minutes), the waves, the slivers'
+   bodies, the Stabilizer's strength, and how fast Entropy drains worn gear.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.

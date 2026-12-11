@@ -32,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
 public class EntropyBlaze extends EntropyMonster {
     /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
     public static final float BODY = 30_000.0F;
+    /** Its body when it comes through a Breach: four hits at the most any weapon but the Blade does (see EntropyMonster). */
+    public static final float BREACH_BODY = 75.0F;
     /** Ticks: the volley's wind-up, between its bolts, and its rest. */
     public static final int VOLLEY_WINDUP = 20, VOLLEY_GAP = 5, VOLLEY_REST = 40, VOLLEY_BOLTS = 4;
     public static final int ARC_COOLDOWN = 160, ARC_WINDUP = 15;
@@ -53,6 +55,11 @@ public class EntropyBlaze extends EntropyMonster {
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MOVEMENT_SPEED, 0.23)
             .add(Attributes.FOLLOW_RANGE, 48.0);
+    }
+
+    @Override
+    protected float breachBody() {
+        return BREACH_BODY;
     }
 
     @Override

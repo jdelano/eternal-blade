@@ -38,12 +38,14 @@ import org.jspecify.annotations.Nullable;
  * them.
  *
  * <p>Only the Blade really harms them. Any other hit lands, so it knocks them back and draws them, but does at most
- * {@link #OTHER_HIT}: nothing else can kill them, however hard it hits (MFFS's Exterminating Module shocks for over two
- * billion). Damage that bypasses invulnerability ({@code /kill}) is let through whole.
+ * {@link #OTHER_HIT}: nothing else can kill a whole one, however hard it hits (MFFS's Exterminating Module shocks for
+ * over two billion). Damage that bypasses invulnerability ({@code /kill}) is let through whole.
  *
- * <p>At a Breach ({@link BreachStabilizerBlockEntity}), the ones that came through for it go for its Stabilizer
- * instead of players: they won't take a player as a target unless that player hits them, and then only for
- * {@link #PROVOKED} ticks. Resonators hunt players there as everywhere. When the Breach closes, they crumble.
+ * <p>At a Breach ({@link BreachStabilizerBlockEntity}), only a sliver of each gets through the crack: its body is
+ * {@link #breachBody()} ({@code BREACH_BODY} in each), a few hits at {@link #OTHER_HIT}, so players can break them
+ * before they have the Blade. Their hits are as hard as ever. The ones that came through go for the Stabilizer instead
+ * of players: they won't take a player as a target unless that player hits them, and then only for {@link #PROVOKED}
+ * ticks. Resonators hunt players there as everywhere. When the Breach closes, they crumble.
  */
 public abstract class EntropyMonster extends Monster {
     /** The most any hit but the Blade's does. */
@@ -51,7 +53,10 @@ public abstract class EntropyMonster extends Monster {
     /** How long a construct at a Breach goes after the player who hit it, in ticks, before it goes back for the Stabilizer. */
     public static final int PROVOKED = 200;
     private static final DustParticleOptions DUST = new DustParticleOptions(0xA664EC, 1.6F);
-    private final float maxBody;
+    /** Its whole body, as it is in the Fold. */
+    private final float fullBody;
+    /** Its body when unhurt: the whole of it, or at a Breach, the sliver that came through. */
+    private float maxBody;
     private float body;
     /** The Breach Stabilizer it came through for, and which opening of it; null outside a Breach. */
     private @Nullable BlockPos breach;
@@ -61,6 +66,7 @@ public abstract class EntropyMonster extends Monster {
 
     protected EntropyMonster(EntityType<? extends EntropyMonster> type, Level level, float maxBody) {
         super(type, level);
+        this.fullBody = maxBody;
         this.maxBody = maxBody;
         this.body = maxBody;
     }
@@ -84,11 +90,25 @@ public abstract class EntropyMonster extends Monster {
 
     // --- At a Breach
 
-    /** It came through the Breach the Stabilizer at {@code stabilizer} opened, its opening {@code id}. */
+    /** It came through the Breach the Stabilizer at {@code stabilizer} opened, its opening {@code id}: it's only a sliver of itself. */
     public void joinBreach(BlockPos stabilizer, long id) {
         this.breach = stabilizer.immutable();
         this.breachId = id;
         setPersistenceRequired();
+        setMaxBody(breachBody());
+        setBody(maxBody);
+    }
+
+    /** Its body when it comes through a Breach: the crack lets only a sliver through. The whole of it, unless a kind says less. */
+    protected float breachBody() {
+        return fullBody;
+    }
+
+    /** Its body when unhurt, and its max health with it (see the class notes). */
+    private void setMaxBody(float value) {
+        maxBody = value;
+        AttributeInstance maxHealth = getAttribute(Attributes.MAX_HEALTH);
+        if (maxHealth != null) maxHealth.setBaseValue(maxBody);
     }
 
     public @Nullable BlockPos breach() {
@@ -243,11 +263,10 @@ public abstract class EntropyMonster extends Monster {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         float share = getHealth() / getMaxHealth();
-        // One saved before its max health was its body kept the old 1,024: it takes its body's again.
-        AttributeInstance maxHealth = getAttribute(Attributes.MAX_HEALTH);
-        if (maxHealth != null) maxHealth.setBaseValue(maxBody);
-        setBody(input.getFloatOr("body", maxBody * share));
         breach = input.read("breach", BlockPos.CODEC).orElse(null);
         breachId = input.getLongOr("breach_id", 0);
+        // One saved before its max health was its body kept the old 1,024: it takes its body's again.
+        setMaxBody(breach != null ? breachBody() : fullBody);
+        setBody(input.getFloatOr("body", maxBody * share));
     }
 }

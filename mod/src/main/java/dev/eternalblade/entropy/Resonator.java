@@ -38,6 +38,8 @@ import net.minecraft.world.phys.Vec3;
 public class Resonator extends EntropyMonster {
     /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
     public static final float BODY = 50_000.0F;
+    /** Its body when it comes through a Breach: eight hits at the most any weapon but the Blade does (see EntropyMonster). */
+    public static final float BREACH_BODY = 140.0F;
     /** Ten seconds between arcs. */
     public static final int ARC_COOLDOWN = 200;
     /** The hum before an arc: a second to get out of the way. */
@@ -67,6 +69,11 @@ public class Resonator extends EntropyMonster {
             .add(Attributes.FLYING_SPEED, THRUST)
             .add(Attributes.FOLLOW_RANGE, 48.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+    }
+
+    @Override
+    protected float breachBody() {
+        return BREACH_BODY;
     }
 
     @Override

@@ -63,7 +63,8 @@ import org.jspecify.annotations.Nullable;
  * <li><b>The reading</b> takes {@link #READING} ticks, each with {@link #UPKEEP} FE; while the power is short, it
  * waits.</li>
  * <li><b>The siege:</b> Entropy's constructs climb out of the crack in waves that grow ({@link #WAVE_EVERY}), Resonators
- * among them once a third of the reading is done. The walkers go for the Stabilizer (see {@link EntropyMonster}), and
+ * among them once a third of the reading is done. Only a sliver of each gets through, a few hits to break (see
+ * {@link EntropyMonster}). The walkers go for the Stabilizer, and
  * every construct within {@link #WEAR_REACH} blocks of it wears it down, {@link #WEAR} a second. Blocks put in the
  * crack are unmade.</li>
  * <li><b>The drain:</b> once a second Entropy takes {@link #DRAIN_BLOCK} FE from every machine and battery within
