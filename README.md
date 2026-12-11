@@ -115,8 +115,8 @@ You only need to import once. After that, close the game and bring the profile u
 ```
 
 It pulls the latest pack, builds the companion mod and copies its jar in, and copies in the newest Iron Vault and
-Storms jars from the `downloads` branch of each one's repository (that Iron Vault jar replaces the CurseForge one the
-pack lists, and Storms isn't on CurseForge yet). It keeps those two branches in `~/.cache/eternal-blade/`. Then it
+Storms jars from the `downloads` branch of each one's repository (they take the place of the CurseForge versions the
+pack lists, so a build newer than the last CurseForge release gets in). It keeps those two branches in `~/.cache/eternal-blade/`. Then it
 downloads the mods and shader packs that changed (from CurseForge's download server, checking each file's hash),
 moves mods that left the pack, and older copies of the three mods above, into the profile's `mods-removed/` folder,
 and copies the pack's configs and scripts. A config you changed in game stays

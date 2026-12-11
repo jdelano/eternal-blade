@@ -16,7 +16,7 @@ dimensionFrequencies = ["eternalblade:fold 0", "eternalblade:halcyon 3"]
 [storms]
 	#Whether supercell thunderstorms form naturally near players.
 	naturalStorms = true
-	#Maximum simultaneous storms per dimension.
+	#Maximum simultaneous storms per dimension. Pinned storms don't count.
 	# Default: 2
 	# Range: 0 ~ 16
 	maxStormsPerDimension = 2

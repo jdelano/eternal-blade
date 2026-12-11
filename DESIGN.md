@@ -766,7 +766,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
 | Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
-| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.0 has what the pack asked for; two things remain (below) |
+| Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.1, on CurseForge, has everything the pack asked for (below) |
 
 **What Storms gives the pack:**
 
@@ -790,12 +790,9 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
      Maelstrom and the eyewall in Entropy's Tempest.
   4. **`dimensionFrequencies`,** natural weather per dimension (see [Halcyon](#halcyon)).
 
-**Still needed from Storms:**
-
-1. **The Weather Controller's storm limit leaves out pinned storms.** In 1.11.0 the controller refuses to call a storm
-   once a dimension holds `maxStormsPerDimension` (2) storms, pinned ones included, so the Maelstrom would keep every
-   controller in Halcyon busy. Natural spawning already leaves them out.
-2. **A CurseForge project,** since a CurseForge pack can only include mods hosted there.
+- **1.11.1:** the Weather Controller's storm limit leaves out pinned storms, as natural spawning already did, so the
+  Maelstrom doesn't keep every controller in Halcyon busy. It's the first version on CurseForge, and the pack lists it
+  there (`mods/storms.pw.toml`), as it does Iron Vault.
 
 Entropy needs no API to call up storms: the `/storms` commands already take a position and a strength. They work
 only in dimensions on the `dimensions` list, so the Fold must stay on it. A dimension named there in full counts
@@ -832,8 +829,8 @@ from the same list of mods.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
 - **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Dynamo Heart's (it
-  waits on the Uplink). The Stormeye Anchor blocks hail, storm lightning, tornado and debris damage, pulls players out
-  of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
+  waits on the Uplink). The Stormeye Anchor blocks hail, tornado and debris damage, stops storm lightning striking its
+  wearer at all (not only its damage: a strike would still set them alight), pulls players out of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.

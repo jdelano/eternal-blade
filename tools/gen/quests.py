@@ -226,7 +226,7 @@ p.q("terminal", 21.5, -3.75, "Terminal", [
     "A Terminal is a screen for the whole network: every Vault Chest, Disk Drive and linked container at once."],
     [item("ironvault:terminal")], deps=["vault_circuit"], rewards=[levels(2)])
 p.q("disk_drive", 21.5, -2.25, "Disk Drive", [
-    "A Disk Drive holds eight storage disks. A disk is a Disk Housing (copper and a glass pane) with a chip in it, and bigger chips come from better metals."],
+    "A Disk Drive holds ten storage disks. A disk is a Disk Housing (copper and a glass pane) with a chip in it, and bigger chips come from better metals."],
     [item("ironvault:disk_drive")], deps=["vault_circuit"], rewards=[levels(2)])
 p.q("power_cell", 23, -3, "Powering the Network", [
     "Terminals and Disk Drives use power; Cable, Vault Chests and Power Cells don't. A Power Cell (iron, copper and a block of copper) stores power for the whole network.",
@@ -1650,7 +1650,7 @@ c.q("autopilot", *P["autopilot"], "Soft Landing", [
     "Desh and titanium around a compass. Use it to pick a destination, then fit it to the rocket at the Engineering Station: the rocket flies straight there, and the lander comes down gently instead of exploding. A Cargo Module (desh and titanium around a chest) gives it three rows of hold."],
     [item("stellaris:autopilot_module")], deps=["desh"], optional=True, rewards=[levels(2)])
 c.q("wireless", *P["wireless"], "A Link to Home", [
-    "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. The hub takes four netherite ingots, two Dimensional Upgrades (diamonds and Eyes of Ender around a Range Upgrade) and a Wireless Hub. What you build up there should feed what you build down here."],
+    "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. The hub takes four netherite ingots, two Dimensional Upgrades, two Eyes of Ender and a Wireless Hub. A Dimensional Upgrade is a Range Upgrade with diamonds, Eyes of Ender and two Advanced Vault Circuits (two Vault Circuits, a diamond, gold and nether quartz make two). What you build up there should feed what you build down here."],
     [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["moon", C4 + "netherite"], rewards=[levels(5)])
 c.q("lander", *P["lander"], "The Meridian Lander", [
     "Not the lander you rode down in: the Meridian's own, standing on the Moon's near side, with the Dynamo Heart's Schematic aboard.",
@@ -1880,13 +1880,13 @@ c.q("trims", *P["trims"], "Ward and Silence", [
 
 # The records
 c.q("netherite_disk", *P["netherite_disk"], "Bigger Disks", [
-    "Each storage chip is three chips of the tier below with a Vault Circuit, redstone and the tier's material: iron, gold, diamond, then netherite (diamonds and a netherite ingot). A Netherite Storage Disk holds 262,144 items of 256 kinds. Sneak-use an empty disk in the air to get its parts back."],
+    "Each storage chip is three chips of the tier below with a circuit, redstone and the tier's material: iron, gold, diamond, then netherite (diamonds and a netherite ingot). Iron takes a Vault Circuit; the rest take an Advanced Vault Circuit (two Vault Circuits, a diamond, gold and nether quartz make two). A Netherite Storage Disk holds 262,144 items of 256 kinds. Sneak-use an empty disk in the air to get its parts back."],
     [item("ironvault:netherite_storage_disk")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
 c.q("stellar_disk", *P["stellar_disk"], "Stellar Disks", [
-    "Three Netherite Chips, four End Crystals, a Nether Star and a Vault Circuit make a Stellar Chip, and its disk holds 1,048,576 items of 512 kinds. A Fluid Disk Housing (copper, a glass pane and a bucket) makes a fluid disk from the same chip instead."],
+    "Three Netherite Chips, four End Crystals, a Nether Star and a Stellar Vault Circuit (two Advanced Vault Circuits, two of the city's Echo Shards and netherite scrap) make a Stellar Chip, and its disk holds 1,048,576 items of 512 kinds. Galactic and Cosmic chips go further still. A Fluid Disk Housing (copper, a glass pane and a bucket) makes a fluid disk from the same chip instead."],
     [item("ironvault:stellar_storage_disk")], deps=["netherite_disk", C6 + "wither", C7 + "end_crystal"], rewards=[levels(5)])
 c.q("advanced_autocrafter", *P["advanced_autocrafter"], "Advanced Autocrafter", [
-    "Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter. It crafts four times as fast, works on up to four steps of a job at once, and queues 32 jobs."],
+    "Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Advanced Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter. It crafts four times as fast, works on up to four steps of a job at once, and queues 32 jobs."],
     [item("ironvault:advanced_autocrafter")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
 c.q("upgrades", *P["upgrades"], "Speed and Stacks", [
     "Up to four Speed Upgrades (redstone and sugar around a Vault Circuit) make the Advanced Autocrafter up to five times as fast. Up to four Stack Upgrades (redstone, iron and chests around a Vault Circuit) each open another row of patterns, up to 45."],

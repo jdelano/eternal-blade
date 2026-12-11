@@ -10,6 +10,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 | Mod | Why |
 |---|---|
 | Iron Vault | Storage and autocrafting; it grows with the story from the prologue to the finale |
+| Storms | Supercells and tornadoes, hurricanes, blizzards, sand storms and earthquakes: Halcyon's weather, the Stormeye Anchor's chapter and Entropy's Tempest |
 | Modern Mekanism | Unofficial 26.1.2 port of Mekanism. ATM 11 has no Mekanism. |
 | Modern Mekanism: Generators | Heat, wind, fission, fusion; chapters 1, 5 and 9 |
 | Flux Network Recreated | Wireless power at fusion scale for the Forge, the Fold Gate and the Uplink. A port of Flux Networks, which has no 26.1.2 release; each Plug and Point has an "Unlimited" switch. Only a month old, so test it with a real fusion reactor. |

@@ -10,8 +10,8 @@
 #   1. pulls the latest pack with git, and fetches the downloads branch of Iron Vault and Storms
 #      (skip both with --no-pull; it then uses what it fetched last time)
 #   2. builds the companion mod in mod/ (skip with --no-build) and copies its jar into the profile,
-#      along with the newest Iron Vault and Storms jars from those downloads branches. That Iron
-#      Vault jar takes the place of the one the pack lists on CurseForge.
+#      along with the newest Iron Vault and Storms jars from those downloads branches. Those jars
+#      take the place of the ones the pack lists on CurseForge.
 #   3. downloads the pack's other mods and its shader packs that the profile is missing, or has a
 #      different version of, from CurseForge's download server, and checks each file's hash
 #   4. moves mod jars that aren't in the pack, and older copies of the mods above, into the

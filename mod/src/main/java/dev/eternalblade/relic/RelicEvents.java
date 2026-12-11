@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.VanillaGameEvent;
+import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -21,6 +22,8 @@ public final class RelicEvents {
     /** The Last Breath Locket saves its wearer at most once in this many ticks (10 minutes). */
     public static final int LOCKET_COOLDOWN = 10 * 60 * 20;
     private static final String LOCKET_READY = "eternalblade:locket_ready";
+    /** The tag Storms puts on the lightning bolts its storms throw. */
+    private static final String STORM_LIGHTNING = "storms.storm_lightning";
 
     private RelicEvents() {}
 
@@ -30,6 +33,7 @@ public final class RelicEvents {
         bus.addListener(RelicEvents::onBreathe);
         bus.addListener(RelicEvents::onDeath);
         bus.addListener(RelicEvents::onGameEvent);
+        bus.addListener(RelicEvents::onStruckByLightning);
     }
 
     /** Damage types in a worn Relic's {@code relic_immune} tag do nothing. */
@@ -80,6 +84,18 @@ public final class RelicEvents {
         player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
         player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
         player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_saved"));
+    }
+
+    /**
+     * The Stormeye Anchor: a storm's lightning can't strike its wearer at all. Its damage is already in the Anchor's
+     * {@code relic_immune} tag, but a strike also sets its target alight; cancelling it stops both. Storms marks its
+     * own bolts with this tag (Storms 1.11.0); a Weather Controller's, a trident's or a summoned bolt still strikes.
+     */
+    private static void onStruckByLightning(EntityStruckByLightningEvent event) {
+        if (event.getLightning().entityTags().contains(STORM_LIGHTNING) && event.getEntity() instanceof LivingEntity entity
+                && Relics.isWearing(entity, Relic.STORMEYE_ANCHOR)) {
+            event.setCanceled(true);
+        }
     }
 
     /** The Lumen Lens: sculk can't hear its wearer, because the vibrations they make never happen. */

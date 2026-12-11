@@ -122,11 +122,11 @@ hash = "99ad202783ccb8bf6e3afbd6977aedcab5698eaf7923a81a6e35264d8d0d8fa9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "5a0684c10807a3fdb88c8784fbb5f234103db9485d50c00ccdfb3193095bcbae"
+hash = "6fb42c09431226a95f583277969b9baaf868172e82f199194b3f62af3e3f506c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
-hash = "de7b84f52ef68177c28689ea90ab7e1bd06dd18ed8ba3590b5173e62d5351334"
+hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
@@ -134,7 +134,7 @@ hash = "cc0fcce54b6698c57ef8ab982f08655919420c05a3547ab075632fc7342c2e29"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "af66bdbe57cff8e1064b474a8d856a79a1894d45b5f3c3cf53719dfad7aa0210"
+hash = "ad5c1a962549e563faae9a3586a2f475a97dc50f249cecb998d0b1cc462b371d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -174,7 +174,7 @@ hash = "8d7276270d4df78382e55e2b338c834ab15dbab2a192c86ed662429c0fb92710"
 
 [[files]]
 file = "config/storms-server.toml"
-hash = "978f3857abb7ec166e680a0c15300db5dfd50a7e4a5b84b28ab0fef94662e798"
+hash = "0828e070445a08984c38d219d14b0cfe4dfda5f10e6a95e8e343e91c70306d47"
 
 [[files]]
 file = "config/tombstone-common.toml"
@@ -1069,7 +1069,7 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "d17356e0a713b314f3e6812464954cd9bb197e621432a8106deafb021847c88b"
+hash = "f7494cacbb8035c1374ae97602aaa563855fc15140f63efe63724f07415059f3"
 metafile = true
 
 [[files]]
@@ -1480,6 +1480,11 @@ metafile = true
 [[files]]
 file = "mods/stellaris.pw.toml"
 hash = "a8aeb58418735461bdb9f2059750e76974ddfedca2960235ec82dc5af183439f"
+metafile = true
+
+[[files]]
+file = "mods/storms.pw.toml"
+hash = "76a9dca6307cddcb28da7bc758707d810f46a191214ca7630fd54c892a2e29cb"
 metafile = true
 
 [[files]]
