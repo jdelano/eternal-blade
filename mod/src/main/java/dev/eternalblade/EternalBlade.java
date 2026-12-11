@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.item.ArcBladeUnit;
 import dev.eternalblade.item.EternalMekaTool;
+import dev.eternalblade.item.Durability;
 import dev.eternalblade.item.SwordStats;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.SpaceModule;
@@ -69,6 +70,7 @@ public final class EternalBlade {
         ModTabs.TABS.register(modBus);
         ArmorStats.register(modBus);
         SwordStats.register(modBus, NeoForge.EVENT_BUS);
+        Durability.register(modBus);
         EternalMekaSuit.register(modBus);
         EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);

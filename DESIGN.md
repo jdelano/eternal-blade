@@ -577,6 +577,36 @@ A world for mining and solar power, built by the companion mod (not copied from 
 - It opens in Half-Life, so players can build their fission reactor there, where a meltdown or leaked radiation
   can't reach their base.
 
+### Durability
+
+Every tier lasts longer than the one before it, tools and armor alike (John's numbers for the tools). A tier's tools
+(its sword, pickaxe, axe, shovel, hoe and spear, and the mods' battleaxes, sickles, scythes, shears, bows, crossbows and
+fishing rods) share one number. Each armor piece gets the share of it that iron's has of iron's tools: iron's armor
+multiplier, 15, over its tools' 250, so a tier's multiplier is its tools' durability times 0.06, times vanilla's 11, 16,
+15 and 13 for the helmet, chestplate, leggings and boots. A chestplate lasts about as long as its tier's sword.
+
+| Tier | Tools (was) | Helmet / chestplate / leggings / boots (was) |
+|---|---|---|
+| Copper | 200 (190) | 132 / 192 / 180 / 156 (121 / 176 / 165 / 143) |
+| Iron | 250 | 165 / 240 / 225 / 195 |
+| Cloggrum | 500 (288) | 330 / 480 / 450 / 390 (220 / 320 / 300 / 260) |
+| Forgotten (tools only) | 1,000 (1,872) | |
+| Utherium | 1,250 (1,248) | 825 / 1,200 / 1,125 / 975 (330 / 480 / 450 / 390) |
+| Diamond | 1,750 (1,561) | 1,155 / 1,680 / 1,575 / 1,365 (363 / 528 / 495 / 429) |
+| Netherite | 2,250 (2,031) | 1,485 / 2,160 / 2,025 / 1,755 (407 / 592 / 555 / 481) |
+| Inferium | 3,000 (2,000) | 1,980 / 2,880 / 2,700 / 2,340 (440 / 640 / 600 / 520) |
+| Prudentium | 4,000 (2,800) | 2,640 / 3,840 / 3,600 / 3,120 (660 / 960 / 900 / 780) |
+| Tertium | 5,000 (4,000) | 3,300 / 4,800 / 4,500 / 3,900 (880 / 1,280 / 1,200 / 1,040) |
+| Imperium | 6,000 | 3,960 / 5,760 / 5,400 / 4,680 (1,540 / 2,240 / 2,100 / 1,820) |
+| Supremium | 7,000 (unbreakable) | 4,620 / 6,720 / 6,300 / 5,460 (3,080 / 4,480 / 4,200 / 3,640) |
+| Dragonsteel | 8,000 | 5,280 / 7,680 / 7,200 / 6,240 (1,760 / 2,560 / 2,400 / 2,080) |
+| Atomic Disassembler, Meka-Tool, MekaSuit, the Eternal gear | Run on power, and don't wear | |
+
+*Built* (`item/Durability.java`): like the armor's and swords' other numbers, it changes the items' default components,
+so gear already made changes too and keeps its wear. Supremium's gear, unbreakable in Mystical Agriculture, wears out
+like the rest. Other metals keep their mods' numbers: wood, stone, gold, awakened supremium, the Undergarden's cloggrum
+shield and Ice and Fire's own copper armor.
+
 ## The endgame gear
 
 All power figures below are drafts, written against a reference plant of **15M FE/t** (18 billion FE a minute):
