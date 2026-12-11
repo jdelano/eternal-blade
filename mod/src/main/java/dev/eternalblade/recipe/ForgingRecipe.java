@@ -6,6 +6,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.armor.EternalArmorItem;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.item.EternalBladeItem;
+import dev.eternalblade.item.EternalMekaTool;
+import dev.eternalblade.item.EterniumPaxelItem;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModRecipes;
 import java.util.List;
@@ -31,7 +33,7 @@ import net.minecraft.world.level.Level;
  * A recipe of the Eternal Forge (DESIGN.md, "The Eternal Forge"): a shaped 3×3 pattern laid in the Forge's grid, the FE
  * it takes ({@code energy}), and what it makes. A recipe with a {@code from} ingredient makes its result from that item,
  * keeping what it carries: an Eternal Armor piece from its MekaSuit piece ({@link EternalMekaSuit#forge}), the Eternal
- * Blade from its Atomic Disassembler ({@link EternalBladeItem#forgedFrom}). The Forge starts one only when told to, with
+ * Blade and the Eternium Paxel from a Meka-Tool ({@link EternalMekaTool#forge}). The Forge starts one only when told to, with
  * its Craft button or a redstone pulse on its Interface, so nothing laid in the grid is used up by accident.
  *
  * <pre>{@code
@@ -79,7 +81,7 @@ public class ForgingRecipe implements Recipe<CraftingInput> {
         return result.create();
     }
 
-    /** What it makes and what comes back: modules a MekaSuit piece had that its Eternal piece doesn't take. */
+    /** What it makes and what comes back: modules a MekaSuit piece or Meka-Tool had that what it makes doesn't take. */
     public record Forged(ItemStack result, List<ItemStack> returned) {}
 
     /** Which of the grid's items the result is made from, or -1 if it isn't made from one. */
@@ -101,7 +103,10 @@ public class ForgingRecipe implements Recipe<CraftingInput> {
             EternalMekaSuit.Forged forged = EternalMekaSuit.forge(source, piece.slot(), registries);
             return new Forged(forged.piece(), forged.returned());
         }
-        if (made.is(ModItems.ETERNAL_BLADE.get())) return new Forged(EternalBladeItem.forgedFrom(source), List.of());
+        if (made.getItem() instanceof EternalBladeItem || made.getItem() instanceof EterniumPaxelItem) {
+            EternalMekaTool.Forged forged = EternalMekaTool.forge(source, made.getItem(), registries);
+            return new Forged(forged.tool(), forged.returned());
+        }
         made.applyComponents(source.getComponentsPatch());
         return new Forged(made, List.of());
     }

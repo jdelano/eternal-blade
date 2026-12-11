@@ -164,6 +164,18 @@ for name, bar, corners in [("space_module", ORANGE, None), ("advanced_space_modu
     if corners:
         for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)): d.point((x, y), shade(corners, 1.0))
     save(outline(img), "item/" + name)
+# The Arc Blade Unit: a module chip with the Arc Blade's crescent, silver-edged and violet, on navy; a violet bar and
+# bronze corners, the Blade's colours.
+img = new(); d = ImageDraw.Draw(img); d.rectangle([2, 2, 13, 13], fill=shade(STEEL, 0.55)); d.rectangle([3, 3, 12, 12], fill=shade(STEEL, 0.9))
+d.rectangle([4, 4, 11, 9], fill=shade(NAVY, 1.3)); px = img.load()
+for y in range(4, 10):
+    for x in range(4, 12):
+        edge = 3.2 - math.hypot(x + 0.5 - 8.2, y + 0.5 - 7)
+        if edge >= 0 and math.hypot(x + 0.5 - 6.6, y + 0.5 - 7) > 2.6:
+            px[x, y] = shade(WHITE, 0.95) if edge < 0.8 else shade((166, 100, 236), 1.0)
+d.rectangle([4, 10, 11, 11], fill=shade((100, 30, 176), 1.0))
+for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)): px[x, y] = shade((176, 132, 62), 1.0)
+save(outline(img), "item/arc_blade_unit")
 # The Space Module's MekaSuit HUD icon (Mekanism reads HUD icons from gui/hud/, outside textures/): an air bubble.
 img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 6.5, 1.5, (170, 225, 255))
 d.point((5, 5), WHITE + (255,)); d.point((6, 4), WHITE + (255,)); d.point((4, 6), WHITE + (255,))

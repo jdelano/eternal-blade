@@ -227,6 +227,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
         } else {
             level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.playSound(null, pos, made.is(ModItems.ETERNAL_BLADE.get()) ? SoundEvents.TRIDENT_RETURN
+                    : made.is(ModItems.ETERNIUM_PAXEL.get()) ? SoundEvents.ANVIL_USE
                     : made.getItem() instanceof EternalArmorItem ? SoundEvents.ARMOR_EQUIP_NETHERITE.value() : SoundEvents.TOTEM_USE,
                     SoundSource.BLOCKS, 1.0f, 0.8f);
         }

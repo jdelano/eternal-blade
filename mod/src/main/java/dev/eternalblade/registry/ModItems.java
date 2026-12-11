@@ -5,6 +5,7 @@ import dev.eternalblade.armor.EternalArmor;
 import dev.eternalblade.armor.EternalArmorItem;
 import dev.eternalblade.item.EngineHeartItem;
 import dev.eternalblade.item.EternalBladeItem;
+import dev.eternalblade.item.EterniumPaxelItem;
 import dev.eternalblade.item.JournalItem;
 import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
@@ -85,6 +86,8 @@ public final class ModItems {
     public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
     /** The Eternal Blade (item/EternalBladeItem): set where the finale's items are registered, below. */
     public static DeferredItem<EternalBladeItem> ETERNAL_BLADE;
+    /** The Eternium Paxel (item/EterniumPaxelItem), forged from a Meka-Tool as the Blade is. */
+    public static final DeferredItem<EterniumPaxelItem> ETERNIUM_PAXEL;
     private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
             "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);
 
@@ -150,6 +153,7 @@ public final class ModItems {
             }
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
         }
+        ETERNIUM_PAXEL = ITEMS.registerItem("eternium_paxel", EterniumPaxelItem::new, EterniumPaxelItem::properties);
         for (var type : List.of(ModEntities.ENTROPY_ZOMBIE, ModEntities.ENTROPY_SKELETON, ModEntities.ENTROPY_BLAZE,
                 ModEntities.RESONATOR, ModEntities.ENTROPY)) {
             SPAWN_EGGS.add(ITEMS.registerItem(type.getId().getPath() + "_spawn_egg", SpawnEggItem::new,

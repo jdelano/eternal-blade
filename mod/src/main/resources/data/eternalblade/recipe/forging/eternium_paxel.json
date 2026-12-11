@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "PIA",
+    "IMI",
+    " S "
+  ],
+  "key": {
+    "P": "minecraft:netherite_pickaxe",
+    "A": "minecraft:netherite_axe",
+    "S": "minecraft:netherite_shovel",
+    "I": "eternalblade:eternium_ingot",
+    "M": "mekanism:meka_tool"
+  },
+  "result": "eternalblade:eternium_paxel",
+  "energy": 18000000000,
+  "from": "mekanism:meka_tool"
+}

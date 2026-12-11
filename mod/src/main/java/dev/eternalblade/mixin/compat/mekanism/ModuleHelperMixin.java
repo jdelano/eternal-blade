@@ -1,6 +1,7 @@
 package dev.eternalblade.mixin.compat.mekanism;
 
 import dev.eternalblade.armor.EternalMekaSuit;
+import dev.eternalblade.item.EternalMekaTool;
 import java.util.Map;
 import java.util.Set;
 import mekanism.api.gear.ModuleData;
@@ -31,5 +32,6 @@ public abstract class ModuleHelperMixin {
     @Inject(method = "processIMC", at = @At("TAIL"))
     private void eternalblade$shareMekaSuitModules(InterModProcessEvent event, CallbackInfo ci) {
         EternalMekaSuit.shareModules(supportedModules, supportedContainers);
+        EternalMekaTool.shareModules(supportedModules, supportedContainers);
     }
 }

@@ -1704,6 +1704,47 @@
 			]
 		},
 		{
+			id: "3D2AEF32AA26D775",
+			x: 3.5,
+			y: 7.75,
+			dependencies: ["17937C8962776E56"],
+			tasks: [
+				{
+					id: "7E8053AA3E38A733",
+					type: "item",
+					item: {
+						id: "mekanism:meka_tool",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "21AC6E14E6C626EF",
+					type: "item",
+					item: {
+						id: "mekanism:module_attack_amplification_unit",
+						count: 1
+					}
+				},
+				{
+					id: "3B82DA3469416BB4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "4EF568D056F65A81",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
 			id: "3A8C93BA4D8A6A1D",
 			x: 9.25,
 			y: 9.25,

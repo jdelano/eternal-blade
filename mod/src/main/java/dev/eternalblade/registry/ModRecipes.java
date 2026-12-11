@@ -2,6 +2,7 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.recipe.ForgingRecipe;
+import dev.eternalblade.recipe.KeepShapedRecipe;
 import dev.eternalblade.recipe.SecretShapedRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -17,6 +18,9 @@ public final class ModRecipes {
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SecretShapedRecipe>> SECRET_SHAPED = SERIALIZERS.register("secret_shaped",
             () -> new RecipeSerializer<>(SecretShapedRecipe.MAP_CODEC, SecretShapedRecipe.STREAM_CODEC));
+    /** A shaped recipe that keeps an ingredient's enchantments and name: the Meka-Tool's, from the Atomic Disassembler. */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<KeepShapedRecipe>> KEEP_SHAPED = SERIALIZERS.register("keep_shaped",
+            () -> new RecipeSerializer<>(KeepShapedRecipe.MAP_CODEC, KeepShapedRecipe.STREAM_CODEC));
 
     public static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, EternalBlade.MODID);
     /** The Eternal Forge's recipes. */

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "#c:pellets/antimatter",
+    "T": "mekanism:teleportation_core",
+    "E": "eternalblade:eternium_ingot",
+    "P": "mekanism:module_base",
+    "C": "#c:circuits/ultimate"
+  },
+  "pattern": [
+    "ATA",
+    "EPE",
+    "ACA"
+  ],
+  "result": {
+    "id": "eternalblade:arc_blade_unit"
+  }
+}

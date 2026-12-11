@@ -9,13 +9,13 @@
   "pattern": [
     "I",
     "I",
-    "D"
+    "M"
   ],
   "key": {
     "I": "eternalblade:eternium_ingot",
-    "D": "mekanism:atomic_disassembler"
+    "M": "mekanism:meka_tool"
   },
   "result": "eternalblade:eternal_blade",
   "energy": 18000000000,
-  "from": "mekanism:atomic_disassembler"
+  "from": "mekanism:meka_tool"
 }

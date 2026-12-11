@@ -4,8 +4,8 @@
 # its hilt, where the stick goes), and Cucumber's shaped_transfer_damage recipe (the one Mystical Agriculture uses for
 # its own gear) copies its enchantments, name and wear onto the new piece. Netherite stays vanilla's smithing upgrade;
 # prudentium to supremium stay Mystical Agriculture's own; the MekaSuit's recipes are hand-written in
-# kubegroovy/data/mekanism. The sword chain ends in Mekanism's Atomic Disassembler, made here from a dragonsteel sword;
-# the Eternal Forge forges the Eternal Blade from it (the companion mod's EternalForgeBlockEntity).
+# kubegroovy/data/mekanism. The sword chain goes on to Mekanism's Atomic Disassembler, made here from a dragonsteel sword,
+# and its Meka-Tool; the Eternal Forge forges the Eternal Blade from that (the companion mod's EternalForgeBlockEntity).
 import json, os, sys
 
 ROOT = os.path.join(sys.argv[1], "kubegroovy/data")
@@ -71,6 +71,12 @@ upgrade("mekanism/recipe/atomic_disassembler.json", ["AEA", "ASA", "#I#"],
         {"A": "#mekanism:alloys/infused", "E": "mekanism:energy_tablet", "#": "#mekanism:alloys/atomic", "I": "#c:ingots/refined_obsidian",
          "S": [f"iceandfire:dragonsteel_{e}_sword" for e in ["fire", "ice", "lightning"]]},
         "mekanism:atomic_disassembler")
+# The Meka-Tool: Mekanism's own recipe, but keeping the Disassembler's enchantments and name (eternalblade:keep_shaped:
+# Cucumber's copies only from an item that wears). The Eternal Forge forges the Blade and the Eternium Paxel from it.
+write("mekanism/recipe/meka_tool.json", {"type": "eternalblade:keep_shaped", "category": "equipment", "pattern": ["CoC", "P#P", "AEA"],
+      "key": {"#": "mekanism:atomic_disassembler", "A": "#c:pellets/polonium", "C": "#c:circuits/ultimate", "E": "mekanism:basic_induction_cell",
+              "P": "mekanism:hdpe_sheet", "o": "mekanism:configurator"},
+      "keep": "mekanism:atomic_disassembler", "result": {"id": "mekanism:meka_tool"}})
 
 # Froststeel: the Undergarden has no setting for it. Its recipes are turned off and its ore never generates; the raw
 # froststeel and nuggets its loot still holds can't be made into anything.

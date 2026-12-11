@@ -1590,6 +1590,7 @@ P = {
     "modules": (9.25, 9.25),
     "space_modules": (11, 9.25),
     "advanced_space_modules": (12.75, 9.25),
+    "meka_tool": (3.5, 7.75),
 }
 c = chapter(8, "chapter_8_beyond_the_sky", "Beyond the Sky", "Ada Vane's workshop, on the far side of the Moon, and the Breach.", EB + "dynamo_heart")
 opening(c, 8, "chapter_7_halcyon/vault", "Ada Vane", [
@@ -1746,6 +1747,11 @@ c.q("mekasuit", *P["mekasuit"], "The MekaSuit", [
     "Powered, the suit blocks the damage itself. It can't hold air until it has Space Modules, one in every piece. Keep it charged: the Dynamo Heart will help."],
     [item("mekanism:mekasuit_helmet"), item("mekanism:mekasuit_bodyarmor"), item("mekanism:mekasuit_pants"), item("mekanism:mekasuit_boots")],
     deps=["sps", "dragonsteel_armor"], rewards=[levels(10)], size=1.25)
+c.q("meka_tool", *P["meka_tool"], "The Meka-Tool", [
+    "The next step of the sword chain: Mekanism's recipe, with your Atomic Disassembler in the middle (polonium pellets, Ultimate Control Circuits, HDPE sheets, a Configurator and a Basic Induction Cell around it). It keeps the Disassembler's enchantments and name, and an anvil puts sword enchantments on it as it does on the Disassembler.",
+    "",
+    "Charged, it hits as hard as the Disassembler, 32; Attack Amplification Units take it to 64. It digs anything, and takes modules at the Modification Station. At the end, the Eternal Forge makes the Eternal Blade from it, or the Eternium Paxel."],
+    [item("mekanism:meka_tool")], deps=["polonium"], rewards=[levels(5)])
 c.q("modules", *P["modules"], "MekaSuit Modules", [
     "The Modification Station (HDPE, a chest, two Ultimate Control Circuits, a Steel Casing and a polonium pellet) fits modules to the MekaSuit. Every module starts from a Module Base (HDPE, tin and bronze nuggets). The Gravitational Modulating Unit gives flight; the Hydraulic Propulsion Unit, big jumps; the Magnetic Attraction Unit pulls in what you drop."],
     [item("mekanism:modification_station"), item("mekanism:module_base", 4)], deps=["mekasuit"], rewards=[levels(3)])
@@ -1954,10 +1960,20 @@ c.q("armor", 10, -1, "The Eternal Armor", [
     "",
     "Each piece is a MekaSuit underneath. Fit more at the Modification Station: any module its MekaSuit piece takes, but Energy Units: the modules run on the piece's own power, a billion FE, and on the chestplate the shield's. The shield can't give you air. Off Earth, fit a Space Module in every piece, or you suffocate however full the shield is. The Crown gives creative flight."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: lay two Eternium Ingots on an Atomic Disassembler in the Forge's grid, like a sword, and press Craft. It keeps the enchantments your swords have carried up from the first, and the Disassembler's power.",
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: lay two Eternium Ingots on a Meka-Tool in the Forge's grid, like a sword, and press Craft. It keeps the enchantments your swords have carried up from the first, the Meka-Tool's power, and its modules but those for digging, Energy Units and Attack Amplification, which come back into the grid.",
     "",
-    "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
+    "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand. The throw comes from the Arc Blade Unit the Forge fits to it, a Mekanism module; with a Teleportation Unit, a sneaking right-click teleports."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
+c.q("arc_blade_units", 12.5, 2.75, "Arc Blade Units", [
+    "The Blade takes up to four Arc Blade Units at the Modification Station, and each one more shortens the rest between throws: a second of rest and a half with one, three quarters with two, half a second with three, and two fifths with four. Each throw still takes 100M FE.",
+    "",
+    "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
+    [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])
+c.q("paxel", 7.5, -3, "The Eternium Paxel", [
+    "A pickaxe, axe and shovel in one. In the Forge's grid, lay a netherite pickaxe, an Eternium Ingot and a netherite axe across the top, an ingot either side of a Meka-Tool in the middle, and a netherite shovel below it, and press Craft. It takes 18 billion FE, a minute of a 15M FE/t plant.",
+    "",
+    "It's a Meka-Tool underneath: it digs anything, keeps the Meka-Tool's modules, enchantments and power, and takes every module the Meka-Tool takes but Energy Units, which come back into the grid. Its power is its own, a billion FE that the Dynamo Heart refills from your Uplink while it's in your hand."],
+    [item(EB + "eternium_paxel")], deps=["eternium"], optional=True, rewards=[levels(5)])
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Right-click the Controller to open it: put the Fold Coordinates in its slot, and feed it power on any side. Its screen shows what's wrong with the frame, the charge and the power coming in.",
     "",
@@ -2244,6 +2260,7 @@ REWARDS = {
         "fusion": (10, ("mekanismgenerators:fusion_reactor_frame", 8)), "sps": (10, ("mekanism:pellet_antimatter", 3)), "nucleosynthesizer": (3, ("mekanism:pellet_antimatter", 1)),
         "dragonsteel_armor": (5, ("mekanism:hdpe_sheet", 8)), "mekasuit": (10, ("mekanism:ultimate_control_circuit", 2)), "modules": (3, ("mekanism:module_base", 4)),
         "space_modules": (5, ("stellaris:desh_ingot", 4)), "advanced_space_modules": (5, "mekanism:module_energy_unit"),
+        "meka_tool": (5, "mekanism:module_attack_amplification_unit"),
         "flux_dust": (1, ("minecraft:redstone", 32)), "flux": (3, ("fluxnetworks:flux_point", 2)), "uplink": (5, ("minecraft:redstone_block", 8)),
         "workshop": (5, ("stellaris:desh_ingot", 2)), "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),
@@ -2264,6 +2281,7 @@ REWARDS = {
         "blend": (10, EB + "eternium_blend"), "forge": (25, "minecraft:netherite_block"), "eternium": (25, ("minecraft:netherite_ingot", 4)),
         "generator": (25, "mekanism:pellet_antimatter"), "crown": (25, ("minecraft:totem_of_undying", 2)),
         "armor": (25, ("minecraft:golden_apple", 8)), "blade": (25, "minecraft:enchanted_golden_apple"),
+        "arc_blade_units": (10, ("mekanism:pellet_antimatter", 4)), "paxel": (10, "mekanism:module_excavation_escalation_unit"),
         "gate": (25, ("minecraft:experience_bottle", 32)), "fold": (25, ("minecraft:enchanted_golden_apple", 2)),
         "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"), "engine": (50, ("minecraft:firework_rocket", 64)),
     },

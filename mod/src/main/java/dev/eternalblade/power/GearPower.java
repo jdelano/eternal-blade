@@ -3,6 +3,7 @@ package dev.eternalblade.power;
 import dev.eternalblade.armor.EternalShield;
 import dev.eternalblade.registry.ModComponents;
 import dev.eternalblade.registry.ModItems;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
@@ -21,8 +22,8 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 /**
  * The power the Eternal gear keeps on itself, each piece in a 64-bit data component, with a bar under its icon and a
  * line in its tooltip. The chestplate's is the shield's charge ({@link EternalShield}, {@link ModComponents#SHIELD});
- * the Crown, leggings, boots and Blade each hold up to {@link #CAPACITY} ({@link ModComponents#ENERGY}). The Blade's
- * pays for its Arc Blades; the armor's runs the MekaSuit modules fitted to it, as a MekaSuit's power does
+ * the Crown, leggings, boots, Blade and Eternium Paxel each hold up to {@link #CAPACITY} ({@link ModComponents#ENERGY}). The
+ * Blade's pays for its Arc Blades, the Paxel's for its digging; the armor's runs the MekaSuit modules fitted to it, as a MekaSuit's power does
  * ({@link dev.eternalblade.armor.EternalMekaSuit}), so the chestplate's modules draw on the shield.
  *
  * <p>Each takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge slot) as well as from
@@ -48,8 +49,9 @@ public final class GearPower {
                 event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, item, ModComponents.ENERGY.get(), CAPACITY), item);
             }
         }
-        Item blade = ModItems.ETERNAL_BLADE.get();
-        event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, blade, ModComponents.ENERGY.get(), CAPACITY), blade);
+        for (Item tool : List.of(ModItems.ETERNAL_BLADE.get(), ModItems.ETERNIUM_PAXEL.get())) {
+            event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, tool, ModComponents.ENERGY.get(), CAPACITY), tool);
+        }
     }
 
     /** The FE on a piece (not the chestplate: see {@link EternalShield#charge}). */

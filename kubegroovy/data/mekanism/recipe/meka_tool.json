@@ -1,0 +1,21 @@
+{
+  "type": "eternalblade:keep_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CoC",
+    "P#P",
+    "AEA"
+  ],
+  "key": {
+    "#": "mekanism:atomic_disassembler",
+    "A": "#c:pellets/polonium",
+    "C": "#c:circuits/ultimate",
+    "E": "mekanism:basic_induction_cell",
+    "P": "mekanism:hdpe_sheet",
+    "o": "mekanism:configurator"
+  },
+  "keep": "mekanism:atomic_disassembler",
+  "result": {
+    "id": "mekanism:meka_tool"
+  }
+}

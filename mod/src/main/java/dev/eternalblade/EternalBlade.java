@@ -2,6 +2,8 @@ package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
+import dev.eternalblade.item.ArcBladeUnit;
+import dev.eternalblade.item.EternalMekaTool;
 import dev.eternalblade.item.SwordStats;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.SpaceModule;
@@ -53,6 +55,7 @@ public final class EternalBlade {
         ModBlocks.BLOCKS.register(modBus);
         // Registers the Space Modules' items too, so it has to come before the items are registered.
         SpaceModule.register(modBus);
+        ArcBladeUnit.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.register(modBus);
         ModEntities.ENTITIES.register(modBus);
@@ -67,6 +70,7 @@ public final class EternalBlade {
         ArmorStats.register(modBus);
         SwordStats.register(modBus, NeoForge.EVENT_BUS);
         EternalMekaSuit.register(modBus);
+        EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);
         MapCharting.register(NeoForge.EVENT_BUS);

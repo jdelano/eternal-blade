@@ -241,6 +241,26 @@ def glimmer(sparks, f):
             put(sx, sy, "PVv"[age], empty_only=True)
     return ["".join(r) for r in g]
 
+PAXEL = [  # the Eternium Paxel: a pick to the upper left, a spade to the upper right and an axe blade below, joined at a
+    # violet gem over a steel shaft with a bronze grip, the Blade's colours
+    "................",
+    "............kkk.",
+    ".....kkk...kWWGk",
+    "....kWGGk.kWGGBk",
+    "...kWkkGGkGGBBk.",
+    "...kk..kGPGBBk..",
+    "........kVPGkkk.",
+    ".......kGkGLLWk.",
+    "......kGk.kLBBWk",
+    ".....kGk...kLBWk",
+    "....kOk.....kbWk",
+    "...kCk.......kk.",
+    "..kOk...........",
+    ".kCk............",
+    ".kVk............",
+    "..k.............",
+]
+
 def blade_frames():
     """The Blade's frames: the still blade, then each glimmer's frames."""
     return [BLADE] + [glimmer(sparks, f) for sparks in GLIMMER_SPARKS for f in range(1, GLIMMER_FRAMES + 1)]
@@ -367,7 +387,7 @@ def draw(root):
     def save(img, path):
         full = os.path.join(root, path + ".png"); os.makedirs(os.path.dirname(full), exist_ok=True); img.save(full)
     for name, rows in [("eternal_crown", CROWN), ("eternal_chestplate", CHESTPLATE), ("eternal_leggings", LEGGINGS),
-                       ("eternal_boots", BOOTS)]:
+                       ("eternal_boots", BOOTS), ("eternium_paxel", PAXEL)]:
         save(sprite(rows), "item/" + name)
     frames = blade_frames()
     strip = Image.new("RGBA", (16, 16 * len(frames)), (0, 0, 0, 0))

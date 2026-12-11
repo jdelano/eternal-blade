@@ -117,7 +117,16 @@ for iid, name in LATER.items():
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
 lang[f"item.{NS}.eternal_blade.lore.3"] = "Each throw takes 100M FE of its charge."
+lang[f"item.{NS}.eternal_blade.lore.4"] = "More Arc Blade Units throw sooner."
 lang[f"message.{NS}.arc_blade.no_power"] = "An Arc Blade takes 100M FE, and the Blade's charge is short."
+lang[f"message.{NS}.arc_blade.no_unit"] = "The Blade throws Arc Blades only with an Arc Blade Unit fitted and switched on."
+# The Arc Blade Unit (item/ArcBladeUnit): a Mekanism module, the Blade's alone. Mekanism names a module item after its module.
+lang.update({f"item.{NS}.arc_blade_unit": "Arc Blade Unit", f"module.{NS}.arc_blade_unit": "Arc Blade Unit",
+             f"description.{NS}.arc_blade_unit": "Lets the Eternal Blade throw Arc Blades. Each unit more throws sooner."})
+# The Eternium Paxel (item/EterniumPaxelItem): forged from a Meka-Tool, it digs as one on its own charge.
+lang[f"item.{NS}.eternium_paxel"] = "Eternium Paxel"
+for n, line in enumerate(["A pickaxe, axe and shovel in one: a Meka-Tool", "underneath, on a billion FE of its own charge."], 1):
+    lang[f"item.{NS}.eternium_paxel.lore.{n}"] = line
 # The Eternal gear's own power (power/GearPower): the chestplate's is the shield; the rest hold a billion FE each.
 lang[f"tooltip.{NS}.charge"] = "Charge: %s / %s"
 lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
@@ -606,6 +615,11 @@ shaped("space_module", ["BHB", "CEL", "BSB"], {"B": "mekanism:module_base", "E":
 shaped("advanced_space_module", ["DHD", "MPM", "DHD"], {"D": "#c:ingots/desh", "H": "mekanism:hdpe_sheet",
        "P": "mekanism:pellet_polonium", "M": f"{NS}:space_module"}, f"{NS}:advanced_space_module", category="equipment",
        mods=("mekanism", "stellaris"))
+# The Arc Blade Unit: finale-tier, as the Blade is. Two Eternium Ingots either side of a Module Base, antimatter at the
+# corners, a Teleportation Core above (the throw) and an Ultimate Control Circuit below.
+shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "T": "mekanism:teleportation_core",
+       "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "#c:circuits/ultimate"}, f"{NS}:arc_blade_unit",
+       category="equipment", mods=("mekanism",))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
@@ -639,8 +653,9 @@ shapeless("forge_interface", [FCASING, "minecraft:hopper", "minecraft:dropper"],
 shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_control_circuit"], f"{NS}:eternal_forge",
           ("mekanism",), "building")
 # What the Eternal Forge makes (recipe/ForgingRecipe): shaped in its 3×3 grid, each with the FE it takes. One made from
-# another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade the
-# Disassembler's enchantments. The Eternium counts are vanilla armor's, and each piece's MekaSuit piece fills the gap.
+# another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade and the
+# Paxel their Meka-Tool's modules and enchantments. The Eternium counts are vanilla armor's, and each piece's MekaSuit
+# piece fills the gap.
 def forging(name, pattern, key, result, energy, from_=None, mods=()):
     r = {"type": f"{NS}:forging", "pattern": pattern, "key": key, "result": result, "energy": energy}
     if from_: r["from"] = from_
@@ -657,8 +672,12 @@ for piece, pattern, meka in [("eternal_crown", ["III", "IMI", " R "], "helmet"),
     key = {"I": INGOT, "M": f"mekanism:mekasuit_{meka}"}
     if piece == "eternal_crown": key["R"] = f"{NS}:relic_core"
     forging(piece, pattern, key, f"{NS}:{piece}", MINUTE, from_=f"mekanism:mekasuit_{meka}", mods=("mekanism",))
-forging("eternal_blade", ["I", "I", "D"], {"I": INGOT, "D": "mekanism:atomic_disassembler"}, f"{NS}:eternal_blade", MINUTE,
-        from_="mekanism:atomic_disassembler", mods=("mekanism",))
+forging("eternal_blade", ["I", "I", "M"], {"I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternal_blade", MINUTE,
+        from_="mekanism:meka_tool", mods=("mekanism",))
+# The Eternium Paxel: a pickaxe, axe and shovel made one round a Meka-Tool, with three Eternium Ingots.
+forging("eternium_paxel", ["PIA", "IMI", " S "], {"P": "minecraft:netherite_pickaxe", "A": "minecraft:netherite_axe",
+        "S": "minecraft:netherite_shovel", "I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternium_paxel", MINUTE,
+        from_="mekanism:meka_tool", mods=("mekanism",))
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
 # Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
@@ -987,8 +1006,9 @@ for i in range(1, 10):
 flat_item("final_journal", "journal_ada")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
-for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin", "space_module", "advanced_space_module"] + list(LATER):
-    flat_item(iid, parent="minecraft:item/handheld" if iid == "eternal_blade" else "minecraft:item/generated")
+for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin",
+            "space_module", "advanced_space_module", "arc_blade_unit", "eternium_paxel"] + list(LATER):
+    flat_item(iid, parent="minecraft:item/handheld" if iid in ("eternal_blade", "eternium_paxel") else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
 write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],
                                                           "humanoid_leggings": [{"texture": f"{NS}:eternium"}]}})

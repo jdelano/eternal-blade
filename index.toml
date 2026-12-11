@@ -66,7 +66,7 @@ hash = "5c6166158224d516cc091c9ef4fd74bfd7321968971fc00c5e7be31aa96df2bb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "85c3ef1eba2359fe4c7f6c7d1365a9e179d92958eb45bdbe5962330de31463ce"
+hash = "5ab9824ffcf944dc57fac0f073b89956d904f060c7cca45e84642a48e26157d9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
@@ -74,7 +74,7 @@ hash = "663900c6f2ae4f1f9167624b7a41522d37961b10f5e8f6b89585da8dc3fe2817"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "49436d984fce5b10f2ba18cfadcbe4cfe9f41a679e61d0e719da1a91e07c95e9"
+hash = "a0aade48c765790eed732720b24df32b655d08b026e391d01eae1876b4c7bf18"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
@@ -122,7 +122,7 @@ hash = "130ee8c347b49b8ade75ae9f084be3c85083d0c1ae1e055de2cc6552c9dddc18"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "fdb0309b3d1707ff2948164b1e804b23013b09af98ffc28b4e89217293c4016c"
+hash = "4f3a7c15a8a66a0adea6ba7c82d81af900dda6e3f328b0e4c0be55e65324299d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
@@ -130,7 +130,7 @@ hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "979133a43075a1e526866137063c859d4f956e7dbdbc953def9c89a4ee15be3a"
+hash = "173a87350c189fb89c3eaf3f5115944f0fffcbdf2a6f22164a64ebba5856adf4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
@@ -263,6 +263,10 @@ hash = "f0ae3680e9f3e3bbf97f6bd4a1d9bfd7da5eab2cb6fef33e81929fa04e7c3c52"
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
 hash = "ba56bde6e5a0d9a98e1511766bfbb6ab8db4a1c8f63e1c81bbe63ad7fe4417f6"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/meka_tool.json"
+hash = "51d17d5fbcfe89053646a2dac69851c5330ea40e70347936712249dc347b949a"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/mekasuit_bodyarmor.json"

@@ -480,7 +480,8 @@ and wear, so a sword enchanted early keeps its enchantments all the way up, into
 | Supremium | Mystical Agriculture's own, from the imperium sword | 24 |
 | Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt | 28 |
 | Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle | 32 charged (21) |
-| Eternal Blade | The Atomic Disassembler and two Eternium Ingots, in the Eternal Forge | 10,000 |
+| Meka-Tool (Mekanism) | Mekanism's own recipe round the Atomic Disassembler, keeping its enchantments | 32 charged, 64 with Attack Amplification (5, 37) |
+| Eternal Blade | The Meka-Tool and two Eternium Ingots, in the Eternal Forge | 10,000 |
 
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
 mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
@@ -490,13 +491,18 @@ and inferium tied it, and the Disassembler hit softer than the swords it's made 
 armor's, it changes the swords' default components, so swords already made change too; each keeps its own speed (all
 1.6 hits a second) and its own extras (utherium's bonus against the Undergarden's creatures, dragonsteel's burning,
 freezing or shock). The Disassembler sets its damage by its power: it still does Mekanism's 4 when empty, and rises to
-32 as it charges (Mekanism's own reaches 21).
+32 as it charges (Mekanism's own reaches 21). The Meka-Tool does too: Mekanism gives it 5, plus its Attack
+Amplification Units' 4 to 32 as its power allows; the companion mod raises the 5 to the Disassembler's 32 as it
+charges, so a charged one hits as hard as the Disassembler it's made from, and its units take it to 64, a bigger jump
+before the Blade (Mekanism's own tops out at 37). The Eternium Paxel, a Meka-Tool underneath, hits as one.
 
 **Enchanting:** every sword in the chain takes Sharpness V (and the other sword enchantments) at a table or an anvil,
-on top of its damage, and keeps them up the chain. Mekanism keeps the Disassembler from taking any enchantment, so
-the companion mod lets an anvil put sword-enchantment books on it (not Unbreaking or Mending: it doesn't wear); a
-Disassembler made from an enchanted sword keeps that sword's. The Eternal Blade is in the swords tag, so it takes them
-at a table or an anvil too, and it keeps the Disassembler's when it's forged. Like any sword it sweeps, and a sweep
+on top of its damage, and keeps them up the chain. Mekanism keeps the Disassembler and the Meka-Tool from taking any
+enchantment, so the companion mod lets an anvil put sword-enchantment books on either (not Unbreaking or Mending: they
+don't wear); a Disassembler made from an enchanted sword keeps that sword's, and the Meka-Tool keeps the
+Disassembler's (Mekanism's recipe drops them, so the pack's is the mod's `eternalblade:keep_shaped`, which copies an
+ingredient's enchantments and name). The Eternal Blade is in the swords tag, so it takes them at a table or an anvil
+too, and it keeps the Meka-Tool's when it's forged. Like any sword it sweeps, and a sweep
 carries its hit (with Sweeping Edge III, three quarters of it) to everything round the target: John wants it to feel
 all-powerful.
 
@@ -604,7 +610,8 @@ reference plant):
 | **Eternal Chestplate** | `I B I` / `I I I` / `I I I`: the MekaSuit bodyarmor (B) in the chestplate's gap | The bodyarmor | 18 billion (1 minute) |
 | **Eternal Leggings** | `I I I` / `I P I` / `I . I`: the MekaSuit pants (P) in the leggings' gap | The pants | 18 billion (1 minute) |
 | **Eternal Boots** | `I . I` / `I M I`: the MekaSuit boots (M) between them | The boots | 18 billion (1 minute) |
-| **Eternal Blade** | `I` / `I` / `D`: two ingots on an Atomic Disassembler (D), the top of [the sword chain](#the-sword-chain) | The Disassembler | 18 billion (1 minute) |
+| **Eternal Blade** | `I` / `I` / `M`: two ingots on a Meka-Tool (M), the top of [the sword chain](#the-sword-chain) | The Meka-Tool | 18 billion (1 minute) |
+| **Eternium Paxel** | `P I A` / `I M I` / `. S .`: a netherite pickaxe (P), axe (A) and shovel (S) round a Meka-Tool (M), with three ingots | The Meka-Tool | 18 billion (1 minute) |
 
 The armor's Eternium counts are vanilla armor's (5, 8, 7, 4), and each piece's MekaSuit piece fills the gap vanilla's
 shape leaves. A pattern smaller than the grid can go anywhere in it, as at a crafting table. The armor's cost is in its
@@ -616,9 +623,11 @@ FE from Blends to Blade, 31 minutes of the reference plant (about 5 at 100M FE/t
 its pattern, result and FE, so a new one needs no code. A recipe made **from** an item keeps what that carried: an
 Eternal Armor piece keeps its MekaSuit piece's modules and their settings, its tanks, its enchantments (see
 [the armor chain](#the-armor-chain)) and its name, and its power goes into the piece's own charge, or the shield's on the
-chestplate (`armor/EternalMekaSuit.java`); the Blade keeps the Disassembler's enchantments, name and power
-(`EternalBladeItem.forgedFrom`). Modules an Eternal piece doesn't take (Energy Units) come back into the grid, where the
-MekaSuit piece was. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
+chestplate (`armor/EternalMekaSuit.java`); the Blade and the Paxel are Meka-Tools underneath, and keep their Meka-Tool's
+modules and their settings, enchantments, name and power, in their own charge (`item/EternalMekaTool.java`). Modules
+what it makes doesn't take (Energy Units; and on the Blade the digging ones and Attack Amplification, see
+[The Eternal Blade](#the-eternal-blade)) come back into the grid, where the MekaSuit piece or Meka-Tool was. The Forge
+fits a Blade with its first Arc Blade Unit. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
 
 #### Automating the Forge
 
@@ -787,9 +796,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     the shield refills as fast as power arrives: at 15M FE/t, 60 points a second, about one construct's
     hits every two seconds; at 100M FE/t, 400 a second, enough for Entropy and a couple of constructs at once.
   - **Every piece shows its power** (`power/GearPower.java`): a pale blue bar under its icon, as a powered item's,
-    and a line in its tooltip. The chestplate's is the shield's charge (5B FE); the Crown, leggings, boots and Blade
-    each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full); the armor's runs its
-    MekaSuit modules (the chestplate's run on the shield's charge). Each takes FE from anything that charges items (a
+    and a line in its tooltip. The chestplate's is the shield's charge (5B FE); the Crown, leggings, boots, Blade and
+    Eternium Paxel each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full) and its
+    modules, the Paxel's for its digging; the armor's runs its MekaSuit modules (the chestplate's run on the shield's
+    charge). Each takes FE from anything that charges items (a
     Mekanism chargepad, an energy cube's charge slot) as well as from the Heart, and gives none back (only the armor's
     own modules draw on it), so the Breach's drain and discharge slots can't take it.
   - Testing commands (game masters): `/eternalblade shield fill|empty [players]` and
@@ -817,8 +827,21 @@ model the wearer has.
   two to five hits (see [Entropy's creatures](#entropys-creatures)).
 - **In the Fold it meets its match:** Entropy has about **1,000,000 health** (a draft), about a hundred hits, so
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
+- **A Meka-Tool underneath, and a sword** (John's idea): it's forged from a Meka-Tool and keeps its modules, but it's a
+  sword: it sweeps, takes a sword's enchantments, swings at a sword's speed and cuts rather than digs (it mines as a
+  sword does, cobwebs fast and little else). So the Meka-Tool's digging modules come back out when it's forged, as
+  items: the Excavation Escalation, Vein Mining, Blasting, Silk Touch, Fortune, Farming and Shearing Units. So do the
+  Energy Unit (its power is its own charge) and the Attack Amplification Unit (a few points on a 10,000-point hit are
+  nothing). It keeps the rest, at the Modification Station like any Meka-Tool's: the Teleportation Unit, which on the
+  Blade teleports on a sneaking right-click, and any module another mod adds. *Built:* `item/EternalMekaTool.java`.
 - **Arc Blade (secondary fire):** a right-click throws a spinning arc blade in the direction the player is looking. It
-  has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage.
+  has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage. It
+  comes from the **Arc Blade Unit**, a Mekanism module only the Blade takes (`item/ArcBladeUnit.java`): with none
+  fitted, or switched off, it throws nothing. Units stack, up to four, and each one more shortens the rest between
+  throws (John's call): 1.5 seconds with one, 0.75 with two, 0.5 with three, 0.4 with four. Every Blade comes with
+  one: the Forge fits it, and a Blade forged before units existed (or taken from the creative tab) is given one the
+  first time it's in a player's inventory; one taken out stays out. A unit is finale-tier: a Module Base, two Eternium
+  Ingots, four antimatter pellets, a Teleportation Core and an Ultimate Control Circuit.
   *Built:* the Arc Blade (`entity/ArcBlade.java`) is a crescent about a block and a half across, silver-edged and
   violet (drawn in `eternium_art.py`), that spins as it flies straight at 2 blocks a tick for 30 ticks (60 blocks),
   leaving violet motes. It cuts through every creature in its path, each one once, for 15,000 Blade damage (the same
@@ -826,7 +849,7 @@ model the wearer has.
   and breaks on the first solid block. It's thrown with a right-click rather than a key of its own because the likely
   keys are taken in the pack (R alone is bound by Iris, Building Gadgets, Crystalix and Ice and Fire, and every mod
   bound to a key acts on it), and a right-click on a door, chest or villager still does that instead. The cooldown is
-  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. Each throw takes
+  1.5 seconds with one unit (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. Each throw takes
   **100M FE** (a draft: a tick of a well-built plant) from the Blade's own charge, a billion FE when full, which the
   Dynamo Heart refills from the Uplink while the Blade is in hand; with less, nothing is thrown and the game says why
   (in creative, throws are free).
@@ -835,6 +858,22 @@ model the wearer has.
   straight bronze crossguard, a grip three wraps long and a bronze pommel, the guard and pommel each set with a violet
   gem; held like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and
   sparks fly off the edges (an animated texture, two glimmers at uneven gaps).
+
+### The Eternium Paxel
+
+John asked for Eternium tools, then for one paxel like ATM 10's: a pickaxe, axe and shovel in one. *Built*
+(`item/EterniumPaxelItem.java`, `item/EternalMekaTool.java`):
+
+- **Forged** in the Eternal Forge from a Meka-Tool, three Eternium Ingots and a netherite pickaxe, axe and shovel, for
+  18 billion FE (see [The Eternal Forge](#the-eternal-forge)). It's optional: nothing in the fight needs it.
+- **A Meka-Tool underneath:** it digs as one, anything at any hardness, as fast as its Excavation Escalation Unit
+  lets it, and it keeps the Meka-Tool's modules, enchantments and name. It takes every module the Meka-Tool takes but
+  the Energy Unit, which comes back out when it's forged: this is where the digging modules the Blade gives back belong.
+- **Its power is its own:** a billion FE ([`GearPower`](#the-eternal-armor)), which the Dynamo Heart refills from the
+  Uplink while it's in hand and anything that charges items can too; nothing but its own digging draws on it, so the
+  Breach can't drain it. Charged, it hits as a charged Meka-Tool does (32, 64 with Attack Amplification).
+- **Its look** is drawn in `eternium_art.py` in the Blade's colours: a pick to one side, a spade at the top and an axe
+  blade on the other side, steel and royal blue, joined at a violet gem over a steel shaft with a bronze grip.
 
 ### Eternium power
 
@@ -1397,8 +1436,9 @@ shield first, in every dimension, and the Crown alone gives every Relic's perk (
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece is a MekaSuit underneath, taking the MekaSuit's modules. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
-pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Atomic Disassembler at the top of
-[the sword chain](#the-sword-chain). **The Fold Gate is built** (see
+pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Meka-Tool at the top of
+[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Paxel, also
+from a Meka-Tool (see [The Eternium Paxel](#the-eternium-paxel)). **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
@@ -1411,8 +1451,8 @@ turns its nine weapons on the fight every 100,000 of its body, the Verdict last 
    well built), then tune the shield and Arc Blade costs to match (drafts set: 1,000 points at 5M FE a point, a
    twenty-billion-FE reserve, a billion FE on each piece but the chestplate, 100M FE a throw).
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
-3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
-   testing.
+3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown** (1.5
+   seconds with one Arc Blade Unit, shared out among up to four): play testing.
 4. **The Breach's numbers:** slivers of the constructs come through, a few hits each (decided; see
    [The Breach](#the-breach)). Still open: how long the reading takes (draft 5 minutes), the waves, the slivers'
    bodies, the Stabilizer's strength, and how fast Entropy drains worn gear.

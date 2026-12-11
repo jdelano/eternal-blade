@@ -2,7 +2,10 @@ package dev.eternalblade.item;
 
 import java.util.List;
 import mekanism.common.config.MekanismConfig;
+import dev.eternalblade.registry.ModItems;
+import mekanism.api.energy.IEnergyContainer;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.util.StorageUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,8 +35,10 @@ import org.jspecify.annotations.Nullable;
  * dragonsteel keep their mods' own, which already climb; each sword keeps its own speed.
  *
  * <p>The swords' default components are changed, so it reaches every sword, old ones included, except one whose
- * attribute modifiers were changed by hand. The Atomic Disassembler sets its damage itself as its power changes, so its
- * damage is scaled after Mekanism's: an empty one still does Mekanism's least, and a charged one {@link #DISASSEMBLER}.
+ * attribute modifiers were changed by hand. The Atomic Disassembler and the Meka-Tool set their damage themselves as
+ * their power changes, so theirs is scaled after Mekanism's: an empty Disassembler still does Mekanism's least, and a
+ * charged one {@link #DISASSEMBLER}; a charged Meka-Tool does {@link #MEKA_TOOL} before its Attack Amplification Units,
+ * which add Mekanism's own 4 to 32 on top. The Eternium Paxel, a Meka-Tool underneath, hits as one.
  */
 public final class SwordStats {
     private record Tier(String id, double damage) {}
@@ -49,6 +54,11 @@ public final class SwordStats {
             new Tier("mysticalagriculture:imperium_sword", 17));
     /** A charged Atomic Disassembler's hit (Mekanism's own is 21): over dragonsteel's 28, as each tier is over the last. */
     public static final double DISASSEMBLER = 32;
+    /**
+     * A charged Meka-Tool's hit without its Attack Amplification Units (Mekanism's own is 5): the Disassembler's it's made
+     * from. With the units at their most, 64.
+     */
+    public static final double MEKA_TOOL = 32;
     private static final Identifier BASE_DAMAGE = Item.BASE_ATTACK_DAMAGE_ID;
 
     private SwordStats() {}
@@ -85,14 +95,14 @@ public final class SwordStats {
     }
 
     /**
-     * At an anvil, a book of sword enchantments goes on the Atomic Disassembler, as it would on a sword: Mekanism keeps the
-     * Disassembler from taking any, so one made from a bare sword could never get Sharpness, and the Blade forged from
-     * it keeps what it has. Enchantments that only keep a tool from wearing out (Unbreaking, Mending) stay off it: it
-     * doesn't wear. Levels add up as at any anvil: two of the same level make the next, up to the most.
+     * At an anvil, a book of sword enchantments goes on the Atomic Disassembler or the Meka-Tool, as it would on a sword:
+     * Mekanism keeps either from taking any, so one made from a bare sword could never get Sharpness, and the Blade
+     * forged at the end keeps what it has. Enchantments that only keep a tool from wearing out (Unbreaking, Mending) stay
+     * off: they don't wear. Levels add up as at any anvil: two of the same level make the next, up to the most.
      */
     private static void onAnvil(AnvilUpdateEvent event) {
         ItemStack left = event.getLeft(), right = event.getRight();
-        if (!left.is(MekanismItems.ATOMIC_DISASSEMBLER.get()) || !right.is(Items.ENCHANTED_BOOK)) return;
+        if (!(left.is(MekanismItems.ATOMIC_DISASSEMBLER.get()) || left.is(MekanismItems.MEKA_TOOL.get())) || !right.is(Items.ENCHANTED_BOOK)) return;
         ItemEnchantments book = right.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
         ItemEnchantments.Mutable result = new ItemEnchantments.Mutable(left.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
         ItemStack sword = new ItemStack(Items.NETHERITE_SWORD);
@@ -125,10 +135,16 @@ public final class SwordStats {
 
     /**
      * After Mekanism has set the Disassembler's damage for its power (its least when empty, rising to its most once it
-     * holds a hit's worth), the same share of the way from its least to {@link #DISASSEMBLER}.
+     * holds a hit's worth), the same share of the way from its least to {@link #DISASSEMBLER}. After it has set the
+     * Meka-Tool's (its base, and its Attack Amplification Units' as its power allows), the base raised toward
+     * {@link #MEKA_TOOL} by the same share of a hit's worth of power.
      */
     private static void onItemAttributes(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
+        if (stack.is(MekanismItems.MEKA_TOOL.get()) || stack.is(ModItems.ETERNIUM_PAXEL.get())) {
+            mekaTool(event, stack);
+            return;
+        }
         if (!stack.is(MekanismItems.ATOMIC_DISASSEMBLER.get())) return;
         double least = MekanismConfig.gear.disassemblerMinDamage.get(), most = MekanismConfig.gear.disassemblerMaxDamage.get();
         double target = DISASSEMBLER - 1;
@@ -138,6 +154,19 @@ public final class SwordStats {
             double amount = least + Math.max(0.0, Math.min(1.0, share)) * (target - least);
             event.replaceModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_DAMAGE, amount, AttributeModifier.Operation.ADD_VALUE),
                     EquipmentSlotGroup.MAINHAND);
+            return;
+        }
+    }
+
+    private static void mekaTool(ItemAttributeModifierEvent event, ItemStack stack) {
+        IEnergyContainer energy = StorageUtils.getEnergyContainer(stack, 0);
+        long hit = MekanismConfig.gear.mekaToolEnergyUsageWeapon.get();
+        double share = energy == null ? 0.0 : hit <= 0 ? 1.0 : Math.min(1.0, (double) energy.getEnergy() / hit);
+        double raise = share * (MEKA_TOOL - 1 - MekanismConfig.gear.mekaToolBaseDamage.get());
+        for (ItemAttributeModifiers.Entry entry : event.getModifiers()) {
+            if (!entry.attribute().is(Attributes.ATTACK_DAMAGE) || !entry.modifier().id().equals(BASE_DAMAGE)) continue;
+            event.replaceModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_DAMAGE, entry.modifier().amount() + raise,
+                    AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
             return;
         }
     }
