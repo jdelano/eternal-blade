@@ -40,8 +40,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * The Space Modules: MekaSuit modules, in two tiers, that let the suit breathe where Stellaris has no air. Each fits
- * every piece, and the suit breathes only with one installed and enabled in all four; a piece with an Advanced Space
- * Module counts as either tier.
+ * every piece, the Eternal Armor's included (it's a MekaSuit underneath), and the suit breathes only with one
+ * installed and enabled in all four; a piece with an Advanced Space Module counts as either tier. A suit can mix
+ * MekaSuit and Eternal pieces.
  *
  * <p>Stellaris checks for air once a second and, finding none and no Space Suit with oxygen, hurts the wearer with
  * {@code stellaris:oxygen_deprivation}. Each of those checks is a breath, two while sprinting (Stellaris's own suit
@@ -52,10 +53,12 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *       Distributor fills. The MekaSuit's HUD shows what's left.</li>
  *   <li><b>Advanced Space Module:</b> from the suit's power, {@link #ENERGY_PER_BREATH} a breath from whichever piece
  *       holds the most. A suit without the power suffocates, which matters in the Breach, where Entropy drains worn
- *       gear.</li>
+ *       gear. An Eternal piece's power is its own charge, which only its modules can draw on.</li>
  * </ul>
  *
- * <p>Everything here touches Mekanism's API, so {@link EternalBlade} loads this class only when Mekanism is loaded.
+ * <p>A suit that can't pay takes the damage, and the Eternal Armor's shield doesn't stop it
+ * ({@link dev.eternalblade.armor.EternalShield}): the air runs out inside the suit, so nothing outside it is there to
+ * turn aside.
  */
 public final class SpaceModule {
     /** Breaths in a full tank: 30 minutes at one a second. */

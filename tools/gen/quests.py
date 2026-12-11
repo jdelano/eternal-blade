@@ -1755,7 +1755,7 @@ c.q("space_modules", *P["space_modules"], "Space Modules", [
     "With all four in, the helmet holds 30 minutes of air, half that sprinting. It fills again in half a minute anywhere there's air: on Earth, or in a room an Oxygen Distributor fills. The MekaSuit's HUD shows how much is left."],
     [item(EB + "space_module", 4)], deps=["modules"], rewards=[levels(5)])
 c.q("advanced_space_modules", *P["advanced_space_modules"], "Advanced Space Modules", [
-    "Each is a Space Module with desh in the corners, HDPE sheets above and below and a polonium pellet either side. Take the Space Modules out at the Modification Station and fit these instead, one in every piece.",
+    "Each takes two Space Modules side by side, with desh in the corners, HDPE sheets above and below and a polonium pellet in the middle: eight Space Modules for a whole suit, two space suits' worth. Desh is found only on the Moon, so you'll make the first trip on the Space Modules' air. Take the Space Modules out at the Modification Station and fit these instead, one in every piece.",
     "",
     "With all four in, the suit makes its own air from power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as you like. When the power runs out, so does the air: in the Breach, Entropy drains it."],
     [item(EB + "advanced_space_module", 4)], deps=["space_modules"], rewards=[levels(5)])
@@ -1944,7 +1944,9 @@ c.q("generator", 7.5, 1.5, "The Eternium Generator", [
 c.q("crown", 10, -3, "The Eternal Crown", ["Put the Relics you've been wearing and five Eternium Ingots in the Forge's input and press Forge. It fuses them into the Crown, which keeps all nine perks, for 360 billion FE: twenty minutes of a 15M FE/t plant. The set on its mounts stays where it is."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
-    "Wear all four pieces, Crown included, for an energy shield charged through the Uplink. It takes every hit before you do, anywhere, and nothing gets past it until it's drained: a thousand points of damage, five billion FE when full. Nothing in the Overworld comes close to draining it, but Entropy does it in a handful of hits. The set also gives everything a fully upgraded MekaSuit gives and creative flight. The Dynamo Heart in the Crown refills the shield from your Uplink reserve as fast as power arrives, so keep the power flowing."],
+    "Wear all four pieces, Crown included, for an energy shield charged through the Uplink. It takes every hit before you do, anywhere, and nothing gets past it until it's drained: a thousand points of damage, five billion FE when full. Nothing in the Overworld comes close to draining it, but Entropy does it in a handful of hits. The Dynamo Heart in the Crown refills the shield from your Uplink reserve as fast as power arrives, so keep the power flowing.",
+    "",
+    "Each piece is a MekaSuit underneath. Fit it at the Modification Station with any module its MekaSuit piece takes, but Energy Units: the modules run on the piece's own power, a billion FE, and on the chestplate the shield's. The shield can't give you air. Off Earth, fit a Space Module in every piece, or you suffocate however full the shield is. The Crown gives creative flight."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
 c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
