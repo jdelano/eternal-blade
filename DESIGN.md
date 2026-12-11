@@ -869,8 +869,9 @@ gone. If she's ever missing while the cell is sealed, the arena puts her back.
 *Built so far: its body and its own attacks* (`entropy/Entropy.java`, drawn from John's concept art), about eight
 blocks tall: hunched, one arm massive and hanging to the ground, the other broken into pieces held together by violet
 beams, six stones circling it. Only Blade damage hurts it (the swing and the Arc Blade); other hits ring off it.
-Vanilla health stops at 1,024, so it counts its 1,000,000 itself, and its health and its purple boss bar show the
-share that's left. Effects don't take on it, it can't be pushed, it never despawns, and when it falls it comes apart
+Its health is its 1,000,000: vanilla stops max health at 1,024, but AttributeFix, in the pack, lifts that to
+1,000,000, so Jade shows its real health, as ATM 10 shows the Piglich's. Its purple boss bar shows the share that's left.
+It still counts its body itself (`entropy/EntropyMonster.java`), so without AttributeFix its health shows the share left. Effects don't take on it, it can't be pushed, it never despawns, and when it falls it comes apart
 standing over three seconds. A spawn egg puts it anywhere for testing.
 
 It fights with one attack at a time, a second's breath between them, each on its own cooldown:
@@ -952,8 +953,8 @@ Entropy builds its constructs out of what it has unmade: stone split with its vi
 on its own yet: they wait on the Breach and the Fold. Until then each has a spawn egg, for testing.
 
 They're built to stand up to the Eternal Blade: the Blade's 10,000 a hit (15,000 for a critical hit or an Arc Blade)
-takes two to five hits to break one. Vanilla health stops at 1,024, so each counts its own body, as Entropy does
-(`entropy/EntropyMonster.java`), and its health bar shows the share that's left; nothing heals them. Any other hit
+takes two to five hits to break one. Each counts its own body, as Entropy does (`entropy/EntropyMonster.java`), and
+its max health is its body, so its health is what's left of it; nothing heals them. Any other hit
 lands (it knocks them back and draws them) but does at most 20, however hard it hits, so only the Blade can break
 them. At [the Breach](#the-breach), before the Blade, they can only be held off. Their hits are made for the
 Fold, where the Eternal Armor is at its weakest; outside it they can't touch a player in a full set.

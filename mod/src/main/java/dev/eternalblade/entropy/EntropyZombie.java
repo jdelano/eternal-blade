@@ -32,7 +32,7 @@ public class EntropyZombie extends EntropyMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.MAX_HEALTH, BODY)
             .add(Attributes.ATTACK_DAMAGE, 120.0)
             .add(Attributes.ARMOR, 6.0)
             .add(Attributes.MOVEMENT_SPEED, 0.25)

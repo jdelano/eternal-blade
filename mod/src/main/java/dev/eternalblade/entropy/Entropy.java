@@ -197,7 +197,7 @@ public class Entropy extends EntropyMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.MAX_HEALTH, BODY)
             .add(Attributes.ATTACK_DAMAGE, SLAM_DAMAGE)
             .add(Attributes.MOVEMENT_SPEED, 0.22)
             .add(Attributes.FOLLOW_RANGE, 64.0)

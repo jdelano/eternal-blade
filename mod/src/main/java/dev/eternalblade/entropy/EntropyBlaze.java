@@ -48,7 +48,7 @@ public class EntropyBlaze extends EntropyMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.MAX_HEALTH, BODY)
             .add(Attributes.ATTACK_DAMAGE, 100.0)
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MOVEMENT_SPEED, 0.23)

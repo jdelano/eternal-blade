@@ -7,6 +7,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -18,17 +20,17 @@ import net.minecraft.world.level.storage.ValueOutput;
  * body. They're allies: their bolts and arcs pass through one another, and none of them turns on another.
  *
  * <p>They're built to stand up to the Eternal Blade, which kills anything else in one hit: each has a <b>body</b> of
- * tens of thousands of points (a million, for Entropy). Vanilla health stops at 1,024, so each keeps its own count:
- * damage, after its armor, comes off the body, and its health shows the share that's left (of 1,024, its max health).
- * Stone doesn't mend: nothing heals them.
+ * tens of thousands of points (a million, for Entropy). Damage, after its armor, comes off the body, and its health
+ * follows it. Its max health is its body ({@link #BODY} in each), so its health is the body itself, as Jade and the like
+ * show it: vanilla stops max health at 1,024, but AttributeFix, in the pack, lifts that to 1,000,000. Without it, its
+ * health shows the share of the body that's left, of whatever max health it has. Stone doesn't mend: nothing heals
+ * them.
  *
  * <p>Only the Blade really harms them. Any other hit lands, so it knocks them back and draws them, but does at most
  * {@link #OTHER_HIT}: nothing else can kill them, however hard it hits (MFFS's Exterminating Module shocks for over two
  * billion). Damage that bypasses invulnerability ({@code /kill}) is let through whole.
  */
 public abstract class EntropyMonster extends Monster {
-    /** Max health: the most vanilla allows, so the share left shows as finely as it can. */
-    public static final double MAX_HEALTH = 1024.0;
     /** The most any hit but the Blade's does. */
     public static final float OTHER_HIT = 20.0F;
     private final float maxBody;
@@ -82,14 +84,17 @@ public abstract class EntropyMonster extends Monster {
 
     private void setBody(float value) {
         body = Mth.clamp(value, 0.0F, maxBody);
-        super.setHealth(body <= 0.0F ? 0.0F : Math.max(0.01F, getMaxHealth() * body / maxBody));
+        float max = getMaxHealth();
+        super.setHealth(body <= 0.0F ? 0.0F : max == maxBody ? body : Math.max(0.01F, max * body / maxBody));
     }
 
     /** Health set from outside (a command, another mod) sets the body to the same share. */
     @Override
     public void setHealth(float health) {
         super.setHealth(health);
-        if (maxBody > 0.0F) body = maxBody * getHealth() / getMaxHealth();
+        if (maxBody <= 0.0F) return;
+        float max = getMaxHealth();
+        body = max == maxBody ? getHealth() : maxBody * getHealth() / max;
     }
 
     @Override
@@ -105,6 +110,10 @@ public abstract class EntropyMonster extends Monster {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        setBody(input.getFloatOr("body", maxBody * getHealth() / getMaxHealth()));
+        float share = getHealth() / getMaxHealth();
+        // One saved before its max health was its body kept the old 1,024: it takes its body's again.
+        AttributeInstance maxHealth = getAttribute(Attributes.MAX_HEALTH);
+        if (maxHealth != null) maxHealth.setBaseValue(maxBody);
+        setBody(input.getFloatOr("body", maxBody * share));
     }
 }
