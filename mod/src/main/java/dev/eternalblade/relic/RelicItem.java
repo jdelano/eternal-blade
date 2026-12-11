@@ -1,6 +1,8 @@
 package dev.eternalblade.relic;
 
 import dev.eternalblade.EternalBlade;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -28,7 +30,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /**
  * A Relic: worn in the Relic slots Curios adds for the pack. Its perks last as long as it's worn, in every chapter after
- * the one that made it.
+ * the one that made it. The Eternal Crown gives every Relic's perk at once ({@link CrownPerks}), through the same code.
  */
 public class RelicItem extends Item implements ICurioItem {
     /** How long the effects a Relic keeps up last. Night vision starts to flicker below 200 ticks, so this stays above. */
@@ -65,33 +67,54 @@ public class RelicItem extends Item implements ICurioItem {
     @Override
     public CurioAttributeModifiers getDefaultCurioAttributeModifiers(ItemStack stack) {
         CurioAttributeModifiers.Builder modifiers = CurioAttributeModifiers.builder();
-        switch (relic) {
-            case TIDEWALKERS_ASTROLABE -> {
-                // Mining underwater runs at 20% speed by default; this brings it to full speed.
-                add(modifiers, Attributes.SUBMERGED_MINING_SPEED, "submerged_mining", 0.8, Operation.ADD_VALUE);
-                add(modifiers, NeoForgeMod.SWIM_SPEED, "swim_speed", 1.0, Operation.ADD_MULTIPLIED_BASE);
-                add(modifiers, Attributes.WATER_MOVEMENT_EFFICIENCY, "water_movement", 1.0, Operation.ADD_VALUE);
-            }
-            case SKYWARD_GYROSCOPE -> {
-                add(modifiers, NeoForgeMod.CREATIVE_FLIGHT, "flight", 1.0, Operation.ADD_VALUE);
-                add(modifiers, Attributes.FALL_DAMAGE_MULTIPLIER, "no_fall_damage", -1.0, Operation.ADD_MULTIPLIED_TOTAL);
-                add(modifiers, Attributes.KNOCKBACK_RESISTANCE, "knockback", 1.0, Operation.ADD_VALUE);
-                add(modifiers, Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, "explosion_knockback", 1.0, Operation.ADD_VALUE);
-            }
-            default -> {}
+        for (AttributePerk perk : attributePerks(relic)) {
+            modifiers.addModifier(perk.attribute(), new AttributeModifier(EternalBlade.id("relic/" + perk.name()), perk.amount(), perk.op()));
         }
         return modifiers.build();
     }
 
-    private static void add(CurioAttributeModifiers.Builder modifiers, Holder<Attribute> attribute, String name, double amount, Operation op) {
-        modifiers.addModifier(attribute, new AttributeModifier(EternalBlade.id("relic/" + name), amount, op));
+    /** The part of a Relic's perk that's an attribute modifier. The Crown carries them all, under IDs of its own. */
+    public record AttributePerk(Holder<Attribute> attribute, String name, double amount, Operation op) {}
+
+    public static List<AttributePerk> attributePerks(Relic relic) {
+        List<AttributePerk> perks = new ArrayList<>();
+        switch (relic) {
+            case TIDEWALKERS_ASTROLABE -> {
+                // Mining underwater runs at 20% speed by default; this brings it to full speed.
+                perks.add(new AttributePerk(Attributes.SUBMERGED_MINING_SPEED, "submerged_mining", 0.8, Operation.ADD_VALUE));
+                perks.add(new AttributePerk(NeoForgeMod.SWIM_SPEED, "swim_speed", 1.0, Operation.ADD_MULTIPLIED_BASE));
+                perks.add(new AttributePerk(Attributes.WATER_MOVEMENT_EFFICIENCY, "water_movement", 1.0, Operation.ADD_VALUE));
+            }
+            case SKYWARD_GYROSCOPE -> {
+                perks.add(new AttributePerk(NeoForgeMod.CREATIVE_FLIGHT, "flight", 1.0, Operation.ADD_VALUE));
+                perks.add(new AttributePerk(Attributes.FALL_DAMAGE_MULTIPLIER, "no_fall_damage", -1.0, Operation.ADD_MULTIPLIED_TOTAL));
+                perks.add(new AttributePerk(Attributes.KNOCKBACK_RESISTANCE, "knockback", 1.0, Operation.ADD_VALUE));
+                perks.add(new AttributePerk(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE, "explosion_knockback", 1.0, Operation.ADD_VALUE));
+            }
+            case STORMEYE_ANCHOR -> {
+                // Storms' shelter attributes (Storms 1.11.0): at 1 the wind can't move the wearer, earthquakes can't
+                // throw them, and blizzards, sand storms and eyewalls don't blind them. Looked up by name, so the mod
+                // runs without Storms.
+                for (String name : List.of("wind_resistance", "quake_resistance", "storm_sight")) {
+                    BuiltInRegistries.ATTRIBUTE.get(Identifier.fromNamespaceAndPath("storms", name))
+                            .ifPresent(attribute -> perks.add(new AttributePerk(attribute, name, 1.0, Operation.ADD_VALUE)));
+                }
+            }
+            default -> {}
+        }
+        return perks;
     }
 
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         LivingEntity wearer = slotContext.entity();
-        if (wearer.level().isClientSide()) return;
+        // Under the Crown, CrownPerks keeps every Relic's perk up already.
+        if (wearer.level().isClientSide() || Relics.wearsCrown(wearer)) return;
+        keepPerk(wearer, relic);
+    }
 
+    /** Keeps a Relic's perk up, each tick the Relic (or the Crown) is worn. Server side only. */
+    public static void keepPerk(LivingEntity wearer, Relic relic) {
         // Effects the Relic blocks can't be applied (see RelicEvents), but the wearer may already have had them.
         wearer.getActiveEffects().stream()
                 .map(MobEffectInstance::getEffect)
@@ -119,7 +142,12 @@ public class RelicItem extends Item implements ICurioItem {
     @Override
     public void onUnequip(SlotContext slotContext, ItemStack newStack, ItemStack stack) {
         LivingEntity wearer = slotContext.entity();
-        if (wearer.level().isClientSide() || newStack.is(this)) return;
+        if (wearer.level().isClientSide() || newStack.is(this) || Relics.wearsCrown(wearer)) return;
+        dropPerk(wearer, relic);
+    }
+
+    /** Takes away the effects {@link #keepPerk} kept up, once nothing worn gives them any more. Server side only. */
+    public static void dropPerk(LivingEntity wearer, Relic relic) {
         switch (relic) {
             case EMBER_CORE -> dropEffect(wearer, MobEffects.FIRE_RESISTANCE);
             case LUMEN_LENS -> dropEffect(wearer, MobEffects.NIGHT_VISION);

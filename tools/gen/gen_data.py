@@ -117,9 +117,12 @@ lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through 
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
 # The Eternal Armor is built as far as its defense (armor/EternalArmor): a full set can't be hurt outside the Fold.
+# The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere.
 for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
-    lang[f"item.{NS}.{iid}.lore.1"] = "Wear all four pieces: nothing can hurt you, except in the Fold."
-    lang[f"item.{NS}.{iid}.lore.2"] = "Its other powers come in a later version."
+    lines = (["The nine Relics, fused: it gives every Relic's perk."] if iid == "eternal_crown" else []) + [
+        "Wear all four pieces: nothing can hurt you, except in the Fold.", "Its other powers come in a later version."]
+    for n, line in enumerate(lines, 1):
+        lang[f"item.{NS}.{iid}.lore.{n}"] = line
 lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the help of %2$s's Eternal Blade",
              f"death.attack.{NS}.eternal_blade.item": "%1$s met eternity with the help of %2$s's %3$s",
              f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})

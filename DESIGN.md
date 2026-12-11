@@ -511,7 +511,11 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
 - **Everything a fully upgraded MekaSuit gives:** radiation immunity, breathing anywhere, removal of harmful
   effects, night vision, auto-feeding, speed, jump boost and step assist, no fall damage, an item magnet and frost
   walking. The companion mod implements these itself, so the armor doesn't depend on any Mekanism port's internals.
-- **All nine Relic perks**, through the Crown.
+- **All nine Relic perks**, through the Crown. *Built* (`relic/CrownPerks.java`): a player wearing the Crown has every
+  Relic's perk, as though all nine were in their Curios slots, in every dimension (the Fold included, where each
+  Relic counters one of Entropy's weapons) and without the other three pieces. It opens every vault door and takes the
+  Maelstrom's heart, as the matching Relic does. Wearing a Relic as well changes nothing, except that the Astrolabe's
+  swim speed and underwater mining speed add to the Crown's. The Dynamo Heart's part waits on the Uplink, as it does for the Relic.
 - **Invincible, except in the Fold:** once built, the armor should feel all-powerful, like Modern
   Industrialization's Quantum Armor in ATM 10. A fully charged full set blocks all damage from every source in every
   dimension but the Fold. In the Fold the shield takes hits first; once it's empty, the armor protects about as well
@@ -774,7 +778,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
   sleeping clears the storms that aren't pinned.
 - **1.11.0,** from the spec "Storms: changes for The Eternal Blade", which gives the details and tests:
   1. **Storm shelter attributes** `storms:wind_resistance`, `storms:quake_resistance` and `storms:storm_sight` (0 to
-     1, read on both sides), for the Stormeye Anchor to set to 1. The `storms:wind_immune` tag works only by entity
+     1, read on both sides), which the Stormeye Anchor (and the Eternal Crown) set to 1. The `storms:wind_immune` tag works only by entity
      type.
   2. **The `storms.storm_lightning` tag on storm lightning bolts,** so the Anchor can cancel the strike itself and not
      only its damage (vanilla's `thunderHit` still sets the player alight). A Weather Controller's strikes don't carry
@@ -827,11 +831,10 @@ from the same list of mods.
   the story. Two caches sell one random find from an FTB Quests reward table.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
-- **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Stormeye Anchor's
-  wind, earthquake and storm-sight parts (Storms 1.11.0's shelter attributes, above, which the Anchor doesn't set
-  yet) and the Dynamo Heart (it
-  waits on the Uplink). The Anchor already blocks hail, storm lightning, tornado and debris damage, and pulls players
-  out of the void.
+- **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Dynamo Heart's (it
+  waits on the Uplink). The Stormeye Anchor blocks hail, storm lightning, tornado and debris damage, pulls players out
+  of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
+  earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
@@ -929,8 +932,9 @@ from the vault's chest.
 **Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
 Eternal Forge, the Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
-completed yet. **The Eternal Armor's defense is built:** a full set can't be hurt outside the Fold; its flight, the
-MekaSuit's perks, the Relic perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
+completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set can't be hurt outside
+the Fold, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's); the
+MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink.
 
 ## Still to decide

@@ -15,7 +15,6 @@ import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import top.theillusivec4.curios.api.CuriosApi;
 
 /** The Relic perks that work through game events rather than a worn item's tick. */
 public final class RelicEvents {
@@ -35,10 +34,8 @@ public final class RelicEvents {
 
     /** Damage types in a worn Relic's {@code relic_immune} tag do nothing. */
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        var curios = CuriosApi.getCuriosInventoryOrNull(event.getEntity());
-        if (curios == null) return;
         for (Relic relic : Relic.values()) {
-            if (event.getSource().is(relic.immuneTo()) && curios.isEquipped(relic.item())) {
+            if (event.getSource().is(relic.immuneTo()) && Relics.isWearing(event.getEntity(), relic)) {
                 event.setCanceled(true);
                 return;
             }
