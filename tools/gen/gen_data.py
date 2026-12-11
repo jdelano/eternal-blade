@@ -101,7 +101,7 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
-    "breach_stabilizer": "Breach Stabilizer", "uplink": "Uplink",
+    "breach_stabilizer": "Breach Stabilizer",
     "eternium_generator": "Eternium Generator", "eternium_frame": "Eternium Frame",
     "fold_gate_controller": "Fold Gate Controller", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
@@ -115,6 +115,16 @@ for iid, name in LATER.items():
 # Protection. A right-click throws an Arc Blade (entity/ArcBlade.java), 15,000 to everything it cuts through.
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
+lang[f"item.{NS}.eternal_blade.lore.3"] = "Each throw draws 100M FE from your Uplink."
+lang[f"message.{NS}.arc_blade.no_power"] = "The Arc Blade needs 100M FE from your Uplink, and your reserve is short."
+# The Uplink and the Dynamo Heart (power/): Uplinks fill their owner's reserve, the Heart draws on it, wherever they are.
+lang[f"block.{NS}.uplink"] = "Uplink"
+for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side", "and sends it to its owner's reserve,",
+                          "for the Dynamo Heart to draw on in any dimension."], 1):
+    lang[f"block.{NS}.uplink.lore.{n}"] = line
+lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
+lang[f"message.{NS}.shield.down"] = "Your shield is down!"
+lang[f"tooltip.{NS}.shield"] = "Shield: %s / %s"
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
 # Entropy's creatures (entropy/): stone-split constructs, the flying Resonator and Entropy's own body. Nothing spawns
 # them yet but their spawn eggs. Their models and textures are drawn in entropy_art.py.
@@ -127,11 +137,13 @@ lang[f"entity.{NS}.entropy_bolt"] = "Entropy Bolt"
 lang[f"entity.{NS}.resonant_arc"] = "Resonant Arc"
 lang[f"entity.{NS}.entropy_stone"] = "Entropy Stone"
 lang[f"effect.{NS}.paralysis"] = "Paralysis"
-# The Eternal Armor is built as far as its defense (armor/EternalArmor): a full set can't be hurt outside the Fold.
-# The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere.
+# The Eternal Armor (armor/): a full set can't be hurt outside the Fold, and in the Fold the chestplate's shield takes
+# hits first. The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere, the Dynamo Heart's included.
 for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
     lines = (["The nine Relics, fused: it gives every Relic's perk."] if iid == "eternal_crown" else []) + [
-        "Wear all four pieces: nothing can hurt you, except in the Fold.", "Its other powers come in a later version."]
+        "Wear all four pieces: nothing can hurt you, except in the Fold."] + (
+        ["In the Fold, its shield takes hits before the armor.", "The Dynamo Heart fills it from your Uplink."]
+        if iid == "eternal_chestplate" else []) + ["Its other powers come in a later version."]
     for n, line in enumerate(lines, 1):
         lang[f"item.{NS}.{iid}.lore.{n}"] = line
 # The Eternal Forge (mod/.../forge/): a 3×3×3 multiblock, with these parts and a Block of Nether Star in the middle.
@@ -492,6 +504,10 @@ storage("minecraft:nether_star", f"{NS}:nether_star_block", "nether_star_block")
 shaped("waygate_core", ["ATA", "UNU", "RRR"], {"A": "mekanism:alloy_atomic", "T": "mekanism:teleportation_core",
        "U": "mekanism:ultimate_control_circuit", "N": "minecraft:nether_star", "R": "#c:ingots/refined_obsidian"},
        f"{NS}:waygate_core", mods=("mekanism",))
+# The Uplink (chapter 8): a Flux Controller, which charges gear wirelessly, given a Teleportation Core's reach.
+shaped("uplink", ["CTC", "PFP", "CEC"], {"C": "mekanism:ultimate_control_circuit", "T": "mekanism:teleportation_core",
+       "P": "fluxnetworks:flux_plug", "F": "fluxnetworks:flux_controller", "E": "mekanism:energy_tablet"},
+       f"{NS}:uplink", mods=("mekanism", "fluxnetworks"))
 shaped("mining_teleporter", ["RER", "EPE", "RRR"], {"R": "#c:ingots/refined_obsidian", "E": "minecraft:ender_pearl",
        "P": "minecraft:diamond_pickaxe"}, f"{NS}:mining_teleporter", mods=("mekanism",))
 storage(f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block", "compressed_nether_star_block")
@@ -593,8 +609,9 @@ VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
                                        "forge_output_hatch")]
-write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:mining_teleporter", f"{NS}:waygate_core"]})
-write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS})
+write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:mining_teleporter", f"{NS}:waygate_core",
+                                                                     f"{NS}:uplink"]})
+write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + [f"{NS}:uplink"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
     write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
@@ -622,6 +639,7 @@ def block_loot(block, conditions=()):
 for b in METAL:
     block_loot(b.split(":")[1])
 block_loot("waygate_core")
+block_loot("uplink")
 for b in FORGE_BLOCKS:
     block_loot(b.split(":")[1])
 block_loot("mining_teleporter", [{"condition": "minecraft:block_state_property", "block": f"{NS}:mining_teleporter",
@@ -923,6 +941,17 @@ def forge_part(name, face):
 for name, face in [("forge_casing", None), ("relic_mount", "north"), ("forge_power_port", "north"), ("forge_input_hatch", "up"),
                    ("forge_output_hatch", "north"), ("eternal_forge", "north")]:
     forge_part(name, face)
+# The Uplink: the Forge's plate on its sides (a mast sending out arcs) and top (a dish), its arcs and dish glowing
+# (forge_art.py), a plain casing underneath.
+write(f"assets/{NS}/models/block/uplink.json", {"parent": "minecraft:block/block", "textures": {
+      "particle": f"{NS}:block/uplink_side", "side": f"{NS}:block/uplink_side", "top": f"{NS}:block/uplink_top",
+      "bottom": f"{NS}:block/forge_casing", "side_glow": f"{NS}:block/uplink_side_glow", "top_glow": f"{NS}:block/uplink_top_glow"},
+      "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+          d: {"texture": "#top" if d == "up" else "#bottom" if d == "down" else "#side", "cullface": d} for d in SIDES}},
+                   {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False, "faces": {
+          d: {"texture": "#top_glow" if d == "up" else "#side_glow", "cullface": d} for d in SIDES if d != "down"}}]})
+write(f"assets/{NS}/blockstates/uplink.json", {"variants": {"": {"model": f"{NS}:block/uplink"}}})
+item_def("uplink", f"{NS}:block/uplink")
 # The heart has no block item: torn out, it's the Heart of the Engine, drawn as the block.
 glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow", item=False)
 item_def("engine_heart", f"{NS}:block/maelstrom_heart")

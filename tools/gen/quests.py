@@ -1760,7 +1760,9 @@ c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
 c.q("flux", *P["flux"], "Flux Networks", [
     "Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points: Plugs take power in, Points give it out, anywhere, between dimensions too. A Controller runs the network. Set them to Unlimited."],
     [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["flux_dust"], rewards=[levels(3)])
-c.q("uplink", *P["uplink"], "The Uplink", ["The Uplink takes any power fed into it and sends it to its owner's gear, in any dimension."],
+c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (two billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.",
+    "",
+    "Keep its chunk loaded while you're away, or nothing reaches it."],
     [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
 c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's plans are on her bench. Build her Breach Stabilizer and keep it powered."],
     [item(EB + "breach_stabilizer")], deps=["uplink"], rewards=[levels(5)])
@@ -1930,9 +1932,9 @@ c.q("generator", 7.5, 1.5, "The Eternium Generator", [
 c.q("crown", 10, -3, "The Eternal Crown", ["Put the Relics you've been wearing and five Eternium Ingots in the Forge's input and press Forge. It fuses them into the Crown, which keeps all nine perks, for 360 billion FE: twenty minutes of a 15M FE/t plant. The set on its mounts stays where it is."],
     [item(EB + "eternal_crown")], deps=["eternium"], rewards=[levels(10)])
 c.q("armor", 10, -1, "The Eternal Armor", [
-    "Wear all four pieces, Crown included, and nothing can hurt you anywhere but the Fold. It also gives everything a fully upgraded MekaSuit gives, creative flight, and an energy shield charged through the Uplink. In the Fold, Entropy drains a full shield in a handful of hits, so keep the power flowing."],
+    "Wear all four pieces, Crown included, and nothing can hurt you anywhere but the Fold. It also gives everything a fully upgraded MekaSuit gives, creative flight, and an energy shield charged through the Uplink. In the Fold the shield takes hits before the armor does: a thousand points of damage, five billion FE when full. Entropy drains it in a handful of hits, and the Dynamo Heart in the Crown refills it from your Uplink reserve as fast as power arrives, so keep the power flowing."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw draws power through the Uplink."],
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw draws 100M FE from your Uplink reserve."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Fourteen Eternium Frame blocks, shaped like a full Nether portal frame, one of them the Gate Controller with the Fold Coordinates in its slot.",

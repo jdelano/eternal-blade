@@ -2,6 +2,7 @@ package dev.eternalblade.item;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.entity.ArcBlade;
+import dev.eternalblade.power.UplinkReserves;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -44,7 +45,9 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Its secondary fire is a right-click: it throws an {@link ArcBlade}, then rests {@link #ARC_COOLDOWN} ticks. A
  * right-click on a block or creature that does something (a door, a chest, a villager) does that instead, as with any
- * item. The FE each throw draws through the Uplink waits on the Uplink.
+ * item. Each throw draws {@link #ARC_COST} FE from the thrower's Uplink reserve ({@link UplinkReserves}); with too
+ * little there, nothing is thrown (in creative, throws are free). The Dynamo Heart always leaves a throw's worth in the
+ * reserve when it charges the shield.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID)
 public class EternalBladeItem extends LoreItem {
@@ -53,6 +56,8 @@ public class EternalBladeItem extends LoreItem {
     private static final double SPEED = 1.6;
     /** Ticks between Arc Blades (a draft, to be set in play-testing against Entropy). */
     public static final int ARC_COOLDOWN = 30;
+    /** FE a throw draws from the Uplink reserve (a draft): a tick of a well-built 100M FE/t plant. */
+    public static final long ARC_COST = 100_000_000L;
 
     public EternalBladeItem(Properties properties) {
         super(properties);
@@ -70,6 +75,15 @@ public class EternalBladeItem extends LoreItem {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel server) {
+            UplinkReserves reserves = UplinkReserves.get(server.getServer());
+            if (!player.hasInfiniteMaterials()) {
+                if (reserves.reserve(player.getUUID()) < ARC_COST) {
+                    player.sendOverlayMessage(Component.translatable("message.eternalblade.arc_blade.no_power"));
+                    level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.6F, 1.8F);
+                    return InteractionResult.FAIL;
+                }
+                reserves.take(player.getUUID(), ARC_COST);
+            }
             server.addFreshEntity(ArcBlade.thrownBy(player));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.3F);

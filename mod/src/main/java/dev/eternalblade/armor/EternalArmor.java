@@ -1,7 +1,6 @@
 package dev.eternalblade.armor;
 
 import dev.eternalblade.EternalBlade;
-import dev.eternalblade.item.LoreItem;
 import dev.eternalblade.registry.ModItems;
 import java.util.Map;
 import net.minecraft.core.component.DataComponents;
@@ -33,8 +32,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * through: falling out of the world, and {@code /kill}.
  *
  * <p>With a piece off, or in the Fold, damage is worked out as for any armor, from the pieces' armor and toughness:
- * each piece a point of each above its dragonsteel counterpart ({@link ArmorStats}), so it's never a step back. The
- * shield that takes Entropy's hits first waits on the Uplink.
+ * each piece a point of each above its dragonsteel counterpart ({@link ArmorStats}), so it's never a step back. In
+ * the Fold, the shield on the chestplate takes hits before the armor does ({@link EternalShield}).
  */
 @EventBusSubscriber(modid = EternalBlade.MODID)
 public final class EternalArmor {
@@ -70,7 +69,7 @@ public final class EternalArmor {
 
     /** All four pieces: any one missing, and the set protects only as armor does. */
     public static boolean wearsFullSet(LivingEntity entity) {
-        for (Map.Entry<EquipmentSlot, DeferredItem<LoreItem>> piece : ModItems.ETERNAL_ARMOR.entrySet()) {
+        for (Map.Entry<EquipmentSlot, DeferredItem<EternalArmorItem>> piece : ModItems.ETERNAL_ARMOR.entrySet()) {
             if (!entity.getItemBySlot(piece.getKey()).is(piece.getValue().get())) return false;
         }
         return true;

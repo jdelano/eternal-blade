@@ -162,7 +162,6 @@ def machine(name, c, mark):
     def f(d):
         d.rectangle([1, 1, 14, 14], fill=shade(c, 0.8)); d.rectangle([3, 3, 12, 12], fill=shade(c, 1.1)); mark(d)
     later(name, f)
-machine("uplink", (60, 70, 90), lambda d: (d.line([(8, 12), (8, 4)], fill=WHITE + (255,)), d.arc([4, 2, 12, 8], 200, 340, fill=CYAN + (255,))))
 machine("eternium_generator", (60, 60, 70), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=CYAN + (255,)))
 machine("meridian_engine", (50, 40, 60), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=(200, 30, 60, 255)))
 machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6, 9), (10, 12)], fill=PURPLE + (255,)))

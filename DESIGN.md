@@ -574,7 +574,7 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   Relic's perk, as though all nine were in their Curios slots, in every dimension (the Fold included, where each
   Relic counters one of Entropy's weapons) and without the other three pieces. It opens every vault door and takes the
   Maelstrom's heart, as the matching Relic does. Wearing a Relic as well changes nothing, except that the Astrolabe's
-  swim speed and underwater mining speed add to the Crown's. The Dynamo Heart's part waits on the Uplink, as it does for the Relic.
+  swim speed and underwater mining speed add to the Crown's. The Dynamo Heart's part works through the Uplink, as it does for the Relic (see the shield, below).
 - **Invincible, except in the Fold:** once built, the armor should feel all-powerful, like Modern
   Industrialization's Quantum Armor in ATM 10. A fully charged full set blocks all damage from every source in every
   dimension but the Fold. In the Fold the shield takes hits first; once it's empty, the armor protects about as well
@@ -587,13 +587,37 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   toughness a piece), each piece a point of each above its dragonsteel counterpart (5, 15, 11 and 5; 5), so it's never
   a step back. Against hits the size of the chapters' it cuts no more than dragonsteel (both reach the 80% most armor
   can); against far bigger ones it holds up better (a 200-damage hit: 60% cut, to dragonsteel's 30%), which matters
-  when setting Entropy's damage. That's all the set has in the Fold until the shield is built. Until the Uplink exists, the set needs no charge. Only players get this: a mob
+  when setting Entropy's damage. In the Fold, the shield (below) stands in front of all this. Outside the Fold the set needs no charge. Only players get this: a mob
   that picks up the pieces wears them as armor.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
   Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, so
   surviving the fight takes a huge amount of FE per tick flowing into the Uplink. Powering it is the last build
   challenge: fusion, fission turbines, Powah reactors, or all of them.
+  *Built* (`armor/EternalShield.java`, `power/`; all the numbers are drafts):
+  - **The shield** is FE kept on the Eternal Chestplate: **1,000 points of damage, 5,000,000 FE a point**, so five
+    billion FE full. In the Fold, a player in the full set takes hits on it first: each point of damage a hit does,
+    before armor, costs a point, and only what it can't cover reaches the armor, which takes its usual share of that.
+    It takes what armor would (blows, arrows, blasts, fire); what goes through armor goes through it too (falls,
+    drowning, poison, wither, and Entropy's weapons, which the Crown stops anyway, the Verdict among them). It soaks
+    hits at the armor step of the damage, so the moment's grace after a hit works as usual. A hit on it throws pale
+    blue sparks with a chime; when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
+    construct's hit (120 to 150) about a seventh. The chestplate shows the charge as a bar under its icon and a
+    tooltip line, and in the Fold a pale blue bar just over the armor row shows it, pulsing below a quarter.
+  - **The Uplink** is a block (`power/UplinkBlock.java`), bound to whoever places it (one a machine placed is bound to
+    the first player who uses it). It takes FE on every side with no cap and puts it straight into its owner's
+    **reserve** (`UplinkReserves`, saved with the world), which holds up to **two billion FE**; every Uplink a player
+    owns feeds the same reserve. It takes only what the reserve has room for, so once the reserve is full the power
+    stays in the base (an Induction Matrix is the real bank). Using it shows whose it is, the reserve and the FE a
+    tick coming in. Its chunk must be loaded. Recipe: a Flux Controller with a Teleportation Core, two Flux Plugs,
+    four Ultimate Control Circuits and an Energy Tablet.
+  - **The Dynamo Heart** (worn, or in the Crown; `power/DynamoHeart.java`) draws on the reserve every tick, in any
+    dimension: first to fill the shield, if the chestplate is on, then to charge powered gear worn or held (the armor
+    slots, the off hand and the selected slot: a MekaSuit, say). It always leaves one Arc Blade's worth in the
+    reserve. So the shield refills as fast as power arrives: at 15M FE/t, 60 points a second, about one construct's
+    hits every two seconds; at 100M FE/t, 400 a second, enough for Entropy and a couple of constructs at once.
+  - Testing commands (game masters): `/eternalblade shield fill|empty [players]` and
+    `/eternalblade uplink fill|empty|info [players]`.
 
 **Its look** is drawn by hand, pixel by pixel, in `tools/gen/eternium_art.py` (called by `gen_textures.py`), after
 John's concept sheet and his sample of the helm, in a dark, regal palette: blackened steel plate, deep royal-blue
@@ -626,8 +650,9 @@ model the wearer has.
   and breaks on the first solid block. It's thrown with a right-click rather than a key of its own because the likely
   keys are taken in the pack (R alone is bound by Iris, Building Gadgets, Crystalix and Ice and Fire, and every mod
   bound to a key acts on it), and a right-click on a door, chest or villager still does that instead. The cooldown is
-  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. The FE each
-  throw draws waits on the Uplink.
+  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. Each throw draws
+  **100M FE** (a draft: a tick of a well-built plant) from the thrower's Uplink reserve; with less there, nothing is
+  thrown and the game says why (in creative, throws are free).
 - **Its death message:** "*X* met eternity with the help of *Y*'s Eternal Blade", for a hit or an Arc Blade.
 - **Its look** is drawn by hand in `eternium_art.py` too: a long blade, steel and royal blue with a violet fuller, a
   straight bronze crossguard, a grip three wraps long and a bronze pommel, the guard and pommel each set with a violet
@@ -895,7 +920,7 @@ big the fight is, and the server sends only the start.
 | 600,000 | **The Shockwave** | A blow of 20 through armor that throws you about twenty blocks up and away, out of flight; the fall does the rest | Skyward Gyroscope |
 | 500,000 | **The Fallout** | 30 seconds of Poison III and Wither III, kept up the whole time | Leadheart Filter |
 | 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
-| 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (draining the Eternal Armor's shield comes with the shield) | Dynamo Heart |
+| 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (it never reaches the Eternal Armor's shield: the shield guards only the full set, whose Crown stops it) | Dynamo Heart |
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
 | 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it | The Last Breath Locket brings its wearer back, whatever its cooldown, with Regeneration and Absorption, and its cooldown isn't spent |
 
@@ -1058,8 +1083,8 @@ from the same list of mods.
   the story. Two caches sell one random find from an FTB Quests reward table.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
-- **The Relic perks that need nothing from a later phase:** all of each Relic's perk except the Dynamo Heart's (it
-  waits on the Uplink). The Stormeye Anchor blocks hail, tornado and debris damage, stops storm lightning striking its
+- **The Relic perks that need nothing from a later phase:** all of each Relic's perk, the Dynamo Heart's too now that the
+  Uplink is built. The Stormeye Anchor blocks hail, tornado and debris damage, stops storm lightning striking its
   wearer at all (not only its damage: a strike would still set them alight), pulls players out of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
@@ -1156,13 +1181,13 @@ from the same list of mods.
 the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
 from the vault's chest.
 
-**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach and the Uplink, the
+**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach, the
 Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
 completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set can't be hurt outside
-the Fold, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's); the
-MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
-15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink. **The
+the Fold, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
+Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's perks come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
+15,000, each Arc Blade for 100M FE from the Uplink (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
@@ -1172,7 +1197,8 @@ turns its nine weapons on the fight every 100,000 of its body, the Verdict last 
 ## Still to decide
 
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
-   well built), then set the shield and Arc Blade costs to match.
+   well built), then tune the shield and Arc Blade costs to match (drafts set: 1,000 points at 5M FE a point, a
+   two-billion-FE reserve, 100M FE a throw).
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
    testing.

@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.power.UplinkBlock;
 import dev.eternalblade.block.HeartPedestalBlock;
 import dev.eternalblade.block.FoldPortalBlock;
 import dev.eternalblade.block.MaelstromHeartBlock;
@@ -131,6 +132,16 @@ public final class ModBlocks {
             props -> new ForgePortBlock(ForgeStructure.Role.OUTPUT, props), () -> forge(5));
     public static final DeferredBlock<EternalForgeBlock> ETERNAL_FORGE = BLOCKS.registerBlock("eternal_forge", EternalForgeBlock::new,
             () -> forge(9));
+
+    /** The Uplink: takes FE and sends it to its owner's reserve, for the Dynamo Heart (dev.eternalblade.power). */
+    public static final DeferredBlock<UplinkBlock> UPLINK = BLOCKS.registerBlock("uplink", UplinkBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0f, 1200.0f)
+                    .pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> 9)
+                    .sound(SoundType.NETHERITE_BLOCK));
 
     static {
         for (Relic relic : Relic.values()) {

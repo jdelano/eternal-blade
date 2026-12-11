@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/uplink"
+    "model": "eternalblade:block/uplink"
   }
 }

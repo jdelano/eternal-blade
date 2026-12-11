@@ -1,4 +1,4 @@
-"""The Eternal Forge's blocks, drawn pixel by pixel in the Eternal Armor's palette (eternium_art.PALETTE): blackened
+"""The Eternal Forge's blocks, and the Uplink's, drawn pixel by pixel in the Eternal Armor's palette (eternium_art.PALETTE): blackened
 steel plate with bronze rivets and a violet seam, the Relic Mounts' bronze-framed recesses, a gold bolt on the Power
 Port, blue and orange grates on the Input and Output Hatches (as Mekanism colours its input and output sides), and
 the panel's readout and violet Forge button.
@@ -22,6 +22,7 @@ PALETTE.update({
     "o": (150, 70, 14), "Q": (240, 140, 40),        # output: orange
     "y": (110, 84, 30), "Y": (255, 220, 80),        # power: a gold bolt, dull until the Forge is whole
     "e": (40, 130, 150), "E": (110, 220, 235),      # the panel's readout
+    "u": (60, 110, 170), "U": (143, 216, 255),      # the Uplink's signal: the shield's pale blue
 })
 
 def sprite(rows):
@@ -74,6 +75,16 @@ FORGE = plate(["k" * 12, "kDDDDDDDDDDk", "kDDDDDDDDDDk", "kDDDDDDDDDDk", "k" * 1
 FORGE_GLOW = glow([CLEAR, "..EE.EEE.E..", CLEAR, "..PPPPPPvv..", CLEAR, CLEAR, CLEAR,
                    "...PPPVVV...", "...PPVVVv...", "...VVVvvv...", CLEAR, CLEAR])
 
+# The Uplink: on each side a mast sending out arcs, in a bronze frame; on top a dish round a glowing core.
+UPLINK_MAST = ["kkkkkkkk", "kDuDDuDk", "kuDDDDuk", "kuDUUDuk", "kuDCCDuk", "kDuCCuDk", "kDCCCCDk", "kkkkkkkk"]
+UPLINK_SIDE = framed("C", "c", UPLINK_MAST)
+UPLINK_SIDE_GLOW = glow([CLEAR, CLEAR] + [".." + "".join(ch if ch in "uU" else "." for ch in r) + ".." for r in UPLINK_MAST]
+                        + [CLEAR, CLEAR])
+UPLINK_DISH = ["gOggggggggOg", "ggggkkkkgggg", "gggkGWWGkggg", "ggkGsuusGkgg", "gkGsuDDusGkg", "gkWuDUUDuWkg",
+               "gkWuDUUDuWkg", "gkGsuDDusGkg", "ggkGsuusGkgg", "gggkGssGkggg", "ggggkkkkgggg", "gOggggggggOg"]
+UPLINK_TOP = plate(UPLINK_DISH)
+UPLINK_TOP_GLOW = glow(["".join(ch if ch in "uU" else "." for ch in r) for r in UPLINK_DISH])
+
 BLOCKS = {
     "forge_casing": (CASING, CASING_GLOW),
     "relic_mount": (MOUNT, MOUNT_GLOW),
@@ -81,6 +92,8 @@ BLOCKS = {
     "forge_input_hatch": (INPUT, INPUT_GLOW),
     "forge_output_hatch": (OUTPUT, OUTPUT_GLOW),
     "eternal_forge": (FORGE, FORGE_GLOW),
+    "uplink_side": (UPLINK_SIDE, UPLINK_SIDE_GLOW),
+    "uplink_top": (UPLINK_TOP, UPLINK_TOP_GLOW),
 }
 
 def lit(name):
@@ -98,7 +111,7 @@ def draw(root):
 
 # --- The 3D preview
 
-GLOWS = {PALETTE[c] for c in "PYEvV"}
+GLOWS = {PALETTE[c] for c in "PYEvVuU"}
 
 def project(view, k):
     c, s = math.cos(math.pi / 6) * k, math.sin(math.pi / 6) * k

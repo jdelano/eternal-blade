@@ -2,6 +2,7 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalArmor;
+import dev.eternalblade.armor.EternalArmorItem;
 import dev.eternalblade.item.EngineHeartItem;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.item.JournalItem;
@@ -76,7 +77,7 @@ public final class ModItems {
     /** How the Eternal Armor looks worn (assets/eternalblade/equipment/eternium.json). */
     public static final ResourceKey<EquipmentAsset> ETERNIUM_ARMOR = ResourceKey.create(EquipmentAssets.ROOT_ID, EternalBlade.id("eternium"));
     /** The Eternal Armor's pieces by slot: a full set can't be hurt outside the Fold (armor/EternalArmor). */
-    public static final Map<EquipmentSlot, DeferredItem<LoreItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
+    public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
     private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
             "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);
 
@@ -123,7 +124,9 @@ public final class ModItems {
             ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),
                     () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
         }
-        for (String id : List.of("breach_stabilizer", "uplink", "eternium_generator",
+        ITEMS.registerItem("uplink", props -> new LoreBlockItem(ModBlocks.UPLINK.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
+        for (String id : List.of("breach_stabilizer", "eternium_generator",
                 "eternium_frame", "fold_gate_controller", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
             if (id.equals("eternal_blade")) { // built: 10,000 damage a hit, and the Arc Blade
@@ -131,8 +134,8 @@ public final class ModItems {
                 continue;
             }
             EquipmentSlot slot = WORN.get(id);
-            if (slot != null) { // built as far as its defense
-                ETERNAL_ARMOR.put(slot, ITEMS.registerItem(id, LoreItem::new, () -> EternalArmor.properties(slot)));
+            if (slot != null) { // built: its defense, and the shield on the chestplate
+                ETERNAL_ARMOR.put(slot, ITEMS.registerItem(id, props -> new EternalArmorItem(slot, props), () -> EternalArmor.properties(slot)));
                 continue;
             }
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));

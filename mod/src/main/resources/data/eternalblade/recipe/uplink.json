@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fluxnetworks"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "mekanism:ultimate_control_circuit",
+    "T": "mekanism:teleportation_core",
+    "P": "fluxnetworks:flux_plug",
+    "F": "fluxnetworks:flux_controller",
+    "E": "mekanism:energy_tablet"
+  },
+  "pattern": [
+    "CTC",
+    "PFP",
+    "CEC"
+  ],
+  "result": {
+    "id": "eternalblade:uplink"
+  }
+}

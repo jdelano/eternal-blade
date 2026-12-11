@@ -11,6 +11,7 @@
     "eternalblade:forge_input_hatch",
     "eternalblade:forge_output_hatch",
     "eternalblade:mining_teleporter",
-    "eternalblade:waygate_core"
+    "eternalblade:waygate_core",
+    "eternalblade:uplink"
   ]
 }

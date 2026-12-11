@@ -103,7 +103,10 @@ public class WeaponEffect extends MobEffect {
         });
     }
 
-    /** The Siphon: it drinks 3 a second. (Draining the Eternal Armor's shield comes with the shield.) */
+    /**
+     * The Siphon: it drinks 3 a second. It never reaches the Eternal Armor's shield: the shield guards only a player
+     * in the full set, whose Crown carries the Dynamo Heart's perk, and that stops the Siphon.
+     */
     public static MobEffect siphon() {
         return new WeaponEffect(EntropyWeapon.SIPHON.color(), ParticleTypes.SCRAPE, 20, hurts(EntropyWeapon.SIPHON_DAMAGE, 3.0F));
     }

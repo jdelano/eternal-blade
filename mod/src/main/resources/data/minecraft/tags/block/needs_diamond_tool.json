@@ -9,6 +9,7 @@
     "eternalblade:forge_casing",
     "eternalblade:forge_power_port",
     "eternalblade:forge_input_hatch",
-    "eternalblade:forge_output_hatch"
+    "eternalblade:forge_output_hatch",
+    "eternalblade:uplink"
   ]
 }

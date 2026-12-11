@@ -1,0 +1,110 @@
+package dev.eternalblade.armor;
+
+import dev.eternalblade.EternalBlade;
+import dev.eternalblade.fold.Fold;
+import dev.eternalblade.registry.ModComponents;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+
+/**
+ * The Eternal Armor's energy shield (DESIGN.md, "The Eternal Armor"). Its charge is FE kept on the chestplate
+ * ({@link ModComponents#SHIELD}); the Dynamo Heart fills it from the wearer's Uplink reserve
+ * ({@link dev.eternalblade.power.DynamoHeart}). A full shield is {@link #POINTS} points of damage, {@link #FE_PER_POINT}
+ * FE a point (drafts, to be tuned in play).
+ *
+ * <p>In the Fold, a player in the full set takes hits on the shield first: each point of damage a hit does, before
+ * armor, costs a point of shield, and only what the shield can't cover reaches the armor. It takes what armor would
+ * take (blows, arrows, blasts, fire); what goes through armor (falls, drowning, poison, wither, and Entropy's weapons,
+ * the Verdict among them) goes through the shield too. Outside the Fold the full set can't be hurt anyway.
+ *
+ * <p>It soaks the hit at the armor step of the damage, so the moment's grace after a hit works as usual: a second hit
+ * inside it costs the shield only what it does beyond the first, as it would cost health.
+ */
+@EventBusSubscriber(modid = EternalBlade.MODID)
+public final class EternalShield {
+    public static final int POINTS = 1_000;
+    public static final long FE_PER_POINT = 5_000_000L;
+    /** A full shield: five billion FE. */
+    public static final long CAPACITY = POINTS * FE_PER_POINT;
+    /** The pale blue of the shield, its bar and its sparks: Ada's color. */
+    public static final int COLOR = 0x8FD8FF;
+    private static final DustParticleOptions SPARK = new DustParticleOptions(COLOR, 1.2F);
+
+    private EternalShield() {}
+
+    /** The Eternal Chestplate, which carries the shield's charge. */
+    public static boolean isChestplate(ItemStack stack) {
+        var chest = dev.eternalblade.registry.ModItems.ETERNAL_ARMOR.get(EquipmentSlot.CHEST);
+        return chest != null && chest.isBound() && stack.is(chest.get());
+    }
+
+    /** The FE in a chestplate's shield. */
+    public static long charge(ItemStack chest) {
+        return Math.max(0, Math.min(CAPACITY, chest.getOrDefault(ModComponents.SHIELD.get(), 0L)));
+    }
+
+    public static void setCharge(ItemStack chest, long fe) {
+        long value = Math.max(0, Math.min(CAPACITY, fe));
+        if (value != charge(chest)) chest.set(ModComponents.SHIELD.get(), value);
+    }
+
+    /** The shield's points left: a point for each {@link #FE_PER_POINT}. */
+    public static float points(ItemStack chest) {
+        return charge(chest) / (float) FE_PER_POINT;
+    }
+
+    /** Whether the shield stands between this player and harm: in the Fold, in the full set. */
+    public static boolean guards(Player player) {
+        return Fold.is(player.level()) && EternalArmor.wearsFullSet(player);
+    }
+
+    @SubscribeEvent
+    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !guards(player)) return;
+        if (event.getSource().is(DamageTypeTags.BYPASSES_ARMOR)) return;
+        if (charge(player.getItemBySlot(EquipmentSlot.CHEST)) <= 0) return;
+        // The armor step: the damage arriving there is what's left after the moment's grace, before armor.
+        event.getContainer().addModifier(DamageContainer.Reduction.ARMOR, (container, armorReduction) -> {
+            float incoming = container.getNewDamage();
+            ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+            long fe = charge(chest);
+            if (incoming <= 0 || fe <= 0 || !isChestplate(chest)) return armorReduction;
+            float absorbed = Math.min(incoming, fe / (float) FE_PER_POINT);
+            long left = Math.max(0, fe - (long) Math.ceil(absorbed * (double) FE_PER_POINT));
+            setCharge(chest, left);
+            soaked(player, absorbed, left == 0);
+            // The armor takes its usual share of what got past.
+            float past = incoming - absorbed;
+            return absorbed + past * (armorReduction / incoming);
+        });
+    }
+
+    /** Sparks and a ring where the shield took a hit; if that emptied it, it goes down with a crack. */
+    private static void soaked(ServerPlayer player, float absorbed, boolean down) {
+        ServerLevel level = player.level();
+        double x = player.getX(), y = player.getY() + player.getBbHeight() / 2, z = player.getZ();
+        int sparks = Math.min(40, 6 + (int) (absorbed / 10));
+        level.sendParticles(SPARK, x, y, z, sparks, 0.45, 0.6, 0.45, 0.02);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, sparks / 2, 0.4, 0.6, 0.4, 0.1);
+        level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.2F, 1.6F);
+        level.playSound(null, x, y, z, SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 0.6F, 1.5F);
+        if (down) {
+            level.playSound(null, x, y, z, SoundEvents.SHIELD_BREAK.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
+            level.playSound(null, x, y, z, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.shield.down"));
+        }
+    }
+}
