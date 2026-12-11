@@ -495,8 +495,9 @@ freezing or shock). The Disassembler sets its damage by its power: it still does
 on top of its damage, and keeps them up the chain. Mekanism keeps the Disassembler from taking any enchantment, so
 the companion mod lets an anvil put sword-enchantment books on it (not Unbreaking or Mending: it doesn't wear); a
 Disassembler made from an enchanted sword keeps that sword's. The Eternal Blade is in the swords tag, so it takes them
-at a table or an anvil too, and it keeps the Disassembler's when it's forged; it doesn't sweep, though, since a sweep
-would carry its whole hit to everything nearby (its reach to many is the Arc Blade).
+at a table or an anvil too, and it keeps the Disassembler's when it's forged. Like any sword it sweeps, and a sweep
+carries its hit (with Sweeping Edge III, three quarters of it) to everything round the target: John wants it to feel
+all-powerful.
 
 ### Breathing on the Moon
 
