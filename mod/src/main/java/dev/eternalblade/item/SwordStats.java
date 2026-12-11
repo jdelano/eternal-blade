@@ -3,17 +3,24 @@ package dev.eternalblade.item;
 import java.util.List;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.registries.MekanismItems;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import org.jspecify.annotations.Nullable;
@@ -21,7 +28,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * The sword chain's numbers (DESIGN.md, "The sword chain"): each tier's attack damage, so every sword hits harder than
  * the one it's crafted from, as {@link dev.eternalblade.armor.ArmorStats} does for armor. The damage is what a hit does,
- * the player's own 1 included, as the tooltip shows it. Copper and iron keep vanilla's; each sword keeps its own speed.
+ * the player's own 1 included, as the tooltip shows it. Copper, iron, the Undergarden's, imperium, supremium and
+ * dragonsteel keep their mods' own, which already climb; each sword keeps its own speed.
  *
  * <p>The swords' default components are changed, so it reaches every sword, old ones included, except one whose
  * attribute modifiers were changed by hand. The Atomic Disassembler sets its damage itself as its power changes, so its
@@ -38,13 +46,9 @@ public final class SwordStats {
             new Tier("mysticalagriculture:inferium_sword", 11),
             new Tier("mysticalagriculture:prudentium_sword", 13),
             new Tier("mysticalagriculture:tertium_sword", 15),
-            new Tier("mysticalagriculture:imperium_sword", 17),
-            new Tier("mysticalagriculture:supremium_sword", 20),
-            new Tier("iceandfire:dragonsteel_fire_sword", 24),
-            new Tier("iceandfire:dragonsteel_ice_sword", 24),
-            new Tier("iceandfire:dragonsteel_lightning_sword", 24));
-    /** A charged Atomic Disassembler's hit (Mekanism's own is 21). */
-    public static final double DISASSEMBLER = 28;
+            new Tier("mysticalagriculture:imperium_sword", 17));
+    /** A charged Atomic Disassembler's hit (Mekanism's own is 21): over dragonsteel's 28, as each tier is over the last. */
+    public static final double DISASSEMBLER = 32;
     private static final Identifier BASE_DAMAGE = Item.BASE_ATTACK_DAMAGE_ID;
 
     private SwordStats() {}
@@ -52,6 +56,7 @@ public final class SwordStats {
     public static void register(IEventBus modBus, IEventBus gameBus) {
         modBus.addListener(SwordStats::onModifyComponents);
         gameBus.addListener(EventPriority.LOW, SwordStats::onItemAttributes);
+        gameBus.addListener(SwordStats::onAnvil);
     }
 
     private static void onModifyComponents(ModifyDefaultComponentsEvent event) {
@@ -77,6 +82,45 @@ public final class SwordStats {
             }
         }
         return builder.build();
+    }
+
+    /**
+     * At an anvil, a book of sword enchantments goes on the Atomic Disassembler, as it would on a sword: Mekanism keeps the
+     * Disassembler from taking any, so one made from a bare sword could never get Sharpness, and the Blade forged from
+     * it keeps what it has. Enchantments that only keep a tool from wearing out (Unbreaking, Mending) stay off it: it
+     * doesn't wear. Levels add up as at any anvil: two of the same level make the next, up to the most.
+     */
+    private static void onAnvil(AnvilUpdateEvent event) {
+        ItemStack left = event.getLeft(), right = event.getRight();
+        if (!left.is(MekanismItems.ATOMIC_DISASSEMBLER.get()) || !right.is(Items.ENCHANTED_BOOK)) return;
+        ItemEnchantments book = right.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+        ItemEnchantments.Mutable result = new ItemEnchantments.Mutable(left.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+        ItemStack sword = new ItemStack(Items.NETHERITE_SWORD);
+        int cost = 0;
+        for (var entry : book.entrySet()) {
+            Holder<Enchantment> enchantment = entry.getKey();
+            int level = entry.getIntValue();
+            if (!enchantment.value().isSupportedItem(sword)) continue;
+            if (enchantment.value().definition().supportedItems().unwrapKey().filter(ItemTags.DURABILITY_ENCHANTABLE::equals).isPresent()) continue;
+            boolean clash = false;
+            for (Holder<Enchantment> other : result.keySet()) {
+                if (!other.equals(enchantment) && !Enchantment.areCompatible(other, enchantment)) clash = true;
+            }
+            if (clash) continue;
+            int current = result.getLevel(enchantment);
+            int next = current == level ? Math.min(level + 1, enchantment.value().getMaxLevel()) : Math.max(current, level);
+            if (next <= current) continue;
+            result.set(enchantment, next);
+            cost += next * Math.max(1, enchantment.value().getAnvilCost() / 2);
+        }
+        if (cost == 0) return;
+        ItemStack out = left.copy();
+        out.set(DataComponents.ENCHANTMENTS, result.toImmutable());
+        String name = event.getName();
+        if (name != null && !name.isBlank()) out.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        event.setOutput(out);
+        event.setXpCost(Math.min(39, cost));
+        event.setMaterialCost(1);
     }
 
     /**

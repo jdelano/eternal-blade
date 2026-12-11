@@ -28,6 +28,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
@@ -37,6 +38,8 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.event.AddAttributeTooltipsEvent;
 import net.neoforged.neoforge.event.GatherSkippedAttributeTooltipsEvent;
 import mekanism.api.energy.IEnergyContainer;
@@ -74,7 +77,8 @@ public class EternalBladeItem extends LoreItem {
     }
 
     public static Item.Properties properties() {
-        return new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().attributes(ItemAttributeModifiers.builder()
+        // Enchanted as a sword is (it's in the swords tag), at a table or an anvil; it keeps those it was forged with too.
+        return new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().enchantable(15).attributes(ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, SPEED - Attributes.DEFAULT_ATTACK_SPEED,
                         AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build());
@@ -95,6 +99,15 @@ public class EternalBladeItem extends LoreItem {
         long fe = energy == null ? 0 : IEnergyConversionHelper.INSTANCE.feConversion().convertTo(energy.getEnergy());
         GearPower.setCharge(blade, fe);
         return blade;
+    }
+
+    /**
+     * A sword for enchanting (it's in the swords tag), but it doesn't sweep: a sweep would carry its full 10,000 to
+     * everything round the target. Its reach to many at once is the Arc Blade.
+     */
+    @Override
+    public boolean canPerformAction(ItemInstance stack, ItemAbility ability) {
+        return ability != ItemAbilities.SWORD_SWEEP && super.canPerformAction(stack, ability);
     }
 
     /** Throws an Arc Blade. The cooldown keeps this from being called again until it's done. */

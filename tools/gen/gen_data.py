@@ -743,6 +743,8 @@ write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORG
                                                           + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
+# The Eternal Blade is a sword: enchanted as one, at a table or an anvil (Sharpness, Looting, Fire Aspect and the rest).
+write("data/minecraft/tags/item/swords.json", {"values": [f"{NS}:eternal_blade"]})
 # Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
 CONSTRUCTS = [f"{NS}:{e}" for e in ("entropy_zombie", "entropy_skeleton", "entropy_blaze", "resonator", "entropy")]
 for tag in ("no_oxygen_needed", "infection_immune"):

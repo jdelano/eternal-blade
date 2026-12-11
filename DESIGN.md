@@ -476,20 +476,27 @@ and wear, so a sword enchanted early keeps its enchantments all the way up, into
 | Prudentium | Mystical Agriculture's own, from the inferium sword | 13 (10) |
 | Tertium | Mystical Agriculture's own, from the prudentium sword | 15 (13) |
 | Imperium | Mystical Agriculture's own, from the tertium sword | 17 |
-| Supremium | Mystical Agriculture's own, from the imperium sword | 20 (24) |
-| Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt | 24 (28) |
-| Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle | 28 charged (21) |
+| Supremium | Mystical Agriculture's own, from the imperium sword | 24 |
+| Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt | 28 |
+| Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle | 32 charged (21) |
 | Eternal Blade | The Atomic Disassembler and two Eternium Ingots, in the Eternal Forge | 10,000 |
 
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
 mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
-than the one it's made from, a point a tier at first and more as the chapters' foes grow. Before this, utherium out-hit
-diamond, netherite and inferium tied it, and the Disassembler hit softer than the swords it's made from. Like the
+than the one it's made from, a point a tier at first, then bigger jumps from imperium on (John's call: the late jumps
+feel earned). Supremium and dragonsteel keep their mods' own numbers. Before this, utherium out-hit diamond, netherite
+and inferium tied it, and the Disassembler hit softer than the swords it's made from. Like the
 armor's, it changes the swords' default components, so swords already made change too; each keeps its own speed (all
 1.6 hits a second) and its own extras (utherium's bonus against the Undergarden's creatures, dragonsteel's burning,
 freezing or shock). The Disassembler sets its damage by its power: it still does Mekanism's 4 when empty, and rises to
-28 as it charges (Mekanism's own reaches 21). Ice and Fire's config keeps 25 as dragonsteel's base damage, which its
-other tools still use.
+32 as it charges (Mekanism's own reaches 21).
+
+**Enchanting:** every sword in the chain takes Sharpness V (and the other sword enchantments) at a table or an anvil,
+on top of its damage, and keeps them up the chain. Mekanism keeps the Disassembler from taking any enchantment, so
+the companion mod lets an anvil put sword-enchantment books on it (not Unbreaking or Mending: it doesn't wear); a
+Disassembler made from an enchanted sword keeps that sword's. The Eternal Blade is in the swords tag, so it takes them
+at a table or an anvil too, and it keeps the Disassembler's when it's forged; it doesn't sweep, though, since a sweep
+would carry its whole hit to everything nearby (its reach to many is the Arc Blade).
 
 ### Breathing on the Moon
 
