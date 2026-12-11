@@ -585,7 +585,19 @@
 			],
 			rewards: [
 				{
-					id: "725A529A8D67AC74",
+					id: "213FF83D98A1F351",
+					type: "command",
+					command: "/eternalblade workshop",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "A map to Ada's workshop",
+					icon: {
+						id: "minecraft:filled_map",
+						count: 1
+					}
+				},
+				{
+					id: "18D3C577D0DD5E70",
 					type: "item",
 					item: {
 						id: "stellaris:coal_torch",
@@ -594,7 +606,7 @@
 					count: 16
 				},
 				{
-					id: "18D3C577D0DD5E70",
+					id: "5ABA80E9C905C165",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -603,7 +615,7 @@
 					count: 5
 				},
 				{
-					id: "5ABA80E9C905C165",
+					id: "65B1389B20E3529C",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -1973,10 +1985,53 @@
 			]
 		},
 		{
+			id: "1EB9BEF248438D4B",
+			x: 12.25,
+			y: 2.0,
+			shape: "diamond",
+			dependencies: ["04B29BF27C954413"],
+			tasks: [
+				{
+					id: "56D13EFBA924A68A",
+					type: "item",
+					item: {
+						id: "eternalblade:stabilizer_plans",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "27D5768FFADAC23C",
+					type: "item",
+					item: {
+						id: "stellaris:desh_ingot",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4D7FC19C86666B35",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "6E6BFA8CD1B372C7",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "5C2FE9FB85320961",
 			x: 14.25,
 			y: 1.5,
-			dependencies: ["12436DD182C4BFEF"],
+			dependencies: ["12436DD182C4BFEF", "1EB9BEF248438D4B"],
 			tasks: [
 				{
 					id: "38D233887E4ED08A",

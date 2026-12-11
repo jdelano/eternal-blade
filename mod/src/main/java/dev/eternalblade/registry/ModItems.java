@@ -48,6 +48,9 @@ public final class ModItems {
      */
     public static final DeferredItem<SchematicItem> FORGE_PLANS = ITEMS.registerItem("forge_plans", SchematicItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Ada's plans for the Breach Stabilizer, on her bench in her workshop on the Moon; like a Schematic, they come back after crafting. */
+    public static final DeferredItem<SchematicItem> STABILIZER_PLANS = ITEMS.registerItem("stabilizer_plans", SchematicItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
     /** Torn out of the Maelstrom's wreck: Ilse Marrow's vault opens once it's set on the pedestal outside her door. */
     public static final DeferredItem<EngineHeartItem> ENGINE_HEART = ITEMS.registerItem("engine_heart", EngineHeartItem::new,

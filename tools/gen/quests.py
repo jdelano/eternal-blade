@@ -26,6 +26,12 @@ def waygate_map():
     return ({"_key": "waygate_map", "type": "command", "command": "/eternalblade waygate", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def workshop_map():
+    """A reward that runs /eternalblade workshop as the player: a map to Ada's workshop on the Moon (see AdaWorkshop in the mod)."""
+    title = "A map to Ada's workshop"
+    return ({"_key": "workshop_map", "type": "command", "command": "/eternalblade workshop", "permission_level": 2, "silent": True,
+             "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
 def town_map():
     """A reward that runs /eternalblade town map as the player: a map to the nearest of Halcyon's ruined towns."""
     title = "A map to the nearest ruined town"
@@ -1569,6 +1575,7 @@ P = {
     "flux_dust": (1.75, 1.5),
     "flux": (3.5, 1.5),
     "uplink": (5.25, 1.5),
+    "workshop": (12.25, 2.0),
     "stabilizer": (14.25, 1.5),
     "deuterium": (1.75, 3.25),
     "lithium": (1.75, 4.75),
@@ -1642,7 +1649,7 @@ c.q("moon", *P["moon"], "The Moon", [
     "A lander takes you down with the rocket and your cargo, and it explodes when it lands, hard enough to hurt: come in at full health and away from anything you care about. Take your rocket out of the lander. It's your way home.",
     "",
     "Gravity is a sixth of Earth's. Without air, fire won't burn and crops won't grow. Moon villages hold Aliens, who trade and don't mind the vacuum."],
-    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5)], size=1.25)
+    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25)
 
 # On the Moon
 c.q("desh", *P["desh"], "Desh", [
@@ -1764,8 +1771,13 @@ c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It tak
     "",
     "Keep its chunk loaded while you're away, or nothing reaches it."],
     [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
-c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's machine for opening a crack into the Fold, long enough to read where it is: desh round a Flux Core, two Teleportation Cores, an antimatter pellet and an Ultimate Control Circuit. It only reaches the Fold from the Moon, and it needs a billion FE to open the crack."],
-    [item(EB + "breach_stabilizer")], deps=["uplink"], rewards=[levels(5)])
+c.q("workshop", *P["workshop"], "Ada's Workshop", [
+    "Ada's workshop stands on the Moon's far side, where the map from your landing shows: a plated hall, and in front of it a round pad open to the sky. Her plans for the Breach Stabilizer are in the chest on her bench.",
+    "",
+    "The pad is the one place the Stabilizer can reach the Fold from. Come back to it with the Stabilizer and the power to run it."],
+    [item(EB + "stabilizer_plans")], deps=["moon"], rewards=[levels(3)], shape="diamond")
+c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's machine for opening a crack into the Fold, long enough to read where it is: her plans (they come back), desh, two Teleportation Cores, an antimatter pellet and an Ultimate Control Circuit. It needs a billion FE to open the crack, and it only reaches the Fold from her pad."],
+    [item(EB + "breach_stabilizer")], deps=["uplink", "workshop"], rewards=[levels(5)])
 
 # The Dynamo Heart and the Breach
 c.q("cores", *P["cores"], "The Heart's Parts", [
@@ -1778,9 +1790,9 @@ relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
     ["lander", "cores"])
 vault_quest(c, 8, *P["vault"], "The Breach", [
-    "Take the Stabilizer to the Moon and charge it: a billion FE, and room over it for the crack, three blocks across and six up. Use it, and use it again to confirm, and the Breach opens. Hold it for five minutes while the reading completes, and keep the Stabilizer fed: the reading takes 250k FE a tick, and stops while it's short. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
+    "Take the Stabilizer to Ada's workshop, set it in the middle of her pad and charge it: a billion FE, and room over it for the crack, three blocks across and six up. Use it, and use it again to confirm, and the Breach opens. Hold it for five minutes while the reading completes, and keep the Stabilizer fed: the reading takes 250k FE a tick, and stops while it's short. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
-    "You can't destroy what comes through. Nothing you carry can break Entropy's constructs, so don't try: this is a siege to survive, not a fight to win. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds, so draw them off and lead them away. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
+    "The crack is narrow, and only a sliver of each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and nothing you carry now will break that. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds. Their hits are as hard as ever, so keep the MekaSuit charged. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
     [item(EB + "fold_coordinates")], ["relic", "stabilizer"], built=False)
@@ -2223,7 +2235,7 @@ REWARDS = {
         "dragonsteel_armor": (5, ("mekanism:hdpe_sheet", 8)), "mekasuit": (10, ("mekanism:ultimate_control_circuit", 2)), "modules": (3, ("mekanism:module_base", 4)),
         "space_modules": (5, ("stellaris:desh_ingot", 4)), "advanced_space_modules": (5, "mekanism:module_energy_unit"),
         "flux_dust": (1, ("minecraft:redstone", 32)), "flux": (3, ("fluxnetworks:flux_point", 2)), "uplink": (5, ("minecraft:redstone_block", 8)),
-        "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
+        "workshop": (5, ("stellaris:desh_ingot", 2)), "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),
     },
     "chapter_9_deep_archive": {

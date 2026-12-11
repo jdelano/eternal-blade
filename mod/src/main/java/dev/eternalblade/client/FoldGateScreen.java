@@ -13,19 +13,32 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
 /**
- * The Fold Gate Controller's screen, in the Gate's colours: the Fold Coordinates' slot, how the Gate stands (what's
- * wrong with its frame and where, the card, charging or open), its charge (or, open, its reserve) as a pale blue bar,
- * and the power coming in.
+ * The Fold Gate Controller's screen, in the Gate's colours: the Fold Coordinates' slot; how the Gate stands (what's
+ * wrong with its frame and where, the card, charging or open); two bars, each with its numbers over it: the FE it holds
+ * against what it needs (90.4B to open, or, open, its 400M reserve), and the FE a tick coming in against the 4M a tick
+ * it takes to stay open (amber while that's short); and under them, when it opens or how long it holds.
  */
 public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
     private static final int PANEL = 0xFF16202E, EDGE_LIGHT = 0xFF57758F, EDGE_DARK = 0xFF0B1018, SLOT = 0xFF0E141E,
-            SLOT_EDGE = 0xFF2C3A4F, SEAM = 0xFF3C6EAA, BLUE = 0xFF8FD8FF, BLUE_DEEP = 0xFF1E3A5C, TEXT = 0xFFE4F2FF,
-            MUTED = 0xFF9DB4C8, WARN = 0xFFFF9A7A;
-    private static final int BAR_X = 8, BAR_Y = 70, BAR_W = 160, BAR_H = 10;
+            SLOT_EDGE = 0xFF2C3A4F, SEAM = 0xFF3C6EAA, BLUE = 0xFF8FD8FF, BLUE_DEEP = 0xFF1E3A5C, SHORT = 0xFFFFB347,
+            SHORT_DEEP = 0xFF4A3414, TEXT = 0xFFE4F2FF, MUTED = 0xFF9DB4C8, WARN = 0xFFFF9A7A;
+    private static final int BAR_X = 8, BAR_W = 160, BAR_H = 8;
+    /** Where each bar's label and the bar itself sit. */
+    private static final int HELD_Y = 66, RATE_Y = 92, NOTE_Y = 116;
 
     public FoldGateScreen(FoldGateMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 190);
-        this.inventoryLabelY = 96;
+        super(menu, inventory, title, 176, 218);
+        this.inventoryLabelY = FoldGateMenu.INVENTORY_Y - 12;
+    }
+
+    /** What the FE held is measured against: the charge and reserve while it's closed, the reserve while it's open. */
+    private long needed() {
+        return menu.open() ? FoldGateBlockEntity.RESERVE : FoldGateBlockEntity.CHARGE + FoldGateBlockEntity.RESERVE;
+    }
+
+    /** Whether the power coming in keeps it open (or, closed, would). */
+    private boolean enough() {
+        return menu.rate() >= FoldGateBlockEntity.UPKEEP;
     }
 
     @Override
@@ -47,16 +60,21 @@ public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
         graphics.fill(cx, cy + 19, cx + 20, cy + 20, SEAM);
         graphics.fill(cx, cy, cx + 1, cy + 20, SEAM);
         graphics.fill(cx + 19, cy, cx + 20, cy + 20, SEAM);
-        // The bar: the charge toward opening, or, open, the reserve.
-        graphics.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, SLOT_EDGE);
-        graphics.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, BLUE_DEEP);
-        int filled = (int) Math.min(BAR_W, BAR_W * (double) menu.stored() / full());
-        if (filled > 0) graphics.fill(x + BAR_X, y + BAR_Y, x + BAR_X + filled, y + BAR_Y + BAR_H, BLUE);
+        boolean low = menu.open() && menu.stored() < FoldGateBlockEntity.RESERVE / 2;
+        bar(graphics, y + HELD_Y + 10, menu.stored() / (double) needed(), low ? SHORT : BLUE, low ? SHORT_DEEP : BLUE_DEEP);
+        bar(graphics, y + RATE_Y + 10, menu.rate() / (double) FoldGateBlockEntity.UPKEEP, enough() ? BLUE : SHORT,
+                enough() ? BLUE_DEEP : SHORT_DEEP);
     }
 
-    /** What the bar fills toward: the charge and reserve while it's closed, the reserve while it's open. */
-    private long full() {
-        return menu.open() ? FoldGateBlockEntity.RESERVE : FoldGateBlockEntity.CHARGE + FoldGateBlockEntity.RESERVE;
+    private void bar(GuiGraphicsExtractor graphics, int top, double share, int color, int track) {
+        int x = leftPos + BAR_X;
+        graphics.fill(x - 1, top - 1, x + BAR_W + 1, top + BAR_H + 1, SLOT_EDGE);
+        graphics.fill(x, top, x + BAR_W, top + BAR_H, track);
+        int filled = (int) Math.round(BAR_W * Math.max(0.0, Math.min(1.0, share)));
+        if (filled > 0) {
+            graphics.fill(x, top, x + filled, top + BAR_H, color);
+            graphics.fill(x, top, x + filled, top + 1, 0x60FFFFFF);
+        }
     }
 
     @Override
@@ -67,13 +85,18 @@ public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
                 30, FoldGateMenu.CARD_Y + 4, menu.hasCard() ? MUTED : WARN, false);
         boolean trouble = !menu.open() && (!menu.frameWhole() || !menu.hasCard());
         List<FormattedCharSequence> lines = font.split(status(), imageWidth - 16);
-        for (int i = 0; i < Math.min(2, lines.size()); i++) graphics.text(font, lines.get(i), 8, 44 + 10 * i, trouble ? WARN : TEXT, false);
-        Component bar = Component.translatable(menu.open() ? "gui.eternalblade.gate.reserve" : "gui.eternalblade.gate.charge",
-                Power.format(menu.stored()), Power.format(full()));
-        graphics.text(font, bar, BAR_X + (BAR_W - font.width(bar)) / 2, BAR_Y + 1, TEXT, true);
-        Component power = Component.translatable(menu.open() ? "gui.eternalblade.gate.power.open" : "gui.eternalblade.gate.power",
-                Power.format(menu.rate()), Power.format(FoldGateBlockEntity.UPKEEP));
-        graphics.text(font, power, 8, 84, MUTED, false);
+        for (int i = 0; i < Math.min(2, lines.size()); i++) graphics.text(font, lines.get(i), 8, 42 + 10 * i, trouble ? WARN : TEXT, false);
+        graphics.text(font, Component.translatable(menu.open() ? "gui.eternalblade.gate.held.open" : "gui.eternalblade.gate.held",
+                amount(menu.stored()), amount(needed())), BAR_X, HELD_Y, TEXT, false);
+        graphics.text(font, Component.translatable("gui.eternalblade.gate.rate", amount(menu.rate()), amount(FoldGateBlockEntity.UPKEEP)),
+                BAR_X, RATE_Y, enough() ? TEXT : SHORT, false);
+        graphics.text(font, note(), BAR_X, NOTE_Y, MUTED, false);
+    }
+
+    /** An FE amount as people read it, without its unit: 45.2B, 3.2M. */
+    private static String amount(long fe) {
+        String text = Power.format(fe);
+        return text.endsWith(" FE") ? text.substring(0, text.length() - 3) : text;
     }
 
     private Component status() {
@@ -86,8 +109,20 @@ public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
                     at.getX(), at.getY(), at.getZ());
         }
         if (!menu.hasCard()) return Component.translatable("gui.eternalblade.gate.status.card");
-        long rate = menu.rate(), left = FoldGateBlockEntity.CHARGE + FoldGateBlockEntity.RESERVE - menu.stored();
-        if (rate <= 0) return Component.translatable("gui.eternalblade.gate.status.no_power");
-        return Component.translatable("gui.eternalblade.gate.status.charging", Power.time(left / rate));
+        return Component.translatable("gui.eternalblade.gate.status.charging");
+    }
+
+    /** Under the bars: when it opens at the power coming in now, or, open, whether that power holds it. */
+    private Component note() {
+        long rate = menu.rate();
+        if (menu.open()) {
+            if (enough()) return Component.translatable("gui.eternalblade.gate.note.holding");
+            long deficit = FoldGateBlockEntity.UPKEEP - rate;
+            return Component.translatable("gui.eternalblade.gate.note.failing", Power.time(menu.stored() / deficit));
+        }
+        if (rate <= 0) return Component.translatable("gui.eternalblade.gate.note.none");
+        long left = needed() - menu.stored();
+        if (left <= 0) return Component.translatable("gui.eternalblade.gate.note.ready");
+        return Component.translatable("gui.eternalblade.gate.note.opens", Power.time(left / rate));
     }
 }
