@@ -22,15 +22,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * model: it has no bow and fights up close, and the blade is never dropped.
  */
 public class EntropySkeleton extends EntropyMonster {
+    /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
+    public static final float BODY = 25_000.0F;
     public EntropySkeleton(EntityType<? extends EntropySkeleton> type, Level level) {
-        super(type, level);
+        super(type, level, BODY);
         this.xpReward = 10;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 30.0)
-            .add(Attributes.ATTACK_DAMAGE, 8.0)
+            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.ATTACK_DAMAGE, 140.0)
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MOVEMENT_SPEED, 0.27)
             .add(Attributes.FOLLOW_RANGE, 35.0);

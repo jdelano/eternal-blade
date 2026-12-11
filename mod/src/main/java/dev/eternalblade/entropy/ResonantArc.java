@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  * blocks it blocks the paralysis too, and a struck arc can be knocked back the way a ghast's fireball can.
  */
 public class ResonantArc extends AbstractHurtingProjectile {
-    public static final float DAMAGE = 4.0F;
+    public static final float DAMAGE = 60.0F;
     /** Three seconds. */
     public static final int PARALYSIS = 60;
     /** Blocks a tick. */

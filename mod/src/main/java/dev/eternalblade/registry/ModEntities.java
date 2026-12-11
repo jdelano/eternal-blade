@@ -6,6 +6,7 @@ import dev.eternalblade.entropy.Entropy;
 import dev.eternalblade.entropy.EntropyBlaze;
 import dev.eternalblade.entropy.EntropyBolt;
 import dev.eternalblade.entropy.EntropySkeleton;
+import dev.eternalblade.entropy.EntropyStone;
 import dev.eternalblade.entropy.EntropyZombie;
 import dev.eternalblade.entropy.ResonantArc;
 import dev.eternalblade.entropy.Resonator;
@@ -47,6 +48,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<ResonantArc>> RESONANT_ARC = ENTITIES.registerEntityType(
             "resonant_arc", ResonantArc::new, MobCategory.MISC, builder -> builder.sized(0.75F, 0.75F).noLootTable().fireImmune()
                     .clientTrackingRange(8).updateInterval(10));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EntropyStone>> ENTROPY_STONE = ENTITIES.registerEntityType(
+            "entropy_stone", EntropyStone::new, MobCategory.MISC, builder -> builder.sized(0.75F, 0.75F).noLootTable().fireImmune()
+                    .clientTrackingRange(8).updateInterval(2));
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {

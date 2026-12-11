@@ -12,11 +12,12 @@ public final class EntropyModels {
     public static final ModelLayerLocation BLAZE = layer("entropy_blaze");
     public static final ModelLayerLocation RESONATOR = layer("resonator");
     public static final ModelLayerLocation ENTROPY = layer("entropy");
+    public static final ModelLayerLocation STONE = layer("entropy_stone");
 
     private EntropyModels() {}
 
     public static void register(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        for (ModelLayerLocation layer : new ModelLayerLocation[] {ZOMBIE, SKELETON, BLAZE, RESONATOR, ENTROPY}) {
+        for (ModelLayerLocation layer : new ModelLayerLocation[] {ZOMBIE, SKELETON, BLAZE, RESONATOR, ENTROPY, STONE}) {
             event.registerLayerDefinition(layer, () -> Geometry.load(layer.model().getPath()));
         }
     }

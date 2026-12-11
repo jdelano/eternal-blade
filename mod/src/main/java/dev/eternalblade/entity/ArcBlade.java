@@ -1,5 +1,6 @@
 package dev.eternalblade.entity;
 
+import dev.eternalblade.entropy.EntropyStone;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModEntities;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -27,7 +28,8 @@ import net.neoforged.neoforge.entity.PartEntity;
 
 /**
  * The Eternal Blade's secondary fire: a spinning crescent that flies straight where the player looked, cuts through
- * every creature in its path for {@link #DAMAGE} Blade damage (each one once) and breaks on the first solid block.
+ * every creature in its path for {@link #DAMAGE} Blade damage (each one once), breaks any of Entropy's thrown stones it
+ * meets, and breaks on the first solid block.
  * It's never saved; one still in flight when its chunk unloads is simply gone.
  */
 public class ArcBlade extends Projectile {
@@ -110,6 +112,11 @@ public class ArcBlade extends Projectile {
             level.sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 1, 0, 0, 0, 0);
             level.sendParticles(GLOW, at.x, at.y, at.z, 12, 0.3, 0.3, 0.3, 0.05);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 1.4F);
+        }
+        // Entropy's thrown stones break in its path.
+        for (EntropyStone stone : level.getEntitiesOfClass(EntropyStone.class, area, Entity::isAlive)) {
+            AABB box = stone.getBoundingBox().inflate(REACH);
+            if (box.contains(a) || box.clip(a, b).isPresent()) stone.shatter(level);
         }
     }
 

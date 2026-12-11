@@ -419,6 +419,10 @@ def resonator():
         m.cube("jetpack", (x, 5, 0.5), (2, 3, 2), tipped(stone(BLUE, seed=19), 6.5))
     return m
 
+# Where Entropy's broken hand rests, in model space: (-10.5, 6, -2) in the torso, which stands at (0, 12, 0) leaning
+# forward by the hunch. Entropy.java and EntropyModel.java use the same point.
+HAND_REST = (-10.5, 18.32, -0.16)
+
 def entropy():
     m = Model("entropy", scale=4.0)
     rock = stone(crack=0.016, seed=30)
@@ -482,7 +486,9 @@ def entropy():
     m.part("right_fore", "torso", pivot=(-10, -2, -1), rot=(-HUNCH, 0, 0))
     m.cube("right_fore", (-2.5, 0, -2.5), (5, 6, 5), deep)
     m.cube("right_fore", (-0.5, -3, -0.5), (1, 3, 1), glow(3))
-    m.part("right_hand", "torso", pivot=(-10.5, 6, -2), rot=(-HUNCH, 0, 0))
+    # The hand hangs from the root, not the torso: it flies off on its beam to grab (EntropyModel places it), so it
+    # rests where the torso would put it, its hunch undone.
+    m.part("right_hand", pivot=HAND_REST)
     m.cube("right_hand", (-2.5, 0, -2.5), (5, 3, 5), rock)
     for x in (-2.5, -0.5, 1.5):
         m.cube("right_hand", (x, 3, -2.5), (1, 3, 1), stone(seed=44))
@@ -494,7 +500,14 @@ def entropy():
         m.cube(f"debris{i}", (-size / 2, -size / 2, -size / 2), (size, size, size), stone(crack=0.03, seed=50 + i))
     return m
 
-MODELS = [zombie, skeleton, blaze, resonator, entropy]
+def entropy_stone():
+    """One of the stones circling Entropy, thrown in its barrage: drawn as its own model, four times over like Entropy."""
+    m = Model("entropy_stone", scale=4.0)
+    m.part("stone")
+    m.cube("stone", (-1.5, -1.5, -1.5), (3, 3, 3), stone(crack=0.03, seed=50))
+    return m
+
+MODELS = [zombie, skeleton, blaze, resonator, entropy, entropy_stone]
 
 # --- Spawn eggs, the Paralysis icon and the projectiles
 
@@ -596,6 +609,21 @@ def entropy_bolt():
             elif r < 7: px[x, y] = VIOLET[1] + (110,)
     return img
 
+def beam():
+    """Entropy's beam, across (u) and along (v): a white core, violet light and a fading edge, the same all the way down."""
+    n = 16
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0)); px = img.load()
+    for x in range(n):
+        d = abs(x + 0.5 - n / 2)
+        if d < 1.5: col = (250, 244, 255, 255)
+        elif d < 3.5: col = VIOLET[4] + (240,)
+        elif d < 5.5: col = VIOLET[3] + (180,)
+        elif d < 7: col = VIOLET[2] + (90,)
+        else: col = VIOLET[1] + (30,)
+        for y in range(n):
+            px[x, y] = col
+    return img
+
 def draw(root):
     """root: the textures folder (assets/eternalblade/textures)."""
     geo = os.path.join(os.path.dirname(root), "geometry")
@@ -616,6 +644,7 @@ def draw(root):
     paralysis_icon().save(os.path.join(root, "mob_effect/paralysis.png"))
     resonant_arc().save(os.path.join(root, "entity/entropy/resonant_arc.png"))
     entropy_bolt().save(os.path.join(root, "entity/entropy/entropy_bolt.png"))
+    beam().save(os.path.join(root, "entity/entropy/beam.png"))
 
 # --- A preview: each model drawn from the front and a little to its left, lit from the upper left, glow on top.
 

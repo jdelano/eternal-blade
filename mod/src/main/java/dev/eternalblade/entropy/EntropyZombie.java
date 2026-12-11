@@ -18,19 +18,22 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A zombie half turned to cracked stone: slower to drop and harder hitting than a vanilla zombie, and the sun doesn't
- * burn it. Its voice is a zombie's, deeper.
+ * A zombie half turned to cracked stone. It fights like a zombie, but it takes two Eternal Blade hits to bring down and
+ * hits hard enough to hurt through the Eternal Armor in the Fold; the sun doesn't burn it. Its voice is a zombie's,
+ * deeper.
  */
 public class EntropyZombie extends EntropyMonster {
+    /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
+    public static final float BODY = 20_000.0F;
     public EntropyZombie(EntityType<? extends EntropyZombie> type, Level level) {
-        super(type, level);
+        super(type, level, BODY);
         this.xpReward = 10;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 40.0)
-            .add(Attributes.ATTACK_DAMAGE, 7.0)
+            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.ATTACK_DAMAGE, 120.0)
             .add(Attributes.ARMOR, 6.0)
             .add(Attributes.MOVEMENT_SPEED, 0.25)
             .add(Attributes.FOLLOW_RANGE, 35.0)

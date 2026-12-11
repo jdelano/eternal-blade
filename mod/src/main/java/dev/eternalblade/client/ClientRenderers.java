@@ -5,6 +5,7 @@ import dev.eternalblade.client.entropy.EntropyBlazeRenderer;
 import dev.eternalblade.client.entropy.EntropyModels;
 import dev.eternalblade.client.entropy.EntropyRenderer;
 import dev.eternalblade.client.entropy.EntropySkeletonRenderer;
+import dev.eternalblade.client.entropy.EntropyStoneRenderer;
 import dev.eternalblade.client.entropy.EntropyZombieRenderer;
 import dev.eternalblade.client.entropy.ResonatorRenderer;
 import dev.eternalblade.registry.ModBlockEntities;
@@ -36,6 +37,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.ENTROPY.get(), EntropyRenderer::new);
         event.registerEntityRenderer(ModEntities.ENTROPY_BOLT.get(), SpinningGlowRenderer.entropy("entropy_bolt", 0.6F, 20.0F));
         event.registerEntityRenderer(ModEntities.RESONANT_ARC.get(), SpinningGlowRenderer.entropy("resonant_arc", 1.3F, 50.0F));
+        event.registerEntityRenderer(ModEntities.ENTROPY_STONE.get(), EntropyStoneRenderer::new);
     }
 
     @SubscribeEvent

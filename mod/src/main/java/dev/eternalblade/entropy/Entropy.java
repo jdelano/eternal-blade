@@ -1,8 +1,12 @@
 package dev.eternalblade.entropy;
 
 import dev.eternalblade.item.EternalBladeItem;
+import dev.eternalblade.registry.ModEntities;
+import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,6 +26,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -32,43 +37,130 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.entity.PartEntity;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Entropy, in the body it built for itself: a hunched stone giant split with violet light, one arm massive and
- * hanging to the ground, the other broken into pieces held together by beams, stones orbiting it.
+ * hanging to the ground, the other broken into pieces held together by beams, six stones circling it.
  *
  * <p>Only the Eternal Blade hurts it ({@link EternalBladeItem#DAMAGE_TYPE}, the swing and the Arc Blade alike);
- * anything else rings off it. Its body holds {@link #BODY} points of damage, more than vanilla health allows (1024
- * at most), so it keeps the count itself: its health and its purple boss bar show the share that's left.
+ * anything else rings off it. Its body takes {@link #BODY} damage (see {@link EntropyMonster}), shown on a purple boss
+ * bar.
  *
- * <p>Its attacks are still being decided. For now it has one, a stand-in: it raises the great arm and brings it down
- * on the ground in front of it, hurting and throwing everything near.
+ * <p>Its attacks, besides the nine weapons the Relics counter (not built yet), one at a time with a breath between:
+ * <ul>
+ * <li><b>The slam:</b> when a target is in front of it and near the ground, it raises the great arm and brings it
+ *     down, hurting and throwing everything near where it lands.</li>
+ * <li><b>The barrage:</b> the six circling stones spin faster, then fly off one after another, turning after their
+ *     targets ({@link EntropyStone}). They take a while to form again.</li>
+ * <li><b>The hand:</b> the broken hand flies out on its beam and grabs a player, then drags them back for a slam. Any
+ *     hit by a player on the hand ({@link EntropyHand}) breaks its grip.</li>
+ * <li><b>The beam:</b> light gathers in the crack in its chest, then pours out in a beam that sweeps across the arena,
+ *     stopped only by blocks.</li>
+ * <li><b>The call:</b> from the second third of its body down, it calls its constructs through rifts around its
+ *     target, Resonators among them.</li>
+ * </ul>
+ * None of them can touch a player whose hits nothing can land on (the Eternal Armor outside the Fold): a hit that
+ * doesn't land grabs and throws no one.
  */
 public class Entropy extends EntropyMonster {
     public static final float BODY = 1_000_000.0F;
-    /** Ticks from raising the arm to the blow, then the whole slam. */
-    public static final int SLAM_WINDUP = 20, SLAM_TIME = 34;
-    public static final int SLAM_COOLDOWN = 60;
+    /** The model is drawn this many times over: about eight blocks tall. */
+    public static final float SCALE = 4.0F;
+
+    /** Its attacks, as clients see them for its animations. */
+    public static final int NONE = 0, SLAM = 1, BARRAGE = 2, HAND = 3, BEAM = 4, CALL = 5;
+    private static final int ATTACKS = 6;
+    /** Ticks between one attack's end and the next one's start. */
+    private static final int BREATH = 20;
+
+    public static final int SLAM_WINDUP = 20, SLAM_TIME = 34, SLAM_COOLDOWN = 60;
+    public static final float SLAM_DAMAGE = 200.0F;
     /** How far ahead the fist lands, and how far from there the blow reaches. */
     private static final double SLAM_AHEAD = 3.0, SLAM_RADIUS = 4.5;
-    private static final EntityDataAccessor<Integer> DATA_SLAM = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
+
+    public static final int STONES = 6;
+    public static final int BARRAGE_WINDUP = 20, BARRAGE_GAP = 4, BARRAGE_TIME = BARRAGE_WINDUP + STONES * BARRAGE_GAP,
+            BARRAGE_COOLDOWN = 160, STONES_REFORM = 120;
+
+    public static final int HAND_WINDUP = 12, HAND_REACH = 30, HAND_COOLDOWN = 200;
+    public static final float HAND_DAMAGE = 150.0F;
+    /** Blocks a tick, out and back; while dragging someone; how far it reaches; how close it must come to grab. */
+    private static final double HAND_SPEED = 1.6, HAND_DRAG_SPEED = 0.9, HAND_RANGE = 28.0, HAND_GRAB = 1.8;
+    private static final int REACHING = 0, DRAGGING = 1, RETURNING = 2;
+
+    public static final int BEAM_WINDUP = 30, BEAM_SWEEP = 50, BEAM_TIME = BEAM_WINDUP + BEAM_SWEEP, BEAM_COOLDOWN = 300;
+    /** Ticks at the end of the windup when it turns to where the sweep starts, a thin line of light showing the way. */
+    public static final int BEAM_SIGHT = 15;
+    public static final float BEAM_DAMAGE = 100.0F;
+    /** Degrees the beam sweeps, centered on its target; how fast it follows the target up and down. */
+    private static final float BEAM_ARC = 100.0F, BEAM_PITCH_RATE = 1.5F;
+    public static final double BEAM_RANGE = 48.0, BEAM_REACH = 1.2;
+
+    public static final int CALL_WINDUP = 30, CALL_TIME = 50, CALL_COOLDOWN = 600;
+    /** No more of its constructs than this near it, counting the ones already there. */
+    public static final int CONSTRUCTS = 8;
+
+    /**
+     * Points on its model, in the model's own pixels (y down, its front toward -z), from entropy_art.py: where the
+     * broken hand hangs and its middle, the end of the forearm it hangs from, the crack in its chest, and the circling
+     * stones' orbit.
+     */
+    public static final Vec3 HAND_REST = new Vec3(-10.5, 18.32, -0.16), HAND_MIDDLE = new Vec3(0.0, 3.0, 0.0),
+            FOREARM = new Vec3(-10.0, 16.38, -1.54), CHEST = new Vec3(0.0, 2.2, -7.2);
+    public static final float STONE_ORBIT = 15.0F;
+    public static final float[] STONE_HEIGHT = {-5.0F, -2.0F, 1.0F, -5.0F, -2.0F, 1.0F};
+
+    private static final EntityDataAccessor<Integer> DATA_ATTACK = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_ATTACK_TICK = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
+    /** Which of the six stones are thrown, a bit each. */
+    private static final EntityDataAccessor<Integer> DATA_STONES = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_HAND_OUT = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.BOOLEAN);
+    /** Where the hand's middle is while it's out, from Entropy's feet, in blocks. */
+    private static final EntityDataAccessor<Vector3fc> DATA_HAND = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.VECTOR3);
+    private static final EntityDataAccessor<Vector3fc> DATA_BEAM = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.VECTOR3);
+    /** How far the beam reaches before a block stops it; 0 when it's not shining. */
+    private static final EntityDataAccessor<Float> DATA_BEAM_LENGTH = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.FLOAT);
     private static final DustParticleOptions RIFT = new DustParticleOptions(0xA664EC, 2.0F);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), getDisplayName(),
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
-    private float body = BODY;
-    /** Ticks until a blow that can't hurt it rings again, so a flurry doesn't drown everything out. */
+    private final EntropyHand hand;
+    private final PartEntity<?>[] parts;
+
+    // The fight, on the server.
+    private final int[] cooldowns = new int[ATTACKS];
+    private int breath;
     private int ringCooldown;
+    private int stonesReform;
+    private @Nullable LivingEntity foe;
+    private Vec3 handAt = Vec3.ZERO;
+    private int handPhase;
+    private @Nullable LivingEntity held;
+    private float beamYaw, beamPitch, beamSweep;
+
+    // Where the hand and the beam were last tick and are this tick, to draw them smoothly between ticks.
+    private Vec3 handOffsetO = Vec3.ZERO, handOffsetNow = Vec3.ZERO, beamO = new Vec3(0.0, 0.0, 1.0), beamNow = beamO;
+    private boolean handWasOut;
 
     public Entropy(EntityType<? extends Entropy> type, Level level) {
-        super(type, level);
+        super(type, level, BODY);
+        this.hand = new EntropyHand(this);
+        this.parts = new PartEntity<?>[] {hand};
+        // The hand's id follows Entropy's, so the server and clients agree on it.
+        setId(ENTITY_COUNTER.getAndAdd(parts.length + 1) + 1);
         this.xpReward = 500;
         bossEvent.setDarkenScreen(true);
         setPersistenceRequired();
@@ -76,8 +168,8 @@ public class Entropy extends EntropyMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 1024.0)
-            .add(Attributes.ATTACK_DAMAGE, 30.0)
+            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.ATTACK_DAMAGE, SLAM_DAMAGE)
             .add(Attributes.MOVEMENT_SPEED, 0.22)
             .add(Attributes.FOLLOW_RANGE, 64.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -87,30 +179,102 @@ public class Entropy extends EntropyMonster {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder entityData) {
         super.defineSynchedData(entityData);
-        entityData.define(DATA_SLAM, 0);
+        entityData.define(DATA_ATTACK, NONE);
+        entityData.define(DATA_ATTACK_TICK, 0);
+        entityData.define(DATA_STONES, 0);
+        entityData.define(DATA_HAND_OUT, false);
+        entityData.define(DATA_HAND, new Vector3f());
+        entityData.define(DATA_BEAM, new Vector3f(0.0F, 0.0F, 1.0F));
+        entityData.define(DATA_BEAM_LENGTH, 0.0F);
     }
 
-    /** Ticks into a slam, or 0 when it isn't slamming. */
-    public int getSlam() {
-        return entityData.get(DATA_SLAM);
+    /** The attack under way ({@link #SLAM} and so on), or {@link #NONE}. */
+    public int getAttack() {
+        return entityData.get(DATA_ATTACK);
     }
 
-    private void setSlam(int ticks) {
-        entityData.set(DATA_SLAM, ticks);
+    /** Ticks into the attack under way. */
+    public int getAttackTick() {
+        return entityData.get(DATA_ATTACK_TICK);
     }
 
-    /** How much of its body is left, 0 to {@link #BODY}. */
-    public float getBody() {
-        return body;
+    /** Which stones are thrown: bit i for stone i. */
+    public int getThrownStones() {
+        return entityData.get(DATA_STONES);
+    }
+
+    public boolean isHandOut() {
+        return entityData.get(DATA_HAND_OUT);
+    }
+
+    /** Where the hand's middle is while it's out, from Entropy's feet. */
+    public Vec3 getHandOffset() {
+        Vector3fc v = entityData.get(DATA_HAND);
+        return new Vec3(v.x(), v.y(), v.z());
+    }
+
+    /** Where the hand's middle is, between last tick and this one. */
+    public Vec3 getHandOffset(float partialTicks) {
+        return handOffsetO.lerp(handOffsetNow, partialTicks);
+    }
+
+    public Vec3 getBeamDirection() {
+        Vector3fc v = entityData.get(DATA_BEAM);
+        return new Vec3(v.x(), v.y(), v.z());
+    }
+
+    /** Which way the beam points, between last tick and this one. */
+    public Vec3 getBeamDirection(float partialTicks) {
+        return beamO.lerp(beamNow, partialTicks).normalize();
+    }
+
+    public float getBeamLength() {
+        return entityData.get(DATA_BEAM_LENGTH);
+    }
+
+    /** Which third of its body it's down to: 1 at first, 3 in the last third. */
+    public int stage() {
+        float left = getBody() / getMaxBody();
+        return left > 2.0F / 3.0F ? 1 : left > 1.0F / 3.0F ? 2 : 3;
     }
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(2, new SlamGoal());
+        this.goalSelector.addGoal(2, new FightGoal());
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 24.0F));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
+    }
+
+    // --- Its model, in the world
+
+    /** Where a point on its model is, from its feet, in blocks, for a body turned to {@code bodyYaw}. */
+    public static Vec3 modelToOffset(Vec3 px, float bodyYaw) {
+        // As LivingEntityRenderer draws it: turned by 180 - body yaw, flipped in x and y, scaled, and raised 1.501.
+        double x = -px.x / 16.0 * SCALE, y = -(px.y / 16.0 - 1.501) * SCALE, z = px.z / 16.0 * SCALE;
+        double a = Math.toRadians(180.0 - bodyYaw), cos = Math.cos(a), sin = Math.sin(a);
+        return new Vec3(x * cos + z * sin, y, -x * sin + z * cos);
+    }
+
+    /** The other way: the point on its model at {@code offset} from its feet. */
+    public static Vec3 offsetToModel(Vec3 offset, float bodyYaw) {
+        double a = -Math.toRadians(180.0 - bodyYaw), cos = Math.cos(a), sin = Math.sin(a);
+        double x = offset.x * cos + offset.z * sin, z = -offset.x * sin + offset.z * cos;
+        return new Vec3(-x / SCALE * 16.0, (-offset.y / SCALE + 1.501) * 16.0, z / SCALE * 16.0);
+    }
+
+    /**
+     * Where circling stone {@code i} is on the model at {@code time}, the world's game time in ticks: EntropyModel draws
+     * it there, and it's thrown from there. Game time, unlike an entity's age, is the same on the server and clients.
+     */
+    public static Vec3 stoneOnModel(int i, double time) {
+        double angle = time * 0.015 + i * Math.PI / 3.0;
+        return new Vec3(Math.cos(angle) * STONE_ORBIT, STONE_HEIGHT[i] + Math.sin(time * 0.07 + i) * 1.5, Math.sin(angle) * STONE_ORBIT);
+    }
+
+    private Vec3 inWorld(Vec3 px) {
+        return position().add(modelToOffset(px, yBodyRot));
     }
 
     // --- Its body
@@ -127,16 +291,30 @@ public class Entropy extends EntropyMonster {
         return super.hurtServer(level, source, damage);
     }
 
-    /** Takes the damage from its body, and shows what's left as health: a share of 1024. */
-    @Override
-    protected void actuallyHurt(ServerLevel level, DamageSource source, float damage) {
-        body = Math.max(0.0F, body - damage);
-        setHealth(body <= 0.0F ? 0.0F : Math.max(0.01F, getMaxHealth() * body / BODY));
-        bossEvent.setProgress(body / BODY);
+    /** A hit on the hand: lands on Entropy, and if a player struck it while it holds someone, it lets go. */
+    boolean hurtHand(ServerLevel level, DamageSource source, float damage) {
+        if (held != null && source.getEntity() instanceof Player) {
+            held = null;
+            handPhase = RETURNING;
+            level.playSound(null, handAt.x, handAt.y, handAt.z, SoundEvents.SHIELD_BREAK.value(), SoundSource.HOSTILE, 1.5F, 0.5F);
+        }
+        return hurtServer(level, source, damage);
     }
 
     @Override
-    public void heal(float amount) {
+    public boolean isMultipartEntity() {
+        return true;
+    }
+
+    @Override
+    public PartEntity<?>[] getParts() {
+        return parts;
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        if (hand != null) hand.setId(id + 1);
     }
 
     @Override
@@ -160,16 +338,9 @@ public class Entropy extends EntropyMonster {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putFloat("body", body);
-    }
-
-    @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
-        body = Mth.clamp(input.getFloatOr("body", BODY), 0.0F, BODY);
-        bossEvent.setProgress(body / BODY);
+        bossEvent.setProgress(getBody() / getMaxBody());
         if (hasCustomName()) bossEvent.setName(getDisplayName());
     }
 
@@ -191,9 +362,43 @@ public class Entropy extends EntropyMonster {
         bossEvent.removePlayer(player);
     }
 
+    /** Keeps the hand's hitbox where the hand is drawn. */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        Vec3 at = isHandOut() ? position().add(getHandOffset()) : inWorld(HAND_REST.add(HAND_MIDDLE));
+        hand.xo = hand.getX();
+        hand.yo = hand.getY();
+        hand.zo = hand.getZ();
+        hand.setPos(at.x, at.y - hand.getBbHeight() / 2, at.z);
+        if (level().isClientSide()) {
+            // The first tick out, it starts from where it is: not from where it was the last time.
+            Vec3 offset = getHandOffset();
+            handOffsetO = handWasOut ? handOffsetNow : offset;
+            handOffsetNow = offset;
+            handWasOut = isHandOut();
+            beamO = beamNow;
+            beamNow = getBeamDirection();
+        }
+    }
+
     @Override
     protected void customServerAiStep(ServerLevel level) {
         if (ringCooldown > 0) ringCooldown--;
+        if (breath > 0) breath--;
+        for (int i = 0; i < ATTACKS; i++) {
+            if (cooldowns[i] > 0) cooldowns[i]--;
+        }
+        if (stonesReform > 0 && --stonesReform == 0) {
+            for (int i = 0; i < STONES; i++) {
+                if ((getThrownStones() & 1 << i) == 0) continue;
+                Vec3 at = inWorld(stoneOnModel(i, level.getGameTime()));
+                level.sendParticles(RIFT, at.x, at.y, at.z, 8, 0.3, 0.3, 0.3, 0.0);
+            }
+            entityData.set(DATA_STONES, 0);
+            playSound(SoundEvents.DEEPSLATE_PLACE, 2.0F, 0.5F);
+        }
+        bossEvent.setProgress(getBody() / getMaxBody());
         super.customServerAiStep(level);
     }
 
@@ -202,6 +407,7 @@ public class Entropy extends EntropyMonster {
     protected void tickDeath() {
         deathTime++;
         if (level() instanceof ServerLevel level) {
+            if (deathTime == 1) endAttack();
             AABB box = getBoundingBox();
             level.sendParticles(RIFT, getX(), getY() + box.getYsize() / 2, getZ(), 12, box.getXsize() / 2, box.getYsize() / 2, box.getZsize() / 2, 0.0);
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + box.getYsize() / 2, getZ(), 8, 1.0, 2.0, 1.0, 0.3);
@@ -248,22 +454,91 @@ public class Entropy extends EntropyMonster {
         return super.getVoicePitch() * 0.6F;
     }
 
-    // --- The slam
+    // --- The attacks
 
-    /** Where the fist comes down: ahead of it, on the ground it stands on. */
-    private Vec3 slamPoint() {
-        float yaw = yBodyRot * Mth.DEG_TO_RAD;
-        return new Vec3(getX() - Mth.sin(yaw) * SLAM_AHEAD, getY(), getZ() + Mth.cos(yaw) * SLAM_AHEAD);
+    private void startAttack(int attack, LivingEntity target) {
+        foe = target;
+        getNavigation().stop();
+        entityData.set(DATA_ATTACK, attack);
+        entityData.set(DATA_ATTACK_TICK, 0);
+        switch (attack) {
+            case SLAM -> playSound(SoundEvents.RAVAGER_ROAR, 3.0F, 0.5F);
+            case BARRAGE -> playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 3.0F, 0.4F);
+            case HAND -> {
+                handAt = inWorld(HAND_REST.add(HAND_MIDDLE));
+                handPhase = REACHING;
+                held = null;
+                playSound(SoundEvents.CHAIN_BREAK, 3.0F, 0.5F);
+            }
+            case BEAM -> {
+                aimBeam(target, 360.0F);
+                beamSweep = random.nextBoolean() ? 1.0F : -1.0F;
+                playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3.0F, 0.6F);
+            }
+            case CALL -> playSound(SoundEvents.WITHER_AMBIENT, 3.0F, 0.5F);
+            default -> {
+            }
+        }
     }
 
-    private void strike(ServerLevel level) {
-        Vec3 at = slamPoint();
-        float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+    private void endAttack() {
+        int attack = getAttack();
+        if (attack == NONE) return;
+        cooldowns[attack] = switch (attack) {
+            case SLAM -> SLAM_COOLDOWN;
+            case BARRAGE -> BARRAGE_COOLDOWN;
+            case HAND -> HAND_COOLDOWN;
+            case BEAM -> BEAM_COOLDOWN;
+            default -> CALL_COOLDOWN;
+        };
+        breath = BREATH;
+        held = null;
+        foe = null;
+        entityData.set(DATA_ATTACK, NONE);
+        entityData.set(DATA_ATTACK_TICK, 0);
+        entityData.set(DATA_HAND_OUT, false);
+        entityData.set(DATA_BEAM_LENGTH, 0.0F);
+    }
+
+    private void tickAttack(ServerLevel level) {
+        int attack = getAttack();
+        int tick = getAttackTick() + 1;
+        entityData.set(DATA_ATTACK_TICK, tick);
+        LivingEntity target = foe != null && foe.isAlive() ? foe : getTarget();
+        switch (attack) {
+            case SLAM -> {
+                if (tick < SLAM_WINDUP && target != null) getLookControl().setLookAt(target, 10.0F, 10.0F);
+                if (tick == SLAM_WINDUP) slam(level);
+                if (tick >= SLAM_TIME) endAttack();
+            }
+            case BARRAGE -> {
+                if (target != null) getLookControl().setLookAt(target, 30.0F, 30.0F);
+                int thrown = tick - BARRAGE_WINDUP;
+                if (thrown >= 0 && thrown % BARRAGE_GAP == 0 && thrown / BARRAGE_GAP < STONES) throwStone(level, thrown / BARRAGE_GAP, target);
+                if (tick >= BARRAGE_TIME) {
+                    stonesReform = STONES_REFORM;
+                    endAttack();
+                }
+            }
+            case HAND -> tickHand(level, tick, target);
+            case BEAM -> tickBeam(level, tick, target);
+            case CALL -> {
+                if (tick == CALL_WINDUP && target != null) call(level, target);
+                if (tick >= CALL_TIME) endAttack();
+            }
+            default -> endAttack();
+        }
+    }
+
+    /** The great arm comes down ahead of it: everything near where it lands is hurt and thrown. */
+    private void slam(ServerLevel level) {
+        float yaw = yBodyRot * Mth.DEG_TO_RAD;
+        Vec3 at = new Vec3(getX() - Mth.sin(yaw) * SLAM_AHEAD, getY(), getZ() + Mth.cos(yaw) * SLAM_AHEAD);
         AABB area = new AABB(at.x - SLAM_RADIUS, at.y - 1.0, at.z - SLAM_RADIUS, at.x + SLAM_RADIUS, at.y + 4.0, at.z + SLAM_RADIUS);
         for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && !(e instanceof EntropyMonster))) {
             double dx = victim.getX() - at.x, dz = victim.getZ() - at.z;
             if (dx * dx + dz * dz > SLAM_RADIUS * SLAM_RADIUS) continue;
-            if (victim.hurtServer(level, damageSources().mobAttack(this), damage)) {
+            if (victim.hurtServer(level, damageSources().mobAttack(this), SLAM_DAMAGE)) {
                 victim.knockback(1.6, -dx, -dz);
                 victim.setDeltaMovement(victim.getDeltaMovement().add(0.0, 0.7, 0.0));
                 victim.hurtMarked = true;
@@ -279,35 +554,219 @@ public class Entropy extends EntropyMonster {
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.0F, 0.4F);
     }
 
-    /** Walks to its target; close enough, raises the great arm and slams it down. */
-    private class SlamGoal extends Goal {
-        private int cooldown;
+    /** Throws stone {@code i}: the even ones at its target, the odd ones at whoever else is near, if anyone. */
+    private void throwStone(ServerLevel level, int i, @Nullable LivingEntity target) {
+        LivingEntity aim = target;
+        if (i % 2 == 1) {
+            List<Player> others = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(BEAM_RANGE),
+                    p -> p != target && p.isAlive() && !p.isSpectator() && !p.isCreative());
+            if (!others.isEmpty()) aim = others.get(random.nextInt(others.size()));
+        }
+        Vec3 from = inWorld(stoneOnModel(i, level.getGameTime()));
+        level.addFreshEntity(new EntropyStone(level, this, from, aim));
+        entityData.set(DATA_STONES, getThrownStones() | 1 << i);
+        level.playSound(null, from.x, from.y, from.z, SoundEvents.BREEZE_SHOOT, SoundSource.HOSTILE, 2.0F, 0.5F);
+    }
+
+    /** The hand: out to its target, back dragging whoever it caught (then a slam), or back empty. */
+    private void tickHand(ServerLevel level, int tick, @Nullable LivingEntity target) {
+        Vec3 rest = inWorld(HAND_REST.add(HAND_MIDDLE));
+        if (tick < HAND_WINDUP) {
+            if (target != null) getLookControl().setLookAt(target, 30.0F, 30.0F);
+            return;
+        }
+        entityData.set(DATA_HAND_OUT, true);
+        switch (handPhase) {
+            case REACHING -> {
+                if (target == null || tick - HAND_WINDUP > HAND_REACH || handAt.distanceTo(position()) > HAND_RANGE) {
+                    handPhase = RETURNING;
+                    break;
+                }
+                getLookControl().setLookAt(target, 30.0F, 30.0F);
+                Vec3 to = target.getBoundingBox().getCenter();
+                handAt = step(handAt, to, HAND_SPEED);
+                if (handAt.distanceTo(to) < HAND_GRAB) {
+                    if (target.hurtServer(level, damageSources().mobAttack(this), HAND_DAMAGE)) {
+                        held = target;
+                        handPhase = DRAGGING;
+                        level.playSound(null, to.x, to.y, to.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.5F, 0.6F);
+                    } else {
+                        handPhase = RETURNING;
+                    }
+                }
+            }
+            case DRAGGING -> {
+                LivingEntity caught = held;
+                if (caught == null || !caught.isAlive()) {
+                    handPhase = RETURNING;
+                    break;
+                }
+                handAt = step(handAt, rest, HAND_DRAG_SPEED);
+                Vec3 pull = handAt.subtract(caught.getBoundingBox().getCenter()).scale(0.5);
+                if (pull.length() > 1.6) pull = pull.normalize().scale(1.6);
+                caught.setDeltaMovement(pull);
+                caught.hurtMarked = true;
+                caught.resetFallDistance();
+                if (handAt.distanceTo(rest) < 1.0) {
+                    // Let go right in front of the great arm, and bring it down.
+                    endAttack();
+                    cooldowns[SLAM] = 0;
+                    breath = 0;
+                    return;
+                }
+            }
+            default -> {
+                handAt = step(handAt, rest, HAND_SPEED);
+                if (handAt.distanceTo(rest) < 1.0) {
+                    endAttack();
+                    return;
+                }
+            }
+        }
+        if (tick > 200) {
+            endAttack();
+            return;
+        }
+        Vec3 offset = handAt.subtract(position());
+        entityData.set(DATA_HAND, new Vector3f((float) offset.x, (float) offset.y, (float) offset.z));
+    }
+
+    private static Vec3 step(Vec3 from, Vec3 to, double speed) {
+        Vec3 d = to.subtract(from);
+        return d.length() <= speed ? to : from.add(d.normalize().scale(speed));
+    }
+
+    /** Points the beam at {@code target}, turning at most {@code pitchRate} degrees up or down. */
+    private void aimBeam(LivingEntity target, float pitchRate) {
+        Vec3 d = target.getBoundingBox().getCenter().subtract(inWorld(CHEST));
+        beamYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;
+        float pitch = (float) -(Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG);
+        beamPitch += Mth.clamp(pitch - beamPitch, -pitchRate, pitchRate);
+    }
+
+    /** The beam: light gathers in its chest, then sweeps across its target, stopped only by blocks. */
+    private void tickBeam(ServerLevel level, int tick, @Nullable LivingEntity target) {
+        Vec3 chest = inWorld(CHEST);
+        if (tick < BEAM_WINDUP) {
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, chest.x, chest.y, chest.z, 6, 1.5, 1.5, 1.5, 0.0);
+            if (tick < BEAM_WINDUP - BEAM_SIGHT) {
+                if (target != null) {
+                    aimBeam(target, 360.0F);
+                    getLookControl().setLookAt(target, 30.0F, 30.0F);
+                }
+                return;
+            }
+            // Turns to where the sweep starts, and a thin line of light shows the way it will come.
+            float start = beamYaw - beamSweep * BEAM_ARC / 2.0F;
+            face(Mth.approachDegrees(yBodyRot, start, 10.0F));
+            shine(level, inWorld(CHEST), Vec3.directionFromRotation(beamPitch, start));
+            return;
+        }
+        if (tick >= BEAM_TIME) {
+            endAttack();
+            return;
+        }
+        if (tick == BEAM_WINDUP) playSound(SoundEvents.BEACON_ACTIVATE, 3.0F, 0.5F);
+        if (target != null) {
+            float yaw = beamYaw;
+            aimBeam(target, BEAM_PITCH_RATE);
+            beamYaw = yaw;
+        }
+        float swept = (tick - BEAM_WINDUP) / (float) BEAM_SWEEP;
+        float yaw = beamYaw + beamSweep * (swept - 0.5F) * BEAM_ARC;
+        face(yaw);
+        chest = inWorld(CHEST);
+        Vec3 dir = Vec3.directionFromRotation(beamPitch, yaw);
+        BlockHitResult hit = shine(level, chest, dir);
+        Vec3 end = hit.getLocation();
+        double length = end.distanceTo(chest);
+        AABB area = new AABB(chest, end).inflate(BEAM_REACH + 1.0);
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && !(e instanceof EntropyMonster))) {
+            Vec3 c = victim.getBoundingBox().getCenter();
+            double along = Mth.clamp(c.subtract(chest).dot(dir), 0.0, length);
+            if (c.distanceTo(chest.add(dir.scale(along))) <= BEAM_REACH + victim.getBbWidth() / 2) {
+                victim.hurtServer(level, damageSources().mobAttack(this), BEAM_DAMAGE);
+            }
+        }
+        if (hit.getType() != HitResult.Type.MISS) {
+            level.sendParticles(RIFT, end.x, end.y, end.z, 4, 0.3, 0.3, 0.3, 0.0);
+            if (tick % 3 == 0) level.sendParticles(ParticleTypes.LARGE_SMOKE, end.x, end.y, end.z, 1, 0.2, 0.2, 0.2, 0.0);
+        }
+        if (tick % 10 == 0) playSound(SoundEvents.BEACON_AMBIENT, 3.0F, 0.5F);
+    }
+
+    /** Shines the beam from {@code chest} along {@code dir} until a block stops it, for clients to draw. */
+    private BlockHitResult shine(ServerLevel level, Vec3 chest, Vec3 dir) {
+        BlockHitResult hit = level.clip(new ClipContext(chest, chest.add(dir.scale(BEAM_RANGE)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        entityData.set(DATA_BEAM, new Vector3f((float) dir.x, (float) dir.y, (float) dir.z));
+        entityData.set(DATA_BEAM_LENGTH, (float) hit.getLocation().distanceTo(chest));
+        return hit;
+    }
+
+    private void face(float yaw) {
+        setYRot(yaw);
+        yBodyRot = yaw;
+        yHeadRot = yaw;
+    }
+
+    /** Calls its constructs through rifts around its target: Resonators in the air, the others on the ground. */
+    private void call(ServerLevel level, LivingEntity target) {
+        int room = CONSTRUCTS - level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != this && e.isAlive()).size();
+        List<EntityType<? extends EntropyMonster>> called = new ArrayList<>();
+        boolean last = stage() >= 3;
+        for (int i = 0; i < (last ? 2 : 1); i++) called.add(ModEntities.RESONATOR.get());
+        List<EntityType<? extends EntropyMonster>> walkers = List.of(ModEntities.ENTROPY_ZOMBIE.get(), ModEntities.ENTROPY_SKELETON.get(),
+                ModEntities.ENTROPY_BLAZE.get());
+        for (int i = 0; i < (last ? 3 : 2); i++) called.add(walkers.get(random.nextInt(walkers.size())));
+        for (EntityType<? extends EntropyMonster> type : called) {
+            if (room-- <= 0) break;
+            BlockPos at = riftFor(level, target, type == ModEntities.RESONATOR.get());
+            if (at == null) continue;
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 60, 0.4, 1.0, 0.4, 0.3);
+            level.sendParticles(RIFT, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.0);
+            level.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2.0F, 0.5F);
+            EntropyMonster construct = type.spawn(level, at, EntitySpawnReason.MOB_SUMMONED);
+            if (construct != null) construct.setTarget(target);
+        }
+    }
+
+    /** A spot six to twelve blocks from the target: open air a few blocks up for a flier, open ground for the rest. */
+    private @Nullable BlockPos riftFor(ServerLevel level, LivingEntity target, boolean flier) {
+        for (int attempt = 0; attempt < 10; attempt++) {
+            double angle = random.nextDouble() * Math.PI * 2.0, r = 6.0 + random.nextDouble() * 6.0;
+            BlockPos column = BlockPos.containing(target.getX() + Math.cos(angle) * r, target.getY(), target.getZ() + Math.sin(angle) * r);
+            if (flier) {
+                BlockPos at = column.above(3 + random.nextInt(4));
+                if (level.isEmptyBlock(at) && level.isEmptyBlock(at.above()) && level.isEmptyBlock(at.above(2))) return at;
+                continue;
+            }
+            for (BlockPos at = column.above(6); at.getY() > column.getY() - 16; at = at.below()) {
+                if (level.isEmptyBlock(at) && level.isEmptyBlock(at.above())
+                        && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) {
+                    return at;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Walks to its target and picks its attacks, one at a time with a breath between. */
+    private class FightGoal extends Goal {
         private int repath;
 
-        SlamGoal() {
+        FightGoal() {
             setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
         }
 
         @Override
         public boolean canUse() {
             LivingEntity target = getTarget();
-            return target != null && target.isAlive() && canAttack(target);
-        }
-
-        @Override
-        public boolean canContinueToUse() {
-            return getSlam() > 0 || canUse();
-        }
-
-        @Override
-        public void start() {
-            cooldown = 20;
-            repath = 0;
+            return getAttack() != NONE || target != null && target.isAlive() && canAttack(target);
         }
 
         @Override
         public void stop() {
-            setSlam(0);
+            endAttack();
             getNavigation().stop();
         }
 
@@ -318,31 +777,41 @@ public class Entropy extends EntropyMonster {
 
         @Override
         public void tick() {
-            int slam = getSlam();
-            LivingEntity target = getTarget();
-            if (slam > 0) {
-                getNavigation().stop();
-                if (slam < SLAM_WINDUP && target != null) getLookControl().setLookAt(target, 10.0F, 10.0F);
-                if (slam == SLAM_WINDUP) strike(getServerLevel(Entropy.this));
-                setSlam(slam + 1 >= SLAM_TIME ? 0 : slam + 1);
+            ServerLevel level = getServerLevel(Entropy.this);
+            if (getAttack() != NONE) {
+                tickAttack(level);
                 return;
             }
+            LivingEntity target = getTarget();
             if (target == null) return;
             getLookControl().setLookAt(target, 30.0F, 30.0F);
-            if (cooldown > 0) cooldown--;
-            double dx = target.getX() - getX(), dz = target.getZ() - getZ(), dy = target.getY() - getY();
-            double reach = SLAM_AHEAD + SLAM_RADIUS - 0.5;
-            if (dx * dx + dz * dz < reach * reach && dy > -3.0 && dy < 6.0) {
-                getNavigation().stop();
-                if (cooldown <= 0) {
-                    cooldown = SLAM_COOLDOWN;
-                    setSlam(1);
-                    playSound(SoundEvents.RAVAGER_ROAR, 3.0F, 0.5F);
-                }
+            int attack = breath > 0 ? NONE : choose(level, target);
+            if (attack != NONE) {
+                startAttack(attack, target);
             } else if (--repath <= 0) {
                 repath = 10;
                 getNavigation().moveTo(target, 1.0);
             }
+        }
+
+        private int choose(ServerLevel level, LivingEntity target) {
+            double distance = distanceTo(target);
+            boolean seen = getSensing().hasLineOfSight(target);
+            if (stage() >= 2 && cooldowns[CALL] <= 0
+                    && level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != Entropy.this && e.isAlive()).size() < CONSTRUCTS) {
+                return CALL;
+            }
+            double dx = target.getX() - getX(), dz = target.getZ() - getZ(), dy = target.getY() - getY();
+            double reach = SLAM_AHEAD + SLAM_RADIUS - 0.5;
+            if (cooldowns[SLAM] <= 0 && dx * dx + dz * dz < reach * reach && dy > -3.0 && dy < 6.0) {
+                getNavigation().stop();
+                return SLAM;
+            }
+            List<Integer> ready = new ArrayList<>();
+            if (seen && cooldowns[BARRAGE] <= 0 && getThrownStones() == 0 && distance > 6.0) ready.add(BARRAGE);
+            if (seen && cooldowns[HAND] <= 0 && distance > 5.0 && distance < HAND_RANGE) ready.add(HAND);
+            if (seen && cooldowns[BEAM] <= 0 && distance > 8.0 && distance < BEAM_RANGE) ready.add(BEAM);
+            return ready.isEmpty() ? NONE : ready.get(random.nextInt(ready.size()));
         }
     }
 }

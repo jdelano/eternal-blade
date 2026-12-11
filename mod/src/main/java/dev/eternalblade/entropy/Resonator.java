@@ -36,6 +36,8 @@ import net.minecraft.world.phys.Vec3;
  * {@link #ARC_WINDUP} ticks, crackling, and it throws a {@link ResonantArc} that paralyzes what it hits.
  */
 public class Resonator extends EntropyMonster {
+    /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
+    public static final float BODY = 50_000.0F;
     /** Ten seconds between arcs. */
     public static final int ARC_COOLDOWN = 200;
     /** The hum before an arc: a second to get out of the way. */
@@ -50,7 +52,7 @@ public class Resonator extends EntropyMonster {
     private int arcCooldown = 40;
 
     public Resonator(EntityType<? extends Resonator> type, Level level) {
-        super(type, level);
+        super(type, level, BODY);
         this.moveControl = new JetControl(this);
         this.xpReward = 20;
         setNoGravity(true);
@@ -58,8 +60,8 @@ public class Resonator extends EntropyMonster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 60.0)
-            .add(Attributes.ATTACK_DAMAGE, 10.0)
+            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.ATTACK_DAMAGE, 150.0)
             .add(Attributes.ARMOR, 8.0)
             .add(Attributes.MOVEMENT_SPEED, 0.3)
             .add(Attributes.FLYING_SPEED, THRUST)

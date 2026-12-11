@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** The Entropy Blaze's bolt: a violet orb that flies like a small fireball but doesn't burn anything. */
 public class EntropyBolt extends AbstractHurtingProjectile {
-    public static final float DAMAGE = 8.0F;
+    public static final float DAMAGE = 100.0F;
     private static final DustParticleOptions TRAIL = new DustParticleOptions(0xA664EC, 0.9F);
 
     public EntropyBolt(EntityType<? extends EntropyBolt> type, Level level) {

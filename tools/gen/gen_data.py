@@ -125,6 +125,7 @@ for eid, name in ENTROPY_MOBS.items():
     lang[f"item.{NS}.{eid}_spawn_egg"] = f"{name} Spawn Egg"
 lang[f"entity.{NS}.entropy_bolt"] = "Entropy Bolt"
 lang[f"entity.{NS}.resonant_arc"] = "Resonant Arc"
+lang[f"entity.{NS}.entropy_stone"] = "Entropy Stone"
 lang[f"effect.{NS}.paralysis"] = "Paralysis"
 # The Eternal Armor is built as far as its defense (armor/EternalArmor): a full set can't be hurt outside the Fold.
 # The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere.

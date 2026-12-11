@@ -585,7 +585,8 @@ model the wearer has.
   Blade adds the damage to the hit itself, scaled by the attack's recharge like any weapon's (a critical hit is 1.5×,
   15,000). It swings at a sword's speed, 1.6. Only a player wields it so; a mob holding it hits bare-handed. The toughest mobs found in the pack so far have hundreds of health, not thousands (the Warden has
   500, Ice and Fire's Dread Queen 750), so outside the Fold the Blade kills anything in one hit, the way Modern
-  Industrialization's Quantum Sword did in ATM 10.
+  Industrialization's Quantum Sword did in ATM 10. Only Entropy's constructs stand up to it: they're built to take
+  two to five hits (see [Entropy's creatures](#entropys-creatures)).
 - **In the Fold it meets its match:** Entropy has about **1,000,000 health** (a draft), about a hundred hits, so
   there the Blade feels about as strong as dragonsteel did against the bosses before it.
 - **Arc Blade (secondary fire):** a right-click throws a spinning arc blade in the direction the player is looking. It
@@ -737,14 +738,27 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
 
 All the numbers above are config values, tuned in play testing.
 
-*Built so far: its body* (`entropy/Entropy.java`, drawn from John's concept art), about eight blocks tall: hunched,
-one arm massive and hanging to the ground, the other broken into pieces held together by violet beams, stones
-circling it. Only Blade damage hurts it (the swing and the Arc Blade); other hits ring off it. Vanilla health stops at
-1,024, so it counts its 1,000,000 itself, and its health and its purple boss bar show the share that's left. Effects
-don't take on it, it can't be pushed, it never despawns, and when it falls it comes apart standing over three
-seconds. Its one attack so far is a stand-in until its real ones are decided: it raises the great arm for a second
-and slams it down three blocks ahead, 30 damage and a throw to everything within four and a half blocks. The nine
-weapons, the pylons, the stages and the scaling come later; a spawn egg puts it anywhere for testing.
+*Built so far: its body and its own attacks* (`entropy/Entropy.java`, drawn from John's concept art), about eight
+blocks tall: hunched, one arm massive and hanging to the ground, the other broken into pieces held together by violet
+beams, six stones circling it. Only Blade damage hurts it (the swing and the Arc Blade); other hits ring off it.
+Vanilla health stops at 1,024, so it counts its 1,000,000 itself, and its health and its purple boss bar show the
+share that's left. Effects don't take on it, it can't be pushed, it never despawns, and when it falls it comes apart
+standing over three seconds. A spawn egg puts it anywhere for testing.
+
+It fights with one attack at a time, a second's breath between them, each on its own cooldown:
+
+| Attack | What it does | Damage | Through the Eternal Armor in the Fold |
+|---|---|---|---|
+| **The slam** | When its target is in front of it and near the ground, it raises the great arm for a second, rearing back, and slams it down three blocks ahead: everything within four and a half blocks is hurt and thrown. Every 3 seconds at most. | 200 | 29 |
+| **The barrage** | The circling stones spin faster, then fly off one after another, a fifth of a second apart, the even ones at its target and the odd ones at whoever else is near. Each turns after its target for two and a half seconds, then flies straight. The Arc Blade cuts them out of the air, and a punch knocks one back like a ghast's fireball. The stones take six seconds to form again. Every 8 seconds at most. | 120 a stone | 9 a stone |
+| **The hand** | The broken hand flies out on its beam, fingers first, up to 28 blocks. If it catches someone, it drags them back and lets go right in front of the great arm, and the slam comes next. A player's hit on the hand breaks its grip. Every 10 seconds at most. | 150 | 11 |
+| **The beam** | Light gathers in the crack in its chest for three-quarters of a second; then it turns to where the sweep starts, a thin line of light showing the way for another three-quarters of a second, and a beam pours out and sweeps 100 degrees across its target in two and a half seconds, 48 blocks long, following them up and down. Blocks stop it: fly over or under it, or get behind something. Every 15 seconds at most. | 100 every half second in it | 7 |
+| **The call** | From two-thirds of its body down, it throws its head and arm up and calls its constructs through rifts six to twelve blocks from its target: a Resonator and two others, and in the last third two Resonators and three others, never more than eight near it. Every 30 seconds at most. | | |
+
+The last column is for a full set with Protection IV on every piece, on Normal (Hard adds half again to every hit,
+before armor, so the slam's 200 becomes 73 there); without Protection, about three times as much. A player who can't be
+hurt (the Eternal Armor outside the Fold) is never grabbed, thrown or knocked back. The nine weapons, the pylons, the
+stage changes and the scaling come later.
 
 ### Fighting Entropy again
 
@@ -766,15 +780,22 @@ Entropy builds its constructs out of what it has unmade: stone split with its vi
 (`entropy/`; their models and textures are drawn in `tools/gen/entropy_art.py`, from John's concept art). None spawns
 on its own yet: they wait on the Breach and the Fold. Until then each has a spawn egg, for testing.
 
-| Creature | Health | Armor | Damage | What it does |
-|---|---|---|---|---|
-| Entropy Zombie | 40 | 6 | 7 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
-| Entropy Skeleton | 30 | 4 | 8 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
-| Entropy Blaze | 40 | 4 | 6 up close | Hovers and fights like a blaze, but its volleys are violet Entropy Bolts (8 each) that don't burn, so fire resistance and the Ember Core don't help. Water doesn't hurt it. |
-| Entropy Resonator | 60 | 8 | 10 (a punch) | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 4 damage and 3 seconds of Paralysis. Drops copper ingots. |
-| Entropy | 1,000,000 | | 30 (the slam) | See [Entropy](#entropy). |
+They're built to stand up to the Eternal Blade: the Blade's 10,000 a hit (15,000 for a critical hit or an Arc Blade)
+takes two to five hits to break one. Vanilla health stops at 1,024, so each counts its own body, as Entropy does
+(`entropy/EntropyMonster.java`), and its health bar shows the share that's left; nothing heals them. Other weapons
+hurt them too, but by so little next to their body that only the Blade really counts. Their hits are made for the
+Fold, where the Eternal Armor is at its weakest; outside it they can't touch a player in a full set.
 
-All five breathe underwater, and the Blaze, the Resonator and Entropy take no falls. Their bolts and arcs pass through
+| Creature | Body | Blade hits | Armor | Damage | Through the Eternal Armor in the Fold | What it does |
+|---|---|---|---|---|---|---|
+| Entropy Zombie | 20,000 | 2 | 6 | 120 | 9 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
+| Entropy Skeleton | 25,000 | 3 (2 critical) | 4 | 140 | 10 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
+| Entropy Blaze | 30,000 | 3 (2 Arc Blades) | 4 | 100 up close, 100 a bolt | 7 | Hovers and fights like a blaze, but its volleys are violet Entropy Bolts that don't burn, so fire resistance and the Ember Core don't help. Water doesn't hurt it. |
+| Entropy Resonator | 50,000 | 5 (4 Arc Blades) | 8 | 150 (a punch), 60 an arc | 11, 4 | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 3 seconds of Paralysis. Drops copper ingots. |
+| Entropy | 1,000,000 | about 100 | | See [Entropy](#entropy) | | |
+
+The Fold column is for a full set with Protection IV on every piece, on Normal; see [Entropy](#entropy). All five
+breathe underwater, and the Blaze, the Resonator and Entropy take no falls. Their bolts, arcs and stones pass through
 one another, and none turns on another. All the numbers are first guesses.
 
 **Paralysis** (`entropy/Paralysis.java`): while it lasts, nothing moves, jumps, flies, attacks, mines or uses an
@@ -998,8 +1019,9 @@ MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damag
 15,000 (see [The Eternal Blade](#the-eternal-blade)); only the Arc Blade's FE cost waits, on the Uplink. **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next. **Entropy's creatures and
-Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet,
-and Entropy has one stand-in attack.
+Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
+The constructs take two to five Blade hits, and Entropy has its own five attacks (see [Entropy](#entropy)); the nine
+Relic weapons come later.
 
 ## Still to decide
 
@@ -1008,7 +1030,11 @@ and Entropy has one stand-in attack.
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
    testing.
-4. **The Breach:** how long players hold it and how hard the constructs hit.
+4. **The Breach:** how long players hold it, and what comes through. Players reach it before they have the Blade,
+   and the constructs as built (20,000 to 50,000 body, made for the Blade) can't really be killed without it. Either
+   the Breach sends weaker versions that ordinary endgame weapons can kill, or it's a siege to survive: the
+   constructs go for the Stabilizer, players keep them off it (knockback, walls, force fields) until the reading
+   completes, and the constructs crumble when the crack closes.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.
@@ -1016,7 +1042,8 @@ and Entropy has one stand-in attack.
    out of trades and loot.
 8. **The Eternium Furnace:** to be built. What it does (how fast it smelts, what powers it, anything only it can
    make) and its recipe are still open.
-9. **Entropy's own attacks,** besides the nine weapons the Relics counter. It has a stand-in slam until then.
+9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam and call): their damage, cooldowns and speeds,
+   in play testing.
 10. **Where Entropy's creatures appear,** and how many: the Breach, the Fold, and anywhere else (the Archive?).
 
 ## Remind John later

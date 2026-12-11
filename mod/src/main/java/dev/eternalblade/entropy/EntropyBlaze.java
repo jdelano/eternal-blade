@@ -27,19 +27,21 @@ import net.minecraft.world.phys.Vec3;
  * {@link EntropyBolt}s, which don't burn: fire resistance and the Ember Core don't stop them. Water doesn't hurt it.
  */
 public class EntropyBlaze extends EntropyMonster {
+    /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
+    public static final float BODY = 30_000.0F;
     private static final DustParticleOptions MOTE = new DustParticleOptions(0x8A4FD0, 1.0F);
     private float allowedHeightOffset = 0.5F;
     private int nextHeightOffsetChangeTick;
 
     public EntropyBlaze(EntityType<? extends EntropyBlaze> type, Level level) {
-        super(type, level);
+        super(type, level, BODY);
         this.xpReward = 15;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return createMonsterAttributes()
-            .add(Attributes.MAX_HEALTH, 40.0)
-            .add(Attributes.ATTACK_DAMAGE, 6.0)
+            .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+            .add(Attributes.ATTACK_DAMAGE, 100.0)
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MOVEMENT_SPEED, 0.23)
             .add(Attributes.FOLLOW_RANGE, 48.0);
