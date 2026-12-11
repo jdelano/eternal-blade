@@ -113,7 +113,7 @@ def ingot(name, c):
     d.polygon([(2, 11), (5, 6), (14, 6), (11, 11)], fill=shade(c, 1.0)); d.polygon([(2, 11), (11, 11), (11, 13), (2, 13)], fill=shade(c, 0.7))
     d.polygon([(11, 11), (14, 6), (14, 8), (11, 13)], fill=shade(c, 0.55)); d.line([(6, 7), (12, 7)], fill=shade(c, 1.4))
     save(outline(img), "item/" + name)
-ingot("eternium_ingot", (90, 190, 220))
+# The Eternium Ingot and its blocks are drawn by hand in eternium_art.py, after John's mockup.
 img = new(); d = ImageDraw.Draw(img)
 for i in range(60):
     x, y = random.randint(2, 13), random.randint(6, 14)
@@ -191,8 +191,9 @@ def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=
     save(img, "block/" + name)
 noise_block("meridian_stone", (55, 58, 72), 0.08, veins=(60, 160, 170))
 noise_block("meridian_bricks", (62, 64, 80), 0.07, bricks=True)
-noise_block("eternium_block", (80, 170, 200), 0.06, border=(150, 230, 245))
-noise_block("compressed_eternium_block", (55, 120, 150), 0.08, border=(170, 110, 230))
+# (The two Eternium blocks were drawn here once; they're in eternium_art.py now. Their 512 random draws are kept, so
+# every texture after them comes out as it did.)
+for _ in range(512): random.random()
 noise_block("nether_star_block", (225, 230, 210), 0.04, border=(255, 250, 200), sparkle=(255, 255, 255))
 noise_block("compressed_nether_star_block", (200, 205, 190), 0.05, border=(170, 110, 230), sparkle=(255, 255, 255))
 for half in ("top", "bottom"):

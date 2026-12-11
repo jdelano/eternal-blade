@@ -4,6 +4,9 @@ crowned with nine bronze points (one for each Relic); royal-blue pauldrons and t
 in a bronze frame on the chest; and a long blade, silver and royal blue with a violet fuller, a bronze crossguard and
 pommel set with violet gems, that glimmers now and then.
 
+Also the Eternium Ingot and the Blocks of Eternium, after John's mockup: pale steel, a violet gem set in a dark
+groove, bronze bars.
+
 Each texture is a grid of characters, one a pixel, in the palette below ('.' is clear), so it can be edited by hand.
 The Crown's points are real geometry (mod/.../client/CrownModel.java); their faces are painted here, in the hat corner
 of the worn sheet. gen_textures.py calls draw(); run this on its own (python3 -I eternium_art.py <out dir>) for a large
@@ -33,16 +36,84 @@ PALETTE = {
     "P": (166, 100, 236),  # violet glow
 }
 
-def paint(img, x0, y0, rows, mirror=False):
+def paint(img, x0, y0, rows, mirror=False, palette=PALETTE):
     px = img.load()
     for y, row in enumerate(rows):
         if mirror: row = row[::-1]
         for x, ch in enumerate(row):
-            if ch != ".": px[x0 + x, y0 + y] = PALETTE[ch] + (255,)
+            if ch != ".": px[x0 + x, y0 + y] = palette[ch] + (255,)
 
-def sprite(rows):
+def sprite(rows, palette=PALETTE):
     assert len(rows) == 16 and all(len(r) == 16 for r in rows), rows
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); paint(img, 0, 0, rows); return img
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); paint(img, 0, 0, rows, palette=palette); return img
+
+# --- Eternium itself, after John's mockup: pale, icy steel; a violet gem set in a dark groove; bronze bars. Its own
+# palette, taken from the mockup.
+METAL = {
+    "k": (28, 37, 54),     # outline, and the grooves
+    "d": (44, 58, 79),     # the block's edge
+    "x": (40, 46, 78),     # the ingot's groove
+    "m": (71, 96, 124),    # panel
+    "n": (90, 120, 146),   # panel, lit
+    "c": (87, 117, 143),   # the frame's corners
+    "f": (126, 160, 180),  # frame, shaded
+    "F": (150, 184, 200),  # frame
+    "T": (200, 229, 239),  # frame and top, lit
+    "t": (159, 193, 207),  # the ingot's top
+    "u": (128, 161, 180),  # the ingot's top, toward its front edge
+    "s": (76, 103, 133),   # the ingot's front
+    "S": (52, 70, 96),     # the ingot's front, shaded
+    "e": (112, 145, 168),  # the ingot's end
+    "E": (88, 117, 143),   # the ingot's end, shaded
+    "P": (196, 150, 250),  # violet, lit
+    "V": (150, 96, 220),   # violet
+    "v": (100, 60, 170),   # violet, deep
+    "O": (186, 120, 84),   # bronze
+    "o": (128, 78, 58),    # bronze, shaded
+}
+ETERNIUM_INGOT = [  # a bar lying corner-on, its top lit, a groove down it with the gem in the middle, bronze on its side
+    "................",
+    "................",
+    "..........kkk...",
+    "........kkTTTk..",
+    "......kkTTxxtTk.",
+    "....kkTTVxttutsk",
+    "..kkTTVPttuusssk",
+    ".kTTxxttuusssssk",
+    "kettttuusssssSSk",
+    "keeuuusssssSSkk.",
+    "keeessOOsSSkk...",
+    "kEeesssSSkk.....",
+    ".kEesSSkk.......",
+    "..kESkk.........",
+    "...kk...........",
+    "................",
+]
+ETERNIUM_BLOCK = [  # a pale frame round a sunken panel; a groove across it, bronze bars, the gem at the middle
+    "dddddddddddddddd",
+    "dccTTTTTTTTTTccd",
+    "dcTFFFFFFFFFFFcd",
+    "dTFFkkkkkkkkFFfd",
+    "dTFknnnkknnnkFfd",
+    "dTFkmmkPVkmmkFfd",
+    "dTFkkkPPVVkkkFfd",
+    "dTFOOkPVVvkOOFfd",
+    "dTFookVVvvkooFfd",
+    "dTFkkkVvvvkkkFfd",
+    "dTFkmmkvvkmmkFfd",
+    "dTFkmmmkkmmmkFfd",
+    "dTFFkkkkkkkkFFfd",
+    "dcFFFFFFFFFFFFcd",
+    "dccffffffffffccd",
+    "dddddddddddddddd",
+]
+
+def compressed(rows):
+    """The Compressed Eternium Block: the block with its frame darkened and violet set at its corners."""
+    out = [list(r.translate(str.maketrans({"T": "F", "F": "c", "f": "m"}))) for r in rows]
+    for cx, cy in ((1, 1), (13, 1), (1, 13), (13, 13)):
+        out[cy][cx], out[cy][cx + 1], out[cy + 1][cx], out[cy + 1][cx + 1] = "P", "V", "V", "v"
+    return ["".join(r) for r in out]
 
 # --- Inventory sprites
 
@@ -308,6 +379,9 @@ def draw(root):
     save(worn(), "entity/equipment/humanoid/eternium")
     save(worn_leggings(), "entity/equipment/humanoid_leggings/eternium")
     save(arc_blade(), "entity/arc_blade")
+    save(sprite(ETERNIUM_INGOT, METAL), "item/eternium_ingot")
+    save(sprite(ETERNIUM_BLOCK, METAL), "block/eternium_block")
+    save(sprite(compressed(ETERNIUM_BLOCK), METAL), "block/compressed_eternium_block")
 
 def preview(out):
     """The sprites, and the armor laid out flat from the front, back and side, all scaled up."""
