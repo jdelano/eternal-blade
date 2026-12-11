@@ -1760,7 +1760,7 @@ c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
 c.q("flux", *P["flux"], "Flux Networks", [
     "Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points: Plugs take power in, Points give it out, anywhere, between dimensions too. A Controller runs the network. Set them to Unlimited."],
     [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["flux_dust"], rewards=[levels(3)])
-c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (two billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.",
+c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (twenty billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.",
     "",
     "Keep its chunk loaded while you're away, or nothing reaches it."],
     [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
@@ -1934,7 +1934,7 @@ c.q("crown", 10, -3, "The Eternal Crown", ["Put the Relics you've been wearing a
 c.q("armor", 10, -1, "The Eternal Armor", [
     "Wear all four pieces, Crown included, for an energy shield charged through the Uplink. It takes every hit before you do, anywhere, and nothing gets past it until it's drained: a thousand points of damage, five billion FE when full. Nothing in the Overworld comes close to draining it, but Entropy does it in a handful of hits. The set also gives everything a fully upgraded MekaSuit gives and creative flight. The Dynamo Heart in the Crown refills the shield from your Uplink reserve as fast as power arrives, so keep the power flowing."],
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
-c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw draws 100M FE from your Uplink reserve."],
+c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Use the Fold Coordinates on the Controller to put them in its slot, and feed it power on any side. Right-click it to see how it stands; sneak and right-click to take the card back out.",

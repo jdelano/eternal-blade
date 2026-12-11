@@ -78,6 +78,8 @@ public final class ModItems {
     public static final ResourceKey<EquipmentAsset> ETERNIUM_ARMOR = ResourceKey.create(EquipmentAssets.ROOT_ID, EternalBlade.id("eternium"));
     /** The Eternal Armor's pieces by slot: a full set takes hits on the chestplate's shield first (armor/EternalShield). */
     public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
+    /** The Eternal Blade (item/EternalBladeItem): set where the finale's items are registered, below. */
+    public static DeferredItem<EternalBladeItem> ETERNAL_BLADE;
     private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
             "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);
 
@@ -133,7 +135,7 @@ public final class ModItems {
         for (String id : List.of("eternium_generator", "eternal_crown", "eternal_chestplate", "eternal_leggings",
                 "eternal_boots", "eternal_blade", "meridian_engine")) {
             if (id.equals("eternal_blade")) { // built: 10,000 damage a hit, and the Arc Blade
-                ITEMS.registerItem(id, EternalBladeItem::new, EternalBladeItem::properties);
+                ETERNAL_BLADE = ITEMS.registerItem(id, EternalBladeItem::new, EternalBladeItem::properties);
                 continue;
             }
             EquipmentSlot slot = WORN.get(id);

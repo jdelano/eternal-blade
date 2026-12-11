@@ -639,16 +639,22 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter.
   - **The Uplink** is a block (`power/UplinkBlock.java`), bound to whoever places it (one a machine placed is bound to
     the first player who uses it). It takes FE on every side with no cap and puts it straight into its owner's
-    **reserve** (`UplinkReserves`, saved with the world), which holds up to **two billion FE**; every Uplink a player
+    **reserve** (`UplinkReserves`, saved with the world), which holds up to **twenty billion FE** (enough to fill the
+    shield and charge the rest of the Eternal gear; it was two billion, too little for a five-billion shield); every Uplink a player
     owns feeds the same reserve. It takes only what the reserve has room for, so once the reserve is full the power
     stays in the base (an Induction Matrix is the real bank). Using it shows whose it is, the reserve and the FE a
     tick coming in. Its chunk must be loaded. Recipe: a Flux Controller with a Teleportation Core, two Flux Plugs,
     four Ultimate Control Circuits and an Energy Tablet.
   - **The Dynamo Heart** (worn, or in the Crown; `power/DynamoHeart.java`) draws on the reserve every tick, in any
     dimension: first to fill the shield, if the chestplate is on, then to charge powered gear worn or held (the armor
-    slots, the off hand and the selected slot: a MekaSuit, say). It always leaves one Arc Blade's worth in the
-    reserve. So the shield refills as fast as power arrives: at 15M FE/t, 60 points a second, about one construct's
+    slots, the off hand and the selected slot: a MekaSuit, say, and the rest of the Eternal gear and the Blade). So
+    the shield refills as fast as power arrives: at 15M FE/t, 60 points a second, about one construct's
     hits every two seconds; at 100M FE/t, 400 a second, enough for Entropy and a couple of constructs at once.
+  - **Every piece shows its power** (`power/GearPower.java`): a pale blue bar under its icon, as a powered item's,
+    and a line in its tooltip. The chestplate's is the shield's charge (5B FE); the Crown, leggings, boots and Blade
+    each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full); the armor's waits for
+    the MekaSuit's perks. Each takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge
+    slot) as well as from the Heart, and gives none back, so the Breach's drain and discharge slots can't take it.
   - Testing commands (game masters): `/eternalblade shield fill|empty [players]` and
     `/eternalblade uplink fill|empty|info [players]`.
 
@@ -683,9 +689,10 @@ model the wearer has.
   and breaks on the first solid block. It's thrown with a right-click rather than a key of its own because the likely
   keys are taken in the pack (R alone is bound by Iris, Building Gadgets, Crystalix and Ice and Fire, and every mod
   bound to a key acts on it), and a right-click on a door, chest or villager still does that instead. The cooldown is
-  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. Each throw draws
-  **100M FE** (a draft: a tick of a well-built plant) from the thrower's Uplink reserve; with less there, nothing is
-  thrown and the game says why (in creative, throws are free).
+  1.5 seconds (a draft), shown on the hotbar like an ender pearl's; it doesn't slow the Blade's swing. Each throw takes
+  **100M FE** (a draft: a tick of a well-built plant) from the Blade's own charge, a billion FE when full, which the
+  Dynamo Heart refills from the Uplink while the Blade is in hand; with less, nothing is thrown and the game says why
+  (in creative, throws are free).
 - **Its death message:** "*X* met eternity with the help of *Y*'s Eternal Blade", for a hit or an Arc Blade.
 - **Its look** is drawn by hand in `eternium_art.py` too: a long blade, steel and royal blue with a violet fuller, a
   straight bronze crossguard, a grip three wraps long and a bronze pommel, the guard and pommel each set with a violet
@@ -1249,7 +1256,7 @@ already exist as "not built yet" placeholders so the quests can show them, and t
 completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
 shield first, in every dimension, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's perks come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
-15,000, each Arc Blade for 100M FE from the Uplink (see [The Eternal Blade](#the-eternal-blade)). **The
+15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces and the Blade, which take its Eternium, come next. **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
@@ -1262,7 +1269,7 @@ turns its nine weapons on the fight every 100,000 of its body, the Verdict last 
 
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
    well built), then tune the shield and Arc Blade costs to match (drafts set: 1,000 points at 5M FE a point, a
-   two-billion-FE reserve, 100M FE a throw).
+   twenty-billion-FE reserve, a billion FE on each piece but the chestplate, 100M FE a throw).
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
    testing.

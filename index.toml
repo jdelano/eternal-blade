@@ -122,7 +122,7 @@ hash = "130ee8c347b49b8ade75ae9f084be3c85083d0c1ae1e055de2cc6552c9dddc18"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "288e50db373601b8d9f7a282b49097ebb4e824d81df601fa851cf167f29e39bb"
+hash = "df8ddba6ef81403574ad3c97e1b56a1bb3b41c3c346536d9485b8cde85ae68fa"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
@@ -130,7 +130,7 @@ hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "b67847004b66563ca7bbf8c06614e286d16fb3a01a2bba0ab45242604e1162b5"
+hash = "d37f5b152b454f533dd706729b9f022bf20155c6c71ff3e84201e132e3bac972"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

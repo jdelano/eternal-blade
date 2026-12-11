@@ -21,5 +21,9 @@ public final class ModComponents {
     public static final Supplier<DataComponentType<Long>> SHIELD = COMPONENTS.registerComponentType("shield",
             builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
+    /** On the rest of the Eternal gear (Crown, leggings, boots, Blade): the FE it holds. See {@link dev.eternalblade.power.GearPower}. */
+    public static final Supplier<DataComponentType<Long>> ENERGY = COMPONENTS.registerComponentType("energy",
+            builder -> builder.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
+
     private ModComponents() {}
 }

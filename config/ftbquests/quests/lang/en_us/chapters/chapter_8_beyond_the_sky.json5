@@ -9,7 +9,7 @@
 	"quest.0A0F18A5908B4F43.title": "Desh",
 	"quest.0F6228F94D49F4FC.quest_desc": ["Two diamonds, four titanium ingots, a crafting table and two silicon. It builds rockets, fits modules to rockets and space suits (the only way to fit them), and plans space stations."],
 	"quest.0F6228F94D49F4FC.title": "Engineering Station",
-	"quest.12436DD182C4BFEF.quest_desc": ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (two billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.", "", "Keep its chunk loaded while you're away, or nothing reaches it."],
+	"quest.12436DD182C4BFEF.quest_desc": ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (twenty billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.", "", "Keep its chunk loaded while you're away, or nothing reaches it."],
 	"quest.12436DD182C4BFEF.title": "The Uplink",
 	"quest.1429733AE7148122.quest_desc": ["An Electric Pump (a bucket over Infused Alloy and a Steel Casing, on osmium) with a Filter Upgrade (Infused Alloy and tin dust between glass) pumps heavy water from any water. The Electrolytic Separator splits it into deuterium and oxygen."],
 	"quest.1429733AE7148122.title": "Heavy Water",

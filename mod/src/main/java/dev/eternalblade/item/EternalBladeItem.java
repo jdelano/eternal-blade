@@ -1,8 +1,10 @@
 package dev.eternalblade.item;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.armor.EternalShield;
 import dev.eternalblade.entity.ArcBlade;
-import dev.eternalblade.power.UplinkReserves;
+import dev.eternalblade.power.GearPower;
+import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -26,7 +28,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -45,9 +49,9 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Its secondary fire is a right-click: it throws an {@link ArcBlade}, then rests {@link #ARC_COOLDOWN} ticks. A
  * right-click on a block or creature that does something (a door, a chest, a villager) does that instead, as with any
- * item. Each throw draws {@link #ARC_COST} FE from the thrower's Uplink reserve ({@link UplinkReserves}); with too
- * little there, nothing is thrown (in creative, throws are free). The Dynamo Heart always leaves a throw's worth in the
- * reserve when it charges the shield.
+ * item. Each throw takes {@link #ARC_COST} FE from the Blade's own charge ({@link GearPower}: a billion FE, ten throws,
+ * shown as a bar under its icon); with too little, nothing is thrown (in creative, throws are free). The Dynamo Heart
+ * refills it from the Uplink while it's in hand, and anything that charges items can too.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID)
 public class EternalBladeItem extends LoreItem {
@@ -56,7 +60,7 @@ public class EternalBladeItem extends LoreItem {
     private static final double SPEED = 1.6;
     /** Ticks between Arc Blades (a draft, to be set in play-testing against Entropy). */
     public static final int ARC_COOLDOWN = 30;
-    /** FE a throw draws from the Uplink reserve (a draft): a tick of a well-built 100M FE/t plant. */
+    /** FE a throw takes from the Blade's charge (a draft): a tick of a well-built 100M FE/t plant. */
     public static final long ARC_COST = 100_000_000L;
 
     public EternalBladeItem(Properties properties) {
@@ -75,14 +79,14 @@ public class EternalBladeItem extends LoreItem {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel server) {
-            UplinkReserves reserves = UplinkReserves.get(server.getServer());
             if (!player.hasInfiniteMaterials()) {
-                if (reserves.reserve(player.getUUID()) < ARC_COST) {
+                long charge = GearPower.charge(stack);
+                if (charge < ARC_COST) {
                     player.sendOverlayMessage(Component.translatable("message.eternalblade.arc_blade.no_power"));
                     level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.6F, 1.8F);
                     return InteractionResult.FAIL;
                 }
-                reserves.take(player.getUUID(), ARC_COST);
+                GearPower.setCharge(stack, charge - ARC_COST);
             }
             server.addFreshEntity(ArcBlade.thrownBy(player));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
@@ -91,6 +95,29 @@ public class EternalBladeItem extends LoreItem {
         player.getCooldowns().addCooldown(stack, ARC_COOLDOWN);
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return GearPower.barWidth(GearPower.charge(stack), GearPower.CAPACITY);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return EternalShield.COLOR;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, display, tooltip, flag);
+        long charge = GearPower.charge(stack);
+        GearPower.tooltip(tooltip, charge, GearPower.CAPACITY);
+        tooltip.accept(Component.translatable("tooltip.eternalblade.arc_blades", charge / ARC_COST).withColor(EternalShield.COLOR));
     }
 
     @Override

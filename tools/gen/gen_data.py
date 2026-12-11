@@ -113,8 +113,11 @@ for iid, name in LATER.items():
 # Protection. A right-click throws an Arc Blade (entity/ArcBlade.java), 15,000 to everything it cuts through.
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
 lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
-lang[f"item.{NS}.eternal_blade.lore.3"] = "Each throw draws 100M FE from your Uplink."
-lang[f"message.{NS}.arc_blade.no_power"] = "The Arc Blade needs 100M FE from your Uplink, and your reserve is short."
+lang[f"item.{NS}.eternal_blade.lore.3"] = "Each throw takes 100M FE of its charge."
+lang[f"message.{NS}.arc_blade.no_power"] = "An Arc Blade takes 100M FE, and the Blade's charge is short."
+# The Eternal gear's own power (power/GearPower): the chestplate's is the shield; the rest hold a billion FE each.
+lang[f"tooltip.{NS}.charge"] = "Charge: %s / %s"
+lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
 # The Uplink and the Dynamo Heart (power/): Uplinks fill their owner's reserve, the Heart draws on it, wherever they are.
 lang[f"block.{NS}.uplink"] = "Uplink"
 for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side", "and sends it to its owner's reserve,",

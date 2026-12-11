@@ -2,7 +2,6 @@ package dev.eternalblade.power;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalShield;
-import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.relic.Relic;
 import dev.eternalblade.relic.Relics;
 import java.util.Collection;
@@ -29,8 +28,8 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
  * The Dynamo Heart's perk (worn as a Relic, or in the Eternal Crown): wireless power from the wearer's Uplinks, in any
  * dimension. Every tick it draws on their reserve ({@link UplinkReserves}): first to fill the Eternal Armor's shield,
  * if they wear the chestplate, then to charge whatever powered gear they wear or hold (armor, the off hand and the
- * selected slot: a MekaSuit, say). It always leaves one Arc Blade's worth in the reserve, so the Blade can still be
- * thrown while the shield is refilling.
+ * selected slot: a MekaSuit, say, or the rest of the Eternal gear and the Blade, which keep their own charge:
+ * {@link GearPower}).
  *
  * <p>The commands (game masters only) are for testing: {@code /eternalblade shield fill|empty [players]} and
  * {@code /eternalblade uplink fill|empty|info [players]}.
@@ -48,7 +47,7 @@ public final class DynamoHeart {
         if (!Relics.isWearing(player, Relic.DYNAMO_HEART)) return;
         UplinkReserves reserves = UplinkReserves.get(player.level().getServer());
         UUID id = player.getUUID();
-        long spare = reserves.reserve(id) - EternalBladeItem.ARC_COST;
+        long spare = reserves.reserve(id);
         if (spare <= 0) return;
         // The shield first.
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);

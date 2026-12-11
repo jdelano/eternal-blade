@@ -17,8 +17,11 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * is charged) the Uplinks take nothing and the power stays in the base. Saved with the overworld.
  */
 public final class UplinkReserves extends SavedData {
-    /** The most a reserve holds: two billion FE, a few seconds of a big fusion plant. */
-    public static final long CAP = 2_000_000_000L;
+    /**
+     * The most a reserve holds: twenty billion FE, enough to fill the Eternal Armor's shield (five billion) and charge
+     * the rest of the Eternal gear (a billion each) with plenty left over.
+     */
+    public static final long CAP = 20_000_000_000L;
 
     private static final Codec<UplinkReserves> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.LONG).optionalFieldOf("reserves", Map.of()).forGetter(r -> Map.copyOf(r.reserves))
