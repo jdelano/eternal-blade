@@ -9,6 +9,7 @@ violet cracks, here as the blocks the arena is built of, and the light of the fi
   it; the frame's recess crossed by a brace, the controller's holding the card's slot and a lens that lights (with
   the seam) while the Gate is open.
 - Stasis Field: see-through pale violet light, shimmering (an animated strip).
+- The Breach's crack (entity/breach/rift.png): a ragged tear of violet light, and through it Ada asleep in her cell.
 - The Fold's crystals (entity/fold/crystal.png and crystal_dark.png), laid out for the end crystal's model: glass
   frames and a glowing core; dark grey once put out.
 - Entropy's shield (entity/entropy/shield.png): arcs of violet light on black, which the shield's swirl adds over its
@@ -234,6 +235,83 @@ def gate_block(recess, glow=None):
     return img, lit
 
 
+def rift():
+    """The Breach's crack, 96 by 64: its front, 48 by 64, and its back, the front turned round. A ragged tear of violet
+    light, brightest at its lips, and through it the Fold: its starry violet night, its cracked floor, and Ada's stasis
+    cell, its Eternium posts round walls of pale light, Ada asleep inside. Drawn lit by itself (the model is)."""
+    from ada_art import HAIR, SKIN, COAT, TRIM
+    W, H = 48, 64
+    rng = random.Random(812)
+    half, jag = [], 0.0
+    for y in range(H):
+        t = (y + 0.5) / H
+        jag = 0.55 * jag + rng.uniform(-2.4, 2.4)
+        half.append(max(0.0, 22.0 * math.sin(math.pi * t) ** 0.6 + jag))
+    wander = [1.6 * math.sin(y / 8.0) for y in range(H)]
+    stars = {(rng.randrange(W), rng.randrange(40)): rng.random() for _ in range(70)}
+    floor_crack = {}
+    x = 4.0
+    for y in range(52, H):
+        x += rng.uniform(-1.5, 3.0)
+        floor_crack[y] = int(x) % W
+
+    def blend(a, b, k):
+        return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+    def scene(x, y):
+        # The night: deep violet, lighter toward the floor, with stars.
+        sky = blend((22, 6, 40), (64, 24, 104), y / 52.0)
+        if (x, y) in stars:
+            sky = blend(sky, (250, 240, 255), 0.45 + 0.55 * stars[(x, y)])
+        if y >= 51:
+            c = STONE[2] if (x + y) % 5 else STONE[3]
+            if y == 51: c = STONE[4]
+            if abs(floor_crack.get(y, -9) - x) <= 0: c = VIOLET[3]
+            elif abs(floor_crack.get(y, -9) - x) == 1: c = VIOLET[1]
+            sky = c
+        # Ada's cell: Eternium posts and beams round walls of pale light, on the floor's edge.
+        if 15 <= x <= 32 and 28 <= y <= 51:
+            post = x in (15, 16, 31, 32)
+            beam = y in (28, 29, 50, 51)
+            if post or beam:
+                return (200, 229, 239) if x in (15, 31) or y in (28, 50) else (126, 160, 180)
+            inside = blend(sky, (170, 215, 255), 0.42 + 0.08 * math.sin(y * 0.9))
+            # Ada, asleep upright in the field: hair, face, coat with its blue trim, dark boots.
+            ax = x - 24
+            if 35 <= y <= 37 and -2 <= ax <= 1 and not (y == 35 and ax in (-2, 1)):
+                return SKIN[1] if y == 36 and ax in (-1, 0) else SKIN[2]
+            if 33 <= y <= 36 and -3 <= ax <= 2:
+                return HAIR[2] if y > 33 or abs(ax + 0.5) < 2 else HAIR[1]
+            if 37 <= y <= 41 and ax in (-3, 2):
+                return HAIR[1]
+            if 38 <= y <= 46 and -3 <= ax <= 2:
+                if ax in (-3, 2): return COAT[1]
+                if y == 46 or ax == -1: return TRIM[1] if y != 46 else TRIM[0]
+                return COAT[3] if ax == 0 else COAT[2]
+            if 47 <= y <= 49 and ax in (-2, -1, 0, 1):
+                return (40, 34, 44) if ax in (-2, 1) else (60, 52, 66)
+            # A soft glow round her.
+            if -5 <= ax <= 4 and 31 <= y <= 49:
+                return blend(inside, (230, 245, 255), 0.25)
+            return inside
+        return sky
+
+    front = clear(W, H); px = front.load()
+    for y in range(H):
+        for x in range(W):
+            d = abs(x + 0.5 - (W / 2 + wander[y]))
+            edge = half[y] - d
+            if edge < 0: continue
+            if edge < 1.0: px[x, y] = VIOLET[3] + (235,)
+            elif edge < 2.2: px[x, y] = VIOLET[4] + (255,)
+            elif edge < 3.2: px[x, y] = blend(VIOLET[2], scene(x, y), 0.4) + (255,)
+            else: px[x, y] = scene(x, y) + (255,)
+    img = clear(2 * W, H)
+    img.paste(front, (0, 0))
+    img.paste(front.transpose(Image.FLIP_LEFT_RIGHT), (W, 0))
+    return img
+
+
 def stasis_field(frames=8):
     """Pale light, see-through, with bright lines drifting up it and a brighter rim: frames stacked for animation."""
     img = Image.new("RGBA", (N, N * frames)); px = img.load()
@@ -307,6 +385,8 @@ def draw(root):
     controller.save(os.path.join(root, "block/fold_gate_controller.png"))
     lit.save(os.path.join(root, "block/fold_gate_controller_glow.png"))
     stasis_field().save(os.path.join(root, "block/stasis_field.png"))
+    os.makedirs(os.path.join(root, "entity/breach"), exist_ok=True)
+    rift().save(os.path.join(root, "entity/breach/rift.png"))
     with open(os.path.join(root, "block/stasis_field.png.mcmeta"), "w") as fh:
         fh.write('{"animation": {"frametime": 3, "interpolate": true}}\n')
     os.makedirs(os.path.join(root, "entity/fold"), exist_ok=True)

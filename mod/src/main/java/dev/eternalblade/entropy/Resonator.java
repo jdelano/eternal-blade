@@ -103,6 +103,12 @@ public class Resonator extends EntropyMonster {
         return false;
     }
 
+    /** It hunts players at a Breach too, as everywhere. */
+    @Override
+    protected boolean huntsAtBreach() {
+        return true;
+    }
+
     @Override
     protected void customServerAiStep(ServerLevel level) {
         if (arcCooldown > 0) arcCooldown--;

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "eternalblade:entropy_zombie",
+    "eternalblade:entropy_skeleton",
+    "eternalblade:entropy_blaze",
+    "eternalblade:resonator",
+    "eternalblade:entropy"
+  ]
+}

@@ -58,6 +58,7 @@ public class EntropyBlaze extends EntropyMonster {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(4, new VolleyGoal(this));
+        this.goalSelector.addGoal(3, new BreachGoal(this));
         this.goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 1.0));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0, 0.0F));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));

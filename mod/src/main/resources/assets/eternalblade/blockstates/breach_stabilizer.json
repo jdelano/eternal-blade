@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "eternalblade:block/breach_stabilizer"
+    },
+    "active=true": {
+      "model": "eternalblade:block/breach_stabilizer_active"
+    }
+  }
+}

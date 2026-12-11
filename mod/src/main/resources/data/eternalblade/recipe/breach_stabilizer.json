@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fluxnetworks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "stellaris"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "#c:ingots/desh",
+    "F": "fluxnetworks:flux_core",
+    "T": "mekanism:teleportation_core",
+    "P": "mekanism:pellet_antimatter",
+    "C": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "DFD",
+    "TPT",
+    "DCD"
+  ],
+  "result": {
+    "id": "eternalblade:breach_stabilizer"
+  }
+}

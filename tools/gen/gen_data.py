@@ -17,7 +17,7 @@ def write(path, obj):
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
           "assets/eternalblade/equipment",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
-          "data/storms", "data/c", "data/iceandfire", "data/trophymanager"]:
+          "data/storms", "data/c", "data/iceandfire", "data/trophymanager", "data/stellaris"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
@@ -101,7 +101,6 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
-    "breach_stabilizer": "Breach Stabilizer",
     "eternium_generator": "Eternium Generator", "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
     "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
@@ -123,6 +122,32 @@ for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side"
     lang[f"block.{NS}.uplink.lore.{n}"] = line
 lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
+# The Breach (breach/): Ada's Stabilizer opens a crack into the Fold on the Moon, and the players hold it off until the
+# reading is done.
+lang[f"block.{NS}.breach_stabilizer"] = "Breach Stabilizer"
+for n, line in enumerate(["Ada's machine: on the Moon, it opens a crack into", "the Fold long enough to read where the Fold is.",
+                          "Takes FE on any side: 1B FE to open the crack."], 1):
+    lang[f"block.{NS}.breach_stabilizer.lore.{n}"] = line
+lang[f"entity.{NS}.breach_rift"] = "The Breach"
+lang.update({
+    f"message.{NS}.breach.not_moon": "The Fold is too far from here. Ada's notes say the Stabilizer can only reach it from the Moon.",
+    f"message.{NS}.breach.status.charging": "The Breach Stabilizer holds %1$s of the %2$s it needs to open a crack, %3$s a tick coming in.",
+    f"message.{NS}.breach.blocked": "The crack needs room: clear the space over the Stabilizer, three blocks across and six up (something is at %1$s, %2$s, %3$s).",
+    f"message.{NS}.breach.confirm": "The Stabilizer is charged. Use it again within five seconds to open the Breach. What comes through can't be destroyed, only held off until the reading is done.",
+    f"message.{NS}.breach.status.open": "The Breach is open: the reading is %1$s%% done, and the Stabilizer holds at %2$s%%.",
+    f"message.{NS}.breach.title": "Hold the Breach",
+    f"message.{NS}.breach.subtitle": "Nothing you carry can destroy them. Keep them off the Stabilizer until the reading is done.",
+    f"message.{NS}.breach.opened": "The crack opens. Entropy drinks the power from everything near it, and its constructs climb through. Keep them away from the Stabilizer: any of them near it wears it down. Hit one and it comes after you instead.",
+    f"message.{NS}.breach.bar.reading": "Reading the Fold: %s%%",
+    f"message.{NS}.breach.bar.unpowered": "Reading the Fold: %s%% (the Stabilizer needs power!)",
+    f"message.{NS}.breach.bar.strength": "Breach Stabilizer",
+    f"message.{NS}.breach.done.title": "The reading is done",
+    f"message.{NS}.breach.done.subtitle": "The crack closes, and the Stabilizer prints the Fold's coordinates.",
+    f"message.{NS}.breach.failed.title": "The Stabilizer fails",
+    f"message.{NS}.breach.failed.subtitle": "The crack snaps shut. The reading starts over.",
+    f"message.{NS}.breach.lost": "The crack closes: no one was left to hold the Breach. The reading is lost.",
+    f"message.{NS}.breach.broken": "The Stabilizer is broken, and the crack snaps shut. The reading is lost.",
+})
 # The Fold Gate (fold/FoldGate*): sixteen blocks in a ring five by five, the controller the middle of the bottom row; it
 # takes the Fold Coordinates and FE, opens at 90B and takes 4M a tick to stay open. When it collapses, the Fold throws
 # its players out.
@@ -556,6 +581,11 @@ shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_con
           ("mekanism",), "building")
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
+# Ada's Breach Stabilizer (chapter 8): desh round a Flux Core, Teleportation Cores, an antimatter pellet and an
+# Ultimate Control Circuit.
+shaped("breach_stabilizer", ["DFD", "TPT", "DCD"], {"D": "#c:ingots/desh", "F": "fluxnetworks:flux_core",
+       "T": "mekanism:teleportation_core", "P": "mekanism:pellet_antimatter", "C": "mekanism:ultimate_control_circuit"},
+       f"{NS}:breach_stabilizer", mods=("mekanism", "fluxnetworks", "stellaris"))
 shaped("eternium_frame", ["OEO", "OAO", "OEO"], {"O": "#c:ingots/refined_obsidian", "E": f"{NS}:eternium_ingot",
        "A": "mekanism:alloy_atomic"}, f"{NS}:eternium_frame", category="building", mods=("mekanism",))
 shapeless("fold_gate_controller", [f"{NS}:eternium_frame", "mekanism:teleportation_core", "mekanism:ultimate_control_circuit",
@@ -647,11 +677,15 @@ VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
                                        "forge_output_hatch")]
-GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller"]
+GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller", f"{NS}:breach_stabilizer"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS
                                                           + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
+# Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
+CONSTRUCTS = [f"{NS}:{e}" for e in ("entropy_zombie", "entropy_skeleton", "entropy_blaze", "resonator", "entropy")]
+for tag in ("no_oxygen_needed", "infection_immune"):
+    write(f"data/stellaris/tags/entity_type/{tag}.json", {"replace": False, "values": CONSTRUCTS})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
     write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
 write(f"data/{NS}/tags/block/vault_doors.json", {"values": [f"{NS}:vault_door_{i}" for i in range(1, 10)]})
@@ -680,6 +714,7 @@ for b in METAL:
 block_loot("waygate_core")
 block_loot("uplink")
 block_loot("eternium_frame")
+block_loot("breach_stabilizer")
 block_loot("fold_gate_controller")
 for b in FORGE_BLOCKS:
     block_loot(b.split(":")[1])
@@ -1030,6 +1065,22 @@ write(f"assets/{NS}/blockstates/sealed_eternium_frame.json", {"variants": {"": {
 write(f"assets/{NS}/models/block/sealed_eternium_frame.json", {"parent": "minecraft:block/cube_all",
       "textures": {"all": f"{NS}:block/sealed_eternium_frame"}})
 item_def("sealed_eternium_frame", f"{NS}:block/sealed_eternium_frame")
+# The Breach Stabilizer: the casing's bottom, its sides and top, and their glow while its crack is open.
+def stabilizer_model(name, lit):
+    textures = {"particle": f"{NS}:block/breach_stabilizer_side", "side": f"{NS}:block/breach_stabilizer_side",
+                "top": f"{NS}:block/breach_stabilizer_top", "bottom": f"{NS}:block/forge_casing"}
+    elements = [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+        d: {"texture": "#top" if d == "up" else "#bottom" if d == "down" else "#side", "cullface": d} for d in SIDES}}]
+    if lit:
+        textures.update({"side_glow": f"{NS}:block/breach_stabilizer_side_glow", "top_glow": f"{NS}:block/breach_stabilizer_top_glow"})
+        elements.append({"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False, "faces": {
+            d: {"texture": "#top_glow" if d == "up" else "#side_glow", "cullface": d} for d in SIDES if d != "down"}})
+    write(f"assets/{NS}/models/block/{name}.json", {"parent": "minecraft:block/block", "textures": textures, "elements": elements})
+stabilizer_model("breach_stabilizer", False)
+stabilizer_model("breach_stabilizer_active", True)
+write(f"assets/{NS}/blockstates/breach_stabilizer.json", {"variants": {
+      "active=false": {"model": f"{NS}:block/breach_stabilizer"}, "active=true": {"model": f"{NS}:block/breach_stabilizer_active"}}})
+item_def("breach_stabilizer", f"{NS}:block/breach_stabilizer")
 # The Fold Gate: the frame, and the controller, whose seam and lens light while the Gate is open.
 write(f"assets/{NS}/blockstates/eternium_frame.json", {"variants": {"": {"model": f"{NS}:block/eternium_frame"}}})
 write(f"assets/{NS}/models/block/eternium_frame.json", {"parent": "minecraft:block/cube_all",

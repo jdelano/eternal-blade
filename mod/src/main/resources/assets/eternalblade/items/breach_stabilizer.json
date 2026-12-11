@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/breach_stabilizer"
+    "model": "eternalblade:block/breach_stabilizer"
   }
 }

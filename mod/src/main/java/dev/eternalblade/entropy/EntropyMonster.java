@@ -1,19 +1,30 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.breach.BreachStabilizerBlockEntity;
 import dev.eternalblade.item.EternalBladeItem;
+import java.util.EnumSet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A creature Entropy made: the stone-split Entropy Zombie, Skeleton and Blaze, the flying Resonator, and Entropy's own
@@ -29,12 +40,24 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>Only the Blade really harms them. Any other hit lands, so it knocks them back and draws them, but does at most
  * {@link #OTHER_HIT}: nothing else can kill them, however hard it hits (MFFS's Exterminating Module shocks for over two
  * billion). Damage that bypasses invulnerability ({@code /kill}) is let through whole.
+ *
+ * <p>At a Breach ({@link BreachStabilizerBlockEntity}), the ones that came through for it go for its Stabilizer
+ * instead of players: they won't take a player as a target unless that player hits them, and then only for
+ * {@link #PROVOKED} ticks. Resonators hunt players there as everywhere. When the Breach closes, they crumble.
  */
 public abstract class EntropyMonster extends Monster {
     /** The most any hit but the Blade's does. */
     public static final float OTHER_HIT = 20.0F;
+    /** How long a construct at a Breach goes after the player who hit it, in ticks, before it goes back for the Stabilizer. */
+    public static final int PROVOKED = 200;
+    private static final DustParticleOptions DUST = new DustParticleOptions(0xA664EC, 1.6F);
     private final float maxBody;
     private float body;
+    /** The Breach Stabilizer it came through for, and which opening of it; null outside a Breach. */
+    private @Nullable BlockPos breach;
+    private long breachId;
+    /** Game time until which it goes after the player who last hit it, at a Breach. */
+    private long provokedUntil;
 
     protected EntropyMonster(EntityType<? extends EntropyMonster> type, Level level, float maxBody) {
         super(type, level);
@@ -52,7 +75,112 @@ public abstract class EntropyMonster extends Monster {
         if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             damage = Math.min(damage, OTHER_HIT);
         }
+        // At a Breach, a player's hit turns it on them for a while; it's set before the hit, so the hurt goal can take them.
+        if (breach != null && source.getEntity() instanceof Player player && !player.isCreative() && !player.isSpectator()) {
+            provokedUntil = level.getGameTime() + PROVOKED;
+        }
         return super.hurtServer(level, source, damage);
+    }
+
+    // --- At a Breach
+
+    /** It came through the Breach the Stabilizer at {@code stabilizer} opened, its opening {@code id}. */
+    public void joinBreach(BlockPos stabilizer, long id) {
+        this.breach = stabilizer.immutable();
+        this.breachId = id;
+        setPersistenceRequired();
+    }
+
+    public @Nullable BlockPos breach() {
+        return breach;
+    }
+
+    public long breachId() {
+        return breachId;
+    }
+
+    /** Whether it hunts players even at a Breach, as Resonators do. */
+    protected boolean huntsAtBreach() {
+        return false;
+    }
+
+    /** Whether it's at a Breach and going for the Stabilizer: not a hunter, and not after a player who hit it. */
+    public boolean goesForStabilizer() {
+        return breach != null && !huntsAtBreach() && level().getGameTime() >= provokedUntil;
+    }
+
+    /** At a Breach, a player is a target only for a hunter, or for one that player has just hit. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof Player && goesForStabilizer()) return;
+        super.setTarget(target);
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        if (breach == null || tickCount % 20 != 0) return;
+        if (!BreachStabilizerBlockEntity.holds(level, breach, breachId)) {
+            crumble(level);
+            return;
+        }
+        if (getTarget() instanceof Player && goesForStabilizer()) super.setTarget(null);
+    }
+
+    /** Falls to dust: the Breach it came through for has closed. */
+    public void crumble(ServerLevel level) {
+        double y = getY() + getBbHeight() / 2;
+        level.sendParticles(DUST, getX(), y, getZ(), 30, getBbWidth() / 2, getBbHeight() / 3, getBbWidth() / 2, 0.0);
+        level.sendParticles(ParticleTypes.WHITE_ASH, getX(), y, getZ(), 40, getBbWidth() / 2, getBbHeight() / 3, getBbWidth() / 2, 0.02);
+        level.playSound(null, getX(), y, getZ(), SoundEvents.SAND_BREAK, SoundSource.HOSTILE, 1.5F, 0.6F);
+        discard();
+    }
+
+    /** For walkers at a Breach: make for the Stabilizer while no one they're after is in the way. */
+    protected static final class BreachGoal extends Goal {
+        private final EntropyMonster mob;
+        private int recalc;
+
+        public BreachGoal(EntropyMonster mob) {
+            this.mob = mob;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean far() {
+            BlockPos at = mob.breach;
+            return at != null && mob.distanceToSqr(at.getX() + 0.5, at.getY(), at.getZ() + 0.5) > 2.5 * 2.5;
+        }
+
+        @Override
+        public boolean canUse() {
+            return mob.goesForStabilizer() && mob.getTarget() == null && far();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
+        }
+
+        @Override
+        public void start() {
+            recalc = 0;
+        }
+
+        @Override
+        public void stop() {
+            mob.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            BlockPos at = mob.breach;
+            if (at == null) return;
+            mob.getLookControl().setLookAt(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5);
+            if (--recalc <= 0) {
+                recalc = 20;
+                mob.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 1.0);
+            }
+        }
     }
 
     public float getBody() {
@@ -105,6 +233,10 @@ public abstract class EntropyMonster extends Monster {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putFloat("body", body);
+        if (breach != null) {
+            output.store("breach", BlockPos.CODEC, breach);
+            output.putLong("breach_id", breachId);
+        }
     }
 
     @Override
@@ -115,5 +247,7 @@ public abstract class EntropyMonster extends Monster {
         AttributeInstance maxHealth = getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) maxHealth.setBaseValue(maxBody);
         setBody(input.getFloatOr("body", maxBody * share));
+        breach = input.read("breach", BlockPos.CODEC).orElse(null);
+        breachId = input.getLongOr("breach_id", 0);
     }
 }

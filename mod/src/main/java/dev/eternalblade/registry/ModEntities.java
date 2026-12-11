@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.breach.BreachRift;
 import dev.eternalblade.entity.ArcBlade;
 import dev.eternalblade.entropy.Entropy;
 import dev.eternalblade.entropy.EntropyBlaze;
@@ -55,6 +56,10 @@ public final class ModEntities {
             "entropy_stone", EntropyStone::new, MobCategory.MISC, builder -> builder.sized(0.75F, 0.75F).noLootTable().fireImmune()
                     .clientTrackingRange(8).updateInterval(2));
 
+    /** The crack a Breach Stabilizer holds open into the Fold (see dev.eternalblade.breach). */
+    public static final DeferredHolder<EntityType<?>, EntityType<BreachRift>> BREACH_RIFT = ENTITIES.registerEntityType(
+            "breach_rift", BreachRift::new, MobCategory.MISC, builder -> builder.sized(BreachRift.WIDTH, BreachRift.HEIGHT).noLootTable()
+                    .fireImmune().clientTrackingRange(16).updateInterval(Integer.MAX_VALUE));
     /** The Fold's crystals, on its towers: they hold up Entropy's shield (see dev.eternalblade.fold.FoldArena). */
     public static final DeferredHolder<EntityType<?>, EntityType<FoldCrystal>> FOLD_CRYSTAL = ENTITIES.registerEntityType(
             "fold_crystal", FoldCrystal::new, MobCategory.MISC, builder -> builder.sized(2.0F, 2.0F).noLootTable().fireImmune()

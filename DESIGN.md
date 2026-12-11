@@ -315,6 +315,35 @@ says so, so no one thinks it's hopeless:
   five minutes against several at once. So the Breach tests chapter 8's power: the reactor, the Uplink and the Heart.
 - The reading's length, the waves, the Stabilizer's strength and the drain are drafts, tuned in play.
 
+*Built* (`breach/`, `entropy/EntropyMonster.java`; every number a draft):
+- **The Stabilizer** (desh round a Flux Core, two Teleportation Cores, an antimatter pellet and an Ultimate Control
+  Circuit) takes FE on every side: **1B FE** to open the crack, plus five seconds of upkeep held on top. It only reaches
+  the Fold **on the Moon** (`stellaris:moon`), and it needs room over it, three blocks across and six up. Using it says
+  how it stands; charged, it warns what's coming, and using it again within five seconds opens the Breach. Ada's
+  workshop isn't built yet, so for now it works anywhere on the Moon.
+- **The crack** (`BreachRift`, drawn by `client/BreachRiftRenderer`) hangs three to seven blocks over the Stabilizer,
+  three wide and four tall, always turned to whoever looks at it: a ragged tear of violet light with Ada asleep in her
+  cell seen through it (`fold_art.rift`). Blocks put in it are unmade. Everyone within 32 blocks sees **Hold the
+  Breach**, and two boss bars: the reading, and the Stabilizer's strength (red below a quarter).
+- **The reading** takes **5 minutes**, each tick **250k FE**; while the power is short it stops, and the bar says so.
+- **The waves** climb out of the crack every 30 seconds (the first at once), each bigger than the last (3, 4, 5... up
+  to 8) and drawn from zombies, skeletons and blazes, with one Resonator a wave from a third of the reading on and two
+  from two thirds; at most 14 at a time.
+- **The walkers** (zombies, skeletons, blazes) make for the Stabilizer and won't take a player as a target unless that
+  player hits them, and then for **10 seconds**. Resonators hunt players, as everywhere. Every construct within **4
+  blocks** of the Stabilizer wears it down, **10 a second** each, from **1,000**.
+- **The drain:** once a second, Entropy takes **2M FE** from every machine and battery within 16 blocks that gives
+  power up, and **1M FE** from every powered thing each player within 32 blocks wears or holds (armor, off hand,
+  selected slot).
+- **Endings:** the reading done, the crack closes, every construct from it crumbles to dust and the Stabilizer drops
+  the **Fold Coordinates**. Its strength gone, the crack snaps shut and the reading starts over (it needs a new
+  charge). With no one within 32 blocks for 30 seconds, or the Stabilizer broken, the crack closes and the reading is
+  lost. A world reloaded with a crack open closes it.
+- The constructs need no air on the Moon and take no infection there (Stellaris's tags).
+- **Testing:** `/eternalblade breach charge` fills every Stabilizer within 16 blocks; `/eternalblade breach finish`
+  finishes the reading of each that's open.
+- Dov Arkell's journal is still the quest's reward for the card, until Ada's workshop is built.
+
 The reward is the **Fold Coordinates** card the Fold Gate needs and the last journal, Dov Arkell's, which leads to the
 Archive. The Archive's vault holds the plans for the Eternal Forge and the last Codex page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
 Ada's stasis cell, still whole and lit: proof that she's alive.
@@ -1213,7 +1242,8 @@ from the same list of mods.
 the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
 from the vault's chest.
 
-**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon, the Breach, the
+**Later phases:** the Meridian lander and survey camp, Ada's workshop on the Moon (the Breach itself is built: see
+[The Breach](#the-breach)), the
 Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
 completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
@@ -1223,7 +1253,7 @@ Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces and the Blade, which take its Eternium, come next. **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
-seal; the Fold Coordinates still come from creative until the Breach is built. **Entropy's creatures and
+seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
 The constructs take two to five Blade hits. Entropy has its own six attacks, calls more constructs as it breaks, and
 turns its nine weapons on the fight every 100,000 of its body, the Verdict last (see [Entropy](#entropy)).

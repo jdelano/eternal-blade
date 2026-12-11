@@ -43,6 +43,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.ENTROPY_STONE.get(), EntropyStoneRenderer::new);
         event.registerEntityRenderer(ModEntities.FOLD_CRYSTAL.get(), FoldCrystalRenderer::new);
         event.registerEntityRenderer(ModEntities.ADA.get(), AdaRenderer::new);
+        event.registerEntityRenderer(ModEntities.BREACH_RIFT.get(), BreachRiftRenderer::new);
     }
 
     @SubscribeEvent
@@ -54,6 +55,7 @@ public final class ClientRenderers {
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
         event.registerLayerDefinition(AdaModel.LAYER, AdaModel::createLayer);
+        event.registerLayerDefinition(BreachRiftRenderer.LAYER, BreachRiftRenderer::createLayer);
         EntropyModels.register(event);
     }
 

@@ -1764,7 +1764,7 @@ c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It tak
     "",
     "Keep its chunk loaded while you're away, or nothing reaches it."],
     [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
-c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's plans are on her bench. Build her Breach Stabilizer and keep it powered."],
+c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's machine for opening a crack into the Fold, long enough to read where it is: desh round a Flux Core, two Teleportation Cores, an antimatter pellet and an Ultimate Control Circuit. It only reaches the Fold from the Moon, and it needs a billion FE to open the crack."],
     [item(EB + "breach_stabilizer")], deps=["uplink"], rewards=[levels(5)])
 
 # The Dynamo Heart and the Breach
@@ -1778,9 +1778,9 @@ relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
     ["lander", "cores"])
 vault_quest(c, 8, *P["vault"], "The Breach", [
-    "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
+    "Take the Stabilizer to the Moon and charge it: a billion FE, and room over it for the crack, three blocks across and six up. Use it, and use it again to confirm, and the Breach opens. Hold it for five minutes while the reading completes, and keep the Stabilizer fed: the reading takes 250k FE a tick, and stops while it's short. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
-    "You can't destroy what comes through. Nothing you carry can break Entropy's constructs, so don't try: this is a siege to survive, not a fight to win. They go for the Stabilizer, and any of them near it wears it down. Hit one and it comes after you instead, so draw them off and lead them away. When the reading completes, the crack closes and they crumble.",
+    "You can't destroy what comes through. Nothing you carry can break Entropy's constructs, so don't try: this is a siege to survive, not a fight to win. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds, so draw them off and lead them away. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
     [item(EB + "fold_coordinates")], ["relic", "stabilizer"], built=False)

@@ -10,6 +10,7 @@ import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
 import dev.eternalblade.block.StasisFieldBlock;
 import dev.eternalblade.block.VaultDoorBlock;
+import dev.eternalblade.breach.BreachStabilizerBlock;
 import dev.eternalblade.fold.FoldGateBlock;
 import dev.eternalblade.block.WaygateCoreBlock;
 import dev.eternalblade.block.WaygatePortalBlock;
@@ -114,6 +115,15 @@ public final class ModBlocks {
     public static final DeferredBlock<FoldPortalBlock> FOLD_PORTAL = BLOCKS.registerBlock("fold_portal", FoldPortalBlock::new,
             () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().lightLevel(state -> 11)
                     .sound(SoundType.GLASS).forceSolidOff());
+    /** Ada's Breach Stabilizer (see dev.eternalblade.breach): it opens a crack into the Fold, on the Moon. */
+    public static final DeferredBlock<BreachStabilizerBlock> BREACH_STABILIZER = BLOCKS.registerBlock("breach_stabilizer", BreachStabilizerBlock::new,
+            () -> BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0f, 1200.0f)
+                    .pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(BreachStabilizerBlock.ACTIVE) ? 13 : 5)
+                    .sound(SoundType.NETHERITE_BLOCK));
     /** The Fold Gate's frame: Eternium, which Entropy can't unmake or pass (see dev.eternalblade.fold.FoldGateFrame). */
     public static final DeferredBlock<Block> ETERNIUM_FRAME = BLOCKS.registerSimpleBlock("eternium_frame",
             () -> metal(MapColor.COLOR_CYAN).strength(5.0f, 1200.0f).pushReaction(PushReaction.BLOCK).lightLevel(state -> 3));

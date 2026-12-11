@@ -164,7 +164,6 @@ def machine(name, c, mark):
     later(name, f)
 machine("eternium_generator", (60, 60, 70), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=CYAN + (255,)))
 machine("meridian_engine", (50, 40, 60), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=(200, 30, 60, 255)))
-machine("breach_stabilizer", (40, 35, 55), lambda d: d.line([(5, 4), (9, 7), (6, 9), (10, 12)], fill=PURPLE + (255,)))
 
 # Blocks
 def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):

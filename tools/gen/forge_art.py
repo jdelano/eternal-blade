@@ -85,6 +85,18 @@ UPLINK_DISH = ["gOggggggggOg", "ggggkkkkgggg", "gggkGWWGkggg", "ggkGsuusGkgg", "
 UPLINK_TOP = plate(UPLINK_DISH)
 UPLINK_TOP_GLOW = glow(["".join(ch if ch in "uU" else "." for ch in r) for r in UPLINK_DISH])
 
+# Ada's Breach Stabilizer: on each side, a violet crack held between four pale blue clamps, in a bronze frame; on top an
+# emitter, a ring of the clamps' blue round a violet core. Its glow is drawn only while its crack is open.
+BREACH_CRACK = ["kkkkkkkk", "kUDDDDUk", "kuDDvDuk", "kDDvVDDk", "kDDVPvDk", "kuDvVDuk", "kUDDvDUk", "kkkkkkkk"]
+DIM = str.maketrans("UuPVv", "udVvD")  # idle, the crack and clamps sit dark; the glow layer lights them
+BREACH_SIDE = framed("C", "c", [r.translate(DIM) for r in BREACH_CRACK])
+BREACH_SIDE_GLOW = glow([CLEAR, CLEAR] + [".." + "".join(ch if ch in "uUvVP" else "." for ch in r) + ".." for r in BREACH_CRACK]
+                        + [CLEAR, CLEAR])
+BREACH_EMITTER = ["gOggggggggOg", "ggggkkkkgggg", "gggkuUUukggg", "ggkuDDDDukgg", "gkuDvVVvDukg", "gkUDVPPVDUkg",
+                  "gkUDVPPVDUkg", "gkuDvVVvDukg", "ggkuDDDDukgg", "gggkuUUukggg", "ggggkkkkgggg", "gOggggggggOg"]
+BREACH_TOP = plate([r.translate(DIM) for r in BREACH_EMITTER])
+BREACH_TOP_GLOW = glow(["".join(ch if ch in "uUvVP" else "." for ch in r) for r in BREACH_EMITTER])
+
 BLOCKS = {
     "forge_casing": (CASING, CASING_GLOW),
     "relic_mount": (MOUNT, MOUNT_GLOW),
@@ -94,6 +106,8 @@ BLOCKS = {
     "eternal_forge": (FORGE, FORGE_GLOW),
     "uplink_side": (UPLINK_SIDE, UPLINK_SIDE_GLOW),
     "uplink_top": (UPLINK_TOP, UPLINK_TOP_GLOW),
+    "breach_stabilizer_side": (BREACH_SIDE, BREACH_SIDE_GLOW),
+    "breach_stabilizer_top": (BREACH_TOP, BREACH_TOP_GLOW),
 }
 
 def lit(name):

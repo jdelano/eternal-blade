@@ -2,6 +2,7 @@ package dev.eternalblade.fold;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalArmor;
+import dev.eternalblade.breach.BreachStabilizerBlockEntity;
 import dev.eternalblade.registry.ModAttachments;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -46,7 +47,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The Fold is sealed: every other move into it or out of it that goes through NeoForge's travel event (Mekanism
  * teleporters, Waystones, {@code /home}, a Nether portal built inside) is cancelled. Players in creative or spectator
  * mode pass, for testing. For game masters, commands also take players in and out ({@code /eternalblade fold enter},
- * {@code leave}, {@code reset [story]} and {@code info}), and {@code /eternalblade gate charge} fills the Gates nearby.
+ * {@code leave}, {@code reset [story]} and {@code info}), {@code /eternalblade gate charge} fills the Gates nearby, and
+ * {@code /eternalblade breach charge|finish} fills the Breach Stabilizers nearby or finishes their readings.
  */
 public final class Fold {
     public static final ResourceKey<Level> FOLD = EternalArmor.FOLD;
@@ -252,7 +254,10 @@ public final class Fold {
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource()))))
                 .then(Commands.literal("gate")
-                        .then(Commands.literal("charge").executes(context -> chargeGates(context.getSource())))));
+                        .then(Commands.literal("charge").executes(context -> chargeGates(context.getSource()))))
+                .then(Commands.literal("breach")
+                        .then(Commands.literal("charge").executes(context -> stabilizers(context.getSource(), false)))
+                        .then(Commands.literal("finish").executes(context -> stabilizers(context.getSource(), true)))));
     }
 
     private static int enter(Collection<ServerPlayer> players) {
@@ -305,6 +310,28 @@ public final class Fold {
         int found = count;
         if (found == 0) source.sendFailure(Component.literal("No Fold Gate Controller within 16 blocks."));
         else source.sendSuccess(() -> Component.literal("Charged " + found + " Fold Gate" + (found == 1 ? "" : "s") + "."), true);
+        return found;
+    }
+
+    /**
+     * Fills every Breach Stabilizer within 16 blocks of the command's source, so it can open a crack (or, open, has
+     * power for its reading); with {@code finish}, finishes the reading of each that's open instead.
+     */
+    private static int stabilizers(CommandSourceStack source, boolean finish) {
+        ServerLevel level = source.getLevel();
+        BlockPos at = BlockPos.containing(source.getPosition());
+        int count = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-16, -8, -16), at.offset(16, 8, 16))) {
+            if (level.getBlockEntity(pos) instanceof BreachStabilizerBlockEntity stabilizer) {
+                if (finish) stabilizer.finishReading();
+                else stabilizer.fill();
+                count++;
+            }
+        }
+        int found = count;
+        if (found == 0) source.sendFailure(Component.literal("No Breach Stabilizer within 16 blocks."));
+        else source.sendSuccess(() -> Component.literal((finish ? "Finished the reading of " : "Charged ") + found + " Breach Stabilizer"
+                + (found == 1 ? "" : "s") + "."), true);
         return found;
     }
 
