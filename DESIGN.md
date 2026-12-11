@@ -540,13 +540,23 @@ the way an item frame shows an item. It works like a powered furnace:
 - **Items out on the right**, next to a control panel with a **Forge** button.
 
 It only works with a full set of Relics in its mounts. Mounted Relics are never used up (see
-[Two sets of Relics](#two-sets-of-relics)). It does two jobs:
+[Two sets of Relics](#two-sets-of-relics)). It does two kinds of job:
 
 1. **Eternium:** it turns one **Eternium Blend** and one **Netherite Ingot** into one **Eternium Ingot**, for
    **18 billion FE** each (a minute of the reference plant).
-2. **The Eternal Crown:** with the other set of nine Relics and five Eternium Ingots in the input, pressing Forge
-   fuses them into the Crown. That takes **360 billion FE** (20 minutes of the reference plant). The Relics in the
-   input are used up; the Crown keeps all nine perks.
+2. **The Eternal Armor:** with a piece's MekaSuit piece and its Eternium Ingots in the input, pressing Forge forges
+   that piece of the Eternal Armor. The **Crown** takes the MekaSuit helmet, the other set of nine Relics and five
+   Eternium Ingots, and fuses them for **360 billion FE** (20 minutes of the reference plant); the Relics in the input
+   are used up, and the Crown keeps all nine perks. The **chestplate** takes the MekaSuit bodyarmor and 8 ingots, the
+   **leggings** the MekaSuit pants and 7, the **boots** the MekaSuit boots and 4; each costs as much FE as forging its
+   Eternium again (a draft): **144, 126 and 72 billion FE**. With more than one piece's ingredients in, the button
+   forges the first of the Crown, chestplate, leggings and boots.
+
+   *Built* (`forge/EternalForgeBlockEntity.java`, `armor/EternalMekaSuit.java`): each piece is a MekaSuit underneath,
+   so it keeps what its MekaSuit piece carried: its modules and their settings, its tanks, its enchantments (see
+   [the armor chain](#the-armor-chain)) and its name. The MekaSuit piece's power goes into the piece's own charge, or
+   the shield's on the chestplate. Modules an Eternal piece doesn't take (Energy Units) come out of the Output Hatch
+   as items beside it.
 
 *Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
 
@@ -573,10 +583,10 @@ each with a glow layer the models draw at full brightness once the Forge is whol
   the Forge needs the nine different ones. Breaking a mount drops its Relic.
 - **The screen:** twelve input slots, three output slots, the job's charge (a violet arrow and bar, in billions of
   FE), the FE a tick coming in, the time left at that rate, the Relics mounted, and the **Forge** button, which works
-  once the Crown's ingredients are in.
+  once an armor piece's ingredients are in, and says which piece it's forging (or that there's no room for it).
 - **Power and items:** the Power Port takes FE with no cap and the panel counts it in 64 bits, taking only what the job
   still needs (none with nothing to do, so no power is wasted; FE already in stays if the work stops). The Input Hatch
-  takes only the Forge's ingredients (Blends, netherite ingots, Eternium Ingots and Relics) and gives nothing back; the
+  takes only the Forge's ingredients (Blends, netherite ingots, Eternium Ingots, Relics and MekaSuit pieces) and gives nothing back; the
   Output Hatch gives up what it made and takes nothing. Breaking the panel drops what's in it.
 
 ### Eternium
@@ -618,9 +628,8 @@ ingots instead of one.
 | **Total** | **58**, just under an hour of the reference plant (about 9 minutes at 100M FE/t) |
 
 Each Eternal piece also takes the matching **MekaSuit** piece, which fits the armor inheriting every MekaSuit perk,
-and keeps its enchantments. Each piece is a MekaSuit underneath (see [The Eternal Armor](#the-eternal-armor)), so the
-recipes should carry the MekaSuit piece's modules, power and tanks over too. *Not built yet:* the Forge fuses the Crown
-without a MekaSuit helmet, and the other pieces have no recipes yet.
+and keeps its enchantments. Each piece is a MekaSuit underneath (see [The Eternal Armor](#the-eternal-armor)), so it
+keeps the MekaSuit piece's modules, tanks and power too (see [The Eternal Forge](#the-eternal-forge)).
 
 ### The Eternal Armor
 
@@ -1309,8 +1318,8 @@ completed yet. **The Eternal Armor's defense and the Crown's Relic perks are bui
 shield first, in every dimension, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece is a MekaSuit underneath, taking the MekaSuit's modules. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
-Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
-recipes for the other armor pieces and the Blade, which take its Eternium, come next. **The Fold Gate is built** (see
+Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
+pieces from their MekaSuit pieces, keeping their modules. The Blade's recipe, which takes its Eternium, comes next. **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.

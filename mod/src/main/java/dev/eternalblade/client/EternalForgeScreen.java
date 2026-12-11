@@ -1,5 +1,6 @@
 package dev.eternalblade.client;
 
+import dev.eternalblade.forge.EternalForgeBlockEntity;
 import dev.eternalblade.forge.EternalForgeMenu;
 import dev.eternalblade.power.Power;
 import java.text.NumberFormat;
@@ -15,7 +16,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The Eternal Forge's screen, drawn in the armor's colours: the input on the left, what it made on the right, the job's
- * charge as a violet bar, the power coming in and the time left, and the Forge button that fuses the Crown.
+ * charge as a violet bar, the power coming in and the time left, and the Forge button that forges a piece of the Eternal
+ * Armor: whichever piece's ingredients are in.
  */
 public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu> {
     private static final int PANEL = 0xFF1C1B26, EDGE_LIGHT = 0xFF4A4C5E, EDGE_DARK = 0xFF0A090E, SLOT = 0xFF0E0D14,
@@ -47,7 +49,7 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     }
 
     private void updateButton() {
-        if (forge != null) forge.active = menu.crownReady() && !menu.crownOrdered();
+        if (forge != null) forge.active = menu.ready() != EternalForgeBlockEntity.Job.NONE && menu.ordered() == EternalForgeBlockEntity.Job.NONE;
     }
 
     @Override
@@ -99,12 +101,12 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     private Component status() {
         if (!menu.formed()) return Component.translatable("gui.eternalblade.forge.status.broken");
         if (menu.mounted() < 9) return Component.translatable("gui.eternalblade.forge.status.relics");
-        return switch (menu.job()) {
-            case CROWN -> Component.translatable("gui.eternalblade.forge.status.crown");
-            case ETERNIUM -> Component.translatable("gui.eternalblade.forge.status.eternium");
-            case NONE -> Component.translatable(menu.crownOrdered() ? "gui.eternalblade.forge.status.crown_waiting"
-                    : "gui.eternalblade.forge.status.idle");
-        };
+        EternalForgeBlockEntity.Job job = menu.job(), ordered = menu.ordered();
+        if (job == EternalForgeBlockEntity.Job.CROWN) return Component.translatable("gui.eternalblade.forge.status.crown");
+        if (job.armor()) return Component.translatable("gui.eternalblade.forge.status.armor", Component.translatable(job.piece().getDescriptionId()));
+        if (job == EternalForgeBlockEntity.Job.ETERNIUM) return Component.translatable("gui.eternalblade.forge.status.eternium");
+        if (ordered.armor()) return Component.translatable("gui.eternalblade.forge.status.waiting", Component.translatable(ordered.piece().getDescriptionId()));
+        return Component.translatable("gui.eternalblade.forge.status.idle");
     }
 
     private Component charge() {

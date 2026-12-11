@@ -90,17 +90,25 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         return flag(EternalForgeBlockEntity.FLAG_FORMED);
     }
 
-    public boolean crownReady() {
-        return flag(EternalForgeBlockEntity.FLAG_CROWN_READY);
+    private EternalForgeBlockEntity.Job job(int shift) {
+        int n = (data.get(12) >> shift) & 7;
+        EternalForgeBlockEntity.Job[] jobs = EternalForgeBlockEntity.Job.values();
+        return jobs[Math.min(n, jobs.length - 1)];
     }
 
-    public boolean crownOrdered() {
-        return flag(EternalForgeBlockEntity.FLAG_CROWN_ORDERED);
-    }
-
+    /** What the Forge is working on. */
     public EternalForgeBlockEntity.Job job() {
-        int n = (data.get(12) >> 3) & 3;
-        return EternalForgeBlockEntity.Job.values()[Math.min(n, 2)];
+        return job(EternalForgeBlockEntity.JOB_SHIFT);
+    }
+
+    /** The armor piece the Forge button would order, or {@code NONE}. */
+    public EternalForgeBlockEntity.Job ready() {
+        return job(EternalForgeBlockEntity.READY_SHIFT);
+    }
+
+    /** The armor piece the Forge button ordered, or {@code NONE}. */
+    public EternalForgeBlockEntity.Job ordered() {
+        return job(EternalForgeBlockEntity.ORDERED_SHIFT);
     }
 
     public int mounted() {
@@ -109,7 +117,7 @@ public class EternalForgeMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        return id == BUTTON_FORGE && forge != null && forge.orderCrown();
+        return id == BUTTON_FORGE && forge != null && forge.orderArmor();
     }
 
     @Override

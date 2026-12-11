@@ -3,6 +3,7 @@ package dev.eternalblade.armor;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.power.GearPower;
 import dev.eternalblade.registry.ModItems;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashSet;
@@ -19,10 +20,15 @@ import mekanism.api.energy.IMekanismStrictEnergyHandler;
 import mekanism.api.gear.ModuleData;
 import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.capabilities.Capabilities;
+import mekanism.common.content.gear.Module;
+import mekanism.common.content.gear.ModuleContainer;
+import mekanism.common.content.gear.ModuleHelper;
 import mekanism.common.registries.MekanismItems;
 import mekanism.common.registries.MekanismModules;
+import mekanism.common.util.StorageUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
@@ -53,6 +59,7 @@ import org.jetbrains.annotations.Nullable;
  *       others keep ({@link GearPower}). Only the modules draw on it; nothing else takes it out.</li>
  *   <li>Radiation shielding and laser dissipation, while their modules are fitted.</li>
  *   <li>The Eternium look and numbers in place of the MekaSuit's.</li>
+ *   <li>Forging one from a MekaSuit piece, keeping what it carries ({@link #forge}).</li>
  * </ul>
  */
 public final class EternalMekaSuit {
@@ -68,6 +75,48 @@ public final class EternalMekaSuit {
         modBus.addListener(EventPriority.LOWEST, ModifyDefaultComponentsEvent.class, EternalMekaSuit::onModifyComponents);
         modBus.addListener(EternalMekaSuit::onRegisterCapabilities);
         modBus.addListener(EternalMekaSuit::sendIMC);
+    }
+
+    /** The MekaSuit piece the Eternal piece for {@code slot} is forged from. */
+    public static Item mekaSuitPiece(EquipmentSlot slot) {
+        return mekaSuit().get(slot);
+    }
+
+    /** What forging a MekaSuit piece makes: the Eternal piece, and the modules it can't take, given back as items. */
+    public record Forged(ItemStack piece, List<ItemStack> returned) {}
+
+    /**
+     * The Eternal piece for {@code slot} forged from {@code mekaSuitPiece} (the Eternal Forge's armor jobs). It keeps
+     * everything the MekaSuit piece carries beyond a new one's: its modules and their settings, its tanks, its
+     * enchantments and its name. Its power goes into the piece's own charge, or the shield's on the chestplate. Modules
+     * an Eternal piece doesn't take (Energy Units) come back out, as items.
+     */
+    public static Forged forge(ItemStack mekaSuitPiece, EquipmentSlot slot, HolderLookup.Provider registries) {
+        Item eternal = ModItems.ETERNAL_ARMOR.get(slot).get();
+        ItemStack piece = new ItemStack(eternal);
+        IEnergyContainer energy = StorageUtils.getEnergyContainer(mekaSuitPiece, 0);
+        long fe = energy == null ? 0 : IEnergyConversionHelper.INSTANCE.feConversion().convertTo(energy.getEnergy());
+        piece.applyComponents(mekaSuitPiece.getComponentsPatch());
+        // The MekaSuit's own store of power: an Eternal piece keeps its power in its charge instead.
+        piece.remove(ContainerType.ENERGY.getComponentType().get());
+        if (slot == EquipmentSlot.CHEST) {
+            EternalShield.setCharge(piece, fe);
+        } else {
+            GearPower.setCharge(piece, fe);
+        }
+        List<ItemStack> returned = new ArrayList<>();
+        ModuleContainer container = ModuleHelper.get().getModuleContainer(piece);
+        if (container != null) {
+            Set<ModuleData<?>> takes = ModuleHelper.get().getSupported(eternal);
+            for (Module<?> module : List.copyOf(container.modules())) {
+                Holder<ModuleData<?>> type = module.getDataHolder();
+                if (takes.contains(type.value())) continue;
+                int count = module.getInstalledCount();
+                returned.add(new ItemStack(type.value().getItemHolder(), count));
+                ModuleHelper.get().getModuleContainer(piece).removeModule(registries, piece, type, count);
+            }
+        }
+        return new Forged(piece, returned);
     }
 
     /** The MekaSuit piece each Eternal piece is made from. */
