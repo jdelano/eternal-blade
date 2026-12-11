@@ -9,8 +9,8 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.player.PlayerModel;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 
 /**
  * Ada on the slim player model, with shapes of her own so she doesn't read as just another player: long hair down
@@ -21,14 +21,14 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
  * shapes ({@code tools/gen/ada_art.py} draws both). Asleep, she's held still mid-breath: head bowed a little, arms a
  * little out from her sides, nothing swaying.
  */
-public class AdaModel extends PlayerModel {
+public class AdaModel extends HumanoidModel<AdaRenderState> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(EternalBlade.id("ada"), "main");
     /** How far the coat's tail hangs back from straight down. */
     private static final float TAIL_REST = 0.06F;
     private final ModelPart tail;
 
     public AdaModel(ModelPart root) {
-        super(root, true);
+        super(root);
         tail = body.getChild("coat_tail");
     }
 
@@ -65,9 +65,9 @@ public class AdaModel extends PlayerModel {
     }
 
     @Override
-    public void setupAnim(AvatarRenderState state) {
+    public void setupAnim(AdaRenderState state) {
         super.setupAnim(state);
-        if (state instanceof AdaRenderState ada && ada.asleep) {
+        if (state.asleep) {
             head.xRot = 0.32F;
             head.yRot = 0.0F;
             head.zRot = 0.04F;

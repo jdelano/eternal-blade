@@ -4,11 +4,10 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.fold.Ada;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
 
 /** Ada Vane: her own model and texture ({@link AdaModel}), her eyes closed until she wakes. */
-public class AdaRenderer extends HumanoidMobRenderer<Ada, AvatarRenderState, AdaModel> {
+public class AdaRenderer extends HumanoidMobRenderer<Ada, AdaRenderState, AdaModel> {
     private static final Identifier AWAKE = EternalBlade.id("textures/entity/ada/ada.png");
     private static final Identifier EYES_CLOSED = EternalBlade.id("textures/entity/ada/ada_asleep.png");
 
@@ -17,14 +16,13 @@ public class AdaRenderer extends HumanoidMobRenderer<Ada, AvatarRenderState, Ada
     }
 
     @Override
-    public AvatarRenderState createRenderState() {
+    public AdaRenderState createRenderState() {
         return new AdaRenderState();
     }
 
     @Override
-    public void extractRenderState(Ada entity, AvatarRenderState avatar, float partialTicks) {
-        super.extractRenderState(entity, avatar, partialTicks);
-        if (!(avatar instanceof AdaRenderState state)) return;
+    public void extractRenderState(Ada entity, AdaRenderState state, float partialTicks) {
+        super.extractRenderState(entity, state, partialTicks);
         state.asleep = entity.phase() == Ada.ASLEEP;
         state.eyesClosed = entity.eyesClosed();
         if (state.asleep) {
@@ -36,7 +34,7 @@ public class AdaRenderer extends HumanoidMobRenderer<Ada, AvatarRenderState, Ada
     }
 
     @Override
-    public Identifier getTextureLocation(AvatarRenderState state) {
-        return state instanceof AdaRenderState ada && ada.eyesClosed ? EYES_CLOSED : AWAKE;
+    public Identifier getTextureLocation(AdaRenderState state) {
+        return state.eyesClosed ? EYES_CLOSED : AWAKE;
     }
 }

@@ -1,9 +1,12 @@
 package dev.eternalblade.client.fold;
 
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
-/** Ada, drawn: a player's figure; asleep in her cell, or awake with her eyes open. */
-public class AdaRenderState extends AvatarRenderState {
+/**
+ * Ada, drawn: asleep in her cell, or awake with her eyes open. A humanoid's state, not a player's: the game draws every
+ * player's state (AvatarRenderState) with its own player renderer and skin, whatever entity it came from.
+ */
+public class AdaRenderState extends HumanoidRenderState {
     /** Still in stasis: frozen in her sleeping pose. */
     public boolean asleep;
     public boolean eyesClosed;
