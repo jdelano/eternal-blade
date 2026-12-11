@@ -350,7 +350,9 @@ them off the Stabilizer for five minutes. The game says so up front:
   skeleton 75, a blaze 75 and a Resonator 140, which is three, four, four and eight hits at 20, after their armor. It
   shows as their health. Their hits, armor and speed are as in the Fold.
 - **The walkers** (zombies, skeletons, blazes) make for the Stabilizer and won't take a player as a target unless that
-  player hits them, and then for **10 seconds**. Resonators hunt players, as everywhere. Every construct within **4
+  player hits them, and then for **10 seconds**. Resonators hunt players, as everywhere; with no player to hunt (none
+  in reach and sight, or only players in creative mode, whom no mob targets), they circle low over the Stabilizer
+  instead (`Resonator.StabilizerGoal`). Every construct within **4
   blocks** of the Stabilizer wears it down, **10 a second** each, from **20,000**. Left alone, it falls about 60%
   of the way through a powered reading; with half of the constructs broken or kept off it, it holds. (At 1,000 it fell at about
   10%, and even with three-quarters kept off, at about a quarter.)
