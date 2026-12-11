@@ -82,7 +82,7 @@ public class BreachStabilizerBlockEntity extends BlockEntity {
     public static final long RESERVE = UPKEEP * 100;
     /** Five minutes. */
     public static final int READING = 5 * 60 * 20;
-    public static final int STRENGTH = 1000;
+    public static final int STRENGTH = 20_000;
     public static final int WEAR = 10;
     public static final double WEAR_REACH = 4.0;
     /** How near players have to be to see the bars, be drained, and count as holding the Breach. */

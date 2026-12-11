@@ -331,7 +331,9 @@ says so, so no one thinks it's hopeless:
   from two thirds; at most 14 at a time.
 - **The walkers** (zombies, skeletons, blazes) make for the Stabilizer and won't take a player as a target unless that
   player hits them, and then for **10 seconds**. Resonators hunt players, as everywhere. Every construct within **4
-  blocks** of the Stabilizer wears it down, **10 a second** each, from **1,000**.
+  blocks** of the Stabilizer wears it down, **10 a second** each, from **20,000**. Left alone, it falls about 60%
+  of the way through a powered reading; with half of the constructs kept off it, it holds. (At 1,000 it fell at about
+  10%, and even with three-quarters kept off, at about a quarter.)
 - **The drain:** once a second, Entropy takes **2M FE** from every machine and battery within 16 blocks that gives
   power up, and **1M FE** from every powered thing each player within 32 blocks wears or holds (armor, off hand,
   selected slot).
