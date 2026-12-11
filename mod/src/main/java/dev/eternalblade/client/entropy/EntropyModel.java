@@ -15,7 +15,10 @@ import net.minecraft.world.phys.Vec3;
  * <li>the hand twists back to throw, then the hand flies on its beam (EntropyRenderer draws the beam), fingers
  *     first;</li>
  * <li>the beam rears back as the light gathers, then stands square, arms wide, as it pours out;</li>
- * <li>the call throws its head and the great arm up.</li>
+ * <li>the call throws its head and the great arm up;</li>
+ * <li>the shrug hunches in, then flings its arms and head out with the burst;</li>
+ * <li>a weapon (one of the nine, each 100,000 of its body) lifts its arms and head through the warning, rising,
+ *     then lunges forward as it strikes.</li>
  * </ul>
  */
 public class EntropyModel extends EntityModel<EntropyRenderState> {
@@ -63,6 +66,8 @@ public class EntropyModel extends EntityModel<EntropyRenderState> {
         reach(state, state.tickOf(Entropy.HAND), t);
         beam(state.tickOf(Entropy.BEAM));
         call(state.tickOf(Entropy.CALL));
+        shrug(state.tickOf(Entropy.SHRUG));
+        major(state.tickOf(Entropy.MAJOR), t);
         float spin = state.tickOf(Entropy.BARRAGE) >= 0.0F ? 4.0F : 1.0F;
         for (int i = 0; i < stones.length; i++) {
             Vec3 at = Entropy.stoneOnModel(i, state.time);
@@ -168,6 +173,47 @@ public class EntropyModel extends EntityModel<EntropyRenderState> {
         rightFore.xRot -= 1.6F * k;
         torso.xRot -= 0.35F * k;
         head.xRot -= 0.7F * k;
+    }
+
+    private void shrug(float tick) {
+        if (tick < 0.0F) return;
+        if (tick < Entropy.SHRUG_WINDUP) {
+            float k = smooth(progress(tick, 0.0F, Entropy.SHRUG_WINDUP));
+            torso.xRot += 0.3F * k;
+            head.xRot += 0.3F * k;
+            leftArm.zRot += 0.3F * k;
+            rightUpper.zRot -= 0.3F * k;
+            return;
+        }
+        float k = 1.0F - smooth(progress(tick, Entropy.SHRUG_WINDUP + 4, Entropy.SHRUG_TIME));
+        torso.xRot -= 0.2F * k;
+        head.xRot -= 0.5F * k;
+        leftArm.zRot -= 0.9F * k;
+        rightUpper.zRot += 0.8F * k;
+        rightFore.zRot += 0.6F * k;
+    }
+
+    private void major(float tick, float t) {
+        if (tick < 0.0F) return;
+        if (tick < Entropy.MAJOR_WARNING) {
+            // Rises through the warning, shaking with what's coming.
+            float k = smooth(progress(tick, 0.0F, Entropy.MAJOR_WARNING * 0.6F));
+            float shake = Mth.sin(t * 2.5F) * 0.03F * progress(tick, 0.0F, Entropy.MAJOR_WARNING);
+            leftArm.xRot += RAISED * 0.6F * k;
+            leftArm.zRot -= 0.5F * k + shake;
+            rightUpper.xRot -= 1.4F * k;
+            rightUpper.zRot += 0.4F * k;
+            rightFore.xRot -= 1.2F * k;
+            torso.xRot -= 0.3F * k + shake;
+            head.xRot -= 0.8F * k;
+            return;
+        }
+        // Lunges forward as it strikes, and settles.
+        float k = 1.0F - smooth(progress(tick, Entropy.MAJOR_WARNING + 4, Entropy.MAJOR_TIME));
+        leftArm.xRot += STRUCK * k;
+        rightUpper.xRot -= 0.8F * k;
+        torso.xRot += 0.2F * k;
+        head.xRot += 0.15F * k;
     }
 
     private static float progress(float tick, float from, float to) {

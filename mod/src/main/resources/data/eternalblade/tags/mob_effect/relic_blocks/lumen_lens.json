@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:darkness",
-    "minecraft:blindness"
+    "minecraft:blindness",
+    "eternalblade:blackout"
   ]
 }

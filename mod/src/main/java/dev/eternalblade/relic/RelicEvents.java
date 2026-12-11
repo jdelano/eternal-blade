@@ -1,5 +1,6 @@
 package dev.eternalblade.relic;
 
+import dev.eternalblade.entropy.EntropyWeapon;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -7,6 +8,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -71,12 +74,26 @@ public final class RelicEvents {
         }
     }
 
-    /** The Last Breath Locket: once every 10 minutes, a killing blow leaves its wearer on one heart instead. */
+    /**
+     * The Last Breath Locket: once every 10 minutes, a killing blow leaves its wearer on one heart instead. Entropy's
+     * Verdict is the blow it was made for: that one it always answers, whatever its cooldown and without spending it,
+     * and it brings its wearer back as a Totem of Undying does.
+     */
     private static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         // Like a Totem of Undying, it can't save anyone from /kill or the void.
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         if (!Relics.isWearing(player, Relic.LAST_BREATH_LOCKET)) return;
+        if (event.getSource().is(EntropyWeapon.VERDICT_DAMAGE)) {
+            event.setCanceled(true);
+            player.setHealth(2.0f);
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
+            player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
+            player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 60, 0.4, 0.8, 0.4, 0.4);
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_verdict"));
+            return;
+        }
 
         var data = player.getPersistentData();
         long now = player.level().getGameTime();

@@ -5,6 +5,7 @@ import dev.eternalblade.registry.ModEffects;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -12,9 +13,11 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Paralysis, from the Resonator's arc: while it lasts nothing moves, jumps, flies, attacks, mines or uses an item.
@@ -37,7 +40,39 @@ public class Paralysis extends MobEffect {
 
     @EventBusSubscriber(modid = EternalBlade.MODID)
     public static final class Events {
+        /**
+         * Ticks after a paralysis ends before another can take hold, and while one lasts, another arc doesn't stretch
+         * it: arcs from several constructs (the Resonators' and the Blazes') can't chain it.
+         */
+        public static final int GRACE = 40;
+        private static final String GRACE_UNTIL = "eternalblade:paralysis_grace";
+
         private Events() {}
+
+        @SubscribeEvent
+        public static void onApplicable(MobEffectEvent.Applicable event) {
+            if (!event.getEffectInstance().is(ModEffects.PARALYSIS)) return;
+            LivingEntity entity = event.getEntity();
+            if (entity.hasEffect(ModEffects.PARALYSIS) || entity.level().getGameTime() < entity.getPersistentData().getLongOr(GRACE_UNTIL, 0L)) {
+                event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            }
+        }
+
+        @SubscribeEvent
+        public static void onExpired(MobEffectEvent.Expired event) {
+            graceAfter(event.getEntity(), event.getEffectInstance());
+        }
+
+        @SubscribeEvent
+        public static void onRemoved(MobEffectEvent.Remove event) {
+            graceAfter(event.getEntity(), event.getEffectInstance());
+        }
+
+        private static void graceAfter(LivingEntity entity, @Nullable MobEffectInstance effect) {
+            if (effect != null && effect.is(ModEffects.PARALYSIS)) {
+                entity.getPersistentData().putLong(GRACE_UNTIL, entity.level().getGameTime() + GRACE);
+            }
+        }
 
         /** A paralyzed creature's blows land on nothing; its arrows and bolts already in flight still fly. */
         @SubscribeEvent

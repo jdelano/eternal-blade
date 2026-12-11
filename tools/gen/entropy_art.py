@@ -579,6 +579,68 @@ def paralysis_icon():
             if ch != ".": px[x, y] = (DECAL[ch][1] or DECAL[ch][0]) + (255,)
     return img
 
+# --- Icons for the lasting effects of Entropy's weapons (entropy/EntropyWeapon), each a shape in its weapon's color,
+# lit from the top and outlined dark. A shape is a test for a point in (-1, 1) squared, y down.
+def _drop(x, y):
+    if y > 0.1: return math.hypot(x, y - 0.25) < 0.62
+    return abs(x) < 0.62 * (y + 0.9) / 1.0 and y > -0.9
+def _blot(x, y):
+    a = math.atan2(y, x)
+    blob = math.hypot(x, y) < 0.55 + 0.12 * math.sin(a * 5 + 1.0)
+    spores = any(math.hypot(x - sx, y - sy) < 0.13 for sx, sy in ((0.72, -0.62), (-0.75, 0.55), (0.62, 0.72), (-0.7, -0.7)))
+    return blob or spores
+def _flame(x, y):
+    def tongue(cx, top, r):  # a teardrop pointing up, its round end at the bottom
+        cy = 0.95 - r
+        if y > cy: return math.hypot(x - cx, y - cy) < r
+        return y > top and abs(x - cx - 0.1 * math.sin((y - top) * 5)) < r * (y - top) / (cy - top)
+    return tongue(0.0, -0.95, 0.45) or tongue(-0.48, -0.35, 0.3) or tongue(0.5, -0.15, 0.28)
+def _trefoil(x, y):
+    r, a = math.hypot(x, y), math.atan2(y, x)
+    if r < 0.17: return True
+    if r < 0.3 or r > 0.9: return False
+    return math.cos(3 * (a + math.pi / 2)) > 0.45
+def _bolt(x, y):
+    pts = [(0.1, -0.95), (-0.5, 0.1), (-0.02, 0.1), (-0.2, 0.95), (0.55, -0.15), (0.05, -0.15), (0.35, -0.95)]
+    inside = False
+    for i in range(len(pts)):
+        (x1, y1), (x2, y2) = pts[i], pts[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: inside = not inside
+    return inside
+def _heart(x, y):
+    yy = -y * 1.15 + 0.15
+    heart = (x * x + yy * yy - 0.38) ** 3 - x * x * yy ** 3 < 0
+    crack = abs(x - 0.18 * math.sin(y * 9)) < 0.07 and -0.6 < y < 0.55
+    drip = math.hypot(x, y - 0.85) < 0.1
+    return heart and not crack or drip
+def _eye(x, y):
+    lid = abs(y) < 0.5 * (1 - (x / 0.92) ** 2) if abs(x) < 0.92 else False
+    pupil = math.hypot(x, y) < 0.22
+    slash = abs(x + y) < 0.12 and abs(x) < 0.85
+    return (lid and not pupil) or slash
+EFFECT_ICONS = {"flood": (_drop, (63, 118, 228)), "blight": (_blot, (122, 154, 46)), "inferno": (_flame, (255, 106, 0)),
+                "fallout": (_trefoil, (154, 209, 59)), "tempest": (_bolt, (127, 178, 217)), "siphon": (_heart, (232, 192, 64)),
+                "blackout": (_eye, (107, 91, 168))}
+
+def effect_icon(shape, color, n=18, ss=4):
+    cover = [[0.0] * n for _ in range(n)]
+    for y in range(n):
+        for x in range(n):
+            hits = sum(shape((x + (i + 0.5) / ss) / n * 2.2 - 1.1, (y + (j + 0.5) / ss) / n * 2.2 - 1.1)
+                       for i in range(ss) for j in range(ss))
+            cover[y][x] = hits / (ss * ss)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0)); px = img.load()
+    dark = tuple(c // 4 for c in color)
+    for y in range(n):
+        for x in range(n):
+            if cover[y][x] >= 0.4:
+                lit = 1.25 - 0.5 * y / n
+                px[x, y] = tuple(min(255, int(c * lit)) for c in color) + (255,)
+            elif any(0 <= x + dx < n and 0 <= y + dy < n and cover[y + dy][x + dx] >= 0.4
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                px[x, y] = dark + (255,)
+    return img
+
 def resonant_arc():
     """A jagged crescent of violet-white lightning, for the Resonator's arc."""
     rng = random.Random(77)
@@ -642,6 +704,8 @@ def draw(root):
         egg(b, s, g, 200 + i).save(os.path.join(root, f"item/{name}_spawn_egg.png"))
     os.makedirs(os.path.join(root, "mob_effect"), exist_ok=True)
     paralysis_icon().save(os.path.join(root, "mob_effect/paralysis.png"))
+    for eid, (shape, color) in EFFECT_ICONS.items():
+        effect_icon(shape, color).save(os.path.join(root, f"mob_effect/{eid}.png"))
     resonant_arc().save(os.path.join(root, "entity/entropy/resonant_arc.png"))
     entropy_bolt().save(os.path.join(root, "entity/entropy/entropy_bolt.png"))
     beam().save(os.path.join(root, "entity/entropy/beam.png"))

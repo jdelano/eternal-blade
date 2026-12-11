@@ -92,8 +92,8 @@ Relics end up fused into the Eternal Crown.
 | Relic | Perk | Counters in the fight |
 |---|---|---|
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
-| Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (Virulence and Brittleness at once, so the heaviest armor suffers most) |
-| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute) |
+| Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (rot that halves armor and toughness, so the heaviest armor suffers most) |
+| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute; against it the Locket works whatever its cooldown) |
 | Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, mining in the air as fast as on the ground, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
@@ -740,9 +740,12 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   credited to the player who applied it, who may be holding the Blade by then.
 - **Unmaking damage:** its attacks ignore every armor but the Eternal Armor. The shield takes them first; once it's
   empty, the armor protects about as well as dragonsteel did, so a few hits in a row can kill.
-- **The nine weapons:** as its health drops it cycles through Flood, the Verdict, Inferno, Shockwave, Fallout,
-  Tempest, Blackout, Blight and Siphon. Each applies its own effect that only the Crown blocks, so other mods' gear
-  can't stand in for it.
+- **The nine weapons:** each time it loses another 100,000 of its body, it stops whatever it's doing and turns one
+  of its nine weapons on everyone in the fight, in the order of the chapters whose Relics counter them, so the
+  Verdict comes last, at 100,000 left. Each is named on every screen three seconds before it strikes, with a line
+  saying what it does and which Relic stops it. Only that Relic, or the Crown, stops it: the weapons hurt with their
+  own damage types and effects, so other mods' gear (fire resistance, water breathing, milk, a totem) can't stand
+  in for it. See [The nine weapons](#the-nine-weapons) below.
 - **Shield pylons:** four pylons around the arena shield Entropy. They must all be destroyed within a set window or
   they rebuild. The window depends on how many players are in the Fold when the first pylon falls:
 
@@ -781,12 +784,49 @@ It fights with one attack at a time, a second's breath between them, each on its
 | **The barrage** | The circling stones spin faster, then fly off one after another, a fifth of a second apart, the even ones at its target and the odd ones at whoever else is near. Each turns after its target for two and a half seconds, then flies straight. The Arc Blade cuts them out of the air, and a punch knocks one back like a ghast's fireball. The stones take six seconds to form again. Every 8 seconds at most. | 120 a stone | 9 a stone |
 | **The hand** | The broken hand flies out on its beam, fingers first, up to 28 blocks. If it catches someone, it drags them back and lets go right in front of the great arm, and the slam comes next. A player's hit on the hand breaks its grip. Every 10 seconds at most. | 150 | 11 |
 | **The beam** | Light gathers in the crack in its chest for three-quarters of a second; then it turns to where the sweep starts, a thin line of light showing the way for another three-quarters of a second, and a beam pours out and sweeps 100 degrees across its target in two and a half seconds, 48 blocks long, following them up and down. Blocks stop it: fly over or under it, or get behind something. Every 15 seconds at most. | 100 every half second in it | 7 |
-| **The call** | From two-thirds of its body down, it throws its head and arm up and calls its constructs through rifts six to twelve blocks from its target: a Resonator and two others, and in the last third two Resonators and three others, never more than eight near it. Every 30 seconds at most. | | |
+| **The shrug** | When someone is at its body, off the ground (circling its head, say), it hunches for half a second and throws off a burst: everything within eight blocks of its middle is hurt and thrown far off. Every 5 seconds at most. | 100 | 7 |
+| **The call** | It throws its head and arm up and calls its constructs through rifts six to twelve blocks from its target, more as it breaks (below). | | |
 
 The last column is for a full set with Protection IV on every piece, on Normal (Hard adds half again to every hit,
 before armor, so the slam's 200 becomes 73 there); without Protection, about three times as much. A player who can't be
-hurt (the Eternal Armor outside the Fold) is never grabbed, thrown or knocked back. The nine weapons, the pylons, the
-stage changes and the scaling come later.
+hurt (the Eternal Armor outside the Fold) is never grabbed, thrown or knocked back.
+
+**It fights harder as it breaks.** Its three stages are its thirds: in the second its cooldowns and breaths are
+four-fifths as long, in the last three-fifths. And it calls more of its constructs:
+
+| Stage | Calls every | Each call brings | Most near it at once |
+|---|---|---|---|
+| First (1,000,000 to 667,000) | 25 seconds | a Resonator and two others | 6 |
+| Second | 20 seconds | a Resonator and three others | 9 |
+| Last (below 333,000) | 15 seconds | two Resonators and four others | 12 |
+
+When its target flies more than four blocks above the ground, a call brings one more Resonator and one fewer of
+the others, and those others are all Blazes: zombies and skeletons can't reach a flier. The pylons, the stage
+breaks and the scaling with the team come later.
+
+### The nine weapons
+
+Each 100,000 of its body it loses, one weapon (`entropy/EntropyWeapon.java`). The warning is a title in the
+weapon's color with a line under it, on the screen of everyone within 96 blocks, for three seconds while it rises,
+shaking, its arms and head lifting; then it lunges forward and the weapon strikes every player within 64 blocks.
+Whoever wears the countering Relic (or the Crown) is spared and told so. The rest take it. The lasting ones can't be
+drunk off with milk or cleared by anything else; putting on the right Relic clears one.
+
+| Left of its body | Weapon | What it does | Stopped by |
+|---|---|---|---|
+| 900,000 | **The Flood** | 30 seconds with no air, even with water breathing, so you drown (2 a second, through armor); mining at a fifth of the speed and moving at three-quarters | Tidewalker's Astrolabe |
+| 800,000 | **The Blight** | 30 seconds of rot: armor and toughness halved, 2 a second through armor | Purity Censer |
+| 700,000 | **The Inferno** | 15 seconds of a fire that isn't fire, so fire resistance doesn't help: 4 a second through armor, and burning | Ember Core |
+| 600,000 | **The Shockwave** | A blow of 20 through armor that throws you about twenty blocks up and away, out of flight; the fall does the rest | Skyward Gyroscope |
+| 500,000 | **The Fallout** | 30 seconds of Poison III and Wither III, kept up the whole time | Leadheart Filter |
+| 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
+| 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (draining the Eternal Armor's shield comes with the shield) | Dynamo Heart |
+| 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
+| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it | The Last Breath Locket brings its wearer back, whatever its cooldown, with Regeneration and Absorption, and its cooldown isn't spent |
+
+Like everything else, none of it touches a player in the full Eternal Armor outside the Fold. All the numbers are
+first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
+body).
 
 ### Fighting Entropy again
 
@@ -819,7 +859,7 @@ Fold, where the Eternal Armor is at its weakest; outside it they can't touch a p
 |---|---|---|---|---|---|---|
 | Entropy Zombie | 20,000 | 2 | 6 | 120 | 9 | A zombie half turned to stone. It fights like a zombie, but the sun doesn't burn it. Drops rotten flesh. |
 | Entropy Skeleton | 25,000 | 3 (2 critical) | 4 | 140 | 10 | Stone and copper. Its right arm ends in a stone blade that's part of it, so it fights up close and never drops it. Drops bones. |
-| Entropy Blaze | 30,000 | 3 (2 Arc Blades) | 4 | 100 up close, 100 a bolt | 7 | Hovers and fights like a blaze, but its volleys are violet Entropy Bolts that don't burn, so fire resistance and the Ember Core don't help. Water doesn't hurt it. |
+| Entropy Blaze | 30,000 | 3 (2 Arc Blades) | 4 | 100 up close, 100 a bolt, 60 an arc | 7, 4 | Hovers like a blaze but fights harder: volleys of four violet Entropy Bolts (which don't burn, so fire resistance and the Ember Core don't help) a quarter of a second apart, a second's wind-up and two seconds' rest. It closes in when its target is more than 14 blocks off and climbs fast after a flier. Every 8 to 10 seconds it crackles for three-quarters of a second and throws a Resonant Arc, as a Resonator does. Water doesn't hurt it. |
 | Entropy Resonator | 50,000 | 5 (4 Arc Blades) | 8 | 150 (a punch), 60 an arc | 11, 4 | Flies on a jet pack at about 16 blocks a second (faster than creative flight, slower than sprint-flying) and punches when it catches up. Every 10 seconds its tuning forks hum for a second, crackling, and it throws a Resonant Arc: 3 seconds of Paralysis. Drops copper ingots. |
 | Entropy | 1,000,000 | about 100 | | See [Entropy](#entropy) | | |
 
@@ -831,7 +871,9 @@ one another, and none turns on another. All the numbers are first guesses.
 item. A player's movement keys and clicks are dropped by their own game, and the server refuses what those would do
 anyway. A shield that blocks the arc blocks the paralysis too, and so does anything that keeps the hit from landing
 (the Eternal Armor outside the Fold). An arc punched back, as a ghast's fireball can be, paralyzes what it hits next,
-a Resonator included.
+a Resonator included. Paralysis can't be stacked: an arc that lands while it lasts doesn't add to it, and for two
+seconds after it wears off nothing can paralyze that player again, so a crowd of Resonators and Blazes can't keep
+someone frozen.
 
 ## Making it a team challenge
 
@@ -1049,8 +1091,8 @@ MekaSuit's perks and the shield come later. **The Blade is built:** 10,000 damag
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces, the Blade and the Gate's frames, which take its Eternium, come next. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
-The constructs take two to five Blade hits, and Entropy has its own five attacks (see [Entropy](#entropy)); the nine
-Relic weapons come later.
+The constructs take two to five Blade hits. Entropy has its own six attacks, calls more constructs as it breaks, and
+turns its nine weapons on the fight every 100,000 of its body, the Verdict last (see [Entropy](#entropy)).
 
 ## Still to decide
 
@@ -1068,8 +1110,8 @@ Relic weapons come later.
    out of trades and loot.
 8. **The Eternium Furnace:** to be built. What it does (how fast it smelts, what powers it, anything only it can
    make) and its recipe are still open.
-9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam and call): their damage, cooldowns and speeds,
-   in play testing.
+9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their
+   damage, cooldowns, durations and speeds, and how many constructs it calls, in play testing.
 10. **Where Entropy's creatures appear,** and how many: the Breach, the Fold, and anywhere else (the Archive?).
 
 ## Remind John later

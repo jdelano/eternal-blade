@@ -23,12 +23,20 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A blaze whose rods are stone, glowing violet at the ends. It hovers and fights as a blaze does, but its volleys are
- * {@link EntropyBolt}s, which don't burn: fire resistance and the Ember Core don't stop them. Water doesn't hurt it.
+ * A blaze whose rods are stone, glowing violet at the ends. It hovers and fights like a blaze, only harder: its
+ * volleys are four {@link EntropyBolt}s, which don't burn (fire resistance and the Ember Core don't stop them), with
+ * a short wind-up and a short rest; it closes in on a target that keeps its distance and climbs fast after one that
+ * flies; and every {@link #ARC_COOLDOWN} ticks it crackles for {@link #ARC_WINDUP} ticks and throws a
+ * {@link ResonantArc}, as a Resonator does. Water doesn't hurt it.
  */
 public class EntropyBlaze extends EntropyMonster {
     /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
     public static final float BODY = 30_000.0F;
+    /** Ticks: the volley's wind-up, between its bolts, and its rest. */
+    public static final int VOLLEY_WINDUP = 20, VOLLEY_GAP = 5, VOLLEY_REST = 40, VOLLEY_BOLTS = 4;
+    public static final int ARC_COOLDOWN = 160, ARC_WINDUP = 15;
+    /** It keeps within this many blocks of its target. */
+    private static final double KEEP_WITHIN = 14.0;
     private static final DustParticleOptions MOTE = new DustParticleOptions(0x8A4FD0, 1.0F);
     private float allowedHeightOffset = 0.5F;
     private int nextHeightOffsetChangeTick;
@@ -103,18 +111,23 @@ public class EntropyBlaze extends EntropyMonster {
         LivingEntity target = getTarget();
         if (target != null && target.getEyeY() > getEyeY() + allowedHeightOffset && canAttack(target)) {
             Vec3 movement = getDeltaMovement();
-            setDeltaMovement(movement.add(0.0, (0.3 - movement.y) * 0.3, 0.0));
+            setDeltaMovement(movement.add(0.0, (0.45 - movement.y) * 0.4, 0.0));
             this.needsSync = true;
         }
         super.customServerAiStep(level);
     }
 
-    /** Vanilla's blaze attack: up close it strikes; further off, a wind-up and then a volley of three bolts. */
+    /**
+     * A blaze's attack, quickened: up close it strikes; further off, a wind-up and then a volley of bolts, closing in
+     * when it's far; and, on its own timer, an arc.
+     */
     private static class VolleyGoal extends Goal {
         private final EntropyBlaze blaze;
         private int attackStep;
         private int attackTime;
         private int lastSeen;
+        private int arcCooldown = ARC_COOLDOWN / 2;
+        private int arcWindup;
 
         VolleyGoal(EntropyBlaze blaze) {
             this.blaze = blaze;
@@ -160,22 +173,50 @@ public class EntropyBlaze extends EntropyMonster {
                 blaze.getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1.0);
             } else if (distance < follow * follow && seen) {
                 if (attackTime <= 0) {
+                    // Step 1 winds up; steps 2 to VOLLEY_BOLTS + 1 each fire a bolt, the last one into the rest.
                     attackStep++;
                     if (attackStep == 1) {
-                        attackTime = 60;
-                    } else if (attackStep <= 4) {
-                        attackTime = 6;
+                        attackTime = VOLLEY_WINDUP;
                     } else {
-                        attackTime = 100;
-                        attackStep = 0;
+                        shoot(target, distance);
+                        if (attackStep <= VOLLEY_BOLTS) {
+                            attackTime = VOLLEY_GAP;
+                        } else {
+                            attackTime = VOLLEY_REST;
+                            attackStep = 0;
+                        }
                     }
-                    if (attackStep > 1) shoot(target, distance);
+                }
+                tickArc(target);
+                if (distance > KEEP_WITHIN * KEEP_WITHIN) {
+                    blaze.getMoveControl().setWantedPosition(target.getX(), target.getY() + 2.0, target.getZ(), 1.0);
                 }
                 blaze.getLookControl().setLookAt(target, 10.0F, 10.0F);
             } else if (lastSeen < 5) {
                 blaze.getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), 1.0);
             }
             super.tick();
+        }
+
+        /** Its arc: a crackling wind-up, then a Resonant Arc straight at the target. */
+        private void tickArc(LivingEntity target) {
+            if (arcWindup > 0) {
+                if (blaze.level() instanceof ServerLevel level) {
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, blaze.getX(), blaze.getY(0.6), blaze.getZ(), 3, 0.4, 0.4, 0.4, 0.05);
+                }
+                if (--arcWindup == 0) {
+                    Vec3 from = new Vec3(blaze.getX(), blaze.getY(0.6), blaze.getZ());
+                    Vec3 at = target.getBoundingBox().getCenter();
+                    blaze.level().addFreshEntity(new ResonantArc(blaze.level(), blaze, from, at.subtract(from)));
+                    blaze.playSound(SoundEvents.BREEZE_SHOOT, 1.5F, 1.2F);
+                }
+                return;
+            }
+            if (--arcCooldown <= 0) {
+                arcCooldown = ARC_COOLDOWN + blaze.getRandom().nextInt(40);
+                arcWindup = ARC_WINDUP;
+                blaze.playSound(SoundEvents.BEACON_POWER_SELECT, 1.0F, 1.8F);
+            }
         }
 
         private void shoot(LivingEntity target, double distance) {

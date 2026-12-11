@@ -1,5 +1,10 @@
 {
   "values": [
-    "eternalblade:eternal_blade"
+    "eternalblade:eternal_blade",
+    "eternalblade:blight",
+    "eternalblade:inferno",
+    "eternalblade:shockwave",
+    "eternalblade:siphon",
+    "eternalblade:verdict"
   ]
 }

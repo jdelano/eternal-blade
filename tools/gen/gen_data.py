@@ -177,8 +177,63 @@ lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the hel
              f"death.attack.{NS}.eternal_blade.item": "%1$s met eternity with the help of %2$s's %3$s",
              f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})
 write(f"data/{NS}/damage_type/eternal_blade.json", {"exhaustion": 0.1, "message_id": f"{NS}.eternal_blade", "scaling": "never"})
-for tag in ("bypasses_armor", "bypasses_enchantments", "is_player_attack"):
-    write(f"data/minecraft/tags/damage_type/{tag}.json", {"values": [f"{NS}:eternal_blade"]})
+
+# --- Entropy's nine weapons (entropy/EntropyWeapon): one each 100,000 of its body, named on screen first. Five hurt
+# with their own damage types, which go through armor and Protection; only the countering Relic (its relic_immune
+# tag below) stops them. The Verdict also goes through Resistance and shields, but not the Eternal Armor's
+# invulnerability outside the Fold: it isn't tagged bypasses_invulnerability.
+WEAPON_DAMAGE = ("blight", "inferno", "shockwave", "siphon", "verdict")
+for did in WEAPON_DAMAGE:
+    write(f"data/{NS}/damage_type/{did}.json", {"exhaustion": 0.0, "message_id": f"{NS}.{did}", "scaling": "never"})
+DAMAGE_TAGS = {
+    "bypasses_armor": ["eternal_blade", *WEAPON_DAMAGE],
+    "bypasses_enchantments": ["eternal_blade", *WEAPON_DAMAGE],
+    "is_player_attack": ["eternal_blade"],
+    "bypasses_cooldown": ["shockwave", "verdict"],
+    "bypasses_effects": ["verdict"],
+    "bypasses_resistance": ["verdict"],
+    "bypasses_shield": ["verdict"],
+    "no_knockback": ["verdict"],
+}
+for tag, ids in DAMAGE_TAGS.items():
+    write(f"data/minecraft/tags/damage_type/{tag}.json", {"values": [f"{NS}:{i}" for i in ids]})
+WEAPONS = [  # id, title, warning, what the Relic says when it spares you
+    ("flood", "The Flood", "The Fold pours in. Only the Tidewalker's Astrolabe lets you breathe it.",
+     "Your Tidewalker's Astrolabe keeps you breathing."),
+    ("blight", "The Blight", "Rot eats through armor and flesh. Only the Purity Censer keeps it off.",
+     "Your Purity Censer keeps the Blight off."),
+    ("inferno", "The Inferno", "A fire that won't go out. Only the Ember Core lets you stand in it.",
+     "Your Ember Core drinks the flames."),
+    ("shockwave", "The Shockwave", "It throws everything into the sky. Only the Skyward Gyroscope keeps you steady.",
+     "Your Skyward Gyroscope holds you steady."),
+    ("fallout", "The Fallout", "Poison and wither fill the air. Only the Leadheart Filter breathes it clean.",
+     "Your Leadheart Filter breathes it clean."),
+    ("tempest", "The Tempest", "A storm with you in its eye. Only the Stormeye Anchor holds you fast.",
+     "Your Stormeye Anchor holds you fast."),
+    ("siphon", "The Siphon", "It drinks the life out of you. Only the Dynamo Heart keeps it yours.",
+     "Your Dynamo Heart keeps your life your own."),
+    ("blackout", "The Blackout", "Every light dies. Only the Lumen Lens still sees.",
+     "Your Lumen Lens sees through the dark."),
+    ("verdict", "The Verdict", "It passes judgment on you all. Only the Last Breath Locket brings you back.", None),
+]
+for wid, title, warning, spared in WEAPONS:
+    lang[f"weapon.{NS}.{wid}"] = title
+    lang[f"weapon.{NS}.{wid}.warning"] = warning
+    if spared: lang[f"weapon.{NS}.{wid}.spared"] = spared
+    if wid not in ("shockwave", "verdict"): lang[f"effect.{NS}.{wid}"] = title[4:]
+lang.update({
+    f"death.attack.{NS}.blight": "%1$s rotted away",
+    f"death.attack.{NS}.blight.player": "%1$s rotted away fighting %2$s",
+    f"death.attack.{NS}.inferno": "%1$s burned in the Inferno",
+    f"death.attack.{NS}.inferno.player": "%1$s burned in the Inferno fighting %2$s",
+    f"death.attack.{NS}.siphon": "%1$s was drained dry",
+    f"death.attack.{NS}.siphon.player": "%1$s was drained dry by %2$s",
+    f"death.attack.{NS}.shockwave": "%1$s was thrown to the sky by %2$s",
+    f"death.attack.{NS}.shockwave.player": "%1$s was thrown to the sky by %2$s",
+    f"death.attack.{NS}.verdict": "%1$s was judged by %2$s",
+    f"death.attack.{NS}.verdict.player": "%1$s was judged by %2$s",
+    f"message.{NS}.locket_verdict": "Your Last Breath Locket answers the Verdict. You live.",
+})
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
 for mid, name, desc in [("space_module", "Space Module",
                          "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
@@ -297,17 +352,22 @@ write("data/curios/tags/item/relic.json", {"values": [f"{NS}:{r[1]}" for r in RE
 def opt(i): return {"id": i, "required": False}
 DAMAGE = {
     "tidewalkers_astrolabe": ["minecraft:drown"],
-    "ember_core": ["#minecraft:is_fire"],
-    "skyward_gyroscope": ["#minecraft:is_fall", "minecraft:fly_into_wall"],
+    "ember_core": ["#minecraft:is_fire", f"{NS}:inferno"],
+    "skyward_gyroscope": ["#minecraft:is_fall", "minecraft:fly_into_wall", f"{NS}:shockwave"],
     "leadheart_filter": ["minecraft:wither", opt("mekanism:radiation")],
     "stormeye_anchor": ["minecraft:lightning_bolt", opt("storms:hail"), opt("storms:tornado"), opt("storms:flying_debris")],
-    "purity_censer": [opt("undergarden:utheric_infection")],
+    "purity_censer": [opt("undergarden:utheric_infection"), f"{NS}:blight"],
+    "dynamo_heart": [f"{NS}:siphon"],
 }
+# Each weapon's lasting effect is blocked by its Relic too (and can't be drunk off with milk: WeaponEvents).
 EFFECTS = {
-    "tidewalkers_astrolabe": ["minecraft:mining_fatigue"],
-    "leadheart_filter": ["minecraft:poison", "minecraft:wither"],
-    "lumen_lens": ["minecraft:darkness", "minecraft:blindness"],
-    "purity_censer": [opt("undergarden:virulence"), opt("undergarden:brittleness")],
+    "tidewalkers_astrolabe": ["minecraft:mining_fatigue", f"{NS}:flood"],
+    "leadheart_filter": ["minecraft:poison", "minecraft:wither", f"{NS}:fallout"],
+    "lumen_lens": ["minecraft:darkness", "minecraft:blindness", f"{NS}:blackout"],
+    "purity_censer": [opt("undergarden:virulence"), opt("undergarden:brittleness"), f"{NS}:blight"],
+    "ember_core": [f"{NS}:inferno"],
+    "stormeye_anchor": [f"{NS}:tempest"],
+    "dynamo_heart": [f"{NS}:siphon"],
 }
 for n, rid, *_ in RELICS:
     write(f"data/{NS}/tags/damage_type/relic_immune/{rid}.json", {"values": DAMAGE.get(rid, [])})

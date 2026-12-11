@@ -40,6 +40,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -81,8 +82,8 @@ public class Entropy extends EntropyMonster {
     public static final float SCALE = 4.0F;
 
     /** Its attacks, as clients see them for its animations. */
-    public static final int NONE = 0, SLAM = 1, BARRAGE = 2, HAND = 3, BEAM = 4, CALL = 5;
-    private static final int ATTACKS = 6;
+    public static final int NONE = 0, SLAM = 1, BARRAGE = 2, HAND = 3, BEAM = 4, CALL = 5, SHRUG = 6, MAJOR = 7;
+    private static final int ATTACKS = 8;
     /** Ticks between one attack's end and the next one's start. */
     private static final int BREATH = 20;
 
@@ -109,9 +110,25 @@ public class Entropy extends EntropyMonster {
     private static final float BEAM_ARC = 100.0F, BEAM_PITCH_RATE = 1.5F;
     public static final double BEAM_RANGE = 48.0, BEAM_REACH = 1.2;
 
-    public static final int CALL_WINDUP = 30, CALL_TIME = 50, CALL_COOLDOWN = 600;
-    /** No more of its constructs than this near it, counting the ones already there. */
-    public static final int CONSTRUCTS = 8;
+    public static final int CALL_WINDUP = 30, CALL_TIME = 50;
+    /**
+     * By stage (its first, second and last third): ticks between calls, the Resonators and the others each call
+     * brings, and the most of its constructs near it, counting the ones already there.
+     */
+    private static final int[] CALL_COOLDOWN = {500, 400, 300}, CALL_RESONATORS = {1, 1, 2}, CALL_OTHERS = {2, 3, 4},
+            CONSTRUCTS = {6, 9, 12};
+
+    public static final int SHRUG_WINDUP = 10, SHRUG_TIME = 22, SHRUG_COOLDOWN = 100;
+    public static final float SHRUG_DAMAGE = 100.0F;
+    /** The shrug bursts from this high up its body, and reaches this far. */
+    private static final double SHRUG_HEIGHT = 5.0, SHRUG_RADIUS = 8.0;
+
+    /** Each time it loses this much more of its body, it turns one of its nine weapons on the fight (EntropyWeapon). */
+    public static final float MAJOR_EVERY = 100_000.0F;
+    /** Ticks: the warning on everyone's screen before the weapon strikes, and the whole attack. */
+    public static final int MAJOR_WARNING = 60, MAJOR_TIME = 80;
+    /** How far its weapons reach (everyone in the fight), and how far off its warnings show. */
+    public static final double FIGHT_RANGE = 64.0, WATCH_RANGE = 96.0;
 
     /**
      * Points on its model, in the model's own pixels (y down, its front toward -z), from entropy_art.py: where the
@@ -133,6 +150,8 @@ public class Entropy extends EntropyMonster {
     private static final EntityDataAccessor<Vector3fc> DATA_BEAM = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.VECTOR3);
     /** How far the beam reaches before a block stops it; 0 when it's not shining. */
     private static final EntityDataAccessor<Float> DATA_BEAM_LENGTH = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.FLOAT);
+    /** The weapon it's turning on the fight, during {@link #MAJOR}. */
+    private static final EntityDataAccessor<Integer> DATA_WEAPON = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
     private static final DustParticleOptions RIFT = new DustParticleOptions(0xA664EC, 2.0F);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), getDisplayName(),
@@ -150,6 +169,8 @@ public class Entropy extends EntropyMonster {
     private int handPhase;
     private @Nullable LivingEntity held;
     private float beamYaw, beamPitch, beamSweep;
+    /** How many of its nine weapons it has used: one more each {@link #MAJOR_EVERY} of its body lost. */
+    private int majorsDone;
 
     // Where the hand and the beam were last tick and are this tick, to draw them smoothly between ticks.
     private Vec3 handOffsetO = Vec3.ZERO, handOffsetNow = Vec3.ZERO, beamO = new Vec3(0.0, 0.0, 1.0), beamNow = beamO;
@@ -186,6 +207,7 @@ public class Entropy extends EntropyMonster {
         entityData.define(DATA_HAND, new Vector3f());
         entityData.define(DATA_BEAM, new Vector3f(0.0F, 0.0F, 1.0F));
         entityData.define(DATA_BEAM_LENGTH, 0.0F);
+        entityData.define(DATA_WEAPON, 0);
     }
 
     /** The attack under way ({@link #SLAM} and so on), or {@link #NONE}. */
@@ -232,10 +254,29 @@ public class Entropy extends EntropyMonster {
         return entityData.get(DATA_BEAM_LENGTH);
     }
 
+    /** The weapon it's turning on the fight, during {@link #MAJOR}. */
+    public EntropyWeapon getWeapon() {
+        return EntropyWeapon.values()[Mth.clamp(entityData.get(DATA_WEAPON), 0, EntropyWeapon.values().length - 1)];
+    }
+
     /** Which third of its body it's down to: 1 at first, 3 in the last third. */
     public int stage() {
         float left = getBody() / getMaxBody();
         return left > 2.0F / 3.0F ? 1 : left > 1.0F / 3.0F ? 2 : 3;
+    }
+
+    /** It fights faster as it breaks: its cooldowns and breaths are this share of the first stage's. */
+    private float tempo() {
+        return switch (stage()) {
+            case 1 -> 1.0F;
+            case 2 -> 0.8F;
+            default -> 0.6F;
+        };
+    }
+
+    /** How many of its weapons it should have used by now. */
+    private int majorsDue() {
+        return Math.min(EntropyWeapon.values().length, (int) ((getMaxBody() - getBody()) / MAJOR_EVERY));
     }
 
     @Override
@@ -338,8 +379,16 @@ public class Entropy extends EntropyMonster {
     }
 
     @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("majors", majorsDone);
+    }
+
+    @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        // A body saved before its weapons existed counts the ones it would have used as used.
+        majorsDone = input.getIntOr("majors", majorsDue());
         bossEvent.setProgress(getBody() / getMaxBody());
         if (hasCustomName()) bossEvent.setName(getDisplayName());
     }
@@ -398,6 +447,7 @@ public class Entropy extends EntropyMonster {
             entityData.set(DATA_STONES, 0);
             playSound(SoundEvents.DEEPSLATE_PLACE, 2.0F, 0.5F);
         }
+        if (isAlive() && getAttack() != MAJOR && majorsDone < majorsDue()) startMajor(level);
         bossEvent.setProgress(getBody() / getMaxBody());
         super.customServerAiStep(level);
     }
@@ -476,6 +526,7 @@ public class Entropy extends EntropyMonster {
                 playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3.0F, 0.6F);
             }
             case CALL -> playSound(SoundEvents.WITHER_AMBIENT, 3.0F, 0.5F);
+            case SHRUG -> playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3.0F, 1.2F);
             default -> {
             }
         }
@@ -484,14 +535,17 @@ public class Entropy extends EntropyMonster {
     private void endAttack() {
         int attack = getAttack();
         if (attack == NONE) return;
+        float tempo = tempo();
         cooldowns[attack] = switch (attack) {
-            case SLAM -> SLAM_COOLDOWN;
-            case BARRAGE -> BARRAGE_COOLDOWN;
-            case HAND -> HAND_COOLDOWN;
-            case BEAM -> BEAM_COOLDOWN;
-            default -> CALL_COOLDOWN;
+            case SLAM -> Math.round(SLAM_COOLDOWN * tempo);
+            case BARRAGE -> Math.round(BARRAGE_COOLDOWN * tempo);
+            case HAND -> Math.round(HAND_COOLDOWN * tempo);
+            case BEAM -> Math.round(BEAM_COOLDOWN * tempo);
+            case SHRUG -> Math.round(SHRUG_COOLDOWN * tempo);
+            case CALL -> CALL_COOLDOWN[stage() - 1];
+            default -> 0;
         };
-        breath = BREATH;
+        breath = Math.round(BREATH * tempo);
         held = null;
         foe = null;
         entityData.set(DATA_ATTACK, NONE);
@@ -526,6 +580,22 @@ public class Entropy extends EntropyMonster {
                 if (tick == CALL_WINDUP && target != null) call(level, target);
                 if (tick >= CALL_TIME) endAttack();
             }
+            case SHRUG -> {
+                Vec3 c = position().add(0.0, SHRUG_HEIGHT, 0.0);
+                if (tick < SHRUG_WINDUP) level.sendParticles(RIFT, c.x, c.y, c.z, 6, 2.0, 2.0, 2.0, 0.0);
+                if (tick == SHRUG_WINDUP) shrug(level, c);
+                if (tick >= SHRUG_TIME) endAttack();
+            }
+            case MAJOR -> {
+                EntropyWeapon weapon = getWeapon();
+                if (tick < MAJOR_WARNING) {
+                    if (target != null) getLookControl().setLookAt(target, 10.0F, 10.0F);
+                    Vec3 chest = inWorld(CHEST);
+                    if (tick % 2 == 0) level.sendParticles(weapon.dust(), chest.x, chest.y, chest.z, 10, 3.0, 3.0, 3.0, 0.0);
+                }
+                if (tick == MAJOR_WARNING) unleash(level, weapon);
+                if (tick >= MAJOR_TIME) endAttack();
+            }
             default -> endAttack();
         }
     }
@@ -552,6 +622,58 @@ public class Entropy extends EntropyMonster {
         level.sendParticles(RIFT, at.x, at.y + 0.3, at.z, 60, SLAM_RADIUS / 2, 0.3, SLAM_RADIUS / 2, 0.0);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.5F);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.0F, 0.4F);
+    }
+
+    /** The shrug: a burst from its body that hurts and throws off everything within reach of it. */
+    private void shrug(ServerLevel level, Vec3 c) {
+        AABB area = new AABB(c, c).inflate(SHRUG_RADIUS);
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && !(e instanceof EntropyMonster))) {
+            Vec3 away = victim.getBoundingBox().getCenter().subtract(c);
+            if (away.length() > SHRUG_RADIUS) continue;
+            if (victim.hurtServer(level, damageSources().mobAttack(this), SHRUG_DAMAGE)) {
+                Vec3 push = away.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
+                victim.setDeltaMovement(push.scale(2.4).add(0.0, 0.5, 0.0));
+                victim.hurtMarked = true;
+            }
+        }
+        level.sendParticles(ParticleTypes.SONIC_BOOM, c.x, c.y, c.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(RIFT, c.x, c.y, c.z, 80, 4.0, 3.0, 4.0, 0.0);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 3.0F, 0.6F);
+    }
+
+    /** Someone at its body, off the ground, close enough to shrug off. */
+    private boolean hugging(Player player) {
+        if (!player.isAlive() || player.isSpectator() || player.isCreative() || player.getY() < getY() + 2.5) return false;
+        return player.getBoundingBox().getCenter().distanceTo(position().add(0.0, SHRUG_HEIGHT, 0.0)) < SHRUG_RADIUS - 1.0;
+    }
+
+    /** Stops what it's doing and names its next weapon on everyone's screen; it strikes {@link #MAJOR_WARNING} ticks later. */
+    private void startMajor(ServerLevel level) {
+        endAttack();
+        getNavigation().stop();
+        EntropyWeapon weapon = EntropyWeapon.values()[majorsDone];
+        entityData.set(DATA_WEAPON, weapon.ordinal());
+        entityData.set(DATA_ATTACK, MAJOR);
+        entityData.set(DATA_ATTACK_TICK, 0);
+        for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < WATCH_RANGE * WATCH_RANGE)) {
+            weapon.warn(player, MAJOR_WARNING);
+        }
+        level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 4.0F, 0.5F);
+    }
+
+    /** Turns {@code weapon} on every player in the fight. */
+    private void unleash(ServerLevel level, EntropyWeapon weapon) {
+        majorsDone++;
+        Vec3 chest = inWorld(CHEST);
+        level.sendParticles(weapon.dust(), chest.x, chest.y, chest.z, 200, 8.0, 5.0, 8.0, 0.0);
+        if (weapon == EntropyWeapon.SHOCKWAVE) {
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 0.5, getZ(), 3, 3.0, 0.2, 3.0, 0.0);
+        }
+        level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 4.0F, 0.6F);
+        for (ServerPlayer player : level.getPlayers(p -> p.isAlive() && !p.isSpectator() && !p.isCreative()
+                && p.distanceToSqr(this) < FIGHT_RANGE * FIGHT_RANGE)) {
+            weapon.strike(level, this, player);
+        }
     }
 
     /** Throws stone {@code i}: the even ones at its target, the odd ones at whoever else is near, if anyone. */
@@ -709,18 +831,28 @@ public class Entropy extends EntropyMonster {
         yHeadRot = yaw;
     }
 
-    /** Calls its constructs through rifts around its target: Resonators in the air, the others on the ground. */
+    /** Its constructs near it, alive. */
+    private int constructsNear(ServerLevel level) {
+        return level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != this && e.isAlive()).size();
+    }
+
+    /**
+     * Calls its constructs through rifts around its target, more as it breaks: Resonators in the air, the others on
+     * the ground. A target flying high gets one more Resonator, and Blazes for the rest: the others can't reach it.
+     */
     private void call(ServerLevel level, LivingEntity target) {
-        int room = CONSTRUCTS - level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != this && e.isAlive()).size();
+        int stage = stage() - 1;
+        int room = CONSTRUCTS[stage] - constructsNear(level);
+        boolean aloft = target.getY() - level.getHeight(Heightmap.Types.MOTION_BLOCKING, target.getBlockX(), target.getBlockZ()) > 4.0;
         List<EntityType<? extends EntropyMonster>> called = new ArrayList<>();
-        boolean last = stage() >= 3;
-        for (int i = 0; i < (last ? 2 : 1); i++) called.add(ModEntities.RESONATOR.get());
-        List<EntityType<? extends EntropyMonster>> walkers = List.of(ModEntities.ENTROPY_ZOMBIE.get(), ModEntities.ENTROPY_SKELETON.get(),
-                ModEntities.ENTROPY_BLAZE.get());
-        for (int i = 0; i < (last ? 3 : 2); i++) called.add(walkers.get(random.nextInt(walkers.size())));
+        for (int i = 0; i < CALL_RESONATORS[stage] + (aloft ? 1 : 0); i++) called.add(ModEntities.RESONATOR.get());
+        List<EntityType<? extends EntropyMonster>> walkers = aloft ? List.of(ModEntities.ENTROPY_BLAZE.get())
+                : List.of(ModEntities.ENTROPY_ZOMBIE.get(), ModEntities.ENTROPY_SKELETON.get(), ModEntities.ENTROPY_BLAZE.get());
+        for (int i = 0; i < CALL_OTHERS[stage] - (aloft ? 1 : 0); i++) called.add(walkers.get(random.nextInt(walkers.size())));
         for (EntityType<? extends EntropyMonster> type : called) {
             if (room-- <= 0) break;
-            BlockPos at = riftFor(level, target, type == ModEntities.RESONATOR.get());
+            boolean flier = type == ModEntities.RESONATOR.get() || aloft && type == ModEntities.ENTROPY_BLAZE.get();
+            BlockPos at = riftFor(level, target, flier);
             if (at == null) continue;
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 60, 0.4, 1.0, 0.4, 0.3);
             level.sendParticles(RIFT, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.0);
@@ -797,10 +929,12 @@ public class Entropy extends EntropyMonster {
         private int choose(ServerLevel level, LivingEntity target) {
             double distance = distanceTo(target);
             boolean seen = getSensing().hasLineOfSight(target);
-            if (stage() >= 2 && cooldowns[CALL] <= 0
-                    && level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != Entropy.this && e.isAlive()).size() < CONSTRUCTS) {
-                return CALL;
+            // Someone at its body, off the ground: it shrugs them off.
+            if (cooldowns[SHRUG] <= 0 && !level.getEntitiesOfClass(Player.class,
+                    new AABB(position(), position()).inflate(SHRUG_RADIUS).move(0.0, SHRUG_HEIGHT, 0.0), Entropy.this::hugging).isEmpty()) {
+                return SHRUG;
             }
+            if (cooldowns[CALL] <= 0 && constructsNear(level) < CONSTRUCTS[stage() - 1]) return CALL;
             double dx = target.getX() - getX(), dz = target.getZ() - getZ(), dy = target.getY() - getY();
             double reach = SLAM_AHEAD + SLAM_RADIUS - 0.5;
             if (cooldowns[SLAM] <= 0 && dx * dx + dz * dz < reach * reach && dy > -3.0 && dy < 6.0) {

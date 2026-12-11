@@ -1,5 +1,6 @@
 {
   "values": [
-    "#minecraft:is_fire"
+    "#minecraft:is_fire",
+    "eternalblade:inferno"
   ]
 }

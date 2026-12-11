@@ -1,5 +1,6 @@
 {
   "values": [
-    "minecraft:mining_fatigue"
+    "minecraft:mining_fatigue",
+    "eternalblade:flood"
   ]
 }

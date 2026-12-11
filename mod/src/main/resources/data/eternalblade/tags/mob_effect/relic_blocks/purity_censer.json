@@ -7,6 +7,7 @@
     {
       "id": "undergarden:brittleness",
       "required": false
-    }
+    },
+    "eternalblade:blight"
   ]
 }

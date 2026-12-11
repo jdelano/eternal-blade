@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:poison",
-    "minecraft:wither"
+    "minecraft:wither",
+    "eternalblade:fallout"
   ]
 }
