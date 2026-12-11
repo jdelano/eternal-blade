@@ -98,7 +98,7 @@ hash = "ac718876982453d5de3424829f403cf5d0fff47bc8e2b9dee74e6cc2ebd354e9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "0aee82569b2c8737ae8367a6fb7973d3b91ffcd0d7df43f1d24a385ed9fc6370"
+hash = "e607216fa24a9ec8765f10b97ae82a55bc2e043cabedd0c22eec84ae08e5cbef"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -562,7 +562,7 @@ hash = "452a0962650ff7a510da0defb61a83e47178d4202abbefa02f59096f0ab8c668"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/utherium_sword.json"
-hash = "3ee11cc8fd0405b56c75b9d026d40e5081ea63819356b6dc0a27e0fe6b7a2ceb"
+hash = "b21cee0b17991666560102ee31c7cba36fcb073bcc50116c7a5be8c9d90fc98a"
 
 [[files]]
 file = "kubegroovy/data/undergarden/worldgen/placed_feature/froststeel_ore.json"

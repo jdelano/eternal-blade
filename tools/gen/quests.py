@@ -514,7 +514,7 @@ c.q("catacombs", 4.25, 4.5, "The Catacombs", [
 c.q("schematic", 6.25, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
 c.q("guardian", 6.25, 6, "The Forgotten Guardian", [
-    "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table."],
+    "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
     [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)])
 
 # Mekanism: storing power

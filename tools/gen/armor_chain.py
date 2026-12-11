@@ -53,7 +53,10 @@ def sword(file_ns, name, material, old, new):
     upgrade(f"{file_ns}/recipe/{name}.json", SWORD, {"#": material, "S": old}, new)
 sword("minecraft", "iron_sword", "#c:ingots/iron", "minecraft:copper_sword", "minecraft:iron_sword")
 sword("undergarden", "cloggrum_sword", "undergarden:cloggrum_ingot", "minecraft:iron_sword", "undergarden:cloggrum_sword")
-sword("undergarden", "utherium_sword", "undergarden:utherium_crystal", "undergarden:cloggrum_sword", "undergarden:utherium_sword")
+# The utherium sword takes a forgotten sword too: the Forgotten Guardian's ingot upgrades a cloggrum sword at a smithing
+# table, and that shouldn't end the chain.
+sword("undergarden", "utherium_sword", "undergarden:utherium_crystal", ["undergarden:cloggrum_sword", "undergarden:forgotten_sword"],
+      "undergarden:utherium_sword")
 sword("minecraft", "diamond_sword", "#c:gems/diamond", "undergarden:utherium_sword", "minecraft:diamond_sword")
 # Inferium: Mystical Agriculture's own recipe, with the netherite sword where it takes the diamond one.
 upgrade("mysticalagriculture/recipe/gear/inferium_sword.json", [" G ", "ISI", " G "],

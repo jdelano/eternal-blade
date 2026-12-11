@@ -470,7 +470,7 @@ and wear, so a sword enchanted early keeps its enchantments all the way up, into
 | Copper | Copper ingots (vanilla) | 5 |
 | Iron | Two iron ingots over the copper sword | 6 |
 | Cloggrum | Two cloggrum ingots over the iron sword | 7 |
-| Utherium | Two utherium crystals over the cloggrum sword | 8 |
+| Utherium | Two utherium crystals over the cloggrum sword, or over a forgotten sword (the Forgotten Guardian's ingot upgrades a cloggrum sword at a smithing table, so that doesn't end the chain) | 8 |
 | Diamond | Two diamonds over the utherium sword | 9 (7) |
 | Netherite | The diamond sword at a smithing table (vanilla) | 10 (8) |
 | Inferium | Mystical Agriculture's recipe with the netherite sword instead of the diamond one | 11 (8) |

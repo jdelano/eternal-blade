@@ -9,7 +9,10 @@
   ],
   "key": {
     "#": "undergarden:utherium_crystal",
-    "S": "undergarden:cloggrum_sword"
+    "S": [
+      "undergarden:cloggrum_sword",
+      "undergarden:forgotten_sword"
+    ]
   },
   "result": {
     "id": "undergarden:utherium_sword"
