@@ -548,10 +548,11 @@ It only works with a full set of Relics in its mounts. Mounted Relics are never 
    **18 billion FE** each (a minute of the reference plant).
 2. **The Eternal Armor:** with a piece's MekaSuit piece and its Eternium Ingots in the input, pressing Forge forges
    that piece of the Eternal Armor. The **Crown** takes the MekaSuit helmet, the other set of nine Relics and five
-   Eternium Ingots, and fuses them for **360 billion FE** (20 minutes of the reference plant); the Relics in the input
+   Eternium Ingots, and fuses them for **36 billion FE** (2 minutes of the reference plant); the Relics in the input
    are used up, and the Crown keeps all nine perks. The **chestplate** takes the MekaSuit bodyarmor and 8 ingots, the
-   **leggings** the MekaSuit pants and 7, the **boots** the MekaSuit boots and 4; each costs as much FE as forging its
-   Eternium again (a draft): **144, 126 and 72 billion FE**. With more than one piece's ingredients in, the button
+   **leggings** the MekaSuit pants and 7, the **boots** the MekaSuit boots and 4, for **18 billion FE** each (a minute
+   of the reference plant). The armor's cost is in its Eternium and the MekaSuit under it: forging the pieces is a
+   step, not a wait (the numbers are drafts). With more than one piece's ingredients in, the button
    forges the first of the Crown, chestplate, leggings and boots.
 
    *Built* (`forge/EternalForgeBlockEntity.java`, `armor/EternalMekaSuit.java`): each piece is a MekaSuit underneath,

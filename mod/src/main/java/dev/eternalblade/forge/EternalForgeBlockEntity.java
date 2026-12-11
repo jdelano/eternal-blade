@@ -59,20 +59,24 @@ public class EternalForgeBlockEntity extends BlockEntity {
     public static final int SLOTS = INPUTS + OUTPUTS;
     /** A minute of a 15M FE/t fusion plant. */
     public static final long ETERNIUM_COST = 18_000_000_000L;
-    /** Twenty minutes of the same plant. */
-    public static final long CROWN_COST = 360_000_000_000L;
+    /**
+     * Two minutes of the same plant. The armor's cost is mostly in its Eternium; forging the pieces is a step, not a wait.
+     */
+    public static final long CROWN_COST = 36_000_000_000L;
+    /** A minute of the same plant: the chestplate, leggings and boots each. */
+    public static final long PIECE_COST = 18_000_000_000L;
 
     /**
      * What the Forge is working on. The armor jobs each take their MekaSuit piece and Eternium Ingots, the Crown the nine
-     * Relics too; the other pieces cost as much FE as forging their Eternium again (drafts).
+     * Relics too. The costs are drafts.
      */
     public enum Job {
         NONE(0, null, 0),
         ETERNIUM(ETERNIUM_COST, null, 0),
         CROWN(CROWN_COST, EquipmentSlot.HEAD, 5),
-        CHESTPLATE(8 * ETERNIUM_COST, EquipmentSlot.CHEST, 8),
-        LEGGINGS(7 * ETERNIUM_COST, EquipmentSlot.LEGS, 7),
-        BOOTS(4 * ETERNIUM_COST, EquipmentSlot.FEET, 4);
+        CHESTPLATE(PIECE_COST, EquipmentSlot.CHEST, 8),
+        LEGGINGS(PIECE_COST, EquipmentSlot.LEGS, 7),
+        BOOTS(PIECE_COST, EquipmentSlot.FEET, 4);
 
         /** The armor jobs, in the order the Forge button picks between them. */
         public static final List<Job> ARMOR = List.of(CROWN, CHESTPLATE, LEGGINGS, BOOTS);
