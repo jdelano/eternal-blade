@@ -464,19 +464,32 @@ line that starts with the first copper sword. Each sword is two of its tier's ma
 the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments, name
 and wear, so a sword enchanted early keeps its enchantments all the way up, into the Blade.
 
-| Tier | Made from |
-|---|---|
-| Copper | Copper ingots (vanilla) |
-| Iron, cloggrum, utherium, diamond | Two of the tier's material over the sword before it |
-| Netherite | The diamond sword at a smithing table (vanilla) |
-| Inferium | Mystical Agriculture's recipe with the netherite sword instead of the diamond one |
-| Prudentium, tertium, imperium, supremium | Mystical Agriculture's own, each from the sword before |
-| Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt |
-| Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle |
-| Eternal Blade | The Atomic Disassembler and two Eternium Ingots, in the Eternal Forge |
+| Tier | Made from | Damage a hit (was) |
+|---|---|---|
+| Copper | Copper ingots (vanilla) | 5 |
+| Iron | Two iron ingots over the copper sword | 6 |
+| Cloggrum | Two cloggrum ingots over the iron sword | 7 |
+| Utherium | Two utherium crystals over the cloggrum sword | 8 |
+| Diamond | Two diamonds over the utherium sword | 9 (7) |
+| Netherite | The diamond sword at a smithing table (vanilla) | 10 (8) |
+| Inferium | Mystical Agriculture's recipe with the netherite sword instead of the diamond one | 11 (8) |
+| Prudentium | Mystical Agriculture's own, from the inferium sword | 13 (10) |
+| Tertium | Mystical Agriculture's own, from the prudentium sword | 15 (13) |
+| Imperium | Mystical Agriculture's own, from the tertium sword | 17 |
+| Supremium | Mystical Agriculture's own, from the imperium sword | 20 (24) |
+| Dragonsteel (fire, ice or lightning) | Two dragonsteel ingots over the supremium sword, in place of the wither bone hilt | 24 (28) |
+| Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle | 28 charged (21) |
+| Eternal Blade | The Atomic Disassembler and two Eternium Ingots, in the Eternal Forge | 10,000 |
 
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
-mod). The swords' damage is still each mod's own; unlike the armor, nothing evens it out tier by tier yet.
+mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
+than the one it's made from, a point a tier at first and more as the chapters' foes grow. Before this, utherium out-hit
+diamond, netherite and inferium tied it, and the Disassembler hit softer than the swords it's made from. Like the
+armor's, it changes the swords' default components, so swords already made change too; each keeps its own speed (all
+1.6 hits a second) and its own extras (utherium's bonus against the Undergarden's creatures, dragonsteel's burning,
+freezing or shock). The Disassembler sets its damage by its power: it still does Mekanism's 4 when empty, and rises to
+28 as it charges (Mekanism's own reaches 21). Ice and Fire's config keeps 25 as dragonsteel's base damage, which its
+other tools still use.
 
 ### Breathing on the Moon
 
