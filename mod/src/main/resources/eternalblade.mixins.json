@@ -4,6 +4,8 @@
   "package": "dev.eternalblade.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "compat.mekanism.ItemMekaSuitArmorAccessor",
+    "compat.mekanism.ModuleHelperMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",
@@ -12,7 +14,8 @@
   ],
   "client": [
     "client.ClientInputAccessor",
-    "compat.extendedae.AssemblerGlassBakedModelMixin"
+    "compat.extendedae.AssemblerGlassBakedModelMixin",
+    "compat.mekanism.RenderTickHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

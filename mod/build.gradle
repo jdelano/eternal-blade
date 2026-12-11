@@ -74,8 +74,10 @@ dependencies {
     var curios = packModJar('curios.pw.toml')
     compileOnly curios
     localRuntime curios
-    // Mekanism: the Space Module is a MekaSuit module. Only compiled against: the mod loads it only when Mekanism is there.
-    compileOnly packModJar('modern-mekanism.pw.toml')
+    // Mekanism: the Eternal Armor is a MekaSuit underneath, and the Space Modules are MekaSuit modules.
+    var mekanism = packModJar('modern-mekanism.pw.toml')
+    compileOnly mekanism
+    localRuntime mekanism
 }
 
 neoForge {

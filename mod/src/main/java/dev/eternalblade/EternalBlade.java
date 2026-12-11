@@ -2,6 +2,7 @@ package dev.eternalblade;
 
 import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
+import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.breach.AdaWorkshop;
 import dev.eternalblade.fold.Fold;
@@ -35,7 +36,6 @@ import dev.eternalblade.world.WorldDefaults;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -50,10 +50,8 @@ public final class EternalBlade {
 
     public EternalBlade(IEventBus modBus, ModContainer container) {
         ModBlocks.BLOCKS.register(modBus);
-        if (ModList.get().isLoaded("mekanism")) {
-            // Registers the Space Module's item too, so it has to come before the items are registered.
-            SpaceModule.register(modBus);
-        }
+        // Registers the Space Modules' items too, so it has to come before the items are registered.
+        SpaceModule.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModBlockEntities.register(modBus);
         ModEntities.ENTITIES.register(modBus);
@@ -66,6 +64,7 @@ public final class EternalBlade {
         ModFeatures.FEATURES.register(modBus);
         ModTabs.TABS.register(modBus);
         ArmorStats.register(modBus);
+        EternalMekaSuit.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);
         MapCharting.register(NeoForge.EVENT_BUS);

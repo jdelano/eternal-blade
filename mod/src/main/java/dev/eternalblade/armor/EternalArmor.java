@@ -36,26 +36,51 @@ public final class EternalArmor {
 
     private EternalArmor() {}
 
-    /** A piece for {@code slot}: wearable, with its share of the set's armor and toughness. */
+    /**
+     * A piece for {@code slot}: wearable, with its share of the set's armor and toughness. Each piece is a MekaSuit
+     * underneath ({@link EternalArmorItem}), whose constructor puts the MekaSuit's look and numbers in place of these;
+     * {@link EternalMekaSuit} puts these back as the item's default components.
+     */
     public static Item.Properties properties(EquipmentSlot slot) {
-        ArmorType type = switch (slot) {
+        return new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+                .component(DataComponents.EQUIPPABLE, equippable(slot))
+                .attributes(attributes(slot));
+    }
+
+    public static ArmorType armorType(EquipmentSlot slot) {
+        return switch (slot) {
             case HEAD -> ArmorType.HELMET;
             case CHEST -> ArmorType.CHESTPLATE;
             case LEGS -> ArmorType.LEGGINGS;
             default -> ArmorType.BOOTS;
         };
+    }
+
+    /** The piece's own look: the Eternium armor, worn with netherite's sound. */
+    public static Equippable equippable(EquipmentSlot slot) {
+        return Equippable.builder(slot).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE).setAsset(ModItems.ETERNIUM_ARMOR).build();
+    }
+
+    /** The piece's armor points. */
+    public static int armor(EquipmentSlot slot) {
         // ArmorStats.split gives helmet, chestplate, leggings and boots: ArmorType's own order.
-        int armor = ArmorStats.split(ARMOR)[type.ordinal()];
-        Identifier modifierId = Identifier.withDefaultNamespace("armor." + type.getName());
+        return ArmorStats.split(ARMOR)[armorType(slot).ordinal()];
+    }
+
+    /** The piece's toughness: a quarter of the set's. */
+    public static double toughness() {
+        return TOUGHNESS / 4;
+    }
+
+    /** The piece's armor and toughness, under vanilla's modifier IDs. */
+    public static ItemAttributeModifiers attributes(EquipmentSlot slot) {
+        Identifier modifierId = Identifier.withDefaultNamespace("armor." + armorType(slot).getName());
         EquipmentSlotGroup group = EquipmentSlotGroup.bySlot(slot);
-        return new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()
-                .component(DataComponents.EQUIPPABLE, Equippable.builder(slot).setEquipSound(SoundEvents.ARMOR_EQUIP_NETHERITE)
-                        .setAsset(ModItems.ETERNIUM_ARMOR).build())
-                .attributes(ItemAttributeModifiers.builder()
-                        .add(Attributes.ARMOR, new AttributeModifier(modifierId, armor, AttributeModifier.Operation.ADD_VALUE), group)
-                        .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(modifierId, TOUGHNESS / 4,
-                                AttributeModifier.Operation.ADD_VALUE), group)
-                        .build());
+        return ItemAttributeModifiers.builder()
+                .add(Attributes.ARMOR, new AttributeModifier(modifierId, armor(slot), AttributeModifier.Operation.ADD_VALUE), group)
+                .add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(modifierId, toughness(), AttributeModifier.Operation.ADD_VALUE),
+                        group)
+                .build();
     }
 
     /** All four pieces: any one missing, and the set protects only as armor does, with no shield. */

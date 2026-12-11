@@ -22,10 +22,11 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * The power the Eternal gear keeps on itself, each piece in a 64-bit data component, with a bar under its icon and a
  * line in its tooltip. The chestplate's is the shield's charge ({@link EternalShield}, {@link ModComponents#SHIELD});
  * the Crown, leggings, boots and Blade each hold up to {@link #CAPACITY} ({@link ModComponents#ENERGY}). The Blade's
- * pays for its Arc Blades; the armor's waits for the MekaSuit's perks, which come later.
+ * pays for its Arc Blades; the armor's runs the MekaSuit modules fitted to it, as a MekaSuit's power does
+ * ({@link dev.eternalblade.armor.EternalMekaSuit}), so the chestplate's modules draw on the shield.
  *
  * <p>Each takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge slot) as well as from
- * the Dynamo Heart, and nothing takes it back out: it's for the gear's own powers.
+ * the Dynamo Heart, and nothing takes it back out but the armor's own modules: it's for the gear's own powers.
  */
 public final class GearPower {
     /** What each piece but the chestplate holds: a billion FE, ten Arc Blades in the Blade. */

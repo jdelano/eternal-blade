@@ -1,6 +1,7 @@
 package dev.eternalblade.armor;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.registry.ModComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -28,6 +29,9 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * past it while it holds: blows, arrows, blasts and fire, and what goes through armor too (falls, drowning, poison,
  * wither, the void, Entropy's weapons and the Verdict). A hit it soaks still lands: it knocks back, and it grabs,
  * throws or paralyzes if it would.
+ *
+ * <p>Suffocating off Earth ({@code stellaris:oxygen_deprivation}) is the one thing it doesn't take: the air runs out
+ * inside the suit, not outside it. The suit breathes through its Space Modules ({@link SpaceModule}), like any MekaSuit.
  *
  * <p>It soaks the hit at the armor step of the damage, so the moment's grace after a hit works as usual: a second hit
  * inside it costs the shield only what it does beyond the first, as it would cost health.
@@ -73,6 +77,7 @@ public final class EternalShield {
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !guards(player)) return;
+        if (event.getSource().is(SpaceModule.OXYGEN_DEPRIVATION)) return;
         if (charge(player.getItemBySlot(EquipmentSlot.CHEST)) <= 0) return;
         // The armor step, which every hit passes through (a hit that goes through armor has no armor share): the damage
         // arriving there is what's left after the moment's grace, before armor.

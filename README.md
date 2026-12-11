@@ -147,12 +147,13 @@ Build it (the jar lands in `mod/build/libs/`):
 cd mod && ./gradlew build
 ```
 
-The build compiles against Curios, the only other mod it needs, and Mekanism, which it uses only when Mekanism is
-loaded (the MekaSuit's Space Modules). Gradle downloads both from CurseForge's file server at exactly the versions in
-`mods/curios.pw.toml` and `mods/modern-mekanism.pw.toml`, checking their hashes, so updating them in the pack updates
-them here too.
+The build compiles against the two other mods it needs: Curios (the Relics) and Mekanism (the Eternal Armor is a
+MekaSuit underneath, and the Space Modules are MekaSuit modules). Gradle downloads both from CurseForge's file server at
+exactly the versions in `mods/curios.pw.toml` and `mods/modern-mekanism.pw.toml`, checking their hashes, so updating
+them in the pack updates them here too. The Eternal Armor builds on Modern Mekanism's own classes, not only its API, so
+after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield.
 
-Start a test game with only this mod and Curios loaded (so without the Space Modules):
+Start a test game with only this mod, Curios and Mekanism loaded:
 
 ```bash
 cd mod && ./gradlew runClient

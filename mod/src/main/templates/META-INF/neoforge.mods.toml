@@ -31,5 +31,13 @@ Eternal Blade and Armor.
     ordering="NONE"
     side="BOTH"
 
+# The Eternal Armor is a MekaSuit underneath, and the MekaSuit takes the Space Modules.
+[[dependencies.${mod_id}]]
+    modId="mekanism"
+    type="required"
+    versionRange="[10.8.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[mixins]]
 config="eternalblade.mixins.json"

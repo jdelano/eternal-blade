@@ -457,8 +457,10 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with air in the helmet's Oxygen
 Module) or in a sealed room an Oxygen Distributor fills. Anyone else takes a quarter of a heart of damage a second. The
 companion mod gives the MekaSuit two tiers of **Space Module** (`compat/mekanism/SpaceModule`), MekaSuit modules that
-fit every piece. The suit breathes only with a module in all four pieces, and as well as its worst piece; an Advanced
-Space Module counts as either tier.
+fit every piece, the Eternal Armor's too, since it's a MekaSuit underneath. The suit breathes only with a module in all
+four pieces, and as well as its worst piece; an Advanced Space Module counts as either tier. A suit can mix MekaSuit and
+Eternal pieces. A space suit has to be whole: one piece can't breathe for the rest, so no Relic and no single piece
+gives air.
 
 Stellaris checks for air once a second; each check is a breath, two while sprinting (as Stellaris's suit uses twice
 the air then), and the suit pays for it instead of taking the damage.
@@ -466,11 +468,11 @@ the air then), and the suit pays for it instead of taking the damage.
 | Tier | Recipe (crafting table) | Air |
 |---|---|---|
 | Space Module | A whole Stellaris Space Suit (all four pieces, with or without modules fitted), four Module Bases and an Electrolytic Core make four | A tank in the helmet: **30 minutes** of air. It refills in half a minute once Stellaris stops finding the wearer short of air (on Earth, or in a room an Oxygen Distributor fills). The MekaSuit HUD shows what's left, and warnings show at 60, 30 and 10 seconds |
-| Advanced Space Module | A Space Module, four desh ingots, two HDPE sheets and two polonium pellets make one | Made from power: **4,000 J a breath**, from whichever piece holds the most. A MekaSuit piece with no Energy Units holds 16 MJ, so a full suit makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as it gets power |
+| Advanced Space Module | Two Space Modules, four desh ingots, two HDPE sheets and a polonium pellet make one, so a whole suit takes eight Space Modules: two Stellaris suits | Made from power: **4,000 J a breath**, from whichever piece holds the most. A MekaSuit piece with no Energy Units holds 16 MJ, so a full suit makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as it gets power |
 
 - **The first tier needs no trip to the Moon,** only the Stellaris suit, which goes into the MekaSuit. The second
-  takes desh, which is mined only on the Moon, so players go there first in Stellaris's suit or on the first tier's
-  tank.
+  takes desh, which is mined only on the Moon, so players make at least one trip there first, in Stellaris's suit or on
+  the first tier's tank.
 - **An Advanced suit without the power can't breathe,** and its wearer takes the damage like anyone else. In the
   Breach, where Entropy drains worn gear, the Dynamo Heart keeps the air coming as well as the armor.
 - **The numbers to tune in play** are constants in the code: the tank (`TANK`), its refill (`REFILL`) and the cost of
@@ -479,7 +481,12 @@ the air then), and the suit pays for it instead of taking the damage.
   Tombstone). Crafted with an ender pearl, the key takes them back to the grave; sneaking on it puts the armor back
   on (Tombstone's default), with about 40 seconds of air to spare at 20 health.
 - Beyond the Sky's Space Modules and Advanced Space Modules quests each ask for four.
-- **The Eternal Armor** breathes anywhere without a module (below).
+- **The Eternal Armor breathes the same way,** with a Space Module in every piece (see
+  [The Eternal Armor](#the-eternal-armor)). On Advanced Space Modules it pays for its air from whichever piece holds
+  the most power, usually the chestplate's shield: 1,600 FE a breath, next to nothing beside a hit.
+- **The shield doesn't stop suffocation:** when a suit runs out of air, its wearer takes the damage however full the
+  Eternal Armor's shield is. The air runs out inside the suit, so there's nothing outside for the shield to turn aside
+  (`armor/EternalShield.java` lets `stellaris:oxygen_deprivation` through).
 
 ### Health
 
@@ -611,16 +618,35 @@ ingots instead of one.
 | **Total** | **58**, just under an hour of the reference plant (about 9 minutes at 100M FE/t) |
 
 Each Eternal piece also takes the matching **MekaSuit** piece, which fits the armor inheriting every MekaSuit perk,
-and keeps its enchantments.
+and keeps its enchantments. Each piece is a MekaSuit underneath (see [The Eternal Armor](#the-eternal-armor)), so the
+recipes should carry the MekaSuit piece's modules, power and tanks over too. *Not built yet:* the Forge fuses the Crown
+without a MekaSuit helmet, and the other pieces have no recipes yet.
 
 ### The Eternal Armor
 
 The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and boots. The full set gives:
 
 - **Creative flight.**
-- **Everything a fully upgraded MekaSuit gives:** radiation immunity, breathing anywhere, removal of harmful
+- **A MekaSuit underneath.** *Built* (`armor/EternalMekaSuit.java`, `armor/EternalArmorItem.java`): each piece is a
+  MekaSuit piece in Eternium. It goes in Mekanism's Modification Station and takes every module its MekaSuit piece
+  takes (Mekanism's, Mekanism Generators' and the Space Modules), and they work as they do in a MekaSuit, with its HUD,
+  mode keys and tanks (the chestplate's hydrogen for the Jetpack Unit, the Crown's nutritional paste). So the set gives
+  what a fully upgraded MekaSuit does (radiation immunity, breathing under water and off Earth, removal of harmful
   effects, night vision, auto-feeding, speed, jump boost and step assist, no fall damage, an item magnet and frost
-  walking. The companion mod implements these itself, so the armor doesn't depend on any Mekanism port's internals.
+  walking) once those modules are fitted. Where it differs from a MekaSuit:
+  - **Its look and numbers** are its own (below), not the MekaSuit's.
+  - **Its power is its own:** the modules run on the piece's charge, a billion FE, and on the chestplate on the
+    shield's, so the chestplate's modules wear the shield down a little (see the shield, below). Energy Units don't
+    fit, since they'd add nothing. Only the modules draw on that power; nothing else takes it out.
+  - **The shield takes the place of the MekaSuit's own damage absorption.** A powered MekaSuit soaks up a share of
+    each hit on its power before armor (all of it, for a whole suit); an Eternal piece soaks up none, so every hit
+    reaches the shield. Modules that turn damage aside, such as the Inhalation Purification Unit against magic, still
+    do.
+  - **The Gravitational Modulating Unit** fits the chestplate, but Mekanism lets only its own chestplate fly with it.
+    The Crown gives creative flight anyway.
+  - **Mekanism is a required mod** of the companion mod now, and the armor builds on Modern Mekanism's own classes, not
+    only its API, so an update to Mekanism can break it. Check the armor (the Modification Station, a module or two,
+    the shield) after updating Mekanism.
 - **All nine Relic perks**, through the Crown. *Built* (`relic/CrownPerks.java`): a player wearing the Crown has every
   Relic's perk, as though all nine were in their Curios slots, in every dimension (the Fold included, where each
   Relic counters one of Entropy's weapons) and without the other three pieces. It opens every vault door and takes the
@@ -628,7 +654,7 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   swim speed and underwater mining speed add to the Crown's. The Dynamo Heart's part works through the Uplink, as it does for the Relic (see the shield, below).
 - **The same defense everywhere:** once built, the armor should feel all-powerful, like Modern Industrialization's
   Quantum Armor in ATM 10, and damage works the same way in every dimension. A player in the full set takes every hit
-  on the shield first (below), and nothing gets past it, from any source, until it's drained. Nothing in the
+  on the shield first (below), and nothing gets past it, from any source but a suit out of air, until it's drained. Nothing in the
   Overworld comes close to draining it, so there the set feels invincible; Entropy and its constructs drain it in a
   handful of hits. Once it's empty, the armor protects about as well as dragonsteel did in the chapters before, so
   Entropy's hits hurt. (It used to make its wearer unhurtable outside the Fold instead, the way creative mode does;
@@ -651,7 +677,8 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     billion FE full. A player in the full set takes every hit on it first, in every dimension: each point of damage a
     hit does, before armor, costs a point, and only what it can't cover reaches the armor, which takes its usual share
     of that. Nothing gets past it until it's drained: blows, arrows, blasts and fire, and what goes through armor too
-    (falls, drowning, starving, poison, wither, the void; `/kill` empties it and kills anyway). Entropy's first eight
+    (falls, drowning, starving, poison, wither, the void; `/kill` empties it and kills anyway), all but suffocating
+    off Earth, which it lets through (see [Breathing on the Moon](#breathing-on-the-moon)). Entropy's first eight
     weapons never reach it, since the Crown stops them first; the Verdict's billion damage does, and empties a full
     shield before the Crown's Locket perk brings the player back. A hit it soaks still lands: it knocks back, and
     Entropy's grabs and throws and the arcs' paralysis still take hold. It soaks hits at the armor step of the
@@ -674,9 +701,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     hits every two seconds; at 100M FE/t, 400 a second, enough for Entropy and a couple of constructs at once.
   - **Every piece shows its power** (`power/GearPower.java`): a pale blue bar under its icon, as a powered item's,
     and a line in its tooltip. The chestplate's is the shield's charge (5B FE); the Crown, leggings, boots and Blade
-    each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full); the armor's waits for
-    the MekaSuit's perks. Each takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge
-    slot) as well as from the Heart, and gives none back, so the Breach's drain and discharge slots can't take it.
+    each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full); the armor's runs its
+    MekaSuit modules (the chestplate's run on the shield's charge). Each takes FE from anything that charges items (a
+    Mekanism chargepad, an energy cube's charge slot) as well as from the Heart, and gives none back (only the armor's
+    own modules draw on it), so the Breach's drain and discharge slots can't take it.
   - Testing commands (game masters): `/eternalblade shield fill|empty [players]` and
     `/eternalblade uplink fill|empty|info [players]`.
 
@@ -767,7 +795,7 @@ there's still a reason to have built it. This is a draft list:
 | Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
 | Creative Energy Cube, Energy Cell (Creative), Creative Energy Battery | Mekanism, Powah, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
 | Creative Bin, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
-| Creative Space Suit Helmet | Stellaris | Space survival | No: the Eternal Armor already does this |
+| Creative Space Suit Helmet | Stellaris | Space survival | No: the Space Modules already do this, in the MekaSuit and the Eternal Armor |
 
 ## The finale: the Fold
 
@@ -1111,7 +1139,7 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
 | Layer | Where | What |
 |---|---|---|
 | Modpack | this repo (packwiz) | Mod list, configs, quests (`config/ftbquests/quests/*.json5`), scripts, the Codex |
-| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, Arc Blade), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
+| Companion mod (`eternalblade`) | `mod/` in this repo | Relics (Curios), the Meridian vaults and their doors, the Breach Stabilizer and Entropy's constructs, the Eternal Forge, Eternium, the Eternium Generator and Meridian Engine (and the nether star blocks the generator needs), the Eternal Armor and Blade (flight, shield, a MekaSuit underneath, Arc Blade), the MekaSuit's Space Modules, the pack's game rules (no wandering traders), the Uplink, the Waygate and Halcyon, the Fold dimension, Gate and arena, Ada's stasis cell, Entropy (GeckoLib), player-count scaling, journals added to structure loot, explorer maps that lead to the right places |
 | Scripts | `kubegroovy/` in this repo | Recipe changes that tie the mods together, JEI hiding; `kubegroovy/data/` turns off recipes the pack doesn't want |
 | Storms | jdelano/storms | The weather in Halcyon and Entropy's Tempest. Version 1.11.1, on CurseForge, has everything the pack asked for (below) |
 
@@ -1194,8 +1222,8 @@ from the same list of mods.
   Stellaris's lunar outposts until the Meridian lander is built. A buried treasure map (`loot_table/maps/`), which the
   Exchange sells through `/loot`. The Stormeye Anchor's Schematic is in Halcyon's storm cellars, and the Lumen Lens's
   comes with the survey camp; until the camp is built, the Deep Dark quest gives it.
-- **The Space Modules** for the MekaSuit, in two tiers (see [Breathing on the Moon](#breathing-on-the-moon)), loaded
-  only when Mekanism is.
+- **The Space Modules** for the MekaSuit and the Eternal Armor, in two tiers (see
+  [Breathing on the Moon](#breathing-on-the-moon)). Mekanism is a required mod of the companion mod.
 - **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
   rule the first time a world starts with it, older worlds included, and only that once, so
   `/gamerule spawn_wandering_traders true` brings them back for good. Game rules the pack wants later go in the same
@@ -1279,7 +1307,7 @@ Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy.
 already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
 completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
 shield first, in every dimension, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
-Uplink are built** (see [The Eternal Armor](#the-eternal-armor)); the MekaSuit's perks come later. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
+Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece is a MekaSuit underneath, taking the MekaSuit's modules. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and fuses the Crown. The
 recipes for the other armor pieces and the Blade, which take its Eternium, come next. **The Fold Gate is built** (see

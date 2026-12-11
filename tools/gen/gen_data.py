@@ -236,11 +236,13 @@ lang[f"entity.{NS}.entropy_stone"] = "Entropy Stone"
 lang[f"effect.{NS}.paralysis"] = "Paralysis"
 # The Eternal Armor (armor/): a full set takes every hit on the chestplate's shield first, in every dimension, and
 # armor takes what the shield can't cover. The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere, the Dynamo Heart's included.
+# Each piece is a MekaSuit underneath (armor/EternalMekaSuit): it takes the MekaSuit's modules at the Modification Station.
 for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_boots"):
     lines = (["The nine Relics, fused: it gives every Relic's perk."] if iid == "eternal_crown" else []) + [
         "Wear all four pieces: the shield takes every hit first."] + (
-        ["Nothing gets past the shield until it's drained.", "The Dynamo Heart fills it from your Uplink."]
-        if iid == "eternal_chestplate" else []) + ["Its other powers come in a later version."]
+        ["Nothing gets past the shield until it's drained,", "but it can't give you air.",
+         "The Dynamo Heart fills it from your Uplink."]
+        if iid == "eternal_chestplate" else []) + ["A MekaSuit underneath: fit its modules", "at the Modification Station."]
     for n, line in enumerate(lines, 1):
         lang[f"item.{NS}.{iid}.lore.{n}"] = line
 # The Eternal Forge (mod/.../forge/): a 3×3×3 multiblock, with these parts and a Block of Nether Star in the middle.
@@ -345,9 +347,9 @@ lang.update({
 })
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
 for mid, name, desc in [("space_module", "Space Module",
-                         "Gives the MekaSuit 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
+                         "Gives the MekaSuit or Eternal Armor 30 minutes of air, refilled wherever there's air. Fit one in every piece."),
                         ("advanced_space_module", "Advanced Space Module",
-                         "Makes air for the MekaSuit from its own power. Fit one in every piece.")]:
+                         "Makes air for the MekaSuit or Eternal Armor from its own power. Fit one in every piece.")]:
     lang.update({f"item.{NS}.{mid}": name, f"module.{NS}.{mid}": name, f"description.{NS}.{mid}": desc})
 lang.update({
     "message.eternalblade.space_air_low": "Space Module: %s seconds of air left",
@@ -582,8 +584,9 @@ for n, rid, sid, *_ in RELICS:
 shaped("space_module", ["BHB", "CEL", "BSB"], {"B": "mekanism:module_base", "E": "mekanism:electrolytic_core",
        "H": "stellaris:space_suit_helmet", "C": "stellaris:space_suit_chestplate", "L": "stellaris:space_suit_leggings",
        "S": "stellaris:space_suit_boots"}, f"{NS}:space_module", count=4, category="equipment", mods=("mekanism", "stellaris"))
-# The Advanced Space Module: a Space Module with desh (from the Moon), HDPE and polonium.
-shaped("advanced_space_module", ["DHD", "PMP", "DHD"], {"D": "#c:ingots/desh", "H": "mekanism:hdpe_sheet",
+# The Advanced Space Module: two Space Modules with desh (only on the Moon, so it takes a trip there on the first
+# tier's air), HDPE and a polonium pellet.
+shaped("advanced_space_module", ["DHD", "MPM", "DHD"], {"D": "#c:ingots/desh", "H": "mekanism:hdpe_sheet",
        "P": "mekanism:pellet_polonium", "M": f"{NS}:space_module"}, f"{NS}:advanced_space_module", category="equipment",
        mods=("mekanism", "stellaris"))
 
@@ -736,6 +739,9 @@ for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
 write(f"data/{NS}/tags/block/vault_doors.json", {"values": [f"{NS}:vault_door_{i}" for i in range(1, 10)]})
 for t in ["tornado_proof", "quake_proof"]:
     write(f"data/storms/tags/block/{t}.json", {"values": VAULT})
+# The Eternal Crown is a MekaSuit helmet underneath (armor/EternalMekaSuit): Mekanism draws the MekaSuit's HUD (its
+# compass and its modules' readings, the Space Module's air among them) only for helmets with this tag.
+write("data/mekanism/tags/item/mekasuit_hud_renderer.json", {"replace": False, "values": [f"{NS}:eternal_crown"]})
 write("data/c/tags/block/storage_blocks.json", {"values": METAL})
 write("data/c/tags/item/storage_blocks.json", {"values": METAL})
 write("data/c/tags/item/ingots.json", {"values": [f"{NS}:eternium_ingot"]})
