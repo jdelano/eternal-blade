@@ -43,8 +43,8 @@ public class Ada extends PathfinderMob {
     /** Her way out: down the middle of the arena to the lock's field, the last point in it. */
     private static final Vec3[] ROUTE = {
             new Vec3(40.5, FoldBuilder.GROUND, 9.5), new Vec3(40.5, FoldBuilder.GROUND, 24.5), new Vec3(40.5, FoldBuilder.GROUND, 40.5),
-            new Vec3(40.5, FoldBuilder.GROUND, 56.5), new Vec3(40.0, FoldBuilder.GROUND, 72.5), new Vec3(40.0, FoldBuilder.GROUND, 75.5),
-            new Vec3(40.0, FoldBuilder.GROUND, 77.6)};
+            new Vec3(40.5, FoldBuilder.GROUND, 56.5), new Vec3(40.5, FoldBuilder.GROUND, 72.5), new Vec3(40.5, FoldBuilder.GROUND, 75.5),
+            new Vec3(40.5, FoldBuilder.GROUND, 77.6)};
     /** Ticks without getting closer to the next point before she steps past whatever is in her way. */
     private static final int STUCK_TICKS = 80;
     /** How long she waits at the lock, turned to whoever is following, before she steps through. */

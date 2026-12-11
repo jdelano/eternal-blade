@@ -556,8 +556,8 @@ ingots instead of one.
 | Eternal Leggings | 7 |
 | Eternal Boots | 4 |
 | Eternal Blade | 2 |
-| Fold Gate (14 frame blocks, 2 ingots each) | 28 |
-| **Total** | **54**, just under an hour of the reference plant (about 8 minutes at 100M FE/t) |
+| Fold Gate (16 frame blocks, the controller's included, 2 ingots each) | 32 |
+| **Total** | **58**, just under an hour of the reference plant (about 9 minutes at 100M FE/t) |
 
 Each Eternal piece also takes the matching **MekaSuit** piece, which fits the armor inheriting every MekaSuit perk,
 and keeps its enchantments.
@@ -715,9 +715,10 @@ there's still a reason to have built it. This is a draft list:
 
 **Getting in:** the players build the **Fold Gate**:
 
-- **The frame:** 14 **Eternium Frame** blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners
-  included, around a 2×3 opening. One of them is the **Gate Controller**, with a power input and a slot for the
-  **Fold Coordinates**, the data card recorded at [the Breach](#the-breach) in chapter 8.
+- **The frame:** 16 **Eternium Frame** blocks in a ring 5 by 5, corners included, around a 3×3 opening, like
+  Botania's portal to Alfheim with its corners filled (John's choice, over a Nether portal's 4 by 5, so the controller
+  can sit in the middle). The middle of the bottom row is the **Gate Controller**, with a power input and a slot for
+  the **Fold Coordinates**, the data card recorded at [the Breach](#the-breach) in chapter 8.
 - **Why it's safe to open:** Entropy can't unmake Eternium or pass through it, and the Gate's opening is a field
   strung between Eternium frames. Players can go through; Entropy can't.
 - **Opening it:** a charge of **90 billion FE** (5 minutes of the reference plant).
@@ -728,7 +729,7 @@ there's still a reason to have built it. This is a draft list:
 *Built* (`fold/FoldGate*.java`, `fold/Fold.java`):
 - **The blocks:** the **Eternium Frame** (two Eternium Ingots in refined obsidian round atomic alloy) and the **Fold
   Gate Controller** (a frame with a Teleportation Core, an Ultimate Control Circuit and an Ultimate Universal Cable).
-  The controller can be any block of the frame, which can face either way. Both break with a diamond pickaxe and
+  The controller is the middle of the bottom row; the frame can face either way. Both break with a diamond pickaxe and
   stand up to blasts like netherite.
 - **The controller:** using the Fold Coordinates on it puts the card in its slot; using it empty-handed tells how the
   Gate stands (what's wrong with the frame and where, the card, the charge, the power coming in and the time left);
@@ -792,8 +793,8 @@ art of Entropy's creatures, all of Entropy's dark stone split with violet light,
 - A broken wall along the rim with pillars, and ruined arches over the west and east walls. The world border stops
   everyone at the edge, and a ceiling of barriers 80 blocks up.
 - Four towers of the bricks, 22 to 28 blocks tall, one near each corner, a **crystal** floating over each.
-- **Ada's lock**, the way home, in the middle of the south side: a frame of **Sealed Eternium**, four wide and five
-  tall like the Gate, the field across it. Players always arrive just in front of it, facing the arena.
+- **Ada's lock**, the way home, in the middle of the south side: a frame of **Sealed Eternium**, five by five like the
+  Gate, the field across it. Players always arrive just in front of it, facing the arena.
 - **Ada's stasis cell** on the north side, across the arena: walls of **Stasis Field** (solid light) in an Eternium
   frame, where Entropy can't touch it.
 - A few islands of the same stone hanging in the void outside the border.

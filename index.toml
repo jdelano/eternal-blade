@@ -74,7 +74,7 @@ hash = "663900c6f2ae4f1f9167624b7a41522d37961b10f5e8f6b89585da8dc3fe2817"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "49c573e8e83f458f7eeaacf1f7aae6ec1a5c392909472661344ddf45c2e98a1c"
+hash = "5310f8f438b6f734ca5b7c3d01d57ae59d844fde466d6c5d1e5f6229a3c579b2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
@@ -130,7 +130,7 @@ hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "d54118cec85db6c9556c63d32ad4af54aa7e7dbe5bb2946b09e6029b95da0cfe"
+hash = "b67847004b66563ca7bbf8c06614e286d16fb3a01a2bba0ab45242604e1162b5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

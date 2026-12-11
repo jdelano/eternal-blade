@@ -94,11 +94,12 @@ public final class Fold {
         FoldGateFrame frame = gate.openFrame();
         Direction normal = frame.normal();
         // The side they came from: the side of the field they're on as they touch it, or behind them, if they're dead on it.
-        Vec3 middle = Vec3.atCenterOf(frame.at(1, 1));
+        BlockPos low = frame.at(FoldGateFrame.CONTROLLER_DX, 1);
+        Vec3 middle = Vec3.atCenterOf(low);
         double side = (player.getX() - middle.x) * normal.getStepX() + (player.getZ() - middle.z) * normal.getStepZ();
         if (Math.abs(side) < 0.05) side = -(player.getLookAngle().x * normal.getStepX() + player.getLookAngle().z * normal.getStepZ());
         Direction back = side >= 0 ? normal : normal.getOpposite();
-        BlockPos out = frame.at(1, 1).relative(back);
+        BlockPos out = low.relative(back);
         player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(level.dimension(), out));
         player.setData(ModAttachments.FOLD_GATE, GlobalPos.of(level.dimension(), gate.getBlockPos()));
         arrive(player);

@@ -238,9 +238,7 @@ public class FoldGateBlockEntity extends BlockEntity {
     }
 
     private static Vec3 middle(FoldGateFrame frame) {
-        BlockPos low = frame.at(1, 1);
-        Direction right = frame.right();
-        return Vec3.atBottomCenterOf(low).add(right.getStepX() * 0.5, 1.5, right.getStepZ() * 0.5);
+        return Vec3.atCenterOf(frame.at(FoldGateFrame.CONTROLLER_DX, FoldGateFrame.HEIGHT / 2));
     }
 
     /** For testing: fills it, the charge and the reserve if it's closed, the reserve if it's open. */

@@ -123,22 +123,23 @@ for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side"
     lang[f"block.{NS}.uplink.lore.{n}"] = line
 lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
-# The Fold Gate (fold/FoldGate*): fourteen blocks like a Nether portal's frame, one the controller, which takes the Fold
-# Coordinates and FE, opens at 90B and takes 4M a tick to stay open. When it collapses, the Fold throws its players out.
+# The Fold Gate (fold/FoldGate*): sixteen blocks in a ring five by five, the controller the middle of the bottom row; it
+# takes the Fold Coordinates and FE, opens at 90B and takes 4M a tick to stay open. When it collapses, the Fold throws
+# its players out.
 lang[f"block.{NS}.eternium_frame"] = "Eternium Frame"
-for n, line in enumerate(["Fourteen make the Fold Gate: a frame like a Nether", "portal's, 4 wide and 5 tall, corners included.",
-                          "One of them must be the Fold Gate Controller."], 1):
+for n, line in enumerate(["Sixteen make the Fold Gate: a ring 5 by 5, corners", "included, round a 3 by 3 opening. The Fold Gate",
+                          "Controller is the middle of the bottom row."], 1):
     lang[f"block.{NS}.eternium_frame.lore.{n}"] = line
 lang[f"block.{NS}.fold_gate_controller"] = "Fold Gate Controller"
-for n, line in enumerate(["One block of the Fold Gate's frame. Use the Fold", "Coordinates on it; it takes FE on any side.",
+for n, line in enumerate(["The middle of the bottom row of the Fold Gate's frame.", "Use the Fold Coordinates on it; it takes FE on any side.",
                           "It opens at 90B FE, and takes 4M FE a tick to stay open."], 1):
     lang[f"block.{NS}.fold_gate_controller.lore.{n}"] = line
 lang.update({
     f"message.{NS}.gate.card_in": "The Fold Coordinates click into the controller's slot.",
     f"message.{NS}.gate.card_out": "You take the Fold Coordinates out of the controller.",
     f"message.{NS}.gate.card_full": "The controller already holds the Fold Coordinates.",
-    f"message.{NS}.gate.status.no_frame": "The Fold Gate's frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s.",
-    f"message.{NS}.gate.status.no_frame.unknown": "The Fold Gate's frame isn't whole.",
+    f"message.{NS}.gate.status.no_frame": "The Fold Gate's frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s. The controller is the middle of its bottom row.",
+    f"message.{NS}.gate.status.no_frame.unknown": "The Fold Gate's frame isn't whole. The controller is the middle of its bottom row.",
     f"message.{NS}.gate.part.frame": "an Eternium Frame is missing",
     f"message.{NS}.gate.part.opening": "something blocks the opening",
     f"message.{NS}.gate.status.no_card": "The Fold Gate's frame is whole. Use the Fold Coordinates on the controller to put them in its slot.",

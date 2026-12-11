@@ -10,16 +10,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Fold Gate's frame: fourteen blocks shaped like a full Nether portal frame, four wide and five tall, corners
- * included, standing on end, round an opening two wide and three tall. One of the fourteen is the Gate Controller; the
- * rest are Eternium Frames. The opening must be clear (air, or anything that gives way, like grass), or already the
- * Gate's field.
+ * The Fold Gate's frame: sixteen blocks in a ring five by five, corners included, standing on end round an opening
+ * three by three, like Botania's portal to Alfheim with its corners filled. The Gate Controller is the middle of the
+ * bottom row; the rest are Eternium Frames. The opening must be clear (air, or anything that gives way, like grass), or
+ * already the Gate's field.
  *
  * @param origin the frame's bottom corner on the left, seen from the side {@code right} turns right of
  * @param right  the way along the frame's width
  */
 public record FoldGateFrame(BlockPos origin, Direction right) {
-    public static final int WIDTH = 4, HEIGHT = 5;
+    public static final int WIDTH = 5, HEIGHT = 5;
+    /** Where the controller is: the middle of the bottom row. */
+    public static final int CONTROLLER_DX = WIDTH / 2;
 
     /** A place in the frame where the wrong thing is: an Eternium Frame missing, or the opening blocked. */
     public record Problem(BlockPos pos, boolean opening) {}
@@ -41,7 +43,7 @@ public record FoldGateFrame(BlockPos origin, Direction right) {
         return dx == 0 || dx == WIDTH - 1 || dy == 0 || dy == HEIGHT - 1;
     }
 
-    /** The opening's six places, bottom row first. */
+    /** The opening's nine places, bottom row first. */
     public List<BlockPos> opening() {
         List<BlockPos> list = new ArrayList<>();
         for (int dy = 1; dy < HEIGHT - 1; dy++) {
@@ -80,16 +82,11 @@ public record FoldGateFrame(BlockPos origin, Direction right) {
         return best == null ? List.of() : best;
     }
 
-    /** Every frame {@code controller} could be part of: either way it could stand, with the controller at any place on it. */
+    /** The frames {@code controller} could be the middle of the bottom row of: one each way it could stand. */
     private static List<FoldGateFrame> candidates(BlockPos controller) {
         List<FoldGateFrame> list = new ArrayList<>();
         for (Direction right : new Direction[] {Direction.EAST, Direction.SOUTH}) {
-            for (int dy = 0; dy < HEIGHT; dy++) {
-                for (int dx = 0; dx < WIDTH; dx++) {
-                    if (!edge(dx, dy)) continue;
-                    list.add(new FoldGateFrame(controller.relative(right, -dx).below(dy), right));
-                }
-            }
+            list.add(new FoldGateFrame(controller.relative(right, -CONTROLLER_DX), right));
         }
         return list;
     }

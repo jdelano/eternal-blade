@@ -27,8 +27,8 @@ import net.minecraft.world.phys.Vec3;
  * <li>A broken wall along its rim, with pillars and two ruined arches; the world border stops everyone at the edge,
  *     and a ceiling of barriers 80 blocks up.</li>
  * <li>Four towers of different heights, a crystal floating over each one (see {@link FoldArena}).</li>
- * <li>Ada's lock, the way home, in the middle of the south side: a frame of sealed Eternium, four wide and five tall,
- *     the field across it. Players arrive just in front of it, facing the arena.</li>
+ * <li>Ada's lock, the way home, in the middle of the south side: a frame of sealed Eternium five by five, like the
+ *     Fold Gate's, the field across it. Players arrive just in front of it, facing the arena.</li>
  * <li>Ada's stasis cell across the arena on the north side: walls of solid light in an Eternium frame, Ada asleep in
  *     it (see {@link Ada}). Once it's opened, building again leaves it open.</li>
  * <li>A few islands of the same stone floating in the void outside the border.</li>
@@ -37,18 +37,18 @@ import net.minecraft.world.phys.Vec3;
  */
 final class FoldBuilder {
     /** Bumped when the layout changes, so the arena is built again the next time anyone goes in. */
-    static final int LAYOUT = 1;
+    static final int LAYOUT = 2;
     static final int SIZE = 80;
     /** The floor's top layer, the height everyone stands at, and the barrier ceiling. */
     static final int FLOOR = 4, GROUND = FLOOR + 1, CEILING = SIZE - 1;
     static final Vec3 ENTROPY_AT = new Vec3(SIZE / 2.0, GROUND, SIZE / 2.0);
     /** Where players arrive, just inside Ada's lock, and which way they face: north, into the arena. */
-    static final Vec3 ARRIVAL = new Vec3(SIZE / 2.0, GROUND, 74.5);
+    static final Vec3 ARRIVAL = new Vec3(SIZE / 2.0 + 0.5, GROUND, 74.5);
     static final float ARRIVAL_YAW = 180.0F;
     /** The towers' middles (x, z) and how tall each stands. */
     private static final int[][] TOWERS = {{16, 16}, {63, 16}, {16, 63}, {63, 63}};
     private static final int[] TOWER_HEIGHT = {22, 26, 28, 24};
-    /** Ada's lock: its frame's plane, and its left edge. */
+    /** Ada's lock: its frame's plane, and its left edge; it's five wide, like the Gate, so its middle is LOCK_X + 2. */
     private static final int LOCK_Z = 77, LOCK_X = 38;
     /** Ada's cell: its frame from (CELL_X, CELL_Z), five by five. */
     private static final int CELL_X = 38, CELL_Z = 2;
@@ -201,13 +201,12 @@ final class FoldBuilder {
         BlockState frame = ModBlocks.SEALED_ETERNIUM_FRAME.get().defaultBlockState();
         BlockState field = ModBlocks.FOLD_PORTAL.get().defaultBlockState().setValue(WaygatePortalBlock.AXIS, Direction.Axis.X);
         // The frame's foot is set into the floor, so the opening is level with it.
-        for (int dx = 0; dx < 4; dx++) {
-            for (int dy = 0; dy < 5; dy++) {
-                boolean edge = dx == 0 || dx == 3 || dy == 0 || dy == 4;
-                set(level, at.set(LOCK_X + dx, FLOOR + dy, LOCK_Z), edge ? frame : field);
+        for (int dx = 0; dx < FoldGateFrame.WIDTH; dx++) {
+            for (int dy = 0; dy < FoldGateFrame.HEIGHT; dy++) {
+                set(level, at.set(LOCK_X + dx, FLOOR + dy, LOCK_Z), FoldGateFrame.edge(dx, dy) ? frame : field);
             }
         }
-        for (int x : new int[] {LOCK_X - 2, LOCK_X + 5}) {
+        for (int x : new int[] {LOCK_X - 2, LOCK_X + FoldGateFrame.WIDTH + 1}) {
             for (int y = GROUND; y < GROUND + 6; y++) set(level, at.set(x, y, LOCK_Z), bricks);
             set(level, at.set(x, GROUND + 6, LOCK_Z), rift);
         }

@@ -1937,10 +1937,10 @@ c.q("armor", 10, -1, "The Eternal Armor", [
 c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw draws 100M FE from your Uplink reserve."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
-    "Fourteen blocks, shaped like a full Nether portal frame: 4 wide and 5 tall, corners included, standing on end round an opening 2 wide and 3 tall. Thirteen are Eternium Frames; one, anywhere on the frame, is the Gate Controller. Use the Fold Coordinates on the Controller to put them in its slot, and feed it power on any side. Right-click it to see how it stands; sneak and right-click to take the card back out.",
+    "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Use the Fold Coordinates on the Controller to put them in its slot, and feed it power on any side. Right-click it to see how it stands; sneak and right-click to take the card back out.",
     "",
     "Opening it takes 90 billion FE. Keeping it open takes 4 million FE every tick. It holds five seconds of that and warns you when it runs low; if the power runs short, the Gate collapses, the Fold throws everyone out, and Entropy recovers. An open Gate keeps its own chunk loaded, but your power plant and your Uplink have to stay loaded too."],
-    [item(EB + "eternium_frame", 13), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])
+    [item(EB + "eternium_frame", 15), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])
 c.q("fold", 15, 0, "The Fold", [
     "Go through. The Fold is sealed: nothing but the Gate gets you in or out. Ada's lock, behind you when you arrive, takes you back out in front of the Gate."],
     [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)])
