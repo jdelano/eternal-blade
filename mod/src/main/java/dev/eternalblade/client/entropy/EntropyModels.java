@@ -13,6 +13,8 @@ public final class EntropyModels {
     public static final ModelLayerLocation RESONATOR = layer("resonator");
     public static final ModelLayerLocation ENTROPY = layer("entropy");
     public static final ModelLayerLocation STONE = layer("entropy_stone");
+    /** Entropy's model grown a little all round, for the shield crawling over it in the Fold. */
+    public static final ModelLayerLocation SHIELD = new ModelLayerLocation(EternalBlade.id("entropy"), "shield");
 
     private EntropyModels() {}
 
@@ -20,9 +22,10 @@ public final class EntropyModels {
         for (ModelLayerLocation layer : new ModelLayerLocation[] {ZOMBIE, SKELETON, BLAZE, RESONATOR, ENTROPY, STONE}) {
             event.registerLayerDefinition(layer, () -> Geometry.load(layer.model().getPath()));
         }
+        event.registerLayerDefinition(SHIELD, () -> Geometry.load("entropy", 0.75F));
     }
 
-    static Identifier texture(String name) {
+    public static Identifier texture(String name) {
         return EternalBlade.id("textures/entity/entropy/" + name + ".png");
     }
 

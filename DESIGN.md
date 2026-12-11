@@ -727,9 +727,26 @@ build part of the finale.
 commands that `/storms` offers, so they behave exactly as they do in Halcyon. Arena blocks that must survive go in
 Storms' `storms:tornado_proof` and `storms:quake_proof` tags; the rest can be torn up.
 
-**Starting the fight:** Entropy waits in the arena at the heart of the Fold, wearing at its walls. Ada's stasis cell
-stands at the arena's edge, by her lock, where Entropy can't touch it. The fight starts when a player steps into the
-arena.
+**The arena:** the Fold is a pocket dimension five chunks across and five tall (`eternalblade:fold`, y 0 to 79),
+a void under a deep violet night sky full of stars, with no sun or moon. The arena fills it, after John's concept
+art of Entropy's creatures, all of Entropy's dark stone split with violet light, which nothing can break or mine:
+
+- A floor of **Fold Stone** five blocks thick, cracked with glowing **Fold Rift**, a ring of **Fold Stone Bricks**
+  round the middle where Entropy waits.
+- A broken wall along the rim with pillars, and ruined arches over the west and east walls. The world border stops
+  everyone at the edge, and a ceiling of barriers 80 blocks up.
+- Four towers of the bricks, 22 to 28 blocks tall, one near each corner, a **crystal** floating over each.
+- **Ada's lock**, the way home, in the middle of the south side: a frame of **Sealed Eternium**, four wide and five
+  tall like the Gate, the field across it. Players always arrive just in front of it, facing the arena.
+- **Ada's stasis cell** on the north side, across the arena: walls of **Stasis Field** (solid light) in an Eternium
+  frame, where Entropy can't touch it.
+- A few islands of the same stone hanging in the void outside the border.
+
+Its storms are off (Storms' frequency 0 there): only Entropy calls them. Beds explode and respawn anchors don't work,
+as in the End, and nothing spawns on its own.
+
+**Starting the fight:** Entropy waits in the middle of the arena, shielded, all four crystals lit. It sees players as
+soon as they come through the lock, and the fight starts.
 
 ### Entropy
 
@@ -746,8 +763,12 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   saying what it does and which Relic stops it. Only that Relic, or the Crown, stops it: the weapons hurt with their
   own damage types and effects, so other mods' gear (fire resistance, water breathing, milk, a totem) can't stand
   in for it. See [The nine weapons](#the-nine-weapons) below.
-- **Shield pylons:** four pylons around the arena shield Entropy. They must all be destroyed within a set window or
-  they rebuild. The window depends on how many players are in the Fold when the first pylon falls:
+- **Shield crystals:** four crystals, floating over the arena's towers, shield Entropy. While any is lit, an arc of
+  violet light crawls over its body, as over a charged creeper, and nothing hurts it, not even the Blade; each lit
+  crystal beams into its chest. Any hit by a player puts a crystal out (a swing, an arrow, the Arc Blade). The first
+  one out starts a window, and if any is still lit when it closes, all four light again. A bar just over the health,
+  armor and food (over the hotbar, in creative) runs down the window, with the crystals still lit and the seconds
+  left. The window depends on how many players are in the Fold when the first crystal goes out:
 
   | Players in the Fold | Window |
   |---|---|
@@ -757,9 +778,11 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   | 4 or more | 8 seconds |
 
   A solo player with creative flight and the Arc Blade can make the rounds in 30 seconds; a team has to split up.
+  Once all four are out, the shield falls. **At half its body, Entropy draws on the crystals:** all four light
+  again and its shield comes back, once. Its body stops at half until then, so no hit carries it past that point.
 - **Health scales with the team, within limits:** base health (about 1,000,000 to start) is tuned for a solo fight of
   about 10 to 15 minutes,
-  across three stages with the pylons rebuilding between stages. Each extra player in the Fold adds 50%, up to four
+  in two halves, the crystals lighting again between them. Each extra player in the Fold adds 50%, up to four
   times the base, so a larger team finishes about as fast or faster, never slower.
 - **Victory:** the first time Entropy falls, Ada's cell can open at last. A player offers it a **Block of
   Eternium**, the cell opens, and Ada walks out through the Gate with the players: the final journal, a trophy
@@ -768,6 +791,21 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   make](#what-the-cores-make)).
 
 All the numbers above are config values, tuned in play testing.
+
+*Built so far: the Fold and its fight* (`fold/`: `Fold.java`, `FoldArena.java`, `FoldBuilder.java`,
+`FoldCrystal.java`; the dimension in `tools/gen/fold.py`, its textures in `tools/gen/fold_art.py`). The arena above is
+built the first time anyone goes in, with Entropy and its crystals; the crystals, the window and its bar, the shield
+and its return at half all work as described. Until the Gate is built, commands do its job (game masters only):
+
+- `/eternalblade fold enter [players]`: into the Fold, arriving in front of Ada's lock. Walking into the lock's field,
+  or `/eternalblade fold leave [players]`, takes a player back to where they went in from.
+- `/eternalblade fold reset`: puts back every block of the arena, and starts the fight over with a new Entropy and
+  all four crystals lit.
+- `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, and Entropy's
+  body.
+
+Not yet: the Gate and its power, the seal against other teleports, the scaling with the team, Ada herself in her
+cell, the Cores and the rematch.
 
 *Built so far: its body and its own attacks* (`entropy/Entropy.java`, drawn from John's concept art), about eight
 blocks tall: hunched, one arm massive and hanging to the ground, the other broken into pieces held together by violet
@@ -801,8 +839,8 @@ four-fifths as long, in the last three-fifths. And it calls more of its construc
 | Last (below 333,000) | 15 seconds | two Resonators and four others | 12 |
 
 When its target flies more than four blocks above the ground, a call brings one more Resonator and one fewer of
-the others, and those others are all Blazes: zombies and skeletons can't reach a flier. The pylons, the stage
-breaks and the scaling with the team come later.
+the others, and those others are all Blazes: zombies and skeletons can't reach a flier. The scaling with the team
+comes later.
 
 ### The nine weapons
 
@@ -811,6 +849,13 @@ weapon's color with a line under it, on the screen of everyone within 96 blocks,
 shaking, its arms and head lifting; then it lunges forward and the weapon strikes every player within 64 blocks.
 Whoever wears the countering Relic (or the Crown) is spared and told so. The rest take it. The lasting ones can't be
 drunk off with milk or cleared by anything else; putting on the right Relic clears one.
+
+Each weapon also leaves a **cloud** of its color hanging over the fight while what it does lasts (five seconds for
+the Shockwave, eight for the Verdict), like Mekanism's radioactive cloud: colored motes drifting in the air, with the
+weapon's own particles among them (rain for the Flood, spores for the Blight, flames for the Inferno, gusts for the
+Shockwave, ash for the Fallout, rain and sparks for the Tempest, sparks for the Siphon, smoke for the Blackout,
+crimson spores for the Verdict). Each player's game draws it only round that player, so it costs the same however
+big the fight is, and the server sends only the start.
 
 | Left of its body | Weapon | What it does | Stopped by |
 |---|---|---|---|
@@ -879,7 +924,7 @@ someone frozen.
 
 - **Clues across journals:** a journal gives half a set of coordinates or a cipher keyed to an earlier page, so the
   team has to read the story, not just tick boxes.
-- **Two places at once:** chapter 8's off-world link, defending the Breach and the shield pylons reward a team
+- **Two places at once:** chapter 8's off-world link, defending the Breach and the shield crystals reward a team
   that splits up.
 - **Big production goals:** the Eternium Blend and powering the Forge, the Gate and the Uplink reward teams that
   split the work.

@@ -1,0 +1,18 @@
+{
+  "type": "eternalblade:fold",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "eternalblade:fold",
+      "features": false,
+      "lakes": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ]
+    }
+  }
+}

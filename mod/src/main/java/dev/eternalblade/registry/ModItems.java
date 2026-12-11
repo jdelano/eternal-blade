@@ -113,6 +113,11 @@ public final class ModItems {
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("heart_pedestal", props -> new BlockItem(ModBlocks.HEART_PEDESTAL.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        for (var block : List.of(ModBlocks.FOLD_STONE, ModBlocks.FOLD_BRICKS, ModBlocks.FOLD_RIFT, ModBlocks.SEALED_ETERNIUM_FRAME,
+                ModBlocks.STASIS_FIELD)) {
+            ITEMS.registerItem(block.getId().getPath(), props -> new BlockItem(block.get(), props),
+                    () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        }
         for (var block : List.of(ModBlocks.ETERNAL_FORGE, ModBlocks.RELIC_MOUNT, ModBlocks.FORGE_CASING, ModBlocks.FORGE_POWER_PORT,
                 ModBlocks.FORGE_INPUT_HATCH, ModBlocks.FORGE_OUTPUT_HATCH)) {
             ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),

@@ -10,6 +10,7 @@ import dev.eternalblade.entropy.EntropyStone;
 import dev.eternalblade.entropy.EntropyZombie;
 import dev.eternalblade.entropy.ResonantArc;
 import dev.eternalblade.entropy.Resonator;
+import dev.eternalblade.fold.FoldCrystal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -52,6 +53,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<EntropyStone>> ENTROPY_STONE = ENTITIES.registerEntityType(
             "entropy_stone", EntropyStone::new, MobCategory.MISC, builder -> builder.sized(0.75F, 0.75F).noLootTable().fireImmune()
                     .clientTrackingRange(8).updateInterval(2));
+
+    /** The Fold's crystals, on its towers: they hold up Entropy's shield (see dev.eternalblade.fold.FoldArena). */
+    public static final DeferredHolder<EntityType<?>, EntityType<FoldCrystal>> FOLD_CRYSTAL = ENTITIES.registerEntityType(
+            "fold_crystal", FoldCrystal::new, MobCategory.MISC, builder -> builder.sized(2.0F, 2.0F).noLootTable().fireImmune()
+                    .clientTrackingRange(16).updateInterval(Integer.MAX_VALUE));
 
     @SubscribeEvent
     public static void onAttributes(EntityAttributeCreationEvent event) {

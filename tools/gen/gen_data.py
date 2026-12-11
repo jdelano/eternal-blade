@@ -308,6 +308,25 @@ lang.update({
     f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
     f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })
+# The Fold (fold/Fold, FoldArena and FoldBuilder): its blocks, its crystals, and the fight's messages and bar.
+lang.update({
+    f"dimension.{NS}.fold": "The Fold",
+    f"block.{NS}.fold_stone": "Fold Stone",
+    f"block.{NS}.fold_bricks": "Fold Stone Bricks",
+    f"block.{NS}.fold_rift": "Fold Rift",
+    f"block.{NS}.sealed_eternium_frame": "Sealed Eternium Frame",
+    f"block.{NS}.fold_portal": "Ada's Lock",
+    f"block.{NS}.stasis_field": "Stasis Field",
+    f"entity.{NS}.fold_crystal": "Fold Crystal",
+    f"message.{NS}.fold.missing": "The Fold isn't there: is the companion mod's data loaded?",
+    f"message.{NS}.fold.shielded": "Entropy's shield holds. Put out the four crystals on the towers!",
+    f"message.{NS}.fold.window": "A crystal is out! %1$s seconds to put out the %2$s still lit.",
+    f"message.{NS}.fold.crystal_out": "Another crystal is out: %s still lit.",
+    f"message.{NS}.fold.shield_down": "All four crystals are out. Entropy's shield is down!",
+    f"message.{NS}.fold.relit": "Too slow: the crystals light again, and Entropy's shield is whole.",
+    f"message.{NS}.fold.recharge": "Entropy draws on the crystals: they light again, and its shield is back!",
+    f"hud.{NS}.fold_window": "%1$s of 4 crystals lit: %2$s s",
+})
 # Halcyon's ruined towns (halcyon/Towns and TownBuilder): signposts, the storm cellars' notes, and the map to a town.
 lang.update({
     f"sign.{NS}.town": "A Meridian town",
@@ -536,7 +555,8 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
-    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"]
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"] \
+    + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_input_hatch",
                                        "forge_output_hatch")]
@@ -659,6 +679,10 @@ write(f"data/{NS}/neoforge/biome_modifier/mining_no_menril.json", {"neoforge:con
 # --- Halcyon (chapter 7): its terrain, sky and dimension (tools/gen/halcyon.py)
 import halcyon
 halcyon.write_world(write, NS)
+
+# --- The Fold (the finale): a void five chunks across, its sky held at a violet night (tools/gen/fold.py)
+import fold
+fold.write_world(write, NS)
 
 # --- Codex: one hidden advancement per square, and the Patchouli book they unlock
 def adv(path, parent, item, criteria_item, hidden, title_key, desc_key, background=None):
@@ -884,4 +908,23 @@ write(f"assets/{NS}/blockstates/heart_pedestal.json", {"variants": {"heart=false
 item_def("heart_pedestal", f"{NS}:block/heart_pedestal")
 write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
                                                                      "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
+# The Fold's stone: dark, its cracks (a second, glowing layer) violet; the rift's seam glows the same way. Ada's lock
+# is Eternium, and its field the Waygate's light; the stasis field is see-through light, a pane of it filling each face.
+glowing_cube("fold_stone", "fold_stone", "fold_stone_glow")
+glowing_cube("fold_bricks", "fold_bricks", "fold_bricks_glow")
+glowing_cube("fold_rift", "fold_rift", "fold_rift_glow")
+# The stone and the rift are turned at random, block by block, so a floor of them doesn't repeat in rows.
+for b in ("fold_stone", "fold_rift"):
+    write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": [{"model": f"{NS}:block/{b}", **({"x": x} if x else {}), **({"y": y} if y else {})}
+                                                                   for x in (0, 180) for y in (0, 90, 180, 270)]}})
+write(f"assets/{NS}/blockstates/sealed_eternium_frame.json", {"variants": {"": {"model": f"{NS}:block/sealed_eternium_frame"}}})
+write(f"assets/{NS}/models/block/sealed_eternium_frame.json", {"parent": "minecraft:block/cube_all",
+      "textures": {"all": f"{NS}:block/sealed_eternium_frame"}})
+item_def("sealed_eternium_frame", f"{NS}:block/sealed_eternium_frame")
+write(f"assets/{NS}/blockstates/fold_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
+                                                                  "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
+write(f"assets/{NS}/blockstates/stasis_field.json", {"variants": {"": {"model": f"{NS}:block/stasis_field"}}})
+write(f"assets/{NS}/models/block/stasis_field.json", {"parent": "minecraft:block/cube_all", "ambientocclusion": False,
+      "textures": {"all": f"{NS}:block/stasis_field"}})
+item_def("stasis_field", f"{NS}:block/stasis_field")
 print("lang entries:", len(lang))

@@ -18,6 +18,12 @@
     "eternalblade:waygate_portal",
     "eternalblade:maelstrom_hull",
     "eternalblade:maelstrom_heart",
-    "eternalblade:heart_pedestal"
+    "eternalblade:heart_pedestal",
+    "eternalblade:fold_stone",
+    "eternalblade:fold_bricks",
+    "eternalblade:fold_rift",
+    "eternalblade:sealed_eternium_frame",
+    "eternalblade:fold_portal",
+    "eternalblade:stasis_field"
   ]
 }

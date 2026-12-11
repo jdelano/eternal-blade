@@ -18,6 +18,8 @@ public class EntropyRenderState extends LivingEntityRenderState {
     public Vec3 beamDirection = new Vec3(0.0, 0.0, 1.0);
     /** How far the beam reaches; 0 when it isn't shining. */
     public float beamLength;
+    /** Whether its crystals shield it, in the Fold. */
+    public boolean shielded;
 
     /** Ticks into {@code attack}, or -1 if that isn't the one under way. */
     public float tickOf(int attack) {

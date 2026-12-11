@@ -68,9 +68,16 @@ public abstract class EntropyMonster extends Monster {
         damage = getDamageAfterMagicAbsorb(source, getDamageAfterArmorAbsorb(source, damage));
         if (damage <= 0.0F) return;
         float health = getHealth();
-        setBody(body - damage);
+        // Its body can't be cut past its floor (only /kill goes through it).
+        float floor = source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) ? 0.0F : Math.min(body, bodyFloor());
+        setBody(Math.max(floor, body - damage));
         getCombatTracker().recordDamage(source, health - getHealth());
         gameEvent(GameEvent.ENTITY_DAMAGE);
+    }
+
+    /** The least its body can be cut to for now: 0, but Entropy holds at half until its crystals light again. */
+    protected float bodyFloor() {
+        return 0.0F;
     }
 
     private void setBody(float value) {

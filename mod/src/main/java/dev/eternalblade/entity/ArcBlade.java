@@ -1,6 +1,7 @@
 package dev.eternalblade.entity;
 
 import dev.eternalblade.entropy.EntropyStone;
+import dev.eternalblade.fold.FoldCrystal;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModEntities;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -121,11 +122,11 @@ public class ArcBlade extends Projectile {
     }
 
     /**
-     * Creatures, and the parts of big ones like the Ender Dragon, other than the thrower, what it rides and its tamed
+     * Creatures, the parts of big ones like the Ender Dragon and the Fold's crystals, other than the thrower, what it rides and its tamed
      * animals. A player the thrower may not hurt (PvP off, a friendly team) is protected by the hit itself.
      */
     private boolean canCut(Entity target, Entity owner) {
-        if (!(target instanceof LivingEntity || target instanceof PartEntity<?>)) return false;
+        if (!(target instanceof LivingEntity || target instanceof PartEntity<?> || target instanceof FoldCrystal)) return false;
         if (!target.isAlive() || target.isSpectator() || target == owner || target.isPassengerOfSameVehicle(owner)) return false;
         if (target instanceof PartEntity<?> part && part.getParent() == owner) return false;
         return !(target instanceof OwnableEntity pet && pet.getOwner() == owner);

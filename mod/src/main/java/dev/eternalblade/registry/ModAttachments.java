@@ -21,5 +21,13 @@ public final class ModAttachments {
             () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
                     .serialize(GlobalPos.MAP_CODEC).copyOnDeath().build());
 
+    /**
+     * On a player: where they were when they went into the Fold, so walking back out through Ada's lock takes them
+     * there. See {@link dev.eternalblade.fold.Fold}. Only meaningful when the player has it.
+     */
+    public static final Supplier<AttachmentType<GlobalPos>> FOLD_RETURN = ATTACHMENTS.register("fold_return",
+            () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
+                    .serialize(GlobalPos.MAP_CODEC).copyOnDeath().build());
+
     private ModAttachments() {}
 }

@@ -1,5 +1,7 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.fold.FoldArena;
+import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModEntities;
 import java.util.ArrayList;
@@ -48,6 +50,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -75,6 +78,10 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  * None of them can touch a player whose hits nothing can land on (the Eternal Armor outside the Fold): a hit that
  * doesn't land grabs and throws no one.
+ *
+ * <p>In the Fold, four crystals shield it (see {@link FoldArena}): while any is lit, nothing hurts it, not even the
+ * Blade, and an arc of light crawls over its body, as over a charged creeper's. Its body stops at half until the
+ * crystals have lit again there. Each of its weapons leaves a cloud of its colour hanging over the fight.
  */
 public class Entropy extends EntropyMonster {
     public static final float BODY = 1_000_000.0F;
@@ -152,6 +159,8 @@ public class Entropy extends EntropyMonster {
     private static final EntityDataAccessor<Float> DATA_BEAM_LENGTH = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.FLOAT);
     /** The weapon it's turning on the fight, during {@link #MAJOR}. */
     private static final EntityDataAccessor<Integer> DATA_WEAPON = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
+    /** Whether its crystals shield it (in the Fold). */
+    private static final EntityDataAccessor<Boolean> DATA_SHIELDED = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.BOOLEAN);
     private static final DustParticleOptions RIFT = new DustParticleOptions(0xA664EC, 2.0F);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), getDisplayName(),
@@ -208,6 +217,7 @@ public class Entropy extends EntropyMonster {
         entityData.define(DATA_BEAM, new Vector3f(0.0F, 0.0F, 1.0F));
         entityData.define(DATA_BEAM_LENGTH, 0.0F);
         entityData.define(DATA_WEAPON, 0);
+        entityData.define(DATA_SHIELDED, false);
     }
 
     /** The attack under way ({@link #SLAM} and so on), or {@link #NONE}. */
@@ -257,6 +267,11 @@ public class Entropy extends EntropyMonster {
     /** The weapon it's turning on the fight, during {@link #MAJOR}. */
     public EntropyWeapon getWeapon() {
         return EntropyWeapon.values()[Mth.clamp(entityData.get(DATA_WEAPON), 0, EntropyWeapon.values().length - 1)];
+    }
+
+    /** Whether its crystals shield it, in the Fold: nothing hurts it then. */
+    public boolean isShielded() {
+        return entityData.get(DATA_SHIELDED);
     }
 
     /** Which third of its body it's down to: 1 at first, 3 in the last third. */
@@ -322,6 +337,17 @@ public class Entropy extends EntropyMonster {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (isShielded() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            if (ringCooldown <= 0 && source.getEntity() != null) {
+                ringCooldown = 10;
+                level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
+                level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2.0F, 1.5F);
+                if (source.getEntity() instanceof ServerPlayer player) {
+                    player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.shielded"));
+                }
+            }
+            return false;
+        }
         if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (ringCooldown <= 0 && source.getEntity() != null) {
                 ringCooldown = 10;
@@ -330,6 +356,20 @@ public class Entropy extends EntropyMonster {
             return false;
         }
         return super.hurtServer(level, source, damage);
+    }
+
+    /** In the Fold, its body holds at half until the crystals have lit again there. */
+    @Override
+    protected float bodyFloor() {
+        FoldArena arena = level() instanceof ServerLevel level ? FoldArena.in(level) : null;
+        return arena == null ? 0.0F : arena.bodyFloor(this);
+    }
+
+    /** Its crystals go dark when it falls in the Fold. */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (level() instanceof ServerLevel level && FoldArena.in(level) instanceof FoldArena arena && arena.owns(this)) arena.defeat(level);
     }
 
     /** A hit on the hand: lands on Entropy, and if a player struck it while it holds someone, it lets go. */
@@ -433,6 +473,13 @@ public class Entropy extends EntropyMonster {
 
     @Override
     protected void customServerAiStep(ServerLevel level) {
+        FoldArena arena = FoldArena.in(level);
+        if (arena != null && arena.isStray(this)) {
+            // Left over from before the arena was reset: the Fold holds one Entropy.
+            discard();
+            return;
+        }
+        entityData.set(DATA_SHIELDED, arena != null && arena.shields(this));
         if (ringCooldown > 0) ringCooldown--;
         if (breath > 0) breath--;
         for (int i = 0; i < ATTACKS; i++) {
@@ -673,6 +720,11 @@ public class Entropy extends EntropyMonster {
         for (ServerPlayer player : level.getPlayers(p -> p.isAlive() && !p.isSpectator() && !p.isCreative()
                 && p.distanceToSqr(this) < FIGHT_RANGE * FIGHT_RANGE)) {
             weapon.strike(level, this, player);
+        }
+        // Its cloud hangs over the fight while what it does lasts: each player's game draws it round them.
+        FoldNet.Cloud cloud = new FoldNet.Cloud(weapon.ordinal(), weapon.cloudTime());
+        for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < WATCH_RANGE * WATCH_RANGE)) {
+            PacketDistributor.sendToPlayer(player, cloud);
         }
     }
 

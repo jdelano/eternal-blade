@@ -3,6 +3,8 @@ package dev.eternalblade;
 import com.mojang.logging.LogUtils;
 import dev.eternalblade.armor.ArmorStats;
 import dev.eternalblade.compat.mekanism.SpaceModule;
+import dev.eternalblade.fold.Fold;
+import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.halcyon.Maelstrom;
@@ -71,6 +73,8 @@ public final class EternalBlade {
         Maelstrom.register(NeoForge.EVENT_BUS);
         MaelstromCollapse.register(NeoForge.EVENT_BUS);
         WorldDefaults.register(NeoForge.EVENT_BUS);
+        Fold.register(NeoForge.EVENT_BUS);
+        FoldNet.register(modBus);
     }
 
     public static Identifier id(String path) {

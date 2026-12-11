@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "eternalblade:block/fold_stone"
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "y": 90
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "y": 180
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "y": 270
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "x": 180
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "eternalblade:block/fold_stone",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

@@ -72,6 +72,21 @@ public enum EntropyWeapon {
         return color;
     }
 
+    /** Ticks its cloud hangs over the fight: as long as what it does lasts, or a few seconds for a blow. */
+    public int cloudTime() {
+        return switch (this) {
+            case FLOOD -> FLOOD_TIME;
+            case BLIGHT -> BLIGHT_TIME;
+            case INFERNO -> INFERNO_TIME;
+            case SHOCKWAVE -> 100;
+            case FALLOUT -> FALLOUT_TIME;
+            case TEMPEST -> TEMPEST_TIME;
+            case SIPHON -> SIPHON_TIME;
+            case BLACKOUT -> BLACKOUT_TIME;
+            case VERDICT -> 160;
+        };
+    }
+
     public DustParticleOptions dust() {
         return new DustParticleOptions(color, 2.0F);
     }

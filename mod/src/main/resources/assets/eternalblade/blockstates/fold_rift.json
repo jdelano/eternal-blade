@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "eternalblade:block/fold_rift"
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "y": 90
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "y": 180
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "y": 270
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "x": 180
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "eternalblade:block/fold_rift",
+        "x": 180,
+        "y": 270
+      }
+    ]
+  }
+}

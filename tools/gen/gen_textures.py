@@ -329,4 +329,7 @@ forge_art.draw(ROOT)
 # icon, and the Entropy Blaze's bolt and the Resonator's arc: drawn in entropy_art.py.
 import entropy_art
 entropy_art.draw(ROOT)
+# The Fold's blocks, its crystals and Entropy's shield: drawn in fold_art.py.
+import fold_art
+fold_art.draw(ROOT)
 print("textures written")

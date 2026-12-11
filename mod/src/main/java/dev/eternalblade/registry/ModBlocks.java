@@ -2,10 +2,12 @@ package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.HeartPedestalBlock;
+import dev.eternalblade.block.FoldPortalBlock;
 import dev.eternalblade.block.MaelstromHeartBlock;
 import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
+import dev.eternalblade.block.StasisFieldBlock;
 import dev.eternalblade.block.VaultDoorBlock;
 import dev.eternalblade.block.WaygateCoreBlock;
 import dev.eternalblade.block.WaygatePortalBlock;
@@ -92,6 +94,29 @@ public final class ModBlocks {
     public static final DeferredBlock<HeartPedestalBlock> HEART_PEDESTAL = BLOCKS.registerBlock("heart_pedestal", HeartPedestalBlock::new,
             () -> unbreakable().mapColor(MapColor.TERRACOTTA_GRAY).noOcclusion().sound(SoundType.TUFF_BRICKS)
                     .lightLevel(state -> state.getValue(HeartPedestalBlock.HEART) ? 12 : 0));
+
+    // The Fold (see dev.eternalblade.fold.Fold): Entropy's stone, which nothing can break, and Ada's lock and cell.
+    /** The Fold's ground: dark stone, split with violet light. */
+    public static final DeferredBlock<Block> FOLD_STONE = BLOCKS.registerSimpleBlock("fold_stone",
+            () -> unbreakable().mapColor(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE));
+    /** The same stone cut into blocks: the Fold's towers and ruins. */
+    public static final DeferredBlock<Block> FOLD_BRICKS = BLOCKS.registerSimpleBlock("fold_bricks",
+            () -> unbreakable().mapColor(MapColor.COLOR_BLACK));
+    /** The stone split wide open, its light pouring out. */
+    public static final DeferredBlock<Block> FOLD_RIFT = BLOCKS.registerSimpleBlock("fold_rift",
+            () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 9).sound(SoundType.DEEPSLATE));
+    /** Ada's lock, on the Fold's side: Eternium, which Entropy can't unmake or pass, round the way home. */
+    public static final DeferredBlock<Block> SEALED_ETERNIUM_FRAME = BLOCKS.registerSimpleBlock("sealed_eternium_frame",
+            () -> unbreakable().mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 3).sound(SoundType.NETHERITE_BLOCK));
+    /** The field strung across Ada's lock: walking into it goes home. */
+    public static final DeferredBlock<FoldPortalBlock> FOLD_PORTAL = BLOCKS.registerBlock("fold_portal", FoldPortalBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).noCollision().noOcclusion().lightLevel(state -> 11)
+                    .sound(SoundType.GLASS).forceSolidOff());
+    /** The walls of Ada's stasis cell: solid light. */
+    public static final DeferredBlock<StasisFieldBlock> STASIS_FIELD = BLOCKS.registerBlock("stasis_field", StasisFieldBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_LIGHT_BLUE).noOcclusion().lightLevel(state -> 12).sound(SoundType.GLASS)
+                    .isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false));
 
     // The Eternal Forge (see dev.eternalblade.forge.ForgeStructure): a 3×3×3 of these and a Block of Nether Star.
     public static final DeferredBlock<ForgeCasingBlock> FORGE_CASING = BLOCKS.registerBlock("forge_casing", ForgeCasingBlock::new,

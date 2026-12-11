@@ -30,6 +30,7 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
     public EntropyRenderer(EntityRendererProvider.Context context) {
         super(context, new EntropyModel(context.bakeLayer(EntropyModels.ENTROPY)), 2.5F);
         addLayer(new GlowLayer<>(this, EntropyModels.glow("entropy")));
+        addLayer(new ShieldLayer(this, context));
     }
 
     @Override
@@ -48,6 +49,7 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
         state.handOffset = entity.getHandOffset(partialTicks);
         state.beamDirection = entity.getBeamDirection(partialTicks);
         state.beamLength = entity.getBeamLength();
+        state.shielded = entity.isShielded();
     }
 
     @Override
@@ -74,8 +76,11 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
         }
     }
 
-    /** A flat strip of light from {@code a} to {@code b} (from its feet), turned to face {@code eye}. */
-    private static void ribbon(PoseStack poseStack, SubmitNodeCollector collector, Vec3 eye, Vec3 a, Vec3 b, float width, int alpha) {
+    /**
+     * A flat strip of Entropy's light from {@code a} to {@code b} (from where {@code poseStack} stands), turned to face
+     * {@code eye}. The Fold's crystals beam with it too.
+     */
+    public static void ribbon(PoseStack poseStack, SubmitNodeCollector collector, Vec3 eye, Vec3 a, Vec3 b, float width, int alpha) {
         Vec3 along = b.subtract(a);
         Vec3 side = along.cross(a.add(b).scale(0.5).subtract(eye));
         if (side.lengthSqr() < 1.0E-6) return;

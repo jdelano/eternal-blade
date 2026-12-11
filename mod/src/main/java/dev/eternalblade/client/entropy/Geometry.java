@@ -28,6 +28,11 @@ final class Geometry {
     private Geometry() {}
 
     static LayerDefinition load(String name) {
+        return load(name, 0.0F);
+    }
+
+    /** The model with every cube grown by {@code inflate} more pixels on each side, for a shell round it. */
+    static LayerDefinition load(String name, float inflate) {
         String path = "/assets/eternalblade/geometry/" + name + ".json";
         try (InputStream in = Geometry.class.getResourceAsStream(path)) {
             if (in == null) throw new IllegalStateException("Missing model " + path);
@@ -41,7 +46,7 @@ final class Geometry {
                     JsonObject cube = c.getAsJsonObject();
                     float[] uv = floats(cube, "uv"), origin = floats(cube, "origin"), size = floats(cube, "size");
                     cubes.texOffs((int) uv[0], (int) uv[1]).addBox(origin[0], origin[1], origin[2], size[0], size[1], size[2],
-                            new CubeDeformation(cube.get("inflate").getAsFloat()));
+                            new CubeDeformation(cube.get("inflate").getAsFloat() + inflate));
                 }
                 float[] pivot = floats(part, "pivot"), rotation = floats(part, "rotation");
                 PartPose pose = PartPose.offsetAndRotation(pivot[0], pivot[1], pivot[2],
