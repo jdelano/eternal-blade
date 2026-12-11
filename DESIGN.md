@@ -287,6 +287,34 @@ powered and defend it until the reading completes (draft: 5 minutes). Their gear
 Dynamo Heart refills it from the Uplink; a MekaSuit breathing on Advanced Space Modules also stops
 [breathing](#breathing-on-the-moon) when it runs dry.
 
+**A siege to survive, not a fight to win.** Players reach the Breach before they have the Blade, and nothing else can
+break Entropy's constructs (see [Entropy's creatures](#entropys-creatures)). So the goal is to hold out, and the game
+says so, so no one thinks it's hopeless:
+
+- **Told up front:** the Breach quest says it before they start (built: "You can't destroy what comes through...
+  this is a siege to survive, not a fight to win"). When the crack opens, everyone nearby sees a title, **Hold the
+  Breach**, under it *Nothing you carry can destroy them. Keep them off the Stabilizer until the reading is done.*
+  One boss bar shows the reading's progress, and a second the Stabilizer's strength.
+- **Where they come from:** the crack opens right above the Stabilizer, and the constructs climb out of it, in waves
+  that grow as the reading goes on: zombies, skeletons and blazes first, Resonators later. So no wall or force field
+  can stand between them and the Stabilizer. Blocks put in the crack itself are unmade.
+- **What they want:** zombies, skeletons and blazes go for the Stabilizer, and every construct within four blocks of
+  it wears it down, whether or not it can reach it. A construct a player hits turns on that player for ten seconds,
+  so players draw them off and lead them away: knockback, pits, water currents, cobwebs and Slowness all buy time.
+  Resonators hunt players, as they always do.
+- **If the Stabilizer breaks,** the crack snaps shut, the constructs crumble and the reading starts over. When the
+  reading completes, the crack closes, every construct crumbles to dust and the Stabilizer prints the card.
+- **No shortcuts:** only the Blade does real harm to a construct. Any other hit lands, so it knocks the construct back
+  and draws it, but does at most 20 (built: `EntropyMonster.OTHER_HIT`). Without that cap, MFFS's Interdiction Matrix
+  with an Exterminating Module (2,147,483,647 damage a shock) would kill them outright, here and in the Fold. And
+  constructs walk through force fields, because Entropy unmakes them: MFFS can't dome the Stabilizer or cage them.
+- **Staying alive:** construct hits are made for the Fold (100 to 150 damage). A full, powered MekaSuit takes all of
+  it as power instead, 100,000 J a point of damage (12 MJ for a zombie's hit, three-quarters of what a piece with no
+  Energy Units holds), on top of what the Breach drains; with the Dynamo Heart refilling it from a well-fed Uplink, it
+  holds. Dragonsteel alone, even with Protection IV, takes 7 to 23 a hit (a Resonator's punch is the 23) and won't last
+  five minutes against several at once. So the Breach tests chapter 8's power: the reactor, the Uplink and the Heart.
+- The reading's length, the waves, the Stabilizer's strength and the drain are drafts, tuned in play.
+
 The reward is the **Fold Coordinates** card the Fold Gate needs and the last journal, Dov Arkell's, which leads to the
 Archive. The Archive's vault holds the plans for the Eternal Forge and the last Codex page. It is also the players' first look at Entropy and its constructs before the finale. Through the crack they also see
 Ada's stasis cell, still whole and lit: proof that she's alive.
@@ -782,8 +810,9 @@ on its own yet: they wait on the Breach and the Fold. Until then each has a spaw
 
 They're built to stand up to the Eternal Blade: the Blade's 10,000 a hit (15,000 for a critical hit or an Arc Blade)
 takes two to five hits to break one. Vanilla health stops at 1,024, so each counts its own body, as Entropy does
-(`entropy/EntropyMonster.java`), and its health bar shows the share that's left; nothing heals them. Other weapons
-hurt them too, but by so little next to their body that only the Blade really counts. Their hits are made for the
+(`entropy/EntropyMonster.java`), and its health bar shows the share that's left; nothing heals them. Any other hit
+lands (it knocks them back and draws them) but does at most 20, however hard it hits, so only the Blade can break
+them. At [the Breach](#the-breach), before the Blade, they can only be held off. Their hits are made for the
 Fold, where the Eternal Armor is at its weakest; outside it they can't touch a player in a full set.
 
 | Creature | Body | Blade hits | Armor | Damage | Through the Eternal Armor in the Fold | What it does |
@@ -1030,11 +1059,8 @@ Relic weapons come later.
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown:** play
    testing.
-4. **The Breach:** how long players hold it, and what comes through. Players reach it before they have the Blade,
-   and the constructs as built (20,000 to 50,000 body, made for the Blade) can't really be killed without it. Either
-   the Breach sends weaker versions that ordinary endgame weapons can kill, or it's a siege to survive: the
-   constructs go for the Stabilizer, players keep them off it (knockback, walls, force fields) until the reading
-   completes, and the constructs crumble when the crack closes.
+4. **The Breach's numbers:** it's a siege to survive (decided; see [The Breach](#the-breach)). Still open: how long
+   the reading takes (draft 5 minutes), the waves, the Stabilizer's strength, and how fast Entropy drains worn gear.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
    recipe's other ingredients.

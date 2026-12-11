@@ -1778,6 +1778,8 @@ relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
 vault_quest(c, 8, *P["vault"], "The Breach", [
     "Take the Stabilizer to Ada's workshop on the Moon's far side, open the Breach and hold it until the reading completes. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
+    "You can't destroy what comes through. Nothing you carry can break Entropy's constructs, so don't try: this is a siege to survive, not a fight to win. They go for the Stabilizer, and any of them near it wears it down. Hit one and it comes after you instead, so draw them off and lead them away. When the reading completes, the crack closes and they crumble.",
+    "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
     [item(EB + "fold_coordinates")], ["relic", "stabilizer"], built=False)
 ch.append(c)

@@ -1,6 +1,8 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.item.EternalBladeItem;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -19,10 +21,16 @@ import net.minecraft.world.level.storage.ValueOutput;
  * tens of thousands of points (a million, for Entropy). Vanilla health stops at 1,024, so each keeps its own count:
  * damage, after its armor, comes off the body, and its health shows the share that's left (of 1,024, its max health).
  * Stone doesn't mend: nothing heals them.
+ *
+ * <p>Only the Blade really harms them. Any other hit lands, so it knocks them back and draws them, but does at most
+ * {@link #OTHER_HIT}: nothing else can kill them, however hard it hits (MFFS's Exterminating Module shocks for over two
+ * billion). Damage that bypasses invulnerability ({@code /kill}) is let through whole.
  */
 public abstract class EntropyMonster extends Monster {
     /** Max health: the most vanilla allows, so the share left shows as finely as it can. */
     public static final double MAX_HEALTH = 1024.0;
+    /** The most any hit but the Blade's does. */
+    public static final float OTHER_HIT = 20.0F;
     private final float maxBody;
     private float body;
 
@@ -35,6 +43,14 @@ public abstract class EntropyMonster extends Monster {
     @Override
     protected boolean considersEntityAsAlly(Entity other) {
         return other instanceof EntropyMonster || super.considersEntityAsAlly(other);
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            damage = Math.min(damage, OTHER_HIT);
+        }
+        return super.hurtServer(level, source, damage);
     }
 
     public float getBody() {
