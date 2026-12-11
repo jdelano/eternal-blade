@@ -667,7 +667,7 @@ c.q("configurator", 0, 6, "Configurator", [
 relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -3, [
     "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
     "",
-    "Once every 10 minutes, a blow that would kill you leaves you on one heart instead."],
+    "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you."],
     ["schematic", "emeralds", "golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below."],

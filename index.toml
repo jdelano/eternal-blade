@@ -102,7 +102,7 @@ hash = "0aee82569b2c8737ae8367a6fb7973d3b91ffcd0d7df43f1d24a385ed9fc6370"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "4fab4fadf1327f4bb745d0ccd5df9eb622f526a0ca95262a9201aac77ce5253b"
+hash = "1f7d713a835f723462d60d6f7fd5548173cb7207a2b9acffc99e328554a85d59"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"

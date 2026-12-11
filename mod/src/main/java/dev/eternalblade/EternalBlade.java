@@ -25,6 +25,7 @@ import dev.eternalblade.registry.ModMenus;
 import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.registry.ModTabs;
 import dev.eternalblade.relic.RelicEvents;
+import dev.eternalblade.relic.RelicNet;
 import dev.eternalblade.site.DigSites;
 import dev.eternalblade.vault.VaultSites;
 import dev.eternalblade.world.WorldDefaults;
@@ -63,6 +64,7 @@ public final class EternalBlade {
         ModTabs.TABS.register(modBus);
         ArmorStats.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
+        RelicNet.register(modBus);
         MapCharting.register(NeoForge.EVENT_BUS);
         MapPreviews.register(NeoForge.EVENT_BUS);
         DigSites.register(NeoForge.EVENT_BUS);

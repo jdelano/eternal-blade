@@ -1,6 +1,7 @@
 package dev.eternalblade.relic;
 
 import dev.eternalblade.entropy.EntropyWeapon;
+import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,6 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,12 +23,15 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The Relic perks that work through game events rather than a worn item's tick. */
 public final class RelicEvents {
     /** The Last Breath Locket saves its wearer at most once in this many ticks (10 minutes). */
     public static final int LOCKET_COOLDOWN = 10 * 60 * 20;
     private static final String LOCKET_READY = "eternalblade:locket_ready";
+    /** How long the Locket's full row of Absorption hearts and its Resistance IV last after it saves someone (5 seconds). */
+    public static final int LOCKET_GUARD = 5 * 20;
     /** The tag Storms puts on the lightning bolts its storms throw. */
     private static final String STORM_LIGHTNING = "storms.storm_lightning";
     /** How much slower Minecraft mines off the ground ({@code Player.getDestroySpeed}). */
@@ -76,8 +81,8 @@ public final class RelicEvents {
 
     /**
      * The Last Breath Locket: once every 10 minutes, a killing blow leaves its wearer on one heart instead. Entropy's
-     * Verdict is the blow it was made for: that one it always answers, whatever its cooldown and without spending it,
-     * and it brings its wearer back as a Totem of Undying does.
+     * Verdict is the blow it was made for: that one it always answers, whatever its cooldown and without spending it.
+     * Either way it brings its wearer back as a Totem of Undying does, and more ({@link #revive}).
      */
     private static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
@@ -86,11 +91,7 @@ public final class RelicEvents {
         if (!Relics.isWearing(player, Relic.LAST_BREATH_LOCKET)) return;
         if (event.getSource().is(EntropyWeapon.VERDICT_DAMAGE)) {
             event.setCanceled(true);
-            player.setHealth(2.0f);
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 900, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 1));
-            player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
-            player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 60, 0.4, 0.8, 0.4, 0.4);
+            revive(player);
             player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_verdict"));
             return;
         }
@@ -100,12 +101,32 @@ public final class RelicEvents {
         if (now < data.getLongOr(LOCKET_READY, 0)) return;
 
         event.setCanceled(true);
-        player.setHealth(2.0f);
+        revive(player);
         data.putLong(LOCKET_READY, now + LOCKET_COOLDOWN);
         player.getCooldowns().addCooldown(new ItemStack(Relic.LAST_BREATH_LOCKET.item()), LOCKET_COOLDOWN);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
-        player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
         player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_saved"));
+    }
+
+    /**
+     * Back from a killing blow, as a Totem of Undying brings you back, so it's plain you were hit hard but the next
+     * blow won't finish you: one heart, the harmful effects gone (the good ones stay), Regeneration II for 45 seconds
+     * and Fire Resistance for 40, as the Totem gives; and, for the first {@link #LOCKET_GUARD} ticks, a full row of
+     * Absorption hearts (Absorption V) and Resistance IV. The Locket (or the Crown) flashes up on screen.
+     */
+    private static void revive(ServerPlayer player) {
+        player.setHealth(2.0F);
+        for (MobEffectInstance effect : List.copyOf(player.getActiveEffects())) {
+            if (effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) player.removeEffect(effect.getEffect());
+        }
+        player.clearFire();
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 45 * 20, 1));
+        player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40 * 20, 0));
+        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, LOCKET_GUARD, 4));
+        player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, LOCKET_GUARD, 3));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+        player.level().sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 60, 0.4, 0.8, 0.4, 0.4);
+        boolean crown = !Relics.inCurioSlot(player, Relic.LAST_BREATH_LOCKET);
+        PacketDistributor.sendToPlayer(player, new RelicNet.LocketSaved(crown));
     }
 
     /**

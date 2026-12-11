@@ -268,6 +268,8 @@
   "item.eternalblade.journal_9.lore.2": "Use it to read it.",
   "item.eternalblade.last_breath_locket": "Last Breath Locket",
   "item.eternalblade.last_breath_locket.perk.1": "Once every 10 minutes, survive a killing blow on one heart",
+  "item.eternalblade.last_breath_locket.perk.2": "Then, as a Totem does: Regeneration, Fire Resistance, ailments cleared",
+  "item.eternalblade.last_breath_locket.perk.3": "And for 5 seconds: a full row of Absorption hearts and Resistance IV",
   "item.eternalblade.leadheart_filter": "Leadheart Filter",
   "item.eternalblade.leadheart_filter.perk.1": "Immune to radiation, poison and wither",
   "item.eternalblade.lumen_lens": "Lumen Lens",

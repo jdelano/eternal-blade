@@ -29,7 +29,7 @@
 	"quest.3ECFD9FD4CED0809.title": "The Locket's Schematic",
 	"quest.4504DDABBDD4F6CD.quest_desc": ["Eight gold ingots around an apple. Eaten, it heals you and gives you a few hearts of Absorption: worth carrying into the mansion as well as into the Locket."],
 	"quest.4504DDABBDD4F6CD.title": "Golden Apple",
-	"quest.4570E3C8E092AE3F.quest_desc": ["The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.", "", "Once every 10 minutes, a blow that would kill you leaves you on one heart instead.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
+	"quest.4570E3C8E092AE3F.quest_desc": ["The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.", "", "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you.", "", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
 	"quest.4570E3C8E092AE3F.title": "Last Breath Locket",
 	"quest.4C27FE3646EB5F30.quest_desc": ["Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, glass on either side. It smelts with power instead of fuel."],
 	"quest.4C27FE3646EB5F30.title": "Energized Smelter",

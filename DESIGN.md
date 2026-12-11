@@ -93,7 +93,7 @@ Relics end up fused into the Eternal Crown.
 |---|---|---|
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
 | Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (rot that halves armor and toughness, so the heaviest armor suffers most) |
-| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart | **The Verdict** (a telegraphed execute; against it the Locket works whatever its cooldown) |
+| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart, brought back as a Totem of Undying brings you back (harmful effects cleared, Regeneration II for 45 seconds, Fire Resistance for 40), with a full row of Absorption hearts (Absorption V) and Resistance IV for the first 5 seconds; the Locket flashes up on screen as a Totem does | **The Verdict** (a telegraphed execute; against it the Locket works whatever its cooldown) |
 | Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, mining in the air as fast as on the ground, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
@@ -581,7 +581,9 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   Overworld comes close to draining it, so there the set feels invincible; Entropy and its constructs drain it in a
   handful of hits. Once it's empty, the armor protects about as well as dragonsteel did in the chapters before, so
   Entropy's hits hurt. (It used to make its wearer unhurtable outside the Fold instead, the way creative mode does;
-  John replaced that with the shield everywhere.) *Built* (`armor/EternalArmor.java`): what the shield can't cover,
+  John replaced that with the shield everywhere.) Without its shield it's like a MekaSuit out of power, which is only
+  netherite-strength armor (Mekanism's default, 20 armor and 12 toughness for the set), except that the Eternal Armor's
+  own stats are still the best plain armor in the game. *Built* (`armor/EternalArmor.java`): what the shield can't cover,
   or everything with any piece off, is worked out as for any armor: the set has 40 armor and 24 toughness (6, 16, 12 and 6 armor and 6
   toughness a piece), each piece a point of each above its dragonsteel counterpart (5, 15, 11 and 5; 5), so it's never
   a step back. Against hits the size of the chapters' it cuts no more than dragonsteel (both reach the 80% most armor
@@ -924,7 +926,7 @@ big the fight is, and the server sends only the start.
 | 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
 | 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (it never reaches the Eternal Armor's shield: the shield guards only the full set, whose Crown stops it) | Dynamo Heart |
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
-| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it. The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, with Regeneration and Absorption, and its cooldown isn't spent |
+| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it. The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, as it always does (see the Relics table), and its cooldown isn't spent |
 
 All the numbers are first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
 body).
