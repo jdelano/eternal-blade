@@ -130,7 +130,7 @@ hash = "3805fbc0641f620ec288a07ae1c35ef72a87d7f3741401d4149948a42795f174"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "d37f5b152b454f533dd706729b9f022bf20155c6c71ff3e84201e132e3bac972"
+hash = "ff3b148a06ebf3b4a311ad792a0d90bd7d01d085019cf4d3668695f8ae43e7f8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

@@ -49,6 +49,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.ETERNAL_FORGE.get(), EternalForgeScreen::new);
+        event.register(ModMenus.FOLD_GATE.get(), FoldGateScreen::new);
     }
 
     @SubscribeEvent

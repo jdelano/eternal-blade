@@ -164,7 +164,6 @@ for n, line in enumerate(["The middle of the bottom row of the Fold Gate's frame
     lang[f"block.{NS}.fold_gate_controller.lore.{n}"] = line
 lang.update({
     f"message.{NS}.gate.card_in": "The Fold Coordinates click into the controller's slot.",
-    f"message.{NS}.gate.card_out": "You take the Fold Coordinates out of the controller.",
     f"message.{NS}.gate.card_full": "The controller already holds the Fold Coordinates.",
     f"message.{NS}.gate.status.no_frame": "The Fold Gate's frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s. The controller is the middle of its bottom row.",
     f"message.{NS}.gate.status.no_frame.unknown": "The Fold Gate's frame isn't whole. The controller is the middle of its bottom row.",
@@ -183,6 +182,19 @@ lang.update({
     f"message.{NS}.gate.thrown_out": "The Fold throws you out through the Gate.",
     f"message.{NS}.gate.entropy_recovers": "With no one left in the Fold, Entropy recovers its strength.",
     f"message.{NS}.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",
+    # The controller's screen (client/FoldGateScreen).
+    f"gui.{NS}.gate.card": "Fold Coordinates",
+    f"gui.{NS}.gate.card.empty": "Put the Fold Coordinates here",
+    f"gui.{NS}.gate.status.open": "The Gate is open. Keep its power coming, or it collapses and throws everyone out.",
+    f"gui.{NS}.gate.status.frame": "The frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s.",
+    f"gui.{NS}.gate.status.frame.unknown": "The frame isn't whole: the controller is the middle of its bottom row.",
+    f"gui.{NS}.gate.status.card": "The frame is whole. It needs the Fold Coordinates in its slot.",
+    f"gui.{NS}.gate.status.no_power": "Ready to charge: feed it power on any side.",
+    f"gui.{NS}.gate.status.charging": "Charging: it opens in about %s.",
+    f"gui.{NS}.gate.charge": "%s / %s",
+    f"gui.{NS}.gate.reserve": "Reserve: %s / %s",
+    f"gui.{NS}.gate.power": "Power in: %s a tick",
+    f"gui.{NS}.gate.power.open": "Power in: %1$s a tick (it takes %2$s)",
 })
 lang[f"tooltip.{NS}.shield"] = "Shield: %s / %s"
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"

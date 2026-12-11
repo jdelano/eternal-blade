@@ -1937,7 +1937,7 @@ c.q("armor", 10, -1, "The Eternal Armor", [
 c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy. A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("gate", 9, 3.25, "The Fold Gate", [
-    "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Use the Fold Coordinates on the Controller to put them in its slot, and feed it power on any side. Right-click it to see how it stands; sneak and right-click to take the card back out.",
+    "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Right-click the Controller to open it: put the Fold Coordinates in its slot, and feed it power on any side. Its screen shows what's wrong with the frame, the charge and the power coming in.",
     "",
     "Opening it takes 90 billion FE. Keeping it open takes 4 million FE every tick. It holds five seconds of that and warns you when it runs low; if the power runs short, the Gate collapses, the Fold throws everyone out, and Entropy recovers. An open Gate keeps its own chunk loaded, but your power plant and your Uplink have to stay loaded too."],
     [item(EB + "eternium_frame", 15), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])

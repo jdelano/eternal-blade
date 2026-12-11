@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -34,6 +35,8 @@ import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
@@ -85,7 +88,26 @@ public class FoldGateBlockEntity extends BlockEntity {
     }
 
     private final Energy energy = new Energy();
-    private ItemStack card = ItemStack.EMPTY;
+    /** The card's slot: the Fold Coordinates, one at most. Taking it out of an open Gate closes it (see tick). */
+    private final ItemStacksResourceHandler cardSlot = new ItemStacksResourceHandler(1) {
+        @Override
+        public boolean isValid(int index, ItemResource resource) {
+            return resource.is(ModItems.FOLD_COORDINATES.get());
+        }
+
+        @Override
+        protected int getCapacity(int index, ItemResource resource) {
+            return 1;
+        }
+
+        @Override
+        protected void onContentsChanged(int index, ItemStack previousContents) {
+            setChanged();
+        }
+    };
+    /** What's wrong with the frame as of the last check, while it isn't whole: how many places, and the first. */
+    private int problems;
+    private FoldGateFrame.@Nullable Problem firstProblem;
     /** FE held: the charge while it's closed, the reserve while it's open. */
     private long stored;
     private boolean open;
@@ -113,8 +135,12 @@ public class FoldGateBlockEntity extends BlockEntity {
         return open;
     }
 
-    public ItemStack card() {
-        return card;
+    public ItemStacksResourceHandler cardSlot() {
+        return cardSlot;
+    }
+
+    public boolean hasCard() {
+        return !cardSlot.getResource(0).isEmpty();
     }
 
     public @Nullable FoldGateFrame openFrame() {
@@ -128,7 +154,7 @@ public class FoldGateBlockEntity extends BlockEntity {
     /** What it holds the most of: the charge and reserve while it's waiting to open, the reserve while it's open. */
     private long capacity() {
         if (open) return RESERVE;
-        return frame != null && !card.isEmpty() ? CHARGE + RESERVE : 0;
+        return frame != null && hasCard() ? CHARGE + RESERVE : 0;
     }
 
     // --- Work
@@ -144,12 +170,19 @@ public class FoldGateBlockEntity extends BlockEntity {
             if (FoldGateFrame.loaded(level, getBlockPos())) {
                 frame = FoldGateFrame.find(level, getBlockPos());
                 checked = true;
+                List<FoldGateFrame.Problem> found = frame == null ? FoldGateFrame.closest(level, getBlockPos()) : List.of();
+                problems = found.size();
+                firstProblem = found.isEmpty() ? null : found.getFirst();
                 if (open && frame == null) {
                     collapse(level, Reason.FRAME);
                     return;
                 }
             }
             if (open) warn(level);
+        }
+        if (open && !hasCard()) {
+            collapse(level, Reason.CARD);
+            return;
         }
         if (open) {
             if (stored < UPKEEP) {
@@ -158,7 +191,7 @@ public class FoldGateBlockEntity extends BlockEntity {
             }
             stored -= UPKEEP;
             setChanged();
-        } else if (checked && frame != null && !card.isEmpty() && stored >= CHARGE + RESERVE) {
+        } else if (checked && frame != null && hasCard() && stored >= CHARGE + RESERVE) {
             open(level, frame);
         }
     }
@@ -249,29 +282,20 @@ public class FoldGateBlockEntity extends BlockEntity {
 
     // --- The card
 
-    /** Puts the Fold Coordinates in its slot, if it's empty. */
+    /** Puts the Fold Coordinates in its slot, if it's empty: a player used the card on the controller. */
     public boolean insertCard(ItemStack stack) {
-        if (!card.isEmpty() || !stack.is(ModItems.FOLD_COORDINATES.get())) return false;
-        card = stack.copyWithCount(1);
-        setChanged();
+        if (hasCard() || !stack.is(ModItems.FOLD_COORDINATES.get())) return false;
+        cardSlot.set(0, ItemResource.of(stack), 1);
         return true;
-    }
-
-    /** Takes the card out; an open Gate closes. */
-    public ItemStack takeCard() {
-        ItemStack out = card;
-        card = ItemStack.EMPTY;
-        setChanged();
-        if (open && level instanceof ServerLevel server) collapse(server, Reason.CARD);
-        return out;
     }
 
     /** The controller is being broken: the card drops, and an open Gate collapses. */
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (!(level instanceof ServerLevel server)) return;
+        ItemStack card = cardSlot.getResource(0).toStack(cardSlot.getAmountAsInt(0));
         if (!card.isEmpty()) Containers.dropItemStack(server, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, card);
-        card = ItemStack.EMPTY;
+        cardSlot.set(0, ItemResource.EMPTY, 0);
         collapse(server, Reason.BROKEN, true);
     }
 
@@ -293,12 +317,55 @@ public class FoldGateBlockEntity extends BlockEntity {
                     Component.translatable("message.eternalblade.gate.part." + (first.opening() ? "opening" : "frame")),
                     at.getX(), at.getY(), at.getZ());
         }
-        if (card.isEmpty()) return Component.translatable("message.eternalblade.gate.status.no_card");
+        if (!hasCard()) return Component.translatable("message.eternalblade.gate.status.no_card");
         long need = CHARGE + RESERVE;
         Component charge = Component.translatable("message.eternalblade.gate.status.charging",
                 Component.literal(Power.format(stored)).withStyle(ChatFormatting.AQUA), Component.literal(Power.format(need)), in);
         if (rate <= 0) return charge;
         return charge.copy().append(" ").append(Component.translatable("message.eternalblade.gate.status.time", Power.time((need - stored) / rate)));
+    }
+
+    // --- What the screen shows
+
+    public static final int DATA_COUNT = 17;
+    public static final int FLAG_OPEN = 1, FLAG_FRAME = 2, FLAG_CARD = 4, FLAG_OPENING = 8;
+
+    /**
+     * For the screen, in 16 bits a value: the FE held (0-3) and coming in a tick (4-7), the flags (8), how many places
+     * of the frame are wrong (9), and the first one's x, y and z (10-15, two halves each).
+     */
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            if (index < 8) {
+                long value = index < 4 ? stored : rate;
+                return (int) ((value >>> (16 * (index % 4))) & 0xFFFF);
+            }
+            if (index == 8) {
+                return (open ? FLAG_OPEN : 0) | (frame != null ? FLAG_FRAME : 0) | (hasCard() ? FLAG_CARD : 0)
+                        | (firstProblem != null && firstProblem.opening() ? FLAG_OPENING : 0);
+            }
+            if (index == 9) return problems;
+            if (index < 16) {
+                BlockPos at = firstProblem == null ? BlockPos.ZERO : firstProblem.pos();
+                int i = (index - 10) / 2;
+                int value = i == 0 ? at.getX() : i == 1 ? at.getY() : at.getZ();
+                return (index - 10) % 2 == 0 ? value & 0xFFFF : (value >>> 16) & 0xFFFF;
+            }
+            return 0;
+        }
+
+        @Override
+        public void set(int index, int value) {}
+
+        @Override
+        public int getCount() {
+            return DATA_COUNT;
+        }
+    };
+
+    public ContainerData data() {
+        return data;
     }
 
     // --- Power
@@ -356,7 +423,7 @@ public class FoldGateBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (!card.isEmpty()) output.store("card", ItemStack.CODEC, card);
+        cardSlot.serialize(output);
         output.putLong("stored", stored);
         output.putBoolean("open", open);
         if (openFrame != null) {
@@ -368,7 +435,10 @@ public class FoldGateBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        card = input.read("card", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        cardSlot.deserialize(input);
+        // A controller saved before the slot was an inventory kept its card as "card".
+        input.read("card", ItemStack.CODEC).filter(card -> !card.isEmpty() && !hasCard())
+                .ifPresent(card -> cardSlot.set(0, ItemResource.of(card), 1));
         stored = Math.max(0, input.getLongOr("stored", 0));
         open = input.getBooleanOr("open", false);
         BlockPos origin = input.read("frame_origin", BlockPos.CODEC).orElse(null);

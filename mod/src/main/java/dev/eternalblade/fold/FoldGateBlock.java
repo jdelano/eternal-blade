@@ -10,6 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -27,9 +29,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The Fold Gate Controller (see {@link FoldGateBlockEntity}). Using it with the Fold Coordinates puts the card in its
- * slot; using it with an empty hand tells how the Gate stands (its frame, its card, its charge), and sneaking takes the
- * card back out, which closes an open Gate. Its lens lights while the Gate is open.
+ * The Fold Gate Controller (see {@link FoldGateBlockEntity}). Using it opens its screen ({@link FoldGateMenu}): the
+ * card's slot, how the Gate stands (its frame, its card, its charge) and the power coming in; taking the card out
+ * closes an open Gate. Using it with the Fold Coordinates in hand puts them straight in the slot. Its lens lights while
+ * the Gate is open.
  */
 public class FoldGateBlock extends BaseEntityBlock {
     public static final MapCodec<FoldGateBlock> CODEC = simpleCodec(FoldGateBlock::new);
@@ -89,13 +92,8 @@ public class FoldGateBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof FoldGateBlockEntity gate)) return InteractionResult.PASS;
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
-        if (player.isSecondaryUseActive() && !gate.card().isEmpty()) {
-            player.getInventory().placeItemBackInInventory(gate.takeCard());
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0F, 0.6F);
-            player.sendSystemMessage(Component.translatable("message.eternalblade.gate.card_out"));
-        } else {
-            player.sendSystemMessage(gate.status(server));
-        }
-        return InteractionResult.SUCCESS;
+        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new FoldGateMenu(id, inventory, gate,
+                ContainerLevelAccess.create(server, pos)), Component.translatable("block.eternalblade.fold_gate_controller")));
+        return InteractionResult.CONSUME;
     }
 }
