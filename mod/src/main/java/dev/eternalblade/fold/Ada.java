@@ -188,17 +188,21 @@ public class Ada extends PathfinderMob {
         Vec3 next = ROUTE[waypoint];
         boolean last = waypoint == ROUTE.length - 1;
         double distance = Math.hypot(getX() - next.x, getZ() - next.z);
-        if (distance < (last ? 0.3 : 1.2)) {
+        if (distance < (last ? 0.3 : 1.0)) {
             waypoint++;
             bestDistance = Double.MAX_VALUE;
             lastProgress = phaseTicks;
             if (waypoint == ROUTE.length - 1) {
-                getNavigation().stop();
                 say(level, LAST_LINE);
                 pauseUntil = phaseTicks + PAUSE_TICKS;
                 lastProgress = pauseUntil;
+                return;
             }
-            return;
+            if (waypoint >= ROUTE.length) return;
+            // On to the next point in the same stride, so she doesn't stop at each one.
+            next = ROUTE[waypoint];
+            last = waypoint == ROUTE.length - 1;
+            distance = Math.hypot(getX() - next.x, getZ() - next.z);
         }
         if (distance < bestDistance - 0.25) {
             bestDistance = distance;
@@ -207,16 +211,13 @@ public class Ada extends PathfinderMob {
             // Something's in her way (a pillar a player left, say): she steps past it.
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.0, getZ(), 30, 0.3, 0.8, 0.3, 0.05);
             snapTo(next.x, next.y, next.z, getYRot(), 0.0F);
-            getNavigation().stop();
             lastProgress = phaseTicks;
             return;
         }
-        if (last) {
-            // Into the lock's field, straight on: paths don't cross it.
-            getMoveControl().setWantedPosition(next.x, next.y, next.z, 0.8);
-        } else if (getNavigation().isDone() || phaseTicks % 20 == 0) {
-            getNavigation().moveTo(next.x, next.y, next.z, 0.9);
-        }
+        // Straight on to the next point, every tick: her way down the middle of the arena is a straight line on a flat
+        // floor, so she needs no path, and following one made her stop and start. What a player puts in her way she
+        // steps past (above); players themselves don't block her.
+        getMoveControl().setWantedPosition(next.x, next.y, next.z, last ? 0.8 : 0.85);
     }
 
     private boolean inLock(ServerLevel level) {

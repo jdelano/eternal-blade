@@ -1,4 +1,5 @@
-"""Ada Vane's skin (entity/ada/ada.png, and ada_asleep.png with her eyes closed), for the slim player model.
+"""Ada Vane's texture (entity/ada/ada.png, and ada_asleep.png with her eyes closed), for her model: the slim player
+model with shapes of her own.
 
 A Meridian engineer, drawn so she can't be mistaken for anyone else at a distance: copper-red hair, long at the back,
 in a thick braid over her right shoulder tied with a pale blue ribbon; a long ivory engineer's coat down to her shins,
@@ -6,9 +7,12 @@ trimmed in pale blue (her color, as her name is when she speaks: Ada.COLOR), ope
 goggles pushed up on her head; tall boots. On her coat, over her heart, the Meridian's badge, a spot of violet light.
 A fair, freckled face, lashes and rose lips.
 
-The skin's layout is the vanilla one for 64 x 64 skins with slim arms: each part a box unfolded round its texture
-offset (right, front, left, back; top and bottom above), its overlay (hair, coat, sleeves, coat skirts) at the second
-offset. gen_textures.py calls draw(); its own random numbers, so the rest of the textures don't change.
+The texture is 128 x 64. Its left half is laid out like a vanilla 64 x 64 skin with slim arms: each part a box
+unfolded round its texture offset (right, front, left, back; top and bottom above), its overlay (hair, coat, sleeves,
+coat skirts) at the second offset. Its right half holds the shapes her model (client/fold/AdaModel.java) adds so she
+has an outline of her own: her hair's fullness behind her head and its fall down her back, her braid, her goggles'
+lenses and her coat's tail. gen_textures.py calls draw(); its own random numbers, so the rest of the textures don't
+change.
 """
 import os, random
 from PIL import Image
@@ -46,7 +50,11 @@ RIGHT_ARM, RIGHT_SLEEVE = Box(40, 16, 3, 12, 4), Box(40, 32, 3, 12, 4)
 LEFT_ARM, LEFT_SLEEVE = Box(32, 48, 3, 12, 4), Box(48, 48, 3, 12, 4)
 RIGHT_LEG, RIGHT_PANTS = Box(0, 16, 4, 12, 4), Box(0, 32, 4, 12, 4)
 LEFT_LEG, LEFT_PANTS = Box(16, 48, 4, 12, 4), Box(0, 48, 4, 12, 4)
+# Ada's own shapes, in the right half (see AdaModel.createLayer).
+HAIR_BACK, HAIR_NAPE, HAIR_FALL = Box(64, 0, 8, 8, 1), Box(64, 10, 9, 4, 3), Box(64, 18, 8, 6, 2)
+BRAID, LENS, COAT_TAIL = Box(90, 0, 2, 9, 1), Box(104, 0, 2, 2, 1), Box(64, 28, 9, 9, 1)
 SIDES = ("right", "front", "left", "back")
+FACES = SIDES + ("top", "bottom")
 
 
 def jitter(rng, c, amount=0.05):
@@ -160,11 +168,9 @@ def body(px, rng):
     paint(px, BODY, "top", lambda x, y, w, h: SHIRT[0])
     paint(px, BODY, "bottom", lambda x, y, w, h: TROUSERS[0])
 
-    # The coat: ivory, open down the front, a pale blue collar and lapel; her braid over her right shoulder.
+    # The coat: ivory, open down the front, a pale blue collar and lapel. Her braid over her right shoulder is a shape
+    # of its own (extras), as is the hair down her back.
     def coat_front(x, y, w, h):
-        if x in (1, 2) and y <= 7: return braid_px(rng, x, y)
-        if x in (1, 2) and y == 8: return TRIM[1] if x == 1 else TRIM[0]              # the ribbon round its end
-        if (x, y) == (1, 9): return HAIR[2]
         if x in (3, 4): return None
         if x == 5 and y <= 5: return TRIM[1] if y <= 1 else TRIM[0]                     # lapel
         if (x, y) == (6, 2): return VIOLET[1]                                            # the Meridian badge
@@ -225,14 +231,60 @@ def legs(px, rng):
         paint(px, leg, "bottom", lambda x, y, w, h: LEATHER[0])
 
 
+def extras(px, rng):
+    """The shapes her model adds: hair, braid, goggles' lenses and the coat's tail."""
+    hair = lambda x, y, w, h: hair_px(rng, x, y)
+    for face in FACES:
+        paint(px, HAIR_BACK, face, hair)
+        paint(px, HAIR_NAPE, face, hair)
+
+    # The fall down her back: strands running down, its last row ragged.
+    def fall(face):
+        def fn(x, y, w, h):
+            if y == h - 1 and face in ("back", "front") and x in (0, w - 1): return None
+            if y == h - 1 and face in ("right", "left") and x == (0 if face == "right" else w - 1): return None
+            return hair_px(rng, x, y + 4)
+        return fn
+    for face in SIDES:
+        paint(px, HAIR_FALL, face, fall(face))
+    paint(px, HAIR_FALL, "top", hair)
+    paint(px, HAIR_FALL, "bottom", lambda x, y, w, h: None if x in (0, w - 1) else HAIR[1])
+
+    # The braid: plaits down to a pale blue ribbon, and a tuft below it.
+    def braid(x, y, w, h):
+        if y == h - 2: return TRIM[1] if x == 0 else TRIM[0]
+        if y == h - 1: return HAIR[2] if x == 0 else HAIR[1]
+        return braid_px(rng, x, y)
+    for face in FACES:
+        paint(px, BRAID, face, braid)
+
+    # A lens: glass catching the light, in a brass rim.
+    paint(px, LENS, "front", lambda x, y, w, h: GLASS[1] if (x, y) == (0, 0) else GLASS[0])
+    for face in ("right", "left", "back", "top", "bottom"):
+        paint(px, LENS, face, lambda x, y, w, h: BRASS[2] if face == "top" else BRASS[1])
+
+    # The coat's tail: ivory, a vent up the middle, a pale blue hem, lined in a darker ivory.
+    def tail_back(x, y, w, h):
+        if y == h - 1: return TRIM[0]
+        if x == w // 2 and y >= 3: return COAT[0]
+        return jitter(rng, COAT[2] if x in (0, w - 1) else COAT[3], 0.03)
+    paint(px, COAT_TAIL, "back", tail_back)
+    paint(px, COAT_TAIL, "front", lambda x, y, w, h: TRIM[0] if y == h - 1 else jitter(rng, COAT[1], 0.03))
+    for face in ("right", "left"):
+        paint(px, COAT_TAIL, face, lambda x, y, w, h: TRIM[0] if y == h - 1 else jitter(rng, COAT[2], 0.03))
+    paint(px, COAT_TAIL, "top", lambda x, y, w, h: COAT[2])
+    paint(px, COAT_TAIL, "bottom", lambda x, y, w, h: TRIM[0])
+
+
 def skin(eyes_open):
     rng = random.Random(1907)
-    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    img = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
     px = img.load()
     head(px, rng, eyes_open)
     body(px, rng)
     arms(px, rng)
     legs(px, rng)
+    extras(px, rng)
     return img
 
 

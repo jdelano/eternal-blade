@@ -8,6 +8,7 @@ import dev.eternalblade.client.entropy.EntropySkeletonRenderer;
 import dev.eternalblade.client.entropy.EntropyStoneRenderer;
 import dev.eternalblade.client.entropy.EntropyZombieRenderer;
 import dev.eternalblade.client.entropy.ResonatorRenderer;
+import dev.eternalblade.client.fold.AdaModel;
 import dev.eternalblade.client.fold.AdaRenderer;
 import dev.eternalblade.client.fold.FoldCrystalRenderer;
 import dev.eternalblade.registry.ModBlockEntities;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** The companion mod's block entity and entity renderers, its screens, and the Eternal Crown's and Entropy's creatures' models. */
+/** The companion mod's block entity and entity renderers, its screens, and the Eternal Crown's, Entropy's creatures' and Ada's models. */
 @EventBusSubscriber(modid = EternalBlade.MODID, value = Dist.CLIENT)
 public final class ClientRenderers {
     private ClientRenderers() {}
@@ -52,6 +53,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
+        event.registerLayerDefinition(AdaModel.LAYER, AdaModel::createLayer);
         EntropyModels.register(event);
     }
 

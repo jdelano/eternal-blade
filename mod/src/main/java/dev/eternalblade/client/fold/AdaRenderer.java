@@ -2,19 +2,18 @@ package dev.eternalblade.client.fold;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.fold.Ada;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.Identifier;
 
-/** Ada Vane: her own skin on the slim player model, her eyes closed until she wakes. */
+/** Ada Vane: her own model and texture ({@link AdaModel}), her eyes closed until she wakes. */
 public class AdaRenderer extends HumanoidMobRenderer<Ada, AvatarRenderState, AdaModel> {
     private static final Identifier AWAKE = EternalBlade.id("textures/entity/ada/ada.png");
     private static final Identifier EYES_CLOSED = EternalBlade.id("textures/entity/ada/ada_asleep.png");
 
     public AdaRenderer(EntityRendererProvider.Context context) {
-        super(context, new AdaModel(context.bakeLayer(ModelLayers.PLAYER_SLIM)), 0.5F);
+        super(context, new AdaModel(context.bakeLayer(AdaModel.LAYER)), 0.5F);
     }
 
     @Override

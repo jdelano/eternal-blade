@@ -812,11 +812,14 @@ To test the ending without the whole fight, `/kill` the arena's Entropy: it fall
 Not yet: the Gate and its power, the seal against other teleports, the scaling with the team, the Cores and the
 rematch.
 
-*Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her skin in
-`tools/gen/ada_art.py`). She's on the slim player model in her own skin, drawn so she can't be taken for Steve at a distance:
-copper-red hair, long at the back, in a thick braid over her right shoulder tied with a pale blue ribbon; a long ivory
-engineer's coat to her shins, trimmed in pale blue, open over a charcoal waistcoat; flying goggles pushed up on her
-head; tall boots; a fair, freckled face; the Meridian's violet badge over her heart. In her cell she
+*Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
+`client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
+costume, so her model is the slim player model with shapes of its own that give her an outline no player has: copper-red
+hair falling to her waist down her back, a thick braid over her right shoulder to a pale blue ribbon, flying goggles
+pushed up on her forehead with lenses that stand out, and her long ivory coat's tail behind her legs to her shins, which
+lifts with whichever leg is behind her as she walks so her legs never swing through it. Her texture (128 by 64: a slim
+skin's layout on the left, those shapes on the right) gives her the coat, trimmed in pale blue and open over a charcoal
+waistcoat; tall boots; a fair, freckled face; the Meridian's violet badge over her heart. In her cell she
 stands asleep a little above the floor, eyes closed, head bowed, perfectly still; nothing moves her or hurts her. Using
 the cell's field shows what it waits for, and a Block of Eternium offered before Entropy falls is refused. The first
 time Entropy falls, every player in the Fold (not spectators) gets its trophy, a figure of it a block and a bit tall on
@@ -824,6 +827,9 @@ the trophy's stand (only if Jonn's Trophies is in the game); the trophy never dr
 Once Entropy is down, a Block of Eternium on any wall of the cell is used up, the walls of light go out, and Ada wakes:
 she drops to the floor, opens her eyes, turns to the nearest player and says four lines in chat, then walks down the
 middle of the arena to her lock, waits there a moment for whoever is following, says one last line and steps through.
+She walks it in a straight line, steering for each point of her route without a path (following one made her stop and
+start every few steps); anything a player builds in her way, she steps past after four seconds, and players don't block
+her.
 Until the Gate exists, her lock is the way out, and she leaves through it. Everyone who was in the Fold when the cell
 opened, or when she stepped out, is owed the ending: the moment they're out of the Fold after her (walking through the
 lock, the command, dying, or logging back in outside it), it rolls up the screen like the credits (the Meridian's
