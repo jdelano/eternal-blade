@@ -139,6 +139,15 @@ netherite smithing upgrades and Mystical Agriculture's prudentium to supremium r
 | Towns and Towers 1.13.11 | Its sparse jungle (Polynesian) village's meeting point asks for a template pool, `kaisyn:village/sparse_jungle_polynesian/villager_village_chief`, that it doesn't ship, so the village chief never spawns there: "Couldn't find template pool reference" in the log. The chief's piece itself is in the jar | `kubegroovy/data/kaisyn/worldgen/template_pool/village/sparse_jungle_polynesian/villager_village_chief.json`, the missing pool, holding the chief's piece as the mod's other villager pools do. Villages already generated keep their missing chief |
 | Wither Skeleton Tweaks 11.0.1 | It still ships NeoForge's old list of loot modifiers, `data/neoforge/loot_modifiers/global_loot_modifiers.json`. NeoForge 26.1 loads every file in that folder as a loot modifier of its own, so it tries to read the list as one and fails: "Couldn't parse data file 'neoforge:global_loot_modifiers'". Its real modifier, `wstweaks:wstmodifier`, loads either way | `kubegroovy/data/neoforge/loot_modifiers/global_loot_modifiers.json`, with a `neoforge:never` condition, so NeoForge skips the file |
 
+## Known issues
+
+Not fixed yet; worth coming back to.
+
+| Issue | What we know | To try |
+|---|---|---|
+| A couple of seconds of white noise in the audio when a world loads | Not confirmed, but it most likely falls in the few seconds after joining when the game's main thread is busy and the processor is close to fully loaded: JEI builds its index on the main thread ("Starting JEI took 5.040 seconds" in one player's log), and then Sodium starts its chunk builders (10 threads on that machine) while the world's own chunk work runs. No sound in the pack should be playing then (Storms' wind and hail stay silent with no storm near), so the likely cause is the audio mixer falling behind | Lower Sodium's Chunk Builder Threads (Video Settings, Performance) to 4 to 6 and see whether it goes; mute Music, Weather and Ambient one at a time to rule out a particular sound. If the threads help, ship Sodium's options in `config/`. JEI's low-memory search setting shortens its startup, at the cost of slower searches |
+| Euphoria Patches crashes a dedicated server at startup | It's a client-only mod (it patches shader packs), but packwiz lists it for both sides, so a server built from the pack loads it and fails: "NoClassDefFoundError: net/minecraft/client/multiplayer/ClientLevel" | Set `side = "client"` in `mods/euphoria-patches.pw.toml`, and check the other client-only mods (Iris, Sodium Extra, the shader packs) the same way, before anyone hosts the pack on a server |
+
 ## Pinned versions
 
 | Mod | Pinned at | Why |
