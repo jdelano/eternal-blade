@@ -49,7 +49,7 @@ JOURNALS = {
         "The Purity Censer burns all three away. Its wearer stays clean, however deep the rot.",
         "To get down, build a frame of stone bricks the shape of a Nether portal and light it with a catalyst: copper, stone and an ender pearl.",
         "My Schematic is in the catacombs, where the Forgotten Guardian keeps watch. Cloggrum and utherium make good armor down there. Wear it before you knock.",
-        "A regalium crystal, two utherium crystals, two cloggrum ingots, two ditchbulb pastes and an energy tablet.\n\n" + A + "I'll leave the light on, Petra. -A." + R,
+        "A regalium crystal, two utherium crystals, two cloggrum seeds, two ditchbulb pastes and an energy tablet.\n\n" + A + "I'll leave the light on, Petra. -A." + R,
     ],
     "journal_3": [
         "Mirela Ost.\n\nPetra's vault is the strangest. Mine is the cruelest. The illagers built a mansion in the dark forest, and I sealed my vault in its secret rooms.",

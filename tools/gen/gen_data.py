@@ -22,6 +22,9 @@ for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/etern
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
 lang = {"itemGroup.eternalblade": "The Eternal Blade",
+        # The pack's own Mystical Agriculture crop (compat/mysticalagriculture/): Mystical Agriculture names its seeds,
+        # essence and crop from this.
+        "crop.eternalblade.cloggrum": "Cloggrum",
         "curios.identifier.relic": "Relic",
         "curios.modifiers.relic": "When worn as a Relic:"}
 
@@ -667,8 +670,8 @@ RELIC_RECIPES = {
                     "mekanism:ingot_refined_glowstone", "minecraft:golden_carrot", "minecraft:sculk_sensor",
                     "minecraft:glow_ink_sac", "mekanism:ultimate_control_circuit"], ("mekanism",)),
     "purity_censer": (["undergarden:regalium_crystal", "undergarden:utherium_crystal", "undergarden:utherium_crystal",
-                       "undergarden:cloggrum_ingot", "undergarden:cloggrum_ingot", "undergarden:ditchbulb_paste",
-                       "undergarden:ditchbulb_paste", "mekanism:energy_tablet"], ("mekanism", "undergarden")),
+                       "mysticalagriculture:cloggrum_seeds", "mysticalagriculture:cloggrum_seeds", "undergarden:ditchbulb_paste",
+                       "undergarden:ditchbulb_paste", "mekanism:energy_tablet"], ("mekanism", "undergarden", "mysticalagriculture")),
     "dynamo_heart": (["mekanism:pellet_antimatter", "mekanism:teleportation_core", "mekanism:teleportation_core",
                       "mekanism:energy_tablet", "mekanism:energy_tablet", "ironvault:dimensional_upgrade",
                       "stellaris:desh_ingot", "stellaris:desh_ingot"], ("mekanism", "ironvault", "stellaris")),
@@ -692,6 +695,11 @@ shaped("advanced_space_module", ["DHD", "MPM", "DHD"], {"D": "#c:ingots/desh", "
 shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "T": "mekanism:teleportation_core",
        "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "#c:circuits/ultimate"}, f"{NS}:arc_blade_unit",
        category="equipment", mods=("mekanism",))
+
+# Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
+# metal essences do.
+shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
+       "undergarden:cloggrum_ingot", count=6, mods=("mysticalagriculture", "undergarden"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",

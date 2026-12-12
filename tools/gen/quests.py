@@ -504,7 +504,7 @@ c.q("undergarden", 12.25, 0, "The Undergarden", [
 
 # Cloggrum, and the armor
 c.q("cloggrum", 13.25, -3, "Cloggrum", [
-    "The Undergarden's common metal. Its ore runs all through the depthrock and shiverstone. Smelt the raw cloggrum: a full set of armor takes 24 ingots, and the Censer two more."],
+    "The Undergarden's common metal. Its ore runs all through the depthrock and shiverstone. Smelt the raw cloggrum: a full set of armor takes 24 ingots, and the Censer's cloggrum seeds eight more."],
     [tag("c:ingots/cloggrum", 8, "Cloggrum ingots")], deps=["undergarden"], rewards=[levels(1)], icon="undergarden:cloggrum_ingot")
 c.q("cloggrum_armor", 15, -3, "Cloggrum Armor", [
     "Each piece is the iron piece with cloggrum around it, filling the gap in the usual recipe. Whatever was enchanted on the iron comes along.",
@@ -546,6 +546,14 @@ c.q("regalium", 14, 0, "Regalium", ["Regalium ore is rarer than the Undergarden'
 c.q("paste", 14, 1.5, "Ditchbulb Paste", [
     "Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
+
+# Cloggrum Seeds: a tier 1 crop of the pack's own, from the cloggrum and the first resource seeds. It sits by the Censer,
+# which takes two; its lines in show on hover, as they'd cross the Undergarden's lanes.
+c.q("cloggrum_seeds", 21, 2.25, "Cloggrum Seeds", [
+    "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
+    "",
+    "The Purity Censer takes two of the seeds."],
+    [item("mysticalagriculture:cloggrum_seeds", 2)], deps=["cloggrum", "first_seeds"], rewards=[levels(2)], hide_lines=True)
 
 # The catacombs
 c.q("catacombs", 13, 4.5, "The Catacombs", [
@@ -631,12 +639,12 @@ c.q("iron_jetpack", 10.5, -2.5, "Iron Jetpack", [
     deps=["iron_thruster", "iron_capacitor"], optional=True, rewards=[levels(3)])
 
 relic_quest(c, "purity_censer", "Purity Censer", 24.5, 4.5, [
-    "The Schematic, a Regalium Crystal, two Utherium Crystals, two cloggrum ingots, two Ditchbulb Paste and an Energy Tablet.",
+    "The Schematic, a Regalium Crystal, two Utherium Crystals, two Cloggrum Seeds, two Ditchbulb Paste and an Energy Tablet.",
     "",
     "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it.",
     "",
     "Petra's Compass comes with it: it points to her vault, the one nearest where you claim it, and its needle only settles in the Undergarden. Maps are no use under its ceiling."],
-    ["schematic", "regalium", "paste", "utherium"], rewards=[rot_compass()])
+    ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
 vault_quest(c, 2, 27.5, 4.5, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
@@ -2588,6 +2596,7 @@ REWARDS = {
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
         "cloggrum": (2, ("undergarden:raw_cloggrum", 4)), "cloggrum_armor": (4, ("undergarden:cloggrum_ingot", 4)),
+        "cloggrum_seeds": (2, ("mysticalagriculture:inferium_essence", 16)),
         "utherium_armor": (5, ("minecraft:diamond", 2)),
         "utheric": (2, ("minecraft:cooked_beef", 8)), "depths": (3, potion("healing", 2)), "rogdorium": (3, ("undergarden:rogdorium", 2)),
         "infuser": (3, ("undergarden:utheric_cluster", 4)), "utherium": (3, ("undergarden:rogdorium", 4)),

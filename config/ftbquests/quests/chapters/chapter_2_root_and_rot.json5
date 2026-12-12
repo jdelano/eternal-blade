@@ -685,6 +685,54 @@
 			]
 		},
 		{
+			id: "5B8BA1F49F668EEC",
+			x: 21,
+			y: 2.25,
+			dependencies: ["0B011876F431567F", "14B77D89E6ABF475"],
+			dep_control_pts: {
+				"0B011876F431567F": [16.2619, -0.8214, 18.8452, 0.9286],
+				"14B77D89E6ABF475": [12.0952, -2.8214, 16.7619, -0.0714]
+			},
+			hide_dependency_lines: true,
+			tasks: [
+				{
+					id: "6267E6CA3CB2716C",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:cloggrum_seeds",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6C074AE67CDC8870",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "0981A6E8C2BB812C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "28D658FBA727F6D2",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "4E0E8AC7296A27C5",
 			x: 13,
 			y: 4.5,
@@ -1487,7 +1535,7 @@
 			y: 4.5,
 			shape: "gear",
 			size: 2,
-			dependencies: ["77B12DAEBF04F225", "4B7A5782D6AB1923", "44A57F6F3CE1BF5C", "3A33E69B38558FE7"],
+			dependencies: ["77B12DAEBF04F225", "4B7A5782D6AB1923", "44A57F6F3CE1BF5C", "3A33E69B38558FE7", "5B8BA1F49F668EEC"],
 			dep_control_pts: {
 				"77B12DAEBF04F225": [19.0238, 5.3571, 22.1905, 5.3571],
 				"4B7A5782D6AB1923": [18.3571, 2.3571, 21.8571, 3.8571],
