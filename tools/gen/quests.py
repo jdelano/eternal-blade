@@ -269,9 +269,6 @@ c.q("iron_armor", 3.25, 1.5, "Iron Armor", [
     [item("minecraft:iron_helmet"), item("minecraft:iron_chestplate"), item("minecraft:iron_leggings"), item("minecraft:iron_boots")],
     deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)])
 
-c.q("diamonds", 6.25, 1.5, "Diamonds!", [
-    "Diamonds are most common near the bottom of the world, around Y -58. You need an iron pickaxe to mine them."],
-    [item("minecraft:diamond", 3)], deps=["iron_pickaxe"], rewards=[levels(3)], optional=True)
 c.q("redstone", 6.25, 0, "Redstone", [
     "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
     [item("minecraft:redstone", 16)], deps=["iron_pickaxe"], rewards=[levels(2)])
@@ -547,8 +544,9 @@ ch.append(c)
 # The road to the Locket runs across the top: fruit for the gold recipes, the outpost and its Schematic, then the
 # village, where emeralds buy a cartographer's way up to master and the woodland explorer map. Each lane ends in a
 # column that feeds the Locket on the right; the map leads past it to the mansion. Below the journal is the
-# preparation for the fight and the workshop: paper and obsidian to an enchanting table, obsidian again to a Deep
-# Learner, then Mekanism's powered smelting. None of the lower lanes feed the Locket.
+# preparation for the fight and the workshop: diamonds first, with the armor below them and obsidian beside them;
+# paper and obsidian to an enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None
+# of the lower lanes feed the Locket.
 c = chapter(3, "chapter_3_shrouded_manor", "The Shrouded Manor", "Mirela Ost's vault, in a woodland mansion's secret rooms.", EB + "last_breath_locket")
 opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "Mirela sealed her vault in the secret rooms of a woodland mansion, among vindicators and evokers that hit hard.",
@@ -620,9 +618,14 @@ c.q("paper", 1.75, 0, "Paper", [
     [item("minecraft:paper", 24)], deps=["journal"], rewards=[levels(1)])
 c.q("books", 3.25, 0, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
     [item("minecraft:book", 4)], deps=["paper"], rewards=[levels(1)])
-c.q("obsidian", 1.75, 1.5, "Obsidian", [
+c.q("diamonds", 1.75, 1.5, "Diamonds!", [
+    "Diamonds are most common near the bottom of the world, around Y -58, and the Undergarden's depthrock and shiverstone hold diamond ore too. You need an iron pickaxe to mine them.",
+    "",
+    "This chapter takes about thirty: three for a diamond pickaxe, the only pickaxe that mines obsidian, two for the enchanting table, and 24 for a set of armor."],
+    [item("minecraft:diamond", 3)], deps=["journal"], rewards=[levels(3)])
+c.q("obsidian", 3.25, 1.5, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
-    [item("minecraft:obsidian", 8)], deps=["journal", "chapter_1_salt_and_iron/diamonds"], rewards=[levels(1)])
+    [item("minecraft:obsidian", 8)], deps=["diamonds"], rewards=[levels(1)])
 c.q("table", 4.75, 0.75, "Enchanting Table", [
     "A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.",
     "",
@@ -631,21 +634,21 @@ c.q("table", 4.75, 0.75, "Enchanting Table", [
 c.q("shelves", 6.25, 0.75, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
-c.q("armor", 7.75, 0.75, "Dressed for the Manor", [
-    "Vindicators' axes hit hard, and evokers' fangs bite up from the floor. Each diamond piece is its utherium piece with diamonds around it, filling the gap in the usual recipe.",
+c.q("armor", 1.75, 3, "Dressed for the Manor", [
+    "Vindicators' axes hit hard, and evokers' fangs bite up from the floor. Each diamond piece is its utherium piece with diamonds around it, filling the gap in the usual recipe: 24 diamonds for the set.",
     "",
-    "Enchant it with Protection. Every set of armor from here to the end is crafted from this one, and the enchantments go all the way up."],
+    "Once the enchanting table is up, enchant it with Protection. Every set of armor from here to the end is crafted from this one, and the enchantments go all the way up."],
     [item("minecraft:diamond_helmet"), item("minecraft:diamond_chestplate"), item("minecraft:diamond_leggings"), item("minecraft:diamond_boots")],
-    deps=["shelves", "chapter_2_root_and_rot/utherium_armor"], rewards=[levels(3)])
+    deps=["diamonds", "chapter_2_root_and_rot/utherium_armor"], rewards=[levels(3)])
 
 # Hostile Neural Networks
-c.q("learner", 3.25, 2.25, "Deep Learner", [
+c.q("learner", 4.75, 2.25, "Deep Learner", [
     "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
     [item("hostilenetworks:deep_learner")], deps=["obsidian"], optional=True, rewards=[levels(2)])
-c.q("framework", 4.75, 2.25, "Model Framework", [
+c.q("framework", 6.25, 2.25, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
     [item("hostilenetworks:blank_data_model")], deps=["learner"], optional=True, rewards=[levels(1)])
-c.q("evoker_model", 6.25, 2.25, "An Evoker Model", [
+c.q("evoker_model", 7.75, 2.25, "An Evoker Model", [
     "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
     "",
     "In the next chapter a trained model runs in a Simulation Chamber, and a Loot Fabricator turns what it learns into Totems of Undying without the fight."],
@@ -761,7 +764,7 @@ c.q("totems", 8.75, -8.25, "Totems on Demand", [
 # Netherite
 c.q("debris", 3.5, -7.25, "Ancient Debris", [
     "Ancient debris hides deep in the Nether, most of it around Y 15, and never touching air, so you have to dig for it. Only a diamond pickaxe breaks it, and explosions don't: a bed set off in a tunnel clears the netherrack around it. Smelt it into netherite scrap."],
-    [item("minecraft:netherite_scrap", 4)], deps=["nether", "chapter_1_salt_and_iron/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
+    [item("minecraft:netherite_scrap", 4)], deps=["nether", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
 c.q("netherite", 5.25, -7.25, "Netherite", [
     "Four netherite scrap and four gold ingots make an ingot.",
     "",
@@ -982,7 +985,7 @@ c.q("hydrogen", 4.75, -1.75, "Fuelled Up", [
 # Mekanism: diamond infusion
 c.q("enriched", 1.75, 1.5, "Enriched Diamond", [
     "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: an Enriched Diamond is worth 80 diamond in the infuser."],
-    [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_1_salt_and_iron/diamonds"], rewards=[levels(1)])
+    [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(1)])
 c.q("reinforced", 3.25, 1.5, "Reinforced Alloy", ["Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
     [item("mekanism:alloy_reinforced", 2)], deps=["enriched", "chapter_1_salt_and_iron/alloy"], rewards=[levels(2)])
 c.q("circuit", 4.75, 1.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
@@ -2106,7 +2109,7 @@ REWARDS = {
     },
     "chapter_1_salt_and_iron": {
         "raw_iron": (1, ("minecraft:raw_iron", 2)), "iron_ingot": (1, ("minecraft:iron_ingot", 2)), "iron_pickaxe": (2, ("minecraft:torch", 16)),
-        "iron_age": (2, ("minecraft:iron_ingot", 3)), "iron_furnace": (2, ("minecraft:coal_block", 2)), "diamonds": (3, "minecraft:diamond"),
+        "iron_age": (2, ("minecraft:iron_ingot", 3)), "iron_furnace": (2, ("minecraft:coal_block", 2)),
         "redstone": (1, ("minecraft:redstone", 8)), "vault_circuit": (2, ("minecraft:iron_ingot", 4)),
         "terminal": (2, ("ironvault:cable", 8)), "disk_drive": (2, "ironvault:copper_storage_disk"),
         "power_cell": (2, ("minecraft:copper_ingot", 4)), "coal_generator": (2, ("minecraft:coal_block", 2)),
@@ -2154,7 +2157,7 @@ REWARDS = {
         "shield": (1, ("minecraft:arrow", 16)), "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)),
         "village": (3, ("minecraft:emerald", 4)), "emeralds": (2, ("minecraft:paper", 24)),
         "cartographer": (2, ("minecraft:glass_pane", 22)), "master": (3, "minecraft:compass"), "map": (3, "minecraft:saddle"),
-        "paper": (1, ("minecraft:sugar_cane", 8)), "books": (1, ("minecraft:leather", 4)), "obsidian": (2, ("minecraft:obsidian", 4)),
+        "paper": (1, ("minecraft:sugar_cane", 8)), "books": (1, ("minecraft:leather", 4)), "diamonds": (3, "minecraft:diamond"), "obsidian": (2, ("minecraft:obsidian", 4)),
         "table": (2, ("minecraft:lapis_lazuli", 16)), "shelves": (3, ("minecraft:experience_bottle", 8)),
         "armor": (3, potion("healing", 2)),
         "learner": (3, ("hostilenetworks:prediction_matrix", 4)), "framework": (2, ("minecraft:clay_ball", 8)),
