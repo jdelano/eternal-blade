@@ -1025,9 +1025,9 @@
 		},
 		{
 			id: "45B70D1429A1FA1F",
-			x: 18.75,
-			y: 5.75,
-			dependencies: ["666D23D3DC413AE6"],
+			x: 7,
+			y: 1.5,
+			dependencies: ["44A57F6F3CE1BF5C"],
 			optional: true,
 			tasks: [
 				{

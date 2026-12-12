@@ -718,6 +718,13 @@ each with a glow layer the models draw at full brightness once the Forge is whol
 each chapter, and each chapter's Codex page reveals one square. The Blend is hidden in JEI, so by the end of chapter
 9 the Codex is the only place the full pattern exists. The 3×3 Blend mirrors the 3×3 Forge.
 
+**The quests never give a square away** (John's call). Each chapter has an optional side quest for producing its
+component (a guardian farm, a gloomgourd patch, keeping a few totems, a blaze farm, a shulker farm, the polonium
+pellet, a charged pearl farm, sculk by a mob farm), so a player who builds them is ready when the Codex shows the
+square. But each one stands on its own reason (sea lanterns, Eyes of Ender, shulker boxes, experience) and never names
+the Codex or the Blend. Where it can, it hangs off the quest where the item first comes up rather than the vault, so it
+doesn't read as the vault's reward.
+
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
 scavenged. The companion mod's recipe:
 
