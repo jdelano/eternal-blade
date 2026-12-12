@@ -54,15 +54,15 @@ hash = "4f41634ecb1a36710bd706cd8db0460849a69a2627abf6892975df1e191ac5b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "61bc9f9672fda0e0f67efa42c1433e3c2f3423f76c4980badd751da46219b1f7"
+hash = "cbfe8021b4b28bd34b7b9529422f78ffd1cd0bb84b0b4f57e8602292d7462398"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "c0d10df2c1ed10eb2e3d32edae0975b08d68f2052f2532c4fd03b711428b5c3f"
+hash = "25bca9d156667405ec9b6efa564554ad06e50b55a490481eb5a8ea211bb4c187"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "7129d59978f336c6ab80c567938f748e990cdfa278f4d64c5b4bf5e88a4c3b11"
+hash = "08a245e33d1b1acc5b019ddb8e33598ad6563b5dc21635d32bd209379ee6efd3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
@@ -110,15 +110,15 @@ hash = "aff9454bd7940d72008c3f41d1e8e0c870010fd0209009315922966c69a5ccf4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "b5667a9410862791e547b3cec985db90f1897a8cae45a63159a071c0a4ba5f0b"
+hash = "630c483a89917520ee2100e633ec2e34deaccd4508ff420728fb7eeea29f86c6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "8fcc6cc1c97015101e2e84108bda02a867b8294aa93dc601fc755d7fb77fb74b"
+hash = "20bbe9b3f43a36ef205d7c7bb7a24c1129d5a20ebdf0b2cda8fea7be5bde3a6a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "6ecfd77e00478bcfea513020fbfce6185c2b97657a8c800fd6819c2866056dcc"
+hash = "bd520670753e00462534893c3af9a05e8d1a640a39bbf73ce4c5d2f01525138d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"

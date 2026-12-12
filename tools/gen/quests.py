@@ -1149,6 +1149,10 @@ c.q("dragonsteel", 20.25, 0, "Dragonsteel", [
 c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
     "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
+# Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
+c.q("planter", 5.25, 13, "A Planter", [
+    "Agritech: Evolved's Planter grows a crop in a box: planks round a hopper. Put in soil (dirt or farmland; essence farmland grows more) and a seed, Mystical Agriculture's included, and it grows and harvests into its own slots, ready to pipe out. Mulch and Infused Farmland grow it faster, and so does a Cloche set on top."],
+    [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
 ch.append(c)
 
 # ---------------------------------------------------------------- 6. Half-Life
@@ -1437,6 +1441,13 @@ relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
 vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
     [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["relic"])
+# Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
+c.q("tiered_crystals", 2.25, -5.25, "Tiered Crystals", [
+    "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
+    [item("matc:inferium_crystal")], deps=["crystal"], optional=True, rewards=[levels(1)])
+c.q("ma_automation", 3.75, -9.75, "Mystical Automation", [
+    "Mystical Automation's machines run Mystical Agriculture for you. The Farmer grows a seed on its own soil, more on better farmland, and the Altarnators do the infusion and awakening altars' crafts. They take Soulium Ingots. Its section in Mystical Agriculture's guide book covers the rest: the Fertilizer, Infuser, Crafter and Enchanternator."],
+    [item("mysticalautomation:farmer")], deps=["altar"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. Halcyon
@@ -1616,6 +1627,10 @@ c.q("supremium_armor", *P["supremium_armor"], "Supremium Armor", [
 c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
     "Supremium Essence, Prosperity Shards and a Supremium Gemstone. Unlike the Infusion Crystal, it never wears out."],
     [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
+# Mystical Agradditions' sixth tier. Optional.
+c.q("insanium", 2.25, 9, "Insanium", [
+    "Mystical Agradditions adds a sixth tier. Four Supremium Essence round any infusion crystal make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
+    [item("mysticalagradditions:insanium_essence", 16)], deps=["supremium"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 8. Beyond the Sky
@@ -2280,6 +2295,7 @@ REWARDS = {
         "netherite_armor": (5, "minecraft:netherite_upgrade_smithing_template"), "red_canister": (3, ("minecraft:bone", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "planter": (1, ("minecraft:hopper", 1)),
         "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),
         "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "stronghold": (3, ("minecraft:arrow", 32)),
@@ -2303,6 +2319,7 @@ REWARDS = {
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {
+        "tiered_crystals": (1, ("mysticalagriculture:prosperity_shard", 16)), "ma_automation": (2, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "geiger": (2, ("minecraft:orange_dye", 3)),
         "hazmat": (4, potion("night_vision", 2)), "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),
         "dynamic_tank": (2, ("mekanism:ingot_steel", 4)), "prc": (3, "mekanism:basic_chemical_tank"), "bio_fuel": (2, ("minecraft:kelp", 16)),
@@ -2328,6 +2345,7 @@ REWARDS = {
         "tertium": (3, "mysticalagriculture:infusion_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
     },
     "chapter_7_halcyon": {
+        "insanium": (2, ("mysticalagriculture:supremium_essence", 8)),
         "journal": (5, ("minecraft:lightning_rod", 4)),
         "waygate": (5, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})),
         "halcyon": (5, "minecraft:totem_of_undying"), "teleporter": (4, "mekanism:teleportation_core"), "portable": (2, ("mekanism:energy_tablet", 2)),

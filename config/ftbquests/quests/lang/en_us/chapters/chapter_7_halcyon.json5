@@ -1,6 +1,8 @@
 {
 	"quest.070476C941A48577.quest_desc": ["A Storm Core, four netherite ingots, an End Crystal, two charged ender pearls and a Heart of the Sea.", "", "It sets the weather in the chunk it stands in: clear, rain, thunderstorm or snowstorm. In Halcyon it can also call a storm (a tornado to watch, a supercell, a hurricane, an earthquake or a tsunami), so you can make your own hail and shaken sand. Back home it can keep your base dry, water your crops, or hold a thunderstorm for charged endermen."],
 	"quest.070476C941A48577.title": "Weather Controller",
+	"quest.08231979C484B2F5.quest_desc": ["Mystical Agradditions adds a sixth tier. Four Supremium Essence round any infusion crystal make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
+	"quest.08231979C484B2F5.title": "Insanium",
 	"quest.0C396C6C9E04B15F.quest_desc": ["Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Each Storm Core takes two."],
 	"quest.0C396C6C9E04B15F.title": "Shaken Sand",
 	"quest.0CD30283D3FACB0B.quest_desc": ["Set a Weather Controller to clear skies and its chunk is shielded: tornadoes, hail and storm lightning can't touch it. Put one under your Halcyon base, or under the Waygate, and you'll have somewhere safe to stand."],

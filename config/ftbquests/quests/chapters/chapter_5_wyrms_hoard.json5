@@ -2241,6 +2241,54 @@
 					xp_levels: 5
 				}
 			]
+		},
+		{
+			id: "34FE8402081E007B",
+			x: 5.25,
+			y: 13,
+			dependencies: ["1DC36BBB80A26DA8"],
+			optional: true,
+			icon: {
+				id: "agritechevolved:basic_planter",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "48580835695E7A51",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(agritechevolved:basic_planter_items)"
+						}
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "432EA65D527A2DD1",
+					type: "item",
+					item: {
+						id: "minecraft:hopper",
+						count: 1
+					}
+				},
+				{
+					id: "6B0DC7A389068EAB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "4BDB0E18C4702540",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
 		}
 	],
 	quest_links: [ ],

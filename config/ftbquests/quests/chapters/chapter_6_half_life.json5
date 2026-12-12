@@ -2583,6 +2583,91 @@
 					xp_levels: 15
 				}
 			]
+		},
+		{
+			id: "4F86531054D3921A",
+			x: 2.25,
+			y: -5.25,
+			dependencies: ["6A1A44D65B8562E2"],
+			optional: true,
+			tasks: [
+				{
+					id: "331F426850E13F07",
+					type: "item",
+					item: {
+						id: "matc:inferium_crystal",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2B7CFBAACD69E6B2",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_shard",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "00981311A2D735B0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "54FA8426977E9DF8",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "0F39C49A070E8532",
+			x: 3.75,
+			y: -9.75,
+			dependencies: ["148F65E415C34C34"],
+			optional: true,
+			tasks: [
+				{
+					id: "6E64E2AFB7BE608D",
+					type: "item",
+					item: {
+						id: "mysticalautomation:farmer",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7E0D3C8C77BA8481",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "2E4FF2EEFC36CAA2",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0E03082D9025E3A7",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
 		}
 	],
 	quest_links: [ ],

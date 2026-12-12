@@ -1536,8 +1536,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Lasers and A Factory Manager (chapter 4, after Ore Tripling).
 - [x] Mining Gadgets, Additional Enchanted Miner: mining. *Built,* optional, in chapter 3 (they need only diamonds,
   obsidian and power): Mining Gadget off Diamonds!, A Quarry off Obsidian.
-- [ ] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
-  automation, beside Mystical Agriculture.
+- [x] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
+  automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), Tiered
+  Crystals and Mystical Automation (chapter 6, off the Infusion Crystal and altar), Insanium (chapter 7, off
+  Supremium).
 - [ ] Building Gadgets, Charging Gadgets.
 - [ ] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5).
 - [ ] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red, Utilitarian: small utilities.
