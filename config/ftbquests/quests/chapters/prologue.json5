@@ -1160,9 +1160,10 @@
 		},
 		{
 			id: "045D9AB85FAD8BE9",
-			x: 15.5,
-			y: 3,
+			x: 20.5,
+			y: 1.5,
 			dependencies: ["3B68FFF160B74111"],
+			hide_dependency_lines: true,
 			tasks: [
 				{
 					id: "67666B72AB4E76B3",
@@ -1552,7 +1553,7 @@
 			y: 0,
 			shape: "rsquare",
 			size: 1.5,
-			dependencies: ["2548862D5E383B91"],
+			dependencies: ["2548862D5E383B91", "045D9AB85FAD8BE9"],
 			tasks: [
 				{
 					id: "7AD208EE2FA5AD3A",

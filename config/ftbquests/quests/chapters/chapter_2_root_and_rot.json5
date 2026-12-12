@@ -989,7 +989,10 @@
 			y: 3,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["544CF395EAFB56D1"],
+			dependencies: ["544CF395EAFB56D1", "31F5589E489426EA"],
+			dep_control_pts: {
+				"31F5589E489426EA": [16.6548, 0.0714, 18.2381, 2.0714]
+			},
 			tasks: [
 				{
 					id: "334F1FD4830FBE3F",
@@ -1026,7 +1029,7 @@
 		{
 			id: "45B70D1429A1FA1F",
 			x: 7,
-			y: 1.5,
+			y: 2.5,
 			dependencies: ["44A57F6F3CE1BF5C"],
 			optional: true,
 			tasks: [

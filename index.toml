@@ -38,15 +38,15 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "7ff37bec48534ef0903640db8e4cd09e8f788e5089a02a5cecc67c9efc0d5aed"
+hash = "0e870fb3caaacc2340205bf571efc0bfd306ce00bd788f2e5ac3d122602b284f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "de43231a352a53bf4cf202b3a7e320af83439949f34a27ebf95a8c0b2c4aa740"
+hash = "60517a8344904ccf5a31e778a56b8d800209c1ecf5c4231c5a2b1e381e536955"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "883fe2face91ae331798b8ef1d6875e98ca0fb7c88cb21a53164d0f3b0129bf5"
+hash = "8c9e3296b1c65b3cac0c386b2c16fe52400729ef5e25fd0796fe5a3d4c59b52b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
@@ -78,7 +78,7 @@ hash = "3903bf341ad0b9f5ad804543973e36f8ee861bf08ed77445923c5795526f0f2f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "16659aabff7a65ea6c741e1a3c71a1d816ba2efcedc2cc76bac5fcc8a0ee3acd"
+hash = "2adfeeb698457f1a6dbb1824f6a446a6ba8a90e4c0980820a72964676c466f7b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -94,15 +94,15 @@ hash = "df6ca8f2b5012c222a660a7c9bd6442ef9fca58ed1a28bd231890cb54f81658d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "002035206ce83d659115e9e75592a6f673c2b404f9208a468b59bf5e68d86dc6"
+hash = "e41c419100b453a6398d912811e5261d8cefa3b9b782fef7670520a67373eb29"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "be368e5c0787092ddd40f8a6a5db1bcd04895114fd5bfd21c9d76835a3b66242"
+hash = "187184f21cfa471418a5c02b45021219489f9dd919e3cbc64248e0cd59be426c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "79aa58b0ad38da746b16bdd5554e664f5651510743c6b6f0b1a9387893a8ff44"
+hash = "4b2bc3d20c773596c80ce1e4ca58ee5748a289d0f01285ed04bcf1df0f98f154"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
@@ -134,7 +134,7 @@ hash = "cd2b8df2a955064480d1db38479b752ba97e495b4b959876c763822c3f046cb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "322f4cf70260f480402b1ba6960800071ad4a9899e5b5746a3fc84facc1fdc9c"
+hash = "08ebe1292e9582e0add281a0e19898ee0f26ec7ae137985dc36276cdcb64febd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"

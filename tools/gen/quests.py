@@ -52,9 +52,10 @@ def relic_rewards(): return [levels(10)]
 
 # ---------------------------------------------------------------- Prologue
 # Day one runs left to right along the middle row: wood, stone, the furnace, coal. From coal the chapter fans out:
-# ferrite (middle), copper (below it, with copper armor) and glass (below that) meet at the Vault Chest, and the brush after it leads to the
-# first journal. Iron, and Iron Vault's powered network, open chapter 1. The tips around the first quest are optional, and
-# so is the crafting table on a stick, under the crafting table.
+# ferrite (middle), copper (below it) and glass (below that) meet at the Vault Chest, and the brush after it leads to the
+# first journal. The copper armor sits under the brush, as the journal waits for it: its line from the copper ingot shows
+# only while it's pointed at, so it crosses nothing. Iron, and Iron Vault's powered network, open chapter 1. The tips
+# around the first quest are optional, and so is the crafting table on a stick, under the crafting table.
 p = Chapter("prologue", "prologue", "Prologue: The First Page", "Learn the basics, and find a journal nobody has read in a very long time.", "minecraft:brush", 0)
 p.q("welcome", 0, 0, "The Eternal Blade", [
     "Long ago, nine engineers called the Meridian built a machine to run their world, Halcyon. It learned to unmake whatever it touched, and they came to call it Entropy.",
@@ -158,12 +159,12 @@ p.q("copper_ingot", 15.5, 1.5, "Copper", [
 p.q("copper_furnace", 17, 1.5, "Faster Fires", [
     "Iron Furnaces makes better furnaces. A Copper Furnace (eight copper ingots around a furnace) already smelts faster than a plain one, and an upgrade kit improves it later without emptying it."],
     [item("ironfurnaces:copper_furnace")], deps=["copper_ingot"], rewards=[levels(2)])
-p.q("copper_armor", 15.5, 3, "Copper Armor", [
+p.q("copper_armor", 20.5, 1.5, "Copper Armor", [
     "Copper makes armor in the usual shapes: five ingots for a helmet, eight for a chestplate, seven for leggings, four for boots.",
     "",
-    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted."],
+    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
     [item("minecraft:copper_helmet"), item("minecraft:copper_chestplate"), item("minecraft:copper_leggings"), item("minecraft:copper_boots")],
-    deps=["copper_ingot"], rewards=[levels(2)])
+    deps=["copper_ingot"], rewards=[levels(2)], hide_lines=True)
 p.q("sand", 12.5, 4.5, "Sand", [
     "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],
     [tag("c:sands", 8, "Sand")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:sand")
@@ -198,7 +199,7 @@ p.q("journal_1", 22.25, 0, "The First Page", [
     "Follow the map to the dig site and brush the suspicious gravel in its pit (sand, if it's in a desert): the journal lies in the middle. Desert temples, desert wells and trail ruins sometimes hide one too. Use the journal once you have it: it's meant to be read.",
     "",
     "Corin Hale's journal is the first link in a chain. Every vault the Meridian sealed holds the next one."],
-    [item(EB + "journal_1")], deps=["brush"], rewards=[CODEX, levels(5)], shape="rsquare", size=1.5,
+    [item(EB + "journal_1")], deps=["brush", "copper_armor"], rewards=[CODEX, levels(5)], shape="rsquare", size=1.5,
     subtitle="Corin Hale's journal")
 p.q("codex", 24, 0, "The Meridian Codex", [
     "The Codex came with the journal. Its pages are blank for now.",
@@ -239,7 +240,7 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
     return c.q("vault", x, y, title, desc + ["", inside], task, deps=deps, rewards=rewards + [levels(15)], shape="hexagon", size=2.5)
 
 # ---------------------------------------------------------------- 1. Salt and Iron
-# Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield above, iron armor below),
+# Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield above),
 # the pickaxe, redstone, then Iron Vault's network and a choice of three ways to power it, and its patterns after the
 # network, three ways round to letting it craft. The sea runs along the top straight from the journal: a boat, then
 # shipwreck to buried treasure and warm ocean ruins to the Schematic. The compass comes off redstone, beside the Vault
@@ -247,7 +248,8 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 # amethyst for a spyglass, and Mekanism along the bottom: osmium first (the infuser and the generator both need it),
 # then power, then the infuser's three products (steel, circuits, alloy); steel casing plus circuits make the
 # Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every line to
-# reach it clear of them, and the vault beyond. No two lines cross.
+# reach it clear of them, and the vault beyond. The iron armor waits above the Astrolabe, beside the vault that needs
+# it: its line from the ingots shows only while it's pointed at. No two lines cross.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
@@ -270,10 +272,10 @@ c.q("iron_age", 3.25, -1.5, "Iron Age", [
 c.q("iron_furnace", 4.75, -1.5, "Hotter Fires", [
     "An Iron Furnace smelts faster again. Make one from eight iron ingots around a furnace, or upgrade your Copper Furnace in place with a Copper to Iron Furnace Upgrade."],
     [item("ironfurnaces:iron_furnace")], deps=["iron_ingot"], rewards=[levels(2)], optional=True)
-c.q("iron_armor", 3.25, 1.5, "Iron Armor", [
+c.q("iron_armor", 27.75, -2.25, "Iron Armor", [
     "Guardians' beams hurt, and so do the elder guardians' spikes. Each iron piece is its copper piece with iron ingots around it, filling the gap in the usual recipe; whatever was enchanted on the copper comes along."],
     [item("minecraft:iron_helmet"), item("minecraft:iron_chestplate"), item("minecraft:iron_leggings"), item("minecraft:iron_boots")],
-    deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)])
+    deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)], hide_lines=True)
 
 c.q("redstone", 6.25, 0, "Redstone", [
     "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
@@ -434,8 +436,8 @@ relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 27.75, 0, [
 vault_quest(c, 1, 30.5, 0, "Beneath the Monument", [
     "Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.",
     "",
-    "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer."],
-    [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
+    "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor."],
+    [structure("minecraft:monument", "Enter an ocean monument")], ["relic", "iron_armor"])
 c.q("guardian_farm", 30.5, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -443,7 +445,7 @@ ch.append(c)
 
 # ---------------------------------------------------------------- 2. Root and Rot
 # A Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum armor and
-# on to utherium armor. Utherium below it: clusters from the ore, then down into the Depths for dreadrock and
+# on to utherium armor, which Petra's vault waits for. Utherium below it: clusters from the ore, then down into the Depths for dreadrock and
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
 # catacombs and the Schematic run along the bottom. Mekanism's power storage hangs under the journal, and its Energy
 # Tablet runs straight across to the Censer on the right.
@@ -539,9 +541,9 @@ relic_quest(c, "purity_censer", "Purity Censer", 15.75, 3, [
     "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it."],
     ["schematic", "regalium", "paste", "utherium", "energy_tablet"])
 vault_quest(c, 2, 18.75, 3, "Into the Rot", [
-    "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
-    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic"])
-c.q("gloomgourds", 7, 1.5, "Gloomgourds", [
+    "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and your utherium armor, and go down."],
+    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
+c.q("gloomgourds", 7, 2.5, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 ch.append(c)
@@ -550,9 +552,10 @@ ch.append(c)
 # The road to the Locket runs across the top: fruit for the gold recipes, the outpost and its Schematic, then the
 # village, where emeralds buy a cartographer's way up to master and the woodland explorer map. Each lane ends in a
 # column that feeds the Locket on the right; the map leads past it to the mansion. Below the journal is the
-# preparation for the fight and the workshop: diamonds first, with the armor below them and obsidian beside them;
-# paper and obsidian to an enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None
-# of the lower lanes feed the Locket.
+# preparation for the fight and the workshop: diamonds first, with obsidian beside them and the armor further down, its
+# line clear of the Deep Learner's lane on its way up to the mansion, which waits for it; paper and obsidian to an
+# enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None of the lower lanes feed the
+# Locket.
 c = chapter(3, "chapter_3_shrouded_manor", "The Shrouded Manor", "Mirela Ost's vault, in a woodland mansion's secret rooms.", EB + "last_breath_locket")
 opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "Mirela sealed her vault in the secret rooms of a woodland mansion, among vindicators and evokers that hit hard.",
@@ -640,7 +643,7 @@ c.q("table", 4.75, 0.75, "Enchanting Table", [
 c.q("shelves", 6.25, 0.75, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
-c.q("armor", 1.75, 3, "Dressed for the Manor", [
+c.q("armor", 5.5, 4.75, "Dressed for the Manor", [
     "Vindicators' axes hit hard, and evokers' fangs bite up from the floor. Each diamond piece is its utherium piece with diamonds around it, filling the gap in the usual recipe: 24 diamonds for the set.",
     "",
     "Once the enchanting table is up, enchant it with Protection. Every set of armor from here to the end is crafted from this one, and the enchantments go all the way up."],
@@ -685,8 +688,8 @@ relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -3, [
     "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you."],
     ["schematic", "emeralds", "golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
-    "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below."],
-    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
+    "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
+    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map", "armor"])
 c.q("evokers", 13.5, 0.75, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)])
