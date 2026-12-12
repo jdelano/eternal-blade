@@ -1515,14 +1515,15 @@ from the same list of mods.
   on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
   `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
   `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
-- **The main theme, "The Eternal Blade"** (`client/ThemeMusic`, `registry/ModSounds`): about four minutes, made with a
-  free AI music generator from the prompt in `tools/gen/music/PROMPTS.md` (gentle piano and pads, a darker middle, the
-  melody returning hopeful), which also has the prompts for its variations still to make: Halcyon, the Fold's fight,
-  the ending and a short sting. It plays in place of vanilla's menu music, on the title screen and every other screen
-  shown with no world loaded, and under the legend's telling and the ending; in a world, vanilla's game music plays as
-  before. The source is `tools/gen/music/theme.mp3`; `tools/gen/music.py` brings it to -20 LUFS (between vanilla's
-  menu and game music; it came at -14) and writes it as Ogg Vorbis. Before the pack is published, check the
-  generator's terms allow handing the track out with it: some free plans don't.
+- **The main theme, "The Eternal Blade"** (`client/ThemeMusic`, `registry/ModSounds`): about four minutes, made on
+  makebestmusic.com's free plan (an AI music generator) from the prompt in `tools/gen/music/PROMPTS.md` (gentle piano
+  and pads, a darker middle, the melody returning hopeful), which also has the prompts for its variations still to
+  make: Halcyon, the Fold's fight, the ending and a short sting. It plays in place of vanilla's menu music, on the
+  title screen and every other screen shown with no world loaded, and under the legend's telling and the ending; in a
+  world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`; `tools/gen/music.py` brings
+  it to -20 LUFS (between vanilla's menu and game music; it came at -14) and writes it as Ogg Vorbis. Before the pack
+  is published, check makebestmusic.com's terms allow handing a free-plan track out with it, and whether they want
+  credit: some free plans don't allow it.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

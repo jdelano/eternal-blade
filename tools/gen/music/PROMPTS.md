@@ -10,7 +10,8 @@ Check its terms allow handing the music out with the pack: some free plans don't
 
 ## theme.mp3: the main theme, "The Eternal Blade"
 
-Plays on the title screen and every other screen with no world loaded, under the legend's telling and under the ending.
+Made on makebestmusic.com's free plan. Plays on the title screen and every other screen with no world loaded, under
+the legend's telling and under the ending.
 
 **Style:** ambient instrumental, gentle solo piano, warm analog synth pads, soft strings, slow tempo around 70 bpm,
 wistful and hopeful, spacious reverb, video game soundtrack
