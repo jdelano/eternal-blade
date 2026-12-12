@@ -620,9 +620,7 @@ c.q("altar", 5.25, -6.75, "The Infusion Altar", [
     [item("mysticalagriculture:infusion_altar"), item("mysticalagriculture:infusion_pedestal", 8)],
     deps=["seed_base", "chapter_1_salt_and_iron/gold"], rewards=[levels(2)])
 c.q("first_seeds", 7, -6, "Resource Seeds", [
-    "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are.",
-    "",
-    "Better seeds take better essence, which comes from an Infusion Crystal, and that needs a diamond."],
+    "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are."],
     [item("mysticalagriculture:wood_seeds"), item("mysticalagriculture:stone_seeds")], deps=["farm", "altar"], rewards=[levels(3)])
 c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
