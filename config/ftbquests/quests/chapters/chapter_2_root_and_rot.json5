@@ -1057,7 +1057,7 @@
 					id: "110579828F469D4D",
 					type: "item",
 					item: {
-						id: "minecraft:iron_ingot",
+						id: "minecraft:copper_ingot",
 						count: 1
 					},
 					count: 8

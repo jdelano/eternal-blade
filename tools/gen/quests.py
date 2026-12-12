@@ -2583,7 +2583,7 @@ REWARDS = {
     },
     "chapter_2_root_and_rot": {
         "underground_village": (1, ("minecraft:lantern", 4)),
-        "coil": (1, ("minecraft:iron_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:iron_ingot", 8)),
+        "coil": (1, ("minecraft:copper_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:iron_ingot", 8)),
         "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),
         "copper_jetpack": (2, ("minecraft:redstone", 16)), "iron_cell": (1, ("minecraft:redstone", 8)),
         "iron_thruster": (2, ("minecraft:iron_ingot", 8)), "iron_capacitor": (1, ("minecraft:redstone", 8)),
