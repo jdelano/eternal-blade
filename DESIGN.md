@@ -1646,7 +1646,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   wants flying). The pack turns the wooden and stone jetpacks off (config/ironjetpacks/jetpacks, John's call), so copper
   is the only first jetpack, built a part at a time (coil, cell, thrusters, capacitor, strap); it waits for somewhere to charge
   it, a Wind Generator or an Energy Cube, either one (their charge slots; John's call, in place of a cheaper
-  Chargepad). The iron jetpack upgrades the copper one, its parts a step at a time. With wood gone, iron parts take
+  Chargepad). The Catalyst waits for the copper jetpack, so it's built before the Undergarden (John's call). The iron jetpack
+  upgrades the copper one, its parts a step at a time, and is optional. With wood gone, iron parts take
   Basic Coils in place of Advanced ones; gold still takes Advanced, diamond Elite and emerald Ultimate. A Diamond Jetpack,
   optional, in chapter 5.
 - [x] Item Collectors, Ranged Pumps, Energy Meter: small utilities. *Built,* optional: Energy Meter (chapter 2, after
