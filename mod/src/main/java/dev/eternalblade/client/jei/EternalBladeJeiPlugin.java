@@ -1,5 +1,15 @@
 package dev.eternalblade.client.jei;
 
+import dev.eternalblade.loot.RemovedItems;
+import java.util.Collection;
+import java.util.List;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.ITypedIngredient;
+import mezz.jei.api.runtime.IIngredientManager;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.item.ItemStack;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.client.ForgeRecipes;
 import dev.eternalblade.forge.EternalForgeBlockEntity;
@@ -57,6 +67,34 @@ public class EternalBladeJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(FORGING, ModBlocks.ETERNAL_FORGE.get());
+    }
+
+    /**
+     * Keeps the items the pack took out of the game ({@link RemovedItems#TAG}) out of JEI's list. The tag that hides them
+     * ({@code c:hidden_from_recipe_viewers}) works only on what JEI lists as it starts, and Corail Tombstone adds its
+     * scrolls' and tablets' "ancient", "enchanted" and "engraved" kinds afterwards; so they're taken out once every
+     * plugin has started, and again whenever more are added.
+     */
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        IIngredientManager ingredients = runtime.getIngredientManager();
+        Minecraft.getInstance().schedule(() -> removeRemoved(ingredients));
+        ingredients.registerIngredientListener(new IIngredientManager.IIngredientListener() {
+            @Override
+            public <V> void onIngredientsAdded(IIngredientHelper<V> helper, Collection<ITypedIngredient<V>> added) {
+                if (added.stream().anyMatch(ingredient -> ingredient.getItemStack().filter(RemovedItems::removed).isPresent())) {
+                    Minecraft.getInstance().schedule(() -> removeRemoved(ingredients));
+                }
+            }
+
+            @Override
+            public <V> void onIngredientsRemoved(IIngredientHelper<V> helper, Collection<ITypedIngredient<V>> removed) {}
+        });
+    }
+
+    private static void removeRemoved(IIngredientManager ingredients) {
+        List<ItemStack> removed = ingredients.getAllItemStacks().stream().filter(RemovedItems::removed).toList();
+        if (!removed.isEmpty()) ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, removed);
     }
 
     @Override
