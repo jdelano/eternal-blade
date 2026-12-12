@@ -548,7 +548,8 @@ ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
 # The road to the Locket runs across the top: fruit for the gold recipes, the outpost and its Schematic, then the
-# village, where emeralds buy a cartographer's way up to master and the woodland explorer map. Each lane ends in a
+# village, with emeralds above it: Easy Villagers carries a villager home into a Trader, where it becomes a cartographer
+# and the emeralds buy its way up to master and the woodland explorer map. A Breeder hangs off the Trader. Each lane ends in a
 # column that feeds the Locket on the right; the map leads past it to the mansion. Below the journal is the
 # preparation for the fight and the workshop: diamonds first, with the armor below them and obsidian beside them;
 # paper and obsidian to an enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None
@@ -560,49 +561,60 @@ opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "The illagers raided her camp and carried her Schematic off to one of their outposts. Only a master cartographer sells the map to the mansion, so you'll need a village, and plenty of emeralds."])
 
 # Gold for the Locket
-c.q("fruit", 0, -5.5, "Fruit for the Locket", [
+c.q("fruit", 0, -7.75, "Fruit for the Locket", [
     "The Locket takes a golden apple and a glistering melon slice.",
     "",
     "Apples drop now and then from oak and dark oak leaves, and an apprentice farmer sells four for an emerald. Melons grow wild in jungles: break one for slices, and craft a slice into seeds to plant on farmland. The stem grows melons on the block beside it."],
     [item("minecraft:apple"), item("minecraft:melon_slice")], deps=["journal"], rewards=[levels(1)], icon="minecraft:melon_slice")
-c.q("golden_apple", 1.75, -6.25, "Golden Apple", [
+c.q("golden_apple", 1.75, -8.5, "Golden Apple", [
     "Eight gold ingots around an apple. Eaten, it heals you and gives you a few hearts of Absorption: worth carrying into the mansion as well as into the Locket."],
     [item("minecraft:golden_apple")], deps=["fruit", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("glistering", 1.75, -4.75, "Glistering Melon", [
+c.q("glistering", 1.75, -7, "Glistering Melon", [
     "Eight gold nuggets around a melon slice. A gold ingot breaks into nine nuggets.",
     "",
     "A master farmer sells three for four emeralds, if you'd rather raise one."],
     [item("minecraft:glistering_melon_slice")], deps=["fruit", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
 
 # The outpost
-c.q("shield", 1.75, -3.25, "Shield", [
+c.q("shield", 1.75, -5.5, "Shield", [
     "Pillagers shoot crossbows. A shield (six planks around an iron ingot, in a Y) blocks the bolts while you hold it up with right-click.",
     "",
     "An axe hit knocks a shield down for a few seconds, and vindicators carry axes, so don't lean on it in the mansion."],
     [item("minecraft:shield")], deps=["journal"], rewards=[levels(1)])
-c.q("outpost", 3.25, -3.25, "Pillager Outpost", [
+c.q("outpost", 3.25, -5.5, "Pillager Outpost", [
     "The illagers took Mirela's Schematic to one of their outposts: a dark wooden watchtower on open ground or in the mountains, with pillagers all around and sometimes a caged iron golem.",
     "",
     "The captain carries a banner. Killing it drops an Ominous Bottle: drinking one brings a raid down on the next village you enter, and the later waves bring evokers."],
     [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["shield"], rewards=[levels(2)])
-c.q("schematic", 4.75, -3.25, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
+c.q("schematic", 4.75, -5.5, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
     [item(EB + "schematic_locket")], deps=["outpost"], rewards=[levels(3)], shape="diamond")
 
 # The village and the map
-c.q("village", 1.75, -1.5, "Villagers", [
+c.q("village", 1.75, -2.25, "Villagers", [
     "Find a village. Villagers trade for emeralds, and with enough trading one of them will sell you the woodland explorer map."],
     [structure("#minecraft:village", "Find a village")], deps=["journal"], rewards=[levels(2)])
-c.q("emeralds", 3.25, -1.5, "Emeralds", [
+c.q("carry", 3.25, -2.25, "Carry a Villager", [
+    "Easy Villagers lets you pick a villager up: sneak and right-click it, and it goes in your inventory like an item. Right-click a block with it to set it down again. A villager in your pocket is safe from zombies and can't wander off, so bring home the ones you want."],
+    [item("easy_villagers:villager")], deps=["village"], rewards=[levels(1)])
+c.q("trader", 4.75, -2.25, "A Trader", [
+    "Glass panes around a redstone dust, over three iron ingots. Put a villager in it and its workstation in the other slot, and it trades through the glass as it would in a village, anywhere you like, and restocks every minute or two instead of twice a day. A villager with no job takes the job of the workstation you give it.",
+    "",
+    "Until you've traded with a villager, Cycle Trades on its trading screen rolls it new offers."],
+    [item("easy_villagers:trader")], deps=["carry"], rewards=[levels(2)])
+c.q("breeder", 6.25, -0.75, "A Breeder", [
+    "Glass panes around a bed, over iron ingots and planks. Two villagers and food (bread, carrots, potatoes or beetroot) make a baby villager now and then: a new villager with no job, to grow up and give a workstation. An Incubator (white wool where the bed goes) grows babies up faster."],
+    [item("easy_villagers:breeder")], deps=["trader"], optional=True, rewards=[levels(1)])
+c.q("emeralds", 3.25, -3.75, "Emeralds", [
     "Every villager with a job buys something for an emerald: a farmer 20 wheat (or 26 potatoes, or 22 carrots), a fletcher 32 sticks, a librarian 24 paper. Emerald ore turns up in mountains too.",
     "",
     "The map costs 14, a cartographer's other trades take more, and the Locket needs two."],
     [item("minecraft:emerald", 16)], deps=["village"], rewards=[levels(1)])
-c.q("cartographer", 4.75, -0.75, "A Cartographer", [
-    "A villager's job comes from the workstation it claims. A cartographer's is the cartography table: two paper above four planks. Set one down near a villager in plain robes (no apron, hat or tools) and it takes the job. Green-robed villagers never work.",
+c.q("cartographer", 6.25, -2.25, "A Cartographer", [
+    "A villager's job comes from its workstation. A cartographer's is the cartography table: two paper above four planks. Put one in your Trader with a villager in plain robes (no apron, hat or tools), or set one down near such a villager in a village, and it takes the job. Green-robed villagers never work.",
     "",
-    "Trade with it once to fix it in the job: until then, breaking the table can send it back to looking for work."],
-    [check("I have a cartographer")], deps=["emeralds"], rewards=[levels(1)], icon="minecraft:cartography_table")
-c.q("master", 6.25, -0.75, "A Master Cartographer", [
+    "Trade with it once to fix it in the job: until then, taking the table away can send it back to looking for work."],
+    [check("I have a cartographer")], deps=["trader", "emeralds"], rewards=[levels(1)], icon="minecraft:cartography_table")
+c.q("master", 7.75, -2.25, "A Master Cartographer", [
     "The woodland explorer map is a master's trade, so your cartographer has to work up through all five levels. Every trade earns it experience; the bar at the top of its trading screen shows how close it is to the next level.",
     "",
     "Novice: buys 24 paper for an emerald, sells empty maps.",
@@ -611,9 +623,9 @@ c.q("master", 6.25, -0.75, "A Master Cartographer", [
     "Expert: sells item frames and banners.",
     "Master: sells the woodland explorer map.",
     "",
-    "It restocks at its table a couple of times a day. If you'd rather not trade at all, an Explorer's Compass (chapter 1) finds woodland mansions too: tick this quest and the next."],
+    "In a Trader it restocks every minute or two; at a table in a village, only a couple of times a day. If you'd rather not trade at all, an Explorer's Compass (chapter 1) finds woodland mansions too: tick this quest and the next."],
     [check("My cartographer is a master")], deps=["cartographer"], rewards=[levels(3)], icon="minecraft:filled_map")
-c.q("map", 7.75, -0.75, "The Woodland Explorer Map", [
+c.q("map", 9.25, -2.25, "The Woodland Explorer Map", [
     "Fourteen emeralds and a compass buy the map. Mansions stand deep in dark forests, often a thousand blocks or more away, so pack for a long trip: food, a bed, and a way home."],
     [check("I know where a woodland mansion is")], deps=["master", "chapter_1_salt_and_iron/north"], rewards=[levels(2)],
     icon="minecraft:filled_map")
@@ -679,7 +691,7 @@ c.q("configurator", 0, 6, "Configurator", [
     "Every Mekanism machine's screen has a side-configuration tab: set a side to output and turn on auto-eject, and results push themselves into whatever sits there. The Configurator does the same in the world, and can rotate and wrench machines."],
     [item("mekanism:configurator")], deps=["smelter", "chapter_1_salt_and_iron/steel"], rewards=[levels(1)])
 
-relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -3, [
+relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -4.5, [
     "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
     "",
     "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you."],
@@ -2167,6 +2179,7 @@ REWARDS = {
         "glistering": (2, ("minecraft:gold_nugget", 9)),
         "shield": (1, ("minecraft:arrow", 16)), "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)),
         "village": (3, ("minecraft:emerald", 4)), "emeralds": (2, ("minecraft:paper", 24)),
+        "carry": (1, ("minecraft:glass_pane", 6)), "trader": (2, "minecraft:cartography_table"), "breeder": (1, ("minecraft:bread", 12)),
         "cartographer": (2, ("minecraft:glass_pane", 22)), "master": (3, "minecraft:compass"), "map": (3, "minecraft:saddle"),
         "paper": (1, ("minecraft:sugar_cane", 8)), "books": (1, ("minecraft:leather", 4)), "diamonds": (3, "minecraft:diamond"), "obsidian": (2, ("minecraft:obsidian", 4)),
         "table": (2, ("minecraft:lapis_lazuli", 16)), "shelves": (3, ("minecraft:experience_bottle", 8)),

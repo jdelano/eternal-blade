@@ -59,8 +59,11 @@
 		{
 			id: "67436919B6739833",
 			x: 0,
-			y: -5.5,
+			y: -7.75,
 			dependencies: ["4FF0991C39536C0B"],
+			dep_control_pts: {
+				"4FF0991C39536C0B": [0.4286, -2.1548, 0.4286, -4.7381]
+			},
 			icon: {
 				id: "minecraft:melon_slice",
 				count: 1
@@ -113,7 +116,7 @@
 		{
 			id: "4504DDABBDD4F6CD",
 			x: 1.75,
-			y: -6.25,
+			y: -8.5,
 			dependencies: ["67436919B6739833", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -155,7 +158,7 @@
 		{
 			id: "5DBC5E8A50907C1C",
 			x: 1.75,
-			y: -4.75,
+			y: -7,
 			dependencies: ["67436919B6739833", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -197,7 +200,7 @@
 		{
 			id: "061A68214CA42D93",
 			x: 1.75,
-			y: -3.25,
+			y: -5.5,
 			dependencies: ["4FF0991C39536C0B"],
 			tasks: [
 				{
@@ -238,7 +241,7 @@
 		{
 			id: "7C1ECCE33AF19034",
 			x: 3.25,
-			y: -3.25,
+			y: -5.5,
 			dependencies: ["061A68214CA42D93"],
 			tasks: [
 				{
@@ -275,7 +278,7 @@
 		{
 			id: "3ECFD9FD4CED0809",
 			x: 4.75,
-			y: -3.25,
+			y: -5.5,
 			shape: "diamond",
 			dependencies: ["7C1ECCE33AF19034"],
 			tasks: [
@@ -318,7 +321,7 @@
 		{
 			id: "305CE69A0AD59E3F",
 			x: 1.75,
-			y: -1.5,
+			y: -2.25,
 			dependencies: ["4FF0991C39536C0B"],
 			tasks: [
 				{
@@ -354,9 +357,133 @@
 			]
 		},
 		{
+			id: "3FDCA74757F97832",
+			x: 3.25,
+			y: -2.25,
+			dependencies: ["305CE69A0AD59E3F"],
+			tasks: [
+				{
+					id: "29DD4E65F363D167",
+					type: "item",
+					item: {
+						id: "easy_villagers:villager",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4A1405E7EB997478",
+					type: "item",
+					item: {
+						id: "minecraft:glass_pane",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "7778ED300F4706D6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "12202FBCC2777FD7",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3D3F6C439FA5E73B",
+			x: 4.75,
+			y: -2.25,
+			dependencies: ["3FDCA74757F97832"],
+			tasks: [
+				{
+					id: "0B0761B6CA4407E0",
+					type: "item",
+					item: {
+						id: "easy_villagers:trader",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "678815FCC6C0945C",
+					type: "item",
+					item: {
+						id: "minecraft:cartography_table",
+						count: 1
+					}
+				},
+				{
+					id: "5151AE85333F05E9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4B722043CC342750",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "4099E5B7E94DCCFF",
+			x: 6.25,
+			y: -0.75,
+			dependencies: ["3D3F6C439FA5E73B"],
+			optional: true,
+			tasks: [
+				{
+					id: "2C3318267F94E519",
+					type: "item",
+					item: {
+						id: "easy_villagers:breeder",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1236ED6BBEBB4A8B",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 12
+				},
+				{
+					id: "20E15424915AD922",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "73D24601E7206815",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "023003ED55338F17",
 			x: 3.25,
-			y: -1.5,
+			y: -3.75,
 			dependencies: ["305CE69A0AD59E3F"],
 			tasks: [
 				{
@@ -398,9 +525,9 @@
 		},
 		{
 			id: "36A9634F0A384A88",
-			x: 4.75,
-			y: -0.75,
-			dependencies: ["023003ED55338F17"],
+			x: 6.25,
+			y: -2.25,
+			dependencies: ["3D3F6C439FA5E73B", "023003ED55338F17"],
 			icon: {
 				id: "minecraft:cartography_table",
 				count: 1
@@ -439,8 +566,8 @@
 		},
 		{
 			id: "19DCB22BBC681848",
-			x: 6.25,
-			y: -0.75,
+			x: 7.75,
+			y: -2.25,
 			dependencies: ["36A9634F0A384A88"],
 			icon: {
 				id: "minecraft:filled_map",
@@ -479,8 +606,8 @@
 		},
 		{
 			id: "70C34DBB14400F02",
-			x: 7.75,
-			y: -0.75,
+			x: 9.25,
+			y: -2.25,
 			dependencies: ["19DCB22BBC681848", "6F5A04311254438B"],
 			icon: {
 				id: "minecraft:filled_map",
@@ -1166,15 +1293,15 @@
 		{
 			id: "4570E3C8E092AE3F",
 			x: 11,
-			y: -3,
+			y: -4.5,
 			shape: "gear",
 			size: 2,
 			dependencies: ["3ECFD9FD4CED0809", "023003ED55338F17", "4504DDABBDD4F6CD", "5DBC5E8A50907C1C", "58F2B1565B1EF3FE", "5153E6DBCC831C64"],
 			dep_control_pts: {
-				"3ECFD9FD4CED0809": [7.6905, -2.3095, 9.7738, -2.2262],
-				"023003ED55338F17": [6.6905, -1.1429, 9.2738, -1.6429],
-				"4504DDABBDD4F6CD": [5.6905, -4.3095, 8.7738, -3.2262],
-				"5DBC5E8A50907C1C": [5.6905, -3.3095, 8.7738, -2.7262]
+				"3ECFD9FD4CED0809": [7.6905, -4.3095, 9.7738, -3.9762],
+				"023003ED55338F17": [6.6905, -3.1429, 9.2738, -3.3929],
+				"4504DDABBDD4F6CD": [5.6905, -6.3095, 8.7738, -4.9762],
+				"5DBC5E8A50907C1C": [5.6905, -5.3095, 8.7738, -4.4762]
 			},
 			tasks: [
 				{
