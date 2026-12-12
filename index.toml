@@ -10,7 +10,7 @@ hash = "4c040530fe1784af5b75b062f797e2ddfb9e20dfc8d64e206e86015e54fc7b88"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "ea3be29ebd078449013079535e540bb7e7ac3232b343f268b0832592d0c95e3d"
+hash = "c44ca046d202d866bc942fdb91ffc5e96192625d1116434467768f7ac3533354"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_level_loading_screen.txt"
@@ -19,6 +19,10 @@ hash = "03ae7f630fd3a26ceababb9b2136e4772222b7fa37cd0139d7160f1f3980779c"
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_message_screen.txt"
 hash = "3361f7046aade5d2ef6638d604b8e3547f6a34487acded0d091d26e17130e11b"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_progress_screen.txt"
+hash = "f53de8adad805405a9f1cc48163bebac66e6c3bae847752aaeec4c181c78d521"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
