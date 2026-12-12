@@ -22,12 +22,14 @@ public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
     private static final int PANEL = 0xFF16202E, EDGE_LIGHT = 0xFF57758F, EDGE_DARK = 0xFF0B1018, SLOT = 0xFF0E141E,
             SLOT_EDGE = 0xFF2C3A4F, SEAM = 0xFF3C6EAA, BLUE = 0xFF8FD8FF, BLUE_DEEP = 0xFF1E3A5C, SHORT = 0xFFFFB347,
             SHORT_DEEP = 0xFF4A3414, TEXT = 0xFFE4F2FF, MUTED = 0xFF9DB4C8, WARN = 0xFFFF9A7A;
-    private static final int BAR_X = 8, BAR_W = 160, BAR_H = 8;
+    private static final int BAR_X = 8, BAR_W = FoldGateMenu.WIDTH - 16, BAR_H = 8;
     /** Where each bar's label and the bar itself sit. */
     private static final int HELD_Y = 66, RATE_Y = 92, NOTE_Y = 116;
 
     public FoldGateScreen(FoldGateMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 218);
+        // Tall enough for the inventory and the hotbar under it, with the margin a chest's screen has.
+        super(menu, inventory, title, FoldGateMenu.WIDTH, FoldGateMenu.INVENTORY_Y + 82);
+        this.inventoryLabelX = FoldGateMenu.INVENTORY_X;
         this.inventoryLabelY = FoldGateMenu.INVENTORY_Y - 12;
     }
 
