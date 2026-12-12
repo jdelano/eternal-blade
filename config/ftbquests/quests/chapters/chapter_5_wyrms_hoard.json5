@@ -107,6 +107,10 @@
 			x: 1.75,
 			y: -6.25,
 			dependencies: ["0E5327930D3D9E53"],
+			icon: {
+				id: "minecraft:end_portal_frame",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "18B4E705A6B386C4",
@@ -438,6 +442,10 @@
 			x: 7.75,
 			y: -6.25,
 			dependencies: ["577CF9A9FF581BE3"],
+			icon: {
+				id: "minecraft:purpur_block",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1AF167ED3EEEBBC6",
@@ -694,6 +702,10 @@
 			x: 1.75,
 			y: -3.25,
 			dependencies: ["18A8E39A3E53F916"],
+			icon: {
+				id: "minecraft:trial_spawner",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "6DB6CFFE7AB8B93E",
@@ -2033,6 +2045,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["4165F0F8E0F9C8A8"],
+			icon: {
+				id: "eternalblade:vault_door_5",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "7C045BC9E44A4012",

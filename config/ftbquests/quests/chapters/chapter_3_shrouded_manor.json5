@@ -243,6 +243,10 @@
 			x: 3.25,
 			y: -5.5,
 			dependencies: ["061A68214CA42D93"],
+			icon: {
+				id: "minecraft:crossbow",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1514A62510F0E42B",
@@ -323,6 +327,10 @@
 			x: 1.75,
 			y: -2.25,
 			dependencies: ["4FF0991C39536C0B"],
+			icon: {
+				id: "minecraft:bell",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1C09C68849F197E3",
@@ -1391,6 +1399,10 @@
 			dependencies: ["4570E3C8E092AE3F", "70C34DBB14400F02", "66FAE8460F5C8F84"],
 			dep_control_pts: {
 				"66FAE8460F5C8F84": [9.2381, 4.0714, 11.9048, 1.5714]
+			},
+			icon: {
+				id: "eternalblade:vault_door_3",
+				count: 1
 			},
 			tasks: [
 				{

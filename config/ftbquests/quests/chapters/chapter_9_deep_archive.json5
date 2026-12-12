@@ -463,6 +463,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["530A1F9F9776E8C7"],
+			icon: {
+				id: "eternalblade:vault_door_9",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "5A89C9C94D88DB4B",

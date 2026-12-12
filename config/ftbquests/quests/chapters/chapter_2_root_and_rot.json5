@@ -689,6 +689,10 @@
 			x: 4.25,
 			y: 4.5,
 			dependencies: ["1730D36D537AAE88"],
+			icon: {
+				id: "undergarden:cracked_depthrock_bricks",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "6E30975B2D420B7F",
@@ -1052,6 +1056,10 @@
 			dependencies: ["544CF395EAFB56D1", "31F5589E489426EA"],
 			dep_control_pts: {
 				"31F5589E489426EA": [16.6548, 0.5714, 18.2381, 3.0714]
+			},
+			icon: {
+				id: "eternalblade:vault_door_2",
+				count: 1
 			},
 			tasks: [
 				{

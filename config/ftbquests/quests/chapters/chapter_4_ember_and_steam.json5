@@ -793,6 +793,10 @@
 			x: 3.5,
 			y: -2,
 			dependencies: ["4863FF8CD4738974"],
+			icon: {
+				id: "minecraft:crying_obsidian",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1CECFA7F0FDFEA89",
@@ -1499,6 +1503,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["58BC01332D961895"],
+			icon: {
+				id: "eternalblade:vault_door_4",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "3043DE0A1C08B995",

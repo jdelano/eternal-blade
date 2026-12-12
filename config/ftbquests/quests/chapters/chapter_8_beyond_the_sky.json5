@@ -2263,6 +2263,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["21A12B547D6A9B01", "5C2FE9FB85320961"],
+			icon: {
+				id: "eternalblade:vault_door_8",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "5792DE851E07D59E",

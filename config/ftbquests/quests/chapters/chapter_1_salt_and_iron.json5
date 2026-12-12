@@ -835,6 +835,10 @@
 			x: 3,
 			y: -6.75,
 			dependencies: ["3F96BBB14091112D"],
+			icon: {
+				id: "minecraft:filled_map",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "42DA7014330512DD",
@@ -914,6 +918,10 @@
 			x: 3,
 			y: -5.25,
 			dependencies: ["3F96BBB14091112D"],
+			icon: {
+				id: "minecraft:suspicious_sand",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "3872385A58AEA6FB",
@@ -2246,6 +2254,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["612DA12C0B265BB7", "7DF50BE3A9D794F1"],
+			icon: {
+				id: "eternalblade:vault_door_1",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "74F4EC1B18C8269B",
