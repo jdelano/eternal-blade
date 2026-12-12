@@ -2243,6 +2243,95 @@
 			]
 		},
 		{
+			id: "38230F5D828208A0",
+			x: 4.75,
+			y: 0.25,
+			dependencies: ["4BAEBE80AED7FBB7"],
+			optional: true,
+			tasks: [
+				{
+					id: "142CD0ADDCE67F2A",
+					type: "item",
+					item: {
+						id: "ironjetpacks:jetpack",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "41EB24C185E0695E",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "01ACAB041B2A8DD5",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "261EDC6AA6041293",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3EC7A670F5816E44",
+			x: 6.25,
+			y: 0.25,
+			dependencies: ["38230F5D828208A0"],
+			optional: true,
+			tasks: [
+				{
+					id: "4C920853F601DC8A",
+					type: "item",
+					item: {
+						id: "ironjetpacks:jetpack",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:diamond"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "470D6CC87E768F56",
+					type: "item",
+					item: {
+						id: "minecraft:diamond",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1EEB7B59BCF53297",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7E24EA6181CA00F9",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "34FE8402081E007B",
 			x: 5.25,
 			y: 13,

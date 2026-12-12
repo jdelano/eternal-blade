@@ -1540,8 +1540,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), Tiered
   Crystals and Mystical Automation (chapter 6, off the Infusion Crystal and altar), Insanium (chapter 7, off
   Supremium).
-- [ ] Building Gadgets, Charging Gadgets.
-- [ ] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5).
+- [x] Building Gadgets, Charging Gadgets. *Built,* optional, in chapter 3 off Diamonds!: Building Gadgets, then A
+  Charging Station and Copy and Paste.
+- [x] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5). *Built,* optional: Iron
+  Jetpacks (any, from the wooden one up) and A Diamond Jetpack, after the Mekanism Jetpack.
 - [ ] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red, Utilitarian: small utilities.
 
 **Storage and economy**

@@ -718,17 +718,27 @@ c.q("evokers", 13.5, 0.75, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)])
 # Modular Routers, to feed machines. Optional.
-c.q("routers", 3.5, 4.5, "Modular Routers", [
+c.q("routers", 3.75, 6, "Modular Routers", [
     "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
     [item("modularrouters:modular_router"), item("modularrouters:puller_module_1"), item("modularrouters:sender_module_1")], deps=["factory"],
     optional=True, rewards=[levels(1)])
 # Mining Gadgets and Additional Enchanted Miner's quarry: digging with power. Optional.
-c.q("mining_gadget", 2.25, 3, "Mining Gadget", [
+c.q("mining_gadget", 3, 4.5, "Mining Gadget", [
     "Mining Gadgets digs with a laser, a whole area at a time, on power. Craft an Empty Upgrade (redstone, lapis, diamonds and a glass pane) into the gadget with diamonds, iron, gold and redstone, and charge it in any charger. A Modification Table takes upgrades in and out: size, range, Fortune or Silk Touch, a magnet, and more."],
     [item("mininggadgets:mininggadget"), item("mininggadgets:modificationtable")], deps=["diamonds"], optional=True, rewards=[levels(2)])
 c.q("quarry", 5.25, 3.75, "A Quarry", [
     "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
     [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
+# Building Gadgets and Charging Gadgets: building with power. Optional.
+c.q("gadgets", 5.25, 6.75, "Building Gadgets", [
+    "The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
+    [item("buildinggadgets2:gadget_building"), item("buildinggadgets2:gadget_exchanging")], deps=["diamonds"], optional=True, rewards=[levels(2)])
+c.q("charging", 6.75, 6.75, "A Charging Station", [
+    "Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a gadget, a Mining Gadget, an energy tablet. A coal block, iron, lapis and redstone."],
+    [item("charginggadgets:charging_station")], deps=["gadgets"], optional=True, rewards=[levels(1)])
+c.q("copy_paste", 6, 8.25, "Copy and Paste", [
+    "The Copy Paste Gadget copies an area (right-click two corners, then copy) and builds it again elsewhere, from blocks in your inventory: an emerald on either side of the redstone. The Template Manager saves a copy on paper as a Template, to keep or share. The Cut Paste Gadget (shears for the emeralds) lifts a build up and sets it down somewhere else; the Destruction Gadget (ender pearls) clears an area."],
+    [item("buildinggadgets2:gadget_copy_paste"), item("buildinggadgets2:template_manager")], deps=["gadgets"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
@@ -960,7 +970,8 @@ ch.append(c)
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
 # The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
 # shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
-# its ingredient: the trial chambers' breeze rod, the jetpack, the Elite Control Circuit, and Powah's energized steel
+# its ingredient: the trial chambers' breeze rod, the jetpack (Iron Jetpacks' optional pair after it), the Elite
+# Control Circuit, and Powah's energized steel
 # along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
 # everything, Mystical Agriculture: its two ores, then shards into prosperity metal and essence into a farm, which
 # meet in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal sits left of the first column, so its lines fan out.
@@ -1150,6 +1161,20 @@ c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
     "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
 # Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
+# Iron Jetpacks: flight on power. Optional.
+c.q("iron_jetpack", 4.75, 0.25, "Iron Jetpacks", [
+    "Iron Jetpacks fly on power instead of hydrogen, and each one is crafted from the one before. The first is wooden, and holds half a minute of thrust.",
+    "",
+    "A Basic Coil is four iron ingots and two redstone around a stick; a Strap is three leather between two iron nuggets. An Energy Cell is a coil between two planks, with redstone above and below. A Thruster is a cell with three coils and four planks around it, over a furnace; a Capacitor is three cells between six planks. Planks around a capacitor and the strap, with a thruster under either side, make the jetpack.",
+    "",
+    "Wear it on your chest or in a Curios back slot, charge it, and hold jump. V turns the engine on and off, and H hovers."],
+    [item("ironjetpacks:jetpack", title="Any Iron Jetpack")], deps=["jetpack"], optional=True, rewards=[levels(1)])
+c.q("diamond_jetpack", 6.25, 0.25, "A Diamond Jetpack", [
+    "Each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: stone or copper, then iron or bronze, then gold or steel, then diamond. Iron and gold parts take coils of gold ingots in place of iron, and diamond parts coils of diamonds.",
+    "",
+    "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs five times as fast as a wooden one. Emerald, with emerald coils, is the last."],
+    [item("ironjetpacks:jetpack", title="A diamond jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}, match="fuzzy")],
+    deps=["iron_jetpack"], optional=True, rewards=[levels(2)])
 c.q("planter", 5.25, 13, "A Planter", [
     "Agritech: Evolved's Planter grows a crop in a box: planks round a hopper. Put in soil (dirt or farmland; essence farmland grows more) and a seed, Mystical Agriculture's included, and it grows and harvests into its own slots, ready to pipe out. Mulch and Infused Farmland grow it faster, and so does a Cloche set on top."],
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
@@ -2252,6 +2277,9 @@ REWARDS = {
     },
     "chapter_3_shrouded_manor": {
         "mining_gadget": (2, ("minecraft:lapis_lazuli", 8)), "quarry": (3, ("minecraft:glowstone_dust", 8)),
+        "gadgets": (1, ("minecraft:lapis_lazuli", 16)),
+        "charging": (1, ("minecraft:coal_block", 4)),
+        "copy_paste": (2, ("minecraft:emerald", 4)),
         "routers": (1, ("minecraft:gold_nugget", 9)),
         "journal": (5, ("minecraft:emerald", 4)),
         "fruit": (1, ("minecraft:melon_seeds", 4)), "golden_apple": (2, ("minecraft:apple", 2)),
@@ -2295,6 +2323,7 @@ REWARDS = {
         "netherite_armor": (5, "minecraft:netherite_upgrade_smithing_template"), "red_canister": (3, ("minecraft:bone", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "iron_jetpack": (1, ("minecraft:redstone", 16)), "diamond_jetpack": (2, ("minecraft:diamond", 4)),
         "planter": (1, ("minecraft:hopper", 1)),
         "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),
         "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)),
