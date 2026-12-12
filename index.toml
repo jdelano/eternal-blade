@@ -78,7 +78,7 @@ hash = "725b428cb36d5cb844d97fc53814c6eb60a34f0277f040528ed658f29e3e2e79"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "080e6abda5efd8dbfdeda928852a71e1a35d841eaaae792933d8302500479963"
+hash = "642231fbda31424db171bdfac22805c1581151176161f875bacfadea79fbeb23"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -134,7 +134,7 @@ hash = "cd2b8df2a955064480d1db38479b752ba97e495b4b959876c763822c3f046cb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "d62b55e7c7fd9e75ffcc952406afae5d0aae83506a499c8b1612bab1d47e841b"
+hash = "322f4cf70260f480402b1ba6960800071ad4a9899e5b5746a3fc84facc1fdc9c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"

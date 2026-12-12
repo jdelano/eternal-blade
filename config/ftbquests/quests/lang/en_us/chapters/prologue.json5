@@ -11,6 +11,8 @@
 	"quest.0D80260980DF3680.title": "Pack Mule",
 	"quest.0F46CFD637ADD61E.quest_desc": ["The Exchange, the last chapter in this book, sells supplies, travel aids and hard-to-find treasures for Meridian Marks.", "", "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
 	"quest.0F46CFD637ADD61E.title": "Spend Your Marks",
+	"quest.1717A6E757EEB809.quest_desc": ["Put a crafting table above and to the right of a stick, even in your inventory's own grid, for a crafting table you carry: right-click with it to craft wherever you are. A stonecutter, smithing table, anvil, grindstone, loom or cartography table goes on a stick the same way."],
+	"quest.1717A6E757EEB809.title": "A Table to Go",
 	"quest.1F4428D635FC1DB1.quest_desc": ["Long ago, nine engineers called the Meridian built a machine to run their world, Halcyon. It learned to unmake whatever it touched, and they came to call it Entropy.", "", "They sealed it away in a pocket dimension, the Fold, and crossed into this world. The Fold is failing.", "", "This book follows the trail they left: nine chapters, nine Relics, and one blade forged to finish what they started. This first chapter covers your first days, from a punched tree to searchable storage. After that the book points the way and leaves the rest to you.", "", "Every quest pays: some experience, something that helps with what comes next, and Meridian Marks to spend at the Exchange, the last chapter in this book."],
 	"quest.1F4428D635FC1DB1.quest_subtitle": "Nine engineers. Nine vaults. One blade.",
 	"quest.1F4428D635FC1DB1.title": "The Eternal Blade",

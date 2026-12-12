@@ -53,7 +53,8 @@ def relic_rewards(): return [levels(10)]
 # ---------------------------------------------------------------- Prologue
 # Day one runs left to right along the middle row: wood, stone, the furnace, coal. From coal the chapter fans out:
 # ferrite (middle), copper (below it, with copper armor) and glass (below that) meet at the Vault Chest, and the brush after it leads to the
-# first journal. Iron, and Iron Vault's powered network, open chapter 1. The tips around the first quest are optional.
+# first journal. Iron, and Iron Vault's powered network, open chapter 1. The tips around the first quest are optional, and
+# so is the crafting table on a stick, under the crafting table.
 p = Chapter("prologue", "prologue", "Prologue: The First Page", "Learn the basics, and find a journal nobody has read in a very long time.", "minecraft:brush", 0)
 p.q("welcome", 0, 0, "The Eternal Blade", [
     "Long ago, nine engineers called the Meridian built a machine to run their world, Halcyon. It learned to unmake whatever it touched, and they came to call it Entropy.",
@@ -115,6 +116,9 @@ p.q("coal", 12.5, 0, "Something to Burn", [
     [tag("minecraft:coals", 8, "Coal or charcoal")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:coal")
 
 # Around the camp
+p.q("crafting_stick", 4.5, 1.5, "A Table to Go", [
+    "Put a crafting table above and to the right of a stick, even in your inventory's own grid, for a crafting table you carry: right-click with it to craft wherever you are. A stonecutter, smithing table, anvil, grindstone, loom or cartography table goes on a stick the same way."],
+    [item("crafting_on_a_stick:crafting_table")], deps=["crafting_table"], rewards=[levels(1)], optional=True)
 p.q("chest", 4.5, -1.5, "Somewhere to Put It", [
     "Eight planks make a chest. A Vault Chest will replace most of them soon, but a plain chest is always handy: backpacks and Disk Drives are built around one."],
     [item("minecraft:chest")], deps=["crafting_table"], rewards=[levels(1)])
@@ -2101,7 +2105,7 @@ REWARDS = {
         "welcome": (5, ("minecraft:bread", 4)),
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
         "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),
-        "logs": (1, ("minecraft:oak_log", 4)), "planks": (1, ("minecraft:oak_planks", 8)), "crafting_table": (1, "minecraft:wooden_axe"),
+        "logs": (1, ("minecraft:oak_log", 4)), "planks": (1, ("minecraft:oak_planks", 8)), "crafting_table": (1, "minecraft:wooden_axe"), "crafting_stick": (1, ("minecraft:stick", 8)),
         "wooden_pickaxe": (1, ("minecraft:torch", 4)), "cobblestone": (1, "minecraft:stone_shovel"), "stone_tools": (1, "minecraft:stone_hoe"),
         "furnace": (2, ("minecraft:coal", 4)), "coal": (1, ("minecraft:coal", 8)),
         "chest": (1, "minecraft:chest"), "backpack": (2, "sophisticatedbackpacks:pickup_upgrade"), "farming": (1, ("minecraft:bone_meal", 8)),
