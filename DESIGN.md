@@ -906,10 +906,10 @@ John asked for Eternium tools, then for one paxel like ATM 10's: a pickaxe, axe 
 - **Its power is its own:** a billion FE ([`GearPower`](#the-eternal-armor)), which the Dynamo Heart refills from the
   Uplink while it's in hand and anything that charges items can too; nothing but its own digging draws on it, so the
   Breach can't drain it. Charged, it hits as a charged Meka-Tool does (32, 64 with Attack Amplification).
-- **Its look** is drawn in `eternium_art.py`: a pickaxe, a shovel and an axe laid over one another on one shaft (their
-  outlines traced from the diamond tools), each showing where it belongs: the pickaxe's arm to the north-west, the
-  shovel's blade at the tip in royal blue, and the axe's blade to the south-east (turned over the shaft to face that
-  way), silver-edged; a violet gem where they meet, a bronze shaft and a violet pommel (John's idea).
+- **Its look** is drawn in `eternium_art.py`: a pickaxe, a shovel and an axe laid over one another on one shaft, each
+  showing where it belongs (John's idea): the pickaxe's arm to the north-west, as a diamond pickaxe's; the shovel's
+  blade filling the north-east corner, in royal blue; and a broad axe blade fanning out to the south-east, its edge
+  silver, big enough to stand out; a violet gem where they meet, a bronze shaft and a violet pommel.
 
 ### Eternium power
 
