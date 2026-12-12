@@ -197,6 +197,30 @@ file = "kubegroovy/data/constructionstick/tags/block/non_placable.json"
 hash = "f77b3246802d566888bc393d5648a65ae0cd720b6764d20cdd1c80b3d844dd3a"
 
 [[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_fishing_hut.json"
+hash = "c23ca8ecc9e2cb545c1f960ea5fb7d774212424c728d24786a8efdb7d5177aba"
+
+[[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_greenwood_pub.json"
+hash = "02773e2b034de3e0960b7d1af25cbdae24ae61c351300bc3375aaa3de7590b20"
+
+[[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_illager_corsair_or_illager_galley.json"
+hash = "5804b121793727730735ee46ac15b1d55554522d963ac695555661c2d85a7571"
+
+[[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_infested_temple_map.json"
+hash = "2e1fc917e29b4b81a7b861bc110f081c235128e1b351fd21b055b8883e667711"
+
+[[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_keep_kayra.json"
+hash = "afd79647603d6dc1cb93bc645e7694a08660526163ab8b2b035e4ba94a1012aa"
+
+[[files]]
+file = "kubegroovy/data/dungeons_arise/advancement/find_thornborn_towers.json"
+hash = "2125330f074efcacc03b19d2474482da6833c72bd706a746e547d3b4a2e10ac8"
+
+[[files]]
 file = "kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json"
 hash = "57eef2fd5e5cf74fa175961efaae4a92d44e6b1204cbe53164b1e522c5cf8980"
 
@@ -275,6 +299,10 @@ hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 [[files]]
 file = "kubegroovy/data/kaisyn/worldgen/template_pool/village/sparse_jungle_polynesian/villager_village_chief.json"
 hash = "77c9c3f2a362f5f7311069563787cdd0a6d0cf1efe0496b26ba442ed884d871a"
+
+[[files]]
+file = "kubegroovy/data/laserio/recipe/my_book_recipe_shapeless.json"
+hash = "04e52a0cb1ab8cfdf20842feae50f4185ed7280fab495cb74d7ccb1e88996af4"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
@@ -367,6 +395,10 @@ hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json"
 hash = "388399b18ce907641d226b34ea91edc3543b5dca1797fafb466993e7ef0f4a39"
+
+[[files]]
+file = "kubegroovy/data/neoforge/loot_modifiers/global_loot_modifiers.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
 file = "kubegroovy/data/pylons/recipe/block_filter.json"

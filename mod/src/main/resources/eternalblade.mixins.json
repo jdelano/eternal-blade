@@ -15,6 +15,7 @@
   "client": [
     "client.ClientInputAccessor",
     "compat.extendedae.AssemblerGlassBakedModelMixin",
+    "compat.ftblibrary.EntityIconLoaderMixin",
     "compat.mekanism.RenderTickHandlerMixin",
     "compat.undergarden.UGJEIPluginMixin"
   ],
