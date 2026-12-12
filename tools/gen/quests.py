@@ -476,8 +476,12 @@ ch.append(c)
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
 # catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. Mekanism's power storage
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
-# An optional utility (More Red's gates) hangs just under the journal; Pipez and the Energy Meter end the power lane.
-# A Village Below, an underground village, hangs under the journal too.
+# An optional utility (More Red's gates) hangs just under the journal; Pipez and the Energy Meter end the power lane,
+# down the column under the Energy Cube. A Village Below, an underground village, hangs under the journal too. Iron
+# Jetpacks, for getting about the Undergarden, run right from the Wind Generator that charges them: the parts one at a
+# time (coil, cell, thrusters and capacitor along the bottom, the strap above), then the wooden jetpack and the iron one.
+# Above the cloggrum, Mystical Agriculture's start: the ores to inferium seeds and an essence farm, and the seed base to
+# the Infusion Altar, meeting in the first resource seeds.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
@@ -569,6 +573,44 @@ c.q("wind", 1.75, 9, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
+# Getting around: Iron Jetpacks, under the power lane. The parts run along the bottom from the coil (their lines from
+# the journal show on hover), the Strap above the Wind Generator's line, and the jetpack waits for the generator that
+# charges it. The Undergarden is cliffs and chasms.
+c.q("coil", 3.5, 10.5, "Basic Coil", [
+    "The Undergarden is all cliffs and chasms, and you'll want to fly. Iron Jetpacks fly on power, and every part of one is crafted, starting with the coil.",
+    "",
+    "Four iron ingots around a stick, with redstone in two opposite corners. A wooden jetpack takes eleven coils, 44 iron ingots in all: one in each of its five Energy Cells, and three more in each Thruster."],
+    [item("ironjetpacks:basic_coil")], deps=["journal", "chapter_1_salt_and_iron/redstone"], rewards=[levels(1)], hide_lines=True)
+c.q("cell", 5.25, 10.5, "Energy Cell", [
+    "A coil between two planks, with redstone above and below. Each part after the coil is made of its jetpack's material, so planks make a wooden cell. The Capacitor takes three cells and each Thruster one: five in all."],
+    [item("ironjetpacks:cell", title="A wooden Energy Cell", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    deps=["coil"], rewards=[levels(1)])
+c.q("thruster", 7, 10.5, "Thrusters", [
+    "A cell in the middle, coils on three sides of it, planks in the corners and a furnace below. A jetpack takes two."],
+    [item("ironjetpacks:thruster", 2, title="Two wooden Thrusters", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    deps=["cell"], rewards=[levels(1)])
+c.q("capacitor", 7, 12, "Capacitor", [
+    "Three cells down the middle, with three planks on either side."],
+    [item("ironjetpacks:capacitor", title="A wooden Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    deps=["cell"], rewards=[levels(1)])
+c.q("strap", 7, 7.75, "Strap", [
+    "Three leather across the middle, with an iron nugget above and below. Every jetpack takes one, whatever it's made of."],
+    [item("ironjetpacks:strap")], deps=["journal"], rewards=[levels(1)], hide_lines=True)
+c.q("wood_jetpack", 8.75, 9, "Wooden Jetpack", [
+    "Planks around the Capacitor and the Strap, with a Thruster under either side. A wooden jetpack holds 20,000 FE, about half a minute of thrust.",
+    "",
+    "Wear it on your chest or in a Curios back slot, and hold jump to fly. V turns the engine on and off, and H hovers.",
+    "",
+    "It flies on power, and the Wind Generator charges it: put the jetpack in the generator's charge slot and it fills from the generator's power. An Energy Cube's charge slot works too."],
+    [item("ironjetpacks:jetpack", title="A wooden jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    deps=["wind", "thruster", "capacitor", "strap"], rewards=[levels(2)])
+c.q("iron_jetpack", 10.5, 9, "Iron Jetpack", [
+    "Each better jetpack is the wooden one's successor in the middle, with its own capacitor and two thrusters made from the next material: a stone or copper jetpack first, then iron. Iron parts take Advanced Coils, of gold ingots in place of iron.",
+    "",
+    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs more than twice as fast as a wooden one."],
+    [item("ironjetpacks:jetpack", title="An iron jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
+    deps=["wood_jetpack", "chapter_1_salt_and_iron/gold"], rewards=[levels(3)])
+
 relic_quest(c, "purity_censer", "Purity Censer", 15.75, 4.5, [
     "The Schematic, a Regalium Crystal, two Utherium Crystals, two cloggrum ingots, two Ditchbulb Paste and an Energy Tablet.",
     "",
@@ -579,11 +621,37 @@ relic_quest(c, "purity_censer", "Purity Censer", 15.75, 4.5, [
 vault_quest(c, 2, 18.75, 4.5, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
+# Mystical Agriculture's start, across the top: the ores to inferium seeds and an essence farm, and the seed base to the
+# Infusion Altar, which meet in the first resource seeds. The armor it leads to comes in chapter 5.
+c.q("ma_ores", 1.75, -5.25, "Mystical Ores", [
+    "Mystical Agriculture grows resources as crops, and it starts with two ores, about as common as iron: inferium ore drops Inferium Essence, and prosperity ore drops Prosperity Shards. Mobs drop essence now and then too."],
+    [item("mysticalagriculture:inferium_essence", 16), item("mysticalagriculture:prosperity_shard", 16)], deps=["journal"], rewards=[levels(1)],
+    icon="mysticalagriculture:inferium_essence")
+c.q("seeds", 3.5, -5.25, "Inferium Seeds", [
+    "Eight Inferium Essence around wheat seeds. Plant them on farmland: a ripe crop gives essence, and sometimes another seed."],
+    [item("mysticalagriculture:inferium_seeds")], deps=["ma_ores"], rewards=[levels(1)])
+c.q("farm", 5.25, -5.25, "An Essence Farm", [
+    "You'll want a lot of essence: every resource seed takes it, and Mystical Agriculture's armor, later, far more.",
+    "",
+    "Essence crafted with farmland makes Inferium Farmland, and inferium crops on better farmland yield more. Bone meal grows them, and so does Mystical Fertilizer."],
+    [item("mysticalagriculture:inferium_essence", 64)], deps=["seeds"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
+c.q("seed_base", 3.5, -6.75, "Prosperity Seed Base", [
+    "Four Prosperity Shards around wheat seeds. Every resource seed starts from one, in the middle of the Infusion Altar."],
+    [item("mysticalagriculture:prosperity_seed_base", 2)], deps=["ma_ores"], rewards=[levels(1)])
+c.q("altar", 5.25, -6.75, "The Infusion Altar", [
+    "Gold ingots, red wool and stone make an Infusion Altar and its eight Infusion Pedestals. Set the altar down and it shows where the pedestals go.",
+    "",
+    "Put a recipe's middle item on the altar and the rest on the pedestals, and a redstone signal starts it. Leave one on (a lever beside the altar, or a block of redstone under it) and the altar makes each recipe as soon as you've laid it out. A Wand starts it too, if you'd rather."],
+    [item("mysticalagriculture:infusion_altar"), item("mysticalagriculture:infusion_pedestal", 8)],
+    deps=["seed_base", "chapter_1_salt_and_iron/gold"], rewards=[levels(2)])
+c.q("first_seeds", 7, -6, "Resource Seeds", [
+    "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are."],
+    [item("mysticalagriculture:wood_seeds"), item("mysticalagriculture:stone_seeds")], deps=["farm", "altar"], rewards=[levels(3)])
 c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 # Pipez, for moving items, fluids and power. Optional.
-c.q("pipez", 1.75, 10.5, "Pipes", [
+c.q("pipez", 0, 10.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
 # Small utilities: More Red, Energy Meter. Optional.
@@ -594,7 +662,7 @@ c.q("underground_village", 0.75, 3.75, "A Village Below", [
 c.q("gates", 1.75, 1.5, "Logic Gates", [
     "More Red packs a redstone circuit into one flat block that sits on a surface like a repeater. A NOT gate is two redstone and a redstone torch on three Stone Plates (three smooth stone slabs make twelve plates); AND, OR, NAND, NOR, XOR, latches and pulse gates take a little more. Red Alloy Ingots (a copper ingot and four redstone) make Red Alloy Wire, which runs along floors, walls and ceilings; wool makes it into colored cable, and sixteen colors bundle into one Bundled Cable."],
     [item("morered:not_gate"), item("morered:red_alloy_wire", 12)], deps=["journal"], optional=True, rewards=[levels(1)])
-c.q("energy_meter", 3.5, 10.5, "Energy Meter", [
+c.q("energy_meter", 0, 12, "Energy Meter", [
     "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
     [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
 ch.append(c)
@@ -1054,11 +1122,12 @@ ch.append(c)
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
 # The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
 # shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
-# its ingredient: the trial chambers' breeze rod, the jetpack (Iron Jetpacks' optional pair after it), the Elite
+# its ingredient: the trial chambers' breeze rod, the jetpack (Iron Jetpacks' optional diamond one beside it), the Elite
 # Control Circuit, and Powah's energized steel
 # along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
-# everything, Mystical Agriculture: its two ores, then shards into prosperity metal and essence into a farm, which
-# meet in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal sits left of the first column, so its lines fan out.
+# everything, Mystical Agriculture (its start is in chapter 2): prosperity metal and a bigger essence farm, which meet
+# in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal
+# sits left of the first column, so its lines fan out.
 c = chapter(5, "chapter_5_wyrms_hoard", "The Wyrm's Hoard", "Sefa Lind's vault, in a dragon's roost: only flight reaches it.", EB + "skyward_gyroscope")
 opening(c, 5, "chapter_4_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
@@ -1182,22 +1251,15 @@ c.q("furnator", 6.25, 6.75, "A Stronger Furnator", [
     "Every Powah machine climbs the tiers the same way."],
     [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "chapter_4_ember_and_steam/generator"], rewards=[levels(3)])
 
-# Mystical Agriculture: the Inferium armor
-c.q("ma_ores", 0, 8.5, "Mystical Ores", [
-    "Mystical Agriculture grows resources as crops, and it starts with two ores, about as common as iron: inferium ore drops Inferium Essence, and prosperity ore drops Prosperity Shards. Mobs drop essence now and then too."],
-    [item("mysticalagriculture:inferium_essence", 16), item("mysticalagriculture:prosperity_shard", 16)], deps=["journal"], rewards=[levels(1)],
-    icon="mysticalagriculture:inferium_essence")
+# Mystical Agriculture: the Inferium armor. Its start (the ores, inferium seeds and the first farm) is in chapter 2.
 c.q("prosperity", 1.75, 8.5, "Prosperity Metal", [
     "Four Prosperity Shards around an iron ingot make a Prosperity Ingot; around a diamond, a Prosperity Gemstone. Every tier of Mystical Agriculture's armor is made from them, and a set takes eight of each."],
-    [item("mysticalagriculture:prosperity_ingot", 8), item("mysticalagriculture:prosperity_gemstone", 8)], deps=["ma_ores"], rewards=[levels(2)])
-c.q("seeds", 1.75, 10, "Inferium Seeds", [
-    "Eight Inferium Essence around wheat seeds. Plant them on farmland: a ripe crop gives essence, and sometimes another seed."],
-    [item("mysticalagriculture:inferium_seeds")], deps=["ma_ores"], rewards=[levels(1)])
-c.q("farm", 3.5, 10, "An Essence Farm", [
-    "You'll want a lot of essence: the armor takes 32, and every tier after it takes four times as much of the tier below.",
+    [item("mysticalagriculture:prosperity_ingot", 8), item("mysticalagriculture:prosperity_gemstone", 8)], deps=["chapter_2_root_and_rot/ma_ores"], rewards=[levels(2)])
+c.q("farm", 3.5, 10, "A Bigger Essence Farm", [
+    "Time to grow the essence farm you started in the Undergarden chapter. The armor takes 32 essence, and every tier after it takes four times as much of the tier below.",
     "",
-    "Essence crafted with farmland makes Inferium Farmland, and inferium crops on better farmland yield more. Bone meal grows them, and so does Mystical Fertilizer."],
-    [item("mysticalagriculture:inferium_essence", 64)], deps=["seeds"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
+    "The machines below make it bigger and faster: a Harvester Pylon to harvest it, Growth Accelerators to speed it up, and planters to grow a crop in a box."],
+    [item("mysticalagriculture:inferium_essence", 256)], deps=["chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
 c.q("harvester", 5.25, 10, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
@@ -1253,19 +1315,12 @@ c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
     [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
 # Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
 # Iron Jetpacks: flight on power. Optional.
-c.q("iron_jetpack", 4.75, 0.25, "Iron Jetpacks", [
-    "Iron Jetpacks fly on power instead of hydrogen, and each one is crafted from the one before. The first is wooden, and holds half a minute of thrust.",
-    "",
-    "A Basic Coil is four iron ingots and two redstone around a stick; a Strap is three leather between two iron nuggets. An Energy Cell is a coil between two planks, with redstone above and below. A Thruster is a cell with three coils and four planks around it, over a furnace; a Capacitor is three cells between six planks. Planks around a capacitor and the strap, with a thruster under either side, make the jetpack.",
-    "",
-    "Wear it on your chest or in a Curios back slot, charge it, and hold jump. V turns the engine on and off, and H hovers."],
-    [item("ironjetpacks:jetpack", title="Any Iron Jetpack")], deps=["jetpack"], optional=True, rewards=[levels(1)])
-c.q("diamond_jetpack", 6.25, 0.25, "A Diamond Jetpack", [
-    "Each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: stone or copper, then iron or bronze, then gold or steel, then diamond. Iron and gold parts take coils of gold ingots in place of iron, and diamond parts coils of diamonds.",
+c.q("diamond_jetpack", 4.75, 0.25, "A Diamond Jetpack", [
+    "On from the iron jetpack you made in the Undergarden: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take coils of gold ingots, and diamond parts coils of diamonds.",
     "",
     "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs five times as fast as a wooden one. Emerald, with emerald coils, is the last."],
     [item("ironjetpacks:jetpack", title="A diamond jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}, match="fuzzy")],
-    deps=["iron_jetpack"], optional=True, rewards=[levels(2)])
+    deps=["chapter_2_root_and_rot/iron_jetpack"], optional=True, rewards=[levels(2)])
 c.q("planter", 5.25, 13, "A Planter", [
     "Agritech: Evolved's Planter grows a crop in a box: planks round a hopper. Put in soil (dirt or farmland; essence farmland grows more) and a seed, Mystical Agriculture's included, and it grows and harvests into its own slots, ready to pipe out. Mulch and Infused Farmland grow it faster, and so does a Cloche set on top."],
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
@@ -1531,9 +1586,9 @@ c.q("green_canister", *P["green_canister"], "Green Heart Canister", [
 c.q("crystal", *P["crystal"], "Infusion Crystal", [
     "Inferium Essence in the corners, Prosperity Shards on the sides, a diamond in the middle. Four essence of one tier around the crystal make one of the next; the crystal wears down as it works."],
     [item("mysticalagriculture:infusion_crystal")], deps=["journal", C5 + "inferium_metal"], rewards=[levels(2)])
-c.q("altar", *P["altar"], "Resource Crops", [
-    "Mystical Agriculture grows more than essence. Seeds for resources (coal, iron, redstone, and on up) are made on an Infusion Altar (gold, red wool and stone) with eight Infusion Pedestals around it. The rarer the resource, the better the essence its seed takes. Look them up in JEI."],
-    [item("mysticalagriculture:infusion_altar"), item("mysticalagriculture:infusion_pedestal", 8)], deps=["crystal"], optional=True, rewards=[levels(2)])
+c.q("altar", *P["altar"], "Better Resource Seeds", [
+    "With better essence, the Infusion Altar you built in the Undergarden makes seeds for real resources. The rarer the resource, the better the essence its seed takes: Prudentium for coal, Tertium for iron, copper and redstone, Imperium for gold and lapis, and on up. Look them up in JEI."],
+    [item("mysticalagriculture:coal_seeds")], deps=["crystal"], optional=True, rewards=[levels(2)])
 c.q("prudentium", *P["prudentium"], "Prudentium", [
     "Four Inferium Essence around the crystal make a Prudentium Essence. A Prosperity Ingot or Gemstone and two Prudentium Essence make a Prudentium Ingot or Gemstone. Prudentium Farmland grows more."],
     [item("mysticalagriculture:prudentium_essence", 32)], deps=["crystal"], rewards=[levels(2)])
@@ -1755,9 +1810,9 @@ ch.append(c)
 # column of first quests. Across the top, the space program: titanium and silicon to the
 # suit, the rocket and its fuel, then the Moon. From the Moon: desh (the Heart's parts and the autopilot), the link
 # home, the Meridian lander, air for a base, and the infection, with the vaccine and the Moon's two bosses. Below the
-# journal, Flux Networks to the Uplink and Ada's Breach Stabilizer; under that, the fusion reactor's fuel, frames and
-# lasers, then antimatter, and along the bottom dragonsteel to the MekaSuit and its Space Modules. The Dynamo Heart and
-# the Breach on the far right.
+# journal, Flux Networks to the Uplink and Ada's Breach Stabilizer (her workshop, off the Moon, just above it); under
+# that, the fusion reactor's fuel, frames and lasers (the Meka-Tool off polonium), then antimatter, and along the bottom
+# dragonsteel to the MekaSuit and its Space Modules. The Dynamo Heart and the Breach on the far right.
 P = {
     "journal": (-2.5, 2.5),
     "tablet": (1.75, -6),
@@ -1788,7 +1843,7 @@ P = {
     "flux_dust": (1.75, 1.5),
     "flux": (3.5, 1.5),
     "uplink": (5.25, 1.5),
-    "workshop": (12.25, 2.0),
+    "workshop": (13.5, -2.25),
     "stabilizer": (14.25, 1.5),
     "deuterium": (1.75, 3.25),
     "lithium": (1.75, 4.75),
@@ -1803,7 +1858,7 @@ P = {
     "modules": (9.25, 9.25),
     "space_modules": (11, 9.25),
     "advanced_space_modules": (12.75, 9.25),
-    "meka_tool": (3.5, 7.75),
+    "meka_tool": (3.0, 5.5),
 }
 c = chapter(8, "chapter_8_beyond_the_sky", "Beyond the Sky", "Ada Vane's workshop, on the far side of the Moon, and the Breach.", EB + "dynamo_heart")
 opening(c, 8, "chapter_7_halcyon/vault", "Ada Vane", [
@@ -2179,7 +2234,7 @@ c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy
     "",
     "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand. The throw comes from the Arc Blade Unit the Forge fits to it, a Mekanism module; with a Teleportation Unit, a sneaking right-click teleports."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
-c.q("arc_blade_units", 12.5, 2.75, "Arc Blade Units", [
+c.q("arc_blade_units", 11.25, 1.5, "Arc Blade Units", [
     "The Blade takes up to four Arc Blade Units at the Modification Station, and each one more shortens the rest between throws: a second of rest and a half with one, three quarters with two, half a second with three, and two fifths with four. Each throw still takes 100M FE.",
     "",
     "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
@@ -2498,6 +2553,12 @@ REWARDS = {
     },
     "chapter_2_root_and_rot": {
         "underground_village": (1, ("minecraft:lantern", 4)),
+        "coil": (1, ("minecraft:iron_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:iron_ingot", 8)),
+        "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),
+        "wood_jetpack": (2, ("minecraft:redstone", 16)), "iron_jetpack": (3, ("minecraft:gold_ingot", 4)),
+        "ma_ores": (2, ("mysticalagriculture:prosperity_shard", 4)), "seeds": (1, ("minecraft:bone_meal", 16)),
+        "farm": (3, "mysticalagriculture:inferium_seeds"), "seed_base": (1, ("mysticalagriculture:prosperity_shard", 4)),
+        "altar": (2, ("mysticalagriculture:prosperity_seed_base", 2)), "first_seeds": (3, ("mysticalagriculture:inferium_essence", 32)),
         "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
@@ -2579,7 +2640,7 @@ REWARDS = {
     },
     "chapter_5_wyrms_hoard": {
         "trophy": (1, ("minecraft:experience_bottle", 8)),
-        "iron_jetpack": (1, ("minecraft:redstone", 16)), "diamond_jetpack": (2, ("minecraft:diamond", 4)),
+        "diamond_jetpack": (2, ("minecraft:diamond", 4)),
         "planter": (1, ("minecraft:hopper", 1)),
         "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),
         "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)),
@@ -2599,8 +2660,8 @@ REWARDS = {
         "slayer": (10, ("minecraft:glass_bottle", 4)), "hatch": (5, ("minecraft:cooked_beef", 16)), "forge": (5, ("minecraft:stone_bricks", 32)),
         "dragonsteel": (5, "iceandfire:dragonsteel_fire_ingot"), "shulker_farm": (5, "minecraft:shulker_box"),
         "yellow_canister": (3, "minecraft:golden_apple"),
-        "ma_ores": (2, ("mysticalagriculture:prosperity_shard", 4)), "prosperity": (2, ("mysticalagriculture:inferium_essence", 8)),
-        "seeds": (1, ("minecraft:bone_meal", 16)), "farm": (3, "mysticalagriculture:inferium_seeds"), "harvester": (2, ("minecraft:hay_block", 2)),
+        "prosperity": (2, ("mysticalagriculture:inferium_essence", 8)),
+        "farm": (3, ("mysticalagriculture:mystical_fertilizer", 8)), "harvester": (2, ("minecraft:hay_block", 2)),
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {

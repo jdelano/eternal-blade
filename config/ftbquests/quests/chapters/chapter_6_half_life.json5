@@ -2240,19 +2240,9 @@
 					id: "05103E6BB7694226",
 					type: "item",
 					item: {
-						id: "mysticalagriculture:infusion_altar",
+						id: "mysticalagriculture:coal_seeds",
 						count: 1
 					},
-					consume_items: false
-				},
-				{
-					id: "35A0B074936A8539",
-					type: "item",
-					item: {
-						id: "mysticalagriculture:infusion_pedestal",
-						count: 1
-					},
-					count: 8,
 					consume_items: false
 				}
 			],

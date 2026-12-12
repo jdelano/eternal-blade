@@ -77,7 +77,7 @@ come back later to see what the Eternal Armor makes of it.
 |---|---|---|---|---|---|
 | | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), copper (a Copper Furnace, copper armor), and Iron Vault's first storage, a Vault Chest | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
-| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (copper, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
+| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (copper, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (wooden, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar and the first resource seeds); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
 | 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
 | 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Mekanism Jetpack and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
@@ -1621,7 +1621,7 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 **Tech and automation**
 - [x] Applied Energistics 2: its Growth Accelerators, beside Mystical Agriculture's farm (chapter 5), are why it's in
   the pack; certus quartz from meteorites, the charger and fluix on the way. *Built:* chapter 5, The Charger,
-  Certus Quartz, Fluix and Growth Accelerators, after An Essence Farm.
+  Certus Quartz, Fluix and Growth Accelerators, after A Bigger Essence Farm.
 - [x] Integrated Dynamics: a logic side lane. *Built:* chapter 4, optional: Menril and Logic Networks, off the
   journal. Integrated Terminals and Integrated Crafting were removed instead: Iron Vault is the storage network.
 - [x] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
@@ -1635,8 +1635,11 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Supremium).
 - [x] Building Gadgets, Charging Gadgets. *Built,* optional, in chapter 3 off Diamonds!: Building Gadgets, then A
   Charging Station and Copy and Paste.
-- [x] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5). *Built,* optional: Iron
-  Jetpacks (any, from the wooden one up) and A Diamond Jetpack, after the Mekanism Jetpack.
+- [x] Iron Jetpacks: flight that runs on power, for the Undergarden's cliffs and chasms (chapter 2) and a way to the
+  dragon roost (chapter 5). *Built:* a Wooden Jetpack and an Iron Jetpack in chapter 2 (John's call: the Undergarden
+  wants flying). The wooden one is built a part at a time (coil, cell, thrusters, capacitor, strap) and waits for the
+  Wind Generator, whose charge slot charges it (John's call, in place of a cheaper Chargepad). A Diamond Jetpack,
+  optional, in chapter 5.
 - [x] Item Collectors, Ranged Pumps, Energy Meter, More Red: small utilities. *Built,* optional: Logic Gates (chapter
   2, off the journal), Energy Meter (chapter 2, after Pipes), Item Collectors (chapter 4, off Ender Pearls), A Ranged
   Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are building tools, so it moves to the

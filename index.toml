@@ -10,7 +10,19 @@ hash = "4c040530fe1784af5b75b062f797e2ddfb9e20dfc8d64e206e86015e54fc7b88"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "ae1922ff3e34481bfeb856e8b0be55c51168ba9a7bb404f38aca4ee8d6f5bbce"
+hash = "c44ca046d202d866bc942fdb91ffc5e96192625d1116434467768f7ac3533354"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_level_loading_screen.txt"
+hash = "03ae7f630fd3a26ceababb9b2136e4772222b7fa37cd0139d7160f1f3980779c"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_message_screen.txt"
+hash = "3361f7046aade5d2ef6638d604b8e3547f6a34487acded0d091d26e17130e11b"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_progress_screen.txt"
+hash = "f53de8adad805405a9f1cc48163bebac66e6c3bae847752aaeec4c181c78d521"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
@@ -42,7 +54,7 @@ hash = "7099ed6d3d29e9d27a84fe5ec6565dc7f94c3660a6c36f93177a9b249cff302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "c96938dee5a831c6a5375bfa4fcc5eb55bdb52f1e70a0291237c98b9b4f27210"
+hash = "9c9a6049b2e347e4ff9a36cd02d9399cf06a7df70b5b712ab920ea865dd8bbac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -54,11 +66,11 @@ hash = "603d259d20bfe19144dadaf2405a42e5745c7ad84666a854c1da8892415b9df9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "4e992ffe548013636caa0a052f3f32b8a54a1cc86e8e231ce38db37bf7834167"
+hash = "2efd192717ad58a8cdde9de99a9d3dc5f0fc8df3119fb0cab021b7b3eb5613fc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "b40e878d474496eb0cef780550b046f6d1f73a771348ba4d9b9b5abeaca602b3"
+hash = "aa94dd31fd373b88ffb052b40539be6ad17896464f1cdd3572e6d1db02ee6424"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
@@ -66,7 +78,7 @@ hash = "f215be5d09891c212d6fd95da873fc862b6449eba324b2d40b2576c03a3731a4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "0ee1d0b4cb16e5cbfcdda75adaf20f60e2bfeaa7cf6cfd1cbe00a8a6e9f994f8"
+hash = "aad163ea0dc4661f980565f60ee034db992050843f8dbb17b1e534b0b6ff66fd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
@@ -78,7 +90,7 @@ hash = "c51f3767a312295ca098573add2e98d24511000da214b949290dfa74442069d4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "2487bdce0a85edcd63bc1fc724d394cc7f609efa4872dd3f07d6a6762dec181c"
+hash = "c2c15f6ab400f21cc8c4a09c5596027262e62d68d9897f31d476c444d02ad3d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hearth_and_home.json5"
@@ -106,7 +118,7 @@ hash = "06841299c136fa0176e3d1efe73c79c1f0f512971d7b84ffc1efb1b15fdeed12"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "2f4d97fc7d0182a1938580d06fc7659c23204c14784fe06f637fdc18f3b7ddeb"
+hash = "e2c5f5b580a56986bda37bc7be6c259c15c05309658515f83b5dcaac560f75d3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -118,11 +130,11 @@ hash = "4dd47e47ef304104a1a5774973b27c1aea710261663432c45120480c4f07e4cd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "76cc5cb32ec4e62e21212f5fc1604e8bd5e65749c03b16cbba4ba6b7ad078b47"
+hash = "96d2b7a8cea002ddbee3b6aae86264dc3bcb829c1fccaf56da455145a6cc9f2a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "20bbe9b3f43a36ef205d7c7bb7a24c1129d5a20ebdf0b2cda8fea7be5bde3a6a"
+hash = "4e7e51905c7dc4dc0c2aaf9ddaa9a719cd91bd2c63a78e1db9653615fcca36dd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"

@@ -989,6 +989,328 @@
 			]
 		},
 		{
+			id: "3295897FC5799A71",
+			x: 3.5,
+			y: 10.5,
+			dependencies: ["10B1BD51C00C7DDC", "71460EA22700ED05"],
+			dep_control_pts: {
+				"10B1BD51C00C7DDC": [1.5952, 3.9286, 2.7619, 7.4286]
+			},
+			hide_dependency_lines: true,
+			tasks: [
+				{
+					id: "537D958F293CDCA2",
+					type: "item",
+					item: {
+						id: "ironjetpacks:basic_coil",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "110579828F469D4D",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "27012D101FA8738F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "7CF4226E7F8F2670",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3DFB86D70B389F06",
+			x: 5.25,
+			y: 10.5,
+			dependencies: ["3295897FC5799A71"],
+			tasks: [
+				{
+					id: "000348748B259445",
+					type: "item",
+					item: {
+						id: "ironjetpacks:cell",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5776237956100CCE",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "24CA0A606C0BEFC4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "0E443FF9B8870410",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "122DF6876C418BAF",
+			x: 7,
+			y: 10.5,
+			dependencies: ["3DFB86D70B389F06"],
+			tasks: [
+				{
+					id: "471CA2F6E9F1BA57",
+					type: "item",
+					item: {
+						id: "ironjetpacks:thruster",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+						}
+					},
+					count: 2,
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3D371C70E0EBE9C7",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "316CC1002D01A641",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1C35A36E2C1DC235",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "7D93404DE919A53F",
+			x: 7,
+			y: 12,
+			dependencies: ["3DFB86D70B389F06"],
+			tasks: [
+				{
+					id: "0AF9CE718434319B",
+					type: "item",
+					item: {
+						id: "ironjetpacks:capacitor",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4F521ED3C9868B96",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "1DD64197596255EA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "0A0A3A6F6BCB88BD",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "0F7155B50BA97364",
+			x: 7,
+			y: 7.75,
+			dependencies: ["10B1BD51C00C7DDC"],
+			dep_control_pts: {
+				"10B1BD51C00C7DDC": [2.7619, 3.0119, 5.0952, 5.5952]
+			},
+			hide_dependency_lines: true,
+			tasks: [
+				{
+					id: "06B67224198841FD",
+					type: "item",
+					item: {
+						id: "ironjetpacks:strap",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4D2FA8D4311CF461",
+					type: "item",
+					item: {
+						id: "minecraft:leather",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "7853F61CF61499BF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "305D56B12FDDCC52",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2A17F4715D8BE98A",
+			x: 8.75,
+			y: 9,
+			dependencies: ["4549A0B2AE9B4D11", "122DF6876C418BAF", "7D93404DE919A53F", "0F7155B50BA97364"],
+			dep_control_pts: {
+				"4549A0B2AE9B4D11": [4.5119, 9.4286, 6.8452, 9.4286]
+			},
+			tasks: [
+				{
+					id: "126387E5C5B1A3AD",
+					type: "item",
+					item: {
+						id: "ironjetpacks:jetpack",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6553FAC2EFEEE89B",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "0132B55E648D75CA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "11A2639CAF4EB8E5",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "13E88898DC2EEC36",
+			x: 10.5,
+			y: 9,
+			dependencies: ["2A17F4715D8BE98A", "7EE10E82ECD07790"],
+			tasks: [
+				{
+					id: "3300133291A478CB",
+					type: "item",
+					item: {
+						id: "ironjetpacks:jetpack",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:iron"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3BD6AAF17CF25AB2",
+					type: "item",
+					item: {
+						id: "minecraft:gold_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5C7F7BDCAF80462F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "7566BE72B6D16F00",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "544CF395EAFB56D1",
 			x: 15.75,
 			y: 4.5,
@@ -1099,6 +1421,295 @@
 			]
 		},
 		{
+			id: "7859F3E6707F4222",
+			x: 1.75,
+			y: -5.25,
+			dependencies: ["10B1BD51C00C7DDC"],
+			icon: {
+				id: "mysticalagriculture:inferium_essence",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0DBF4081B6BE25FA",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				},
+				{
+					id: "73413B8B828B0C0D",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_shard",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7998F09E7837CB62",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_shard",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4EB3ED78C75F21B1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7D7AA7DB20690976",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "45B7995C29CE35C2",
+			x: 3.5,
+			y: -5.25,
+			dependencies: ["7859F3E6707F4222"],
+			tasks: [
+				{
+					id: "29CE8529B49200A7",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_seeds",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "33AD72CBE98AC0A1",
+					type: "item",
+					item: {
+						id: "minecraft:bone_meal",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "64B736D810AC906D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "003F4C658F9A99C1",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4F232FA0E73C4167",
+			x: 5.25,
+			y: -5.25,
+			dependencies: ["45B7995C29CE35C2"],
+			icon: {
+				id: "mysticalagriculture:inferium_farmland",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "79BEE1240C9CA656",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 64,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "281A6F9E8DB9C3AB",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_seeds",
+						count: 1
+					}
+				},
+				{
+					id: "070BBE40D6082212",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "0106F28E3CE1C155",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "454C4F7FE92AD86C",
+			x: 3.5,
+			y: -6.75,
+			dependencies: ["7859F3E6707F4222"],
+			tasks: [
+				{
+					id: "3287F5C560F1DCD0",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_seed_base",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "08BF59FF55E276FE",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_shard",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "3D82A7C6DAE929EB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "49701CFA873FF874",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "674AB56CF701DDF1",
+			x: 5.25,
+			y: -6.75,
+			dependencies: ["454C4F7FE92AD86C", "7EE10E82ECD07790"],
+			tasks: [
+				{
+					id: "0E0EF10863E4379E",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:infusion_altar",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "6212BFA3388D1DCF",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:infusion_pedestal",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "58DAE19E25E7B1E3",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_seed_base",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "26428829DEF95856",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "693B593F91DC78DE",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "14B77D89E6ABF475",
+			x: 7,
+			y: -6,
+			dependencies: ["4F232FA0E73C4167", "674AB56CF701DDF1"],
+			tasks: [
+				{
+					id: "3C002809ECE3A626",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:wood_seeds",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "22318930574EFC27",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:stone_seeds",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "767187BC4EDD705F",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "257330D4075F68BF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "0B0E69113BA914D5",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "45B70D1429A1FA1F",
 			x: 6.75,
 			y: 2.75,
@@ -1144,7 +1755,7 @@
 		},
 		{
 			id: "1599CF1217275106",
-			x: 1.75,
+			x: 0,
 			y: 10.5,
 			dependencies: ["77366B8091776102"],
 			optional: true,
@@ -1281,8 +1892,8 @@
 		},
 		{
 			id: "79DE650D2AA3DE29",
-			x: 3.5,
-			y: 10.5,
+			x: 0,
+			y: 12,
 			dependencies: ["1599CF1217275106"],
 			optional: true,
 			tasks: [
