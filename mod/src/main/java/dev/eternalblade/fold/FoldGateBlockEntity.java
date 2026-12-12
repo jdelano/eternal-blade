@@ -209,7 +209,10 @@ public class FoldGateBlockEntity extends BlockEntity {
         level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0F, 0.8F);
         level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.5F, 0.6F);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, middle.x, middle.y, middle.z, 120, 0.8, 1.2, 0.8, 0.3);
-        tellNear(level, getBlockPos(), Component.translatable("message.eternalblade.gate.opened"));
+        // Once Entropy has fallen and Ada is out, the surge pulls Entropy back together for a rematch.
+        boolean reformed = Fold.gateOpened(level.getServer());
+        if (reformed) level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.5F, 0.5F);
+        tellNear(level, getBlockPos(), Component.translatable(reformed ? "message.eternalblade.gate.entropy_reforms" : "message.eternalblade.gate.opened"));
     }
 
     /**

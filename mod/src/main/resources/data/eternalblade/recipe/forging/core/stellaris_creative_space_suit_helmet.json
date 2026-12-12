@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "stellaris"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternalblade:entropys_core",
+    "S": "stellaris:space_suit_helmet"
+  },
+  "result": "stellaris:creative_space_suit_helmet",
+  "energy": 18000000000
+}

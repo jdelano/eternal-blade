@@ -1,7 +1,7 @@
 # The Eternal Blade's quest book. Run: python3 quests.py <pack repo root>
 # Every chapter reads left to right: a quest is never left of another quest in its chapter that it depends on (build()
 # checks this), so the order on screen is the order of play.
-import os, sys
+import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quests_lib import *
 
@@ -2217,10 +2217,74 @@ c.q("ada", 20.5, 0, "Ada Vane", [
     "",
     "Then follow her out. Her last page is waiting on the other side."],
     [item(EB + "final_journal")], deps=["entropy"], rewards=[levels(30)], shape="heart", size=2)
-c.q("engine", 17.5, 3, "The Meridian Engine", [
-    "Entropy can be broken again whenever you open the Gate. Each Core becomes one creative item; the Meridian Engine gives unlimited power, the machine the Meridian built, finally doing its job."],
-    [item(EB + "meridian_engine")], deps=["entropy"], optional=True, rewards=[levels(10)])
 ch.append(c)
+
+# ---------------------------------------------------------------- Epilogue
+# After the story: Entropy can be fought again (each time a Gate opens, once Ada is out), and each fall gives every
+# player who hit it with the Blade one Core. Each Core forges one creative item, over the best survival version of the
+# same thing (gen_data.py's CORE_RECIPES). The hub fans out to two rings: the power ones on the inner ring, the rest on
+# the outer, each ring's lines passing between the inner ring's quests. The last quest, behind all seventeen (its lines
+# hidden), gives the three creative items that copy items, which no Core makes.
+e = Chapter("epilogue", "epilogue", "Epilogue: Pieces of Entropy", "Break Entropy again, and forge its Cores into creative items.",
+            EB + "entropys_core", 11)
+e.hidden = True
+e.q("hub", 0, 0, "Pieces of Entropy", [
+    "Entropy can't be destroyed, only broken apart, and its Cores are the pieces that break off. Every time it falls, each player who hit it with the Blade in that fight gets one; anyone who isn't on then gets theirs when they next come on.",
+    "",
+    "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.",
+    "",
+    "Each Core becomes one creative item, forged in the Eternal Forge: the Core over the best survival version of the same thing, for 18 billion FE. JEI shows them all."],
+    [check("Show me")], deps=["finale_the_fold/entropy"], hide=True, shape="hexagon", size=2, icon=EB + "entropys_core")
+EPILOGUE_INNER = [  # (key, title, what it's forged from and what it does, task item, task components)
+    ("energy_cube", "Creative Energy Cube", "Mekanism's, from an Ultimate Energy Cube. It comes full, never runs down, and pushes power out of every side.",
+     "mekanism:creative_energy_cube", None),
+    ("powah_cell", "Energy Cell (Creative)", "Powah's, from an Energy Cell (Nitro). It never runs down.", "powah:energy_cell_creative", None),
+    ("energy_battery", "Creative Energy Battery", "Integrated Dynamics', from an Energy Battery. It never runs down.",
+     "integrateddynamics:energy_battery_creative", None),
+    ("power_cell", "Creative Power Cell", "Iron Vault's, from a Power Cell. It powers the network it touches, however much the network uses, and never runs down.",
+     "ironvault:creative_power_cell", None),
+    ("engine", "The Meridian Engine", "From the Eternium Generator. Unlimited power, pushed into whatever takes it on any side, as much as each side takes a tick (NeoForge caps one transfer at about 2.1 billion FE). The machine the Meridian built to run their world, finally doing its job.",
+     EB + "meridian_engine", None),
+    ("me_energy_cell", "Creative Energy Cell", "Applied Energistics 2's, from a Dense Energy Cell. It powers an ME network with no FE at all.",
+     "ae2:creative_energy_cell", None),
+    ("quarry_generator", "Creative Generator", "QuarryPlus's. It has no survival version, so it takes Powah's Reactor (Nitro). It powers QuarryPlus's machines, and only theirs.",
+     "quarryplus:creative_generator", None),
+    ("quarry_module", "Quarry Creative Energy Module", "QuarryPlus's, from a Quarry Fuel Module. Fitted to a quarry, it runs it with no power at all.",
+     "quarryplus:fuel_module_creative", None),
+    ("gadget_battery", "Upgrade: Creative Battery", "Mining Gadgets', from an Upgrade: Battery, Tier 3. Fitted to a Mining Gadget, it never needs charging.",
+     "mininggadgets:upgrade_battery_creative", None),
+]
+EPILOGUE_OUTER = [
+    ("fluid_tank", "Creative Fluid Tank", "Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it.",
+     "mekanism:creative_fluid_tank", None),
+    ("chemical_tank", "Creative Chemical Tank", "Mekanism's, from an Ultimate Chemical Tank. Fill it from its slot with any chemical, antimatter included, and it never runs out.",
+     "mekanism:creative_chemical_tank", None),
+    ("power_card", "Infinite Power Card", "MFFS's, from a Fortron Capacitor. In a capacitor's slot, it gives a force field all the power it wants.",
+     "mffs:infinite_power_card", None),
+    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It comes fueled.", "stellaris:creative_rocket", None),
+    ("helmet", "Creative Space Suit Helmet", "Stellaris's, from a Space Suit Helmet. Its oxygen and power never run out.",
+     "stellaris:creative_space_suit_helmet", None),
+    ("jetpack", "Creative Jetpack", "Iron Jetpacks', from an Emerald Jetpack. It flies on no power at all.",
+     "ironjetpacks:jetpack", {"ironjetpacks:jetpack_id": "ironjetpacks:creative"}),
+    ("dragon_meal", "Creative Dragon Meal", "Ice and Fire's, from a Dragon Meal. Fed to any dragon, it tames it at once.",
+     "iceandfire:creative_dragon_meal", None),
+    ("essence", "Creative Essence", "Mystical Agradditions', from an Insanium Block. It does nothing at all: it's for the farmer who has everything.",
+     "mysticalagradditions:creative_essence", None),
+]
+for ring, radius, first in ((EPILOGUE_INNER, 4.5, -80), (EPILOGUE_OUTER, 7, -70)):
+    for n, (key, title, text, iid, components) in enumerate(ring):
+        a = math.radians(first + 20 * n)
+        task = item(iid, title=title, components=components, match="fuzzy" if components else None)
+        big = {"shape": "gear", "size": 1.5} if key == "engine" else {}
+        e.q(key, round(radius * math.cos(a), 2), round(radius * math.sin(a), 2), title, [text], [task], deps=["hub"],
+            rewards=[levels(10)], **big)
+e.q("everything", 9.5, 0, "Everything, Without End", [
+    "Every creative item in the pack but three, each made from a piece of Entropy.",
+    "",
+    "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. No Core makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
+    [check("Claim them")], deps=[k for k, *_ in EPILOGUE_INNER + EPILOGUE_OUTER], hide_lines=True, shape="octagon", size=2,
+    rewards=[levels(30)], icon="mekanism:creative_bin")
+ch.append(e)
 
 # ---------------------------------------------------------------- Hearth and Home
 # An optional side chapter for building: no story, no Relic, every quest optional. Lanes run right from the hub, one
@@ -2228,7 +2292,7 @@ ch.append(c)
 # paths and lights), MrCrayfish's furniture, FramedBlocks and Camol (blocks that copy others), Chisel 3, Crystalix and
 # Luminax (new looks), Construction Sticks, Utilitarian's building tools and AllTheCompressed (building in bulk), and
 # Dyenamics' colours.
-h = Chapter("hearth_and_home", "hearth_and_home", "Hearth and Home", "Build a base worth coming back to.", "minecraft:campfire", 11)
+h = Chapter("hearth_and_home", "hearth_and_home", "Hearth and Home", "Build a base worth coming back to.", "minecraft:campfire", 12)
 h.q("hub", 0, 0, "Hearth and Home", [
     "The Meridian left you a world to save, not a house to live in. This chapter is for the house: the furniture, doors, roofs, glass, lights and tools this pack carries for building, one family at a time.",
     "",
@@ -2294,7 +2358,7 @@ ch.append(h)
 # ---------------------------------------------------------------- The Exchange
 # A shop in the quest book: every offer is a repeatable quest whose task takes Meridian Marks (click it to pay). Offers
 # with a dependency stay hidden until it's done, so the stock grows as the story goes on.
-x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}.", COIN, 12)
+x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}.", COIN, 13)
 x.q("intro", 0, 0, "The Exchange", [
     f"The Meridian paid their crews in {MARKS}, and the supply caches they left behind still honor them. Every quest in this book pays a few.",
     "",
@@ -2620,7 +2684,15 @@ REWARDS = {
         "arc_blade_units": (10, ("mekanism:pellet_antimatter", 4)), "paxel": (10, "mekanism:module_excavation_escalation_unit"),
         "eternium_tools": (10, ("minecraft:netherite_ingot", 2)),
         "gate": (25, ("minecraft:experience_bottle", 32)), "fold": (25, ("minecraft:enchanted_golden_apple", 2)),
-        "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"), "engine": (50, ("minecraft:firework_rocket", 64)),
+        "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"),
+    },
+    "epilogue": {
+        "hub": (10, ("minecraft:experience_bottle", 16)),
+        **{k: (25,) for k in ("energy_cube", "powah_cell", "energy_battery", "power_cell", "me_energy_cell", "quarry_generator",
+                              "quarry_module", "gadget_battery", "fluid_tank", "chemical_tank", "power_card", "rocket", "helmet",
+                              "jetpack", "dragon_meal", "essence")},
+        "engine": (50, ("minecraft:firework_rocket", 64)),
+        "everything": (100, "mekanism:creative_bin", "ae2:creative_storage_cell", "modularrouters:creative_module"),
     },
 }
 def pay_out():

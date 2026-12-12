@@ -9,6 +9,7 @@ import dev.eternalblade.forge.EternalForgeBlockEntity;
 import dev.eternalblade.forge.ForgePortBlock;
 import dev.eternalblade.forge.RelicMountBlockEntity;
 import dev.eternalblade.furnace.EterniumFurnaceBlockEntity;
+import dev.eternalblade.power.PowerSourceBlockEntity;
 import dev.eternalblade.power.UplinkBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +38,8 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<EternalForgeBlockEntity>> ETERNAL_FORGE = BLOCK_ENTITIES.register("eternal_forge",
             () -> new BlockEntityType<>(EternalForgeBlockEntity::new, ModBlocks.ETERNAL_FORGE.get()));
 
+    public static final Supplier<BlockEntityType<PowerSourceBlockEntity>> POWER_SOURCE = BLOCK_ENTITIES.register("power_source",
+            () -> new BlockEntityType<>(PowerSourceBlockEntity::new, ModBlocks.ETERNIUM_GENERATOR.get(), ModBlocks.MERIDIAN_ENGINE.get()));
     public static final Supplier<BlockEntityType<UplinkBlockEntity>> UPLINK = BLOCK_ENTITIES.register("uplink",
             () -> new BlockEntityType<>(UplinkBlockEntity::new, ModBlocks.UPLINK.get()));
     public static final Supplier<BlockEntityType<BreachStabilizerBlockEntity>> BREACH_STABILIZER = BLOCK_ENTITIES.register("breach_stabilizer",
@@ -54,7 +57,8 @@ public final class ModBlockEntities {
     /**
      * The Waygate Core takes power on every side. A whole Eternal Forge takes power through its Power Port, and takes its
      * ingredients and gives up what it made through its Interface, on every side of each.
-     * The Uplink, the Fold Gate Controller and the Breach Stabilizer take power on every side.
+     * The Uplink, the Fold Gate Controller and the Breach Stabilizer take power on every side; the Eternium Generator and
+     * the Meridian Engine give it on every side.
      */
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, WAYGATE_CORE.get(), (core, side) -> core.energy());
@@ -62,6 +66,7 @@ public final class ModBlockEntities {
         event.registerBlockEntity(Capabilities.Item.BLOCK, ETERNIUM_FURNACE.get(), WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ETERNIUM_FURNACE.get(), (furnace, side) -> furnace.energyStorage);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, UPLINK.get(), (uplink, side) -> uplink.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, POWER_SOURCE.get(), (source, side) -> source.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, FOLD_GATE.get(), (gate, side) -> gate.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, BREACH_STABILIZER.get(), (stabilizer, side) -> stabilizer.energy());
         event.registerBlock(Capabilities.Energy.BLOCK, (level, pos, state, be, side) -> {

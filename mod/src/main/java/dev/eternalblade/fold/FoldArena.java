@@ -8,8 +8,10 @@ import dev.eternalblade.entropy.EntropyMonster;
 import dev.eternalblade.registry.ModEntities;
 import dev.eternalblade.registry.ModItems;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -54,6 +56,11 @@ import org.jspecify.annotations.Nullable;
  * trophy of it (if Jonn's Trophies is in the game). While Entropy is down, a Block of Eternium opens her cell; she wakes
  * and walks out through her lock. Everyone who was in the Fold for that is owed the ending: it plays, and her last
  * page comes with it, once they're out of the Fold after her. All that happens once; the cell stays open and empty.
+ *
+ * <p>Every time Entropy falls, each player who hit it with the Blade in that fight gets one of its Cores (a player who
+ * isn't on gets theirs when they next come on). Once Ada is out, it can be fought again: the surge that opens a Fold
+ * Gate pulls its pieces back together ({@link #reform}). If that Gate collapses with no one left fighting, it falls
+ * apart again, with no Cores ({@link #fallApart}).
  */
 public final class FoldArena extends SavedData {
     public static final int CRYSTALS = 4, ALL_LIT = (1 << CRYSTALS) - 1;
@@ -82,6 +89,10 @@ public final class FoldArena extends SavedData {
     private int adaGeneration;
     /** The players owed the ending and Ada's last page, for when they're out of the Fold after her. */
     private final Set<UUID> owed = new LinkedHashSet<>();
+    /** The players who have hit this Entropy with the Blade: each gets a Core when it falls. */
+    private final Set<UUID> strikers = new LinkedHashSet<>();
+    /** Cores owed to players who weren't on when Entropy fell, for when they come on. */
+    private final Map<UUID, Integer> coresOwed = new LinkedHashMap<>();
 
     private static final Codec<FoldArena> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("built", 0).forGetter(a -> a.built),
@@ -96,7 +107,9 @@ public final class FoldArena extends SavedData {
             Codec.INT.optionalFieldOf("cell", SEALED).forGetter(a -> a.cell),
             UUIDUtil.CODEC.optionalFieldOf("ada").forGetter(a -> Optional.ofNullable(a.ada)),
             Codec.INT.optionalFieldOf("ada_generation", 0).forGetter(a -> a.adaGeneration),
-            UUIDUtil.CODEC.listOf().optionalFieldOf("owed", List.of()).forGetter(a -> List.copyOf(a.owed))
+            UUIDUtil.CODEC.listOf().optionalFieldOf("owed", List.of()).forGetter(a -> List.copyOf(a.owed)),
+            UUIDUtil.CODEC.listOf().optionalFieldOf("strikers", List.of()).forGetter(a -> List.copyOf(a.strikers)),
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("cores_owed", Map.of()).forGetter(a -> Map.copyOf(a.coresOwed))
     ).apply(instance, FoldArena::new));
     private static final SavedDataType<FoldArena> TYPE = new SavedDataType<>(EternalBlade.id("fold_arena"), FoldArena::new, CODEC);
 
@@ -104,7 +117,8 @@ public final class FoldArena extends SavedData {
     }
 
     private FoldArena(int built, int generation, Optional<UUID> entropy, int lit, long windowEnd, int windowLength, boolean recharged,
-                      boolean defeated, boolean won, int cell, Optional<UUID> ada, int adaGeneration, List<UUID> owed) {
+                      boolean defeated, boolean won, int cell, Optional<UUID> ada, int adaGeneration, List<UUID> owed,
+                      List<UUID> strikers, Map<UUID, Integer> coresOwed) {
         this.built = built;
         this.generation = generation;
         this.entropy = entropy.orElse(null);
@@ -118,6 +132,8 @@ public final class FoldArena extends SavedData {
         this.ada = ada.orElse(null);
         this.adaGeneration = adaGeneration;
         this.owed.addAll(owed);
+        this.strikers.addAll(strikers);
+        this.coresOwed.putAll(coresOwed);
     }
 
     /** The Fold's arena; {@code level} must be the Fold. */
@@ -195,11 +211,44 @@ public final class FoldArena extends SavedData {
 
     /**
      * A Fold Gate collapsed with no one left fighting in here: Entropy recovers, as {@link #reset} starts the fight over.
-     * Once it has fallen, it stays fallen. Returns whether it recovered.
+     * Once it has fallen, it stays fallen, and in a rematch it falls apart instead ({@link #fallApart}). Returns whether
+     * it recovered.
      */
     boolean recover(ServerLevel level) {
-        if (built == 0 || defeated) return false;
+        if (built == 0 || defeated || won) return false;
         reset(level);
+        return true;
+    }
+
+    /**
+     * A Fold Gate opened: once Ada is out and Entropy has fallen, the surge pulls its pieces back together, and the fight
+     * starts over for more Cores. Returns whether it did.
+     */
+    boolean reform(ServerLevel level) {
+        if (built == 0 || !defeated || cell != EMPTY) return false;
+        reset(level);
+        return true;
+    }
+
+    /**
+     * A Fold Gate collapsed with no one left fighting a rematch: Entropy falls apart again, its constructs with it, and
+     * no one gets a Core. Returns whether it did.
+     */
+    boolean fallApart(ServerLevel level) {
+        if (built == 0 || defeated || !won) return false;
+        List<Entity> gone = new ArrayList<>();
+        for (Entity e : level.getAllEntities()) {
+            if (e instanceof EntropyMonster || e instanceof FoldCrystal) gone.add(e);
+        }
+        gone.forEach(Entity::discard);
+        entropy = null;
+        defeated = true;
+        lit = 0;
+        windowEnd = 0;
+        windowLength = 0;
+        strikers.clear();
+        setDirty();
+        sendState(level);
         return true;
     }
 
@@ -219,6 +268,7 @@ public final class FoldArena extends SavedData {
         windowLength = 0;
         recharged = false;
         defeated = false;
+        strikers.clear();
         for (int i = 0; i < CRYSTALS; i++) {
             FoldCrystal crystal = new FoldCrystal(level, i, generation, FoldBuilder.crystalAt(i));
             level.addFreshEntity(crystal);
@@ -266,6 +316,11 @@ public final class FoldArena extends SavedData {
         sendState(level);
     }
 
+    /** {@code player} hit the arena's Entropy with the Blade: they get a Core when it falls. */
+    public void struck(Entropy e, ServerPlayer player) {
+        if (owns(e) && !defeated && strikers.add(player.getUUID())) setDirty();
+    }
+
     /** Every tick of the Fold. */
     void tick(ServerLevel level) {
         if (built == 0 || level.players().isEmpty()) return;
@@ -300,13 +355,19 @@ public final class FoldArena extends SavedData {
     }
 
     /**
-     * The arena's Entropy fell: its crystals go dark for good. The first time, everyone here gets its trophy; and while
-     * Ada's cell is sealed, it will take its key now.
+     * The arena's Entropy fell: its crystals go dark for good. Everyone who hit it with the Blade gets a Core. The first
+     * time, everyone here gets its trophy; and while Ada's cell is sealed, it will take its key now.
      */
     public void defeat(ServerLevel level) {
         defeated = true;
         lit = 0;
         windowEnd = 0;
+        for (UUID id : strikers) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
+            if (player != null) giveCores(player, 1);
+            else coresOwed.merge(id, 1, Integer::sum);
+        }
+        strikers.clear();
         if (!won) {
             won = true;
             ItemStack trophy = entropyTrophy();
@@ -391,6 +452,20 @@ public final class FoldArena extends SavedData {
         PacketDistributor.sendToPlayer(player, FoldNet.Ending.INSTANCE);
     }
 
+    /** Gives {@code player} any Cores they're owed from a fall they weren't on for. */
+    void deliverCores(ServerPlayer player) {
+        Integer cores = coresOwed.remove(player.getUUID());
+        if (cores == null) return;
+        setDirty();
+        giveCores(player, cores);
+    }
+
+    private static void giveCores(ServerPlayer player, int count) {
+        for (int left = count; left > 0; left -= 64) give(player, new ItemStack(ModItems.ENTROPYS_CORE.get(), Math.min(64, left)));
+        player.sendSystemMessage(Component.translatable("message.eternalblade.fold.core", count));
+        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 0.6F);
+    }
+
     /** Puts Ada back if she's gone missing while the cell is sealed; and if she has while she's out, she's gone. */
     private void keepAda(ServerLevel level) {
         if (cell == EMPTY || ada(level) != null) return;
@@ -451,6 +526,7 @@ public final class FoldArena extends SavedData {
                 + ", recharged " + recharged + ", defeated " + defeated + ", ever won " + won
                 + ", Ada's cell " + (cell == SEALED ? "sealed" : cell == OPEN ? "open, Ada on her way out" : "empty")
                 + ", owed the ending " + owed.size()
+                + ", Blade hits from " + strikers.size() + " player(s), Cores owed " + coresOwed.values().stream().mapToInt(Integer::intValue).sum()
                 + ", Entropy " + (e == null ? (entropy == null ? "none" : "not loaded") : (int) e.getBody() + "/" + (int) e.getMaxBody());
     }
 }

@@ -23,6 +23,7 @@ PALETTE.update({
     "y": (110, 84, 30), "Y": (255, 220, 80),        # power: a gold bolt, dull until the Forge is whole
     "e": (40, 130, 150), "E": (110, 220, 235),      # the panel's readout
     "u": (60, 110, 170), "U": (143, 216, 255),      # the Uplink's signal: the shield's pale blue
+    "r": (110, 14, 34), "R": (200, 30, 60), "X": (255, 120, 140),  # Entropy's crimson, as its Core has it
 })
 
 def sprite(rows):
@@ -98,6 +99,28 @@ BREACH_EMITTER = ["gOggggggggOg", "ggggkkkkgggg", "gggkuUUukggg", "ggkuDDDDukgg"
 BREACH_TOP = plate([r.translate(DIM) for r in BREACH_EMITTER])
 BREACH_TOP_GLOW = glow(["".join(ch if ch in "uUvVP" else "." for ch in r) for r in BREACH_EMITTER])
 
+# The Eternium Generator: on each side a violet cell between bronze bands, in a bronze frame; on top a fusion ring, violet
+# round a bronze hub. All of the violet glows.
+GENERATOR_CELL = ["kkkkkkkk", "kDkVVkDk", "kCCCCCCk", "kDkPPkDk", "kDkPPkDk", "kCCCCCCk", "kDkVVkDk", "kkkkkkkk"]
+GENERATOR_SIDE = framed("C", "c", GENERATOR_CELL)
+GENERATOR_SIDE_GLOW = glow([CLEAR, CLEAR] + [".." + "".join(ch if ch in "VP" else "." for ch in r) + ".." for r in GENERATOR_CELL]
+                           + [CLEAR, CLEAR])
+GENERATOR_RING = ["gOggggggggOg", "ggggkkkkgggg", "gggkVVVVkggg", "ggkVPkkPVkgg", "gkVPkDDkPVkg", "gkVkDOCDkVkg",
+                  "gkVkDCcDkVkg", "gkVPkDDkPVkg", "ggkVPkkPVkgg", "gggkVVVVkggg", "ggggkkkkgggg", "gOggggggggOg"]
+GENERATOR_TOP = plate(GENERATOR_RING)
+GENERATOR_TOP_GLOW = glow(["".join(ch if ch in "VP" else "." for ch in r) for r in GENERATOR_RING])
+
+# The Meridian Engine: built round one of Entropy's Cores, so its light is Entropy's crimson, held by gold. On each side
+# the Core in four gold clamps, in a gold frame; on top the same ring as the Generator's, crimson round a gold hub.
+ENGINE_CORE = ["kkkkkkkk", "kYDDDDYk", "kDrRRrDk", "kDRXXRDk", "kDRXXRDk", "kDrRRrDk", "kYDDDDYk", "kkkkkkkk"]
+ENGINE_SIDE = framed("Y", "y", ENGINE_CORE)
+ENGINE_SIDE_GLOW = glow([CLEAR, "." + "Y" * 9 + "y" + "."] + ["." + "Y" + "".join(ch if ch in "rRXY" else "." for ch in r) + "y" + "."
+                                                              for r in ENGINE_CORE] + ["." + "y" * 10 + ".", CLEAR])
+ENGINE_RING = ["gYggggggggYg", "ggggkkkkgggg", "gggkRRRRkggg", "ggkRXkkXRkgg", "gkRXkyykXRkg", "gkRkyYYykRkg",
+               "gkRkyYYykRkg", "gkRXkyykXRkg", "ggkRXkkXRkgg", "gggkRRRRkggg", "ggggkkkkgggg", "gYggggggggYg"]
+ENGINE_TOP = plate(ENGINE_RING)
+ENGINE_TOP_GLOW = glow(["".join(ch if ch in "rRXYy" else "." for ch in r) for r in ENGINE_RING])
+
 BLOCKS = {
     "forge_casing": (CASING, CASING_GLOW),
     "relic_mount": (MOUNT, MOUNT_GLOW),
@@ -108,6 +131,10 @@ BLOCKS = {
     "uplink_top": (UPLINK_TOP, UPLINK_TOP_GLOW),
     "breach_stabilizer_side": (BREACH_SIDE, BREACH_SIDE_GLOW),
     "breach_stabilizer_top": (BREACH_TOP, BREACH_TOP_GLOW),
+    "eternium_generator_side": (GENERATOR_SIDE, GENERATOR_SIDE_GLOW),
+    "eternium_generator_top": (GENERATOR_TOP, GENERATOR_TOP_GLOW),
+    "meridian_engine_side": (ENGINE_SIDE, ENGINE_SIDE_GLOW),
+    "meridian_engine_top": (ENGINE_TOP, ENGINE_TOP_GLOW),
 }
 
 def lit(name):
@@ -125,7 +152,7 @@ def draw(root):
 
 # --- The 3D preview
 
-GLOWS = {PALETTE[c] for c in "PYEvVuU"}
+GLOWS = {PALETTE[c] for c in "PYEvVuUrRX"}
 
 def project(view, k):
     c, s = math.cos(math.pi / 6) * k, math.sin(math.pi / 6) * k

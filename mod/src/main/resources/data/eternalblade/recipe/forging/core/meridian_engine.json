@@ -1,0 +1,13 @@
+{
+  "type": "eternalblade:forging",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternalblade:entropys_core",
+    "S": "eternalblade:eternium_generator"
+  },
+  "result": "eternalblade:meridian_engine",
+  "energy": 18000000000
+}

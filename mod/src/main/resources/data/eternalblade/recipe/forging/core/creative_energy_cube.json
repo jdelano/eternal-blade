@@ -1,0 +1,53 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternalblade:entropys_core",
+    "S": "mekanism:ultimate_energy_cube"
+  },
+  "result": {
+    "id": "mekanism:creative_energy_cube",
+    "components": {
+      "mekanism:side_config": {
+        "config": {
+          "energy": {
+            "side": {
+              "front": "output",
+              "left": "output",
+              "right": "output",
+              "back": "output",
+              "top": "output",
+              "bottom": "output"
+            },
+            "eject": true
+          },
+          "items": {
+            "side": {
+              "front": "output",
+              "left": "input",
+              "right": "input",
+              "back": "input",
+              "top": "input",
+              "bottom": "input"
+            }
+          }
+        }
+      },
+      "mekanism:energy": {
+        "energy_containers": [
+          9223372036854775807
+        ]
+      }
+    }
+  },
+  "energy": 18000000000
+}

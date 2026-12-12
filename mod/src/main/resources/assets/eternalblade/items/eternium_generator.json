@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "eternalblade:item/eternium_generator"
+    "model": "eternalblade:block/eternium_generator"
   }
 }

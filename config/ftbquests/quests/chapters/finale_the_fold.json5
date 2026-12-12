@@ -914,49 +914,6 @@
 					xp_levels: 30
 				}
 			]
-		},
-		{
-			id: "269A537EDC9AD927",
-			x: 17.5,
-			y: 3,
-			dependencies: ["3DFBDA13EC5DE47A"],
-			optional: true,
-			tasks: [
-				{
-					id: "37AE1C26E2D76288",
-					type: "item",
-					item: {
-						id: "eternalblade:meridian_engine",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "103234B17A88A524",
-					type: "item",
-					item: {
-						id: "minecraft:firework_rocket",
-						count: 1
-					},
-					count: 64
-				},
-				{
-					id: "249041032D30346C",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 50
-				},
-				{
-					id: "62978886339AB8D1",
-					type: "xp_levels",
-					xp_levels: 10
-				}
-			]
 		}
 	],
 	quest_links: [ ],

@@ -999,24 +999,41 @@ Two generators from the companion mod, one before the fight and one after (all f
   doing that job. It is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at
   about 2.1 billion FE, so it gives that much per tick on each face.)
 
+*Built* (`power/PowerSourceBlock.java`, `PowerSourceBlockEntity.java`; textures in `tools/gen/forge_art.py`): each tick
+both push what they make into whatever takes power on their six sides, and whatever is left that tick can be pulled
+from them on any side. The Generator's 100M FE a tick is shared between its sides; the Engine gives each side all it
+will take, and any pull all it asks for. Neither takes power in. Using one shows what it makes and what went out last
+tick. Tested on a server with Mekanism Ultimate Energy Cubes round them: the Generator filled them at exactly 100M FE a
+tick between them, and nothing was left to pull; the Engine filled every cube that takes power at once.
+
 ### What the Cores make
 
 Every time Entropy falls, each player who fought it gets one Core (see [Fighting Entropy
-again](#fighting-entropy-again)), and each Core becomes one creative item. A Core recipe pairs the Core with the best
-survival version of the same thing where there is one (an Ultimate Fluid Tank for the Creative Fluid Tank), so
-there's still a reason to have built it. This is a draft list:
+again](#fighting-entropy-again)), and each Core becomes one creative item, in the Eternal Forge: the Core over the best
+survival version of the same thing, for 18 billion FE, so there's still a reason to have built it. John chose to make
+every creative item in the pack this way but the three that copy items, which the Epilogue's last quest gives instead
+(see [The Epilogue](#the-epilogue)). The recipes are `CORE_RECIPES` in `tools/gen/gen_data.py`; each needs its mod.
 
-| Creative item | From | What it does | Core recipe? |
+| Creative item | From | Forged from | What it does |
 |---|---|---|---|
-| Meridian Engine | companion mod | Unlimited FE | Yes |
-| Creative Fluid Tank | Mekanism | Unlimited amount of one fluid | Yes |
-| Creative Chemical Tank | Mekanism | Unlimited amount of one chemical, antimatter included | Yes |
-| Creative Energy Cell | AE2 | Powers an ME network with no FE | Yes |
-| Infinite Power Card | MFFS | Unlimited power for a force field's capacitor | Yes |
-| Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
-| Creative Energy Cube, Energy Cell (Creative), Creative Energy Battery | Mekanism, Powah, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
-| Creative Bin, Creative ME Storage Cell, Creative Module | Mekanism, AE2, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
-| Creative Space Suit Helmet | Stellaris | Space survival | No: the Space Modules already do this, in the MekaSuit and the Eternal Armor |
+| Meridian Engine | companion mod | Eternium Generator | Unlimited FE |
+| Creative Energy Cube | Mekanism | Ultimate Energy Cube | Unlimited FE. It comes full, as Mekanism's creative tab has it: Mekanism never changes what a creative cube holds, so an empty one would stay empty |
+| Energy Cell (Creative) | Powah | Energy Cell (Nitro) | Unlimited FE |
+| Creative Energy Battery | Integrated Dynamics | Energy Battery | Unlimited FE |
+| Creative Power Cell | Iron Vault | Power Cell | Powers the Iron Vault network it touches |
+| Creative Energy Cell | AE2 | Dense Energy Cell | Powers an ME network with no FE |
+| Creative Generator | QuarryPlus | Powah's Reactor (Nitro), as it has no survival version | Powers QuarryPlus's machines only |
+| Quarry Creative Energy Module | QuarryPlus | Quarry Fuel Module | Runs a quarry with no power |
+| Upgrade: Creative Battery | Mining Gadgets | Upgrade: Battery, Tier 3 | A Mining Gadget that never needs charging |
+| Creative Fluid Tank | Mekanism | Ultimate Fluid Tank | Unlimited amount of one fluid, set from its slot |
+| Creative Chemical Tank | Mekanism | Ultimate Chemical Tank | Unlimited amount of one chemical, antimatter included |
+| Infinite Power Card | MFFS | Fortron Capacitor | Unlimited power for a force field's capacitor |
+| Creative Rocket | Stellaris | Rocket | A rocket that comes fueled (check in game whether it ever needs more) |
+| Creative Space Suit Helmet | Stellaris | Space Suit Helmet | Oxygen and power that never run out |
+| Creative Jetpack | Iron Jetpacks | Emerald Jetpack | Flight on no power |
+| Creative Dragon Meal | Ice and Fire | Dragon Meal | Tames any dragon at once |
+| Creative Essence | Mystical Agradditions | Insanium Block | Nothing: no recipe or machine uses it. A trophy |
+| Creative Bin, Creative ME Storage Cell, Creative Module | Mekanism, AE2, Modular Routers | No Core recipe: the Epilogue's last quest gives them | Unlimited copies of one item. A Core recipe would copy Cores and Eternium too, and every other Core recipe would stop mattering |
 
 ## The finale: the Fold
 
@@ -1174,8 +1191,8 @@ and its return at half all work as described. Until the Gate is built, commands 
 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it.
 
-Not yet: the Gate and its power, the seal against other teleports, the scaling with the team, the Cores and the
-rematch.
+Not yet: the scaling with the team. (The Gate, its power and the seal are built; see below. The Cores and the rematch
+are built; see [Fighting Entropy again](#fighting-entropy-again).)
 
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
 `client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
@@ -1282,6 +1299,15 @@ repeated as often as players like, and only when they choose:
   Entropy with the Blade, so a team of four that wins three times has twelve Cores.
 - **What doesn't:** the final journal, the ending and Ada's rescue happen once. Her cell stays open and empty.
 
+*Built* (`fold/FoldArena.java`, `Fold.java`, `FoldGateBlockEntity.java`, `entropy/Entropy.java`): a Blade hit (an Arc
+Blade's too) notes its player, and when Entropy falls each of them gets a Core, straight into their inventory; one who
+isn't on gets it when they next come on. Before the first win a collapsing Gate still makes Entropy recover. Once Ada is
+out, opening any Gate rebuilds the arena with a new Entropy and its crystals ("the surge pulls Entropy back together",
+in place of the Gate's usual message), and a Gate collapsing with no one left fighting the rematch takes Entropy and its
+constructs away, with no Cores. While Ada is still in her cell, Entropy stays fallen. Tested on a server, with two
+stand-in players: Cores counted per player and delivered when they came on, and the rematch reformed, fell apart and
+reformed again as above.
+
 ### Entropy's creatures
 
 Entropy builds its constructs out of what it has unmade: stone split with its violet light, and copper. Five are built
@@ -1315,6 +1341,21 @@ The Eternal Armor's shield doesn't: a hit it soaks still lands. An arc punched b
 a Resonator included. Paralysis can't be stacked: an arc that lands while it lasts doesn't add to it, and for two
 seconds after it wears off nothing can paralyze that player again, so a crowd of Resonators and Blazes can't keep
 someone frozen.
+
+## The Epilogue
+
+A chapter of the quest book after the finale (`epilogue` in `tools/gen/quests.py`), hidden until Entropy first falls.
+It's what the story leaves behind: Entropy, fought again for its Cores, and the creative items the Cores make.
+
+- **The hub, Pieces of Entropy,** says how the rematch works (see [Fighting Entropy again](#fighting-entropy-again)) and
+  what a Core is for.
+- **One quest for each creative item a Core makes** (see [What the Cores make](#what-the-cores-make)), 17 in all, each
+  needing only the hub, so players spend their Cores in any order: the nine that give power on an inner ring round the
+  hub, the Meridian Engine in the middle of it (the finale's old optional quest for it moved here), the other eight on
+  an outer ring.
+- **The last quest, Everything, Without End,** needs all 17 and gives the three creative items that copy items, which
+  no Core makes: Mekanism's Creative Bin, AE2's Creative ME Storage Cell and Modular Routers' Creative Module. Its lines
+  to the 17 are hidden, since they'd cross the whole chapter.
 
 ## Making it a team challenge
 
@@ -1421,7 +1462,9 @@ from the same list of mods.
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
   comes next, and **Meridian Marks** (`eternalblade:coin`), about 2,000 across the story. Every armor tier and heart
   canister has its quest, in the chapter the table above puts it.
-- **Hearth and Home:** an optional side chapter for building, between the finale and the Exchange, with no story and
+- **The Epilogue,** after the finale (see [The Epilogue](#the-epilogue)): a hub on rematches and Cores, a quest for each
+  of the 17 creative items the Cores make, and a last quest behind all of them that gives the three that copy items.
+- **Hearth and Home:** an optional side chapter for building, between the Epilogue and the Exchange, with no story and
   every quest optional: one lane per family of building mods (Macaw's, MrCrayfish's furniture, FramedBlocks and Camol,
   Chisel 3, Crystalix and Luminax, Construction Sticks, Utilitarian and AllTheCompressed, Dyenamics, and Transmog).
   Its quests take any item from a mod through FTB Filter System's `mod(...)` filter.
@@ -1549,10 +1592,9 @@ the next journal as its reward. The other vault quests are done when players hol
 from the vault's chest.
 
 **Later phases:** the Meridian lander and survey camp (Ada's workshop and the Breach are built: see
-[The Breach](#the-breach)), the
-Eternium Generator and Meridian Engine, the Eternal Armor, the Fold and Entropy. Their items
-already exist as "not built yet" placeholders so the quests can show them, and the quests that need them can't be
-completed yet. **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
+[The Breach](#the-breach)), the Eternal Armor, the Fold and Entropy. **The Eternium Generator and the Meridian Engine
+are built** (see [Eternium power](#eternium-power)), and so are the Cores, the rematch and the Epilogue (see
+[The Epilogue](#the-epilogue)). **The Eternal Armor's defense and the Crown's Relic perks are built:** a full set takes every hit on its
 shield first, in every dimension, and the Crown alone gives every Relic's perk (creative flight among them, from the Gyroscope's). **The shield and the
 Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece is a MekaSuit underneath, taking the MekaSuit's modules. **The Blade is built:** 10,000 damage a hit and the Arc Blade's
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
@@ -1647,8 +1689,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
    [The Breach](#the-breach)). Still open: how long the reading takes (draft 5 minutes), the waves, the slivers'
    bodies, the Stabilizer's strength, and how fast Entropy drains worn gear.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
-6. **What the Cores make:** confirm the list in [What the Cores make](#what-the-cores-make), and each Core
-   recipe's other ingredients.
+6. **What the Cores make:** decided and built: every creative item but the three copiers, each forged from a Core over
+   its best survival version (see [What the Cores make](#what-the-cores-make)). Still open: whether the Creative Essence,
+   which does nothing, is worth a Core, and whether the Creative Rocket ever needs fuel.
 7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:

@@ -1,0 +1,727 @@
+{
+	id: "18ADA3D3A06EF42B",
+	group: "",
+	order_index: 11,
+	filename: "epilogue",
+	icon: {
+		id: "eternalblade:entropys_core",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	hide_quest_until_deps_visible: true,
+	quests: [
+		{
+			id: "1FB2654DA8721B85",
+			x: 0,
+			y: 0,
+			shape: "hexagon",
+			size: 2,
+			dependencies: ["3DFBDA13EC5DE47A"],
+			hide_until_deps_complete: true,
+			icon: {
+				id: "eternalblade:entropys_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "616A6B55A44B2AD9",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "1540BF4E794CC192",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "73C8195C24C1F7FB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10
+				}
+			]
+		},
+		{
+			id: "66969EBBDA1F4EFB",
+			x: 0.78,
+			y: -4.43,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "34FDA32097D32329",
+					type: "item",
+					item: {
+						id: "mekanism:creative_energy_cube",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6801295466590E4A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "57D5DCA5F040E697",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "684424CABFFBC0BB",
+			x: 2.25,
+			y: -3.9,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "752AEC867612903B",
+					type: "item",
+					item: {
+						id: "powah:energy_cell_creative",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1492131231E9AF7F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "6B509896DB861B63",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "1D784574179203AF",
+			x: 3.45,
+			y: -2.89,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "049BBEA457672659",
+					type: "item",
+					item: {
+						id: "integrateddynamics:energy_battery_creative",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0C3862BD0E6638A3",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "36B728FD683CF4EA",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "73BFF5B7E91F4452",
+			x: 4.23,
+			y: -1.54,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "50E446164FA59123",
+					type: "item",
+					item: {
+						id: "ironvault:creative_power_cell",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4652B93D461ADC1E",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "010B91DFEDD1E3A0",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "1A539C012C7E848B",
+			x: 4.5,
+			y: 0.0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "43D238FCDC3D27A3",
+					type: "item",
+					item: {
+						id: "eternalblade:meridian_engine",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4D63D3BF32E8ABEC",
+					type: "item",
+					item: {
+						id: "minecraft:firework_rocket",
+						count: 1
+					},
+					count: 64
+				},
+				{
+					id: "5C4E7419086BE829",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 50
+				},
+				{
+					id: "3978E45D03D719C8",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "4ABD0641AFD03312",
+			x: 4.23,
+			y: 1.54,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "01550CAE0D10704F",
+					type: "item",
+					item: {
+						id: "ae2:creative_energy_cell",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6672781D74391A75",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "4205EC3B03F88D00",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "4041AB3E8DA58F42",
+			x: 3.45,
+			y: 2.89,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "2CC8AF360303DB4B",
+					type: "item",
+					item: {
+						id: "quarryplus:creative_generator",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "65D38A1EBAF1A139",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "7221C2DEF011B22D",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "46F1881DABE82FCF",
+			x: 2.25,
+			y: 3.9,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "3FD8DDC017251F57",
+					type: "item",
+					item: {
+						id: "quarryplus:fuel_module_creative",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "02E15F371EA400E4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "5FD3DDC7ADB7D114",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "34FC1BD43557359D",
+			x: 0.78,
+			y: 4.43,
+			dependencies: ["1FB2654DA8721B85"],
+			tasks: [
+				{
+					id: "6B1DD1108E3B457F",
+					type: "item",
+					item: {
+						id: "mininggadgets:upgrade_battery_creative",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7E6090ACF959A492",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "5159C95712A81A45",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "218153D08AE2CC54",
+			x: 2.39,
+			y: -6.58,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [1.2252, -1.7648, 2.0219, -3.9581]
+			},
+			tasks: [
+				{
+					id: "088F6510B411C28D",
+					type: "item",
+					item: {
+						id: "mekanism:creative_fluid_tank",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "790B8AEEC7705F65",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "6A128F8CBC474754",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "7C8EE4CFF1858CB2",
+			x: 4.5,
+			y: -5.36,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [1.9286, -1.3581, 3.4286, -3.1448]
+			},
+			tasks: [
+				{
+					id: "2B1106523E6541B6",
+					type: "item",
+					item: {
+						id: "mekanism:creative_chemical_tank",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6F02C17F02A04983",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "040A6DFBD4EEAE23",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "296E342C1B65CF6E",
+			x: 6.06,
+			y: -3.5,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [2.4486, -0.7381, 4.4686, -1.9048]
+			},
+			tasks: [
+				{
+					id: "3B575E9B041AE714",
+					type: "item",
+					item: {
+						id: "mffs:infinite_power_card",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1EDA4F45523DB1A4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "1ED02BBDF684B1A6",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "3309CD0376C70468",
+			x: 6.89,
+			y: -1.22,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [2.7252, 0.0219, 5.0219, -0.3848]
+			},
+			tasks: [
+				{
+					id: "16B30E1F922B77A1",
+					type: "item",
+					item: {
+						id: "stellaris:creative_rocket",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7ADF4DBA08B28FE0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "3FF38AD7ECC52C32",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "13F48484E2262B79",
+			x: 6.89,
+			y: 1.22,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [2.7252, 0.8352, 5.0219, 1.2419]
+			},
+			tasks: [
+				{
+					id: "1AC8385BCB9C106F",
+					type: "item",
+					item: {
+						id: "stellaris:creative_space_suit_helmet",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "35432A5AE1CF064F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "7C53D281EEBE49A9",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "297D54BB08131FBB",
+			x: 6.06,
+			y: 3.5,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [2.4486, 1.5952, 4.4686, 2.7619]
+			},
+			tasks: [
+				{
+					id: "657262F356637B3C",
+					type: "item",
+					item: {
+						id: "ironjetpacks:jetpack",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:creative"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3F9A255AA0C3B98B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "16D4E2C020186FC8",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "66AE51F1261DA719",
+			x: 4.5,
+			y: 5.36,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [1.9286, 2.2152, 3.4286, 4.0019]
+			},
+			tasks: [
+				{
+					id: "2EF93167B295EA4A",
+					type: "item",
+					item: {
+						id: "iceandfire:creative_dragon_meal",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4DECB65B714AE516",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "415AE31FCC282EAE",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "0DEC899C9ADB455F",
+			x: 2.39,
+			y: 6.58,
+			dependencies: ["1FB2654DA8721B85"],
+			dep_control_pts: {
+				"1FB2654DA8721B85": [1.2252, 2.6219, 2.0219, 4.8152]
+			},
+			tasks: [
+				{
+					id: "6E5D5380871A7470",
+					type: "item",
+					item: {
+						id: "mysticalagradditions:creative_essence",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5CD2FB22E94F84E0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "4119C159B9296B65",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "03AE6A5CFD7E8950",
+			x: 9.5,
+			y: 0,
+			shape: "octagon",
+			size: 2,
+			dependencies: ["66969EBBDA1F4EFB", "684424CABFFBC0BB", "1D784574179203AF", "73BFF5B7E91F4452", "1A539C012C7E848B", "4ABD0641AFD03312", "4041AB3E8DA58F42", "46F1881DABE82FCF", "34FC1BD43557359D", "218153D08AE2CC54", "7C8EE4CFF1858CB2", "296E342C1B65CF6E", "3309CD0376C70468", "13F48484E2262B79", "297D54BB08131FBB", "66AE51F1261DA719", "0DEC899C9ADB455F"],
+			dep_control_pts: {
+				"66969EBBDA1F4EFB": [4.5438, -2.0962, 7.4505, -0.6195],
+				"684424CABFFBC0BB": [5.5238, -1.7429, 7.9405, -0.4429],
+				"1D784574179203AF": [6.3238, -1.0695, 8.3405, -0.1062],
+				"4041AB3E8DA58F42": [6.3238, 2.7838, 8.3405, 1.8205],
+				"46F1881DABE82FCF": [5.5238, 3.4571, 7.9405, 2.1571],
+				"34FC1BD43557359D": [4.5438, 3.8105, 7.4505, 2.3338],
+				"218153D08AE2CC54": [5.6171, -3.5295, 7.9871, -1.3362],
+				"7C8EE4CFF1858CB2": [7.0238, -2.7162, 8.6905, -0.9295],
+				"66AE51F1261DA719": [7.0238, 4.4305, 8.6905, 2.6438],
+				"0DEC899C9ADB455F": [5.6171, 5.2438, 7.9871, 3.0505]
+			},
+			hide_dependency_lines: true,
+			icon: {
+				id: "mekanism:creative_bin",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "69FEEEE67B890BB8",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "1B046A8F0D00DDFA",
+					type: "item",
+					item: {
+						id: "mekanism:creative_bin",
+						count: 1
+					}
+				},
+				{
+					id: "45B51F5FBF3CA180",
+					type: "item",
+					item: {
+						id: "ae2:creative_storage_cell",
+						count: 1
+					}
+				},
+				{
+					id: "1D6D2AB8D2783697",
+					type: "item",
+					item: {
+						id: "modularrouters:creative_module",
+						count: 1
+					}
+				},
+				{
+					id: "5D455ABA8AC36CC1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 100
+				},
+				{
+					id: "6E9EE18172D9E7F6",
+					type: "xp_levels",
+					xp_levels: 30
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

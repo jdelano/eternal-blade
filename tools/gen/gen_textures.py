@@ -182,18 +182,6 @@ img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 6.5, 1.5, (170, 225, 255))
 d.point((5, 5), WHITE + (255,)); d.point((6, 4), WHITE + (255,)); d.point((4, 6), WHITE + (255,))
 hud = os.path.join(sys.argv[1], "assets/eternalblade/gui/hud/space_air.png"); os.makedirs(os.path.dirname(hud), exist_ok=True); img.save(hud)
 
-# Pieces still to come: a recognizable shape each, in Eternium colours. (The Eternal Armor and Blade are drawn at the
-# end, in eternium_art.py.)
-E = (90, 190, 220)
-def later(name, fn):
-    img = new(); d = ImageDraw.Draw(img); fn(d); save(outline(img), "item/" + name)
-def machine(name, c, mark):
-    def f(d):
-        d.rectangle([1, 1, 14, 14], fill=shade(c, 0.8)); d.rectangle([3, 3, 12, 12], fill=shade(c, 1.1)); mark(d)
-    later(name, f)
-machine("eternium_generator", (60, 60, 70), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=CYAN + (255,)))
-machine("meridian_engine", (50, 40, 60), lambda d: d.line([(9, 4), (6, 8), (10, 8), (7, 12)], fill=(200, 30, 60, 255)))
-
 # Blocks
 def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):
     img = Image.new("RGBA", (16, 16)); px = img.load()

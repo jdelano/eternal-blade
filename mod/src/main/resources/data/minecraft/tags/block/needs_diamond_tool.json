@@ -13,6 +13,8 @@
     "eternalblade:fold_gate_controller",
     "eternalblade:breach_stabilizer",
     "eternalblade:uplink",
-    "eternalblade:eternium_furnace"
+    "eternalblade:eternium_furnace",
+    "eternalblade:eternium_generator",
+    "eternalblade:meridian_engine"
   ]
 }

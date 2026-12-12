@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ironjetpacks"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternalblade:entropys_core",
+    "S": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "ironjetpacks:jetpack",
+      "components": {
+        "ironjetpacks:jetpack_id": "ironjetpacks:emerald"
+      }
+    }
+  },
+  "result": {
+    "id": "ironjetpacks:jetpack",
+    "components": {
+      "ironjetpacks:jetpack_id": "ironjetpacks:creative"
+    }
+  },
+  "energy": 18000000000
+}

@@ -115,9 +115,9 @@ for n, rid, sid, name, perks in RELICS:
     lang[f"block.{NS}.vault_door_{n}.lore.1"] = f"Opens only for someone wearing the {name}."
     lang[f"block.{NS}.vault_door_{n}.lore.2"] = chapter_line(n)
 LATER = {
-    "eternium_generator": "Eternium Generator", "eternal_crown": "Eternal Crown",
+    "eternal_crown": "Eternal Crown",
     "eternal_chestplate": "Eternal Chestplate", "eternal_leggings": "Eternal Leggings", "eternal_boots": "Eternal Boots",
-    "eternal_blade": "The Eternal Blade", "meridian_engine": "Meridian Engine",
+    "eternal_blade": "The Eternal Blade",
 }
 for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}"] = name
@@ -156,6 +156,16 @@ for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side"
                           "for the Dynamo Heart to draw on in any dimension."], 1):
     lang[f"block.{NS}.uplink.lore.{n}"] = line
 lang[f"message.{NS}.uplink.status"] = "Uplink of %1$s: their reserve holds %2$s of %3$s, %4$s a tick coming in."
+# The Eternium Generator and the Meridian Engine (power/PowerSourceBlock): power from nothing, pushed out on every side.
+lang[f"block.{NS}.eternium_generator"] = "Eternium Generator"
+for n, line in enumerate(["Makes 100M FE a tick from nothing, and pushes it", "into whatever takes power on any side."], 1):
+    lang[f"block.{NS}.eternium_generator.lore.{n}"] = line
+lang[f"block.{NS}.meridian_engine"] = "Meridian Engine"
+for n, line in enumerate(["Unlimited power, pushed into whatever takes it on any side.",
+                          "The machine the Meridian built to run their world."], 1):
+    lang[f"block.{NS}.meridian_engine.lore.{n}"] = line
+lang[f"message.{NS}.power_source.status"] = "Makes %1$s a tick; %2$s went out last tick."
+lang[f"message.{NS}.power_source.unlimited"] = "unlimited FE"
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
 # Ada's workshop on the Moon (breach/AdaWorkshop): her plans on her bench, signs, and the map landing on the Moon gives.
 lang.update({
@@ -252,6 +262,9 @@ lang.update({
     f"message.{NS}.gate.closed.broken": "The Fold Gate collapses: its controller is broken!",
     f"message.{NS}.gate.thrown_out": "The Fold throws you out through the Gate.",
     f"message.{NS}.gate.entropy_recovers": "With no one left in the Fold, Entropy recovers its strength.",
+    f"message.{NS}.gate.entropy_falls_apart": "With no one left in the Fold to fight it, Entropy falls apart again.",
+    f"message.{NS}.gate.entropy_reforms": "The Fold Gate opens, and on the other side the surge pulls Entropy back together.",
+    f"message.{NS}.fold.core": "A piece of Entropy breaks off into your hands: Entropy's Core (%s).",
     f"message.{NS}.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",
     # The controller's screen (client/FoldGateScreen).
     f"gui.{NS}.gate.card": "Fold Coordinates",
@@ -748,6 +761,49 @@ write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mek
 # jovial (their Halloween and Christmas looks, which this one doesn't take on).
 forging("eternium_furnace", ["III", "IFI"], {"I": INGOT, "F": "ironfurnaces:netherite_furnace"}, f"{NS}:eternium_furnace", MINUTE,
         mods=("ironfurnaces",))
+# The Eternium Generator (the finale, optional): at a crafting table, Compressed Eternium Blocks at the corners round a
+# Compressed Nether Star Block, AllTheCompressed's Compressed Netherite Blocks above and below it, antimatter either side.
+shaped("eternium_generator", ["ENE", "ASA", "ENE"], {"E": f"{NS}:compressed_eternium_block", "N": "allthecompressed:netherite_block_1x",
+       "A": "#c:pellets/antimatter", "S": f"{NS}:compressed_nether_star_block"}, f"{NS}:eternium_generator",
+       mods=("mekanism", "allthecompressed"))
+# The Epilogue: every creative item in the pack but the three that copy items, each forged from one of Entropy's Cores
+# over the best survival version of the same thing, so there's still a reason to have built it. (The QuarryPlus Creative
+# Generator has none, so it takes Powah's best reactor.) None keeps what its survival version carried: a creative
+# item's own components are what make it work. The Creative Energy Cube comes full, as Mekanism's creative tab has it:
+# Mekanism never changes what a creative cube holds, so an empty one would stay empty.
+CORE = f"{NS}:entropys_core"
+JETPACK = "ironjetpacks:jetpack"
+MEKANISM_FULL_CUBE = {  # the full one from Mekanism's creative tab: all its sides give power, and push it out
+    "mekanism:side_config": {"config": {
+        "energy": {"side": {s: "output" for s in ("front", "left", "right", "back", "top", "bottom")}, "eject": True},
+        "items": {"side": {"front": "output", **{s: "input" for s in ("left", "right", "back", "top", "bottom")}}}}},
+    "mekanism:energy": {"energy_containers": [2**63 - 1]}}
+CORE_RECIPES = [
+    # (recipe, result, made from, mods)
+    ("meridian_engine", f"{NS}:meridian_engine", f"{NS}:eternium_generator", ()),
+    ("creative_energy_cube", {"id": "mekanism:creative_energy_cube", "components": MEKANISM_FULL_CUBE}, "mekanism:ultimate_energy_cube", ("mekanism",)),
+    ("creative_fluid_tank", "mekanism:creative_fluid_tank", "mekanism:ultimate_fluid_tank", ("mekanism",)),
+    ("creative_chemical_tank", "mekanism:creative_chemical_tank", "mekanism:ultimate_chemical_tank", ("mekanism",)),
+    ("powah_energy_cell_creative", "powah:energy_cell_creative", "powah:energy_cell_nitro", ("powah",)),
+    ("integrateddynamics_energy_battery_creative", "integrateddynamics:energy_battery_creative", "integrateddynamics:energy_battery",
+     ("integrateddynamics",)),
+    ("ironvault_creative_power_cell", "ironvault:creative_power_cell", "ironvault:power_cell", ("ironvault",)),
+    ("ae2_creative_energy_cell", "ae2:creative_energy_cell", "ae2:dense_energy_cell", ("ae2",)),
+    ("quarryplus_creative_generator", "quarryplus:creative_generator", "powah:reactor_nitro", ("quarryplus", "powah")),
+    ("quarryplus_fuel_module_creative", "quarryplus:fuel_module_creative", "quarryplus:fuel_module_normal", ("quarryplus",)),
+    ("mininggadgets_upgrade_battery_creative", "mininggadgets:upgrade_battery_creative", "mininggadgets:upgrade_battery_3", ("mininggadgets",)),
+    ("mffs_infinite_power_card", "mffs:infinite_power_card", "mffs:fortron_capacitor", ("mffs",)),
+    ("stellaris_creative_rocket", "stellaris:creative_rocket", "stellaris:rocket", ("stellaris",)),
+    ("stellaris_creative_space_suit_helmet", "stellaris:creative_space_suit_helmet", "stellaris:space_suit_helmet", ("stellaris",)),
+    ("ironjetpacks_creative_jetpack", {"id": JETPACK, "components": {"ironjetpacks:jetpack_id": "ironjetpacks:creative"}},
+     {"neoforge:ingredient_type": "neoforge:components", "items": JETPACK, "components": {"ironjetpacks:jetpack_id": "ironjetpacks:emerald"}},
+     ("ironjetpacks",)),
+    ("mysticalagradditions_creative_essence", "mysticalagradditions:creative_essence", "mysticalagradditions:insanium_block",
+     ("mysticalagradditions",)),
+    ("iceandfire_creative_dragon_meal", "iceandfire:creative_dragon_meal", "iceandfire:dragon_meal", ("iceandfire",)),
+]
+for name, result, made_from, mods in CORE_RECIPES:
+    forging(f"core/{name}", ["C", "S"], {"C": CORE, "S": made_from}, result, MINUTE, mods=mods)
 for kind, top in (("", "top"), ("_smoke", "top_smoke"), ("_blast", "top")):
     for lit in ("", "_on"):
         write(f"assets/{NS}/models/block/eternium_furnace{lit}{kind}.json", {"parent": "minecraft:block/orientable", "textures": {
@@ -868,9 +924,9 @@ FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_cas
 GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller", f"{NS}:breach_stabilizer"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS
                                                           + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink",
-                                                             f"{NS}:eternium_furnace"]})
+                                                             f"{NS}:eternium_furnace", f"{NS}:eternium_generator", f"{NS}:meridian_engine"]})
 write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink",
-                                                                 f"{NS}:eternium_furnace"]})
+                                                                 f"{NS}:eternium_furnace", f"{NS}:eternium_generator", f"{NS}:meridian_engine"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 # Iron Vault's Pattern Provider puts each of a pattern's items in the slot it has in the pattern, for blocks with this tag:
 # the Forge Interface's slots 0 to 8 are the Forge's grid in reading order.
@@ -917,6 +973,8 @@ for b in METAL:
     block_loot(b.split(":")[1])
 block_loot("waygate_core")
 block_loot("uplink")
+block_loot("eternium_generator")
+block_loot("meridian_engine")
 block_loot("eternium_frame")
 block_loot("breach_stabilizer")
 block_loot("fold_gate_controller")
@@ -1237,6 +1295,18 @@ write(f"assets/{NS}/models/block/uplink.json", {"parent": "minecraft:block/block
           d: {"texture": "#top_glow" if d == "up" else "#side_glow", "cullface": d} for d in SIDES if d != "down"}}]})
 write(f"assets/{NS}/blockstates/uplink.json", {"variants": {"": {"model": f"{NS}:block/uplink"}}})
 item_def("uplink", f"{NS}:block/uplink")
+# The Eternium Generator and the Meridian Engine, made as the Uplink is: their plate on the sides and top, its violet (the
+# Engine's crimson and gold) glowing (forge_art.py), a plain casing underneath.
+for name in ("eternium_generator", "meridian_engine"):
+    write(f"assets/{NS}/models/block/{name}.json", {"parent": "minecraft:block/block", "textures": {
+          "particle": f"{NS}:block/{name}_side", "side": f"{NS}:block/{name}_side", "top": f"{NS}:block/{name}_top",
+          "bottom": f"{NS}:block/forge_casing", "side_glow": f"{NS}:block/{name}_side_glow", "top_glow": f"{NS}:block/{name}_top_glow"},
+          "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+              d: {"texture": "#top" if d == "up" else "#bottom" if d == "down" else "#side", "cullface": d} for d in SIDES}},
+                       {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False, "faces": {
+              d: {"texture": "#top_glow" if d == "up" else "#side_glow", "cullface": d} for d in SIDES if d != "down"}}]})
+    write(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+    item_def(name, f"{NS}:block/{name}")
 # The heart has no block item: torn out, it's the Heart of the Engine, drawn as the block.
 glowing_cube("maelstrom_heart", "maelstrom_hull", "maelstrom_heart_glow", item=False)
 item_def("engine_heart", f"{NS}:block/maelstrom_heart")

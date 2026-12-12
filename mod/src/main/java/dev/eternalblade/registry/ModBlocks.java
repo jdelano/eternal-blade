@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.power.PowerSourceBlock;
 import dev.eternalblade.power.UplinkBlock;
 import dev.eternalblade.block.HeartPedestalBlock;
 import dev.eternalblade.block.FoldPortalBlock;
@@ -155,6 +156,12 @@ public final class ModBlocks {
     public static final DeferredBlock<EterniumFurnaceBlock> ETERNIUM_FURNACE = BLOCKS.registerBlock("eternium_furnace",
             EterniumFurnaceBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.NETHERITE_BLOCK));
 
+    /** The Eternium Generator and the Meridian Engine: power from nothing, pushed out on every side (dev.eternalblade.power). */
+    public static final DeferredBlock<PowerSourceBlock> ETERNIUM_GENERATOR = BLOCKS.registerBlock("eternium_generator",
+            props -> new PowerSourceBlock(PowerSourceBlock.GENERATOR_RATE, props), ModBlocks::powerSource);
+    public static final DeferredBlock<PowerSourceBlock> MERIDIAN_ENGINE = BLOCKS.registerBlock("meridian_engine",
+            props -> new PowerSourceBlock(PowerSourceBlock.UNLIMITED, props), ModBlocks::powerSource);
+
     /** The Uplink: takes FE and sends it to its owner's reserve, for the Dynamo Heart (dev.eternalblade.power). */
     public static final DeferredBlock<UplinkBlock> UPLINK = BLOCKS.registerBlock("uplink", UplinkBlock::new,
             () -> BlockBehaviour.Properties.of()
@@ -164,6 +171,16 @@ public final class ModBlocks {
                     .pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> 9)
                     .sound(SoundType.NETHERITE_BLOCK));
+
+    private static BlockBehaviour.Properties powerSource() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_BLACK)
+                .requiresCorrectToolForDrops()
+                .strength(5.0f, 1200.0f)
+                .pushReaction(PushReaction.BLOCK)
+                .lightLevel(state -> 12)
+                .sound(SoundType.NETHERITE_BLOCK);
+    }
 
     static {
         for (Relic relic : Relic.values()) {

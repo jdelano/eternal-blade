@@ -354,6 +354,11 @@ public class Entropy extends EntropyMonster {
             }
             return false;
         }
+        // A Blade hit (an Arc Blade's too) earns its player a Core when it falls: noted before the hit, which may be the last.
+        if (source.is(EternalBladeItem.DAMAGE_TYPE) && source.getEntity() instanceof ServerPlayer player
+                && FoldArena.in(level) instanceof FoldArena arena) {
+            arena.struck(this, player);
+        }
         return super.hurtServer(level, source, damage);
     }
 

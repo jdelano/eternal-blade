@@ -196,9 +196,21 @@ public final class Fold {
             leave(player);
         }
         boolean anyone = fold.players().stream().anyMatch(p -> !p.isSpectator() && !p.isCreative());
-        if (!anyone && FoldArena.get(fold).recover(fold)) {
-            for (ServerPlayer player : out) player.sendSystemMessage(Component.translatable("message.eternalblade.gate.entropy_recovers"));
+        if (anyone) return;
+        FoldArena arena = FoldArena.get(fold);
+        String what = arena.recover(fold) ? "entropy_recovers" : arena.fallApart(fold) ? "entropy_falls_apart" : null;
+        if (what != null) {
+            for (ServerPlayer player : out) player.sendSystemMessage(Component.translatable("message.eternalblade.gate." + what));
         }
+    }
+
+    /**
+     * A Fold Gate opened: once Ada is out and Entropy has fallen, the surge pulls Entropy back together for a rematch.
+     * Returns whether it did.
+     */
+    static boolean gateOpened(MinecraftServer server) {
+        ServerLevel fold = level(server);
+        return fold != null && FoldArena.get(fold).reform(fold);
     }
 
     // --- The seal
@@ -228,7 +240,10 @@ public final class Fold {
     }
 
     private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        deliverEnding(player);
+        ServerLevel fold = level(player.level().getServer());
+        if (fold != null) FoldArena.get(fold).deliverCores(player);
     }
 
     private static void deliverEnding(ServerPlayer player) {
