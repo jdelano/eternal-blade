@@ -1573,8 +1573,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 - [x] Functional Storage, DimStorage. *Built,* optional: Drawers (prologue, off Somewhere to Put It), A Dimensional
   Chest (chapter 4, off Ender Pearls). Sophisticated Storage and Storage in Motion were removed instead: only the
   backpacks stay.
-- [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built,* optional: A Barterer, after
-  Bartering.
+- [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built:* A Barterer, between Piglins
+  and Bartering, so the Barterer can do the trading for the Fire Resistance potion.
 - [x] Farming for Blockheads' market. *Built,* optional: A Market (chapter 3, off Villagers). wd's Selling Bin was
   removed instead: it had no prices or currency, and Farming for Blockheads' Shipping Bin already buys crops.
 

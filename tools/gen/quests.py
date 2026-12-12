@@ -802,7 +802,7 @@ ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
 # The Nether fills the top: flint and steel to the portal, then a hub that fans out to the piglins (gold armor, then
-# bartering), ender pearls (Iron Vault's wireless gear and the Simulation Chamber), ancient debris (netherite and the
+# a Barterer and bartering), ender pearls (Iron Vault's wireless gear and the Simulation Chamber), ancient debris (netherite and the
 # Loot Fabricator), and the three Ember Core lanes: quartz, the basalt deltas, and the ruined portal with the
 # Schematic. The Advanced Control Circuit feeds the Core from below. Under it are dead-end workshop lanes: ore
 # tripling, the Electrolytic Separator, Integrated Dynamics' logic network (optional), and Powah's first generator. After the fortress: blazes, brewing and wither
@@ -831,13 +831,13 @@ c.q("piglins", 1.75, -7.25, "Piglins", [
     "",
     "Even in gold, don't open chests or break gold blocks near them. The brutes with axes in bastions attack regardless."],
     [item("minecraft:golden_boots")], deps=["nether", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("barter", 1.75, -9, "Bartering", [
-    "Throw a gold ingot to a piglin, or use one on it. It looks the gold over and throws something back: string, leather, quartz, obsidian, soul sand, ender pearls, and about one trade in thirty a Fire Resistance potion, drinkable or splash. Nether gold ore in the wastes drops gold nuggets, nine to an ingot.",
+c.q("barter", 1.75, -10.75, "Bartering", [
+    "Feed the Barterer gold ingots, or throw them to piglins yourself. For each one, the piglin looks the gold over and gives something back: string, leather, quartz, obsidian, soul sand, ender pearls, and about one trade in thirty a Fire Resistance potion, drinkable or splash. Nether gold ore in the wastes drops gold nuggets, nine to an ingot.",
     "",
     "Fire resistance makes fire and lava harmless for three minutes. Bring back a drinkable one."],
     [item("minecraft:potion", title="A Fire Resistance potion", components={"minecraft:potion_contents": {"potion": "minecraft:fire_resistance"}},
           match="fuzzy")],
-    deps=["piglins"], rewards=[levels(2)])
+    deps=["barterer"], rewards=[levels(2)])
 
 # Ender pearls: Iron Vault's wireless gear
 c.q("pearls", 3.5, -9, "Ender Pearls", [
@@ -1039,9 +1039,9 @@ c.q("nether_trial", 16, 0.5, "A Nether Trial", [
     "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armoured skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
     [structure("hellish_trials:nether_trial", "Find a Nether trial")], deps=["skulls"], optional=True, rewards=[levels(2)],
     icon="minecraft:trial_spawner")
-c.q("barterer", 1.75, -10.75, "A Barterer", [
-    "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up (wear gold, or it won't be calm; one that's busy looking over gold won't come either). Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets."],
-    [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["barter"], optional=True, rewards=[levels(2)])
+c.q("barterer", 1.75, -9, "A Barterer", [
+    "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up: in gold you're no threat to it, though one that's busy looking over gold won't come. Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets. Take it home, and you need never stand among piglins throwing gold again."],
+    [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["piglins"], rewards=[levels(2)])
 c.q("dim_chest", 5.25, -11.75, "A Dimensional Chest", [
     "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a Nether outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
     [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])

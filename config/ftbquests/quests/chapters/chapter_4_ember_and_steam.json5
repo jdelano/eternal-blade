@@ -178,8 +178,8 @@
 		{
 			id: "6A3A659EE8249CF2",
 			x: 1.75,
-			y: -9,
-			dependencies: ["35127467C8B44633"],
+			y: -10.75,
+			dependencies: ["45428E65658F4E98"],
 			tasks: [
 				{
 					id: "0BA19AFE09D42C60",
@@ -2293,9 +2293,8 @@
 		{
 			id: "45428E65658F4E98",
 			x: 1.75,
-			y: -10.75,
-			dependencies: ["6A3A659EE8249CF2"],
-			optional: true,
+			y: -9,
+			dependencies: ["35127467C8B44633"],
 			tasks: [
 				{
 					id: "3B5991CA2BE19750",
