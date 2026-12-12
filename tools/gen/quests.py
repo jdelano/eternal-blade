@@ -68,7 +68,7 @@ p.q("welcome", 0, 0, "The Eternal Blade", [
     "",
     "They sealed it away in a pocket dimension, the Fold, and crossed into this world. The Fold is failing.",
     "",
-    "The Legend of the Meridian, the red book you started with, tells the story as this world's storytellers remember it. Sneak and use it to see it told again.",
+    "The Legend of the Meridian, the red book you started with, tells the story as this world's storytellers remember it. Sneak and use it, or type /eternalblade legend, to see it told again.",
     "",
     "This book follows the trail they left: nine chapters, nine Relics, and one blade forged to finish what they started. This first chapter covers your first days, from a punched tree to searchable storage. After that the book points the way and leaves the rest to you.",
     "",

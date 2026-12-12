@@ -149,8 +149,7 @@ public final class AdaWorkshop extends SavedData {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("workshop")
+                .then(Commands.literal("workshop").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(context -> give(List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("here").executes(context -> here(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))

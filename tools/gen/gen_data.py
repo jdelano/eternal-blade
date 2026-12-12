@@ -53,7 +53,7 @@ for jid, pages in JOURNALS.items():
 # --- The Legend of the Meridian, every player's first book, and the intro's title cards (client/IntroScreen)
 lang[f"item.{NS}.legend"] = "The Legend of the Meridian"
 lang[f"item.{NS}.legend.lore.1"] = "The story as this world's storytellers tell it."
-lang[f"item.{NS}.legend.lore.2"] = "Use it to read it. Sneak and use it to see it told."
+lang[f"item.{NS}.legend.lore.2"] = "Use it to read it. Sneak and use it, or type /eternalblade legend, to see it told."
 for i, page in enumerate(LEGEND, 1):
     lang[f"journal.{NS}.legend.{i}"] = page
 for i, line in enumerate(INTRO, 1):

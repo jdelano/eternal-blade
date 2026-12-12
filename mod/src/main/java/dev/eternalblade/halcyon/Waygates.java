@@ -200,8 +200,7 @@ public final class Waygates extends SavedData {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("waygate")
+                .then(Commands.literal("waygate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(context -> give(List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("here").executes(context -> here(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("travel").executes(context -> {

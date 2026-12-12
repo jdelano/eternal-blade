@@ -45,7 +45,7 @@ public class IntroScreen extends Screen {
     private static final SoundEvent[] SOUNDS = {SoundEvents.AMETHYST_BLOCK_CHIME, SoundEvents.BEACON_ACTIVATE,
             SoundEvents.LIGHTNING_BOLT_THUNDER, SoundEvents.BEACON_DEACTIVATE, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN,
             SoundEvents.BEACON_POWER_SELECT, SoundEvents.BELL_BLOCK};
-    private static boolean pending;
+    private static boolean pending, pendingFromServer;
     private static int readyFor;
 
     private record Card(Identifier picture, Component words, int length) {}
@@ -72,6 +72,13 @@ public class IntroScreen extends Screen {
     /** The server says it's time: it plays once the world has loaded in and nothing else is on the screen. */
     static void queue() {
         pending = true;
+        pendingFromServer = true;
+        readyFor = 0;
+    }
+
+    /** {@code /eternalblade legend}: the telling again, once the chat has closed. */
+    static void replay() {
+        pending = true;
         readyFor = 0;
     }
 
@@ -79,9 +86,9 @@ public class IntroScreen extends Screen {
         if (!pending) return;
         boolean ready = minecraft.level != null && minecraft.player != null && minecraft.screen == null && minecraft.getOverlay() == null;
         readyFor = ready ? readyFor + 1 : 0;
-        if (readyFor < 20) return;
-        pending = false;
-        minecraft.setScreen(new IntroScreen(true));
+        if (readyFor < (pendingFromServer ? 20 : 2)) return;
+        minecraft.setScreen(new IntroScreen(pendingFromServer));
+        pending = pendingFromServer = false;
     }
 
     @Override

@@ -106,8 +106,7 @@ public final class DigSites extends SavedData {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("dig_site")
+                .then(Commands.literal("dig_site").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(context -> give(List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(context -> give(EntityArgument.getPlayers(context, "targets"))))));

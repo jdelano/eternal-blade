@@ -228,15 +228,14 @@ public final class VaultSites extends SavedData {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("vault")
+                .then(Commands.literal("vault").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("list").executes(context -> list(context.getSource())))
                         .then(Commands.literal("here")
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(
                                                 Arrays.stream(VaultKind.values()).map(VaultKind::id), builder))
                                         .executes(context -> here(context.getSource(), StringArgumentType.getString(context, "kind"))))))
-                .then(Commands.literal("rot_compass")
+                .then(Commands.literal("rot_compass").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(context -> rotCompass(context.getSource(), List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(context -> rotCompass(context.getSource(), EntityArgument.getPlayers(context, "targets"))))));

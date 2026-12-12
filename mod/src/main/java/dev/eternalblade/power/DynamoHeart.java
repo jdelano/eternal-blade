@@ -85,11 +85,10 @@ public final class DynamoHeart {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("shield")
+                .then(Commands.literal("shield").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(players("fill", (source, players) -> shield(source, players, EternalShield.CAPACITY)))
                         .then(players("empty", (source, players) -> shield(source, players, 0))))
-                .then(Commands.literal("uplink")
+                .then(Commands.literal("uplink").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(players("fill", (source, players) -> reserve(source, players, UplinkReserves.CAP)))
                         .then(players("empty", (source, players) -> reserve(source, players, 0)))
                         .then(players("info", DynamoHeart::info))));

@@ -17,6 +17,7 @@ public final class IntroClient {
     @SubscribeEvent
     public static void onRegisterPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
         event.register(Intro.Play.TYPE, (play, context) -> IntroScreen.queue());
+        event.register(Intro.Replay.TYPE, (replay, context) -> IntroScreen.replay());
     }
 
     @SubscribeEvent
