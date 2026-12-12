@@ -506,6 +506,10 @@
 			y: -2,
 			dependencies: ["72E4E73F6D8A11E5"],
 			optional: true,
+			icon: {
+				id: "minecraft:sculk_catalyst",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "175288D9B8020346",

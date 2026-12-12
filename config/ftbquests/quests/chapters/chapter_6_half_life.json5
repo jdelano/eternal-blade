@@ -2052,6 +2052,10 @@
 			x: 11.25,
 			y: 7,
 			dependencies: ["13684A8391336E92", "3128E351508606C0"],
+			icon: {
+				id: "minecraft:nether_star",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "435C7A7004E79EA7",

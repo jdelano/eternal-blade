@@ -42,35 +42,35 @@ hash = "7099ed6d3d29e9d27a84fe5ec6565dc7f94c3660a6c36f93177a9b249cff302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "e155b456e08f1dd1b2c87b411412339be1aab80857a3620c088d8226ed5afbf1"
+hash = "c96938dee5a831c6a5375bfa4fcc5eb55bdb52f1e70a0291237c98b9b4f27210"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "a3de35c2922442a892e526228249e068f6f9aeddec43087c1e3d4ec65297bced"
+hash = "ae62f18f83c21e2f3a426ec42f18e10b5ec177b7537976840e8f7c75eba7bba8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "cf525ffa3fb6d5b8f7674413b44b6ad976719132abb2f11d5734313968c0e2f6"
+hash = "603d259d20bfe19144dadaf2405a42e5745c7ad84666a854c1da8892415b9df9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "39cad98ccb2573e30909fe7ba3fd13f2d3cc885a21e3c7f00652872c872b5f3e"
+hash = "4e992ffe548013636caa0a052f3f32b8a54a1cc86e8e231ce38db37bf7834167"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "7ea09010cf7c1c63f87d16a669e2df22619ef036e3ca3cd30adc8f65aa141abb"
+hash = "b40e878d474496eb0cef780550b046f6d1f73a771348ba4d9b9b5abeaca602b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "a7bcc1b75606ca234137c9b89b469c9e0141f520c7a3c648c30114f2bb124825"
+hash = "f215be5d09891c212d6fd95da873fc862b6449eba324b2d40b2576c03a3731a4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "b7b68d3e98f529acdbc8cb936badf89ae4a86ae463942591d98e4b3357574d90"
+hash = "0ee1d0b4cb16e5cbfcdda75adaf20f60e2bfeaa7cf6cfd1cbe00a8a6e9f994f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
-hash = "d862745a92e9cfe22d6c9823eb27dcf2c2d9001d9336c31812070d5d37cff0a1"
+hash = "5a3ee258ed72d8c160c860254ee5f95c818a055a728b1023be13f2db68390d3e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"

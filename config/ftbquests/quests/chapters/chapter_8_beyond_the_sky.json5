@@ -904,6 +904,10 @@
 			x: 9.5,
 			y: -0.75,
 			dependencies: ["04B29BF27C954413"],
+			icon: {
+				id: "stellaris:parasite",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "274AFEBE54122C68",
@@ -1004,6 +1008,10 @@
 			y: 0.5,
 			dependencies: ["353F077E502685CF"],
 			optional: true,
+			icon: {
+				id: "stellaris:star_crawler_boss_trophy",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "06A307AC123B8B3B",
@@ -1044,6 +1052,10 @@
 			y: 0.5,
 			dependencies: ["353F077E502685CF"],
 			optional: true,
+			icon: {
+				id: "stellaris:heart_of_luna_trophy",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "57966480C914B37D",

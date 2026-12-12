@@ -190,6 +190,10 @@
 			x: 4.75,
 			y: -6.25,
 			dependencies: ["4E7F323319D23780"],
+			icon: {
+				id: "minecraft:dragon_head",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "366CD55A30DAF268",
@@ -744,6 +748,10 @@
 			x: 3.25,
 			y: -3.25,
 			dependencies: ["54DD337B6B1FFBC6"],
+			icon: {
+				id: "minecraft:breeze_rod",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "207FACD0416082C8",

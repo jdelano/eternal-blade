@@ -1546,6 +1546,10 @@
 			x: 14.5,
 			y: -4,
 			dependencies: ["3EB8CC16D26F4835"],
+			icon: {
+				id: "minecraft:blaze_rod",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "664F5AF50116C10B",
@@ -1773,6 +1777,10 @@
 			x: 14.5,
 			y: -1,
 			dependencies: ["3EB8CC16D26F4835"],
+			icon: {
+				id: "minecraft:wither_skeleton_skull",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "43A1A05107E957EA",

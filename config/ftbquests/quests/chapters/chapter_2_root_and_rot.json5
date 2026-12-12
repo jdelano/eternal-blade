@@ -780,6 +780,10 @@
 			y: 6,
 			dependencies: ["4E0E8AC7296A27C5"],
 			optional: true,
+			icon: {
+				id: "undergarden:forgotten_ingot",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "32D4B9CC35E3D63B",

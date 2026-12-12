@@ -549,7 +549,7 @@ c.q("schematic", 6.25, 4.5, "The Censer's Schematic", ["Petra's plans are in one
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
 c.q("guardian", 4.25, 6, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
-    [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)])
+    [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
 # Mekanism: storing power
 c.q("alloy", 0, 6, "Infused Alloy", [
@@ -758,7 +758,7 @@ vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
     [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map", "armor"])
 c.q("evokers", 13.5, 0.75, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
-    [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)])
+    [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
 # Modular Routers, to feed machines. Optional.
 c.q("routers", 3.75, 6, "Modular Routers", [
     "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
@@ -974,7 +974,7 @@ c.q("blazes", 14.5, -4, "Blazes", [
     "Blazes spawn around the cages in a fortress, hover out of reach and throw fireballs. With the Ember Core on, the fireballs can't hurt you. Snowballs hurt blazes.",
     "",
     "A blaze rod crafts into two blaze powder."],
-    [kill("minecraft:blaze"), item("minecraft:blaze_rod", 2)], deps=["vault"], rewards=[levels(3)])
+    [kill("minecraft:blaze"), item("minecraft:blaze_rod", 2)], deps=["vault"], rewards=[levels(3)], icon="minecraft:blaze_rod")
 c.q("brewing", 16, -4, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
     [item("minecraft:brewing_stand")], deps=["blazes"], rewards=[levels(1)])
 c.q("wart", 14.5, -2.5, "Nether Wart", [
@@ -993,7 +993,8 @@ c.q("skulls", 14.5, -1, "Wither Skeletons", [
     "Wither skeletons patrol the fortress, and their hits wither you. Here every one drops a Wither Skull Fragment, and nine fragments make a skull. Skeletons that spawn anywhere in the Nether become wither skeletons, bows and all, so soul sand valleys are full of them.",
     "",
     "Chapter 6's Wither takes three skulls."],
-    [kill("minecraft:wither_skeleton"), item("minecraft:wither_skeleton_skull")], deps=["vault"], rewards=[levels(3)])
+    [kill("minecraft:wither_skeleton"), item("minecraft:wither_skeleton_skull")], deps=["vault"], rewards=[levels(3)],
+    icon="minecraft:wither_skeleton_skull")
 c.q("red_canister", 16, -1, "Heart Canisters", [
     "Baubley Heart Canisters add hearts that stay. Hostile mobs sometimes drop a Miniature Red Heart, and wither skeletons drop Wither Bones.",
     "",
@@ -1078,7 +1079,7 @@ c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
     "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; climb up to break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
     "",
     "Beds explode in the End too, and the dragon takes the blast."],
-    [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)])
+    [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)], icon="minecraft:dragon_head")
 c.q("breath", 6.25, -7.75, "Dragon's Breath", [
     "Hold an empty bottle in the purple cloud the dragon breathes while it perches. Dragon's breath turns splash potions into lingering ones."],
     [item("minecraft:dragon_breath", 3)], deps=["dragon"], optional=True, rewards=[levels(1)])
@@ -1123,7 +1124,7 @@ c.q("trial", 1.75, -3.25, "Trial Chambers", [
     [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["journal"], rewards=[levels(2)], icon="minecraft:trial_spawner")
 c.q("breeze", 3.25, -3.25, "Breezes", [
     "Breezes hop around, shrug off arrows, and fire gusts that knock you back, so close in with a sword. Each drops a breeze rod or two. The Gyroscope takes one, and a rod crafts into four wind charges, which launch you up when thrown at your feet."],
-    [kill("minecraft:breeze"), item("minecraft:breeze_rod", 2)], deps=["trial"], rewards=[levels(3)])
+    [kill("minecraft:breeze"), item("minecraft:breeze_rod", 2)], deps=["trial"], rewards=[levels(3)], icon="minecraft:breeze_rod")
 c.q("keys", 3.25, -4.5, "Trial Keys", [
     "A beaten trial spawner drops trial keys. Each opens one of the chambers' vaults once, for diamonds, emeralds, enchanted gear, golden apples, even a trident."],
     [item("minecraft:trial_key")], deps=["trial"], optional=True, rewards=[levels(2)])
@@ -1517,7 +1518,7 @@ c.q("cage", *P["cage"], "A Cage for the Wither", [
     [check("My arena is ready")], deps=["reinforced_field"], rewards=[levels(2)], icon="mffs:reinforcement_module")
 c.q("wither", *P["wither"], "The Wither", [
     "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
-    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C4 + "skulls"], rewards=[levels(10)])
+    [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C4 + "skulls"], rewards=[levels(10)], icon="minecraft:nether_star")
 c.q("wither_model", *P["wither_model"], "Stars on Demand", ["After the first kill, a Wither data model makes Nether Stars without the fight. You'll want a great many by the end."],
     [item("minecraft:nether_star", 4)], deps=["wither", C4 + "totems"], optional=True, rewards=[levels(5)])
 c.q("green_canister", *P["green_canister"], "Green Heart Canister", [
@@ -1654,7 +1655,8 @@ c.q("endermen", *P["endermen"], "Charged Endermen", [
     "Lightning that strikes an enderman charges it, and charged endermen wander out of thunderstorms on their own. Unlike ordinary endermen they don't mind the rain. They have 60 health, hit for 10, and drop a Charged Ender Pearl when a player kills them.",
     "",
     "The Weather Controller takes two pearls and the Anchor two more."],
-    [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["halcyon"], rewards=[levels(3)])
+    [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["halcyon"], rewards=[levels(3)],
+    icon="storms:charged_ender_pearl")
 c.q("hail", *P["hail"], "Hailstones", [
     "Hail falls from a supercell's hail core, the darkest part of the storm. Pick the stones up quickly: they melt within a few minutes, and none land in water. Wear a helmet; big hail hurts.",
     "",
@@ -1889,16 +1891,16 @@ c.q("infection", *P["infection"], "The Infection", [
     "Most of what lives on the Moon carries an infection. Lunar Parasites latch on and pass it to you, and so do the Parasite Villagers. It takes a point of health at random every few seconds for as long as it lasts, and milk won't clear it. Treat it as a reason to turn back.",
     "",
     "Parasites are far more common underground. Kill one yourself and it drops a Parasite: keep them."],
-    [kill("stellaris:lunar_parasite"), item("stellaris:parasite")], deps=["moon"], rewards=[levels(2)])
+    [kill("stellaris:lunar_parasite"), item("stellaris:parasite")], deps=["moon"], rewards=[levels(2)], icon="stellaris:parasite")
 c.q("laboratory", *P["laboratory"], "The Laboratory", [
     "Titanium, glass bottles, glass and a crafting table. A Pathogen Storage Cell (titanium and amethyst) loads every Parasite you carry, up to 500. Research the cell in the Laboratory: a run takes 30 seconds and empties the cell whether it works or not, so the more you load, the better your odds. Each stage reached gives an SD Card; stage 4, about 400 parasites in one run, names the vaccine's last ingredient."],
     [item("stellaris:laboratory"), item("stellaris:pathogen_storage_cell")], deps=["infection"], optional=True, rewards=[levels(2)])
 c.q("crawler", *P["crawler"], "Star Crawler Mother", [
     "A plated beast circles the old sphere on the Moon, where Aliens trade. It has 400 health and heavy armor, so a slow weapon swung hard beats a fast one. Close in it smashes the ground, at range it charges, and sooner or later it leaps and comes down on top of you. It drops the Lunar Crawler Spike Clusters the vaccine needs."],
-    [kill("stellaris:star_crawler_boss")], deps=["infection"], optional=True, rewards=[levels(5)])
+    [kill("stellaris:star_crawler_boss")], deps=["infection"], optional=True, rewards=[levels(5)], icon="stellaris:star_crawler_boss_trophy")
 c.q("heart_of_luna", *P["heart_of_luna"], "Heart of Luna", [
     "Something feeds at the bottom of the Moon's deep lab, and the parasites answer to it. It has 550 health, a ray a shield barely slows, and a roar that leaves an infecting cloud behind: don't stand in it. It turns aside blows aimed at its face, so strike from behind, and twice in the fight it refuses all damage until it has answered."],
-    [kill("stellaris:heart_of_luna")], deps=["infection"], optional=True, rewards=[levels(5)])
+    [kill("stellaris:heart_of_luna")], deps=["infection"], optional=True, rewards=[levels(5)], icon="stellaris:heart_of_luna_trophy")
 c.q("vaccine", *P["vaccine"], "Vaccine", [
     "In the Laboratory's Vaccine tab: a honey bottle, a Blue Plasma (from the Blue Fish in the Moon's blue lakes), a Lunar Parasite Tooth and a Lunar Crawler Spike Cluster. Use it: it clears the infection and makes you immune for good."],
     [item("stellaris:vaccine")], deps=["laboratory", "crawler"], optional=True, rewards=[levels(3)])
@@ -2095,7 +2097,7 @@ c.q("warden", *P["warden"], "The Warden", [
     "The Warden is blind and hunts by sound and smell. It has 500 health, hits through any armor, and its sonic boom goes through walls and shields alike. Even a MekaSuit only softens it.",
     "",
     "With the Lens on, it can't hear you coming. It drops a Miniature Blue Heart."],
-    [kill("minecraft:warden")], deps=["vault"], optional=True, rewards=[levels(10)])
+    [kill("minecraft:warden")], deps=["vault"], optional=True, rewards=[levels(10)], icon="minecraft:sculk_catalyst")
 c.q("blue_canister", *P["blue_canister"], "Blue Heart Canister", [
     "The green canister, a Miniature Blue Heart, a block of netherite and an amethyst shard."],
     [item("bhc:blue_heart_canister")], deps=["warden", C6 + "green_canister"], optional=True, rewards=[levels(3)])

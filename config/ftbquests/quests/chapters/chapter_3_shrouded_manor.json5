@@ -1442,6 +1442,10 @@
 			x: 13.5,
 			y: 0.75,
 			dependencies: ["03D5B1429642420B"],
+			icon: {
+				id: "minecraft:totem_of_undying",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "4D44AD92BDCA763E",
