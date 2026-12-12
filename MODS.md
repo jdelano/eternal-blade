@@ -38,11 +38,12 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Ender IO, Ender IO: Endergy | Removed by choice. Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism move items, fluids and power |
 | Refined Storage and its add-ons: Refined Types, Refined Construction Sticks, Refined Flow Analytics, Refined Fluid Substitution, RS Curios Integration, RS JEI Integration, RS Quartz Arsenal, Cable Tiers, Extra Disks, Universal Grid, Interdimensional Wireless Transmitter, Step Crafter | Iron Vault and AE2 already cover storage (and Iron Vault takes AE2 disks) |
 | Enderthing | DimStorage does shared chests, and tanks too |
-| Sophisticated Storage, Sophisticated Storage in Motion | Removed by choice: only Sophisticated Backpacks (and the Sophisticated Core it needs) stays. Functional Storage's drawers, Iron Vault and DimStorage cover storage, and nothing else in the pack needed either mod |
+| Sophisticated Storage, Sophisticated Storage in Motion | Removed by choice: only Sophisticated Backpacks (and the Sophisticated Core it needs) stays. Iron Vault and DimStorage cover storage, and nothing else in the pack needed either mod |
 | Cobblegen Galore | Removed by choice: no recipe in the pack takes more than 8 cobblestone, nothing uses compressed stone, and mining (Ultimine, the Mining Gadget, the quarry) or a plain cobblestone generator gives more than enough |
 | wd's Selling Bin | Removed by choice: it ships with no prices and no currency, so it did nothing, and paying Meridian Marks would make them endless. Farming for Blockheads' Shipping Bin already buys crops for emeralds |
 | AE2's add-ons: Applied Energistics 2 Wireless Terminals, ExtendedAE, ME Requester, AE2 Import Export Card, AE2 Network Analyser, Applied Flow Analytics, AEInfinityBooster, Applied Construction Sticks (and Glodium) | Removed by choice: AE2 is in the pack for its Growth Accelerators beside Mystical Agriculture, not as a storage network (Iron Vault is that). Base AE2 still has its own Wireless Terminal. ExtendedAE also crashed Macs at startup |
 | GeOre | Removed by choice: ore geodes add another source of the same ores, and nothing in the pack needed them |
+| Functional Storage (and Titanium) | Removed by choice: Iron Vault's network covers storage. Titanium was a library only Functional Storage needed |
 | Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
@@ -233,7 +234,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - FTB Teams (NeoForge)
 - FTB Ultimine (NeoForge)
 - FTB XMod Compat
-- Functional Storage
 - GeckoLib
 - Get It Together, Drops!
 - GuideME
@@ -339,7 +339,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Tectonic
 - Terralith
 - The Undergarden
-- Titanium
 - Toast Control
 - Tool Belt
 - Towns and Towers

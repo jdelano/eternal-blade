@@ -985,7 +985,7 @@ there's still a reason to have built it. This is a draft list:
 | Infinite Power Card | MFFS | Unlimited power for a force field's capacitor | Yes |
 | Creative Rocket | Stellaris | A rocket that comes fueled (check in game whether it ever needs more) | Yes |
 | Creative Energy Cube, Energy Cell (Creative), Creative Energy Battery | Mekanism, Powah, Integrated Dynamics | Unlimited FE | No: the Meridian Engine already does this |
-| Creative Bin, Creative ME Storage Cell, Creative Vending Upgrade, Creative Module | Mekanism, AE2, Functional Storage, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
+| Creative Bin, Creative ME Storage Cell, Creative Module | Mekanism, AE2, Modular Routers | Unlimited copies of one item | No: they would copy Cores and Eternium too, and every other Core recipe would stop mattering |
 | Creative Space Suit Helmet | Stellaris | Space survival | No: the Space Modules already do this, in the MekaSuit and the Eternal Armor |
 
 ## The finale: the Fold
@@ -1570,9 +1570,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   building lane. Cobblegen Galore was removed instead: no recipe needs much stone.
 
 **Storage and economy**
-- [x] Functional Storage, DimStorage. *Built,* optional: Drawers (prologue, off Somewhere to Put It), A Dimensional
-  Chest (chapter 4, off Ender Pearls). Sophisticated Storage and Storage in Motion were removed instead: only the
-  backpacks stay.
+- [x] DimStorage. *Built,* optional: A Dimensional Chest (chapter 4, off Ender Pearls). Sophisticated Storage, Storage
+  in Motion and Functional Storage were removed instead: only the backpacks stay, and Iron Vault covers storage.
 - [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built,* optional: A Barterer, off
   Piglins. Bartering opens from Piglins or the Barterer, so the Barterer can do the trading for the Fire Resistance
   potion, or the player can barter by hand.

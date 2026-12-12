@@ -142,11 +142,6 @@ p.q("backpack", 4.5, -3, "Pack Mule", [
 p.q("tool_belt", 4.5, -4.5, "A Tool Belt", [
     "A Tool Belt (string, leather and an iron ingot) holds tools you'd rather not keep on your hotbar: wear it in the Curios belt slot and press its key (set it in Controls) for a ring of them to pick from. Belt Pouches (gold, leather and string) give it more slots."],
     [item("toolbelt:belt")], deps=["backpack"], rewards=[levels(1)], optional=True)
-p.q("drawers", 6, -3, "Drawers", [
-    "Functional Storage's drawers each hold a lot of one thing and show it on the front. Eight planks around a chest make a 1x1 drawer, which holds 32 stacks of one item; a 1x2 holds two items, 16 stacks each, and a 2x2 four, 8 stacks each. Right-click the front to put in what you're holding, and hit it to take some out.",
-    "",
-    "Storage upgrades (copper, gold, diamond, netherite) multiply what each slot holds by 8, 16, 24 and 32, and a Compacting Drawer keeps nuggets, ingots and blocks as one. Once you have nether quartz, a Storage Controller gathers every drawer you link to it with the Linking Tool, within 8 blocks, behind one face."],
-    [tag("functionalstorage:drawer", 1, "Any drawer")], deps=["chest"], rewards=[levels(1)], optional=True, icon="functionalstorage:oak_1")
 p.q("farming", 6, -1.5, "Plant Something", [
     "Break tall grass for seeds, then till dirt near water with a hoe and plant them. Three wheat makes a loaf of bread.",
     "",
@@ -2385,7 +2380,7 @@ REWARDS = {
     "prologue": {
         "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
         "spiders": (1, ("minecraft:string", 8)),
-        "drawers": (1, ("minecraft:chest", 2)),
+       
         "welcome": (5, ("minecraft:baked_potato", 4)),  # not bread: with the hoe from Stone Tools it would finish Plant Something
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
         "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),

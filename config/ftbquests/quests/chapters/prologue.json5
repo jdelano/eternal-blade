@@ -802,55 +802,6 @@
 			]
 		},
 		{
-			id: "73228EF77E909590",
-			x: 6,
-			y: -3,
-			dependencies: ["3F0BE046C17DB932"],
-			optional: true,
-			icon: {
-				id: "functionalstorage:oak_1",
-				count: 1
-			},
-			tasks: [
-				{
-					id: "27EF9BB200FFD4A9",
-					type: "item",
-					item: {
-						id: "ftbfiltersystem:smart_filter",
-						count: 1,
-						components: {
-							"ftbfiltersystem:filter": "item_tag(functionalstorage:drawer)"
-						}
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "74A0E27FB6DC8FD9",
-					type: "item",
-					item: {
-						id: "minecraft:chest",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "1F55C25D6736941C",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "68CC6C8DA31A855D",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "4925B39165A61874",
 			x: 6,
 			y: -1.5,

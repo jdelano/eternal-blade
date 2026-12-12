@@ -82,7 +82,7 @@ hash = "baf84ac0eb300a77266709e88348746ac88c451e4e6ecae674774fc288acb601"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "217a24706a98a054553f3944ab40720c39074f31e892f376e6006df2382fe68a"
+hash = "7433a45f3eeb003cac17e39fcabaabd62e21a06f83666ed0ae815cce16a65c5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -142,7 +142,7 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "853d6128709eef3c031c0a537739cf86ced3e49db79eb518c7b9148c3b8f7cbd"
+hash = "114e3b76f6c698fc170a0b4d4e04e2bb863e4a22c1ee93ed70d8df3af4a2f8fe"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -1018,11 +1018,6 @@ hash = "9fb4cabba74541ed6a7965dbfc517b30577638c9e40d8b810e6d05e3d9612141"
 metafile = true
 
 [[files]]
-file = "mods/functional-storage.pw.toml"
-hash = "5b3f3a27ecf7216b787fb92ae61d4ac47952c04aa1590fa0db3ee6ba6ee6d747"
-metafile = true
-
-[[files]]
 file = "mods/geckolib.pw.toml"
 hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
 metafile = true
@@ -1550,11 +1545,6 @@ metafile = true
 [[files]]
 file = "mods/the-undergarden.pw.toml"
 hash = "57f6a3a785d007652e2ea7a8c38f3ded91d242a45eb9a5555420ac6cf7dd52da"
-metafile = true
-
-[[files]]
-file = "mods/titanium.pw.toml"
-hash = "63589eeb2e20a753ef592221da52626681e73cfbbecffc7bfd33ed9d51b3a718"
 metafile = true
 
 [[files]]
