@@ -1526,9 +1526,11 @@ Sophisticated Backpacks, Comforts, Crafting on a Stick, Dungeon Crawl, Baubley H
 Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FTB Chunks and Ultimine, JourneyMap.
 
 **Tech and automation**
-- [ ] Applied Energistics 2: its Growth Accelerators, beside Mystical Agriculture's farm (chapter 5), are why it's in
-  the pack; certus quartz from meteorites, the charger and fluix on the way.
-- [ ] Integrated Dynamics, Integrated Terminals, Integrated Crafting: a logic-and-terminals side lane.
+- [x] Applied Energistics 2: its Growth Accelerators, beside Mystical Agriculture's farm (chapter 5), are why it's in
+  the pack; certus quartz from meteorites, the charger and fluix on the way. *Built:* chapter 5, The Charger,
+  Certus Quartz, Fluix and Growth Accelerators, after An Essence Farm.
+- [x] Integrated Dynamics, Integrated Terminals, Integrated Crafting: a logic-and-terminals side lane. *Built:*
+  chapter 4, optional: Menril, Logic Networks, A Storage Terminal and Crafting Interfaces, off the journal.
 - [ ] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
 - [ ] Mining Gadgets, Additional Enchanted Miner: mining (chapters 5 and 6).
 - [ ] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming

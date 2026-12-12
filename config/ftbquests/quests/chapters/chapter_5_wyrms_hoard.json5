@@ -1622,6 +1622,186 @@
 			]
 		},
 		{
+			id: "55EEDDEE8E186E62",
+			x: 5.25,
+			y: 11.5,
+			dependencies: ["1DC36BBB80A26DA8"],
+			tasks: [
+				{
+					id: "47419A2B0E314A3B",
+					type: "item",
+					item: {
+						id: "ae2:charger",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "03C4FC1F9271C3AD",
+					type: "item",
+					item: {
+						id: "ae2:meteorite_compass",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1BAACC381B5EAB5E",
+					type: "item",
+					item: {
+						id: "minecraft:copper_ingot",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "7394306D3CEBAC2B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "345684B061C0FBE4",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "62DA60D681AB86D8",
+			x: 7,
+			y: 11.5,
+			dependencies: ["55EEDDEE8E186E62"],
+			tasks: [
+				{
+					id: "2DEA86D282F615BD",
+					type: "item",
+					item: {
+						id: "ae2:certus_quartz_crystal",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "058BC07DC24D1068",
+					type: "item",
+					item: {
+						id: "minecraft:quartz",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "0D8E68BB9E3607BA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "674BA4CF2C119CF9",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "58F43446C56D7350",
+			x: 8.75,
+			y: 11.5,
+			dependencies: ["62DA60D681AB86D8"],
+			tasks: [
+				{
+					id: "2A0579908E5778C0",
+					type: "item",
+					item: {
+						id: "ae2:fluix_crystal",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "38F90C1B272777A8",
+					type: "item",
+					item: {
+						id: "minecraft:glass",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "0422769557AC2AA5",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1EE075CD1922618E",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1FF611296D045BAC",
+			x: 10.5,
+			y: 11.5,
+			dependencies: ["58F43446C56D7350"],
+			tasks: [
+				{
+					id: "6472DA95EB670358",
+					type: "item",
+					item: {
+						id: "ae2:growth_accelerator",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "512B0F243535253B",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "505FF479B8896CC6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "44D1C036875A020C",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "7A2B29556C883109",
 			x: 3.5,
 			y: 8.5,

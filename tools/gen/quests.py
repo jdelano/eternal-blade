@@ -720,7 +720,7 @@ ch.append(c)
 # bartering), ender pearls (Iron Vault's wireless gear and the Simulation Chamber), ancient debris (netherite and the
 # Loot Fabricator), and the three Ember Core lanes: quartz, the basalt deltas, and the ruined portal with the
 # Schematic. The Advanced Control Circuit feeds the Core from below. Under it are dead-end workshop lanes: ore
-# tripling, the Electrolytic Separator, and Powah's first generator. After the fortress: blazes, brewing and wither
+# tripling, the Electrolytic Separator, Integrated Dynamics' logic network (optional), and Powah's first generator. After the fortress: blazes, brewing and wither
 # skeletons.
 c = chapter(4, "chapter_4_ember_and_steam", "Ember and Steam", "Tobias Krell's vault, sunk in a lava sea below a Nether fortress.", EB + "ember_core")
 opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
@@ -858,19 +858,19 @@ c.q("oxygen", 5.25, 4, "Oxygen on Tap", [
     [item("mekanism:basic_pressurized_tube", 8)], deps=["separator", "chapter_1_salt_and_iron/steel"], rewards=[levels(2)])
 
 # Powah: the first generator
-c.q("paste", 0, 6, "Dielectric Paste", [
+c.q("paste", 0, 9, "Dielectric Paste", [
     "Powah's machines start from dielectric paste: three coal or charcoal, two clay balls and a lava bucket make 24. Once you have blaze powder, two coal, a clay ball and a blaze powder make 16."],
     [item("powah:dielectric_paste", 24)], deps=["journal"], rewards=[levels(1)])
-c.q("rods", 1.75, 6, "Dielectric Rods", [
+c.q("rods", 1.75, 9, "Dielectric Rods", [
     "Three iron bars down the middle and six paste either side make eight rods. Craft a rod on its own to turn it on its side, and back again: casings take both kinds."],
     [item("powah:dielectric_rod", 4)], deps=["paste"], rewards=[levels(1)])
-c.q("casing", 3.5, 6, "Dielectric Casing", [
+c.q("casing", 3.5, 9, "Dielectric Casing", [
     "Two rods, two horizontal rods and four iron ingots. Every Powah machine is built around one."],
     [item("powah:dielectric_casing", 2)], deps=["rods"], rewards=[levels(1)])
-c.q("capacitors", 1.75, 7.5, "Capacitors", [
+c.q("capacitors", 1.75, 10.5, "Capacitors", [
     "Four iron ingots, two paste and a block of redstone make a Basic Capacitor. Craft it on its own to split it into two Tiny Capacitors, which the starter machines take."],
     [item("powah:capacitor_basic_tiny", 6)], deps=["paste"], rewards=[levels(1)])
-c.q("generator", 5.25, 6.75, "Furnator", [
+c.q("generator", 5.25, 9.75, "Furnator", [
     "Two Tiny Capacitors, a casing, a furnace and five paste make a starter Furnator. It burns anything that burns for 20 FE/t. An Energy Cell (four Tiny Capacitors, a casing and four iron ingots) stores what it makes.",
     "",
     "Powah's cables carry it (six horizontal rods, two iron nuggets and a Tiny Capacitor make twelve), and so do Mekanism's Universal Cables."],
@@ -917,6 +917,21 @@ c.q("red_canister", 16, -1, "Heart Canisters", [
     "",
     "Wear a Heart Amulet (string, glass and a heart) in its own Curios slot, right-click it, and put the canisters inside. Each one adds health. Bosses, dragons and the Warden drop the hearts for the other colours, later on."],
     [item("bhc:heart_amulet"), item("bhc:red_heart_canister")], deps=["skulls"], optional=True, rewards=[levels(3)])
+# Integrated Dynamics, Terminals and Crafting: a logic network, its terminal and its autocrafting. Optional: Iron Vault
+# does the story's storage.
+c.q("id_menril", 1.75, 6.75, "Menril", [
+    "Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
+    [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["journal"], optional=True, rewards=[levels(1)])
+c.q("id_logic", 3.5, 6.75, "Logic Networks", [
+    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper."],
+    [item("integrateddynamics:cable", 8), item("integrateddynamics:logic_programmer"), item("integrateddynamics:variable", 8)], deps=["id_menril"],
+    optional=True, rewards=[levels(2)])
+c.q("it_terminal", 5.25, 6, "A Storage Terminal", [
+    "Integrated Terminals' Storage Terminal shows and fetches everything in the inventories a logic network reaches through Integrated Tunnels' Item Interfaces, and a Crafting Job Terminal follows the crafts it's asked for."],
+    [item("integratedterminals:part_terminal_storage")], deps=["id_logic"], optional=True, rewards=[levels(2)])
+c.q("ic_crafting", 5.25, 7.5, "Crafting Interfaces", [
+    "Integrated Crafting's Crafting Interface sits against a machine or a crafter and holds recipes written on Variable Cards with a Crafting Writer: the network then crafts what a Storage Terminal asks for, through whatever the interfaces are on."],
+    [item("integratedcrafting:part_interface_crafting")], deps=["id_logic"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
@@ -925,7 +940,7 @@ ch.append(c)
 # its ingredient: the trial chambers' breeze rod, the jetpack, the Elite Control Circuit, and Powah's energized steel
 # along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
 # everything, Mystical Agriculture: its two ores, then shards into prosperity metal and essence into a farm, which
-# meet in inferium metal and the Inferium armor. The journal sits left of the first column, so its lines fan out.
+# meet in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal sits left of the first column, so its lines fan out.
 c = chapter(5, "chapter_5_wyrms_hoard", "The Wyrm's Hoard", "Sefa Lind's vault, in a dragon's roost: only flight reaches it.", EB + "skyward_gyroscope")
 opening(c, 5, "chapter_4_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
@@ -1061,6 +1076,19 @@ c.q("farm", 3.5, 10, "An Essence Farm", [
 c.q("harvester", 5.25, 10, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
+# Applied Energistics 2, for its Growth Accelerators: they make the essence farm grow faster.
+c.q("ae_charger", 5.25, 11.5, "The Charger", [
+    "Applied Energistics 2 is in the pack for its Growth Accelerators, which make crops grow faster, Mystical Agriculture's too. They start with a Charger: iron ingots around a copper ingot, in a C. Give it power and put in a compass: it becomes a Meteorite Compass, pointing to the nearest meteorite."],
+    [item("ae2:charger"), item("ae2:meteorite_compass")], deps=["farm"], rewards=[levels(1)])
+c.q("ae_certus", 7, 11.5, "Certus Quartz", [
+    "Meteorites fell long ago: craters of Sky Stone, and at their heart, Certus Quartz growing on budding blocks. Break the fully grown clusters for Certus Quartz Crystals."],
+    [item("ae2:certus_quartz_crystal", 16)], deps=["ae_charger"], rewards=[levels(2)])
+c.q("ae_fluix", 8.75, 11.5, "Fluix", [
+    "The Charger charges Certus Quartz too. Drop a Charged Certus Quartz Crystal, a redstone dust and a nether quartz into water together, and they make two Fluix Crystals."],
+    [item("ae2:fluix_crystal", 16)], deps=["ae_certus"], rewards=[levels(2)])
+c.q("ae_accelerator", 10.5, 11.5, "Growth Accelerators", [
+    "Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. Line your essence farm with them."],
+    [item("ae2:growth_accelerator", 4)], deps=["ae_fluix"], rewards=[levels(3)])
 c.q("inferium_metal", 3.5, 8.5, "Inferium Metal", [
     "A Prosperity Ingot and two Inferium Essence make an Inferium Ingot; a Prosperity Gemstone and two essence, an Inferium Gemstone."],
     [item("mysticalagriculture:inferium_ingot", 8), item("mysticalagriculture:inferium_gemstone", 8)], deps=["prosperity", "farm"], rewards=[levels(2)])
@@ -2201,6 +2229,8 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
     },
     "chapter_4_ember_and_steam": {
+        "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
+        "it_terminal": (2, ("minecraft:glowstone_dust", 8)), "ic_crafting": (2, ("minecraft:crafting_table", 2)),
         "journal": (5, ("minecraft:gold_ingot", 8)), "flint_steel": (1, ("minecraft:flint", 4)), "nether": (3, "minecraft:golden_helmet"),
         "piglins": (1, ("minecraft:gold_ingot", 4)), "barter": (3, potion("fire_resistance", 2)),
         "pearls": (2, ("minecraft:ender_pearl", 2)), "antenna": (3, "ironvault:range_upgrade"), "wireless": (3, ("ironvault:vault_circuit", 2)),
@@ -2223,6 +2253,8 @@ REWARDS = {
         "netherite_armor": (5, "minecraft:netherite_upgrade_smithing_template"), "red_canister": (3, ("minecraft:bone", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),
+        "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "stronghold": (3, ("minecraft:arrow", 32)),
         "end": (5, "minecraft:carved_pumpkin"), "dragon": (15, ("minecraft:ender_pearl", 8)), "breath": (2, ("minecraft:glass_bottle", 6)),
         "end_egg": (3, ("minecraft:experience_bottle", 8)), "outer": (3, ("minecraft:ender_pearl", 4)), "city": (5, potion("slow_falling", 2)),

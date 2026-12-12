@@ -50,11 +50,11 @@ hash = "7a7b87819627d8d2f0e66d548b5fbcff8ce6296cdf58f65a9eb0f0f244bd2d45"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "dc6212bdbd21d15742e930bd4e035b57166c42cad01652ad447fea56280e3bc9"
+hash = "e4334653bce94386f311802b37f44c9da00e1b4e4b33d92b271bbe62eeb14056"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "492c006cbf62883652fad26bdb043f206834bf92b4ac53b0a2c8a103f66bee48"
+hash = "61bc9f9672fda0e0f67efa42c1433e3c2f3423f76c4980badd751da46219b1f7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
@@ -106,11 +106,11 @@ hash = "9e6e733fa65980a474573f67f6cc5ac7e1724436a3c31ef35da9789c35733a9b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "83909cbad745c0ddae5cbde16296ca7155e27ffed8fadeabd33fd35500fd7d64"
+hash = "2be4fd45e5ca9e320134e651ade3507aa92c22eb1c477304370e3d12e1d5cfff"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "d843cfdcf8f65d079e34b527f1dfdc3b73053c3172d3fd551a8de91368d3e89c"
+hash = "b5667a9410862791e547b3cec985db90f1897a8cae45a63159a071c0a4ba5f0b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
