@@ -2102,7 +2102,7 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
-        "welcome": (5, ("minecraft:bread", 4)),
+        "welcome": (5, ("minecraft:baked_potato", 4)),  # not bread: with the hoe from Stone Tools it would finish Plant Something
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
         "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),
         "logs": (1, ("minecraft:oak_log", 4)), "planks": (1, ("minecraft:oak_planks", 8)), "crafting_table": (1, "minecraft:wooden_axe"), "crafting_stick": (1, ("minecraft:stick", 8)),

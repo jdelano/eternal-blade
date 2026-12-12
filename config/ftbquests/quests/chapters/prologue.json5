@@ -27,7 +27,7 @@
 					id: "054D8E67C0F19599",
 					type: "item",
 					item: {
-						id: "minecraft:bread",
+						id: "minecraft:baked_potato",
 						count: 1
 					},
 					count: 4
