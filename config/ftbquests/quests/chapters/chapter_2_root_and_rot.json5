@@ -686,14 +686,12 @@
 		},
 		{
 			id: "5B8BA1F49F668EEC",
-			x: 24.5,
-			y: 2.25,
-			dependencies: ["0B011876F431567F", "14B77D89E6ABF475"],
+			x: 26.25,
+			y: 7,
+			dependencies: ["14B77D89E6ABF475"],
 			dep_control_pts: {
-				"0B011876F431567F": [19.7619, -0.8214, 22.3452, 0.9286],
-				"14B77D89E6ABF475": [13.2619, -2.8214, 19.0952, -0.0714]
+				"14B77D89E6ABF475": [13.8452, 7.4286, 20.2619, 7.4286]
 			},
-			hide_dependency_lines: true,
 			tasks: [
 				{
 					id: "6267E6CA3CB2716C",
@@ -868,7 +866,7 @@
 		},
 		{
 			id: "1439BF6244F4CE30",
-			x: 0,
+			x: 1.75,
 			y: 2.5,
 			dependencies: ["10B1BD51C00C7DDC", "485A46B0375B86AA"],
 			tasks: [
@@ -911,7 +909,7 @@
 		},
 		{
 			id: "23831B10FACA5AF2",
-			x: 1.75,
+			x: 3.5,
 			y: 2.5,
 			dependencies: ["1439BF6244F4CE30", "7EE10E82ECD07790"],
 			tasks: [
@@ -954,8 +952,8 @@
 		},
 		{
 			id: "77366B8091776102",
-			x: 3.5,
-			y: 2.5,
+			x: 5.25,
+			y: 3.75,
 			dependencies: ["23831B10FACA5AF2", "437B181B26299DE2"],
 			tasks: [
 				{
@@ -996,8 +994,8 @@
 		},
 		{
 			id: "4549A0B2AE9B4D11",
-			x: 3.5,
-			y: 1.25,
+			x: 5.25,
+			y: 2.5,
 			dependencies: ["23831B10FACA5AF2", "58F2B1565B1EF3FE"],
 			tasks: [
 				{
@@ -1257,7 +1255,7 @@
 		},
 		{
 			id: "02E95F2ED0E840A3",
-			x: 5.25,
+			x: 7,
 			y: 2.5,
 			dependencies: ["4549A0B2AE9B4D11", "77366B8091776102"],
 			dependency_requirement: "one_completed",
@@ -1676,8 +1674,11 @@
 		{
 			id: "7859F3E6707F4222",
 			x: 1.75,
-			y: -5.25,
+			y: 6.25,
 			dependencies: ["10B1BD51C00C7DDC"],
+			dep_control_pts: {
+				"10B1BD51C00C7DDC": [1.0119, 2.5119, 1.5952, 4.5952]
+			},
 			icon: {
 				id: "mysticalagriculture:inferium_essence",
 				count: 1
@@ -1733,7 +1734,7 @@
 		{
 			id: "45B7995C29CE35C2",
 			x: 3.5,
-			y: -5.25,
+			y: 6.25,
 			dependencies: ["7859F3E6707F4222"],
 			tasks: [
 				{
@@ -1774,7 +1775,7 @@
 		{
 			id: "4F232FA0E73C4167",
 			x: 5.25,
-			y: -5.25,
+			y: 6.25,
 			dependencies: ["45B7995C29CE35C2"],
 			icon: {
 				id: "mysticalagriculture:inferium_farmland",
@@ -1820,7 +1821,7 @@
 		{
 			id: "454C4F7FE92AD86C",
 			x: 3.5,
-			y: -6.75,
+			y: 7.75,
 			dependencies: ["7859F3E6707F4222"],
 			tasks: [
 				{
@@ -1862,7 +1863,7 @@
 		{
 			id: "674AB56CF701DDF1",
 			x: 5.25,
-			y: -6.75,
+			y: 7.75,
 			dependencies: ["454C4F7FE92AD86C", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -1914,7 +1915,7 @@
 		{
 			id: "14B77D89E6ABF475",
 			x: 7,
-			y: -6,
+			y: 7,
 			dependencies: ["4F232FA0E73C4167", "674AB56CF701DDF1"],
 			tasks: [
 				{
@@ -2008,7 +2009,7 @@
 		},
 		{
 			id: "1599CF1217275106",
-			x: 5.25,
+			x: 7,
 			y: 3.75,
 			dependencies: ["77366B8091776102"],
 			optional: true,
@@ -2093,7 +2094,7 @@
 		},
 		{
 			id: "79DE650D2AA3DE29",
-			x: 7,
+			x: 8.75,
 			y: 3.75,
 			dependencies: ["1599CF1217275106"],
 			optional: true,

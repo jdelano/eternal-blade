@@ -17,7 +17,7 @@ def write(path, obj):
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
           "assets/eternalblade/equipment",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
-          "data/storms", "data/c", "data/iceandfire", "data/trophymanager", "data/stellaris"]:
+          "data/storms", "data/c", "data/iceandfire", "data/trophymanager", "data/stellaris", "assets/mysticalagriculture"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
@@ -699,6 +699,19 @@ shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "
        "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "#c:circuits/ultimate"}, f"{NS}:arc_blade_unit",
        category="equipment", mods=("mekanism",))
 
+# The pack's own Mystical Agriculture crops (compat/mysticalagriculture/EternalBladeCrops in the mod, with the same
+# colours): their seeds, essence and crop drawn with Mystical Agriculture's grey templates, tinted. Mystical Agriculture
+# means to do this itself for a crop with no models of its own, through Cucumber, but in game the seeds came out as the
+# missing texture, so they're spelled out here, as Mystical Agradditions does for its crops. The crop's flower takes its
+# tint from Mystical Agriculture's block tint, which it gives every crop.
+MA_CROPS = {"cloggrum": 0x8F7A63, "forgotten": 0x50C8A0}
+for crop, colour in MA_CROPS.items():
+    for kind, model in (("seeds", "mysticalagriculture:item/mystical_seeds"), ("essence", "mysticalagriculture:item/essence_ingot")):
+        write(f"assets/mysticalagriculture/items/{crop}_{kind}.json", {"model": {"type": "minecraft:model", "model": model,
+              "tints": [{"type": "minecraft:constant", "value": colour}]}})
+    write(f"assets/mysticalagriculture/blockstates/{crop}_crop.json", {"variants": {
+          f"age={age}": {"model": f"mysticalagriculture:block/mystical_resource_crop_{age}" if age < 7
+                         else "mysticalagriculture:block/flower_ingot_resource"} for age in range(8)}})
 # Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
 # metal essences do.
 shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},

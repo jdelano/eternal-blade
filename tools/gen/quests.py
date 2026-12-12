@@ -547,13 +547,14 @@ c.q("paste", 17.5, 1.5, "Ditchbulb Paste", [
     "Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
 
-# Cloggrum Seeds: a tier 1 crop of the pack's own, from the cloggrum and the first resource seeds. It sits by the Censer,
-# which takes two; its lines in show on hover, as they'd cross the Undergarden's lanes.
-c.q("cloggrum_seeds", 24.5, 2.25, "Cloggrum Seeds", [
+# Cloggrum Seeds: a tier 1 crop of the pack's own, from the first resource seeds, at the end of Mystical Agriculture's
+# row along the bottom, by the Censer, which takes two (John's layout). Cloggrum comes before it in play, as its seeds
+# take cloggrum ingots, but a line from Cloggrum would cross the whole Undergarden.
+c.q("cloggrum_seeds", 26.25, 7, "Cloggrum Seeds", [
     "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
     "",
     "The Purity Censer takes two of the seeds."],
-    [item("mysticalagriculture:cloggrum_seeds", 2)], deps=["cloggrum", "first_seeds"], rewards=[levels(2)], hide_lines=True)
+    [item("mysticalagriculture:cloggrum_seeds", 2)], deps=["first_seeds"], rewards=[levels(2)])
 
 # The catacombs
 c.q("catacombs", 16.5, 4.5, "The Catacombs", [
@@ -566,19 +567,19 @@ c.q("guardian", 16.5, 6, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
     [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
-# Mekanism: storing power
-c.q("alloy", 0, 2.5, "Infused Alloy", [
+# Mekanism: storing power, a column in from the journal so its line down to Mystical Agriculture passes clear
+c.q("alloy", 1.75, 2.5, "Infused Alloy", [
     "Infuse a copper ingot with 10 redstone in the Metallurgic Infuser. Energy tablets and cubes take a lot of it, and so do the machines and circuits after them."],
     [item("mekanism:alloy_infused", 2)], deps=["journal", "chapter_1_salt_and_iron/powered"], rewards=[levels(1)])
-c.q("energy_tablet", 1.75, 2.5, "Energy Tablets", [
+c.q("energy_tablet", 3.5, 2.5, "Energy Tablets", [
     "Three gold ingots down the middle, Infused Alloy on either side, redstone in the corners. A tablet stores power, and it charges in any machine's power slot."],
     [item("mekanism:energy_tablet", 2)], deps=["alloy", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("energy_cube", 3.5, 2.5, "Energy Cube", [
+c.q("energy_cube", 5.25, 3.75, "Energy Cube", [
     "Redstone in the corners, an Energy Tablet above and below a Steel Casing, an iron ingot on either side.",
     "",
     "A Basic Energy Cube stores what your generators make, so a furnace-load of fuel isn't wasted while the machines are idle."],
     [item("mekanism:basic_energy_cube")], deps=["energy_tablet", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("wind", 3.5, 1.25, "Wind Power", [
+c.q("wind", 5.25, 2.5, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
@@ -605,7 +606,7 @@ c.q("capacitor", 5.25, 0.75, "Capacitor", [
 c.q("strap", 5.25, -2.25, "Strap", [
     "Three leather across the middle, with an iron nugget above and below. The first jetpack is built around it."],
     [item("ironjetpacks:strap")], deps=["journal"], rewards=[levels(1)])
-c.q("charging", 5.25, 2.5, "Somewhere to Charge", [
+c.q("charging", 7, 2.5, "Somewhere to Charge", [
     "A jetpack flies on power, so it needs somewhere to charge. A Wind Generator or a Basic Energy Cube will do, whichever you made: each has a charge slot, and a jetpack in it fills from the block's power. The Wind Generator charges it as it generates; the cube from what your generators have stored in it."],
     [check("I have a Wind Generator or an Energy Cube to charge with")], deps=["wind", "energy_cube"], any_dep=True,
     rewards=[levels(1)], icon="mekanism:basic_energy_cube")
@@ -656,37 +657,38 @@ c.q("forgotten_seeds", 33.5, 0, "Forgotten Seeds", [
     "",
     "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
     [item("mysticalagriculture:forgotten_seeds")], deps=["vault"], rewards=[levels(3)])
-# Mystical Agriculture's start, across the top: the ores to inferium seeds and an essence farm, and the seed base to the
-# Infusion Altar, which meet in the first resource seeds. The armor it leads to comes in chapter 5.
-c.q("ma_ores", 1.75, -5.25, "Mystical Ores", [
+# Mystical Agriculture's start, along the bottom (John's layout): the ores to inferium seeds and an essence farm, and the
+# seed base to the Infusion Altar, which meet in the first resource seeds, and those lead on to Cloggrum Seeds by the
+# Censer. The armor it leads to comes in chapter 5.
+c.q("ma_ores", 1.75, 6.25, "Mystical Ores", [
     "Mystical Agriculture grows resources as crops, and it starts with two ores, about as common as iron: inferium ore drops Inferium Essence, and prosperity ore drops Prosperity Shards. Mobs drop essence now and then too."],
     [item("mysticalagriculture:inferium_essence", 16), item("mysticalagriculture:prosperity_shard", 16)], deps=["journal"], rewards=[levels(1)],
     icon="mysticalagriculture:inferium_essence")
-c.q("seeds", 3.5, -5.25, "Inferium Seeds", [
+c.q("seeds", 3.5, 6.25, "Inferium Seeds", [
     "Eight Inferium Essence around wheat seeds. Plant them on farmland: a ripe crop gives essence, and sometimes another seed."],
     [item("mysticalagriculture:inferium_seeds")], deps=["ma_ores"], rewards=[levels(1)])
-c.q("farm", 5.25, -5.25, "An Essence Farm", [
+c.q("farm", 5.25, 6.25, "An Essence Farm", [
     "You'll want a lot of essence: every resource seed takes it, and Mystical Agriculture's armor, later, far more.",
     "",
     "Essence crafted with farmland makes Inferium Farmland, and inferium crops on better farmland yield more. Bone meal grows them, and so does Mystical Fertilizer."],
     [item("mysticalagriculture:inferium_essence", 64)], deps=["seeds"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
-c.q("seed_base", 3.5, -6.75, "Prosperity Seed Base", [
+c.q("seed_base", 3.5, 7.75, "Prosperity Seed Base", [
     "Four Prosperity Shards around wheat seeds. Every resource seed starts from one, in the middle of the Infusion Altar."],
     [item("mysticalagriculture:prosperity_seed_base", 2)], deps=["ma_ores"], rewards=[levels(1)])
-c.q("altar", 5.25, -6.75, "The Infusion Altar", [
+c.q("altar", 5.25, 7.75, "The Infusion Altar", [
     "Gold ingots, red wool and stone make an Infusion Altar and its eight Infusion Pedestals. Set the altar down and it shows where the pedestals go.",
     "",
     "Put a recipe's middle item on the altar and the rest on the pedestals, and a redstone signal starts it. Leave one on (a lever beside the altar, or a block of redstone under it) and the altar makes each recipe as soon as you've laid it out. A Wand starts it too, if you'd rather."],
     [item("mysticalagriculture:infusion_altar"), item("mysticalagriculture:infusion_pedestal", 8)],
     deps=["seed_base", "chapter_1_salt_and_iron/gold"], rewards=[levels(2)])
-c.q("first_seeds", 7, -6, "Resource Seeds", [
+c.q("first_seeds", 7, 7, "Resource Seeds", [
     "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are."],
     [item("mysticalagriculture:wood_seeds"), item("mysticalagriculture:stone_seeds")], deps=["farm", "altar"], rewards=[levels(3)])
 c.q("gloomgourds", 19, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 # Pipez, for moving items, fluids and power. Optional.
-c.q("pipez", 5.25, 3.75, "Pipes", [
+c.q("pipez", 7, 3.75, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
 # Small utilities: the Energy Meter, an underground village. Optional.
@@ -694,7 +696,7 @@ c.q("underground_village", 1.75, -1.75, "A Village Below", [
     "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
     [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
     icon="minecraft:lantern")
-c.q("energy_meter", 7, 3.75, "Energy Meter", [
+c.q("energy_meter", 8.75, 3.75, "Energy Meter", [
     "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
     [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
 ch.append(c)
