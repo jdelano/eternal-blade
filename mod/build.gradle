@@ -83,6 +83,10 @@ dependencies {
     compileOnly jei
     localRuntime jei
     localRuntime packModJar('mezzconfig.pw.toml')
+    // Jade and The Undergarden: compat/undergarden/ stands in for The Undergarden's own Jade plugin, which was written
+    // for an older Jade. Compiled against only; neither runs in this mod's test runs.
+    compileOnly packModJar('jade.pw.toml')
+    compileOnly packModJar('the-undergarden.pw.toml')
 }
 
 neoForge {

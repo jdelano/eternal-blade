@@ -169,6 +169,10 @@ file = "config/iceandfire/iaf-common.json"
 hash = "32575ecfa98524286b4958494803f19783d40964cc4308850dd07edceaab5e79"
 
 [[files]]
+file = "config/jade/disabled_plugins.json"
+hash = "9563e576d10500bcb9ea87b066ef07024e2d0126fe45b2b4fea4a5006c76ba88"
+
+[[files]]
 file = "config/pylons-server.toml"
 hash = "8d7276270d4df78382e55e2b338c834ab15dbab2a192c86ed662429c0fb92710"
 
