@@ -1522,9 +1522,11 @@ from the same list of mods.
   title screen and every other screen shown with no world loaded, and under the legend's telling and the ending; in a
   world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`; `tools/gen/music.py` brings
   it to -20 LUFS (between vanilla's menu and game music; it came at -14) and writes it as Ogg Vorbis.
-  makebestmusic.com says its music is royalty-free, to use in your own projects; its licensing page has the specific
-  terms. Before the pack is published, read that page for whether the free plan asks for credit and how it treats
-  commercial use (CurseForge's creator rewards).
+  makebestmusic.com says its music is royalty-free, to use in your own projects. Its Terms of Service (section 13)
+  leave ownership to the plan: "Ownership of AI-generated content is determined by your subscription plan", with an
+  authorization certificate to download while subscribed. They ask for no credit. Still open: what the free plan
+  allows (its Pricing page, or ask contact@makebestmusic.com), and whether CurseForge's creator rewards would make the
+  pack commercial.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
