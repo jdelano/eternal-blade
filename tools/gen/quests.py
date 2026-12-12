@@ -474,8 +474,8 @@ ch.append(c)
 # The jetpack comes first: the Undergarden is cliffs and chasms, and the Catalyst waits for a copper jetpack. Its parts
 # run along the middle from the journal (coil, cell, thrusters and capacitor), with the strap above; Mekanism's power
 # storage runs below (Infused Alloy, Energy Tablets, an Energy Cube or a Wind Generator), either of which opens the
-# charging step the jetpack also waits for. Pipez and the Energy Meter hang off the cube. The iron jetpack is an optional
-# branch above the copper one, its parts a step at a time. A Village Below hangs just above the journal, and above that,
+# charging step the jetpack also waits for. Pipez and the Energy Meter hang off the cube. The iron jetpack follows on the
+# middle row, its parts a step at a time, and the Catalyst waits for it (four iron capacitors make its corners). A Village Below hangs just above the journal, and above that,
 # Mystical Agriculture's start: the ores to inferium seeds and an essence farm, and the seed base to the Infusion Altar,
 # meeting in the first resource seeds.
 # Then the Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum
@@ -490,12 +490,12 @@ opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Down there Virulence poisons you, the Utheric Infection builds the longer you stay, and Brittleness turns your own armor against you. Her Purity Censer burns all three away. Its Schematic is in the Undergarden's catacombs."])
 
 # Getting there
-c.q("catalyst", 10.5, 0, "The Catalyst", [
-    "Copper ingots in the corners, stone between them, an ender pearl in the middle. It lights the way down.",
+c.q("catalyst", 14, 0, "The Catalyst", [
+    "Four iron Capacitors in the corners, stone between them, an ender pearl in the middle. It lights the way down.",
     "",
     "Endermen drop pearls. They wander the overworld at night and fight back if you look them in the eye. The Exchange sells pearls too."],
-    [item("undergarden:catalyst")], deps=["copper_jetpack"], rewards=[levels(2)])
-c.q("undergarden", 12.25, 0, "The Undergarden", [
+    [item("undergarden:catalyst")], deps=["iron_jetpack"], rewards=[levels(2)])
+c.q("undergarden", 15.75, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
     "",
     "The Undergarden is a whole world below your own: dark, damp, and full of things that bite. Bring torches, food and a bed, and note where your portal stands."],
@@ -503,16 +503,16 @@ c.q("undergarden", 12.25, 0, "The Undergarden", [
     icon="undergarden:deepturf_block")
 
 # Cloggrum, and the armor
-c.q("cloggrum", 13.25, -3, "Cloggrum", [
+c.q("cloggrum", 16.75, -3, "Cloggrum", [
     "The Undergarden's common metal. Its ore runs all through the depthrock and shiverstone. Smelt the raw cloggrum: a full set of armor takes 24 ingots, and the Censer's cloggrum seeds eight more."],
     [tag("c:ingots/cloggrum", 8, "Cloggrum ingots")], deps=["undergarden"], rewards=[levels(1)], icon="undergarden:cloggrum_ingot")
-c.q("cloggrum_armor", 15, -3, "Cloggrum Armor", [
+c.q("cloggrum_armor", 18.5, -3, "Cloggrum Armor", [
     "Each piece is the iron piece with cloggrum around it, filling the gap in the usual recipe. Whatever was enchanted on the iron comes along.",
     "",
     "Cloggrum boots also keep Scintling goo from slowing you down."],
     [item("undergarden:cloggrum_helmet"), item("undergarden:cloggrum_chestplate"), item("undergarden:cloggrum_leggings"), item("undergarden:cloggrum_boots")],
     deps=["cloggrum", "chapter_1_salt_and_iron/iron_armor"], rewards=[levels(3)])
-c.q("utherium_armor", 22.75, -3, "Utherium Armor", [
+c.q("utherium_armor", 26.25, -3, "Utherium Armor", [
     "The cloggrum piece with Utherium Crystals around it. Utherium cuts deeper into rotspawn, and holds up better against them.",
     "",
     "The Censer burns away Brittleness, so wear the heaviest armor you can."],
@@ -520,49 +520,49 @@ c.q("utherium_armor", 22.75, -3, "Utherium Armor", [
     deps=["cloggrum_armor", "utherium"], rewards=[levels(3)])
 
 # Utherium: clusters, the Depths, the Infuser
-c.q("utheric", 14, -1.5, "Utherium Ore", [
+c.q("utheric", 17.5, -1.5, "Utherium Ore", [
     "Red crystal glints in the depthrock: utherium ore. It drops Utheric Clusters, which are no use until they're purified."],
     [item("undergarden:utheric_cluster", 4)], deps=["undergarden"], rewards=[levels(1)])
-c.q("depths", 15.75, -1.5, "The Depths", [
+c.q("depths", 19.25, -1.5, "The Depths", [
     "Purifying takes rogdorium, and rogdorium lies below the Undergarden's floor. Dig down through the dreadrock at the bottom of the world into the Depths.",
     "",
     "The rotspawn are thickest there, their hits spread the Utheric Infection, and the air itself carries it: it builds the longer you stay, and once it builds far enough it starts to hurt. Get what you need and get out. The Infuser takes six dreadrock."],
     [item("undergarden:dreadrock", 6)], deps=["utheric"], rewards=[levels(2)], icon="undergarden:dreadrock")
-c.q("rogdorium", 17.5, -1.5, "Rogdorium", ["Rogdorium ore grows in the Depths' dreadrock. Each crystal purifies one cluster, and the Infuser takes one more."],
+c.q("rogdorium", 21, -1.5, "Rogdorium", ["Rogdorium ore grows in the Depths' dreadrock. Each crystal purifies one cluster, and the Infuser takes one more."],
     [item("undergarden:rogdorium", 4)], deps=["depths"], rewards=[levels(2)])
-c.q("infuser", 19.25, -1.5, "The Infuser", [
+c.q("infuser", 22.75, -1.5, "The Infuser", [
     "A Utheric Cluster, six dreadrock and a rogdorium, in a U. It has two fuel slots, one for rogdorium and one for utherium: rogdorium purifies what goes in, and utherium corrupts it."],
     [item("undergarden:infuser")], deps=["rogdorium"], rewards=[levels(2)])
-c.q("utherium", 21, -1.5, "Utherium Crystals", [
+c.q("utherium", 24.5, -1.5, "Utherium Crystals", [
     "With rogdorium in its fuel slot, the Infuser purifies each Utheric Cluster into a Utherium Crystal. A full set of armor takes 24, and the Censer two."],
     [item("undergarden:utherium_crystal", 4)], deps=["infuser"], rewards=[levels(2)])
-c.q("underbeans", 21, 0, "Purified Beans", [
+c.q("underbeans", 24.5, 0, "Purified Beans", [
     "Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating them soothes the Utheric Infection. Carry some until the Censer is done."],
     [item("undergarden:rogdorium_infused_underbeans", 4)], deps=["infuser"], optional=True, rewards=[levels(1)])
 
 # The Censer's parts
-c.q("regalium", 14, 0, "Regalium", ["Regalium ore is rarer than the Undergarden's other ores, and drops a Regalium Crystal. The Censer takes one."],
+c.q("regalium", 17.5, 0, "Regalium", ["Regalium ore is rarer than the Undergarden's other ores, and drops a Regalium Crystal. The Censer takes one."],
     [item("undergarden:regalium_crystal")], deps=["undergarden"], rewards=[levels(2)])
-c.q("paste", 14, 1.5, "Ditchbulb Paste", [
+c.q("paste", 17.5, 1.5, "Ditchbulb Paste", [
     "Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
 
 # Cloggrum Seeds: a tier 1 crop of the pack's own, from the cloggrum and the first resource seeds. It sits by the Censer,
 # which takes two; its lines in show on hover, as they'd cross the Undergarden's lanes.
-c.q("cloggrum_seeds", 21, 2.25, "Cloggrum Seeds", [
+c.q("cloggrum_seeds", 24.5, 2.25, "Cloggrum Seeds", [
     "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
     "",
     "The Purity Censer takes two of the seeds."],
     [item("mysticalagriculture:cloggrum_seeds", 2)], deps=["cloggrum", "first_seeds"], rewards=[levels(2)], hide_lines=True)
 
 # The catacombs
-c.q("catacombs", 13, 4.5, "The Catacombs", [
+c.q("catacombs", 16.5, 4.5, "The Catacombs", [
     "Crumbling tunnels in the Undergarden's forests, fields and seas. The Forgotten walk their halls, and chests lie in the side rooms."],
     [structure("undergarden:catacombs", "Find the catacombs")], deps=["undergarden"], rewards=[levels(3)],
     icon="undergarden:cracked_depthrock_bricks")
-c.q("schematic", 15, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
+c.q("schematic", 18.5, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
-c.q("guardian", 13, 6, "The Forgotten Guardian", [
+c.q("guardian", 16.5, 6, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
     [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
@@ -583,8 +583,8 @@ c.q("wind", 3.5, 1.25, "Wind Power", [
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
 # Getting around: Iron Jetpacks, before the Undergarden. The pack turns the wooden and stone jetpacks off
-# (config/ironjetpacks), so the copper jetpack is the only first one, and the Catalyst waits for it. The iron jetpack,
-# which upgrades the copper one, is optional.
+# (config/ironjetpacks), so the copper jetpack is the only first one. The iron jetpack upgrades it, and the Catalyst
+# waits for the iron jetpack.
 c.q("coil", 1.75, 0, "Basic Coil", [
     "The Undergarden is all cliffs and chasms, so build a jetpack before you go down. Iron Jetpacks fly on power, and every part of one is crafted, starting with the coil.",
     "",
@@ -617,35 +617,35 @@ c.q("copper_jetpack", 7, 0, "Copper Jetpack", [
     "To charge it, put it in the charge slot of your Wind Generator or Energy Cube."],
     [item("ironjetpacks:jetpack", title="A copper jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
     deps=["charging", "thruster", "capacitor", "strap"], rewards=[levels(2)])
-c.q("iron_cell", 7, -1.75, "Iron Energy Cell", [
+c.q("iron_cell", 8.75, 0, "Iron Energy Cell", [
     "The iron jetpack's parts are the copper ones with iron ingots in place of copper, Basic Coils and all: eleven more coils, and 72 iron ingots for the whole jetpack.",
     "",
     "A coil between two iron ingots, with redstone above and below. Five again: three for the Capacitor and one for each Thruster."],
     [item("ironjetpacks:cell", title="An iron Energy Cell", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
-    deps=["copper_jetpack"], optional=True, rewards=[levels(1)])
-c.q("iron_thruster", 8.75, -1.75, "Iron Thrusters", [
+    deps=["copper_jetpack"], rewards=[levels(1)])
+c.q("iron_thruster", 10.5, -0.75, "Iron Thrusters", [
     "An iron cell in the middle, coils on three sides of it, iron ingots in the corners and a furnace below. Two again."],
     [item("ironjetpacks:thruster", 2, title="Two iron Thrusters", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
-    deps=["iron_cell"], optional=True, rewards=[levels(1)])
-c.q("iron_capacitor", 8.75, -3.25, "Iron Capacitor", [
-    "Three iron cells down the middle, with three iron ingots on either side."],
+    deps=["iron_cell"], rewards=[levels(1)])
+c.q("iron_capacitor", 10.5, 0.75, "Iron Capacitor", [
+    "Three iron cells down the middle, with three iron ingots on either side. The jetpack takes one, and the Catalyst that opens the Undergarden four more, so make five: fifteen cells in all, 120 iron ingots with their coils."],
     [item("ironjetpacks:capacitor", title="An iron Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
-    deps=["iron_cell"], optional=True, rewards=[levels(1)])
-c.q("iron_jetpack", 10.5, -2.5, "Iron Jetpack", [
-    "Not needed in the Undergarden, but it flies longer and faster, and the Skyward Gyroscope, four chapters on, takes a diamond jetpack built up from it. Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
+    deps=["iron_cell"], rewards=[levels(1)])
+c.q("iron_jetpack", 12.25, 0, "Iron Jetpack", [
+    "Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
     "",
-    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while."],
+    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while. The Skyward Gyroscope, four chapters on, takes a diamond jetpack built up from it."],
     [item("ironjetpacks:jetpack", title="An iron jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
-    deps=["iron_thruster", "iron_capacitor"], optional=True, rewards=[levels(3)])
+    deps=["iron_thruster", "iron_capacitor"], rewards=[levels(3)])
 
-relic_quest(c, "purity_censer", "Purity Censer", 24.5, 4.5, [
+relic_quest(c, "purity_censer", "Purity Censer", 28, 4.5, [
     "The Schematic, a Regalium Crystal, two Utherium Crystals, two Cloggrum Seeds, two Ditchbulb Paste and an Energy Tablet.",
     "",
     "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it.",
     "",
     "Petra's Compass comes with it: it points to her vault, the one nearest where you claim it, and its needle only settles in the Undergarden. Maps are no use under its ceiling."],
     ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
-vault_quest(c, 2, 27.5, 4.5, "Into the Rot", [
+vault_quest(c, 2, 31, 4.5, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
 # Mystical Agriculture's start, across the top: the ores to inferium seeds and an essence farm, and the seed base to the
@@ -674,7 +674,7 @@ c.q("altar", 5.25, -6.75, "The Infusion Altar", [
 c.q("first_seeds", 7, -6, "Resource Seeds", [
     "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are."],
     [item("mysticalagriculture:wood_seeds"), item("mysticalagriculture:stone_seeds")], deps=["farm", "altar"], rewards=[levels(3)])
-c.q("gloomgourds", 15.5, 2.75, "Gloomgourds", [
+c.q("gloomgourds", 19, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 # Pipez, for moving items, fluids and power. Optional.

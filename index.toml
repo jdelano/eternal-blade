@@ -54,7 +54,7 @@ hash = "28ae4959f14d90f2dc5cc1c8c4aedaafa9a9938ca5d67e8db633e455642a3fa8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "efc9d2df0023a6e5df9aa16d02218a835fe04776c8b56420d042a1e3cf6c1c66"
+hash = "eeef313464cb1f10659f6b5585a92a0af952f81b99024accbb02eec36e122fca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -118,7 +118,7 @@ hash = "94f172724c6c33d804d4bacd2977c28318042fb702616dbaf6ddd8f816ee9e3d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "f68f916fe8fa42f6339d9cf6bb2a83b6e73e2c1c4724e561f2143e22672b4278"
+hash = "e50b39606e145c934bb77b016838ccd70a7bb9ad5b56c11b07faf1d29d11062f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -599,6 +599,10 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/blast_shiverstone_froststeel_ore.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/catalyst.json"
+hash = "ee190b29ba15b3eb8558113570ad37c9e174139370e85222708c6217332f095e"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/cloggrum_boots.json"

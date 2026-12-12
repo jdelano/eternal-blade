@@ -106,6 +106,7 @@ piece's enchantments, name and wear onto the new one, so players enchant once an
 | Inferium sword | Mystical Agriculture's recipe with the netherite sword instead of the diamond one | `kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json` |
 | Dragonsteel swords (fire, ice and lightning) | The supremium sword in place of the wither bone hilt | `kubegroovy/data/iceandfire/recipe/dragonsteel_*_sword.json` |
 | Atomic Disassembler | A dragonsteel sword of any element in the middle, the atomic alloy moved beside the handle | `kubegroovy/data/mekanism/recipe/atomic_disassembler.json` |
+| The Undergarden's Catalyst | Four iron capacitors (Iron Jetpacks) in the corners in place of copper ingots, so the iron jetpack's parts come before the Undergarden | `kubegroovy/data/undergarden/recipe/catalyst.json` |
 | MekaSuit Jetpack Unit | A diamond jetpack (Iron Jetpacks) in place of Mekanism's jetpack, which is turned off | `kubegroovy/data/mekanism/recipe/module_jetpack_unit.json` |
 | Meka-Tool | Mekanism's own recipe, but keeping the Disassembler's enchantments and name (the companion mod's `eternalblade:keep_shaped`); the Eternal Forge forges the Eternal Blade from it | `kubegroovy/data/mekanism/recipe/meka_tool.json` |
 
