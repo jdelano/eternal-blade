@@ -1,6 +1,7 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -36,6 +37,13 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<GlobalPos>> FOLD_GATE = ATTACHMENTS.register("fold_gate",
             () -> AttachmentType.builder(() -> GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))
                     .serialize(GlobalPos.MAP_CODEC).build());
+
+    /**
+     * On a player: they've been given The Legend of the Meridian and shown its telling, so both happen once, the first
+     * time they join. See {@link dev.eternalblade.story.Intro}. Kept through death.
+     */
+    public static final Supplier<AttachmentType<Boolean>> INTRO_SEEN = ATTACHMENTS.register("intro_seen",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("seen")).copyOnDeath().build());
 
     private ModAttachments() {}
 }

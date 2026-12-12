@@ -38,6 +38,10 @@ other eight journals (hints, warnings, the odd joke), so players get to know her
 
 The Fold is failing. The players find the first journal and follow the trail.
 
+They've heard of it before they find it. Every player starts with **The Legend of the Meridian**, the story as this
+world's storytellers tell it, half-remembered and half-myth (the songs can't agree whether all nine came through the
+Waygate), and sees it told as a short run of title cards the first time they join. The journals correct it.
+
 ## Shape of a chapter
 
 Each chapter is a journey to one Meridian vault, and players build the chapter's Relic on the way:
@@ -1396,6 +1400,12 @@ from the same list of mods.
   Uplink is built. The Stormeye Anchor blocks hail, tornado and debris damage, stops storm lightning striking its
   wearer at all (not only its damage: a strike would still set them alight), pulls players out of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
+- **The Legend of the Meridian and its telling** (`story/Intro`, `client/IntroScreen`): the first time a player joins,
+  they're given the book and shown the legend as seven title cards, each picture slowly drawing closer with its line
+  under it and a sound. Space moves on, Escape skips; sneak and use the book to see it again. In single player it
+  pauses the game; on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
+  `tools/gen/intro_art.py` as pixel art, and the last is the pack's key art; a painting saved as
+  `tools/gen/intro/<n>.png` takes a card's place (the prompts are in `tools/gen/intro/PROMPTS.md`).
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

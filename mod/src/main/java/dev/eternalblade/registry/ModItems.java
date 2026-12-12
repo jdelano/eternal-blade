@@ -8,6 +8,7 @@ import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.item.EterniumPaxelItem;
 import dev.eternalblade.item.EterniumTools;
 import dev.eternalblade.item.JournalItem;
+import dev.eternalblade.item.LegendItem;
 import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
 import dev.eternalblade.item.SchematicItem;
@@ -42,6 +43,8 @@ public final class ModItems {
     /** journal_1 to journal_9 (journal_8 is Ada Vane's), then final_journal. */
     public static final List<DeferredItem<JournalItem>> JOURNALS = new ArrayList<>();
     public static final DeferredItem<JournalItem> FINAL_JOURNAL;
+    /** The Legend of the Meridian: every player's first book, the story as this world tells it. */
+    public static final DeferredItem<LegendItem> LEGEND;
 
     public static final DeferredItem<LoreItem> ETERNIUM_BLEND = lore("eternium_blend", Rarity.RARE, 64);
     public static final DeferredItem<LoreItem> ETERNIUM_INGOT = lore("eternium_ingot", Rarity.EPIC, 64);
@@ -112,6 +115,8 @@ public final class ModItems {
             JOURNALS.add(journal("journal_" + i));
         }
         FINAL_JOURNAL = journal("final_journal");
+        LEGEND = ITEMS.registerItem("legend", LegendItem::new,
+                () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant());
         ITEMS.registerItem("star_door", props -> new VaultDoorItem(ModBlocks.STAR_DOOR.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("reactor_core", props -> new LoreBlockItem(ModBlocks.REACTOR_CORE.get(), props),

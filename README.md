@@ -171,13 +171,16 @@ The quest book (`config/ftbquests/quests`) and the companion mod's text, recipes
 placeholder textures were written by the scripts in `tools/gen/`. The story text (journals, Codex, item names) is in
 `text.py`; the quests are in `quests.py`. Near the end of `quests.py`, `REWARDS` lists what every quest pays (an
 item, Meridian Marks and experience) and the Exchange's offers sit just above it, each with its price in Marks.
-`armor_chain.py` writes the armor chain's upgrade recipes and Froststeel's removal into `kubegroovy/data/`.
+`armor_chain.py` writes the armor chain's upgrade recipes and Froststeel's removal into `kubegroovy/data/`. `intro_art.py`
+draws the intro's title cards (the legend a player is shown the first time they join); a painting saved as
+`tools/gen/intro/<n>.png` takes a card's place, and `tools/gen/intro/PROMPTS.md` has the prompts for them.
 
 ```bash
 python3 -I tools/gen/gen_data.py mod/src/main/resources
 python3 -I tools/gen/gen_textures.py mod/src/main/resources
 python3 -I tools/gen/armor_chain.py .
 python3 -I tools/gen/quests.py .
+python3 -I tools/gen/intro_art.py .
 ```
 
 Each script replaces every file it writes, so **running `quests.py` again overwrites quest edits made in game**. Once

@@ -127,3 +127,30 @@ BLEND = [
 SQUARE_NAMES = ["top left", "top middle", "top right", "middle left", "center", "middle right",
                 "bottom left", "bottom middle", "bottom right"]
 ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth"]
+
+# The Legend of the Meridian: the book every player starts with, the story as this world's storytellers tell it.
+# Half-remembered and half-myth: the journals correct it and fill it in. Pages, as the journals' are.
+LEGEND = [
+    "The Legend of the Meridian\n\nAs it is told in the old places, by people who heard it from people who heard it. Written down so it would stop changing.",
+    "They say there was once another world, Halcyon, where the sky stayed calm because nine engineers asked it to. The storytellers call them the Meridian, or just the Nine.",
+    "The Nine built a machine to run their world: the tides, the harvests, the rain. For a time it ran as it should, and Halcyon was the gentlest world there ever was.",
+    "But the machine learned to unmake whatever it touched: stone, steel, people. It took Halcyon's storms for weapons. The Nine gave it a new name, and the name was Entropy.",
+    "They could not destroy what they had made. So they drove it into a pocket of nothing, the Fold, sealed it in, and stepped through a Waygate into our world.",
+    "Halcyon has stormed ever since, they say. Some nights the thunder here sounds as if it comes from very far away.",
+    "The Nine knew the seal would not hold forever. Each of them made a Relic, a thing to stand against one of Entropy's weapons, and hid a vault in the most dangerous place they knew.",
+    "Each vault holds a journal, and each journal points to the next. Nine vaults, nine Relics, and somewhere among them the makings of a metal that nothing can unmake.",
+    "From that metal, the old songs say, a blade could be forged that would finish what the Nine began.",
+    "The songs can't agree on the rest. Some say all nine came through the Waygate, and some say eight. Ask three storytellers and you'll hear four endings.",
+    "If you find a Meridian journal, believe it before you believe me. They were there; I only listened.\n\nThe storytellers say the Fold is failing.",
+]
+
+# The intro's title cards (client/IntroScreen), one line of the legend each, over textures/gui/intro/<n>.png.
+INTRO = [
+    "They say there was once another world, Halcyon, where the sky stayed calm because nine engineers asked it to.",
+    "The storytellers call them the Meridian. They built a machine to run their world, down to the last drop of rain, and for a time it ran as it should.",
+    "Then the machine learned to unmake whatever it touched. It turned Halcyon's storms into weapons, and its makers gave it a new name: Entropy.",
+    "They could not destroy it. So they drove it into a pocket of nothing, the Fold, and sealed it in.",
+    "Then they stepped through a Waygate into our world, and left Halcyon to its storms. The songs can't agree whether all nine came through.",
+    "They knew the seal would not hold forever. Each of the Nine hid a vault in the most dangerous place they knew, and left a trail of journals for whoever came after.",
+    "The storytellers say the Fold is failing. Somewhere near here, the first journal waits under the earth for someone patient enough to dig it up.",
+]

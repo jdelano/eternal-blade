@@ -134,7 +134,7 @@ hash = "cd2b8df2a955064480d1db38479b752ba97e495b4b959876c763822c3f046cb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "08ebe1292e9582e0add281a0e19898ee0f26ec7ae137985dc36276cdcb64febd"
+hash = "cefba0f9931e9b1507869426c3883ddc5f9eaf844c9bdd992e97b96905b979f8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
