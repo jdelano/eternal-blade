@@ -454,7 +454,7 @@ ch.append(c)
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
-    "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, yours when you reach the Undergarden, points the way.",
+    "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
     "",
     "Down there Virulence poisons you, the Utheric Infection builds the longer you stay, and Brittleness turns your own armor against you. Her Purity Censer burns all three away. Its Schematic is in the Undergarden's catacombs."])
 
@@ -467,10 +467,8 @@ c.q("catalyst", 1.75, 0, "The Catalyst", [
 c.q("undergarden", 3.5, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
     "",
-    "The Undergarden is a whole world below your own: dark, damp, and full of things that bite. Bring torches, food and a bed, and note where your portal stands.",
-    "",
-    "Petra left you her compass. It points to her vault, the one nearest where you claim it, and its needle only settles down there: maps are no use under the Undergarden's ceiling."],
-    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3), rot_compass()], size=1.25)
+    "The Undergarden is a whole world below your own: dark, damp, and full of things that bite. Bring torches, food and a bed, and note where your portal stands."],
+    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3)], size=1.25)
 
 # Cloggrum, and the armor
 c.q("cloggrum", 4.5, -3, "Cloggrum", [
@@ -546,8 +544,10 @@ c.q("wind", 1.75, 9, "Wind Power", [
 relic_quest(c, "purity_censer", "Purity Censer", 15.75, 4.5, [
     "The Schematic, a Regalium Crystal, two Utherium Crystals, two cloggrum ingots, two Ditchbulb Paste and an Energy Tablet.",
     "",
-    "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it."],
-    ["schematic", "regalium", "paste", "utherium", "energy_tablet"])
+    "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it.",
+    "",
+    "Petra's Compass comes with it: it points to her vault, the one nearest where you claim it, and its needle only settles in the Undergarden. Maps are no use under its ceiling."],
+    ["schematic", "regalium", "paste", "utherium", "energy_tablet"], rewards=[rot_compass()])
 vault_quest(c, 2, 18.75, 4.5, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])

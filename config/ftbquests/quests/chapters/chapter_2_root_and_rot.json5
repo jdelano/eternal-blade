@@ -113,19 +113,7 @@
 			],
 			rewards: [
 				{
-					id: "2DA04DB0C082CAE8",
-					type: "command",
-					command: "/eternalblade rot_compass",
-					permission_level: 2,
-					silent: true,
-					feedback_message: "Petra's Compass",
-					icon: {
-						id: "minecraft:compass",
-						count: 1
-					}
-				},
-				{
-					id: "463270F0AC143C53",
+					id: "0A39F298791036B1",
 					type: "item",
 					item: {
 						id: "minecraft:torch",
@@ -134,7 +122,7 @@
 					count: 32
 				},
 				{
-					id: "7774F714F395BB38",
+					id: "463270F0AC143C53",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -143,7 +131,7 @@
 					count: 4
 				},
 				{
-					id: "211E1900A49801B6",
+					id: "7774F714F395BB38",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -1015,7 +1003,19 @@
 			],
 			rewards: [
 				{
-					id: "61EB71A70338CD09",
+					id: "0DE5887D3AB40101",
+					type: "command",
+					command: "/eternalblade rot_compass",
+					permission_level: 2,
+					silent: true,
+					feedback_message: "Petra's Compass",
+					icon: {
+						id: "minecraft:compass",
+						count: 1
+					}
+				},
+				{
+					id: "72563602B2D1C39D",
 					type: "item",
 					item: {
 						id: "minecraft:golden_apple",
@@ -1024,7 +1024,7 @@
 					count: 2
 				},
 				{
-					id: "72563602B2D1C39D",
+					id: "13314EF6D7E2DAD5",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1033,7 +1033,7 @@
 					count: 20
 				},
 				{
-					id: "13314EF6D7E2DAD5",
+					id: "6BB0816B06A08253",
 					type: "xp_levels",
 					xp_levels: 10
 				}

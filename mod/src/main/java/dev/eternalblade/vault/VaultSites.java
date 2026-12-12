@@ -57,8 +57,8 @@ import org.jspecify.annotations.Nullable;
  * its start loads, in new worlds and old ones alike, and its vault is built a moment later, once the chunks around it
  * are loaded, like the dig sites: nothing is generated early, and nothing is built in a chunk that isn't there yet.
  * Petra Quill's vault isn't under a structure: the Undergarden is cut into regions, and each region with some Infected
- * Depths in it gets one (see {@link RotVault#anchor}). Petra's Compass ({@code /eternalblade rot_compass}, chapter 2's
- * reward for reaching the Undergarden) points to the nearest of them: no map works under the Undergarden's ceiling.
+ * Depths in it gets one (see {@link RotVault#anchor}). Petra's Compass ({@code /eternalblade rot_compass}, given with
+ * chapter 2's Purity Censer) points to the nearest of them: no map works under the Undergarden's ceiling.
  */
 public final class VaultSites extends SavedData {
     /** How often, in ticks, to look for vaults to build. One is built at a time. */
