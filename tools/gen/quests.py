@@ -1001,21 +1001,16 @@ c.q("red_canister", 16, -1, "Heart Canisters", [
     "",
     "Wear a Heart Amulet (string, glass and a heart) in its own Curios slot, right-click it, and put the canisters inside. Each one adds health. Bosses, dragons and the Warden drop the hearts for the other colours, later on."],
     [item("bhc:heart_amulet"), item("bhc:red_heart_canister")], deps=["skulls"], optional=True, rewards=[levels(3)])
-# Integrated Dynamics, Terminals and Crafting: a logic network, its terminal and its autocrafting. Optional: Iron Vault
-# does the story's storage.
+# Integrated Dynamics: a logic network, which Integrated Tunnels' parts can also move things through. Optional.
 c.q("id_menril", 1.75, 6.75, "Menril", [
     "Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
     [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["journal"], optional=True, rewards=[levels(1)])
 c.q("id_logic", 3.5, 6.75, "Logic Networks", [
-    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper."],
+    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
+    "",
+    "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
     [item("integrateddynamics:cable", 8), item("integrateddynamics:logic_programmer"), item("integrateddynamics:variable", 8)], deps=["id_menril"],
     optional=True, rewards=[levels(2)])
-c.q("it_terminal", 5.25, 6, "A Storage Terminal", [
-    "Integrated Terminals' Storage Terminal shows and fetches everything in the inventories a logic network reaches through Integrated Tunnels' Item Interfaces, and a Crafting Job Terminal follows the crafts it's asked for."],
-    [item("integratedterminals:part_terminal_storage")], deps=["id_logic"], optional=True, rewards=[levels(2)])
-c.q("ic_crafting", 5.25, 7.5, "Crafting Interfaces", [
-    "Integrated Crafting's Crafting Interface sits against a machine or a crafter and holds recipes written on Variable Cards with a Crafting Writer: the network then crafts what a Storage Terminal asks for, through whatever the interfaces are on."],
-    [item("integratedcrafting:part_interface_crafting")], deps=["id_logic"], optional=True, rewards=[levels(2)])
 # LaserIO and Super Factory Manager, to automate processing. Optional.
 c.q("lasers", 8.75, 2, "Lasers", [
     "LaserIO moves items, fluids and power through the air between Laser Nodes. Link nodes with a Laser Wrench, and put Cards in a node's sides to say what goes in and out of the block beside it: an Item Card can pull, push or keep a machine stocked. Logic Chips are smelted from raw ones (redstone, gold and nether quartz)."],
@@ -2478,7 +2473,6 @@ REWARDS = {
         "collector": (1, ("minecraft:obsidian", 4)), "pump": (2, ("minecraft:bucket", 2)),
         "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
         "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
-        "it_terminal": (2, ("minecraft:glowstone_dust", 8)), "ic_crafting": (2, ("minecraft:crafting_table", 2)),
         "journal": (5, ("minecraft:gold_ingot", 8)), "flint_steel": (1, ("minecraft:flint", 4)), "nether": (3, "minecraft:golden_helmet"),
         "piglins": (1, ("minecraft:gold_ingot", 4)), "barter": (3, potion("fire_resistance", 2)),
         "pearls": (2, ("minecraft:ender_pearl", 2)), "antenna": (3, "ironvault:range_upgrade"), "wireless": (3, ("ironvault:vault_circuit", 2)),

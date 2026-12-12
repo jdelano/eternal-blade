@@ -50,7 +50,7 @@ hash = "a3de35c2922442a892e526228249e068f6f9aeddec43087c1e3d4ec65297bced"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "3b9b05caa57ee234b3ba64ed68734433d57eeb54e3038dadf7310ce545148c11"
+hash = "cf525ffa3fb6d5b8f7674413b44b6ad976719132abb2f11d5734313968c0e2f6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
@@ -110,7 +110,7 @@ hash = "3977dd58c8d54907fd22cca30969caa9e5fdb5f1c52903d2b0cab1e9abe1999c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "bde2caced0c0c8a683eb1c85cbaca66a09ec13d584d64018e2bb09c8d97c9007"
+hash = "4dd47e47ef304104a1a5774973b27c1aea710261663432c45120480c4f07e4cd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
@@ -1068,18 +1068,8 @@ hash = "3080823aa31d17268950edb4148e7a940f1dacda840d8e38c750ae18312df653"
 metafile = true
 
 [[files]]
-file = "mods/integrated-crafting.pw.toml"
-hash = "e3431383bc4501885d934d46bde8d8e4e3bcb352903ebf5da79fa3c52378c883"
-metafile = true
-
-[[files]]
 file = "mods/integrated-dynamics.pw.toml"
 hash = "d92a910b544609e44b5a261c9175d974f935b8b962d9a723f89134a788021440"
-metafile = true
-
-[[files]]
-file = "mods/integrated-terminals.pw.toml"
-hash = "ffbff93e9575a6f0b019eca36679b2d868a5e1008ec07537fae28c8af405f471"
 metafile = true
 
 [[files]]
