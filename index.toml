@@ -269,6 +269,10 @@ file = "kubegroovy/data/ironfurnaces/loot_table/blocks/heater.json"
 hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
+file = "kubegroovy/data/kaisyn/worldgen/template_pool/village/sparse_jungle_polynesian/villager_village_chief.json"
+hash = "77c9c3f2a362f5f7311069563787cdd0a6d0cf1efe0496b26ba442ed884d871a"
+
+[[files]]
 file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
 hash = "ba56bde6e5a0d9a98e1511766bfbb6ab8db4a1c8f63e1c81bbe63ad7fe4417f6"
 
