@@ -58,6 +58,7 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Advanced AE | Removed by choice: its Quantum Armor is another top-tier armor outside the story's progression |
 | Productive Bees, Productive Trees, Productive Farming, Productive Metalworks | Removed by choice: bees and trees make almost every resource, which competes with Mystical Agriculture, the backbone of the middle chapters |
 | Energized Power | Removed by choice: a third power and machine mod next to Mekanism and Powah |
+| More Red | Removed by choice: its logic gates and red alloy wire were only an optional side quest; nothing in the story or in any other mod used them |
 | BBL Strainers | Removed by choice: a slow, passive way to sift ores out of blocks, with no part in the story. BBL Core stays: In World Recipes uses its code without listing it as a dependency |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
@@ -295,7 +296,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Modular Routers
 - More Dragon Eggs
 - More Overlays Updated
-- More Red
 - Mouse Tweaks
 - MrCrayfish's Furniture Mod: Refurbished
 - Mystical Agradditions

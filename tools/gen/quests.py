@@ -476,11 +476,11 @@ ch.append(c)
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
 # catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. Mekanism's power storage
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
-# An optional utility (More Red's gates) hangs just under the journal; Pipez and the Energy Meter end the power lane,
-# down the column under the Energy Cube. A Village Below, an underground village, hangs under the journal too. Iron
-# Jetpacks, for getting about the Undergarden, run right from the Wind Generator that charges them: the parts one at a
-# time (coil, cell, thrusters and capacitor along the bottom, the strap above), then the wooden jetpack and the copper
-# one, and under the copper jetpack the iron parts (Advanced Coil, cell, thrusters, capacitor) to the iron jetpack.
+# Pipez and the Energy Meter end the power lane, down the column under the Energy Cube. A Village Below, an underground village, hangs under the journal too. Iron
+# Jetpacks, for getting about the Undergarden, run right from the Wind Generator or Energy Cube that charges them (either
+# opens a charging step): the copper parts one
+# at a time (coil, cell, thrusters and capacitor along the bottom, the strap above), then the copper jetpack, and under
+# it the iron parts (cell, thrusters, capacitor) to the iron jetpack.
 # Above the cloggrum, Mystical Agriculture's start: the ores to inferium seeds and an essence farm, and the seed base to
 # the Infusion Altar, meeting in the first resource seeds.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
@@ -570,67 +570,66 @@ c.q("energy_cube", 0, 9, "Energy Cube", [
     "",
     "A Basic Energy Cube stores what your generators make, so a furnace-load of fuel isn't wasted while the machines are idle."],
     [item("mekanism:basic_energy_cube")], deps=["energy_tablet", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("wind", 1.75, 9, "Wind Power", [
+c.q("wind", 1.75, 8.25, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
-# Getting around: Iron Jetpacks, under the power lane. The parts run along the bottom from the coil (their lines from
-# the journal show on hover), the Strap above the Wind Generator's line, and the jetpack waits for the generator that
-# charges it. The copper jetpack upgrades it, and the iron parts run along under the copper one in the same shape, to
-# the iron jetpack, which upgrades the copper. The Undergarden is cliffs and chasms.
+# Getting around: Iron Jetpacks, under the power lane. The pack turns the wooden tier off (config/ironjetpacks), so the
+# copper jetpack is the first. Its parts run along the bottom from the coil (their lines from the journal show on
+# hover), the Strap above the charging line, and the jetpack waits for somewhere to charge it: the Wind Generator or
+# the Energy Cube, either one, both lines running into a charging step under the Wind Generator. The iron
+# parts run along under the copper jetpack in the same shape, to the iron jetpack, which upgrades the copper one. The
+# Undergarden is cliffs and chasms.
 c.q("coil", 3.5, 10.5, "Basic Coil", [
     "The Undergarden is all cliffs and chasms, and you'll want to fly. Iron Jetpacks fly on power, and every part of one is crafted, starting with the coil.",
     "",
-    "Four iron ingots around a stick, with redstone in two opposite corners. A wooden jetpack takes eleven coils, 44 iron ingots in all: one in each of its five Energy Cells, and three more in each Thruster."],
+    "Four iron ingots around a stick, with redstone in two opposite corners. A copper jetpack takes eleven coils, 44 iron ingots in all: one in each of its five Energy Cells, and three more in each Thruster."],
     [item("ironjetpacks:basic_coil")], deps=["journal", "chapter_1_salt_and_iron/redstone"], rewards=[levels(1)], hide_lines=True)
 c.q("cell", 5.25, 10.5, "Energy Cell", [
-    "A coil between two planks, with redstone above and below. Each part after the coil is made of its jetpack's material, so planks make a wooden cell. The Capacitor takes three cells and each Thruster one: five in all."],
-    [item("ironjetpacks:cell", title="A wooden Energy Cell", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    "A coil between two copper ingots, with redstone above and below. Each part after the coil is made of its jetpack's material, so copper ingots make a copper cell. The Capacitor takes three cells and each Thruster one: five in all."],
+    [item("ironjetpacks:cell", title="A copper Energy Cell", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
     deps=["coil"], rewards=[levels(1)])
 c.q("thruster", 7, 10.5, "Thrusters", [
-    "A cell in the middle, coils on three sides of it, planks in the corners and a furnace below. A jetpack takes two."],
-    [item("ironjetpacks:thruster", 2, title="Two wooden Thrusters", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    "A cell in the middle, coils on three sides of it, copper ingots in the corners and a furnace below. A jetpack takes two."],
+    [item("ironjetpacks:thruster", 2, title="Two copper Thrusters", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
     deps=["cell"], rewards=[levels(1)])
 c.q("capacitor", 7, 12, "Capacitor", [
-    "Three cells down the middle, with three planks on either side."],
-    [item("ironjetpacks:capacitor", title="A wooden Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
+    "Three cells down the middle, with three copper ingots on either side."],
+    [item("ironjetpacks:capacitor", title="A copper Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
     deps=["cell"], rewards=[levels(1)])
 c.q("strap", 7, 7.75, "Strap", [
-    "Three leather across the middle, with an iron nugget above and below. Every jetpack takes one, whatever it's made of."],
+    "Three leather across the middle, with an iron nugget above and below. The first jetpack is built around it."],
     [item("ironjetpacks:strap")], deps=["journal"], rewards=[levels(1)], hide_lines=True)
-c.q("wood_jetpack", 8.75, 9, "Wooden Jetpack", [
-    "Planks around the Capacitor and the Strap, with a Thruster under either side. A wooden jetpack holds 20,000 FE, about half a minute of thrust.",
+c.q("charging", 3.5, 9, "Somewhere to Charge", [
+    "A jetpack flies on power, so it needs somewhere to charge. A Wind Generator or a Basic Energy Cube will do, whichever you made: each has a charge slot, and a jetpack in it fills from the block's power. The Wind Generator charges it as it generates; the cube from what your generators have stored in it."],
+    [check("I have a Wind Generator or an Energy Cube to charge with")], deps=["wind", "energy_cube"], any_dep=True,
+    rewards=[levels(1)], icon="mekanism:basic_energy_cube")
+c.q("copper_jetpack", 8.75, 9, "Copper Jetpack", [
+    "Copper ingots around the Capacitor and the Strap, with a Thruster under either side. A copper jetpack holds 250,000 FE, about two and a half minutes of thrust.",
     "",
     "Wear it on your chest or in a Curios back slot, and hold jump to fly. V turns the engine on and off, and H hovers.",
     "",
-    "It flies on power, and the Wind Generator charges it: put the jetpack in the generator's charge slot and it fills from the generator's power. An Energy Cube's charge slot works too."],
-    [item("ironjetpacks:jetpack", title="A wooden jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:wood"}, match="fuzzy")],
-    deps=["wind", "thruster", "capacitor", "strap"], rewards=[levels(2)])
-c.q("copper_jetpack", 10.5, 9, "Copper Jetpack", [
-    "Every jetpack after the wooden one is an upgrade: the jetpack before it goes in the middle, where the strap went, with the new material in place of the planks and that material's own Capacitor and two Thrusters under it.",
-    "",
-    "The iron jetpack upgrades a stone or a copper one, and copper makes the better: 250,000 FE, about two and a half minutes of thrust, against stone's 100,000. Copper parts are made just as the wooden ones are, Basic Coils and all, with copper ingots in place of planks: eleven more coils and 28 copper ingots."],
+    "To charge it, put it in the charge slot of your Wind Generator or Energy Cube."],
     [item("ironjetpacks:jetpack", title="A copper jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
-    deps=["wood_jetpack"], rewards=[levels(2)])
-c.q("advanced_coil", 10.5, 10.5, "Advanced Coil", [
-    "Iron parts take Advanced Coils: the Basic Coil's recipe with gold ingots in place of iron. An iron jetpack takes eleven, 44 gold ingots in all: one in each of its five Energy Cells, and three more in each Thruster."],
-    [item("ironjetpacks:advanced_coil")], deps=["copper_jetpack", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("iron_cell", 12.25, 10.5, "Iron Energy Cell", [
-    "An Advanced Coil between two iron ingots, with redstone above and below. Five again: three for the Capacitor and one for each Thruster."],
+    deps=["charging", "thruster", "capacitor", "strap"], rewards=[levels(2)])
+c.q("iron_cell", 10.5, 10.5, "Iron Energy Cell", [
+    "The iron jetpack's parts are the copper ones with iron ingots in place of copper, Basic Coils and all: eleven more coils, and 72 iron ingots for the whole jetpack.",
+    "",
+    "A coil between two iron ingots, with redstone above and below. Five again: three for the Capacitor and one for each Thruster."],
     [item("ironjetpacks:cell", title="An iron Energy Cell", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
-    deps=["advanced_coil"], rewards=[levels(1)])
-c.q("iron_thruster", 14, 10.5, "Iron Thrusters", [
-    "An iron cell in the middle, Advanced Coils on three sides of it, iron ingots in the corners and a furnace below. Two again."],
+    deps=["copper_jetpack"], rewards=[levels(1)])
+c.q("iron_thruster", 12.25, 10.5, "Iron Thrusters", [
+    "An iron cell in the middle, coils on three sides of it, iron ingots in the corners and a furnace below. Two again."],
     [item("ironjetpacks:thruster", 2, title="Two iron Thrusters", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
     deps=["iron_cell"], rewards=[levels(1)])
-c.q("iron_capacitor", 14, 12, "Iron Capacitor", [
+c.q("iron_capacitor", 12.25, 12, "Iron Capacitor", [
     "Three iron cells down the middle, with three iron ingots on either side."],
     [item("ironjetpacks:capacitor", title="An iron Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
     deps=["iron_cell"], rewards=[levels(1)])
-c.q("iron_jetpack", 15.75, 9, "Iron Jetpack", [
-    "Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
+c.q("iron_jetpack", 14, 9, "Iron Jetpack", [
+    "Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
     "",
-    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs more than twice as fast as a wooden one. The Wind Generator charges it as it does the others, though a full charge takes a while."],
+    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while."],
     [item("ironjetpacks:jetpack", title="An iron jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
     deps=["copper_jetpack", "iron_thruster", "iron_capacitor"], rewards=[levels(3)])
 
@@ -677,14 +676,11 @@ c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
 c.q("pipez", 0, 10.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
-# Small utilities: More Red, Energy Meter. Optional.
+# Small utilities: the Energy Meter, an underground village. Optional.
 c.q("underground_village", 0.75, 3.75, "A Village Below", [
     "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
     [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
     icon="minecraft:lantern")
-c.q("gates", 1.75, 1.5, "Logic Gates", [
-    "More Red packs a redstone circuit into one flat block that sits on a surface like a repeater. A NOT gate is two redstone and a redstone torch on three Stone Plates (three smooth stone slabs make twelve plates); AND, OR, NAND, NOR, XOR, latches and pulse gates take a little more. Red Alloy Ingots (a copper ingot and four redstone) make Red Alloy Wire, which runs along floors, walls and ceilings; wool makes it into colored cable, and sixteen colors bundle into one Bundled Cable."],
-    [item("morered:not_gate"), item("morered:red_alloy_wire", 12)], deps=["journal"], optional=True, rewards=[levels(1)])
 c.q("energy_meter", 0, 12, "Energy Meter", [
     "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
     [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
@@ -1339,9 +1335,9 @@ c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
 # Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
 # Iron Jetpacks: flight on power. Optional.
 c.q("diamond_jetpack", 4.75, 0.25, "A Diamond Jetpack", [
-    "On from the iron jetpack you made in the Undergarden: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take coils of gold ingots, and diamond parts coils of diamonds.",
+    "On from the iron jetpack you made in the Undergarden: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take Advanced Coils, of gold ingots, and diamond parts Elite Coils, of diamonds.",
     "",
-    "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs five times as fast as a wooden one. Emerald, with emerald coils, is the last."],
+    "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs three times as fast as a copper one. Emerald, with emerald coils, is the last."],
     [item("ironjetpacks:jetpack", title="A diamond jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}, match="fuzzy")],
     deps=["chapter_2_root_and_rot/iron_jetpack"], optional=True, rewards=[levels(2)])
 c.q("planter", 5.25, 13, "A Planter", [
@@ -2509,14 +2505,13 @@ REWARDS = {
         "underground_village": (1, ("minecraft:lantern", 4)),
         "coil": (1, ("minecraft:iron_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:iron_ingot", 8)),
         "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),
-        "wood_jetpack": (2, ("minecraft:redstone", 16)), "copper_jetpack": (2, ("minecraft:copper_ingot", 8)),
-        "advanced_coil": (1, ("minecraft:gold_ingot", 4)), "iron_cell": (1, ("minecraft:redstone", 8)),
+        "copper_jetpack": (2, ("minecraft:redstone", 16)), "iron_cell": (1, ("minecraft:redstone", 8)),
         "iron_thruster": (2, ("minecraft:iron_ingot", 8)), "iron_capacitor": (1, ("minecraft:redstone", 8)),
         "iron_jetpack": (3, ("minecraft:gold_ingot", 4)),
         "ma_ores": (2, ("mysticalagriculture:prosperity_shard", 4)), "seeds": (1, ("minecraft:bone_meal", 16)),
         "farm": (3, "mysticalagriculture:inferium_seeds"), "seed_base": (1, ("mysticalagriculture:prosperity_shard", 4)),
         "altar": (2, ("mysticalagriculture:prosperity_seed_base", 2)), "first_seeds": (3, ("mysticalagriculture:inferium_essence", 32)),
-        "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
+        "charging": (1, ("minecraft:redstone", 8)), "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
