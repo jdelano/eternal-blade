@@ -586,10 +586,71 @@
 			]
 		},
 		{
-			id: "110934C61F396A92",
+			id: "75CE0A187D8A3756",
 			x: 7.5,
 			y: -3,
 			dependencies: ["423042222553E183"],
+			optional: true,
+			tasks: [
+				{
+					id: "7CFBDBF245FB5D8B",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "700E07021BA2D182",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_axe",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "62D83F80E125E4F1",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_shovel",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "74139531929AF72D",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_ingot",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "78EC24C249FCFAFA",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10
+				},
+				{
+					id: "615E6EB11623B3BD",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "110934C61F396A92",
+			x: 10,
+			y: -5,
+			dependencies: ["75CE0A187D8A3756"],
 			optional: true,
 			tasks: [
 				{

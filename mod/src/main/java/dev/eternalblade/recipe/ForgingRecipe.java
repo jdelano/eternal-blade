@@ -7,12 +7,12 @@ import dev.eternalblade.armor.EternalArmorItem;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.item.EternalMekaTool;
-import dev.eternalblade.item.EterniumPaxelItem;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModRecipes;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -33,7 +33,8 @@ import net.minecraft.world.level.Level;
  * A recipe of the Eternal Forge (DESIGN.md, "The Eternal Forge"): a shaped 3×3 pattern laid in the Forge's grid, the FE
  * it takes ({@code energy}), and what it makes. A recipe with a {@code from} ingredient makes its result from that item,
  * keeping what it carries: an Eternal Armor piece from its MekaSuit piece ({@link EternalMekaSuit#forge}), the Eternal
- * Blade and the Eternium Paxel from a Meka-Tool ({@link EternalMekaTool#forge}). The Forge starts one only when told to, with
+ * Blade from a Meka-Tool ({@link EternalMekaTool#forge}), an Eternium tool from its netherite one (its enchantments and
+ * name, but not its wear). The Forge starts one only when told to, with
  * its Craft button or a redstone pulse on its Interface, so nothing laid in the grid is used up by accident.
  *
  * <pre>{@code
@@ -103,11 +104,13 @@ public class ForgingRecipe implements Recipe<CraftingInput> {
             EternalMekaSuit.Forged forged = EternalMekaSuit.forge(source, piece.slot(), registries);
             return new Forged(forged.piece(), forged.returned());
         }
-        if (made.getItem() instanceof EternalBladeItem || made.getItem() instanceof EterniumPaxelItem) {
+        if (made.getItem() instanceof EternalBladeItem) {
             EternalMekaTool.Forged forged = EternalMekaTool.forge(source, made.getItem(), registries);
             return new Forged(forged.tool(), forged.returned());
         }
         made.applyComponents(source.getComponentsPatch());
+        // A new tool: what it's made from has worn, but it hasn't.
+        if (made.has(DataComponents.DAMAGE)) made.setDamageValue(0);
         return new Forged(made, List.of());
     }
 

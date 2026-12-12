@@ -540,7 +540,7 @@
 			id: "697A809179DEE1A0",
 			x: 3.5,
 			y: -7.25,
-			dependencies: ["4863FF8CD4738974", "46C8B9BB8B03C98B"],
+			dependencies: ["4863FF8CD4738974", "2E2E20FC237C81AE"],
 			icon: {
 				id: "minecraft:ancient_debris",
 				count: 1

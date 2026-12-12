@@ -377,49 +377,6 @@
 			]
 		},
 		{
-			id: "46C8B9BB8B03C98B",
-			x: 6.25,
-			y: 1.5,
-			dependencies: ["51A40E9A02232532"],
-			optional: true,
-			tasks: [
-				{
-					id: "4F688000A736FA29",
-					type: "item",
-					item: {
-						id: "minecraft:diamond",
-						count: 1
-					},
-					count: 3,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "31DF8F11D96D2043",
-					type: "item",
-					item: {
-						id: "minecraft:diamond",
-						count: 1
-					}
-				},
-				{
-					id: "74E2CD62A457F83F",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 3
-				},
-				{
-					id: "21E0EA1D0CDFD520",
-					type: "xp_levels",
-					xp_levels: 3
-				}
-			]
-		},
-		{
 			id: "71460EA22700ED05",
 			x: 6.25,
 			y: 0,
@@ -1961,7 +1918,7 @@
 			id: "4097441E9AC4E824",
 			x: 19.75,
 			y: 11,
-			dependencies: ["5AD99630CAC53087", "13722317B7F3B591"],
+			dependencies: ["13722317B7F3B591"],
 			tasks: [
 				{
 					id: "2B4ACDFC2493E293",

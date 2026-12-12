@@ -35,8 +35,6 @@
 	"quest.4097441E9AC4E824.title": "Blank Patterns",
 	"quest.437B181B26299DE2.quest_desc": ["Steel in the corners, glass between them, an osmium ingot in the middle. Most of Mekanism's machines are built around one."],
 	"quest.437B181B26299DE2.title": "Steel Casing",
-	"quest.46C8B9BB8B03C98B.quest_desc": ["Diamonds are most common near the bottom of the world, around Y -58. You need an iron pickaxe to mine them."],
-	"quest.46C8B9BB8B03C98B.title": "Diamonds!",
 	"quest.484FB5F95F899D14.quest_desc": ["The Enrichment Chamber grinds ore into dust: three raw ore make four dust, and an ore block mined with Silk Touch makes two. Smelt the dust into ingots."],
 	"quest.484FB5F95F899D14.title": "More from Every Ore",
 	"quest.485A46B0375B86AA.quest_desc": ["Universal Cable takes steel, and steel takes the infuser, so for now the generator has to touch the machine.", "", "A Heat Generator sends power out of its front only: the face that was toward you when you placed it. Set it down with its front against the infuser, give it fuel, and watch the infuser's power bar fill."],

@@ -72,7 +72,7 @@ upgrade("mekanism/recipe/atomic_disassembler.json", ["AEA", "ASA", "#I#"],
          "S": [f"iceandfire:dragonsteel_{e}_sword" for e in ["fire", "ice", "lightning"]]},
         "mekanism:atomic_disassembler")
 # The Meka-Tool: Mekanism's own recipe, but keeping the Disassembler's enchantments and name (eternalblade:keep_shaped:
-# Cucumber's copies only from an item that wears). The Eternal Forge forges the Blade and the Eternium Paxel from it.
+# Cucumber's copies only from an item that wears). The Eternal Forge forges the Blade from it.
 write("mekanism/recipe/meka_tool.json", {"type": "eternalblade:keep_shaped", "category": "equipment", "pattern": ["CoC", "P#P", "AEA"],
       "key": {"#": "mekanism:atomic_disassembler", "A": "#c:pellets/polonium", "C": "#c:circuits/ultimate", "E": "mekanism:basic_induction_cell",
               "P": "mekanism:hdpe_sheet", "o": "mekanism:configurator"},

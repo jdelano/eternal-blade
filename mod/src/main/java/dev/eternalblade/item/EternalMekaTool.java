@@ -38,16 +38,16 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * What makes the Eternal Blade and the Eternium Paxel Meka-Tools underneath (DESIGN.md, "The Eternal Blade" and "The
- * Eternium Paxel"), as {@link dev.eternalblade.armor.EternalMekaSuit} does for the armor. Both are forged from a Meka-Tool
- * and keep what it carries:
+ * Eternium tools"), as {@link dev.eternalblade.armor.EternalMekaSuit} does for the armor:
  * <ul>
  *   <li>They're module containers. The Paxel takes every module the Meka-Tool takes but the Energy Unit, since its power
  *       is its own. The Blade, a sword, takes the Meka-Tool's that aren't for digging or the Energy Unit (the
  *       Teleportation Unit, and any another mod adds), and its own {@link ArcBladeUnit}; the Attack Amplification Unit
  *       stays off it too, since a few points on a 10,000-point hit are nothing.</li>
  *   <li>Their modules run on their own charge ({@link GearPower}), which only the modules draw on.</li>
- *   <li>Forging one from a Meka-Tool keeps its modules, enchantments and name, puts its power into the charge, and
- *       gives back as items the modules it doesn't take ({@link #forge}).</li>
+ *   <li>The Blade is forged from a Meka-Tool, keeping its modules, enchantments and name, its power going into the
+ *       charge, and giving back as items the modules it doesn't take ({@link #forge}). The Paxel is crafted from the
+ *       Eternium tools, and starts bare.</li>
  * </ul>
  */
 public final class EternalMekaTool {
@@ -103,11 +103,11 @@ public final class EternalMekaTool {
         }
     }
 
-    /** What forging a Meka-Tool makes: the Blade or the Paxel, and the modules it can't take, given back as items. */
+    /** What forging a Meka-Tool makes: the Blade, and the modules it can't take, given back as items. */
     public record Forged(ItemStack tool, List<ItemStack> returned) {}
 
     /**
-     * The Blade or the Paxel ({@code into}) forged from {@code mekaTool} (the Eternal Forge's jobs). It keeps what the
+     * The Blade ({@code into}) forged from {@code mekaTool} (the Eternal Forge's recipe). It keeps what the
      * Meka-Tool carries (its modules and their settings, its enchantments and its name), its power goes into the new
      * tool's own charge, and modules it doesn't take come back out as items. A Blade also gets its first Arc Blade Unit.
      */

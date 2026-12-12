@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "eternalblade:keep_shaped",
+  "category": "equipment",
+  "pattern": [
+    "APS",
+    " T ",
+    " T "
+  ],
+  "key": {
+    "A": "eternalblade:eternium_axe",
+    "P": "eternalblade:eternium_pickaxe",
+    "S": "eternalblade:eternium_shovel",
+    "T": "#c:rods/wooden"
+  },
+  "keep": [
+    "eternalblade:eternium_axe",
+    "eternalblade:eternium_pickaxe",
+    "eternalblade:eternium_shovel"
+  ],
+  "result": {
+    "id": "eternalblade:eternium_paxel"
+  }
+}
