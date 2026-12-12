@@ -241,14 +241,15 @@ def glimmer(sparks, f):
             put(sx, sy, "PVv"[age], empty_only=True)
     return ["".join(r) for r in g]
 
-PAXEL = [  # the Eternium Paxel: a pick to the upper left, a spade to the upper right and an axe blade below, joined at a
-    # violet gem over a steel shaft with a bronze grip, the Blade's colours
+PAXEL = [  # the Eternium Paxel: a pick to the upper left (rising a little from the head, then running out to a point that
+    # dips, as a pickaxe's does), a spade to the upper right and an axe blade below, joined at a violet gem over a steel
+    # shaft with a bronze grip, the Blade's colours
     "................",
-    "............kkk.",
-    ".....kkk...kWWGk",
-    "....kWGGk.kWGGBk",
-    "...kWkkGGkGGBBk.",
-    "...kk..kGPGBBk..",
+    "....kkkk....kkk.",
+    "..kkWWWWkk.kWWGk",
+    ".kWGGGGGGGkWGGBk",
+    ".kGkkkkkkGGGBBk.",
+    "..k.....kGPGBBk.",
     "........kVPGkkk.",
     ".......kGkGLLWk.",
     "......kGk.kLBBWk",
