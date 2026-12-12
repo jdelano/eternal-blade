@@ -120,6 +120,10 @@
 			y: 0,
 			size: 1.25,
 			dependencies: ["7648005F9C791634"],
+			icon: {
+				id: "storms:storm_core",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "08727B05959503F5",
@@ -1012,6 +1016,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["5608A335D3E9C4C6"],
+			icon: {
+				id: "eternalblade:vault_door_7",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "57382BFDB891D6DC",

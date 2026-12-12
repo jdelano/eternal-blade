@@ -38,43 +38,43 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "eec0ac928ea9302139e6ef670673b7fdb79c079150e72e5ba6b79f88edfaccef"
+hash = "e08ccf40a6f5a5eae3462a48f3b29b82db43095807e2ab1aded19e3031553eef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "a036f960cc6632add91df3c20b9526342d663df948e45156045c1bd520a56b5d"
+hash = "e155b456e08f1dd1b2c87b411412339be1aab80857a3620c088d8226ed5afbf1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "77f7e26d797d94235b8da4d58454d68a350582c20d8813a00dd1ae9c60b5740d"
+hash = "a3de35c2922442a892e526228249e068f6f9aeddec43087c1e3d4ec65297bced"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "b7082fb84b964d2f297790d243a88bb68acdf815bc95fdf40bd4b260274a510e"
+hash = "3b9b05caa57ee234b3ba64ed68734433d57eeb54e3038dadf7310ce545148c11"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "11b56d5a4979a5efb9a4e1b5332399df07f74c21bf091175b65ff19d15d07da9"
+hash = "39cad98ccb2573e30909fe7ba3fd13f2d3cc885a21e3c7f00652872c872b5f3e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "25bca9d156667405ec9b6efa564554ad06e50b55a490481eb5a8ea211bb4c187"
+hash = "7ea09010cf7c1c63f87d16a669e2df22619ef036e3ca3cd30adc8f65aa141abb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "08a245e33d1b1acc5b019ddb8e33598ad6563b5dc21635d32bd209379ee6efd3"
+hash = "a7bcc1b75606ca234137c9b89b469c9e0141f520c7a3c648c30114f2bb124825"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "e9b18252c1ae250210ec9784a3f21e3933d591d67f78bb8c49ffd6e4044dabc9"
+hash = "b7b68d3e98f529acdbc8cb936badf89ae4a86ae463942591d98e4b3357574d90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
-hash = "dae647bec9cf1914f87e780e7866b0f84b58bf90f0246ace07223b4e88ecfbfe"
+hash = "d862745a92e9cfe22d6c9823eb27dcf2c2d9001d9336c31812070d5d37cff0a1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "3903bf341ad0b9f5ad804543973e36f8ee861bf08ed77445923c5795526f0f2f"
+hash = "e27a0b93ab41392cd657b60de1af213d4fac22175870a82568588dc6f489d7af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hearth_and_home.json5"

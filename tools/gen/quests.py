@@ -262,7 +262,8 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
         rewards = []
     else:
         rewards = [give(paper)]
-    return c.q("vault", x, y, title, desc + ["", inside], task, deps=deps, rewards=rewards + [levels(15)], shape="hexagon", size=2.5)
+    return c.q("vault", x, y, title, desc + ["", inside], task, deps=deps, rewards=rewards + [levels(15)], shape="hexagon", size=2.5,
+               icon=EB + f"vault_door_{n}")
 
 # ---------------------------------------------------------------- 1. Salt and Iron
 # Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield above),
@@ -348,12 +349,12 @@ c.q("shipwreck", 3, -6.75, "Shipwrecks", [
     "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.",
     "",
     "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
-    [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)])
+    [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)], icon="minecraft:filled_map")
 c.q("heart", 4.5, -6.75, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
 c.q("ruins", 3, -5.25, "Warm Ocean Ruins", [
     "Corin hid his Schematic under the sand of the warm ocean ruins. Brush the sand in and around them: some of it is suspicious sand, which looks almost exactly like ordinary sand (even the block tooltip calls it Sand), and any of it might hold the plans."],
-    [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["boat"], rewards=[levels(2)])
+    [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["boat"], rewards=[levels(2)], icon="minecraft:suspicious_sand")
 c.q("schematic", 4.5, -5.25, "The Astrolabe's Schematic", [
     "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
     [item(EB + "schematic_astrolabe")], deps=["ruins"], rewards=[levels(3)], shape="diamond")
@@ -499,7 +500,8 @@ c.q("undergarden", 3.5, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
     "",
     "The Undergarden is a whole world below your own: dark, damp, and full of things that bite. Bring torches, food and a bed, and note where your portal stands."],
-    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3)], size=1.25)
+    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3)], size=1.25,
+    icon="undergarden:deepturf_block")
 
 # Cloggrum, and the armor
 c.q("cloggrum", 4.5, -3, "Cloggrum", [
@@ -549,7 +551,8 @@ c.q("paste", 5.25, 1.5, "Ditchbulb Paste", [
 # The catacombs
 c.q("catacombs", 4.25, 4.5, "The Catacombs", [
     "Crumbling tunnels in the Undergarden's forests, fields and seas. The Forgotten walk their halls, and chests lie in the side rooms."],
-    [structure("undergarden:catacombs", "Find the catacombs")], deps=["undergarden"], rewards=[levels(3)])
+    [structure("undergarden:catacombs", "Find the catacombs")], deps=["undergarden"], rewards=[levels(3)],
+    icon="undergarden:cracked_depthrock_bricks")
 c.q("schematic", 6.25, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
 c.q("guardian", 4.25, 6, "The Forgotten Guardian", [
@@ -644,14 +647,14 @@ c.q("outpost", 3.25, -5.5, "Pillager Outpost", [
     "The illagers took Mirela's Schematic to one of their outposts: a dark wooden watchtower on open ground or in the mountains, with pillagers all around and sometimes a caged iron golem.",
     "",
     "The captain carries a banner. Killing it drops an Ominous Bottle: drinking one brings a raid down on the next village you enter, and the later waves bring evokers."],
-    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["shield"], rewards=[levels(2)])
+    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["shield"], rewards=[levels(2)], icon="minecraft:crossbow")
 c.q("schematic", 4.75, -5.5, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
     [item(EB + "schematic_locket")], deps=["outpost"], rewards=[levels(3)], shape="diamond")
 
 # The village and the map
 c.q("village", 1.75, -2.25, "Villagers", [
     "Find a village. Villagers trade for emeralds, and with enough trading one of them will sell you the woodland explorer map."],
-    [structure("#minecraft:village", "Find a village")], deps=["journal"], rewards=[levels(2)])
+    [structure("#minecraft:village", "Find a village")], deps=["journal"], rewards=[levels(2)], icon="minecraft:bell")
 c.q("carry", 3.25, -2.25, "Carry a Villager", [
     "Easy Villagers lets you pick a villager up: sneak and right-click it, and it goes in your inventory like an item. Right-click a block with it to set it down again. A villager in your pocket is safe from zombies and can't wander off, so bring home the ones you want."],
     [item("easy_villagers:villager")], deps=["village"], rewards=[levels(1)])
@@ -897,10 +900,12 @@ c.q("quartz", 3.5, -5.5, "Nether Quartz", [
     [item("minecraft:quartz", 8)], deps=["nether"], rewards=[levels(1)])
 c.q("deltas", 3.5, -3.75, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
-    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)])
+    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)],
+    icon="minecraft:basalt")
 c.q("portal", 3.5, -2, "A Ruined Portal", [
     "Tobias hid his Schematic in a ruined portal on the Nether side: a broken obsidian frame, with gold blocks and a chest beside it. About half of them hold it; if yours doesn't, try another."],
-    [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["nether"], rewards=[levels(2)])
+    [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["nether"], rewards=[levels(2)],
+    icon="minecraft:crying_obsidian")
 c.q("schematic", 5.25, -2, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
     [item(EB + "schematic_ember_core")], deps=["portal"], rewards=[levels(3)], shape="diamond")
 c.q("circuit", 1.75, 0, "Advanced Control Circuit", [
@@ -1076,12 +1081,12 @@ c.q("eyes", 0, -6.25, "Eyes of Ender", [
     [item("minecraft:ender_eye", 12)], deps=["journal", "chapter_4_ember_and_steam/pearls", "chapter_4_ember_and_steam/blazes"], rewards=[levels(2)])
 c.q("stronghold", 1.75, -6.25, "The Stronghold", [
     "Follow the eyes until one sinks into the ground, then dig. A stronghold is a maze of stone-brick corridors, cells and libraries, with silverfish in the walls. The portal room has a pool of lava under the frame and a silverfish spawner on the stairs."],
-    [structure("minecraft:stronghold", "Find a stronghold")], deps=["eyes"], rewards=[levels(2)])
+    [structure("minecraft:stronghold", "Find a stronghold")], deps=["eyes"], rewards=[levels(2)], icon="minecraft:end_portal_frame")
 c.q("end", 3.25, -6.25, "The End", [
     "Fill the empty frames with eyes and the portal opens. The only ways home are beating the dragon or dying, so go in ready: good armor, food, blocks to climb with, a bow and plenty of arrows.",
     "",
     "Endermen are everywhere. A carved pumpkin on your head lets you look at them safely."],
-    [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)])
+    [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)], icon="minecraft:end_stone")
 c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
     "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; climb up to break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
     "",
@@ -1107,9 +1112,9 @@ c.q("outer", 6.25, -6.25, "The Outer Islands", [
     "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands.",
     "",
     "Nullscape has made the outer End stranger than it used to be: crystal peaks, shadowlands and void barrens, with long drops between the islands. Bring blocks to bridge with, and slow falling if you have it."],
-    [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)])
+    [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)], icon="minecraft:chorus_flower")
 c.q("city", 7.75, -6.25, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
-    [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)])
+    [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)], icon="minecraft:purpur_block")
 c.q("elytra", 10.75, -8.25, "Elytra", [
     "Every End ship carries a pair, in an item frame at its stern. Wear them in the chest slot and press jump while falling to glide. Phantom membranes mend them at an anvil."],
     [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
@@ -1128,7 +1133,7 @@ c.q("shulker_box", 7.75, -3.25, "Shulker Box", ["Two shells around a chest: a ch
 # Trial chambers
 c.q("trial", 1.75, -3.25, "Trial Chambers", [
     "Copper and tuff halls deep underground, usually between Y -40 and -20. A Trial Explorer map from a journeyman cartographer leads to one. Their spawners release a wave of mobs for every player nearby, and pay out when the wave is beaten."],
-    [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["journal"], rewards=[levels(2)])
+    [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["journal"], rewards=[levels(2)], icon="minecraft:trial_spawner")
 c.q("breeze", 3.25, -3.25, "Breezes", [
     "Breezes hop around, shrug off arrows, and fire gusts that knock you back, so close in with a sword. Each drops a breeze rod or two. The Gyroscope takes one, and a rod crafts into four wind charges, which launch you up when thrown at your feet."],
     [kill("minecraft:breeze"), item("minecraft:breeze_rod", 2)], deps=["trial"], rewards=[levels(3)])
@@ -1364,7 +1369,7 @@ c.q("hazmat", *P["hazmat"], "Hazmat Suit", [
     deps=["lead"], rewards=[levels(3)])
 c.q("dungeon", *P["dungeon"], "Into the Deep", [
     "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one: a ladder down from somewhere on its lowest floor."],
-    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)])
+    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)], icon="minecraft:spawner")
 c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep the suit on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
@@ -1630,7 +1635,7 @@ c.q("halcyon", *P["halcyon"], "Halcyon", [
     "The sun never rises here. It's always dusk, light enough to see by and dark enough to sleep, so solar panels make nothing; bring your power with you or make it here.",
     "",
     "Home stays calm. Only here do the storms leave things behind."],
-    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25)
+    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25, icon="storms:storm_core")
 c.q("teleporter", *P["teleporter"], "A Way Back", [
     "Halcyon isn't sealed, so once you've been there a Mekanism Teleporter can take you back.",
     "",
@@ -1867,7 +1872,8 @@ c.q("moon", *P["moon"], "The Moon", [
     "A lander takes you down with the rocket and your cargo, and it explodes when it lands, hard enough to hurt: come in at full health and away from anything you care about. Take your rocket out of the lander. It's your way home.",
     "",
     "Gravity is a sixth of Earth's. Without air, fire won't burn and crops won't grow. Moon villages hold Aliens, who trade and don't mind the vacuum."],
-    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25)
+    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25,
+    icon="stellaris:moon_globe")
 
 # On the Moon
 c.q("desh", *P["desh"], "Desh", [
@@ -2063,7 +2069,8 @@ c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
     "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk, and the ancient cities are in it. An Explorer's Compass set to ancient cities points the way.",
     "",
     "The Meridian's survey camp isn't built yet. Until it is, this quest gives you Dov's Schematic."],
-    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)])
+    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)],
+    icon="minecraft:sculk_shrieker")
 c.q("camp", *P["camp"], "The Survey Camp", [
     "The Meridian surveyed the Deep Dark from a camp at its edge, and Dov left his Schematic there when they pulled out."],
     [item(EB + "schematic_lumen_lens")], deps=["deep_dark"], rewards=[levels(2)], shape="diamond")
@@ -2203,7 +2210,7 @@ c.q("gate", 9, 3.25, "The Fold Gate", [
     [item(EB + "eternium_frame", 15), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])
 c.q("fold", 15, 0, "The Fold", [
     "Go through. The Fold is sealed: nothing but the Gate gets you in or out. Ada's lock, behind you when you arrive, takes you back out in front of the Gate."],
-    [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)])
+    [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)], icon=EB + "fold_stone")
 c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more.",
     "",

@@ -21,7 +21,11 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
  * {@link FoldGateBlockEntity#data()}).
  */
 public class FoldGateMenu extends AbstractContainerMenu {
-    public static final int CARD_X = 8, CARD_Y = 22, INVENTORY_Y = 136;
+    /**
+     * The screen's width (wider than a chest's 176, so the card slot's label fits beside it), and where the card and the
+     * player's inventory sit: the inventory centred under the bars.
+     */
+    public static final int WIDTH = 200, CARD_X = 8, CARD_Y = 22, INVENTORY_X = (WIDTH - 9 * 18) / 2 + 1, INVENTORY_Y = 140;
     private final ContainerData data;
     private final ContainerLevelAccess access;
 
@@ -49,7 +53,7 @@ public class FoldGateMenu extends AbstractContainerMenu {
         this.data = data;
         this.access = access;
         addSlot(new ResourceHandlerSlot(card, card::set, 0, CARD_X, CARD_Y));
-        addStandardInventorySlots(inventory, 8, INVENTORY_Y);
+        addStandardInventorySlots(inventory, INVENTORY_X, INVENTORY_Y);
         addDataSlots(data);
     }
 

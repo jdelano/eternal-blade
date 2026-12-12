@@ -235,6 +235,10 @@
 			x: 7,
 			y: -1.5,
 			dependencies: ["0314D7A94BA0BCE1"],
+			icon: {
+				id: "minecraft:spawner",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "35598506CA1FF884",
@@ -2551,6 +2555,10 @@
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["507E49AE839BAF69"],
+			icon: {
+				id: "eternalblade:vault_door_6",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "0E312692309F15ED",

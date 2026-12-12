@@ -748,6 +748,10 @@
 			dep_control_pts: {
 				"48970ADAC6CE561D": [11.4286, 2.5952, 13.4286, 1.5119]
 			},
+			icon: {
+				id: "eternalblade:fold_stone",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "3FCF1AB095C34B81",
