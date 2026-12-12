@@ -639,7 +639,7 @@ c.q("iron_capacitor", 10.5, 0.75, "Iron Capacitor", [
 c.q("iron_jetpack", 12.25, 0, "Iron Jetpack", [
     "Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
     "",
-    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while. The Skyward Gyroscope, four chapters on, takes a diamond jetpack built up from it."],
+    "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while. Hold on to it: every better jetpack is built from the one before."],
     [item("ironjetpacks:jetpack", title="An iron jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
     deps=["iron_thruster", "iron_capacitor"], rewards=[levels(3)])
 
@@ -1016,7 +1016,7 @@ c.q("netherite_armor", 14, -5.25, "Netherite Armor", [
 
 # The Ember Core: quartz, magma cream and the Schematic
 c.q("quartz", 8.75, -3, "Nether Quartz", [
-    "Nether quartz ore is everywhere in the wastes, and pays out experience too. The Ember Core takes two, and Powah's Energizing Rods take more in the next chapter."],
+    "Nether quartz ore is everywhere in the wastes, and pays out experience too. The Ember Core takes two, and plenty of machines take more, so mine extra."],
     [item("minecraft:quartz", 8)], deps=["barter"], rewards=[levels(1)])
 c.q("deltas", 8.75, -4.5, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
@@ -1061,7 +1061,7 @@ c.q("electrolytic_core", 1.75, 2.5, "Electrolytic Core", [
 c.q("separator", 3.5, 2.5, "Electrolytic Separator", [
     "Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.",
     "",
-    "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen, much later, fuels a MekaSuit's Jetpack Unit."],
+    "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber, and hydrogen is a fuel you'll find uses for."],
     [item("mekanism:electrolytic_separator")], deps=["electrolytic_core"], rewards=[levels(2)])
 c.q("oxygen", 5.25, 2.5, "Oxygen on Tap", [
     "Pressurized Tubes carry gases: two steel ingots either side of a glass block make eight. Run one from the Separator's oxygen side to the Purification Chamber and it never needs flint again.",
@@ -1103,7 +1103,7 @@ c.q("blaze_farm", 24, -6, "Blaze Farm", [
 c.q("skulls", 22.5, -1.5, "Wither Skeletons", [
     "Wither skeletons patrol the fortress, and their hits wither you. Here every one drops a Wither Skull Fragment, and nine fragments make a skull. Skeletons that spawn anywhere in the Nether become wither skeletons, bows and all, so soul sand valleys are full of them.",
     "",
-    "Chapter 6's Wither takes three skulls."],
+    "Three skulls and four soul sand summon the Wither. Save them for when you're ready for that fight."],
     [kill("minecraft:wither_skeleton"), item("minecraft:wither_skeleton_skull")], deps=["vault"], rewards=[levels(3)],
     icon="minecraft:wither_skeleton_skull")
 c.q("red_canister", 24, -1.5, "Heart Canisters", [
@@ -1177,7 +1177,7 @@ c.q("breath", 6.25, -7.75, "Dragon's Breath", [
 c.q("yellow_canister", 4.75, -7.75, "Yellow Heart Canister", [
     "Bosses drop a Miniature Yellow Heart, and the Ender Dragon is a boss. A Yellow Heart Canister is the red canister, a yellow heart and an enchanted golden apple; the Exchange sells the apple now.",
     "",
-    "The dragon drops a green heart too. Keep it: the next chapter's canister takes one."],
+    "The dragon drops a green heart too. Keep it: another canister takes one later."],
     [item("bhc:yellow_heart_canister")], deps=["dragon", "chapter_4_ember_and_steam/red_canister"], optional=True, rewards=[levels(3)])
 c.q("end_egg", 6.25, -4.75, "The Dragon Egg", [
     "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item.",
@@ -1312,7 +1312,7 @@ c.q("inferium_metal", 3.5, 8.5, "Inferium Metal", [
 c.q("inferium_armor", 5.25, 8.5, "Inferium Armor", [
     "An Inferium Ingot either side of the netherite piece, an Inferium Gemstone above and below it. The enchantments come along.",
     "",
-    "From here the armor climbs Mystical Agriculture's tiers: Prudentium and Tertium in the next chapter, Imperium and Supremium after that, each made from the one before and better essence."],
+    "From here the armor climbs Mystical Agriculture's tiers, Prudentium, Tertium, Imperium and Supremium, each made from the one before and better essence."],
     [item("mysticalagriculture:inferium_helmet"), item("mysticalagriculture:inferium_chestplate"), item("mysticalagriculture:inferium_leggings"),
      item("mysticalagriculture:inferium_boots")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_armor"], rewards=[levels(5)])
 
@@ -1493,7 +1493,7 @@ c = chapter(6, "chapter_6_half_life", "Half-Life", "Oren Vask's bunker, at the b
 opening(c, 6, "chapter_5_wyrms_hoard/vault", "Oren Vask", [
     "Oren's bunker lies at the bottom of the deepest dungeon he could find. Its reactor hall is sealed, and the air inside burns with radiation.",
     "",
-    "The hall door takes a Nether Star, so you'll have to summon the Wither. Oren also left the plans for the reactor he built down there: the Waygate in the next chapter runs on its power."])
+    "The hall door takes a Nether Star, so you'll have to summon the Wither. Oren also left the plans for the reactor he built down there. Build one of your own: what comes after this takes more power than anything before."])
 C1, C2, C3, C4, C5 = ("chapter_1_salt_and_iron/", "chapter_2_root_and_rot/", "chapter_3_shrouded_manor/", "chapter_4_ember_and_steam/",
                       "chapter_5_wyrms_hoard/")
 
@@ -1659,7 +1659,7 @@ c.q("activator", *P["activator"], "Solar Neutron Activator", [
 c.q("waste", *P["waste"], "Waste Reprocessing", [
     "The centrifuge turns nuclear waste into plutonium, ten to one; the activator, into polonium. In the reaction chamber, 1000 mB of either with fluorite dust (a crushed gem) and water makes a pellet, and leaves spent waste for the barrel.",
     "",
-    "The next chapters need both pellets."],
+    "Keep both pellets coming: you'll need plenty of each before long."],
     [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["barrel", "activator"], rewards=[levels(5)])
 
 # MFFS builds up to a Wither-proof force field, the cage for the Wither
