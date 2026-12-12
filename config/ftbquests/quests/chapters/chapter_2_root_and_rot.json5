@@ -768,7 +768,7 @@
 		},
 		{
 			id: "17F83FE9919DF841",
-			x: 6.25,
+			x: 4.25,
 			y: 6,
 			dependencies: ["4E0E8AC7296A27C5"],
 			optional: true,
@@ -807,10 +807,53 @@
 			]
 		},
 		{
+			id: "1439BF6244F4CE30",
+			x: 0,
+			y: 6,
+			dependencies: ["10B1BD51C00C7DDC", "485A46B0375B86AA"],
+			tasks: [
+				{
+					id: "5072BF26D1525EAC",
+					type: "item",
+					item: {
+						id: "mekanism:alloy_infused",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "29EA3D9EEC511ED9",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "0926CE867A6B7BF8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "70912C207E09AFD2",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "23831B10FACA5AF2",
 			x: 0,
-			y: 3,
-			dependencies: ["10B1BD51C00C7DDC", "2D75389ACCA444C0", "7EE10E82ECD07790"],
+			y: 7.5,
+			dependencies: ["1439BF6244F4CE30", "7EE10E82ECD07790"],
 			tasks: [
 				{
 					id: "574257504FDBDCAD",
@@ -852,7 +895,7 @@
 		{
 			id: "77366B8091776102",
 			x: 0,
-			y: 4.5,
+			y: 9,
 			dependencies: ["23831B10FACA5AF2", "437B181B26299DE2"],
 			tasks: [
 				{
@@ -894,7 +937,7 @@
 		{
 			id: "4549A0B2AE9B4D11",
 			x: 1.75,
-			y: 4.5,
+			y: 9,
 			dependencies: ["23831B10FACA5AF2", "58F2B1565B1EF3FE"],
 			tasks: [
 				{
@@ -936,15 +979,16 @@
 		{
 			id: "544CF395EAFB56D1",
 			x: 15.75,
-			y: 3,
+			y: 4.5,
 			shape: "gear",
 			size: 2,
 			dependencies: ["77B12DAEBF04F225", "4B7A5782D6AB1923", "44A57F6F3CE1BF5C", "3A33E69B38558FE7", "23831B10FACA5AF2"],
 			dep_control_pts: {
-				"77B12DAEBF04F225": [10.2738, 4.8571, 13.4405, 4.3571],
-				"4B7A5782D6AB1923": [9.6071, 1.8571, 13.1071, 2.8571],
-				"44A57F6F3CE1BF5C": [9.6071, 2.8571, 13.1071, 3.3571],
-				"23831B10FACA5AF2": [6.1071, 3.8571, 11.3571, 3.8571]
+				"77B12DAEBF04F225": [10.2738, 5.3571, 13.4405, 5.3571],
+				"4B7A5782D6AB1923": [9.6071, 2.3571, 13.1071, 3.8571],
+				"44A57F6F3CE1BF5C": [9.6071, 3.3571, 13.1071, 4.3571],
+				"3A33E69B38558FE7": [14.2738, 1.3571, 15.4405, 3.3571],
+				"23831B10FACA5AF2": [6.1071, 7.3571, 11.3571, 6.3571]
 			},
 			tasks: [
 				{
@@ -986,7 +1030,7 @@
 		{
 			id: "666D23D3DC413AE6",
 			x: 18.75,
-			y: 3,
+			y: 4.5,
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["544CF395EAFB56D1"],
@@ -1025,8 +1069,8 @@
 		},
 		{
 			id: "45B70D1429A1FA1F",
-			x: 7,
-			y: 1.5,
+			x: 6.75,
+			y: 2.75,
 			dependencies: ["44A57F6F3CE1BF5C"],
 			optional: true,
 			tasks: [

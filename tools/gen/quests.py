@@ -245,9 +245,9 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 # shipwreck to buried treasure and warm ocean ruins to the Schematic. The compass comes off redstone, beside the Vault
 # Circuit, with the Explorer's Compass under it. The iron pickaxe opens the rest below the middle row: gold for a clock,
 # amethyst for a spyglass, and Mekanism along the bottom: osmium first (the infuser and the generator both need it),
-# then power, then the infuser's three products (steel, circuits, alloy); steel casing plus circuits make the
-# Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every line to
-# reach it clear of them, and the vault beyond. No two lines cross.
+# then power, then the infuser's products (steel and circuits; its alloy is chapter 2's); steel casing plus circuits
+# make the Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every
+# line to reach it clear of them, and the vault beyond. No two lines cross.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
@@ -391,9 +391,6 @@ c.q("circuit", 13, 9.75, "Basic Control Circuit", [
     "",
     "Every Mekanism machine has a circuit inside, and every better circuit starts from this one."],
     [item("mekanism:basic_control_circuit", 2)], deps=["powered"], rewards=[levels(2)])
-c.q("alloy", 9.25, 9.75, "Infused Alloy", [
-    "Infuse a copper ingot with 10 redstone. The next chapter's energy tablets and cubes take a lot of it, and so do the machines and circuits after that."],
-    [item("mekanism:alloy_infused", 2)], deps=["powered"], rewards=[levels(1)])
 c.q("steel_casing", 13.75, 8.25, "Steel Casing", [
     "Steel in the corners, glass between them, an osmium ingot in the middle. Most of Mekanism's machines are built around one."],
     [item("mekanism:steel_casing")], deps=["steel"], rewards=[levels(2)])
@@ -445,8 +442,8 @@ ch.append(c)
 # A Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum armor and
 # on to utherium armor. Utherium below it: clusters from the ore, then down into the Depths for dreadrock and
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
-# catacombs and the Schematic run along the bottom. Mekanism's power storage hangs under the journal, and its Energy
-# Tablet runs straight across to the Censer on the right.
+# catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. Mekanism's power storage
+# hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn.",
@@ -516,32 +513,35 @@ c.q("catacombs", 4.25, 4.5, "The Catacombs", [
     [structure("undergarden:catacombs", "Find the catacombs")], deps=["undergarden"], rewards=[levels(3)])
 c.q("schematic", 6.25, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
-c.q("guardian", 6.25, 6, "The Forgotten Guardian", [
+c.q("guardian", 4.25, 6, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
     [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)])
 
 # Mekanism: storing power
-c.q("energy_tablet", 0, 3, "Energy Tablets", [
+c.q("alloy", 0, 6, "Infused Alloy", [
+    "Infuse a copper ingot with 10 redstone in the Metallurgic Infuser. Energy tablets and cubes take a lot of it, and so do the machines and circuits after them."],
+    [item("mekanism:alloy_infused", 2)], deps=["journal", "chapter_1_salt_and_iron/powered"], rewards=[levels(1)])
+c.q("energy_tablet", 0, 7.5, "Energy Tablets", [
     "Three gold ingots down the middle, Infused Alloy on either side, redstone in the corners. A tablet stores power, and it charges in any machine's power slot."],
-    [item("mekanism:energy_tablet", 2)], deps=["journal", "chapter_1_salt_and_iron/alloy", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("energy_cube", 0, 4.5, "Energy Cube", [
+    [item("mekanism:energy_tablet", 2)], deps=["alloy", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
+c.q("energy_cube", 0, 9, "Energy Cube", [
     "Redstone in the corners, an Energy Tablet above and below a Steel Casing, an iron ingot on either side.",
     "",
     "A Basic Energy Cube stores what your generators make, so a furnace-load of fuel isn't wasted while the machines are idle."],
     [item("mekanism:basic_energy_cube")], deps=["energy_tablet", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("wind", 1.75, 4.5, "Wind Power", [
+c.q("wind", 1.75, 9, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
-relic_quest(c, "purity_censer", "Purity Censer", 15.75, 3, [
+relic_quest(c, "purity_censer", "Purity Censer", 15.75, 4.5, [
     "The Schematic, a Regalium Crystal, two Utherium Crystals, two cloggrum ingots, two Ditchbulb Paste and an Energy Tablet.",
     "",
     "Virulence and Brittleness can't touch you, and the Utheric Infection burns away while you wear it."],
     ["schematic", "regalium", "paste", "utherium", "energy_tablet"])
-vault_quest(c, 2, 18.75, 3, "Into the Rot", [
+vault_quest(c, 2, 18.75, 4.5, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic"])
-c.q("gloomgourds", 7, 1.5, "Gloomgourds", [
+c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 ch.append(c)
@@ -684,7 +684,7 @@ c.q("upgrades", 1.75, 6, "Upgrades", [
     "",
     "A machine takes up to eight of each in the upgrade tab of its screen. Speed makes it work faster but use more power; Energy cuts the power it needs."],
     [item("mekanism:upgrade_speed"), item("mekanism:upgrade_energy")],
-    deps=["smelter", "chapter_1_salt_and_iron/enrichment", "chapter_1_salt_and_iron/alloy"], rewards=[levels(2)])
+    deps=["smelter", "chapter_1_salt_and_iron/enrichment", "chapter_2_root_and_rot/alloy"], rewards=[levels(2)])
 c.q("configurator", 0, 6, "Configurator", [
     "Two iron ingots, an osmium ingot and a steel ingot.",
     "",
@@ -807,7 +807,7 @@ c.q("schematic", 5.25, -2, "The Ember Core's Schematic", ["Singed at the edges, 
     [item(EB + "schematic_ember_core")], deps=["portal"], rewards=[levels(3)], shape="diamond")
 c.q("circuit", 1.75, 0, "Advanced Control Circuit", [
     "A Basic Control Circuit between two Infused Alloy, or infuse the basic circuit with 60 redstone. The Ember Core takes one, and the Purification Chamber two."],
-    [item("mekanism:advanced_control_circuit", 4)], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/alloy"],
+    [item("mekanism:advanced_control_circuit", 4)], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_2_root_and_rot/alloy"],
     rewards=[levels(2)])
 
 # Mekanism: ore tripling
@@ -833,7 +833,7 @@ c.q("tripling", 7, 2, "Ore Tripling", [
 # Mekanism: splitting water
 c.q("electrolytic_core", 1.75, 4, "Electrolytic Core", [
     "Five Infused Alloy, two osmium dust, an iron dust and a gold dust. The Enrichment Chamber makes the dusts from ore."],
-    [item("mekanism:electrolytic_core")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_1_salt_and_iron/alloy"],
+    [item("mekanism:electrolytic_core")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_2_root_and_rot/alloy"],
     rewards=[levels(2)])
 c.q("separator", 3.5, 4, "Electrolytic Separator", [
     "Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.",
@@ -1003,12 +1003,12 @@ c.q("enriched", 1.75, 1.5, "Enriched Diamond", [
     "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: an Enriched Diamond is worth 80 diamond in the infuser."],
     [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(1)])
 c.q("reinforced", 3.25, 1.5, "Reinforced Alloy", ["Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
-    [item("mekanism:alloy_reinforced", 2)], deps=["enriched", "chapter_1_salt_and_iron/alloy"], rewards=[levels(2)])
+    [item("mekanism:alloy_reinforced", 2)], deps=["enriched", "chapter_2_root_and_rot/alloy"], rewards=[levels(2)])
 c.q("circuit", 4.75, 1.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
     [item("mekanism:elite_control_circuit", 2)], deps=["reinforced", "chapter_4_ember_and_steam/circuit"], rewards=[levels(2)])
 c.q("runners", 1.75, 3.5, "Free Runners", [
     "Two Infused Alloy, two Basic Control Circuits and two Energy Tablets. While they hold a charge, they cancel fall damage and step you up full blocks. Charge them in an Energy Cube's slot."],
-    [item("mekanism:free_runners")], deps=["journal", "chapter_1_salt_and_iron/alloy", "chapter_2_root_and_rot/energy_tablet"], rewards=[levels(2)])
+    [item("mekanism:free_runners")], deps=["journal", "chapter_2_root_and_rot/alloy", "chapter_2_root_and_rot/energy_tablet"], rewards=[levels(2)])
 
 # Powah: energizing
 c.q("orb", 0, 5.5, "Energizing Orb", [
@@ -1188,7 +1188,7 @@ c.q("dynamic_tank", *P["dynamic_tank"], "Dynamic Tank", [
 c.q("prc", *P["prc"], "Pressurized Reaction Chamber", [
     "An Enrichment Chamber, a Dynamic Tank, two Basic Chemical Tanks, two steel ingots, two Basic Control Circuits and an Infused Alloy. It works an item, a fluid and a gas together into something new."],
     [item("mekanism:pressurized_reaction_chamber")],
-    deps=["dynamic_tank", C1 + "enrichment", C1 + "circuit", C1 + "alloy", C5 + "tank"], rewards=[levels(2)])
+    deps=["dynamic_tank", C1 + "enrichment", C1 + "circuit", C2 + "alloy", C5 + "tank"], rewards=[levels(2)])
 c.q("bio_fuel", *P["bio_fuel"], "Bio Fuel", ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
     [item("mekanism:bio_fuel", 16)], deps=["journal", C4 + "crusher"], rewards=[levels(1)])
 c.q("substrate", *P["substrate"], "Substrate", [
@@ -2149,7 +2149,7 @@ REWARDS = {
         "powered": (2, ("minecraft:charcoal", 16)), "enriched_iron": (2, ("minecraft:iron_ingot", 4)),
         "steel_dust": (2, ("minecraft:coal", 8)), "steel": (4, ("mekanism:ingot_steel", 4)),
         "cable": (2, ("mekanism:basic_universal_cable", 8)), "circuit": (3, "mekanism:basic_control_circuit"),
-        "alloy": (2, ("minecraft:redstone", 16)), "steel_casing": (3, ("mekanism:ingot_osmium", 2)),
+        "steel_casing": (3, ("mekanism:ingot_osmium", 2)),
         "enrichment": (3, "mekanism:upgrade_speed"), "ore_doubling": (3, ("minecraft:raw_iron", 6)),
         "enriched_carbon": (2, ("mekanism:enriched_carbon", 8)),
         "blank_patterns": (2, ("minecraft:paper", 16)), "pattern_terminal": (3, ("ironvault:blank_pattern", 4)),
@@ -2159,6 +2159,7 @@ REWARDS = {
         "iron_armor": (4, potion("water_breathing", 2)),
     },
     "chapter_2_root_and_rot": {
+        "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
         "cloggrum": (2, ("undergarden:raw_cloggrum", 4)), "cloggrum_armor": (4, ("undergarden:cloggrum_ingot", 4)),
         "utherium_armor": (5, ("minecraft:diamond", 2)),

@@ -1700,49 +1700,6 @@
 			]
 		},
 		{
-			id: "2D75389ACCA444C0",
-			x: 9.25,
-			y: 9.75,
-			dependencies: ["485A46B0375B86AA"],
-			tasks: [
-				{
-					id: "30CB001FE52DEE00",
-					type: "item",
-					item: {
-						id: "mekanism:alloy_infused",
-						count: 1
-					},
-					count: 2,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "75E8DF393FCDCAFD",
-					type: "item",
-					item: {
-						id: "minecraft:redstone",
-						count: 1
-					},
-					count: 16
-				},
-				{
-					id: "54236E405DD71E93",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "5EC31A83BFE28A8B",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "437B181B26299DE2",
 			x: 13.75,
 			y: 8.25,

@@ -38,27 +38,27 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "7ff37bec48534ef0903640db8e4cd09e8f788e5089a02a5cecc67c9efc0d5aed"
+hash = "b71605f1a98a3a3c72c63fa8797069f9cc456146b06a24c90d4c56dd14aa6b87"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "de43231a352a53bf4cf202b3a7e320af83439949f34a27ebf95a8c0b2c4aa740"
+hash = "4461ee9a74b063b335ed417abd62f8f894f092ec7772a3d9c606b11c2ae65fa3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "4f3be6e94ed060d868415de70aa5f351cd9ff16e55f98d1ffaf3c45bf2213e1c"
+hash = "3d3a928df39c55fa34c4b7d1bdfb4950e87ad9492f4b51576f9923de10860e06"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "b96eb1d7d5b2227c6f558ebba1a0cece8c73a69e24d0fcfebf26cb1cb4ac0aff"
+hash = "dc6212bdbd21d15742e930bd4e035b57166c42cad01652ad447fea56280e3bc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "843b902b3843abe4a88d35861d9d56fd01f601ae1a969a2dc0624d600c59d5a3"
+hash = "492c006cbf62883652fad26bdb043f206834bf92b4ac53b0a2c8a103f66bee48"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "ff29ada9de419a8970591731ab4aa33fc14a0a1cbb50a05f3255a35e9c295539"
+hash = "c0d10df2c1ed10eb2e3d32edae0975b08d68f2052f2532c4fd03b711428b5c3f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
@@ -94,11 +94,11 @@ hash = "df6ca8f2b5012c222a660a7c9bd6442ef9fca58ed1a28bd231890cb54f81658d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "002035206ce83d659115e9e75592a6f673c2b404f9208a468b59bf5e68d86dc6"
+hash = "f832ed741b966b05adea4bd68a00ead06bb00de1d277e3183dfed96f890fff97"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "be368e5c0787092ddd40f8a6a5db1bcd04895114fd5bfd21c9d76835a3b66242"
+hash = "055bb74c92aa3df1ce4390904688293ff3c1389abd438ce2ddb6dd7a575ecfa5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"

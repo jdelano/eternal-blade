@@ -17,8 +17,6 @@
 	"quest.29A10CC9F189D2C5.title": "Iron Ore",
 	"quest.2CA710E06FFB89BB.quest_desc": ["Give the infuser carbon: each coal is worth 10, each charcoal 20. Then put an iron ingot in its input, and it comes out as Enriched Iron."],
 	"quest.2CA710E06FFB89BB.title": "Enriched Iron",
-	"quest.2D75389ACCA444C0.quest_desc": ["Infuse a copper ingot with 10 redstone. The next chapter's energy tablets and cubes take a lot of it, and so do the machines and circuits after that."],
-	"quest.2D75389ACCA444C0.title": "Infused Alloy",
 	"quest.34E31E319B35FE79.quest_desc": ["A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
 	"quest.34E31E319B35FE79.title": "The Astrolabe's Schematic",
 	"quest.36C15C5456245E83.quest_desc": ["An Iron Furnace smelts faster again. Make one from eight iron ingots around a furnace, or upgrade your Copper Furnace in place with a Copper to Iron Furnace Upgrade."],
