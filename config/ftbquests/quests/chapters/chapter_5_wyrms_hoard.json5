@@ -974,89 +974,6 @@
 			]
 		},
 		{
-			id: "4BAEBE80AED7FBB7",
-			x: 3.25,
-			y: -0.75,
-			dependencies: ["05FA79502E3AF7DA", "6FB9A64678D82CC5", "58F2B1565B1EF3FE", "5153E6DBCC831C64"],
-			tasks: [
-				{
-					id: "1F16B000A5EF3ADA",
-					type: "item",
-					item: {
-						id: "mekanism:jetpack",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "748BBB6BF6B72BAA",
-					type: "item",
-					item: {
-						id: "mekanism:advanced_control_circuit",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "0BE5D0DB9BAA7206",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 3
-				},
-				{
-					id: "4F97A2CE07AF7293",
-					type: "xp_levels",
-					xp_levels: 2
-				}
-			]
-		},
-		{
-			id: "282C98A3DA9EEAFD",
-			x: 4.75,
-			y: -1.75,
-			dependencies: ["4BAEBE80AED7FBB7", "3E7555CF4D86A0BC"],
-			icon: {
-				id: "mekanism:jetpack",
-				count: 1
-			},
-			tasks: [
-				{
-					id: "5DC33407341935EB",
-					type: "checkmark"
-				}
-			],
-			rewards: [
-				{
-					id: "7B09617DB2A064A0",
-					type: "item",
-					item: {
-						id: "mekanism:basic_pressurized_tube",
-						count: 1
-					},
-					count: 8
-				},
-				{
-					id: "5360A1DADAE2277B",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "09B02F5731F93537",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "714920242748E726",
 			x: 1.75,
 			y: 1.5,
@@ -1899,13 +1816,13 @@
 			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["248F3619FDA1A917", "2A355F2EF43756FD", "56CEC581F85A76AA", "2CC90A547944AA7F", "4BAEBE80AED7FBB7", "7E5949572DC21E17", "50FF3228313186EF"],
+			dependencies: ["248F3619FDA1A917", "2A355F2EF43756FD", "56CEC581F85A76AA", "2CC90A547944AA7F", "3EC7A670F5816E44", "7E5949572DC21E17", "50FF3228313186EF"],
 			dep_control_pts: {
 				"248F3619FDA1A917": [12.1905, -4.6429, 12.7738, -1.8929],
 				"2A355F2EF43756FD": [11.1905, -3.3095, 12.2738, -1.2262],
 				"56CEC581F85A76AA": [10.1905, -2.3095, 11.7738, -0.7262],
 				"2CC90A547944AA7F": [7.1905, -1.3095, 10.2738, -0.2262],
-				"4BAEBE80AED7FBB7": [7.1905, 0.3571, 10.2738, 0.6071],
+				"3EC7A670F5816E44": [7.1905, 0.3571, 10.2738, 0.6071],
 				"7E5949572DC21E17": [8.1905, 1.8571, 10.7738, 1.3571],
 				"50FF3228313186EF": [7.1905, 4.5238, 10.2738, 2.6905]
 			},
@@ -2218,10 +2135,9 @@
 		},
 		{
 			id: "3EC7A670F5816E44",
-			x: 4.75,
-			y: 0.25,
-			dependencies: ["13E88898DC2EEC36"],
-			optional: true,
+			x: 3.25,
+			y: -0.75,
+			dependencies: ["18A8E39A3E53F916", "13E88898DC2EEC36"],
 			tasks: [
 				{
 					id: "4C920853F601DC8A",

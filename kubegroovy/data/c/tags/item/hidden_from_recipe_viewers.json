@@ -77,6 +77,14 @@
     {
       "id": "#eternalblade:removed",
       "required": false
+    },
+    {
+      "id": "mekanism:jetpack",
+      "required": false
+    },
+    {
+      "id": "mekanism:jetpack_armored",
+      "required": false
     }
   ]
 }

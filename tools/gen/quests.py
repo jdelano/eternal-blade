@@ -261,22 +261,22 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
                icon=EB + f"vault_door_{n}")
 
 # ---------------------------------------------------------------- 1. Salt and Iron
-# Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield above),
-# the pickaxe, redstone, then Iron Vault's network and a choice of three ways to power it, and its patterns after the
-# network, three ways round to letting it craft. The sea runs along the top straight from the journal: a boat, then
-# shipwreck to buried treasure and warm ocean ruins to the Schematic. The compass comes off redstone, beside the Vault
+# Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield below, and the iron
+# armor high above), the pickaxe, redstone, then Iron Vault's network and a choice of three ways to power it, and its
+# patterns after the network, three ways round to letting it craft, which the Astrolabe waits for (it takes a Blank
+# Pattern). The sea runs along the very top from the journal: a boat, then shipwreck to buried treasure and warm ocean
+# ruins to the Schematic, with the sunken village above the boat. The compass comes off redstone, beside the Vault
 # Circuit, with the Explorer's Compass under it. The iron pickaxe opens the rest below the middle row: gold for a clock,
 # amethyst for a spyglass, and Mekanism along the bottom: osmium first (the infuser and the generator both need it),
 # then power, then the infuser's products (steel and circuits; its alloy is chapter 2's); steel casing plus circuits
 # make the Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every
-# line to reach it clear of them, and the vault beyond. The iron armor waits above the Astrolabe, beside the vault that
-# needs it: its line from the ingots shows only while it's pointed at. No two lines cross.
+# line to reach it clear of them, the iron armor's included, and the vault beyond. No two lines cross.
 # An optional find hangs off the lane it belongs to: a sunken village off Set Sail.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
     "",
-    "He built the Tidewalker's Astrolabe to survive it. Its Schematic is hidden under the sand of warm ocean ruins, and it needs a Heart of the Sea from buried treasure, a navigator's compass, clock and spyglass, and Mekanism steel."])
+    "He built the Tidewalker's Astrolabe to survive it. Its Schematic is hidden under the sand of warm ocean ruins, and it needs a Heart of the Sea from buried treasure, a navigator's compass, clock and spyglass, Mekanism steel, and a Blank Pattern from Iron Vault's network."])
 
 # Iron first: tools, armor, and Iron Vault's network with power
 c.q("raw_iron", 1.75, 0, "Iron Ore", [
@@ -288,16 +288,16 @@ c.q("iron_ingot", 3.25, 0, "Iron", [
 c.q("iron_pickaxe", 4.75, 0, "Iron Pickaxe", [
     "An iron pickaxe mines redstone, gold and diamonds."],
     [item("minecraft:iron_pickaxe")], deps=["iron_ingot"], rewards=[levels(2)])
-c.q("iron_age", 3.25, -1.5, "Iron Age", [
+c.q("iron_age", 3.25, 2, "Iron Age", [
     "A bucket carries water and lava. A shield (six planks and an iron ingot) blocks arrows and most melee hits while you hold right-click."],
     [item("minecraft:bucket"), item("minecraft:shield")], deps=["iron_ingot"], rewards=[levels(2)])
 c.q("iron_furnace", 4.75, -1.5, "Hotter Fires", [
     "An Iron Furnace smelts faster again. Make one from eight iron ingots around a furnace, or upgrade your Copper Furnace in place with a Copper to Iron Furnace Upgrade."],
     [item("ironfurnaces:iron_furnace")], deps=["iron_ingot"], rewards=[levels(2)], optional=True)
-c.q("iron_armor", 27.75, -2.25, "Iron Armor", [
+c.q("iron_armor", 3.25, -6.5, "Iron Armor", [
     "Guardians' beams hurt, and so do the elder guardians' spikes. Each iron piece is its copper piece with iron ingots around it, filling the gap in the usual recipe; whatever was enchanted on the copper comes along."],
     [item("minecraft:iron_helmet"), item("minecraft:iron_chestplate"), item("minecraft:iron_leggings"), item("minecraft:iron_boots")],
-    deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)], hide_lines=True)
+    deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)])
 
 c.q("redstone", 6.25, 0, "Redstone", [
     "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
@@ -335,25 +335,25 @@ c.q("network_online", 13.75, 0, "Network Online", [
     icon="ironvault:power_cell")
 
 # The sea
-c.q("boat", 1.5, -6, "Set Sail", [
+c.q("boat", 1.5, -9.5, "Set Sail", [
     "Corin's trail runs out across the sea. A boat (five planks in a U) is far quicker than swimming, and with Jumpy Boats, press jump to hop it up onto the shore.",
     "",
     "Keep the water breathing potions from his journal for diving."],
     [tag("minecraft:boats", 1, "Any boat")], deps=["journal"], rewards=[levels(1)], icon="minecraft:oak_boat")
-c.q("shipwreck", 3, -6.75, "Shipwrecks", [
+c.q("shipwreck", 4, -9.5, "Shipwrecks", [
     "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.",
     "",
     "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)], icon="minecraft:filled_map")
-c.q("heart", 4.5, -6.75, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
+c.q("heart", 6.5, -9.5, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
-c.q("ruins", 3, -5.25, "Warm Ocean Ruins", [
+c.q("ruins", 4, -8, "Warm Ocean Ruins", [
     "Corin hid his Schematic under the sand of the warm ocean ruins. Brush the sand in and around them: some of it is suspicious sand, which looks almost exactly like ordinary sand (even the block tooltip calls it Sand), and any of it might hold the plans."],
     [structure("minecraft:ocean_ruin_warm", "Find warm ocean ruins")], deps=["boat"], rewards=[levels(2)], icon="minecraft:suspicious_sand")
-c.q("schematic", 4.5, -5.25, "The Astrolabe's Schematic", [
+c.q("schematic", 6.5, -8, "The Astrolabe's Schematic", [
     "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
     [item(EB + "schematic_astrolabe")], deps=["ruins"], rewards=[levels(3)], shape="diamond")
-c.q("underwater_village", 3, -3.75, "A Sunken Village", [
+c.q("underwater_village", 1.5, -11, "A Sunken Village", [
     "Underwater Village scatters the ruins of a drowned town across the ocean floor: gates, fountains, broken houses, a library, a shrine, temples and towers. Bring the water breathing potions, and a light."],
     [structure("#eternalblade:underwater_village", "Find a piece of a sunken village")], deps=["boat"], optional=True, rewards=[levels(1)],
     icon="minecraft:prismarine_bricks")
@@ -454,17 +454,17 @@ c.q("automate", 18.25, 0, "Let the Network Do It", [
     [check("My network enriches ore")], deps=["pattern_terminal", "provider", "autocrafter"], rewards=[levels(3)], icon="ironvault:pattern_provider")
 
 relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 27.75, 0, [
-    "Craft the Astrolabe from its Schematic, the Heart of the Sea, a compass, a clock, a spyglass, a steel ingot, two ferrite ingots and a Vault Circuit.",
+    "Craft the Astrolabe from its Schematic, the Heart of the Sea, a compass, a clock, a spyglass, a steel ingot, a ferrite ingot, a Blank Pattern and a Vault Circuit.",
     "",
     "Wearing it you breathe underwater, swim fast, mine at full speed underwater, and shrug off the guardians' Mining Fatigue."],
-    ["heart", "schematic", "north", "clock", "spyglass", "steel"])
+    ["heart", "schematic", "north", "clock", "spyglass", "steel", "iron_armor", "automate"])
 vault_quest(c, 1, 30.5, 0, "Beneath the Monument", [
     "Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.",
     "",
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor.",
     "",
     "Take a shield in your off hand. When a guardian's beam locks on and starts to brighten, face it and raise the shield: it stops most of the hit."],
-    [structure("minecraft:monument", "Enter an ocean monument")], ["relic", "iron_armor"])
+    [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
 c.q("guardian_farm", 30.5, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -632,7 +632,7 @@ c.q("iron_capacitor", 8.75, -3.25, "Iron Capacitor", [
     [item("ironjetpacks:capacitor", title="An iron Capacitor", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
     deps=["iron_cell"], optional=True, rewards=[levels(1)])
 c.q("iron_jetpack", 10.5, -2.5, "Iron Jetpack", [
-    "Not needed to go on, but it flies longer and faster. Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
+    "Not needed in the Undergarden, but it flies longer and faster, and the Skyward Gyroscope, four chapters on, takes a diamond jetpack built up from it. Every jetpack after the copper one is an upgrade: the jetpack before it goes in the middle, where the strap went. Iron ingots around the iron Capacitor and the copper jetpack, with an iron Thruster under either side.",
     "",
     "An iron jetpack holds 800,000 FE, five and a half minutes of thrust, and climbs about 40% faster than a copper one. It charges in the same slots as the copper one, though a full charge takes a while."],
     [item("ironjetpacks:jetpack", title="An iron jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:iron"}, match="fuzzy")],
@@ -1027,7 +1027,7 @@ c.q("electrolytic_core", 1.75, 4, "Electrolytic Core", [
 c.q("separator", 3.5, 4, "Electrolytic Separator", [
     "Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.",
     "",
-    "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen fills a jetpack in the next chapter."],
+    "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen, much later, fuels a MekaSuit's Jetpack Unit."],
     [item("mekanism:electrolytic_separator")], deps=["electrolytic_core"], rewards=[levels(2)])
 c.q("oxygen", 5.25, 4, "Oxygen on Tap", [
     "Pressurized Tubes carry gases: two steel ingots either side of a glass block make eight. Run one from the Separator's oxygen side to the Purification Chamber and it never needs flint again.",
@@ -1146,7 +1146,8 @@ ch.append(c)
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
 # The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
 # shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
-# its ingredient: the trial chambers' breeze rod, the jetpack (Iron Jetpacks' optional diamond one beside it), the Elite
+# its ingredient: the trial chambers' breeze rod, Iron Jetpacks' diamond jetpack (with tin and a chemical tank under it,
+# for chapter 6's chemistry), the Elite
 # Control Circuit, and Powah's energized steel
 # along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
 # everything, Mystical Agriculture (its start is in chapter 2): prosperity metal and a bigger essence farm, which meet
@@ -1229,20 +1230,12 @@ c.q("mace", 4.75, -4.5, "The Mace", [
     "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
     [item("minecraft:mace")], deps=["breeze"], optional=True, rewards=[levels(3)])
 
-# Mekanism: the jetpack
+# Mekanism: tin and a chemical tank, for the next chapter's chemistry
 c.q("tin", 1.75, -1.5, "Tin", [
     "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
     [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_tin")
-c.q("tank", 1.75, 0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and the jetpack is built around one."],
+c.q("tank", 1.75, 0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
     [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)])
-c.q("jetpack", 3.25, -0.75, "Jetpack", [
-    "Three tin ingots, two steel ingots, a Basic Control Circuit and the Basic Chemical Tank. It's no replacement for flight, but it gets you up a cliff, and the Gyroscope is built around one."],
-    [item("mekanism:jetpack")], deps=["tin", "tank", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"], rewards=[levels(2)])
-c.q("hydrogen", 4.75, -1.75, "Fuelled Up", [
-    "The jetpack burns hydrogen. Put it in the slot under the Electrolytic Separator's hydrogen tank and it fills. Hold jump to rise; the mode key cycles its modes, hover among them."],
-    [check("My jetpack has hydrogen in it")], deps=["jetpack", "chapter_4_ember_and_steam/separator"], rewards=[levels(1)], icon="mekanism:jetpack")
-
-# Mekanism: diamond infusion
 c.q("enriched", 1.75, 1.5, "Enriched Diamond", [
     "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: an Enriched Diamond is worth 80 diamond in the infuser."],
     [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(1)])
@@ -1311,10 +1304,10 @@ c.q("inferium_armor", 5.25, 8.5, "Inferium Armor", [
      item("mysticalagriculture:inferium_boots")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_armor"], rewards=[levels(5)])
 
 relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0, [
-    "The Schematic, an elytra, a jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
+    "The Schematic, an elytra, a diamond jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
     "",
     "Creative flight, and you mine as fast in the air as on the ground. No fall damage, and nothing knocks you back."],
-    ["elytra", "schematic", "shulkers", "breeze", "jetpack", "circuit", "energized"])
+    ["elytra", "schematic", "shulkers", "breeze", "diamond_jetpack", "circuit", "energized"])
 vault_quest(c, 5, 15, 0, "The Roost", [
     "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
     [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
@@ -1338,13 +1331,13 @@ c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
     "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
 # Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
-# Iron Jetpacks: flight on power. Optional.
-c.q("diamond_jetpack", 4.75, 0.25, "A Diamond Jetpack", [
-    "On from the iron jetpack you made in the Undergarden: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take Advanced Coils, of gold ingots, and diamond parts Elite Coils, of diamonds.",
+# Iron Jetpacks: the diamond jetpack the Gyroscope is built around.
+c.q("diamond_jetpack", 3.25, -0.75, "A Diamond Jetpack", [
+    "The Gyroscope is built around a diamond jetpack. It goes on from the iron jetpack, the Undergarden's side quest: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take Advanced Coils, of gold ingots, and diamond parts Elite Coils, of diamonds.",
     "",
     "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs three times as fast as a copper one. Emerald, with emerald coils, is the last."],
     [item("ironjetpacks:jetpack", title="A diamond jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}, match="fuzzy")],
-    deps=["chapter_2_root_and_rot/iron_jetpack"], optional=True, rewards=[levels(2)])
+    deps=["journal", "chapter_2_root_and_rot/iron_jetpack"], rewards=[levels(2)])
 c.q("planter", 5.25, 13, "A Planter", [
     "Agritech: Evolved's Planter grows a crop in a box: planks round a hopper. Put in soil (dirt or farmland; essence farmland grows more) and a seed, Mystical Agriculture's included, and it grows and harvests into its own slots, ready to pipe out. Mulch and Infused Farmland grow it faster, and so does a Cloche set on top."],
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
@@ -2684,8 +2677,8 @@ REWARDS = {
         "fireworks": (2, ("minecraft:gunpowder", 8)), "shulker_box": (2, ("minecraft:chest", 2)),
         "trial": (4, ("minecraft:golden_carrot", 8)), "breeze": (4, ("minecraft:wind_charge", 8)), "keys": (3, "minecraft:ominous_bottle"),
         "mace": (4, ("minecraft:experience_bottle", 8)),
-        "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)), "jetpack": (3, ("mekanism:advanced_control_circuit", 2)),
-        "hydrogen": (2, ("mekanism:basic_pressurized_tube", 8)), "enriched": (2, "minecraft:diamond"), "reinforced": (3, ("minecraft:diamond", 2)),
+        "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)), 
+        "enriched": (2, "minecraft:diamond"), "reinforced": (3, ("minecraft:diamond", 2)),
         "circuit": (3, "mekanism:elite_control_circuit"), "runners": (3, "mekanism:energy_tablet"),
         "orb": (3, ("minecraft:glass", 8)), "energizing_rods": (3, ("minecraft:quartz", 8)), "energized": (3, ("minecraft:gold_ingot", 4)),
         "hardened": (3, ("powah:dielectric_paste", 16)), "furnator": (4, ("minecraft:coal_block", 8)),

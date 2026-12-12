@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "ironjetpacks:jetpack",
+      "components": {
+        "ironjetpacks:jetpack_id": "ironjetpacks:diamond"
+      }
+    },
+    "A": "#c:alloys/elite",
+    "H": "#c:pellets/polonium",
+    "P": "mekanism:module_base"
+  },
+  "pattern": [
+    "A#A",
+    "APA",
+    "HHH"
+  ],
+  "result": {
+    "id": "mekanism:module_jetpack_unit"
+  }
+}

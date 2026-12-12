@@ -7,6 +7,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "powah"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ironjetpacks"
     }
   ],
   "type": "minecraft:crafting_shapeless",
@@ -14,7 +18,13 @@
   "ingredients": [
     "eternalblade:schematic_gyroscope",
     "minecraft:elytra",
-    "mekanism:jetpack",
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "ironjetpacks:jetpack",
+      "components": {
+        "ironjetpacks:jetpack_id": "ironjetpacks:diamond"
+      }
+    },
     "minecraft:shulker_shell",
     "minecraft:shulker_shell",
     "minecraft:breeze_rod",
