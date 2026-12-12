@@ -54,7 +54,7 @@ hash = "7099ed6d3d29e9d27a84fe5ec6565dc7f94c3660a6c36f93177a9b249cff302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "9c9a6049b2e347e4ff9a36cd02d9399cf06a7df70b5b712ab920ea865dd8bbac"
+hash = "27394514ba5b643e5a95f6e29e55a529dccdbe9d35d031600df4500236f7e32a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -118,7 +118,7 @@ hash = "06841299c136fa0176e3d1efe73c79c1f0f512971d7b84ffc1efb1b15fdeed12"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "e2c5f5b580a56986bda37bc7be6c259c15c05309658515f83b5dcaac560f75d3"
+hash = "040f8a85784c42c487c9b096dafde9004d1bdb7798ea223f8e219e683aabe359"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -130,7 +130,7 @@ hash = "4dd47e47ef304104a1a5774973b27c1aea710261663432c45120480c4f07e4cd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "96d2b7a8cea002ddbee3b6aae86264dc3bcb829c1fccaf56da455145a6cc9f2a"
+hash = "26a85a22a30d1c092f815567405f352025dfc2b03ab7268f59249c2b3975311c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -195,6 +195,62 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 [[files]]
 file = "config/iceandfire/iaf-common.json"
 hash = "32575ecfa98524286b4958494803f19783d40964cc4308850dd07edceaab5e79"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/bronze.json"
+hash = "68a57e5efd169d490c6e8266b78601e39c6e986a4d6c3e2417cb6ed008813e40"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/copper.json"
+hash = "e6c0a929d085db1aa13f51983be20da3be9ea1aa3c337a20c9ec14b11c7ede74"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/creative.json"
+hash = "83e563757a758710a3261f4bcaeabb1b8ac8037382f16a5e744eb7d4cc73f180"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/diamond.json"
+hash = "fae9224926dd6aa563c0980c1b0f0d6f0571d6ec77f822bad6b3eaff3ab485da"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/electrum.json"
+hash = "97dc6c6861b4f1838b96a9868becd6128c7ca8accc30fa9461a14cdf22c2805b"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/emerald.json"
+hash = "0bfb758e97757771283dbe2ebb4c53121d0d524b18b6f71168669339000cbe96"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/gold.json"
+hash = "79b8246e93541db01afec3ca3bfbe0e6b55797fa59fa2908ac153059fa94e974"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/invar.json"
+hash = "a6308042a96b23f6a773f215dc691d2adfa7c9b0e1613790430bdb53c00c5464"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/iron.json"
+hash = "2ba12cbf78b8c319e553a06a249e01a2b02fc304e506bfb61bd26860ec4712ac"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/platinum.json"
+hash = "dbe5d6ee9041257b27f8c9e5a392d05ceb233a384858699c90df4f5b91900944"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/silver.json"
+hash = "6d54a856d698ed58b599a2455963db2dac808a361aa944138778e778f02ed889"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/steel.json"
+hash = "5a796f59ccacc74671ff6533660bd9830f814a0977c35418071d1d5ec8a8c429"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/stone.json"
+hash = "f807f317145a3c265c8326916269ce51bbad95f40384a738cd9b68242b2ae18d"
+
+[[files]]
+file = "config/ironjetpacks/jetpacks/wood.json"
+hash = "4f3e208b5045199d281a159d44ef490fca88f123847657f5fa12e996c0333434"
 
 [[files]]
 file = "config/jade/disabled_plugins.json"
@@ -1340,11 +1396,6 @@ metafile = true
 [[files]]
 file = "mods/more-overlays-updated.pw.toml"
 hash = "209e9f283403e70a2da2f9b50a4640cf5570cda6a6dfb6b1d6f2b4ce69967ffa"
-metafile = true
-
-[[files]]
-file = "mods/more-red.pw.toml"
-hash = "ce4e46a2bb871dae5f47ccabab2dfbcb2ccab9b03afeb64489c8bc9598424317"
 metafile = true
 
 [[files]]

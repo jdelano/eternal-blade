@@ -949,7 +949,7 @@
 		{
 			id: "4549A0B2AE9B4D11",
 			x: 1.75,
-			y: 9,
+			y: 8.25,
 			dependencies: ["23831B10FACA5AF2", "58F2B1565B1EF3FE"],
 			tasks: [
 				{
@@ -1046,7 +1046,7 @@
 						id: "ironjetpacks:cell",
 						count: 1,
 						components: {
-							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+							"ironjetpacks:jetpack_id": "ironjetpacks:copper"
 						}
 					},
 					match_components: "fuzzy",
@@ -1091,7 +1091,7 @@
 						id: "ironjetpacks:thruster",
 						count: 1,
 						components: {
-							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+							"ironjetpacks:jetpack_id": "ironjetpacks:copper"
 						}
 					},
 					count: 2,
@@ -1138,7 +1138,7 @@
 						id: "ironjetpacks:capacitor",
 						count: 1,
 						components: {
-							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+							"ironjetpacks:jetpack_id": "ironjetpacks:copper"
 						}
 					},
 					match_components: "fuzzy",
@@ -1216,22 +1216,60 @@
 			]
 		},
 		{
-			id: "2A17F4715D8BE98A",
-			x: 8.75,
+			id: "02E95F2ED0E840A3",
+			x: 3.5,
 			y: 9,
-			dependencies: ["4549A0B2AE9B4D11", "122DF6876C418BAF", "7D93404DE919A53F", "0F7155B50BA97364"],
-			dep_control_pts: {
-				"4549A0B2AE9B4D11": [4.5119, 9.4286, 6.8452, 9.4286]
+			dependencies: ["4549A0B2AE9B4D11", "77366B8091776102"],
+			dependency_requirement: "one_completed",
+			icon: {
+				id: "mekanism:basic_energy_cube",
+				count: 1
 			},
 			tasks: [
 				{
-					id: "126387E5C5B1A3AD",
+					id: "4D86B420004E2D9B",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "002E4C7384CBF742",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "79C23AECD6CEE303",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "37AFDE3C65AF9F70",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "68FDE3F059AD01FB",
+			x: 8.75,
+			y: 9,
+			dependencies: ["02E95F2ED0E840A3", "122DF6876C418BAF", "7D93404DE919A53F", "0F7155B50BA97364"],
+			tasks: [
+				{
+					id: "1C9D6A81D5D5FA50",
 					type: "item",
 					item: {
 						id: "ironjetpacks:jetpack",
 						count: 1,
 						components: {
-							"ironjetpacks:jetpack_id": "ironjetpacks:wood"
+							"ironjetpacks:jetpack_id": "ironjetpacks:copper"
 						}
 					},
 					match_components: "fuzzy",
@@ -1240,7 +1278,7 @@
 			],
 			rewards: [
 				{
-					id: "6553FAC2EFEEE89B",
+					id: "6D17F8662105A8BC",
 					type: "item",
 					item: {
 						id: "minecraft:redstone",
@@ -1249,7 +1287,7 @@
 					count: 16
 				},
 				{
-					id: "0132B55E648D75CA",
+					id: "77E26412FF926AA5",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1258,17 +1296,154 @@
 					count: 2
 				},
 				{
-					id: "11A2639CAF4EB8E5",
+					id: "5DB67BE0F8A22EB5",
 					type: "xp_levels",
 					xp_levels: 2
 				}
 			]
 		},
 		{
-			id: "13E88898DC2EEC36",
+			id: "282E483D33384074",
 			x: 10.5,
+			y: 10.5,
+			dependencies: ["68FDE3F059AD01FB"],
+			tasks: [
+				{
+					id: "0CE735FB443C4E15",
+					type: "item",
+					item: {
+						id: "ironjetpacks:cell",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:iron"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "25A582BDEB47CDC8",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "50A490B3DD22C764",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "7827116D60EA3B75",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "7645B4211DA1E118",
+			x: 12.25,
+			y: 10.5,
+			dependencies: ["282E483D33384074"],
+			tasks: [
+				{
+					id: "03942681CAF25359",
+					type: "item",
+					item: {
+						id: "ironjetpacks:thruster",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:iron"
+						}
+					},
+					count: 2,
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2254BBFB52572E88",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "76D9AC4A22F55B90",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "6C4B52FD5E4FD12C",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "36B84CC57F3B5C8F",
+			x: 12.25,
+			y: 12,
+			dependencies: ["282E483D33384074"],
+			tasks: [
+				{
+					id: "724838204B129A95",
+					type: "item",
+					item: {
+						id: "ironjetpacks:capacitor",
+						count: 1,
+						components: {
+							"ironjetpacks:jetpack_id": "ironjetpacks:iron"
+						}
+					},
+					match_components: "fuzzy",
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "26FE04C6F1453CD1",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "764B58AB55109ABB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "4CDC56D4FFB4B17E",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "13E88898DC2EEC36",
+			x: 14,
 			y: 9,
-			dependencies: ["2A17F4715D8BE98A", "7EE10E82ECD07790"],
+			dependencies: ["68FDE3F059AD01FB", "7645B4211DA1E118", "36B84CC57F3B5C8F"],
 			tasks: [
 				{
 					id: "3300133291A478CB",
@@ -1833,58 +2008,6 @@
 				},
 				{
 					id: "292CFA8DD4C485A5",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
-			id: "1F9B8F3D3D2AED08",
-			x: 1.75,
-			y: 1.5,
-			dependencies: ["10B1BD51C00C7DDC"],
-			optional: true,
-			tasks: [
-				{
-					id: "60F27ABE245B3210",
-					type: "item",
-					item: {
-						id: "morered:not_gate",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "592D4C64E421C3D3",
-					type: "item",
-					item: {
-						id: "morered:red_alloy_wire",
-						count: 1
-					},
-					count: 12,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "661041924E53BCF8",
-					type: "item",
-					item: {
-						id: "minecraft:redstone",
-						count: 1
-					},
-					count: 16
-				},
-				{
-					id: "1664071606B4A302",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "5F88757DC88C1FE0",
 					type: "xp_levels",
 					xp_levels: 1
 				}
