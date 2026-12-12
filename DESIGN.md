@@ -1587,10 +1587,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Brewing Stand, for the witches' drops) and A Nether Trial (chapter 4, after Wither Skeletons). Where a mod has many
   structures, a tag of the companion mod's (`eternalblade:dungeons_arise`, `towns_and_towers_villages`,
   `underwater_village`) lets any of them count.
-- [x] GeOre (ore geodes), Nullscape (the End), Spider Overhaul, More Dragon Eggs. *Built:* Ore Geodes (chapter 1, off
-  Spyglass, any shard through `eternalblade:geore_shards`), Spiders of Every Kind (prologue, off the bed: three kills
-  of `#spider_overhaul:spiders`), and Nullscape and More Dragon Eggs in the text of chapter 5's Outer Islands and
-  Dragon Egg (Nullscape keeps `end_highlands`, which the Outer Islands checks for).
+- [x] Nullscape (the End), Spider Overhaul, More Dragon Eggs (GeOre was removed instead). *Built:* Spiders of Every
+  Kind (prologue, off the bed: three kills of `#spider_overhaul:spiders`), and Nullscape and More Dragon Eggs in the
+  text of chapter 5's Outer Islands and Dragon Egg (Nullscape keeps `end_highlands`, which the Outer Islands checks
+  for).
 
 **Building and decoration**
 - [x] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,

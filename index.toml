@@ -38,7 +38,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "e08ccf40a6f5a5eae3462a48f3b29b82db43095807e2ab1aded19e3031553eef"
+hash = "7099ed6d3d29e9d27a84fe5ec6565dc7f94c3660a6c36f93177a9b249cff302e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
@@ -98,7 +98,7 @@ hash = "5911a4a80a512026df29d95cacca85166b2237ffca2ac0ca81283878a0eb49df"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "d8c14abd55e5a758891e921a26acf32ed34b76f43c77b99f4444af6d10d0ee45"
+hash = "062ef03f44552cdaed01b0c7a948b7dec9697ebfc6e766bf477534b77220e743"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
@@ -1025,11 +1025,6 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
-metafile = true
-
-[[files]]
-file = "mods/geore.pw.toml"
-hash = "fc4d49d58a66b98cf017145f0dd9a7bbca57b4c71ee0d430ba3e046c012b2459"
 metafile = true
 
 [[files]]

@@ -1272,56 +1272,6 @@
 			]
 		},
 		{
-			id: "5D62A5DF7B34E3E6",
-			x: 9,
-			y: 5.75,
-			dependencies: ["6C0BA92E87EE2480"],
-			optional: true,
-			icon: {
-				id: "geore:diamond_shard",
-				count: 1
-			},
-			tasks: [
-				{
-					id: "2FD8FCA060537AEB",
-					type: "item",
-					item: {
-						id: "ftbfiltersystem:smart_filter",
-						count: 1,
-						components: {
-							"ftbfiltersystem:filter": "item_tag(eternalblade:geore_shards)"
-						}
-					},
-					count: 4,
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "7F12E60BFA918FE0",
-					type: "item",
-					item: {
-						id: "minecraft:amethyst_shard",
-						count: 1
-					},
-					count: 8
-				},
-				{
-					id: "6FCEDAB4CB291217",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "2676074D758328EE",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "6C0BA92E87EE2480",
 			x: 7.5,
 			y: 5.25,

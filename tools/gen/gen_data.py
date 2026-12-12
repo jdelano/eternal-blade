@@ -592,11 +592,6 @@ UNDERWATER = ("cold_big_gate cold_broken_house cold_fountain cold_gate dungeon l
 for name, ns, ids in (("dungeons_arise", "dungeons_arise", WDA), ("towns_and_towers_villages", "towns_and_towers", TT_VILLAGES),
                       ("underwater_village", "underwater_village", UNDERWATER)):
     write(f"data/{NS}/tags/worldgen/structure/{name}.json", {"values": [opt(f"{ns}:{i}") for i in ids]})
-# GeOre's shards, for chapter 1's Ore Geodes: any one counts. Its geodes for other mods' ores only generate with them.
-GEORE = ("allthemodium aluminum ancient_debris black_quartz coal copper diamond emerald gold iron lapis lead monazite nickel "
-         "osmium platinum quartz redstone ruby sapphire silver tin topaz tungsten unobtainium uraninite uranium vibranium "
-         "zinc").split()
-write(f"data/{NS}/tags/item/geore_shards.json", {"values": [opt(f"geore:{i}_shard") for i in GEORE]})
 DAMAGE = {
     "tidewalkers_astrolabe": ["minecraft:drown"],
     "ember_core": ["#minecraft:is_fire", f"{NS}:inferno"],

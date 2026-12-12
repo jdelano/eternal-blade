@@ -276,7 +276,7 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 # make the Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every
 # line to reach it clear of them, and the vault beyond. The iron armor waits above the Astrolabe, beside the vault that
 # needs it: its line from the ingots shows only while it's pointed at. No two lines cross.
-# Optional finds hang off the lanes they belong to: a sunken village off Set Sail, GeOre's geodes off the Spyglass.
+# An optional find hangs off the lane it belongs to: a sunken village off Set Sail.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
@@ -381,9 +381,6 @@ c.q("clock", 8.25, 3.75, "Keeping Time", [
 c.q("amethyst", 6, 5.25, "Amethyst", [
     "Amethyst geodes are balls of smooth basalt and calcite hidden underground, lined with purple crystal. Break the fully grown clusters for shards: with a pickaxe each one drops four."],
     [tag("c:gems/amethyst", 4, "Amethyst shards")], deps=["iron_pickaxe"], rewards=[levels(1)], icon="minecraft:amethyst_shard")
-c.q("geore", 9, 5.75, "Ore Geodes", [
-    "GeOre buries geodes like the amethyst ones, but lined with ore: coal, copper, iron, gold, lapis, redstone, diamond, emerald, quartz, and osmium, lead, tin and uranium for Mekanism. Their budding blocks grow clusters that break into shards, and a shard smelts into an ingot or a gem; on two copper ingots, it makes a spyglass that tints the world its colour. Mine around a budding block, never the block itself, and the geode keeps growing."],
-    [tag("eternalblade:geore_shards", 4, "GeOre shards")], deps=["spyglass"], optional=True, rewards=[levels(1)], icon="geore:diamond_shard")
 c.q("spyglass", 7.5, 5.25, "Spyglass", [
     "An amethyst shard on top of two copper ingots. Look through it to zoom in: handy for spotting ruins and monuments across the water."],
     [item("minecraft:spyglass")], deps=["amethyst"], rewards=[levels(1)])
@@ -2406,7 +2403,6 @@ REWARDS = {
         "brush": (2,), "journal_1": (10,), "codex": (2, ("minecraft:experience_bottle", 4)),
     },
     "chapter_1_salt_and_iron": {
-        "geore": (1, ("minecraft:amethyst_shard", 8)),
         "underwater_village": (1, potion("water_breathing", 2)),
         "raw_iron": (1, ("minecraft:raw_iron", 2)), "iron_ingot": (1, ("minecraft:iron_ingot", 2)), "iron_pickaxe": (2, ("minecraft:torch", 16)),
         "iron_age": (2, ("minecraft:iron_ingot", 3)), "iron_furnace": (2, ("minecraft:coal_block", 2)),
