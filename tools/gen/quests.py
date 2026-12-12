@@ -2359,7 +2359,7 @@ for ring, radius, angles in ((EPILOGUE_INNER, 5, range(-70, 71, 20)), (EPILOGUE_
 e.q("everything", 12.5, 0, "Everything, Without End", [
     "Every creative item in the pack but three, each made from a piece of Entropy.",
     "",
-    "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. Nothing makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
+    "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end."],
     [check("Claim them")], deps=[k for k, *_ in EPILOGUE_INNER + EPILOGUE_OUTER], hide_lines=True, shape="octagon", size=2,
     rewards=[levels(30)], icon="mekanism:creative_bin")
 ch.append(e)
