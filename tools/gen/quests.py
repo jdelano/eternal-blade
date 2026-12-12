@@ -1940,7 +1940,7 @@ c.q("forge", 5, -1, "The Eternal Forge", [
     "",
     "Inside it's a 3 by 3 crafting grid that runs on FE. Lay a recipe in the grid and press Craft: the arrow fills as power comes in on the left (no cap: the more FE a tick, the sooner it's done), and then you take out what it made. Nothing starts until you press Craft, so a misplaced ingot is never used up. JEI shows every recipe, and its + button lays one in the grid.",
     "",
-    "An Eternium Ingot is a Blend over a netherite ingot, for 18 billion FE. To automate it, feed the grid through the Forge Interface (its slots 0 to 8 are the grid, in reading order), pulse it with redstone to press Craft, and take the ingot from its output."],
+    "An Eternium Ingot is a Blend over a netherite ingot, for 18 billion FE. To automate it, put a Pattern Provider on the Forge Interface with Blocking and Redstone pulse ticked, and encode a pattern with the Blend over the netherite (JEI's + button keeps the layout): it lays each batch in the grid, presses Craft with the pulse, and takes the ingot back."],
     [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 14), item(EB + "forge_power_port"),
      item(EB + "forge_interface"), item(EB + "nether_star_block")],
     deps=["second_set", "blend"], rewards=[levels(10)])
