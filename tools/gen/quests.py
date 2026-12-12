@@ -97,6 +97,11 @@ p.q("exchange", 0, 2.5, "Spend Your Marks", [
     "",
     "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
     [check("Got it")], deps=["welcome"], optional=True, icon=COIN)
+p.q("grave", 0, -2.5, "Death Isn't the End", [
+    "Corail Tombstone keeps what you were carrying when you die in a grave where you fell. You come back as a ghost for two minutes: mobs leave you alone and nothing hurts you, until you attack, open a chest or break a block. You also get a Grave's Key that points the way back; crafted with an ender pearl, it takes you straight there, in any dimension. Right-click the grave, or sneak over it, to take everything back.",
+    "",
+    "Its Soulbound enchantment keeps an item through death."],
+    [check("Got it")], deps=["welcome"], optional=True, icon="tombstone:grave_simple")
 
 # Day one
 p.q("logs", 1.5, 0, "Timber!", [
@@ -134,6 +139,9 @@ p.q("chest", 4.5, -1.5, "Somewhere to Put It", [
 p.q("backpack", 4.5, -3, "Pack Mule", [
     "A Backpack (leather, string and a chest) holds 27 more stacks. Wear it in your chest slot or the Curios back slot and press B to open it. Upgrades add pickup, feeding, smelting and more."],
     [item("sophisticatedbackpacks:backpack")], deps=["chest"], rewards=[levels(2)], optional=True)
+p.q("tool_belt", 4.5, -4.5, "A Tool Belt", [
+    "A Tool Belt (string, leather and an iron ingot) holds tools you'd rather not keep on your hotbar: wear it in the Curios belt slot and press its key (set it in Controls) for a ring of them to pick from. Belt Pouches (gold, leather and string) give it more slots."],
+    [item("toolbelt:belt")], deps=["backpack"], rewards=[levels(1)], optional=True)
 p.q("better_chests", 6, -3, "Better Chests", [
     "Sophisticated Storage's chests and barrels are planks around a lever, and hold more than a plain chest. Right-click one with a tier upgrade to make it bigger in place, with everything still inside: copper ingots around a lever for copper, then iron, gold, diamond and netherite. Upgrades go in slots beside its grid, much like the backpack's: pickup, compacting, smelting and more. Packing Tape (slime and paper) lets you break a full one and carry it off with everything in it."],
     [item("sophisticatedstorage:chest")], deps=["chest"], rewards=[levels(1)], optional=True)
@@ -153,6 +161,10 @@ p.q("farming", 6, -1.5, "Plant Something", [
 p.q("bed", 6, 1.5, "A Good Night's Sleep", [
     "Three wool over three planks make a bed. Sleeping skips the night and sets where you respawn. Shear sheep for wool, or take it from them the hard way."],
     [tag("minecraft:beds", 1, "Any bed")], deps=["crafting_table"], rewards=[levels(1)], icon="minecraft:red_bed")
+p.q("spiders", 7.5, 3, "Spiders of Every Kind", [
+    "Spider Overhaul gives each part of the world its own spider: desert spiders, ice spiders that throw shards, jungle, swamp, taiga, birch and savanna spiders, mushroom spiders, ocean crabs, cavern spiders deep down and sculk spiders deeper still. They come out at night like any spider, and drop string: four string make a block of wool, if you'd rather not shear sheep for your bed."],
+    [({"type": "kill", "entity": "minecraft:spider", "entityTypeTag": "spider_overhaul:spiders", "value": 3}, "Kill 3 of Spider Overhaul's spiders")],
+    deps=["bed"], rewards=[levels(1)], optional=True, icon="minecraft:string")
 p.q("food", 10.75, -1.5, "A Hot Meal", [
     "Cook some meat in the furnace.",
     "",
@@ -269,6 +281,7 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 # make the Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every
 # line to reach it clear of them, and the vault beyond. The iron armor waits above the Astrolabe, beside the vault that
 # needs it: its line from the ingots shows only while it's pointed at. No two lines cross.
+# Optional finds hang off the lanes they belong to: a sunken village off Set Sail, GeOre's geodes off the Spyglass.
 c = chapter(1, "chapter_1_salt_and_iron", "Salt and Iron", "Corin Hale's vault, beneath an ocean monument.", EB + "tidewalkers_astrolabe")
 opening(c, 1, "prologue/journal_1", "Corin Hale", [
     "Corin's vault lies beneath an ocean monument, where the water drowns, the guardians watch, and their curse slows your hands.",
@@ -333,12 +346,14 @@ c.q("network_online", 13.75, 0, "Network Online", [
 
 # The sea
 c.q("boat", 1.5, -6, "Set Sail", [
-    "Corin's trail runs out across the sea. A boat (five planks in a U) is far quicker than swimming.",
+    "Corin's trail runs out across the sea. A boat (five planks in a U) is far quicker than swimming, and with Jumpy Boats, press jump to hop it up onto the shore.",
     "",
     "Keep the water breathing potions from his journal for diving."],
     [tag("minecraft:boats", 1, "Any boat")], deps=["journal"], rewards=[levels(1)], icon="minecraft:oak_boat")
 c.q("shipwreck", 3, -6.75, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too."],
+    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.",
+    "",
+    "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)])
 c.q("heart", 4.5, -6.75, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])
@@ -348,6 +363,10 @@ c.q("ruins", 3, -5.25, "Warm Ocean Ruins", [
 c.q("schematic", 4.5, -5.25, "The Astrolabe's Schematic", [
     "A Meridian Schematic is a recipe that comes back after crafting, like a bucket, so you'll only ever need one."],
     [item(EB + "schematic_astrolabe")], deps=["ruins"], rewards=[levels(3)], shape="diamond")
+c.q("underwater_village", 3, -3.75, "A Sunken Village", [
+    "Underwater Village scatters the ruins of a drowned town across the ocean floor: gates, fountains, broken houses, a library, a shrine, temples and towers. Bring the water breathing potions, and a light."],
+    [structure("#eternalblade:underwater_village", "Find a piece of a sunken village")], deps=["boat"], optional=True, rewards=[levels(1)],
+    icon="minecraft:prismarine_bricks")
 
 # The navigator's kit
 c.q("north", 8.25, -3.75, "True North", [
@@ -367,6 +386,9 @@ c.q("clock", 8.25, 3.75, "Keeping Time", [
 c.q("amethyst", 6, 5.25, "Amethyst", [
     "Amethyst geodes are balls of smooth basalt and calcite hidden underground, lined with purple crystal. Break the fully grown clusters for shards: with a pickaxe each one drops four."],
     [tag("c:gems/amethyst", 4, "Amethyst shards")], deps=["iron_pickaxe"], rewards=[levels(1)], icon="minecraft:amethyst_shard")
+c.q("geore", 9, 5.75, "Ore Geodes", [
+    "GeOre buries geodes like the amethyst ones, but lined with ore: coal, copper, iron, gold, lapis, redstone, diamond, emerald, quartz, and osmium, lead, tin and uranium for Mekanism. Their budding blocks grow clusters that break into shards, and a shard smelts into an ingot or a gem; on two copper ingots, it makes a spyglass that tints the world its colour. Mine around a budding block, never the block itself, and the geode keeps growing."],
+    [tag("eternalblade:geore_shards", 4, "GeOre shards")], deps=["spyglass"], optional=True, rewards=[levels(1)], icon="geore:diamond_shard")
 c.q("spyglass", 7.5, 5.25, "Spyglass", [
     "An amethyst shard on top of two copper ingots. Look through it to zoom in: handy for spotting ruins and monuments across the water."],
     [item("minecraft:spyglass")], deps=["amethyst"], rewards=[levels(1)])
@@ -467,6 +489,7 @@ ch.append(c)
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
 # Two optional utilities (Cobblegen Galore, More Red's gates) hang just under the journal; Pipez and the Energy Meter
 # end the power lane.
+# A Village Below, an underground village, hangs under the journal too.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
@@ -579,6 +602,10 @@ c.q("cobblegen", 1.75, 1.5, "Endless Stone", [
     "",
     "A Stone Block Generator is three smooth stone above and below two glass. Copper, iron, gold, emerald, diamond and netherite in place of the smooth stone each make twice as many as the one before."],
     [item("cobblegengalore:block_gen_stone")], deps=["journal"], optional=True, rewards=[levels(1)])
+c.q("underground_village", 0.75, 3.75, "A Village Below", [
+    "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
+    [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
+    icon="minecraft:lantern")
 c.q("gates", 1.75, 3, "Logic Gates", [
     "More Red packs a redstone circuit into one flat block that sits on a surface like a repeater. A NOT gate is two redstone and a redstone torch on three Stone Plates (three smooth stone slabs make twelve plates); AND, OR, NAND, NOR, XOR, latches and pulse gates take a little more. Red Alloy Ingots (a copper ingot and four redstone) make Red Alloy Wire, which runs along floors, walls and ceilings; wool makes it into colored cable, and sixteen colors bundle into one Bundled Cable."],
     [item("morered:not_gate"), item("morered:red_alloy_wire", 12)], deps=["journal"], optional=True, rewards=[levels(1)])
@@ -596,6 +623,8 @@ ch.append(c)
 # line clear of the Deep Learner's lane on its way up to the mansion, which waits for it; paper and obsidian to an
 # enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None of the lower lanes feed the
 # Locket.
+# Optional extras: a Towns and Towers village under Villagers, a Market off the Trader, a Training Dummy after the
+# Bookshelves, and When Dungeons Arise after the Evokers.
 c = chapter(3, "chapter_3_shrouded_manor", "The Shrouded Manor", "Mirela Ost's vault, in a woodland mansion's secret rooms.", EB + "last_breath_locket")
 opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "Mirela sealed her vault in the secret rooms of a woodland mansion, among vindicators and evokers that hit hard.",
@@ -694,6 +723,9 @@ c.q("table", 4.75, 0.75, "Enchanting Table", [
 c.q("shelves", 6.25, 0.75, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
+c.q("dummy", 7.75, 0.75, "A Training Dummy", [
+    "An armor stand on a hay bale makes a Training Dummy. Hit it and it shows the damage each blow does, so you can see what an enchantment or a new sword is worth before you meet an evoker. Right-click it with a stick to dress it in armor, and hit it with a stick to pick it back up."],
+    [item("trainingdummy:dummy_spawner")], deps=["shelves"], optional=True, rewards=[levels(1)])
 c.q("armor", 5.5, 5.5, "Dressed for the Manor", [
     "Vindicators' axes hit hard, and evokers' fangs bite up from the floor. Each diamond piece is its utherium piece with diamonds around it, filling the gap in the usual recipe: 24 diamonds for the set.",
     "",
@@ -757,9 +789,17 @@ c.q("quarry", 5.25, 3.75, "A Quarry", [
     "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
     [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
 # Farming for Blockheads' Market: emeralds for seeds. Optional.
-c.q("market", 2.5, -1, "A Market", [
+c.q("market", 4.75, -0.75, "A Market", [
     "Farming for Blockheads' Market (planks and red wool over logs) sells seeds, saplings and bone meal for an emerald each, the currency villagers pay in: melon seeds for the Locket, pumpkin seeds, every kind of sapling. Its Chicken Nest, Feeding Trough and Fertilized Farmland help a farm along."],
-    [item("farmingforblockheads:market")], deps=["village"], optional=True, rewards=[levels(1)])
+    [item("farmingforblockheads:market")], deps=["trader"], optional=True, rewards=[levels(1)])
+c.q("tt_village", 2.5, -1, "A Village Somewhere New", [
+    "Towns and Towers builds villages where vanilla never puts them, each in its own style: forests, birch woods, beaches, jungles, swamps, badlands, mountain slopes, snowy taigas, even out on the ocean. Rarer still are its towns: Tudor, Swedish, Iberian, Mediterranean, Nilotic, rustic and classic."],
+    [structure("#eternalblade:towns_and_towers_villages", "Find a Towns and Towers village")], deps=["village"], optional=True, rewards=[levels(1)],
+    icon="minecraft:bell")
+c.q("wda", 15.25, 0.75, "When Dungeons Arise", [
+    "The mansion was only the start. When Dungeons Arise raises more places like it across the world: illager forts, camps, windmills and galleys, bandit towers and villages, monasteries, mines, a coliseum, a plague asylum, lighthouses, pirate ships at sea and airships in the sky. Each is a dungeon of its own, with loot to match. Find any one of them."],
+    [structure("#eternalblade:dungeons_arise", "Find a When Dungeons Arise structure")], deps=["evokers"], optional=True, rewards=[levels(2)],
+    icon="minecraft:mossy_stone_bricks")
 # Building Gadgets and Charging Gadgets: building with power. Optional.
 c.q("gadgets", 5.25, 6.75, "Building Gadgets", [
     "The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
@@ -779,6 +819,8 @@ ch.append(c)
 # Schematic. The Advanced Control Circuit feeds the Core from below. Under it are dead-end workshop lanes: ore
 # tripling, the Electrolytic Separator, Integrated Dynamics' logic network (optional), and Powah's first generator. After the fortress: blazes, brewing and wither
 # skeletons, and an optional Ranged Pump. Item Collectors sit above the ender pearls.
+# Also optional: a Fireproof Boat off Into the Nether, a witch village after the Brewing Stand, and a Nether Trial after
+# the wither skeletons.
 c = chapter(4, "chapter_4_ember_and_steam", "Ember and Steam", "Tobias Krell's vault, sunk in a lava sea below a Nether fortress.", EB + "ember_core")
 opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
     "Tobias worked where the forge was hottest. His vault sits in a lava sea below a Nether fortress.",
@@ -997,6 +1039,18 @@ c.q("sfm", 10.5, 2, "A Factory Manager", [
     "Super Factory Manager runs everything on its Inventory Cables from one program: every few ticks, take this from those chests and put it in that machine. Name blocks with the Label Gun, and write the program on a Program Disk in the Factory Manager."],
     [item("sfm:manager"), item("sfm:disk")], deps=["lasers"], optional=True, rewards=[levels(2)])
 # Storage and bartering: Easy Piglins and DimStorage. Optional.
+c.q("witch_village", 17.5, -5.25, "A Witch Village", [
+    "Villages&Pillages builds a village of witches in swamps and mangrove swamps, with witches all around it. They throw harmful potions, so bring milk to drink them off; they drop what the Brewing Stand needs, glowstone, redstone, sugar, spider eyes and gunpowder, and now and then a potion of their own."],
+    [structure("villagesandpillages:village_witch", "Find a witch village")], deps=["brewing"], optional=True, rewards=[levels(2)],
+    icon="minecraft:cauldron")
+c.q("lava_boat", 2.25, -3, "A Boat for the Lava", [
+    "Fireproof Boats makes boats of crimson and warped planks that float on lava as well as water, and don't burn: the quick way across a lava sea before the Ember Core lets you swim it."],
+    [from_items(["fireproofboats:crimson_boat", "fireproofboats:warped_boat", "fireproofboats:crimson_chest_boat", "fireproofboats:warped_chest_boat"],
+                title="A crimson or warped boat")], deps=["nether"], optional=True, rewards=[levels(1)], icon="fireproofboats:crimson_boat")
+c.q("nether_trial", 16, 0.5, "A Nether Trial", [
+    "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armoured skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
+    [structure("hellish_trials:nether_trial", "Find a Nether trial")], deps=["skulls"], optional=True, rewards=[levels(2)],
+    icon="minecraft:trial_spawner")
 c.q("barterer", 1.75, -10.75, "A Barterer", [
     "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up (wear gold, or it won't be calm; one that's busy looking over gold won't come either). Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets."],
     [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["barter"], optional=True, rewards=[levels(2)])
@@ -1054,10 +1108,17 @@ c.q("yellow_canister", 4.75, -7.75, "Yellow Heart Canister", [
     "The dragon drops a green heart too. Keep it: the next chapter's canister takes one."],
     [item("bhc:yellow_heart_canister")], deps=["dragon", "chapter_4_ember_and_steam/red_canister"], optional=True, rewards=[levels(3)])
 c.q("end_egg", 6.25, -4.75, "The Dragon Egg", [
-    "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item."],
+    "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item.",
+    "",
+    "With More Dragon Eggs, every dragon leaves an egg, not just the first: four End crystals on the edges of the exit portal call another dragon."],
     [item("minecraft:dragon_egg")], deps=["dragon"], optional=True, rewards=[levels(3)])
+c.q("trophy", 6.25, -9.25, "A Trophy", [
+    "Jonn's Trophies: now and then a mob drops a small figure of itself on a pedestal, to set on a shelf. The Ender Dragon always drops its own."],
+    [item("trophymanager:trophy")], deps=["dragon"], optional=True, rewards=[levels(1)])
 c.q("outer", 6.25, -6.25, "The Outer Islands", [
-    "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands."],
+    "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands.",
+    "",
+    "Nullscape has made the outer End stranger than it used to be: crystal peaks, shadowlands and void barrens, with long drops between the islands. Bring blocks to bridge with, and slow falling if you have it."],
     [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)])
 c.q("city", 7.75, -6.25, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
     [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)])
@@ -2261,6 +2322,8 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
+        "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
+        "spiders": (1, ("minecraft:string", 8)),
         "better_chests": (1, ("minecraft:lever", 2)), "storage_motion": (1, ("minecraft:rail", 16)), "drawers": (1, ("minecraft:chest", 2)),
         "welcome": (5, ("minecraft:baked_potato", 4)),  # not bread: with the hoe from Stone Tools it would finish Plant Something
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
@@ -2279,6 +2342,8 @@ REWARDS = {
         "brush": (2,), "journal_1": (10,), "codex": (2, ("minecraft:experience_bottle", 4)),
     },
     "chapter_1_salt_and_iron": {
+        "geore": (1, ("minecraft:amethyst_shard", 8)),
+        "underwater_village": (1, potion("water_breathing", 2)),
         "raw_iron": (1, ("minecraft:raw_iron", 2)), "iron_ingot": (1, ("minecraft:iron_ingot", 2)), "iron_pickaxe": (2, ("minecraft:torch", 16)),
         "iron_age": (2, ("minecraft:iron_ingot", 3)), "iron_furnace": (2, ("minecraft:coal_block", 2)),
         "redstone": (1, ("minecraft:redstone", 8)), "vault_circuit": (2, ("minecraft:iron_ingot", 4)),
@@ -2309,6 +2374,7 @@ REWARDS = {
         "iron_armor": (4, potion("water_breathing", 2)),
     },
     "chapter_2_root_and_rot": {
+        "underground_village": (1, ("minecraft:lantern", 4)),
         "cobblegen": (1, ("minecraft:smooth_stone", 8)), "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
@@ -2325,6 +2391,8 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
     },
     "chapter_3_shrouded_manor": {
+        "dummy": (1, ("minecraft:hay_block", 2)),
+        "tt_village": (1, ("minecraft:emerald", 4)), "wda": (2, ("minecraft:golden_apple", 1)),
         "market": (1, ("minecraft:emerald", 4)),
         "mining_gadget": (2, ("minecraft:lapis_lazuli", 8)), "quarry": (3, ("minecraft:glowstone_dust", 8)),
         "gadgets": (1, ("minecraft:lapis_lazuli", 16)),
@@ -2348,6 +2416,9 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
     },
     "chapter_4_ember_and_steam": {
+        "lava_boat": (1, ("minecraft:crimson_planks", 8)),
+        "witch_village": (2, ("minecraft:milk_bucket", 1)),
+        "nether_trial": (2, ("minecraft:trial_key", 2)),
         "barterer": (2, ("minecraft:gold_ingot", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)),
         "collector": (1, ("minecraft:obsidian", 4)), "pump": (2, ("minecraft:bucket", 2)),
         "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
@@ -2375,6 +2446,7 @@ REWARDS = {
         "netherite_armor": (5, "minecraft:netherite_upgrade_smithing_template"), "red_canister": (3, ("minecraft:bone", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "trophy": (1, ("minecraft:experience_bottle", 8)),
         "iron_jetpack": (1, ("minecraft:redstone", 16)), "diamond_jetpack": (2, ("minecraft:diamond", 4)),
         "planter": (1, ("minecraft:hopper", 1)),
         "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),

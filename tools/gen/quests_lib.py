@@ -38,6 +38,16 @@ def item(i, count=1, consume=False, title=None, components=None, match=None):
 def tag(t, count=1, title=None):
     """An item task that any item in the tag completes, through FTB Filter System's smart filter."""
     return item("ftbfiltersystem:smart_filter", count, title=title, components={"ftbfiltersystem:filter": f"item_tag({t})"})
+def _any_of(filters):
+    return filters[0] if len(filters) == 1 else "or(" + "".join(filters) + ")"
+def from_mods(mods, count=1, title=None):
+    """An item task that any item from these mods (by namespace) completes, through the smart filter's mod filter."""
+    return item("ftbfiltersystem:smart_filter", count, title=title,
+                components={"ftbfiltersystem:filter": _any_of([f"mod({m})" for m in mods])})
+def from_items(items, count=1, title=None):
+    """An item task that any one of these items completes."""
+    return item("ftbfiltersystem:smart_filter", count, title=title,
+                components={"ftbfiltersystem:filter": _any_of([f"item({i})" for i in items])})
 def structure(s, title=None): return ({"type": "structure", "structure": s}, title)
 def dimension(d, title=None): return ({"type": "dimension", "dimension": d}, title)
 def biome(b, title=None): return ({"type": "biome", "biome": b}, title)

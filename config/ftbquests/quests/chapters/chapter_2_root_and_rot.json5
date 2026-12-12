@@ -1212,6 +1212,48 @@
 			]
 		},
 		{
+			id: "3F51D8F7F252BAA3",
+			x: 0.75,
+			y: 3.75,
+			dependencies: ["10B1BD51C00C7DDC"],
+			optional: true,
+			icon: {
+				id: "minecraft:lantern",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0DC57DCDA987D25E",
+					type: "structure",
+					structure: "underground_villages:underground_village"
+				}
+			],
+			rewards: [
+				{
+					id: "35A69F4AC11DCFED",
+					type: "item",
+					item: {
+						id: "minecraft:lantern",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "7708A1FA709760F1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "292CFA8DD4C485A5",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "1F9B8F3D3D2AED08",
 			x: 1.75,
 			y: 3,

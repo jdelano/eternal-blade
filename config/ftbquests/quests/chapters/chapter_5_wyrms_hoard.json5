@@ -346,6 +346,48 @@
 			]
 		},
 		{
+			id: "41EEDF20805E6C2E",
+			x: 6.25,
+			y: -9.25,
+			dependencies: ["2B4233D4D7451F84"],
+			optional: true,
+			tasks: [
+				{
+					id: "7F53A5646B2456E0",
+					type: "item",
+					item: {
+						id: "trophymanager:trophy",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0032C19636E490FA",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "321CFFA60B5E8BC4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "24B895FD142D998F",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "577CF9A9FF581BE3",
 			x: 6.25,
 			y: -6.25,

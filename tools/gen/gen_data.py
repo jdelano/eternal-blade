@@ -572,6 +572,31 @@ write("data/curios/tags/item/relic.json", {"values": [f"{NS}:{r[1]}" for r in RE
 
 # --- What each Relic protects against (see Relic.java)
 def opt(i): return {"id": i, "required": False}
+
+# --- Structure tags for the quest book's "find one" quests (quests.py): any structure of a mod counts. Every entry is
+# optional, so a missing structure leaves the tag short instead of failing it.
+WDA = ("abandoned_temple aviary bandit_towers bandit_village bathhouse ceryneian_hind coliseum fishing_hut foundry "
+       "giant_mushroom greenwood_pub heavenly_challenger heavenly_conqueror heavenly_rider illager_campsite illager_corsair "
+       "illager_fort illager_galley illager_windmill infested_temple jungle_tree_house keep_kayra kisegi_sanctuary "
+       "lighthouse mechanical_nest merchant_campsite mining_complex mining_system monastery mushroom_house mushroom_mines "
+       "mushroom_village plague_asylum scorched_mines shiraz_palace small_blimp thornborn_towers typhon undead_pirate_ship "
+       "wishing_well").split()
+TT_VILLAGES = ("village_badlands village_beach village_birch_forest village_flower_forest village_forest village_grove "
+               "village_jungle village_meadow village_mushroom_fields village_ocean village_old_growth_taiga "
+               "village_savanna_plateau village_snowy_slopes village_snowy_taiga village_sparse_jungle "
+               "village_sunflower_plains village_swamp village_wooded_badlands exclusives/village_classic "
+               "exclusives/village_iberian exclusives/village_mediterranean exclusives/village_nilotic "
+               "exclusives/village_rustic exclusives/village_swedish exclusives/village_tudor").split()
+UNDERWATER = ("cold_big_gate cold_broken_house cold_fountain cold_gate dungeon library ruins shrine small_gate temple "
+              "temple_broken temple_ruins tower warm_big_gate warm_broken_house warm_fountain warm_gate").split()
+for name, ns, ids in (("dungeons_arise", "dungeons_arise", WDA), ("towns_and_towers_villages", "towns_and_towers", TT_VILLAGES),
+                      ("underwater_village", "underwater_village", UNDERWATER)):
+    write(f"data/{NS}/tags/worldgen/structure/{name}.json", {"values": [opt(f"{ns}:{i}") for i in ids]})
+# GeOre's shards, for chapter 1's Ore Geodes: any one counts. Its geodes for other mods' ores only generate with them.
+GEORE = ("allthemodium aluminum ancient_debris black_quartz coal copper diamond emerald gold iron lapis lead monazite nickel "
+         "osmium platinum quartz redstone ruby sapphire silver tin topaz tungsten unobtainium uraninite uranium vibranium "
+         "zinc").split()
+write(f"data/{NS}/tags/item/geore_shards.json", {"values": [opt(f"geore:{i}_shard") for i in GEORE]})
 DAMAGE = {
     "tidewalkers_astrolabe": ["minecraft:drown"],
     "ember_core": ["#minecraft:is_fire", f"{NS}:inferno"],

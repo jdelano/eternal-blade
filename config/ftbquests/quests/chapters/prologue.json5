@@ -214,6 +214,41 @@
 			]
 		},
 		{
+			id: "1ABBC15B3BFE5C4B",
+			x: 0,
+			y: -2.5,
+			dependencies: ["1F4428D635FC1DB1"],
+			optional: true,
+			icon: {
+				id: "tombstone:grave_simple",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "63A77C2C813BD154",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "535FED8487D1C425",
+					type: "item",
+					item: {
+						id: "minecraft:ender_pearl",
+						count: 1
+					}
+				},
+				{
+					id: "66EF257A36457420",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				}
+			]
+		},
+		{
 			id: "06CB5F7A9BF2B403",
 			x: 1.5,
 			y: 0,
@@ -725,6 +760,48 @@
 			]
 		},
 		{
+			id: "36E924FD17561ED2",
+			x: 4.5,
+			y: -4.5,
+			dependencies: ["0D80260980DF3680"],
+			optional: true,
+			tasks: [
+				{
+					id: "3FD0FB0ED27967D4",
+					type: "item",
+					item: {
+						id: "toolbelt:belt",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6F4CFAC05C45705A",
+					type: "item",
+					item: {
+						id: "minecraft:leather",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "2B35F735DDB92641",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "284BCD6FC1892AC3",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "0553CBE859193A6F",
 			x: 6,
 			y: -3,
@@ -961,6 +1038,50 @@
 				},
 				{
 					id: "03AE8DEEF557B88D",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4B4A3DE486619A76",
+			x: 7.5,
+			y: 3,
+			dependencies: ["6DEA853D0B6BCB5A"],
+			optional: true,
+			icon: {
+				id: "minecraft:string",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4C5BB358207927E0",
+					type: "kill",
+					entity: "minecraft:spider",
+					entityTypeTag: "spider_overhaul:spiders",
+					value: 3
+				}
+			],
+			rewards: [
+				{
+					id: "4EA224F3B79386C1",
+					type: "item",
+					item: {
+						id: "minecraft:string",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "2E27FADF0D8EAEEB",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "2412A71D20728A25",
 					type: "xp_levels",
 					xp_levels: 1
 				}

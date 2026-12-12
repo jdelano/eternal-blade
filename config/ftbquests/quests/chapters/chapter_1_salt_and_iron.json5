@@ -990,6 +990,53 @@
 			]
 		},
 		{
+			id: "3941B9036DDD7C14",
+			x: 3,
+			y: -3.75,
+			dependencies: ["3F96BBB14091112D"],
+			optional: true,
+			icon: {
+				id: "minecraft:prismarine_bricks",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "53DE3BA62E97E153",
+					type: "structure",
+					structure: "#eternalblade:underwater_village"
+				}
+			],
+			rewards: [
+				{
+					id: "1737EFAF2CC6578D",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:water_breathing"
+							}
+						}
+					},
+					count: 2
+				},
+				{
+					id: "29F184627C5F5750",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "3AB59EE783578148",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "6F5A04311254438B",
 			x: 8.25,
 			y: -3.75,
@@ -1211,6 +1258,56 @@
 				},
 				{
 					id: "5C0246C25873CE96",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "5D62A5DF7B34E3E6",
+			x: 9,
+			y: 5.75,
+			dependencies: ["6C0BA92E87EE2480"],
+			optional: true,
+			icon: {
+				id: "geore:diamond_shard",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2FD8FCA060537AEB",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(eternalblade:geore_shards)"
+						}
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7F12E60BFA918FE0",
+					type: "item",
+					item: {
+						id: "minecraft:amethyst_shard",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "6FCEDAB4CB291217",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "2676074D758328EE",
 					type: "xp_levels",
 					xp_levels: 1
 				}

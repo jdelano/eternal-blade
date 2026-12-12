@@ -1,0 +1,120 @@
+{
+  "values": [
+    {
+      "id": "geore:allthemodium_shard",
+      "required": false
+    },
+    {
+      "id": "geore:aluminum_shard",
+      "required": false
+    },
+    {
+      "id": "geore:ancient_debris_shard",
+      "required": false
+    },
+    {
+      "id": "geore:black_quartz_shard",
+      "required": false
+    },
+    {
+      "id": "geore:coal_shard",
+      "required": false
+    },
+    {
+      "id": "geore:copper_shard",
+      "required": false
+    },
+    {
+      "id": "geore:diamond_shard",
+      "required": false
+    },
+    {
+      "id": "geore:emerald_shard",
+      "required": false
+    },
+    {
+      "id": "geore:gold_shard",
+      "required": false
+    },
+    {
+      "id": "geore:iron_shard",
+      "required": false
+    },
+    {
+      "id": "geore:lapis_shard",
+      "required": false
+    },
+    {
+      "id": "geore:lead_shard",
+      "required": false
+    },
+    {
+      "id": "geore:monazite_shard",
+      "required": false
+    },
+    {
+      "id": "geore:nickel_shard",
+      "required": false
+    },
+    {
+      "id": "geore:osmium_shard",
+      "required": false
+    },
+    {
+      "id": "geore:platinum_shard",
+      "required": false
+    },
+    {
+      "id": "geore:quartz_shard",
+      "required": false
+    },
+    {
+      "id": "geore:redstone_shard",
+      "required": false
+    },
+    {
+      "id": "geore:ruby_shard",
+      "required": false
+    },
+    {
+      "id": "geore:sapphire_shard",
+      "required": false
+    },
+    {
+      "id": "geore:silver_shard",
+      "required": false
+    },
+    {
+      "id": "geore:tin_shard",
+      "required": false
+    },
+    {
+      "id": "geore:topaz_shard",
+      "required": false
+    },
+    {
+      "id": "geore:tungsten_shard",
+      "required": false
+    },
+    {
+      "id": "geore:unobtainium_shard",
+      "required": false
+    },
+    {
+      "id": "geore:uraninite_shard",
+      "required": false
+    },
+    {
+      "id": "geore:uranium_shard",
+      "required": false
+    },
+    {
+      "id": "geore:vibranium_shard",
+      "required": false
+    },
+    {
+      "id": "geore:zinc_shard",
+      "required": false
+    }
+  ]
+}

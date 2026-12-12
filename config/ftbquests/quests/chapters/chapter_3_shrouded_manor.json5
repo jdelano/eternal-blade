@@ -912,6 +912,48 @@
 			]
 		},
 		{
+			id: "11D6870F9B46AF79",
+			x: 7.75,
+			y: 0.75,
+			dependencies: ["22DBCED46644DCB7"],
+			optional: true,
+			tasks: [
+				{
+					id: "09D708454FBD3A3A",
+					type: "item",
+					item: {
+						id: "trainingdummy:dummy_spawner",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "40DB15544466B541",
+					type: "item",
+					item: {
+						id: "minecraft:hay_block",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "2A75D69967ADAE80",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "06016B94B51B64EE",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "66FAE8460F5C8F84",
 			x: 5.5,
 			y: 5.5,
@@ -1598,9 +1640,9 @@
 		},
 		{
 			id: "13F7D0458734FBB9",
-			x: 2.5,
-			y: -1,
-			dependencies: ["305CE69A0AD59E3F"],
+			x: 4.75,
+			y: -0.75,
+			dependencies: ["3D3F6C439FA5E73B"],
 			optional: true,
 			tasks: [
 				{
@@ -1635,6 +1677,90 @@
 					id: "3818CB80768F812E",
 					type: "xp_levels",
 					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "5DB4F03F292F7CFE",
+			x: 2.5,
+			y: -1,
+			dependencies: ["305CE69A0AD59E3F"],
+			optional: true,
+			icon: {
+				id: "minecraft:bell",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2335220FC525B6AB",
+					type: "structure",
+					structure: "#eternalblade:towns_and_towers_villages"
+				}
+			],
+			rewards: [
+				{
+					id: "3F5A615C70EF5214",
+					type: "item",
+					item: {
+						id: "minecraft:emerald",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5BA450D1DA9B674C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "7FE47640DAEFE6DE",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "556DCA89AF31BE4C",
+			x: 15.25,
+			y: 0.75,
+			dependencies: ["01E6DBA2695D1A28"],
+			optional: true,
+			icon: {
+				id: "minecraft:mossy_stone_bricks",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "67231FB2D394326D",
+					type: "structure",
+					structure: "#eternalblade:dungeons_arise"
+				}
+			],
+			rewards: [
+				{
+					id: "6C4F70D1E9AC3E3B",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					}
+				},
+				{
+					id: "34A7F3F388F66D7A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5949599352584DC1",
+					type: "xp_levels",
+					xp_levels: 2
 				}
 			]
 		},

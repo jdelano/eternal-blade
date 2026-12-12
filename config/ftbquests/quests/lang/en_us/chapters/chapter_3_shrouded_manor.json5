@@ -11,6 +11,8 @@
 	"quest.061A68214CA42D93.title": "Shield",
 	"quest.0AB48B4E030193AF.quest_desc": ["The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
 	"quest.0AB48B4E030193AF.title": "Building Gadgets",
+	"quest.11D6870F9B46AF79.quest_desc": ["An armor stand on a hay bale makes a Training Dummy. Hit it and it shows the damage each blow does, so you can see what an enchantment or a new sword is worth before you meet an evoker. Right-click it with a stick to dress it in armor, and hit it with a stick to pick it back up."],
+	"quest.11D6870F9B46AF79.title": "A Training Dummy",
 	"quest.12265ECBAC444B1E.quest_desc": ["Mining Gadgets digs with a laser, a whole area at a time, on power. Craft an Empty Upgrade (redstone, lapis, diamonds and a glass pane) into the gadget with diamonds, iron, gold and redstone, and charge it in any charger. A Modification Table takes upgrades in and out: size, range, Fortune or Silk Touch, a magnet, and more."],
 	"quest.12265ECBAC444B1E.title": "Mining Gadget",
 	"quest.13F7D0458734FBB9.quest_desc": ["Farming for Blockheads' Market (planks and red wool over logs) sells seeds, saplings and bone meal for an emerald each, the currency villagers pay in: melon seeds for the Locket, pumpkin seeds, every kind of sapling. Its Chicken Nest, Feeding Trough and Fertilized Farmland help a farm along."],
@@ -55,6 +57,10 @@
 	"quest.533B95D91F2F08D9.title": "Obsidian",
 	"quest.53B5D47023CAA990.quest_desc": ["Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
 	"quest.53B5D47023CAA990.title": "Deep Learner",
+	"quest.556DCA89AF31BE4C.quest_desc": ["The mansion was only the start. When Dungeons Arise raises more places like it across the world: illager forts, camps, windmills and galleys, bandit towers and villages, monasteries, mines, a coliseum, a plague asylum, lighthouses, pirate ships at sea and airships in the sky. Each is a dungeon of its own, with loot to match. Find any one of them."],
+	"quest.556DCA89AF31BE4C.title": "When Dungeons Arise",
+	"quest.5DB4F03F292F7CFE.quest_desc": ["Towns and Towers builds villages where vanilla never puts them, each in its own style: forests, birch woods, beaches, jungles, swamps, badlands, mountain slopes, snowy taigas, even out on the ocean. Rarer still are its towns: Tudor, Swedish, Iberian, Mediterranean, Nilotic, rustic and classic."],
+	"quest.5DB4F03F292F7CFE.title": "A Village Somewhere New",
 	"quest.5DBC5E8A50907C1C.quest_desc": ["Eight gold nuggets around a melon slice. A gold ingot breaks into nine nuggets.", "", "A master farmer sells three for four emeralds, if you'd rather raise one."],
 	"quest.5DBC5E8A50907C1C.title": "Glistering Melon",
 	"quest.5DFAD733E6EAEECF.quest_desc": ["Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a gadget, a Mining Gadget, an energy tablet. A coal block, iron, lapis and redstone."],
@@ -82,8 +88,10 @@
 	"task.1514A62510F0E42B.title": "Find a pillager outpost",
 	"task.1C09C68849F197E3.title": "Find a village",
 	"task.1E571CFE0DD01BB0.title": "Enter a woodland mansion",
+	"task.2335220FC525B6AB.title": "Find a Towns and Towers village",
 	"task.26CC14EDE09EC6CC.title": "I have a cartographer",
 	"task.3383D6E739DB6C84.title": "I know where a woodland mansion is",
 	"task.58EFEBF2C908979F.title": "My cartographer is a master",
-	"task.61357F970FB2F2B4.title": "An evoker data model"
+	"task.61357F970FB2F2B4.title": "An evoker data model",
+	"task.67231FB2D394326D.title": "Find a When Dungeons Arise structure"
 }

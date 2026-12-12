@@ -27,6 +27,8 @@
 	"quest.3A149F25414A0A72.title": "Rogdorium",
 	"quest.3A33E69B38558FE7.quest_desc": ["With rogdorium in its fuel slot, the Infuser purifies each Utheric Cluster into a Utherium Crystal. A full set of armor takes 24, and the Censer two."],
 	"quest.3A33E69B38558FE7.title": "Utherium Crystals",
+	"quest.3F51D8F7F252BAA3.quest_desc": ["Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
+	"quest.3F51D8F7F252BAA3.title": "A Village Below",
 	"quest.3F9C6B51E366A5A1.quest_desc": ["Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating them soothes the Utheric Infection. Carry some until the Censer is done."],
 	"quest.3F9C6B51E366A5A1.title": "Purified Beans",
 	"quest.44A57F6F3CE1BF5C.quest_desc": ["Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
@@ -57,6 +59,7 @@
 	"quest.79DE650D2AA3DE29.title": "Energy Meter",
 	"task.01A3A56E698DFBAE.title": "Cloggrum ingots",
 	"task.0683551B1C65998D.title": "The next journal, from the vault",
+	"task.0DC57DCDA987D25E.title": "Find an underground village",
 	"task.334F1FD4830FBE3F.title": "Reach the Infected Depths",
 	"task.46DB79FD5EAD94A5.title": "Enter the Undergarden",
 	"task.6E30975B2D420B7F.title": "Find the catacombs"

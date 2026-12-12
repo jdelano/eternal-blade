@@ -1576,9 +1576,17 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   ones: emeralds as the currency, foods and enchanted books as things to sell). Enable some, or drop the mod.
 
 **Exploration**
-- [ ] When Dungeons Arise, Towns and Towers, Villages&Pillages, Underground Villages, Underwater Village, Nether Trials
-  & Chambers: a "find one" side quest each, in the chapter whose part of the world suits it.
-- [ ] GeOre (ore geodes), Nullscape (the End), Spider Overhaul, More Dragon Eggs.
+- [x] When Dungeons Arise, Towns and Towers, Villages&Pillages, Underground Villages, Underwater Village, Nether Trials
+  & Chambers: a "find one" side quest each, in the chapter whose part of the world suits it. *Built,* optional: A
+  Sunken Village (chapter 1, off Set Sail), A Village Below (chapter 2, off the journal), A Village Somewhere New
+  (chapter 3, under Villagers), When Dungeons Arise (chapter 3, after Evokers), A Witch Village (chapter 4, after the
+  Brewing Stand, for the witches' drops) and A Nether Trial (chapter 4, after Wither Skeletons). Where a mod has many
+  structures, a tag of the companion mod's (`eternalblade:dungeons_arise`, `towns_and_towers_villages`,
+  `underwater_village`) lets any of them count.
+- [x] GeOre (ore geodes), Nullscape (the End), Spider Overhaul, More Dragon Eggs. *Built:* Ore Geodes (chapter 1, off
+  Spyglass, any shard through `eternalblade:geore_shards`), Spiders of Every Kind (prologue, off the bed: three kills
+  of `#spider_overhaul:spiders`), and Nullscape and More Dragon Eggs in the text of chapter 5's Outer Islands and
+  Dragon Egg (Nullscape keeps `end_highlands`, which the Outer Islands checks for).
 
 **Building and decoration**
 - [ ] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,
@@ -1587,7 +1595,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 
 **Small extras**
 - [ ] Corail Tombstone (a prologue tip), Jonn's Trophies (boss rewards), Tool Belt, Training Dummy, Transmog, Lootr,
-  Fireproof Boats, Jumpy Boats.
+  Fireproof Boats, Jumpy Boats. *Built,* optional: Death Isn't the End (a prologue tip) and A Tool Belt (prologue,
+  above Pack Mule), A Training Dummy (chapter 3, after Bookshelves), A Boat for the Lava (chapter 4, off Into the
+  Nether), A Trophy (chapter 5, off the dragon, which always drops its own); Lootr and Jumpy Boats in the text of
+  Shipwrecks and Set Sail. Transmog goes with the building lane.
 
 ## Still to decide
 

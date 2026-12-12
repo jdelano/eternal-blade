@@ -2157,6 +2157,140 @@
 			]
 		},
 		{
+			id: "4F8B6C0E4C2F2F6E",
+			x: 17.5,
+			y: -5.25,
+			dependencies: ["6590746574D9CE7F"],
+			optional: true,
+			icon: {
+				id: "minecraft:cauldron",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6F1865C41CB94274",
+					type: "structure",
+					structure: "villagesandpillages:village_witch"
+				}
+			],
+			rewards: [
+				{
+					id: "0A41A2FCF3687456",
+					type: "item",
+					item: {
+						id: "minecraft:milk_bucket",
+						count: 1
+					}
+				},
+				{
+					id: "2F25AA0B73E5B68F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5ADD36A4228745CD",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1B8F718FF100E4F7",
+			x: 2.25,
+			y: -3,
+			dependencies: ["4863FF8CD4738974"],
+			optional: true,
+			icon: {
+				id: "fireproofboats:crimson_boat",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3879F27609F3DF64",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "or(item(fireproofboats:crimson_boat)item(fireproofboats:warped_boat)item(fireproofboats:crimson_chest_boat)item(fireproofboats:warped_chest_boat))"
+						}
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "06CD4AF163327599",
+					type: "item",
+					item: {
+						id: "minecraft:crimson_planks",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "563C7DD5319D89D6",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "3B985B83F48EE26A",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "57CEFA83512CD444",
+			x: 16,
+			y: 0.5,
+			dependencies: ["3128E351508606C0"],
+			optional: true,
+			icon: {
+				id: "minecraft:trial_spawner",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1AEA7B8F88F5F500",
+					type: "structure",
+					structure: "hellish_trials:nether_trial"
+				}
+			],
+			rewards: [
+				{
+					id: "1481BE734060086D",
+					type: "item",
+					item: {
+						id: "minecraft:trial_key",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7E9A07375C4F6862",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "2D986E61E81672B5",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "45428E65658F4E98",
 			x: 1.75,
 			y: -10.75,
