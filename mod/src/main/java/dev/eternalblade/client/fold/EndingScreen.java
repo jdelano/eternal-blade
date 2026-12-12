@@ -13,7 +13,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
-import net.minecraft.sounds.Musics;
+import dev.eternalblade.client.ThemeMusic;
 import net.minecraft.util.FormattedCharSequence;
 import org.lwjgl.glfw.GLFW;
 
@@ -21,7 +21,8 @@ import org.lwjgl.glfw.GLFW;
  * The ending, once Ada and the player are out of the Fold: the pack's name, then its last words rolling up the screen
  * like the credits, over the dark. Its text is lang entries, {@code ending.eternalblade.<n>} from 1 on, a paragraph
  * each; one starting {@code "# "} is a heading, centered, and one starting {@code "* "} a line centered right under the
- * one before (a name in a list). Holding space or Ctrl speeds it up; Escape ends it.
+ * one before (a name in a list). Holding space or Ctrl speeds it up; Escape ends it. The pack's theme plays under it
+ * (ThemeMusic).
  */
 public class EndingScreen extends Screen {
     private static final Identifier VIGNETTE = Identifier.withDefaultNamespace("textures/misc/credits_vignette.png");
@@ -155,11 +156,11 @@ public class EndingScreen extends Screen {
 
     @Override
     public void removed() {
-        minecraft.getMusicManager().stopPlaying(Musics.CREDITS);
+        minecraft.getMusicManager().stopPlaying(ThemeMusic.THEME);
     }
 
     @Override
     public Music getBackgroundMusic() {
-        return Musics.CREDITS;
+        return ThemeMusic.THEME;
     }
 }

@@ -1,0 +1,10 @@
+{
+  "music.theme": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/theme",
+        "stream": true
+      }
+    ]
+  }
+}
