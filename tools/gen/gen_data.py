@@ -426,6 +426,20 @@ for key, (structure, name, zoom) in MAPS.items():
             {"function": "minecraft:exploration_map", "destination": destination, "decoration": "minecraft:red_x",
              "zoom": zoom, "search_radius": 100, "skip_existing_chunks": False},
             {"function": "minecraft:set_name", "name": {"translate": name_key}, "target": "item_name"}]}]}]})
+# The master cartographer's woodland explorer map, which chapter 3 sends the player for, points to the nearest structure
+# in minecraft:on_woodland_explorer_maps. When Dungeons Arise adds six of its dungeons to that tag (Shiraz Palace, Bandit
+# Towers, Foundry, Keep Kayra, Infested Temple, Plague Asylum), so the map could lead to one of them instead of a mansion.
+# A tag removal depends on load order; overriding the trade with a tag of our own doesn't. Otherwise vanilla's trade.
+write(f"data/{NS}/tags/worldgen/structure/on_mansion_maps.json", {"values": ["minecraft:mansion"]})
+write("data/minecraft/villager_trade/cartographer/5/emerald_and_compass_woodland_mansion_map.json", {
+    "additional_wants": {"id": "minecraft:compass"},
+    "given_item_modifiers": [
+        {"destination": f"{NS}:on_mansion_maps", "function": "minecraft:exploration_map", "search_radius": 100},
+        {"function": "minecraft:set_name", "name": {"translate": "filled_map.mansion"}, "target": "item_name"},
+        {"function": "minecraft:filtered", "item_filter": {"items": "minecraft:filled_map", "predicates": {"minecraft:map_id": {}}},
+         "on_fail": {"function": "minecraft:discard"}}],
+    "gives": {"id": "minecraft:map"}, "max_uses": 12.0, "reputation_discount": 0.2,
+    "wants": {"count": 14.0, "id": "minecraft:emerald"}, "xp": 30.0})
 
 # --- The Meridian dig site (see DigSites in the mod): the first journal in the middle of the pit, small finds around it.
 write(f"data/{NS}/loot_table/archaeology/dig_site_journal.json", {"type": "minecraft:archaeology", "pools": [{"rolls": 1,

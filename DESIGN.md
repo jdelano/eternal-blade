@@ -1438,6 +1438,12 @@ from the same list of mods.
   Villagers' map trades are left to vanilla and charted at once: each ends in a filter that drops the trade unless
   its map is already a filled map, so a map left blank lost the trade, and master cartographers sold only the globe
   banner pattern (fixed: a trade's loot context is the only one with `additional_cost_component_allowed`).
+  The master cartographer's woodland map points to the nearest structure in `minecraft:on_woodland_explorer_maps`,
+  and When Dungeons Arise adds six of its dungeons to that tag (Shiraz Palace, Bandit Towers, Foundry, Keep Kayra,
+  Infested Temple, Plague Asylum), so the map could lead to one of them instead. The companion mod overrides that one
+  trade to use `eternalblade:on_mansion_maps`, which holds only the mansion (a tag removal would depend on load
+  order). Tested on a server with When Dungeons Arise: the vanilla tag's nearest target was a dungeon, and the trade
+  never pointed at it.
 
 **Phase 2 (under way),** in story order:
 
