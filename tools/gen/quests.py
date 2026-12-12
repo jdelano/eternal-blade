@@ -987,7 +987,9 @@ c.q("fabricator", 12.25, -7.25, "Loot Fabricator", [
     "A comparator, two diamonds, a netherite ingot, two gold ingots and an obsidian block. It turns Predictions into the mob's drops, whichever you pick from its list, for 256 FE/t."],
     [item("hostilenetworks:loot_fabricator")], deps=["netherite"], optional=True, rewards=[levels(2)])
 c.q("totems", 14, -7.25, "Totems on Demand", [
-    "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior. Keep killing evokers with the model in your Deep Learner to raise it.",
+    "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior, and every time at Self Aware.",
+    "",
+    "Two ways to raise a model: keep killing evokers with it in your Deep Learner, or let the Simulation Chamber train it. Switch the chamber to Training Mode and each run adds to the model instead of making Predictions. Training only works once the model has reached Basic, the first tier past Faulty: six evoker kills.",
     "",
     "In chapter 6 a Wither model does the same for Nether Stars."],
     [item("minecraft:totem_of_undying", 2)], deps=["fabricator", "chapter_3_shrouded_manor/sim_chamber"], optional=True, rewards=[levels(3)])
