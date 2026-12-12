@@ -1515,6 +1515,46 @@ Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), wit
 The constructs take two to five Blade hits. Entropy has its own six attacks, calls more constructs as it breaks, and
 turns its nine weapons on the fight every 100,000 of its body, the Verdict last (see [Entropy](#entropy)).
 
+## Every major mod in the quest line
+
+Every mod with real content should turn up somewhere in the quests; libraries, performance mods, JEI and its add-ons,
+shaders, menus, minimaps and config tools don't need to. The list below is the content the quests don't reach yet,
+with where each could go; tick a box once a quest uses it. Already in the quests: Iron Vault, Mekanism and its
+Generators, Flux Network Recreated, Storms, Stellaris, The Undergarden, Ice and Fire, Mystical Agriculture, Hostile
+Neural Networks, Powah, MFFS, Pylons, Waystones, Easy Villagers, Explorer's and Nature's Compass, Iron Furnaces,
+Sophisticated Backpacks, Comforts, Crafting on a Stick, Dungeon Crawl, Baubley Heart Canisters, Wither Skeleton Tweaks,
+Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FTB Chunks and Ultimine, JourneyMap.
+
+**Tech and automation**
+- [ ] Applied Energistics 2: its Growth Accelerators, beside Mystical Agriculture's farm (chapter 5), are why it's in
+  the pack; certus quartz from meteorites, the charger and fluix on the way.
+- [ ] Integrated Dynamics, Integrated Terminals, Integrated Crafting: a logic-and-terminals side lane.
+- [ ] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
+- [ ] Mining Gadgets, Additional Enchanted Miner: mining (chapters 5 and 6).
+- [ ] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
+  automation, beside Mystical Agriculture.
+- [ ] Building Gadgets, Charging Gadgets.
+- [ ] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5).
+- [ ] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red, Utilitarian: small utilities.
+
+**Storage and economy**
+- [ ] Functional Storage, Sophisticated Storage (and Storage in Motion), DimStorage.
+- [ ] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4).
+- [ ] Farming for Blockheads' market, wd's Selling Bin.
+
+**Exploration**
+- [ ] When Dungeons Arise, Towns and Towers, Villages&Pillages, Underground Villages, Underwater Village, Nether Trials
+  & Chambers: a "find one" side quest each, in the chapter whose part of the world suits it.
+- [ ] GeOre (ore geodes), Nullscape (the End), Spider Overhaul, More Dragon Eggs.
+
+**Building and decoration**
+- [ ] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,
+  Dyenamics, Construction Sticks, AllTheCompressed: an optional "build your base" lane, a quest per family.
+
+**Small extras**
+- [ ] Corail Tombstone (a prologue tip), Jonn's Trophies (boss rewards), Tool Belt, Training Dummy, Transmog, Lootr,
+  Fireproof Boats, Jumpy Boats.
+
 ## Still to decide
 
 1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
