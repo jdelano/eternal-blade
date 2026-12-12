@@ -1043,6 +1043,9 @@
 			x: 12.25,
 			y: 5.25,
 			dependencies: ["0A0B764E9F97520F", "21B4592C4AFE75C3"],
+			dep_control_pts: {
+				"0A0B764E9F97520F": [12.6786, 1.1786, 12.6786, 3.4286]
+			},
 			icon: {
 				id: "mekanism:fluorite_gem",
 				count: 1
@@ -1177,6 +1180,9 @@
 			x: 7,
 			y: 3.75,
 			dependencies: ["6E71AED4B56D48EF", "412F17A2DEF81D49", "6FB9A64678D82CC5"],
+			dep_control_pts: {
+				"412F17A2DEF81D49": [3.9286, 1.6786, 5.6786, 2.9286]
+			},
 			tasks: [
 				{
 					id: "0A3C4E518794D026",
@@ -1219,6 +1225,10 @@
 			x: 14,
 			y: 3.75,
 			dependencies: ["1C2D8545BDF99075", "66BC3A84F872F218", "60E749BE46294CC5"],
+			dep_control_pts: {
+				"66BC3A84F872F218": [7.4286, 3.1786, 10.9286, 3.6786],
+				"60E749BE46294CC5": [9.7619, 4.1786, 12.0952, 4.1786]
+			},
 			icon: {
 				id: "mekanism:yellow_cake_uranium",
 				count: 1
@@ -1638,6 +1648,9 @@
 			x: 17.5,
 			y: -3.5,
 			dependencies: ["368053104139E97D", "05FA79502E3AF7DA"],
+			dep_control_pts: {
+				"368053104139E97D": [13.2619, -4.9048, 15.5952, -3.9881]
+			},
 			icon: {
 				id: "mekanism:ingot_bronze",
 				count: 1
@@ -1780,6 +1793,9 @@
 			x: 0.75,
 			y: 7,
 			dependencies: ["0F1F03896C433F5C", "5153E6DBCC831C64"],
+			dep_control_pts: {
+				"0F1F03896C433F5C": [0.6786, 2.7619, 0.9286, 5.0952]
+			},
 			tasks: [
 				{
 					id: "1C204B5B81FCE436",
@@ -2165,6 +2181,9 @@
 			x: 1.75,
 			y: -6.5,
 			dependencies: ["0F1F03896C433F5C", "7A2B29556C883109"],
+			dep_control_pts: {
+				"0F1F03896C433F5C": [1.0119, -1.7381, 1.5952, -3.9048]
+			},
 			tasks: [
 				{
 					id: "667366980D737430",
@@ -2485,6 +2504,9 @@
 			shape: "gear",
 			size: 2,
 			dependencies: ["1502AC666848A9F4", "368053104139E97D", "6C375610FAE510EA", "7E5949572DC21E17"],
+			dep_control_pts: {
+				"1502AC666848A9F4": [12.3571, -2.3929, 13.3571, -4.1429]
+			},
 			tasks: [
 				{
 					id: "7152233A7AE694C5",

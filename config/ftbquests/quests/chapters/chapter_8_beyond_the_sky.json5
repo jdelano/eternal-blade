@@ -61,6 +61,9 @@
 			x: 1.75,
 			y: -4.5,
 			dependencies: ["5B1507B9843A5797"],
+			dep_control_pts: {
+				"5B1507B9843A5797": [-0.6548, 0.5952, 0.7619, -1.7381]
+			},
 			icon: {
 				id: "stellaris:titanium_ingot",
 				count: 1
@@ -1275,6 +1278,9 @@
 			x: 1.75,
 			y: 7.75,
 			dependencies: ["5B1507B9843A5797", "77366B8091776102", "6C375610FAE510EA"],
+			dep_control_pts: {
+				"5B1507B9843A5797": [-0.6548, 4.6786, 0.7619, 6.4286]
+			},
 			tasks: [
 				{
 					id: "6F984BE57BD8B91B",
@@ -1553,6 +1559,9 @@
 			x: 0,
 			y: 9.25,
 			dependencies: ["5B1507B9843A5797", "4676EA75E46A1660", "6B4CCB084F2B7750"],
+			dep_control_pts: {
+				"5B1507B9843A5797": [-1.2381, 5.1786, -0.4048, 7.4286]
+			},
 			icon: {
 				id: "iceandfire:dragonsteel_fire_chestplate",
 				count: 1
@@ -1639,6 +1648,9 @@
 			y: 9.25,
 			size: 1.25,
 			dependencies: ["4FCA60B20A990D78", "3B7ED76361CDE256"],
+			dep_control_pts: {
+				"3B7ED76361CDE256": [3.0357, 9.7857, 5.5357, 9.7857]
+			},
 			tasks: [
 				{
 					id: "14DB75254862F3E6",
@@ -2031,6 +2043,9 @@
 			y: 2.0,
 			shape: "diamond",
 			dependencies: ["04B29BF27C954413"],
+			dep_control_pts: {
+				"04B29BF27C954413": [9.3452, -1.4048, 11.0119, 0.5119]
+			},
 			tasks: [
 				{
 					id: "56D13EFBA924A68A",
@@ -2073,6 +2088,9 @@
 			x: 14.25,
 			y: 1.5,
 			dependencies: ["12436DD182C4BFEF", "1EB9BEF248438D4B"],
+			dep_control_pts: {
+				"12436DD182C4BFEF": [8.6786, 1.9286, 11.6786, 1.9286]
+			},
 			tasks: [
 				{
 					id: "38D233887E4ED08A",

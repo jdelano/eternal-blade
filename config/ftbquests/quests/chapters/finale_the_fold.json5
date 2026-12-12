@@ -745,6 +745,9 @@
 			x: 15,
 			y: 0,
 			dependencies: ["650AF110060C4775", "30E9C336423C79CA", "4E5DA684B0D9D55A", "48970ADAC6CE561D"],
+			dep_control_pts: {
+				"48970ADAC6CE561D": [11.4286, 2.5952, 13.4286, 1.5119]
+			},
 			tasks: [
 				{
 					id: "3FCF1AB095C34B81",

@@ -1,6 +1,6 @@
 # A small builder for FTB Quests 26.1 (JSON5, file version 13): chapters, quests, tasks and rewards, with the text
 # in lang/en_us so it can be translated. IDs are derived from names, so regenerating keeps them stable.
-import hashlib, json, os, re
+import hashlib, json, math, os, re
 
 def code(*parts):
     h = int.from_bytes(hashlib.sha256("/".join(parts).encode()).digest()[:8], "big") & 0x7FFFFFFFFFFFFFFF
@@ -93,6 +93,17 @@ def qid(chapter_key, key):
     if "/" in key: chapter_key, key = key.split("/", 1)
     return code("quest", chapter_key, key)
 
+# FTB Quests draws a straight dependency line 4% longer than it is (QuestPanel.renderConnection: the distance * 1.04), so a
+# long one sticks out past the quest it comes from, a block or so for one across a chapter. A line with Bezier control
+# points is drawn in 20 or more short pieces instead, each 4% long, which the next piece covers. So every line longer than
+# LONG_LINE gets two control points on the line itself, a third and two thirds of the way along: still straight, but
+# drawn in pieces. FTB places a stored control point half a quest button up and left of where a quest's middle at the
+# same coordinates goes (QuestButton.positionControlPoints): the button is 1.5 of every 1.75 units with the theme's
+# default spacing, times the size of the quest that owns the line, so each point is stored that much down and right.
+LONG_LINE = 6.0
+CONTROL_OFFSET = 1.5 / 1.75 / 2
+
+
 def build(chapters, out, tables=()):
     qdir = os.path.join(out, "config/ftbquests/quests")
     os.makedirs(os.path.join(qdir, "chapters"), exist_ok=True)
@@ -114,6 +125,16 @@ def build(chapters, out, tables=()):
             if q["size"]: jq["size"] = q["size"]
             if q["deps"]: jq["dependencies"] = [qid(ch.key, d) for d in q["deps"]]
             if q["any_dep"]: jq["dependency_requirement"] = "one_completed"
+            straight = {}
+            for d in q["deps"]:
+                if d not in where: continue
+                dx, dy = where[d]["x"] - q["x"], where[d]["y"] - q["y"]
+                if math.hypot(dx, dy) <= LONG_LINE: continue
+                k = (q["size"] or 1.0) * CONTROL_OFFSET
+                # The first point is the one nearer the dependency, the second the one nearer this quest.
+                straight[qid(ch.key, d)] = [round(v, 4) for v in (q["x"] + dx * 2 / 3 + k, q["y"] + dy * 2 / 3 + k,
+                                                                   q["x"] + dx / 3 + k, q["y"] + dy / 3 + k)]
+            if straight: jq["dep_control_pts"] = straight
             if q["optional"]: jq["optional"] = True
             if q["repeat"]: jq["can_repeat"] = True
             if q["hide"]: jq["hide_until_deps_complete"] = True
