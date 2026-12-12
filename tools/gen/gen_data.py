@@ -809,6 +809,13 @@ write(f"assets/{NS}/blockstates/eternium_furnace.json", {"variants": {
           {"model": f"{NS}:block/eternium_furnace{'_on' if lit == 'true' else ''}{['', '_smoke', '_blast'][t]}", **({"y": y} if y else {})}
       for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
       for jovial in range(3) for lit in ("false", "true") for t in range(3)}})
+# --- Sounds: the music comes from tools/gen/music.py (sounds/music/<name>.ogg); streamed, as vanilla's music is
+# The tracks stream; the vault's sting is short enough to load whole.
+write(f"assets/{NS}/sounds.json", {event: {"sounds": [{"name": f"{NS}:music/{file}", "stream": stream}]}
+                                   for event, file, stream in (("music.theme", "theme", True), ("music.halcyon", "halcyon", True),
+                                                               ("music.entropy", "entropy", True), ("music.ending", "ending", True),
+                                                               ("music.vault_unsealed", "vault", False))})
+
 write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
 write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
       "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",

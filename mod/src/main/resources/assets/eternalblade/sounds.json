@@ -1,0 +1,42 @@
+{
+  "music.theme": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/theme",
+        "stream": true
+      }
+    ]
+  },
+  "music.halcyon": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/halcyon",
+        "stream": true
+      }
+    ]
+  },
+  "music.entropy": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/entropy",
+        "stream": true
+      }
+    ]
+  },
+  "music.ending": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/ending",
+        "stream": true
+      }
+    ]
+  },
+  "music.vault_unsealed": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/vault",
+        "stream": false
+      }
+    ]
+  }
+}

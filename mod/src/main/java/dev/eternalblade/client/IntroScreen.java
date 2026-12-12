@@ -15,7 +15,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.Music;
-import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -228,11 +227,11 @@ public class IntroScreen extends Screen {
 
     @Override
     public void removed() {
-        minecraft.getMusicManager().stopPlaying(Musics.MENU);
+        minecraft.getMusicManager().stopPlaying(ThemeMusic.THEME);
     }
 
     @Override
     public Music getBackgroundMusic() {
-        return Musics.MENU;
+        return ThemeMusic.THEME;
     }
 }

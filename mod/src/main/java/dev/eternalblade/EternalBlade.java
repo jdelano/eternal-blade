@@ -32,6 +32,7 @@ import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModLoot;
 import dev.eternalblade.registry.ModMenus;
 import dev.eternalblade.registry.ModRecipes;
+import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.registry.ModTabs;
 import dev.eternalblade.relic.RelicEvents;
 import dev.eternalblade.relic.RelicNet;
@@ -59,6 +60,7 @@ public final class EternalBlade {
         SpaceModule.register(modBus);
         ArcBladeUnit.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModSounds.SOUNDS.register(modBus);
         ModBlockEntities.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEffects.EFFECTS.register(modBus);

@@ -58,6 +58,7 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Advanced AE | Removed by choice: its Quantum Armor is another top-tier armor outside the story's progression |
 | Productive Bees, Productive Trees, Productive Farming, Productive Metalworks | Removed by choice: bees and trees make almost every resource, which competes with Mystical Agriculture, the backbone of the middle chapters |
 | Energized Power | Removed by choice: a third power and machine mod next to Mekanism and Powah |
+| LaserIO | Removed by choice: Super Factory Manager (with its programmed fuel disk), Pipez and Modular Routers move everything, and nothing else in the pack used it |
 | More Red | Removed by choice: its logic gates and red alloy wire were only an optional side quest; nothing in the story or in any other mod used them |
 | BBL Strainers | Removed by choice: a slow, passive way to sift ores out of blocks, with no part in the story. BBL Core stays: In World Recipes uses its code without listing it as a dependency |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
@@ -136,7 +137,6 @@ netherite smithing upgrades and Mystical Agriculture's prudentium to supremium r
 | Dungeons Arise 2.1.71 | Its `ignores_ensnaring` entity tag names `minecraft:potion`, which Minecraft split into splash and lingering potions, so the whole tag fails to load, and with it the predicate that keeps the Ensnaring enchantment's fangs off players, items, arrows and the like. The log shows "Missing tag: 'dungeons_arise:ignores_ensnaring'" | `kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json` replaces it with the same list, naming both potions |
 | Dungeons Arise 2.1.71 | Five of its advancements give their icon as `{"item": ...}`, where Minecraft now wants `{"id": ...}`, so they fail to load ("No key id in MapLike" in the log). Two others, the fishing hut and Thornborn Towers, hang from a Small Prairie House advancement that the mod no longer ships, along with the structure, so they don't load either | `kubegroovy/data/dungeons_arise/advancement/`: the five with the icon key fixed, and the fishing hut and Thornborn Towers moved under the mod's root advancement, as 18 of its others are |
 | FTB Library 26.1.2.12 | Its jar marks Ice and Fire's stone statue and The Undergarden's gwibling as having no face icon in the quest book with `.invisible` files, a format it has since replaced, and logs an error for each: "Entity ... is using legacy invisible texture, please update it to use the new system!" The icons work as meant, and a resource pack can't take a file away | A mixin in the companion mod logs that one message at debug level instead; FTB Library's other messages are untouched |
-| LaserIO 1.10.2 | Its recipe for the LaserIO guide book (a Logic Chip and a book) lists its ingredients in the old `{"item": ...}` form, which Minecraft no longer reads, so the book can't be crafted: "Couldn't parse data file 'laserio:my_book_recipe_shapeless'" | `kubegroovy/data/laserio/recipe/my_book_recipe_shapeless.json`, the same recipe with plain item IDs |
 | Super Factory Manager 4.34.0 | It registers its Buffer block only in its developers' own test runs, but ships the Buffer's loot table, which names an item that doesn't exist: "Unknown registry key ... sfm:buffer" | `kubegroovy/data/sfm/loot_table/blocks/buffer.json`, an empty table for the block that isn't there |
 | Iron Furnaces 4.4.2 | The Heater's loot table drops `minecraft:air` (the block drops itself in code, keeping its power and name), which Minecraft now refuses: "Item must not be minecraft:air" | `kubegroovy/data/ironfurnaces/loot_table/blocks/heater.json`, an empty table: the Heater still drops itself as before |
 | Towns and Towers 1.13.11 | Its sparse jungle (Polynesian) village's meeting point asks for a template pool, `kaisyn:village/sparse_jungle_polynesian/villager_village_chief`, that it doesn't ship, so the village chief never spawns there: "Couldn't find template pool reference" in the log. The chief's piece itself is in the jar | `kubegroovy/data/kaisyn/worldgen/template_pool/village/sparse_jungle_polynesian/villager_village_chief.json`, the missing pool, holding the chief's piece as the mod's other villager pools do. Villages already generated keep their missing chief |
@@ -281,7 +281,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - KeybindsPurger
 - Konkrete
 - KubeGroovy
-- LaserIO
 - Lithostitched
 - Lootr (Forge & NeoForge)
 - Luminax

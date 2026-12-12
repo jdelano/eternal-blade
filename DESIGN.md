@@ -78,10 +78,10 @@ come back later to see what the Eternal Armor makes of it.
 | | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), copper (a Copper Furnace, copper armor), and Iron Vault's first storage, a Vault Chest | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (four iron capacitors, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar, the first resource seeds, and the pack's own cloggrum seeds for the Censer); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
-| 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
-| 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
-| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Diamond Jetpack (Iron Jetpacks) and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
-| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid, fissile fuel, a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
+| 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model and the Simulation Chamber for totems; ender pearls for Iron Vault's Wireless Terminal and Magnet Card | Last Breath Locket |
+| 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | One line through the Nether (John's call): bartering for fire resistance before the debris, quartz, deltas and ruined portal; netherite, a bastion's smithing template and netherite armor, which the Ember Core waits for; one workshop chain under it (the Electrolytic Separator's oxygen, Advanced Control Circuits, the Purification Chamber, the Crusher, ore tripling); Hostile Neural Networks' Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
+| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah from its first generator (a starter Furnator and Energy Cell) to energizing (energized steel, then the hardened tier and a Hardened Furnator), a Diamond Jetpack (Iron Jetpacks) and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
+| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid and fissile fuel, the line run by a Super Factory Manager from a programmed disk the quest gives (John's call); a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
 | 7 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 6's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller | Stormeye Anchor |
 | 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on the far side of the Moon, and [the Breach](#the-breach): Entropy drains the power from everything nearby | Dragonsteel armor; a fusion reactor, antimatter (SPS) and the MekaSuit; the Uplink, Flux Network Recreated, and an off-world base joined to home with an Iron Vault Advanced Wireless Hub | Dynamo Heart |
 | 9 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: at a Meridian survey camp on the Deep Dark's edge, outside the city | Dov Arkell's Archive inside an Ancient City: darkness, sculk shriekers and the Warden, whose sonic boom gets through even a MekaSuit | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
@@ -114,6 +114,18 @@ in chapter 8, the Advanced Autocrafter in chapter 9, and in the finale the Etern
 turning Blends into ingots through its Interface (see [Automating the Forge](#automating-the-forge)).
 
 ### Half-Life notes
+
+**The fuel line runs from a disk** (John's call). The Factory Manager quest gives a Super Factory Manager disk whose
+program (`FISSILE_PROGRAM` in `tools/gen/quests.py`, in the disk's `sfm:program` component) moves everything: water
+from Super Factory Manager's Water Tanks to the Electrolytic Separator and a decondensing Rotary Condensentrator, the
+separator's oxygen to the first Chemical Infuser (its hydrogen to a tank), sulfur dust through an oxidizer to sulfur
+dioxide, sulfur trioxide, then sulfuric acid with the water vapor; fluorite dissolved in it to hydrofluoric acid;
+yellowcake through the second oxidizer, uranium hexafluoride from the third infuser, and the centrifuge's fissile fuel
+to a tank. The player labels thirteen blocks with the Label Gun, pulling the names from the manager. Every block is
+reached `EACH SIDE`, so Mekanism's default side settings should do: inserts only land on input faces and extracts only
+come from output faces. Not yet tried in game. If a machine turns out to need other settings, a Mekanism
+Configuration Card (it copies one machine type's sides, ejection and redstone settings) could be handed out
+pre-filled.
 
 **Water for the reactor.** At a high burn rate a fission reactor boils water faster than pumps keep up. Two blocks
 already in the pack supply water as fast as pipes can pull it, and the quests point players to them:
@@ -733,8 +745,9 @@ component (a guardian farm, Forgotten Seeds, keeping a few totems, a blaze farm,
 pellet, a charged pearl farm, sculk by a mob farm), so a player who builds them is ready when the Codex shows the
 square. But each one stands on its own reason (sea lanterns, Eyes of Ender, shulker boxes, experience) and never names
 the Codex or the Blend. Where it can, it hangs off the quest where the item first comes up rather than the vault, so it
-doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, right after the vault, where John
-put it.
+doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, which John put on the main line
+before the vault, so they don't get forgotten: Resource Seeds, Cloggrum Seeds, the Forgotten Guardian, Forgotten
+Seeds, then the vault.
 
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
 scavenged. The companion mod's recipe:
@@ -758,7 +771,8 @@ Mystical Agriculture's plugin API): Forgotten Seeds are a Prosperity Seed Base w
 Forgotten Nuggets on the Infusion Altar, and eight Forgotten Essence in a ring make four nuggets, a nugget for every two
 essence, as each Blend takes one. Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
 itself, and draws them with its blank models tinted in the nuggets' teal; the essence's recipe is in
-`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes right after the vault. It replaced the Gloomgourd,
+`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes after the Forgotten Guardian, and the vault waits for
+it. It replaced the Gloomgourd,
 which grows wild all over the Undergarden.
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
@@ -1501,6 +1515,19 @@ from the same list of mods.
   on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
   `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
   `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), four tracks and a sting made on Suno with John's
+  Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
+  vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
+  telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
+  Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
+  ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
+  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
+  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text. Elsewhere in a
+  world, vanilla's game music plays as before. The sting, six seconds, plays the first time each vault door is opened
+  in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks, on the Music slider over whatever
+  else is playing. `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
+  `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at
+  -15 to -17) and writes it as Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
@@ -1641,7 +1668,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Certus Quartz, Fluix and Growth Accelerators, after A Bigger Essence Farm.
 - [x] Integrated Dynamics: a logic side lane. *Built:* chapter 4, optional: Menril and Logic Networks, off the
   journal. Integrated Terminals and Integrated Crafting were removed instead: Iron Vault is the storage network.
-- [x] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
+- [x] Pipez, Modular Routers, Super Factory Manager: moving items, simplest to most capable (chapters 2, 3 and 6). Super
+  Factory Manager's quest gives a disk programmed to run the whole fissile fuel line; LaserIO is out (nothing used it).
   *Built,* optional: Pipes (chapter 2, off the Energy Cube), Modular Routers (chapter 3, off the Smelting Factory),
   Lasers and A Factory Manager (chapter 4, after Ore Tripling).
 - [x] Mining Gadgets, Additional Enchanted Miner: mining. *Built,* optional, in chapter 3 (they need only diamonds,

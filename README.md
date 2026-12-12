@@ -176,7 +176,8 @@ placeholder textures were written by the scripts in `tools/gen/`. The story text
 item, Meridian Marks and experience) and the Exchange's offers sit just above it, each with its price in Marks.
 `armor_chain.py` writes the armor chain's upgrade recipes and Froststeel's removal into `kubegroovy/data/`. `intro_art.py`
 draws the intro's title cards (the legend a player is shown the first time they join); a painting saved as
-`tools/gen/intro/<n>.png` takes a card's place, and `tools/gen/intro/PROMPTS.md` has the prompts for them.
+`tools/gen/intro/<n>.png` takes a card's place, and `tools/gen/intro/PROMPTS.md` has the prompts for them. `music.py` turns
+the tracks in `tools/gen/music/` into the companion mod's Ogg Vorbis music, all at the same loudness (it needs ffmpeg).
 
 ```bash
 python3 -I tools/gen/gen_data.py mod/src/main/resources
@@ -184,6 +185,7 @@ python3 -I tools/gen/gen_textures.py mod/src/main/resources
 python3 -I tools/gen/armor_chain.py .
 python3 -I tools/gen/quests.py .
 python3 -I tools/gen/intro_art.py .
+python3 -I tools/gen/music.py .
 ```
 
 Each script replaces every file it writes, so **running `quests.py` again overwrites quest edits made in game**. Once

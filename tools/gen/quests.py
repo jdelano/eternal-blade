@@ -481,8 +481,9 @@ ch.append(c)
 # Then the Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum
 # armor and on to utherium armor, which Petra's vault waits for. Utherium below it: clusters from the ore, then down into
 # the Depths for dreadrock and rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium
-# and ditchbulb paste. The catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. The
-# Censer's Energy Tablet needs no line of its own: the jetpack, and so the whole Undergarden, already waits for one.
+# and ditchbulb paste. The catacombs and the Schematic run under them to the Censer. Along the very bottom, the seeds:
+# resource seeds to Cloggrum Seeds (which the Censer takes), the Forgotten Guardian and Forgotten Seeds, into the vault.
+# The Censer's Energy Tablet needs no line of its own: the jetpack, and so the whole Undergarden, already waits for one.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
@@ -547,10 +548,11 @@ c.q("paste", 17.5, 1.5, "Ditchbulb Paste", [
     "Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
 
-# Cloggrum Seeds: a tier 1 crop of the pack's own, from the first resource seeds, at the end of Mystical Agriculture's
-# row along the bottom, by the Censer, which takes two (John's layout). Cloggrum comes before it in play, as its seeds
-# take cloggrum ingots, but a line from Cloggrum would cross the whole Undergarden.
-c.q("cloggrum_seeds", 26.25, 7, "Cloggrum Seeds", [
+# The seeds run along the bottom to the vault (John's layout): Mystical Agriculture's first resource seeds, then the
+# pack's own Cloggrum Seeds, which the Censer takes two of, the Forgotten Guardian, and Forgotten Seeds grown from its
+# nuggets, which the vault waits for. Cloggrum comes before the seeds in play, as they take cloggrum ingots, and the
+# catacombs before the Guardian, but lines from either would cross the whole Undergarden.
+c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
     "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
     "",
     "The Purity Censer takes two of the seeds."],
@@ -563,9 +565,11 @@ c.q("catacombs", 16.5, 4.5, "The Catacombs", [
     icon="undergarden:cracked_depthrock_bricks")
 c.q("schematic", 18.5, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
-c.q("guardian", 16.5, 6, "The Forgotten Guardian", [
-    "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
-    [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)], icon="undergarden:forgotten_ingot")
+c.q("guardian", 26.5, 7, "The Forgotten Guardian", [
+    "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot.",
+    "",
+    "At a smithing table, a Forgotten Tool Upgrade template and a Forgotten Ingot turn a cloggrum sword, axe, battleaxe, pickaxe, shovel, hoe or spear into its forgotten version. About one catacomb chest in four holds a template, and seven diamonds around a template and a depthrock make two. A forgotten sword still goes on to utherium, as a cloggrum one does."],
+    [kill("undergarden:forgotten_guardian")], deps=["cloggrum_seeds"], rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
 # Mekanism: storing power, a column in from the journal so its line down to Mystical Agriculture passes clear
 c.q("alloy", 1.75, 2.5, "Infused Alloy", [
@@ -648,15 +652,16 @@ relic_quest(c, "purity_censer", "Purity Censer", 28, 4.5, [
     ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
 vault_quest(c, 2, 31, 0, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
-    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
-# Right after the vault, whose journal reveals the Blend's Forgotten Nugget square (John's choice of place): growing the
-# nuggets, as there's only one Forgotten Guardian to a catacomb. Like every Blend side quest, it gives its own reason and
-# never names the Codex or the Blend. The crop is the companion mod's, in compat/mysticalagriculture/.
-c.q("forgotten_seeds", 33.5, 0, "Forgotten Seeds", [
+    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor", "forgotten_seeds"])
+# Growing the Guardian's nuggets, as there's only one Forgotten Guardian to a catacomb. It comes before the vault, on the
+# seeds' row (John's call, so they don't get forgotten), though the vault's journal is what reveals the Blend's Forgotten
+# Nugget square. It gives its own reason and never names the Codex or the Blend. The crop is the companion mod's, in
+# compat/mysticalagriculture/.
+c.q("forgotten_seeds", 28.75, 7, "Forgotten Seeds", [
     "Forgotten metal upgrades cloggrum tools, and you'll find more uses for it before long. The Forgotten Guardian drops its nuggets and the catacombs' chests hold a few, but there's one Guardian to a catacomb, and it doesn't come back.",
     "",
     "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
-    [item("mysticalagriculture:forgotten_seeds")], deps=["vault"], rewards=[levels(3)])
+    [item("mysticalagriculture:forgotten_seeds")], deps=["guardian"], rewards=[levels(3)])
 # Mystical Agriculture's start, along the bottom (John's layout): the ores to inferium seeds and an essence farm, and the
 # seed base to the Infusion Altar, which meet in the first resource seeds, and those lead on to Cloggrum Seeds by the
 # Censer. The armor it leads to comes in chapter 5.
@@ -710,6 +715,8 @@ ch.append(c)
 # line clear of the Deep Learner's lane on its way up to the mansion, which waits for it; paper and obsidian to an
 # enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None of the lower lanes feed the
 # Locket.
+# Ender pearls hang in the bottom right (their line from the journal shows on hover): the Simulation Chamber and its
+# matrices for the evoker model, Iron Vault's wireless gear, a Dimensional Chest and Item Collectors.
 # Optional extras: a Towns and Towers village under Villagers, a Market off the Trader, a Training Dummy after the
 # Bookshelves, and When Dungeons Arise after the Evokers.
 c = chapter(3, "chapter_3_shrouded_manor", "The Shrouded Manor", "Mirela Ost's vault, in a woodland mansion's secret rooms.", EB + "last_breath_locket")
@@ -830,7 +837,7 @@ c.q("framework", 6.25, 2.25, "Model Framework", [
 c.q("evoker_model", 7.75, 2.25, "An Evoker Model", [
     "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
     "",
-    "In the next chapter a trained model runs in a Simulation Chamber, and a Loot Fabricator turns what it learns into Totems of Undying without the fight."],
+    "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
     [item("hostilenetworks:data_model", title="An evoker data model")], deps=["framework"], optional=True, rewards=[levels(3)])
 
 # Mekanism: smelting with power
@@ -851,6 +858,41 @@ c.q("configurator", 0, 6, "Configurator", [
     "",
     "Every Mekanism machine's screen has a side-configuration tab: set a side to output and turn on auto-eject, and results push themselves into whatever sits there. The Configurator does the same in the world, and can rotate and wrench machines."],
     [item("mekanism:configurator")], deps=["smelter", "chapter_1_salt_and_iron/steel"], rewards=[levels(1)])
+
+# Ender pearls, from endermen at night: Hostile Neural Networks' Simulation Chamber (it runs the evoker model), Iron
+# Vault's wireless gear, a Dimensional Chest and Item Collectors. The pearls' line from the journal shows on hover.
+c.q("pearls", 9.25, 5.25, "Ender Pearls", [
+    "Endermen drop ender pearls. They wander the overworld at night, tall and black, and they leave you alone unless you look one in the eye. Then it fights. Later, the Nether's blue warped forests are full of them, and piglins barter pearls too.",
+    "",
+    "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
+    [item("minecraft:ender_pearl", 6)], deps=["journal"], rewards=[levels(1)], hide_lines=True)
+c.q("sim_chamber", 11, 4.5, "Simulation Chamber", [
+    "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
+    "",
+    "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
+    [item("hostilenetworks:sim_chamber")], deps=["pearls"], optional=True, rewards=[levels(2)])
+c.q("matrices", 12.75, 4.5, "Prediction Matrices", [
+    "Clay, four glass panes, an iron ingot and a gold ingot make a Prediction Matrix. Every simulation uses one, so keep the chamber's input slot stocked."],
+    [item("hostilenetworks:prediction_matrix", 8)], deps=["sim_chamber"], optional=True, rewards=[levels(1)])
+c.q("antenna", 11, 6, "Wireless Antenna", [
+    "An ender pearl over a Vault Circuit, four iron ingots around it and a gold ingot below. Cable it to your network: Wireless Terminals work within 64 blocks of it.",
+    "",
+    "A Range Upgrade (an ender pearl, two gold ingots, a Vault Circuit and redstone) in the Antenna adds 64 blocks. It takes four."],
+    [item("ironvault:wireless_antenna")], deps=["pearls", "chapter_1_salt_and_iron/vault_circuit"], rewards=[levels(2)])
+c.q("wireless", 12.75, 6, "Wireless Terminal", [
+    "A Terminal with an ender pearl above it and three gold ingots around it. Sneak-use it on any block of your network to link it; from then on it opens your storage from anywhere near an Antenna.",
+    "",
+    "Add a crafting table and a Vault Circuit for a Wireless Crafting Terminal."],
+    [item("ironvault:wireless_terminal")], deps=["antenna", "chapter_1_salt_and_iron/terminal"], rewards=[levels(2)])
+c.q("magnet", 14.5, 6, "Magnet Card", [
+    "Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
+    [item("ironvault:magnet_card")], deps=["wireless"], rewards=[levels(2)])
+c.q("dim_chest", 9.25, 6.75, "A Dimensional Chest", [
+    "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a far-off outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
+    [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
+c.q("collector", 11, 8.25, "Item Collectors", [
+    "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
+    [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
 
 relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -4.5, [
     "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
@@ -900,14 +942,15 @@ c.q("copy_paste", 6, 8.25, "Copy and Paste", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
-# The Nether fills the top: flint and steel to the portal, then a hub that fans out to the piglins (gold armor, then
-# bartering, by hand or through an optional Barterer), ender pearls (Iron Vault's wireless gear and the Simulation Chamber), ancient debris (netherite and the
-# Loot Fabricator), and the three Ember Core lanes: quartz, the basalt deltas, and the ruined portal with the
-# Schematic. The Advanced Control Circuit feeds the Core from below. Under it are dead-end workshop lanes: ore
-# tripling, the Electrolytic Separator, Integrated Dynamics' logic network (optional), and Powah's first generator. After the fortress: blazes, brewing and wither
-# skeletons, and an optional Ranged Pump. Item Collectors sit above the ender pearls.
-# Also optional: a Fireproof Boat off Into the Nether, a witch village after the Brewing Stand, and a Nether Trial after
-# the wither skeletons.
+# One Nether line across the top: flint and steel, the portal, the piglins (gold armor, with an optional Barterer) and
+# bartering for fire resistance, which everything past the lava waits for. From there: ancient debris to netherite,
+# and with the basalt deltas, a bastion remnant for the smithing template, then netherite armor; quartz; the basalt
+# deltas; and the ruined portal with the Schematic. All of them, the armor too, feed the Ember Core. The Loot Fabricator
+# and its totems hang above netherite. One workshop chain underneath, in the order its recipes need: the Electrolytic
+# Core, the Separator and its oxygen, the Purification Chamber (with the Advanced Control Circuit, which feeds the Core
+# too), clumps, the Crusher and ore tripling. After the fortress: blazes, brewing and wither skeletons, and an optional
+# Ranged Pump. Also optional: a Fireproof Boat off Into the Nether, a witch village after the Brewing Stand, and a Nether
+# Trial after the wither skeletons.
 c = chapter(4, "chapter_4_ember_and_steam", "Ember and Steam", "Tobias Krell's vault, sunk in a lava sea below a Nether fortress.", EB + "ember_core")
 opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
     "Tobias worked where the forge was hottest. His vault sits in a lava sea below a Nether fortress.",
@@ -915,191 +958,155 @@ opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
     "His Schematic is in a ruined portal on the Nether side. Wear gold so the piglins leave you alone, and trade with them for fire resistance before you go looking for the fortress."])
 
 # Into the Nether
-c.q("flint_steel", 0, -5.5, "Flint and Steel", [
+c.q("flint_steel", 1.75, -3, "Flint and Steel", [
     "Gravel sometimes drops flint instead of itself. An iron ingot and a flint make flint and steel, which lights a Nether portal."],
     [item("minecraft:flint_and_steel")], deps=["journal"], rewards=[levels(1)])
-c.q("nether", 1.75, -5.5, "Into the Nether", [
+c.q("nether", 3.5, -3, "Into the Nether", [
     "A portal frame is obsidian, four wide and five tall. The corners can be left out, so ten blocks do. Light the inside with flint and steel.",
     "",
     "Ghasts shoot fireballs across the wastes, lava lies everywhere, and a bed explodes if you try to sleep in one. Note your portal's coordinates before you wander off."],
     [dimension("minecraft:the_nether", "Enter the Nether")], deps=["flint_steel", "chapter_3_shrouded_manor/obsidian"], rewards=[levels(2)])
 
 # Piglins
-c.q("piglins", 1.75, -7.25, "Piglins", [
+c.q("piglins", 5.25, -3, "Piglins", [
     "Piglins attack anyone who isn't wearing gold. One piece of gold armor is enough, and golden boots take only four ingots.",
     "",
     "Even in gold, don't open chests or break gold blocks near them. The brutes with axes in bastions attack regardless."],
     [item("minecraft:golden_boots")], deps=["nether", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("barter", 3, -11, "Bartering", [
+c.q("barter", 7, -3, "Bartering", [
     "Feed the Barterer gold ingots, or throw them to piglins yourself. For each one, the piglin looks the gold over and gives something back: string, leather, quartz, obsidian, soul sand, ender pearls, and about one trade in thirty a Fire Resistance potion, drinkable or splash. Nether gold ore in the wastes drops gold nuggets, nine to an ingot.",
     "",
-    "Fire resistance makes fire and lava harmless for three minutes. Bring back a drinkable one."],
+    "Fire resistance makes fire and lava harmless for three minutes. Bring back a drinkable one, and keep a few: ancient debris, quartz, the basalt deltas and Tobias's ruined portal all lie past the lava."],
     [item("minecraft:potion", title="A Fire Resistance potion", components={"minecraft:potion_contents": {"potion": "minecraft:fire_resistance"}},
           match="fuzzy")],
     deps=["piglins", "barterer"], any_dep=True, rewards=[levels(2)])
 
-# Ender pearls: Iron Vault's wireless gear
-c.q("pearls", 3.5, -9, "Ender Pearls", [
-    "Endermen drop ender pearls. They wander the overworld at night, but the Nether's blue warped forests are full of them, and piglins barter pearls too. Don't look an enderman in the eye unless you want a fight.",
-    "",
-    "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
-    [item("minecraft:ender_pearl", 6)], deps=["nether"], rewards=[levels(1)])
-c.q("antenna", 5.25, -10.25, "Wireless Antenna", [
-    "An ender pearl over a Vault Circuit, four iron ingots around it and a gold ingot below. Cable it to your network: Wireless Terminals work within 64 blocks of it.",
-    "",
-    "A Range Upgrade (an ender pearl, two gold ingots, a Vault Circuit and redstone) in the Antenna adds 64 blocks. It takes four."],
-    [item("ironvault:wireless_antenna")], deps=["pearls", "chapter_1_salt_and_iron/vault_circuit"], rewards=[levels(2)])
-c.q("wireless", 7, -10.25, "Wireless Terminal", [
-    "A Terminal with an ender pearl above it and three gold ingots around it. Sneak-use it on any block of your network to link it; from then on it opens your storage from anywhere near an Antenna.",
-    "",
-    "Add a crafting table and a Vault Circuit for a Wireless Crafting Terminal."],
-    [item("ironvault:wireless_terminal")], deps=["antenna", "chapter_1_salt_and_iron/terminal"], rewards=[levels(2)])
-c.q("magnet", 8.75, -10.25, "Magnet Card", [
-    "Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
-    [item("ironvault:magnet_card")], deps=["wireless"], rewards=[levels(2)])
 
 # Hostile Neural Networks: totems without the fight
-c.q("sim_chamber", 5.25, -9, "Simulation Chamber", [
-    "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with a trained data model and Prediction Matrices (clay, four glass panes, an iron ingot and a gold ingot) and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
-    "",
-    "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
-    [item("hostilenetworks:sim_chamber"), item("hostilenetworks:prediction_matrix", 8)],
-    deps=["pearls", "chapter_3_shrouded_manor/evoker_model"], optional=True, rewards=[levels(2)])
-c.q("fabricator", 7, -7.25, "Loot Fabricator", [
+c.q("fabricator", 12.25, -7.25, "Loot Fabricator", [
     "A comparator, two diamonds, a netherite ingot, two gold ingots and an obsidian block. It turns Predictions into the mob's drops, whichever you pick from its list, for 256 FE/t."],
     [item("hostilenetworks:loot_fabricator")], deps=["netherite"], optional=True, rewards=[levels(2)])
-c.q("totems", 8.75, -8.25, "Totems on Demand", [
-    "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior. Keep killing evokers with the model in your Deep Learner to raise it.",
+c.q("totems", 14, -7.25, "Totems on Demand", [
+    "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior, and every time at Self Aware.",
     "",
-    "In chapter 6 a Wither model does the same for Nether Stars."],
-    [item("minecraft:totem_of_undying", 2)], deps=["sim_chamber", "fabricator"], optional=True, rewards=[levels(3)])
+    "Two ways to raise a model: keep killing evokers with it in your Deep Learner, or let the Simulation Chamber train it. Switch the chamber to Training Mode and each run adds to the model instead of making Predictions. Training only works once the model has reached Basic, the first tier past Faulty: six evoker kills."],
+    [item("minecraft:totem_of_undying", 2)], deps=["fabricator", "chapter_3_shrouded_manor/sim_chamber"], optional=True, rewards=[levels(3)])
 
 # Netherite
-c.q("debris", 3.5, -7.25, "Ancient Debris", [
+c.q("debris", 8.75, -6, "Ancient Debris", [
     "Ancient debris hides deep in the Nether, most of it around Y 15, and never touching air, so you have to dig for it. Only a diamond pickaxe breaks it, and explosions don't: a bed set off in a tunnel clears the netherrack around it. Smelt it into netherite scrap."],
-    [item("minecraft:netherite_scrap", 4)], deps=["nether", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
-c.q("netherite", 5.25, -7.25, "Netherite", [
+    [item("minecraft:netherite_scrap", 4)], deps=["barter", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
+c.q("netherite", 10.5, -6, "Netherite", [
     "Four netherite scrap and four gold ingots make an ingot.",
     "",
     "Netherite goes into the Loot Fabricator, the Weather Controller, the Advanced Autocrafter, the Advanced Wireless Hub and the Forge's fuel, so it pays to start a stockpile. Netherite gear takes a smithing template from a bastion remnant; the Exchange sells one."],
     [item("minecraft:netherite_ingot")], deps=["debris", "chapter_1_salt_and_iron/gold"], rewards=[levels(3)])
-c.q("netherite_armor", 7, -5.75, "Netherite Armor", [
+c.q("bastion", 12.25, -5.25, "A Bastion Remnant", [
+    "Bastion remnants are the piglins' ruined fortresses of blackstone, out in the wastes, the crimson and warped forests and the soul sand valleys (never the basalt deltas). Piglin brutes guard them with axes and attack even players in gold, and the gold blocks and chests set every piglin on you.",
+    "",
+    "The treasure room always holds a Netherite Upgrade smithing template, and other chests sometimes do. Seven diamonds and a netherrack around a template make another: netherite armor takes four."],
+    [structure("minecraft:bastion_remnant", "Find a bastion remnant"), item("minecraft:netherite_upgrade_smithing_template")],
+    deps=["deltas", "netherite"], rewards=[levels(3)], icon="minecraft:gilded_blackstone")
+c.q("netherite_armor", 14, -5.25, "Netherite Armor", [
     "Netherite armor is made at a smithing table: a Netherite Upgrade template, the diamond piece and a netherite ingot. The enchantments stay on, and netherite doesn't burn in lava.",
     "",
-    "A full set takes four templates. Bastion remnants hold them (the treasure room always has one), seven diamonds and a netherrack around a template copy it, and the Exchange sells them."],
+    "A full set takes four templates; the Exchange sells them too. Tobias's vault lies in a lava sea, so go down in it."],
     [item("minecraft:netherite_helmet"), item("minecraft:netherite_chestplate"), item("minecraft:netherite_leggings"), item("minecraft:netherite_boots")],
-    deps=["netherite", "chapter_3_shrouded_manor/armor"], rewards=[levels(5)])
+    deps=["bastion", "chapter_3_shrouded_manor/armor"], rewards=[levels(5)])
 
 # The Ember Core: quartz, magma cream and the Schematic
-c.q("quartz", 3.5, -5.5, "Nether Quartz", [
+c.q("quartz", 8.75, -3, "Nether Quartz", [
     "Nether quartz ore is everywhere in the wastes, and pays out experience too. The Ember Core takes two, and Powah's Energizing Rods take more in the next chapter."],
-    [item("minecraft:quartz", 8)], deps=["nether"], rewards=[levels(1)])
-c.q("deltas", 3.5, -3.75, "Basalt Deltas", [
+    [item("minecraft:quartz", 8)], deps=["barter"], rewards=[levels(1)])
+c.q("deltas", 8.75, -4.5, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
-    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)],
+    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["barter"], rewards=[levels(2)],
     icon="minecraft:basalt")
-c.q("portal", 3.5, -2, "A Ruined Portal", [
+c.q("portal", 8.75, -1.5, "A Ruined Portal", [
     "Tobias hid his Schematic in a ruined portal on the Nether side: a broken obsidian frame, with gold blocks and a chest beside it. About half of them hold it; if yours doesn't, try another."],
-    [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["nether"], rewards=[levels(2)],
+    [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["barter"], rewards=[levels(2)],
     icon="minecraft:crying_obsidian")
-c.q("schematic", 5.25, -2, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
+c.q("schematic", 10.5, -1.5, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
     [item(EB + "schematic_ember_core")], deps=["portal"], rewards=[levels(3)], shape="diamond")
-c.q("circuit", 1.75, 0, "Advanced Control Circuit", [
+c.q("circuit", 5.25, 1, "Advanced Control Circuit", [
     "A Basic Control Circuit between two Infused Alloy, or infuse the basic circuit with 60 redstone. The Ember Core takes one, and the Purification Chamber two."],
     [item("mekanism:advanced_control_circuit", 4)], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_2_root_and_rot/alloy"],
     rewards=[levels(2)])
 
 # Mekanism: ore tripling
-c.q("purification", 3.5, 0.75, "Purification Chamber", [
+c.q("purification", 7, 2.5, "Purification Chamber", [
     "Infused Alloy in the corners, an Advanced Control Circuit above and below an Enrichment Chamber, an osmium ingot on either side.",
     "",
     "It works ore with oxygen. Until you have an Electrolytic Separator, flint in its gas slot gives some (the Enrichment Chamber turns gravel into flint)."],
-    [item("mekanism:purification_chamber")], deps=["circuit", "chapter_1_salt_and_iron/enrichment"], rewards=[levels(3)])
-c.q("clumps", 5.25, 0.75, "Clumps", [
+    [item("mekanism:purification_chamber")], deps=["oxygen", "circuit", "chapter_1_salt_and_iron/enrichment"], rewards=[levels(3)])
+c.q("clumps", 8.75, 2.5, "Clumps", [
     "A raw ore purifies into two clumps, a block of raw ore into eighteen, and an ore block mined with Silk Touch into three. The Enrichment Chamber alone gets four dust from three raw ore, so this is half as much again."],
     [tag("mekanism:clumps", 8, "Clumps")], deps=["purification"], rewards=[levels(1)], icon="mekanism:clump_iron")
-c.q("crusher", 1.75, 2, "Crusher", [
+c.q("crusher", 10.5, 2.5, "Crusher", [
     "Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, a lava bucket on either side.",
     "",
     "It grinds clumps into dirty dust, ingots into dust, and almost any plant into Bio Fuel."],
-    [item("mekanism:crusher")], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("tripling", 7, 2, "Ore Tripling", [
+    [item("mekanism:crusher")], deps=["clumps", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
+c.q("tripling", 12.25, 2.5, "Ore Tripling", [
     "Crush the clumps into dirty dust, enrich the dirty dust into dust, and smelt it. An ore block mined with Silk Touch ends as three ingots, a raw ore as two.",
     "",
     "Chain the machines through their side-configuration tabs (output toward the next machine, auto-eject on), and ore goes in at one end and dust comes out at the other."],
-    [tag("mekanism:dirty_dusts", 8, "Dirty dust")], deps=["clumps", "crusher"], rewards=[levels(3)], icon="mekanism:dirty_dust_iron")
+    [tag("mekanism:dirty_dusts", 8, "Dirty dust")], deps=["crusher"], rewards=[levels(3)], icon="mekanism:dirty_dust_iron")
 
 # Mekanism: splitting water
-c.q("electrolytic_core", 1.75, 4, "Electrolytic Core", [
+c.q("electrolytic_core", 1.75, 2.5, "Electrolytic Core", [
     "Five Infused Alloy, two osmium dust, an iron dust and a gold dust. The Enrichment Chamber makes the dusts from ore."],
     [item("mekanism:electrolytic_core")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_2_root_and_rot/alloy"],
     rewards=[levels(2)])
-c.q("separator", 3.5, 4, "Electrolytic Separator", [
+c.q("separator", 3.5, 2.5, "Electrolytic Separator", [
     "Iron in the corners, redstone above and below the Electrolytic Core, Infused Alloy on either side.",
     "",
     "Powered and fed water (through a pipe, or a bucket in its slot), it splits it into hydrogen and oxygen. Oxygen feeds the Purification Chamber; hydrogen, much later, fuels a MekaSuit's Jetpack Unit."],
     [item("mekanism:electrolytic_separator")], deps=["electrolytic_core"], rewards=[levels(2)])
-c.q("oxygen", 5.25, 4, "Oxygen on Tap", [
+c.q("oxygen", 5.25, 2.5, "Oxygen on Tap", [
     "Pressurized Tubes carry gases: two steel ingots either side of a glass block make eight. Run one from the Separator's oxygen side to the Purification Chamber and it never needs flint again.",
     "",
     "The Separator stops once either tank is full, so send the hydrogen somewhere too, or set that tank to dump with the button beside it."],
     [item("mekanism:basic_pressurized_tube", 8)], deps=["separator", "chapter_1_salt_and_iron/steel"], rewards=[levels(2)])
 
 # Powah: the first generator
-c.q("paste", 0, 9, "Dielectric Paste", [
-    "Powah's machines start from dielectric paste: three coal or charcoal, two clay balls and a lava bucket make 24. Once you have blaze powder, two coal, a clay ball and a blaze powder make 16."],
-    [item("powah:dielectric_paste", 24)], deps=["journal"], rewards=[levels(1)])
-c.q("rods", 1.75, 9, "Dielectric Rods", [
-    "Three iron bars down the middle and six paste either side make eight rods. Craft a rod on its own to turn it on its side, and back again: casings take both kinds."],
-    [item("powah:dielectric_rod", 4)], deps=["paste"], rewards=[levels(1)])
-c.q("casing", 3.5, 9, "Dielectric Casing", [
-    "Two rods, two horizontal rods and four iron ingots. Every Powah machine is built around one."],
-    [item("powah:dielectric_casing", 2)], deps=["rods"], rewards=[levels(1)])
-c.q("capacitors", 1.75, 10.5, "Capacitors", [
-    "Four iron ingots, two paste and a block of redstone make a Basic Capacitor. Craft it on its own to split it into two Tiny Capacitors, which the starter machines take."],
-    [item("powah:capacitor_basic_tiny", 6)], deps=["paste"], rewards=[levels(1)])
-c.q("generator", 5.25, 9.75, "Furnator", [
-    "Two Tiny Capacitors, a casing, a furnace and five paste make a starter Furnator. It burns anything that burns for 20 FE/t. An Energy Cell (four Tiny Capacitors, a casing and four iron ingots) stores what it makes.",
-    "",
-    "Powah's cables carry it (six horizontal rods, two iron nuggets and a Tiny Capacitor make twelve), and so do Mekanism's Universal Cables."],
-    [item("powah:furnator_starter"), item("powah:energy_cell_starter")], deps=["casing", "capacitors"], rewards=[levels(2)])
 
-relic_quest(c, "ember_core", "Ember Core", 9.75, -2.5, [
+relic_quest(c, "ember_core", "Ember Core", 17.5, -3, [
     "The Schematic, two magma cream, two nether quartz, two steel ingots, a lava bucket and an Advanced Control Circuit.",
     "",
     "Fire and lava can't hurt you, and lava is as clear as water."],
-    ["schematic", "deltas", "quartz", "circuit", "chapter_1_salt_and_iron/steel"])
-vault_quest(c, 4, 12.25, -2.5, "The Lava Sea", [
+    ["schematic", "deltas", "quartz", "circuit", "netherite_armor", "chapter_1_salt_and_iron/steel"])
+vault_quest(c, 4, 20.25, -3, "The Lava Sea", [
     "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],
     [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
 
 # The fortress
-c.q("blazes", 14.5, -4, "Blazes", [
+c.q("blazes", 22.5, -4.5, "Blazes", [
     "Blazes spawn around the cages in a fortress, hover out of reach and throw fireballs. With the Ember Core on, the fireballs can't hurt you. Snowballs hurt blazes.",
     "",
     "A blaze rod crafts into two blaze powder."],
     [kill("minecraft:blaze"), item("minecraft:blaze_rod", 2)], deps=["vault"], rewards=[levels(3)], icon="minecraft:blaze_rod")
-c.q("brewing", 16, -4, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
+c.q("brewing", 24, -4.5, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
     [item("minecraft:brewing_stand")], deps=["blazes"], rewards=[levels(1)])
-c.q("wart", 14.5, -2.5, "Nether Wart", [
+c.q("wart", 22.5, -3, "Nether Wart", [
     "Nether wart grows on soul sand in the fortress's stairwell gardens. Plant it on soul sand anywhere, even at home."],
     [item("minecraft:nether_wart", 4)], deps=["vault"], rewards=[levels(1)])
-c.q("potions", 17.5, -3.25, "Potions", [
+c.q("potions", 25.5, -3.75, "Potions", [
     "Water bottles and nether wart brew into Awkward Potions, the base of almost every potion. Add blaze powder for Strength, a glistering melon slice for Healing, a golden carrot for Night Vision.",
     "",
     "Redstone makes a potion last longer, glowstone makes it stronger, and gunpowder turns it into a splash potion."],
     [item("minecraft:potion", 3, title="Potions of Strength", components={"minecraft:potion_contents": {"potion": "minecraft:strength"}}, match="fuzzy")],
     deps=["brewing", "wart"], rewards=[levels(2)])
-c.q("blaze_farm", 16, -5.5, "Blaze Farm", [
+c.q("blaze_farm", 24, -6, "Blaze Farm", [
     "Every Eye of Ender takes blaze powder, and so does every brew. A farm around a fortress spawner keeps it coming, and so does a blaze data model in a Simulation Chamber."],
     [item("minecraft:blaze_rod", 32)], deps=["blazes"], optional=True, rewards=[levels(5)])
-c.q("skulls", 14.5, -1, "Wither Skeletons", [
+c.q("skulls", 22.5, -1.5, "Wither Skeletons", [
     "Wither skeletons patrol the fortress, and their hits wither you. Here every one drops a Wither Skull Fragment, and nine fragments make a skull. Skeletons that spawn anywhere in the Nether become wither skeletons, bows and all, so soul sand valleys are full of them.",
     "",
     "Chapter 6's Wither takes three skulls."],
     [kill("minecraft:wither_skeleton"), item("minecraft:wither_skeleton_skull")], deps=["vault"], rewards=[levels(3)],
     icon="minecraft:wither_skeleton_skull")
-c.q("red_canister", 16, -1, "Heart Canisters", [
+c.q("red_canister", 24, -1.5, "Heart Canisters", [
     "Baubley Heart Canisters add hearts that stay. Hostile mobs sometimes drop a Miniature Red Heart, and wither skeletons drop Wither Bones.",
     "",
     "A Canister is four iron around a bone. A Red Heart Canister is a canister, a red heart, a Relic Apple (an apple, two diamonds and two emeralds) and a wither bone.",
@@ -1107,46 +1114,24 @@ c.q("red_canister", 16, -1, "Heart Canisters", [
     "Wear a Heart Amulet (string, glass and a heart) in its own Curios slot, right-click it, and put the canisters inside. Each one adds health. Bosses, dragons and the Warden drop the hearts for the other colours, later on."],
     [item("bhc:heart_amulet"), item("bhc:red_heart_canister")], deps=["skulls"], optional=True, rewards=[levels(3)])
 # Integrated Dynamics: a logic network, which Integrated Tunnels' parts can also move things through. Optional.
-c.q("id_menril", 1.75, 6.75, "Menril", [
-    "Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
-    [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["journal"], optional=True, rewards=[levels(1)])
-c.q("id_logic", 3.5, 6.75, "Logic Networks", [
-    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
-    "",
-    "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
-    [item("integrateddynamics:cable", 8), item("integrateddynamics:logic_programmer"), item("integrateddynamics:variable", 8)], deps=["id_menril"],
-    optional=True, rewards=[levels(2)])
-# LaserIO and Super Factory Manager, to automate processing. Optional.
-c.q("lasers", 8.75, 2, "Lasers", [
-    "LaserIO moves items, fluids and power through the air between Laser Nodes. Link nodes with a Laser Wrench, and put Cards in a node's sides to say what goes in and out of the block beside it: an Item Card can pull, push or keep a machine stocked. Logic Chips are smelted from raw ones (redstone, gold and nether quartz)."],
-    [item("laserio:laser_node", 2), item("laserio:card_item", 2)], deps=["tripling"], optional=True, rewards=[levels(2)])
-c.q("sfm", 10.5, 2, "A Factory Manager", [
-    "Super Factory Manager runs everything on its Inventory Cables from one program: every few ticks, take this from those chests and put it in that machine. Name blocks with the Label Gun, and write the program on a Program Disk in the Factory Manager."],
-    [item("sfm:manager"), item("sfm:disk")], deps=["lasers"], optional=True, rewards=[levels(2)])
 # Storage and bartering: Easy Piglins and DimStorage. Optional.
-c.q("witch_village", 17.5, -5.25, "A Witch Village", [
+c.q("witch_village", 25.5, -5.75, "A Witch Village", [
     "Villages&Pillages builds a village of witches in swamps and mangrove swamps, with witches all around it. They throw harmful potions, so bring milk to drink them off; they drop what the Brewing Stand needs, glowstone, redstone, sugar, spider eyes and gunpowder, and now and then a potion of their own."],
     [structure("villagesandpillages:village_witch", "Find a witch village")], deps=["brewing"], optional=True, rewards=[levels(2)],
     icon="minecraft:cauldron")
-c.q("lava_boat", 2.25, -3, "A Boat for the Lava", [
+c.q("lava_boat", 3.5, -1.5, "A Boat for the Lava", [
     "Fireproof Boats makes boats of crimson and warped planks that float on lava as well as water, and don't burn: the quick way across a lava sea before the Ember Core lets you swim it."],
     [from_items(["fireproofboats:crimson_boat", "fireproofboats:warped_boat", "fireproofboats:crimson_chest_boat", "fireproofboats:warped_chest_boat"],
                 title="A crimson or warped boat")], deps=["nether"], optional=True, rewards=[levels(1)], icon="fireproofboats:crimson_boat")
-c.q("nether_trial", 16, 0.5, "A Nether Trial", [
+c.q("nether_trial", 24, 0, "A Nether Trial", [
     "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armoured skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
     [structure("hellish_trials:nether_trial", "Find a Nether trial")], deps=["skulls"], optional=True, rewards=[levels(2)],
     icon="minecraft:trial_spawner")
-c.q("barterer", 1.75, -9.25, "A Barterer", [
+c.q("barterer", 5.25, -4.5, "A Barterer", [
     "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up: in gold you're no threat to it, though one that's busy looking over gold won't come. Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets. Take it home, and you need never stand among piglins throwing gold again."],
     [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["piglins"], optional=True, rewards=[levels(2)])
-c.q("dim_chest", 5.25, -11.75, "A Dimensional Chest", [
-    "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a Nether outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
-    [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
 # Small utilities: Item Collectors and Ranged Pumps. Optional.
-c.q("collector", 3.75, -12, "Item Collectors", [
-    "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
-    [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
-c.q("pump", 14.5, 0.5, "A Ranged Pump", [
+c.q("pump", 22.5, 0, "A Ranged Pump", [
     "A Ranged Pump drains a lake, a sea or a lava sea for you. Working outward from itself in widening squares, out to 64 blocks, it takes every source block of water or lava below it, down to the bottom of the world, and leaves stone in its place. What it drains goes into a tank or pipe beside it; once its own tank is full, it passes over what it can't hold. It runs on power, 100 FE a block.",
     "",
     "Obsidian, two iron pickaxes, a diamond block, and a bucket each of water and lava."],
@@ -1158,8 +1143,8 @@ ch.append(c)
 # shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
 # its ingredient: the trial chambers' breeze rod, Iron Jetpacks' diamond jetpack (with tin and a chemical tank under it,
 # for chapter 6's chemistry), the Elite
-# Control Circuit, and Powah's energized steel
-# along the bottom, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
+# Control Circuit, and Powah's lane along the bottom: dielectric paste, rods and casing, the starter Furnator under them,
+# then the Energizing Orb and rods to energized steel, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
 # everything, Mystical Agriculture (its start is in chapter 2): prosperity metal and a bigger essence farm, which meet
 # in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal
 # sits left of the first column, so its lines fan out.
@@ -1172,7 +1157,7 @@ opening(c, 5, "chapter_4_ember_and_steam/vault", "Sefa Lind", [
 # The End
 c.q("eyes", 0, -6.25, "Eyes of Ender", [
     "An ender pearl and blaze powder make an Eye of Ender. Throw one and it flies a few blocks toward the nearest stronghold, then drops back to you, or shatters, about one time in five. The End portal holds twelve, and usually has a few already."],
-    [item("minecraft:ender_eye", 12)], deps=["journal", "chapter_4_ember_and_steam/pearls", "chapter_4_ember_and_steam/blazes"], rewards=[levels(2)])
+    [item("minecraft:ender_eye", 12)], deps=["journal", "chapter_3_shrouded_manor/pearls", "chapter_4_ember_and_steam/blazes"], rewards=[levels(2)])
 c.q("stronghold", 1.75, -6.25, "The Stronghold", [
     "Follow the eyes until one sinks into the ground, then dig. A stronghold is a maze of stone-brick corridors, cells and libraries, with silverfish in the walls. The portal room has a pool of lava under the frame and a silverfish spawner on the stairs."],
     [structure("minecraft:stronghold", "Find a stronghold")], deps=["eyes"], rewards=[levels(2)], icon="minecraft:end_portal_frame")
@@ -1258,25 +1243,43 @@ c.q("runners", 1.75, 3.5, "Free Runners", [
     [item("mekanism:free_runners")], deps=["journal", "chapter_2_root_and_rot/alloy", "chapter_2_root_and_rot/energy_tablet"], rewards=[levels(2)])
 
 # Powah: energizing
-c.q("orb", 0, 5.5, "Energizing Orb", [
+# Powah: its first generator, then energizing.
+c.q("paste", 0, 5.5, "Dielectric Paste", [
+    "Powah's machines start from dielectric paste: three coal or charcoal, two clay balls and a lava bucket make 24. Once you have blaze powder, two coal, a clay ball and a blaze powder make 16."],
+    [item("powah:dielectric_paste", 24)], deps=["journal"], rewards=[levels(1)])
+c.q("rods", 1.75, 5.5, "Dielectric Rods", [
+    "Three iron bars down the middle and six paste either side make eight rods. Craft a rod on its own to turn it on its side, and back again: casings take both kinds."],
+    [item("powah:dielectric_rod", 4)], deps=["paste"], rewards=[levels(1)])
+c.q("casing", 3.5, 5.5, "Dielectric Casing", [
+    "Two rods, two horizontal rods and four iron ingots. Every Powah machine is built around one."],
+    [item("powah:dielectric_casing", 2)], deps=["rods"], rewards=[levels(1)])
+c.q("capacitors", 3.5, 7, "Capacitors", [
+    "Four iron ingots, two paste and a block of redstone make a Basic Capacitor. Craft it on its own to split it into two Tiny Capacitors, which the starter machines take."],
+    [item("powah:capacitor_basic_tiny", 6)], deps=["paste"], rewards=[levels(1)])
+c.q("generator", 5.25, 7, "Furnator", [
+    "Two Tiny Capacitors, a casing, a furnace and five paste make a starter Furnator. It burns anything that burns for 20 FE/t. An Energy Cell (four Tiny Capacitors, a casing and four iron ingots) stores what it makes.",
+    "",
+    "Powah's cables carry it (six horizontal rods, two iron nuggets and a Tiny Capacitor make twelve), and so do Mekanism's Universal Cables."],
+    [item("powah:furnator_starter"), item("powah:energy_cell_starter")], deps=["capacitors", "casing"], rewards=[levels(2)])
+c.q("orb", 5.25, 5.5, "Energizing Orb", [
     "Three glass across the top, glass either side of a dielectric casing, three horizontal dielectric rods along the bottom.",
     "",
     "Put the ingredients of a recipe into the orb and Energizing Rods pour power into them until they become something new."],
-    [item("powah:energizing_orb")], deps=["journal", "chapter_4_ember_and_steam/casing", "chapter_4_ember_and_steam/rods"], rewards=[levels(2)])
-c.q("energizing_rods", 1.75, 5.5, "Energizing Rods", [
+    [item("powah:energizing_orb")], deps=["casing"], rewards=[levels(2)])
+c.q("energizing_rods", 7, 5.5, "Energizing Rods", [
     "Two Tiny Capacitors, a casing, a dielectric rod and a nether quartz. Set rods within four blocks of the orb and power them by cable; each starter rod passes on 100 FE/t."],
-    [item("powah:energizing_rod_starter", 2)], deps=["orb", "chapter_4_ember_and_steam/capacitors", "chapter_4_ember_and_steam/quartz"], rewards=[levels(2)])
-c.q("energized", 3.25, 5.5, "Energized Steel", [
+    [item("powah:energizing_rod_starter", 2)], deps=["orb", "chapter_4_ember_and_steam/quartz"], rewards=[levels(2)])
+c.q("energized", 8.75, 5.5, "Energized Steel", [
     "An iron ingot and a gold ingot in the orb become two energized steel, for 10,000 FE. The Gyroscope takes two, and Powah's hardened tier many more."],
     [item("powah:steel_energized", 4)], deps=["energizing_rods"], rewards=[levels(2)])
-c.q("hardened", 4.75, 6.75, "Hardened Capacitors", [
+c.q("hardened", 10.5, 7, "Hardened Capacitors", [
     "Craft two Basic Capacitors together into a Large one, then set it among four energized steel and four dielectric paste."],
     [item("powah:capacitor_hardened", 2)], deps=["energized"], rewards=[levels(2)])
-c.q("furnator", 6.25, 6.75, "A Stronger Furnator", [
+c.q("furnator", 12.25, 8.25, "A Stronger Furnator", [
     "Two Basic Capacitors, a casing, five iron ingots and your starter Furnator make a Basic Furnator: 80 FE/t. Two Hardened Capacitors, a casing, five energized steel and the Basic Furnator make a Hardened one: 200 FE/t.",
     "",
     "Every Powah machine climbs the tiers the same way."],
-    [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "chapter_4_ember_and_steam/generator"], rewards=[levels(3)])
+    [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "generator"], rewards=[levels(3)])
 
 # Mystical Agriculture: the Inferium armor. Its start (the ores, inferium seeds and the first farm) is in chapter 2.
 c.q("prosperity", 1.75, 8.5, "Prosperity Metal", [
@@ -1353,13 +1356,81 @@ c.q("planter", 5.25, 13, "A Planter", [
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
 ch.append(c)
 
+# Oren's fuel program: the disk the Factory Manager quest (chapter 6) gives. Super Factory Manager keeps a disk's program
+# as text in its sfm:program component. Its labels and steps follow the chapter's fuel quests.
+FISSILE_PROGRAM = (
+    'NAME "Fissile Fuel"\n'
+    '\n'
+    "-- Oren Vask's fuel line. Hold the Label Gun's pull key and click this\n"
+    '-- Factory Manager to load these names, then click each block with its own.\n'
+    "--   water         Water Tanks (Super Factory Manager's), each beside two water sources\n"
+    '--   supplies      a chest of sulfur dust, fluorite and yellowcake\n'
+    '--   separator     Electrolytic Separator\n'
+    '--   vapor         Rotary Condensentrator, set to decondense\n'
+    '--   sulfur        Chemical Oxidizer: sulfur dust into sulfur dioxide\n'
+    '--   trioxide      Chemical Infuser: sulfur dioxide and oxygen\n'
+    '--   acid          Chemical Infuser: sulfur trioxide and water vapor\n'
+    '--   dissolver     Chemical Dissolution Chamber\n'
+    '--   uranium       Chemical Oxidizer: yellowcake into uranium oxide\n'
+    '--   hexafluoride  Chemical Infuser: uranium oxide and hydrofluoric acid\n'
+    '--   centrifuge    Isotopic Centrifuge\n'
+    '--   fuel          a chemical tank for the fissile fuel\n'
+    "--   hydrogen      a chemical tank for the separator's spare hydrogen\n"
+    "-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n"
+    '\n'
+    'EVERY 20 TICKS DO\n'
+    '    -- water, for the separator and the condensentrator\n'
+    '    INPUT fluid::water FROM water EACH SIDE\n'
+    '    OUTPUT fluid::water TO separator, vapor EACH SIDE\n'
+    '\n'
+    '    -- the separator: oxygen for the trioxide, hydrogen to its tank\n'
+    '    INPUT chemical:mekanism:oxygen FROM separator EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:oxygen TO trioxide EACH SIDE\n'
+    '    INPUT chemical:mekanism:hydrogen FROM separator EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:hydrogen TO hydrogen EACH SIDE\n'
+    '\n'
+    '    -- sulfur dust into sulfur dioxide, then sulfur trioxide\n'
+    '    INPUT dust_sulfur FROM supplies EACH SIDE\n'
+    '    OUTPUT dust_sulfur TO sulfur EACH SIDE\n'
+    '    INPUT chemical:mekanism:sulfur_dioxide FROM sulfur EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:sulfur_dioxide TO trioxide EACH SIDE\n'
+    '\n'
+    '    -- sulfur trioxide and water vapor into sulfuric acid\n'
+    '    INPUT chemical:mekanism:sulfur_trioxide FROM trioxide EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:sulfur_trioxide TO acid EACH SIDE\n'
+    '    INPUT chemical:mekanism:water_vapor FROM vapor EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:water_vapor TO acid EACH SIDE\n'
+    '\n'
+    '    -- fluorite dissolved in the acid: hydrofluoric acid\n'
+    '    INPUT chemical:mekanism:sulfuric_acid FROM acid EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:sulfuric_acid TO dissolver EACH SIDE\n'
+    '    INPUT fluorite_gem FROM supplies EACH SIDE\n'
+    '    OUTPUT fluorite_gem TO dissolver EACH SIDE\n'
+    '\n'
+    '    -- yellowcake into uranium oxide, and with the hydrofluoric acid, uranium hexafluoride\n'
+    '    INPUT yellow_cake_uranium FROM supplies EACH SIDE\n'
+    '    OUTPUT yellow_cake_uranium TO uranium EACH SIDE\n'
+    '    INPUT chemical:mekanism:uranium_oxide FROM uranium EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:uranium_oxide TO hexafluoride EACH SIDE\n'
+    '    INPUT chemical:mekanism:hydrofluoric_acid FROM dissolver EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:hydrofluoric_acid TO hexafluoride EACH SIDE\n'
+    '\n'
+    '    -- the centrifuge spins out the fissile fuel\n'
+    '    INPUT chemical:mekanism:uranium_hexafluoride FROM hexafluoride EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:uranium_hexafluoride TO centrifuge EACH SIDE\n'
+    '    INPUT chemical:mekanism:fissile_fuel FROM centrifuge EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:fissile_fuel TO fuel EACH SIDE\n'
+    'END\n'
+)
+
 # ---------------------------------------------------------------- 6. Half-Life
 # Chemistry runs across the top: the reaction chamber makes substrate, the condensentrator liquefies its ethene for
 # plastics (up to the Filter), and sulfur turns into sulfuric acid through the oxidizer and infuser. The Filter's own
 # lane is the middle row: lead, the suit, the dungeon and the Schematic. Below it, uranium to yellowcake, then refined
 # obsidian into Ultimate circuits, the compressor and the dissolution chamber, which with the acid and fluorite make
-# hydrofluoric acid; the centrifuge turns it all into fissile fuel. The reactor, turbine and waste reprocessing run up
-# the right side: the reactor goes in the mining dimension, and a Quantum Entangloporter sends its power home. Along
+# hydrofluoric acid; the centrifuge turns it all into fissile fuel. Super Factory Manager runs the fuel line: its quest,
+# after the condensentrator, gives Oren's programmed disk, and the acid waits for it. The reactor, turbine and waste
+# reprocessing run up the right side, with Integrated Dynamics (optional) off the reactor: the reactor goes in the mining dimension, and a Quantum Entangloporter sends its power home. Along
 # the bottom, MFFS builds up to a Wither-proof force field, the cage for the Wither. Across the top left, Mystical
 # Agriculture's next two tiers of essence and armor.
 P = {
@@ -1473,13 +1544,21 @@ c.q("oxidizer", *P["oxidizer"], "Chemical Oxidizer", [
     "A Dynamic Tank, four Infused Alloy, two Basic Control Circuits, a Basic Chemical Tank and a Personal Chest (five steel, glass, two chests and a Basic Control Circuit). It burns a solid into a gas: sulfur dust into sulfur dioxide, and later, yellowcake into uranium oxide."],
     [item("mekanism:chemical_oxidizer")], deps=["sulfur", C5 + "tank"], rewards=[levels(2)])
 c.q("chem_infuser", *P["chem_infuser"], "Chemical Infuser", [
-    "Four Infused Alloy, two Basic Control Circuits, two Basic Chemical Tanks and a Steel Casing. It mixes two gases into a third. You'll want two of them: one for the acid, and one for the uranium later."],
+    "Four Infused Alloy, two Basic Control Circuits, two Basic Chemical Tanks and a Steel Casing. It mixes two gases into a third. You'll want three: two for the acid's two steps, and one for the uranium later."],
     [item("mekanism:chemical_infuser")], deps=["oxidizer", C1 + "steel_casing"], rewards=[levels(2)])
+c.q("sfm", 10.5, -4.75, "A Factory Manager", [
+    "Oren ran his fuel line from one Factory Manager, and left its program behind: this quest's disk. A manager (chests and Inventory Cables around a repeater) moves items, fluids and Mekanism's gases between every block its Inventory Cables touch, as its disk says. The Label Gun (signs, dyes and sticks) names the blocks.",
+    "",
+    "The line: an Electrolytic Separator; a Rotary Condensentrator set to decondense; two Chemical Oxidizers, one for sulfur and one for yellowcake; three Chemical Infusers, for sulfur trioxide, sulfuric acid and uranium hexafluoride; the Dissolution Chamber and the Isotopic Centrifuge. Add Water Tanks (Super Factory Manager's: iron bars, water buckets and a pressure plate), each beside two water sources, a chest for sulfur dust, fluorite and yellowcake, and two chemical tanks, for the fuel and the spare hydrogen.",
+    "",
+    "Run Inventory Cables so every block touches them, power the machines, and put the disk in the manager. Hold the Label Gun's pull key and click the manager to load the disk's names, then click each block with its own: the disk's program, open in the manager, says which is which. The program reaches every machine on every side, so their side settings can stay as they are."],
+    [item("sfm:manager"), item("sfm:cable", 32), item("sfm:labelgun")], deps=["condensentrator"],
+    rewards=[give("sfm:disk", components={"sfm:program": FISSILE_PROGRAM}, title="Oren's fuel program"), levels(3)])
 c.q("acid", *P["acid"], "Sulfuric Acid", [
     "Three steps, all gas. In a Chemical Infuser, sulfur dioxide and oxygen make sulfur trioxide. A Rotary Condensentrator set to decondense turns water into water vapor. Then sulfur trioxide and water vapor, in an infuser, make sulfuric acid.",
     "",
-    "Each sulfur dust comes out as 100 mB of acid."],
-    [check("Sulfuric acid is flowing")], deps=["chem_infuser", "condensentrator"], rewards=[levels(3)], icon="mekanism:basic_chemical_tank")
+    "Each sulfur dust comes out as 100 mB of acid. With Oren's disk running, the Factory Manager carries every gas from step to step."],
+    [check("Sulfuric acid is flowing")], deps=["chem_infuser", "sfm"], rewards=[levels(3)], icon="mekanism:basic_chemical_tank")
 
 # Refined obsidian and Ultimate circuits
 c.q("refined_obsidian", *P["refined_obsidian"], "Refined Obsidian", [
@@ -1526,6 +1605,16 @@ c.q("fissile", *P["fissile"], "Fissile Fuel", [
 c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
     "Four lead around a Steel Casing. The smallest reactor that forms is a box 3 wide, 3 deep and 4 tall: 31 casings for the shell, and 12 more for its three ports."],
     [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", C1 + "steel_casing"], rewards=[levels(2)])
+# Integrated Dynamics, to watch the reactor. Optional.
+c.q("id_menril", 19.25, 3.75, "Menril", [
+    "A logic network keeps an eye on a reactor. Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
+    [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["fission"], optional=True, rewards=[levels(1)])
+c.q("id_logic", 21, 3.75, "Logic Networks", [
+    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
+    "",
+    "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
+    [item("integrateddynamics:cable", 8), item("integrateddynamics:logic_programmer"), item("integrateddynamics:variable", 8)], deps=["id_menril"],
+    optional=True, rewards=[levels(2)])
 c.q("mining", *P["mining"], "Somewhere Else", [
     "A reactor that overheats melts down: it blows a crater and leaves the ground around it radioactive for a very long time. Build it where that can't touch your home.",
     "",
@@ -2635,20 +2724,19 @@ REWARDS = {
         "smelter": (2, ("minecraft:raw_iron", 8)), "factory": (3, "mekanism:upgrade_speed"),
         "upgrades": (3, ("mekanism:alloy_infused", 4)), "configurator": (2, ("mekanism:ingot_steel", 2)),
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
+        "pearls": (2, ("minecraft:ender_pearl", 2)), "antenna": (3, "ironvault:range_upgrade"), "wireless": (3, ("ironvault:vault_circuit", 2)),
+        "magnet": (3, ("minecraft:ender_pearl", 2)), "sim_chamber": (3, ("hostilenetworks:prediction_matrix", 8)),
+        "matrices": (1, ("minecraft:clay_ball", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)), "collector": (1, ("minecraft:obsidian", 4)),
     },
     "chapter_4_ember_and_steam": {
         "lava_boat": (1, ("minecraft:crimson_planks", 8)),
         "witch_village": (2, ("minecraft:milk_bucket", 1)),
         "nether_trial": (2, ("minecraft:trial_key", 2)),
-        "barterer": (2, ("minecraft:gold_ingot", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)),
-        "collector": (1, ("minecraft:obsidian", 4)), "pump": (2, ("minecraft:bucket", 2)),
-        "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
-        "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
+        "barterer": (2, ("minecraft:gold_ingot", 8)), "pump": (2, ("minecraft:bucket", 2)),
+        "bastion": (3, ("minecraft:diamond", 7)),
         "journal": (5, ("minecraft:gold_ingot", 8)), "flint_steel": (1, ("minecraft:flint", 4)), "nether": (3, "minecraft:golden_helmet"),
         "piglins": (1, ("minecraft:gold_ingot", 4)), "barter": (3, potion("fire_resistance", 2)),
-        "pearls": (2, ("minecraft:ender_pearl", 2)), "antenna": (3, "ironvault:range_upgrade"), "wireless": (3, ("ironvault:vault_circuit", 2)),
-        "magnet": (3, ("minecraft:ender_pearl", 2)),
-        "sim_chamber": (3, ("hostilenetworks:prediction_matrix", 8)), "fabricator": (3, ("minecraft:redstone", 16)),
+        "fabricator": (3, ("minecraft:redstone", 16)),
         "totems": (5, ("minecraft:experience_bottle", 8)),
         "debris": (3, ("minecraft:golden_carrot", 8)), "netherite": (4, ("minecraft:gold_ingot", 4)),
         "quartz": (2, ("minecraft:quartz", 8)), "deltas": (3, ("minecraft:magma_cream", 2)), "portal": (3, ("minecraft:obsidian", 4)),
@@ -2657,8 +2745,6 @@ REWARDS = {
         "clumps": (2, ("minecraft:raw_iron", 9)), "crusher": (3, ("minecraft:redstone", 8)), "tripling": (4, "mekanism:upgrade_speed"),
         "electrolytic_core": (2, ("mekanism:alloy_infused", 4)), "separator": (3, "mekanism:basic_chemical_tank"),
         "oxygen": (2, ("mekanism:basic_pressurized_tube", 8)),
-        "paste": (1, ("minecraft:clay_ball", 8)), "rods": (1, ("minecraft:iron_bars", 6)), "casing": (2, ("minecraft:iron_ingot", 4)),
-        "capacitors": (2, "minecraft:redstone_block"), "generator": (3, ("minecraft:coal_block", 4)),
         "relic": (20, ("minecraft:netherite_scrap", 2)), "vault": (25,),
         "blazes": (3, ("minecraft:snowball", 16)), "brewing": (2, ("minecraft:glass_bottle", 6)), "wart": (2, ("minecraft:soul_sand", 8)),
         "potions": (3, ("minecraft:glowstone_dust", 8)), "blaze_farm": (5, ("minecraft:blaze_rod", 8)),
@@ -2676,6 +2762,8 @@ REWARDS = {
         "dyes": (1, ("minecraft:white_dye", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "paste": (1, ("minecraft:clay_ball", 8)), "rods": (1, ("minecraft:iron_bars", 6)), "casing": (2, ("minecraft:iron_ingot", 4)),
+        "capacitors": (2, "minecraft:redstone_block"), "generator": (3, ("minecraft:coal_block", 4)),
         "trophy": (1, ("minecraft:experience_bottle", 8)),
         "diamond_jetpack": (2, ("minecraft:diamond", 4)),
         "planter": (1, ("minecraft:hopper", 1)),
@@ -2702,6 +2790,7 @@ REWARDS = {
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {
+        "sfm": (3, ("sfm:cable", 16)), "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
         "tiered_crystals": (1, ("mysticalagriculture:prosperity_shard", 16)), "ma_automation": (2, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "geiger": (2, ("minecraft:orange_dye", 3)),
         "hazmat": (4, potion("night_vision", 2)), "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),

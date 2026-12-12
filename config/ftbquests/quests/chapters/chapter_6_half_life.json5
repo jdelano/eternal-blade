@@ -704,10 +704,82 @@
 			]
 		},
 		{
+			id: "50683928B090AAA5",
+			x: 10.5,
+			y: -4.75,
+			dependencies: ["431E617FDB8578DA"],
+			tasks: [
+				{
+					id: "7D44ED73142B5B5A",
+					type: "item",
+					item: {
+						id: "sfm:manager",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "487AF678EB9FD1E2",
+					type: "item",
+					item: {
+						id: "sfm:cable",
+						count: 1
+					},
+					count: 32,
+					consume_items: false
+				},
+				{
+					id: "22CB7BDB7C51E1DD",
+					type: "item",
+					item: {
+						id: "sfm:labelgun",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "262B9CECE686952D",
+					type: "item",
+					item: {
+						id: "sfm:disk",
+						count: 1,
+						components: {
+							"sfm:program": "NAME \"Fissile Fuel\"\n\n-- Oren Vask's fuel line. Hold the Label Gun's pull key and click this\n-- Factory Manager to load these names, then click each block with its own.\n--   water         Water Tanks (Super Factory Manager's), each beside two water sources\n--   supplies      a chest of sulfur dust, fluorite and yellowcake\n--   separator     Electrolytic Separator\n--   vapor         Rotary Condensentrator, set to decondense\n--   sulfur        Chemical Oxidizer: sulfur dust into sulfur dioxide\n--   trioxide      Chemical Infuser: sulfur dioxide and oxygen\n--   acid          Chemical Infuser: sulfur trioxide and water vapor\n--   dissolver     Chemical Dissolution Chamber\n--   uranium       Chemical Oxidizer: yellowcake into uranium oxide\n--   hexafluoride  Chemical Infuser: uranium oxide and hydrofluoric acid\n--   centrifuge    Isotopic Centrifuge\n--   fuel          a chemical tank for the fissile fuel\n--   hydrogen      a chemical tank for the separator's spare hydrogen\n-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n\nEVERY 20 TICKS DO\n    -- water, for the separator and the condensentrator\n    INPUT fluid::water FROM water EACH SIDE\n    OUTPUT fluid::water TO separator, vapor EACH SIDE\n\n    -- the separator: oxygen for the trioxide, hydrogen to its tank\n    INPUT chemical:mekanism:oxygen FROM separator EACH SIDE\n    OUTPUT chemical:mekanism:oxygen TO trioxide EACH SIDE\n    INPUT chemical:mekanism:hydrogen FROM separator EACH SIDE\n    OUTPUT chemical:mekanism:hydrogen TO hydrogen EACH SIDE\n\n    -- sulfur dust into sulfur dioxide, then sulfur trioxide\n    INPUT dust_sulfur FROM supplies EACH SIDE\n    OUTPUT dust_sulfur TO sulfur EACH SIDE\n    INPUT chemical:mekanism:sulfur_dioxide FROM sulfur EACH SIDE\n    OUTPUT chemical:mekanism:sulfur_dioxide TO trioxide EACH SIDE\n\n    -- sulfur trioxide and water vapor into sulfuric acid\n    INPUT chemical:mekanism:sulfur_trioxide FROM trioxide EACH SIDE\n    OUTPUT chemical:mekanism:sulfur_trioxide TO acid EACH SIDE\n    INPUT chemical:mekanism:water_vapor FROM vapor EACH SIDE\n    OUTPUT chemical:mekanism:water_vapor TO acid EACH SIDE\n\n    -- fluorite dissolved in the acid: hydrofluoric acid\n    INPUT chemical:mekanism:sulfuric_acid FROM acid EACH SIDE\n    OUTPUT chemical:mekanism:sulfuric_acid TO dissolver EACH SIDE\n    INPUT fluorite_gem FROM supplies EACH SIDE\n    OUTPUT fluorite_gem TO dissolver EACH SIDE\n\n    -- yellowcake into uranium oxide, and with the hydrofluoric acid, uranium hexafluoride\n    INPUT yellow_cake_uranium FROM supplies EACH SIDE\n    OUTPUT yellow_cake_uranium TO uranium EACH SIDE\n    INPUT chemical:mekanism:uranium_oxide FROM uranium EACH SIDE\n    OUTPUT chemical:mekanism:uranium_oxide TO hexafluoride EACH SIDE\n    INPUT chemical:mekanism:hydrofluoric_acid FROM dissolver EACH SIDE\n    OUTPUT chemical:mekanism:hydrofluoric_acid TO hexafluoride EACH SIDE\n\n    -- the centrifuge spins out the fissile fuel\n    INPUT chemical:mekanism:uranium_hexafluoride FROM hexafluoride EACH SIDE\n    OUTPUT chemical:mekanism:uranium_hexafluoride TO centrifuge EACH SIDE\n    INPUT chemical:mekanism:fissile_fuel FROM centrifuge EACH SIDE\n    OUTPUT chemical:mekanism:fissile_fuel TO fuel EACH SIDE\nEND\n"
+						}
+					}
+				},
+				{
+					id: "1E985D204552284F",
+					type: "item",
+					item: {
+						id: "sfm:cable",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "5F55DA0507CD0A2C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "6B42A491A4E5AA1D",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "3CCDD1FC5241D165",
 			x: 10.5,
 			y: -3.25,
-			dependencies: ["115D66D0703DF64C", "431E617FDB8578DA"],
+			dependencies: ["115D66D0703DF64C", "50683928B090AAA5"],
 			icon: {
 				id: "mekanism:basic_chemical_tank",
 				count: 1
@@ -1307,6 +1379,112 @@
 				},
 				{
 					id: "550A27B891EC5049",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0DD30D055F3A5B60",
+			x: 19.25,
+			y: 3.75,
+			dependencies: ["02D35A31F219994D"],
+			optional: true,
+			tasks: [
+				{
+					id: "717DE4D69BD4B4F6",
+					type: "item",
+					item: {
+						id: "integrateddynamics:crystalized_menril_chunk",
+						count: 1
+					},
+					count: 18,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "37D3D74501827FF1",
+					type: "item",
+					item: {
+						id: "integrateddynamics:menril_sapling",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5E376A1D6252C392",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "02136C7FBF64DEE8",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "54CD69E90A585C75",
+			x: 21,
+			y: 3.75,
+			dependencies: ["0DD30D055F3A5B60"],
+			optional: true,
+			tasks: [
+				{
+					id: "753EC861442CAF46",
+					type: "item",
+					item: {
+						id: "integrateddynamics:cable",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				},
+				{
+					id: "034E530EFD767577",
+					type: "item",
+					item: {
+						id: "integrateddynamics:logic_programmer",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "085AF8C7908CBFE8",
+					type: "item",
+					item: {
+						id: "integrateddynamics:variable",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "66F39552D33A6543",
+					type: "item",
+					item: {
+						id: "minecraft:paper",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "58A99676C130F5F7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5985D01EADBB414A",
 					type: "xp_levels",
 					xp_levels: 2
 				}
