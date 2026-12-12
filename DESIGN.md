@@ -1534,7 +1534,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 - [x] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
   *Built,* optional: Pipes (chapter 2, off the Energy Cube), Modular Routers (chapter 3, off the Smelting Factory),
   Lasers and A Factory Manager (chapter 4, after Ore Tripling).
-- [ ] Mining Gadgets, Additional Enchanted Miner: mining (chapters 5 and 6).
+- [x] Mining Gadgets, Additional Enchanted Miner: mining. *Built,* optional, in chapter 3 (they need only diamonds,
+  obsidian and power): Mining Gadget off Diamonds!, A Quarry off Obsidian.
 - [ ] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
   automation, beside Mystical Agriculture.
 - [ ] Building Gadgets, Charging Gadgets.

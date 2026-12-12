@@ -46,7 +46,7 @@ hash = "4c52903286ef622bb51ee099c57dfe35fd95a2718658f7afe12f8fbf849f2d38"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "ce2af995a0cc4e8163f50524bd4f8337f9c27a013cb4cd5b9ff9d2115c6ae5a3"
+hash = "70acc8f64f32410184f76d0797d27d13163def09cb45c5df2f926195a0164b76"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
@@ -102,7 +102,7 @@ hash = "f8814c1057c4fd1fc8159d0932f92cd4b1f1040e1cc961176f5586ed04874a59"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "2a2d853bdbb60b3a845e29556041635e371641f2a3c49636001c2f9a09d01d13"
+hash = "d84f7e3c76443d14ec841aec1d0a8bc4c8a7d50be8b5b2c7daf2a81374fe679a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"

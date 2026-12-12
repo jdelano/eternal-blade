@@ -1490,6 +1490,111 @@
 					xp_levels: 1
 				}
 			]
+		},
+		{
+			id: "12265ECBAC444B1E",
+			x: 2.25,
+			y: 3,
+			dependencies: ["2E2E20FC237C81AE"],
+			optional: true,
+			tasks: [
+				{
+					id: "6B2298CC40C0AF1F",
+					type: "item",
+					item: {
+						id: "mininggadgets:mininggadget",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "22F42BA14E904A5D",
+					type: "item",
+					item: {
+						id: "mininggadgets:modificationtable",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5E6584BB1300A4F0",
+					type: "item",
+					item: {
+						id: "minecraft:lapis_lazuli",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "1FD4193EAFC4E452",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "305E76F431CF13F1",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "61320DE29D66C86E",
+			x: 5.25,
+			y: 3.75,
+			dependencies: ["533B95D91F2F08D9"],
+			optional: true,
+			tasks: [
+				{
+					id: "53F5EBD6BD11D797",
+					type: "item",
+					item: {
+						id: "quarryplus:quarry",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "427E909E223B6B3F",
+					type: "item",
+					item: {
+						id: "quarryplus:marker",
+						count: 1
+					},
+					count: 3,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2495568A79AB0092",
+					type: "item",
+					item: {
+						id: "minecraft:glowstone_dust",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "49E951BF78DD3F03",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "327A801AF6B27C59",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
 		}
 	],
 	quest_links: [ ],

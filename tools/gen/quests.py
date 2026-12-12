@@ -722,6 +722,13 @@ c.q("routers", 3.5, 4.5, "Modular Routers", [
     "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
     [item("modularrouters:modular_router"), item("modularrouters:puller_module_1"), item("modularrouters:sender_module_1")], deps=["factory"],
     optional=True, rewards=[levels(1)])
+# Mining Gadgets and Additional Enchanted Miner's quarry: digging with power. Optional.
+c.q("mining_gadget", 2.25, 3, "Mining Gadget", [
+    "Mining Gadgets digs with a laser, a whole area at a time, on power. Craft an Empty Upgrade (redstone, lapis, diamonds and a glass pane) into the gadget with diamonds, iron, gold and redstone, and charge it in any charger. A Modification Table takes upgrades in and out: size, range, Fortune or Silk Touch, a magnet, and more."],
+    [item("mininggadgets:mininggadget"), item("mininggadgets:modificationtable")], deps=["diamonds"], optional=True, rewards=[levels(2)])
+c.q("quarry", 5.25, 3.75, "A Quarry", [
+    "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
+    [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
@@ -2229,6 +2236,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
     },
     "chapter_3_shrouded_manor": {
+        "mining_gadget": (2, ("minecraft:lapis_lazuli", 8)), "quarry": (3, ("minecraft:glowstone_dust", 8)),
         "routers": (1, ("minecraft:gold_nugget", 9)),
         "journal": (5, ("minecraft:emerald", 4)),
         "fruit": (1, ("minecraft:melon_seeds", 4)), "golden_apple": (2, ("minecraft:apple", 2)),
