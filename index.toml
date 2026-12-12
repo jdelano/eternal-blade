@@ -635,7 +635,7 @@ metafile = true
 
 [[files]]
 file = "mods/applied-energistics-2.pw.toml"
-hash = "e6e927ab9a117b5648baac07b5bd21180fcadd98993a659d8562fca8589b734a"
+hash = "2f69dd99c4f7705db34cac1ad88d9d3db80889babbbe5d617473e79c86dc9df4"
 metafile = true
 
 [[files]]
@@ -730,7 +730,7 @@ metafile = true
 
 [[files]]
 file = "mods/collective.pw.toml"
-hash = "d3b480f9713c7305aaba88d2d231b50a19a00f3fc99fcdf2b4612565335b6756"
+hash = "1d6e547b2bcacec309ecbb2c9a3600ada669fe4f050c5df0d496198e64233b68"
 metafile = true
 
 [[files]]
@@ -795,7 +795,7 @@ metafile = true
 
 [[files]]
 file = "mods/croptopia.pw.toml"
-hash = "1c9aceb292a27eff6d12a4232472bf887a438417c58618260ac649889af378d7"
+hash = "68489cb412d53a95bfbf9256bc85c161410b8840f83397e6fbece5c49b486760"
 metafile = true
 
 [[files]]
@@ -885,7 +885,7 @@ metafile = true
 
 [[files]]
 file = "mods/euphoria-patches.pw.toml"
-hash = "4ef4b978815ab78a1f2cd55f3710e3cbb3e1ad712d00648ae4ad032568d24363"
+hash = "a2b11240a0e220e8e7d1ae96b93e1da01c4fc747e2c6ed90f847a880cc89fae2"
 metafile = true
 
 [[files]]
@@ -995,7 +995,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-ranks-forge.pw.toml"
-hash = "4ff9abf8e2039915e2cdd3c1267bc0c4c532e19d6a4764acc6636d301ccac7b1"
+hash = "ec12c4faf47cdf8902bd597f8d675896d76cc0cca9807fb8efba1f1b12cd1bc4"
 metafile = true
 
 [[files]]
@@ -1105,7 +1105,7 @@ metafile = true
 
 [[files]]
 file = "mods/iris-search.pw.toml"
-hash = "a4122dc2181c6430ca03bfbf4119dacb646f1be67d58a792787afdbf1a20004c"
+hash = "9b4bcfe45abc7ea98289504711450332a1d34b86d1c8b3cae3e23de79f66db5d"
 metafile = true
 
 [[files]]
@@ -1125,7 +1125,7 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "f7494cacbb8035c1374ae97602aaa563855fc15140f63efe63724f07415059f3"
+hash = "973361082106d33a79bc91dc816ca757923f4d7810ad0be55c509e7263fe5779"
 metafile = true
 
 [[files]]
@@ -1300,7 +1300,7 @@ metafile = true
 
 [[files]]
 file = "mods/mezzconfig.pw.toml"
-hash = "5f83558dffbf8e11c0beeaec13fdc4af97fc079b06afef8448852b91ee1bee4e"
+hash = "b0bd22560e056cbab3d8ea98731e32cb5ef4e08f31d4764a9852933062ff8412"
 metafile = true
 
 [[files]]
@@ -1315,12 +1315,12 @@ metafile = true
 
 [[files]]
 file = "mods/modern-mekanism-generators.pw.toml"
-hash = "8b5884cb88919dc0d0156df817f133531b119a7b6ed224bae0c7ba7d272bd0e2"
+hash = "2b0be59493777b1764163402ebe6a0938e11955f37d3598a29b80469e7f63e9c"
 metafile = true
 
 [[files]]
 file = "mods/modern-mekanism.pw.toml"
-hash = "ffaec63b4b377a6cd2597d32ed68bc01ce27fcde12f55ce9f2e729a81ea65428"
+hash = "e8394ccdc5dfd072b326ceec81f975a3621ea0c102baf9027bec9e90b63d312c"
 metafile = true
 
 [[files]]
@@ -1500,27 +1500,27 @@ metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "0d776b3215ee40cb0a8e07eb15c612f1ba363a2bd864a7bd625f125badb659c6"
+hash = "eb1bb92277adb2195769d0e90dc09a2c32a61b2e67f94240a9afffe1c4838c80"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
-hash = "2c1c6036cc97331c91a7cb2245fe1a564d1c78e7b96591c36c3c5b14120bfa9f"
+hash = "26e3bead786bd2094e4394d158bbd996aab20a4d272362727229baf55ed1afb5"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-storage-in-motion.pw.toml"
-hash = "fd3f576b8e9eb0d44b8f99f1ee8517b6fbf1302fe656fda26a90d39443b96eff"
+hash = "4a2ce04c4797fb820571fee457c897724c071943540ea5a737eedf972a620f78"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
-hash = "91b4e2a7d1c373155e093fb9e66a5d88dec0bafb6353c8a57d79b75c37c113fa"
+hash = "25c08b90d96e55cf695afbae803d6d4f933146ac390ef8cab73ef6d382f770b6"
 metafile = true
 
 [[files]]
 file = "mods/spark.pw.toml"
-hash = "d65ad29b9e9d012fea220ae2cf269441310ae71126ad0466bef347d299de5f94"
+hash = "e62279f0ce69bad426ec7c4680c34660c9d4e49d61595f85ae2ae02d6c09f128"
 metafile = true
 
 [[files]]
@@ -1595,7 +1595,7 @@ metafile = true
 
 [[files]]
 file = "mods/training-dummy.pw.toml"
-hash = "821d3f9b01ac0078042e782a5fe49de6a183120a3d7be3f93f4b3ae938379929"
+hash = "0e9733d4f6c26f4fe89969afe70e1872806eb0e661cd195a3e3d4ae469854645"
 metafile = true
 
 [[files]]
@@ -1645,7 +1645,7 @@ metafile = true
 
 [[files]]
 file = "mods/wds-selling-bin.pw.toml"
-hash = "2df9a6fbec7bec68ef5908df54e56431464c12aaf483c04ba7f56c50b6feb185"
+hash = "c7d6575af7a9d4a81d1e2e8907d2aa0d544a7877a40865cfcf2dbef5ea350ce0"
 metafile = true
 
 [[files]]

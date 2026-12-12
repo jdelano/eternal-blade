@@ -1,13 +1,13 @@
 name = "Training Dummy"
-filename = "trainingdummy-1.10.0-mc26.1.2.jar"
+filename = "trainingdummy-1.11.0-mc26.1.2.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "bbd312417a31b74076255f7e740bca949dc75543"
+hash = "53262f49ed853e9b4815aa0f486bc291398e766e"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10106293
+file-id = 10153805
 project-id = 1650278

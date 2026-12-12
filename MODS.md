@@ -20,7 +20,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
 ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
-upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so watch it closely in play testing.
+upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so watch it closely in play testing.
 
 ## Left out of ATM 11
 

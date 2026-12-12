@@ -1,13 +1,13 @@
 name = "spark"
-filename = "spark-1.10.187-neoforge.jar"
+filename = "spark-1.10.199-neoforge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "be5c8cf137b1bcaa5627a85c7cfe83da846e9e36"
+hash = "62dacce525bee56dac1200612aea31243a23814b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8918574
+file-id = 10143618
 project-id = 361579
