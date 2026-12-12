@@ -114,6 +114,34 @@ LONG_LINE = 6.0
 CONTROL_OFFSET = 1.5 / 1.75 / 2
 
 
+def apply_text_overrides(chapters, path):
+    """Puts John's own wording (tools/gen/quest_text.toml) in place of the generator's: a quest's title, subtitle and
+    text, keyed "chapter/quest", or a chapter's title and subtitle, keyed by the chapter alone. Each line of a text is
+    a line in the book (FTB wraps long ones); a blank line leaves a gap. An entry for a quest or chapter that no longer
+    exists, or a field it doesn't know, stops the build, so a renamed quest can't lose its wording quietly."""
+    if not os.path.exists(path): return
+    import tomllib
+    with open(path, "rb") as f:
+        entries = tomllib.load(f)
+    by_key = {c.key: c for c in chapters}
+    for key, fields in entries.items():
+        chapter_key, _, quest_key = key.partition("/")
+        assert chapter_key in by_key, f'{path}: no chapter "{chapter_key}" (from "{key}")'
+        c = by_key[chapter_key]
+        if not quest_key:
+            unknown = set(fields) - {"title", "subtitle"}
+            assert not unknown, f'{path}: "{key}" has {sorted(unknown)}; a chapter takes title and subtitle'
+            if "title" in fields: c.title = fields["title"]
+            if "subtitle" in fields: c.subtitle = fields["subtitle"]
+            continue
+        q = next((q for q in c.quests if q["key"] == quest_key), None)
+        assert q, f'{path}: chapter "{chapter_key}" has no quest "{quest_key}"'
+        unknown = set(fields) - {"title", "subtitle", "text"}
+        assert not unknown, f'{path}: "{key}" has {sorted(unknown)}; a quest takes title, subtitle and text'
+        if "title" in fields: q["title"] = fields["title"]
+        if "subtitle" in fields: q["subtitle"] = fields["subtitle"]
+        if "text" in fields: q["desc"] = [line.strip() for line in fields["text"].strip("\n").split("\n")]
+
 def build(chapters, out, tables=()):
     qdir = os.path.join(out, "config/ftbquests/quests")
     os.makedirs(os.path.join(qdir, "chapters"), exist_ok=True)

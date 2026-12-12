@@ -40,6 +40,7 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Enderthing | DimStorage does shared chests, and tanks too |
 | Sophisticated Storage, Sophisticated Storage in Motion | Removed by choice: only Sophisticated Backpacks (and the Sophisticated Core it needs) stays. Functional Storage's drawers, Iron Vault and DimStorage cover storage, and nothing else in the pack needed either mod |
 | Cobblegen Galore | Removed by choice: no recipe in the pack takes more than 8 cobblestone, nothing uses compressed stone, and mining (Ultimine, the Mining Gadget, the quarry) or a plain cobblestone generator gives more than enough |
+| wd's Selling Bin | Removed by choice: it ships with no prices and no currency, so it did nothing, and paying Meridian Marks would make them endless. Farming for Blockheads' Shipping Bin already buys crops for emeralds |
 | Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
@@ -361,7 +362,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Utilitarian
 - Villages&Pillages
 - Waystones
-- wd's Selling Bin
 - When Dungeons Arise - Forge!
 - Wither Skeleton Tweaks
 - WITS (What Is This Structure?)

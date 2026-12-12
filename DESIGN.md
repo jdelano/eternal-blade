@@ -1575,9 +1575,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   backpacks stay.
 - [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built,* optional: A Barterer, after
   Bartering.
-- [ ] Farming for Blockheads' market, wd's Selling Bin. *Built,* optional: A Market (chapter 3, off Villagers). The
-  Selling Bin does nothing until a datapack gives it prices and a currency, and none is enabled (it ships optional
-  ones: emeralds as the currency, foods and enchanted books as things to sell). Enable some, or drop the mod.
+- [x] Farming for Blockheads' market. *Built,* optional: A Market (chapter 3, off Villagers). wd's Selling Bin was
+  removed instead: it had no prices or currency, and Farming for Blockheads' Shipping Bin already buys crops.
 
 **Exploration**
 - [x] When Dungeons Arise, Towns and Towers, Villages&Pillages, Underground Villages, Underwater Village, Nether Trials
@@ -1630,5 +1629,3 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 ## Remind John later
 
 - **Agritech: Evolved:** play with it and decide whether to keep it, maybe with its planters behind tiered recipes.
-- **wd's Selling Bin:** set it up to buy items for Meridian Marks, or remove it. It ships with no prices and no
-  currency, so until a datapack gives it some it does nothing.

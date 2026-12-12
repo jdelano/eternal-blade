@@ -188,6 +188,12 @@ you edit the quest book in game, treat those files as the source and stop using 
 there first). Quest IDs come from each quest's key in `quests.py`, so regenerating keeps everyone's quest progress. The textures
 need Pillow (`pip install pillow`). After regenerating the quests, run `packwiz refresh`.
 
+To reword a quest yourself, put the new wording in `tools/gen/quest_text.toml` rather than editing `quests.py` or the
+book in game. Its header shows the format: an entry per quest, named `chapter/quest` (for example
+`hearth_and_home/hub`), with any of `title`, `subtitle` and `text`. `quests.py` applies the file last, so its wording
+always wins, and nobody else edits it, so your changes can't collide with anyone's. If a quest you've reworded is
+renamed or removed, `quests.py` stops and says which entry to fix. It needs Python 3.11 or newer.
+
 Screenshots in quests (such as the Thermal Evaporation Plants in "Lithium and Tritium") are PNGs in
 `mod/src/main/resources/assets/eternalblade/textures/quests/`, so they ship inside the companion mod. To add one, scale it
 to about 1000 pixels wide, save it there as `<name>.png`, and put `picture("<name>")` on its own line in the quest's

@@ -2636,6 +2636,8 @@ def pay_out():
             total += marks
     return total
 
+# John's own wording, which wins over the text above (see the file's header).
+apply_text_overrides(ch, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quest_text.toml"))
 marks_total = pay_out()
 out = sys.argv[1]
 qdir = os.path.join(out, "config/ftbquests/quests")

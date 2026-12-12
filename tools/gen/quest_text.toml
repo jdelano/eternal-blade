@@ -1,0 +1,28 @@
+# John's own wording for the quest book. Whatever is here replaces the generator's text (tools/gen/quests.py) the
+# next time the book is generated. Claude doesn't edit this file, so nothing you write here gets overwritten.
+#
+# One entry per quest, named "chapter/quest" (the names are in quests.py: c.q("hub", ... in the hearth_and_home
+# chapter is "hearth_and_home/hub"). Give only the parts you want to change:
+#
+#   title    = "The quest's name"
+#   subtitle = "The small line under the name"
+#   text     = """
+#   Each line here is a line in the book; the game wraps long lines itself.
+#
+#   A blank line leaves a gap between paragraphs.
+#   """
+#
+# A chapter's own title and subtitle go under the chapter's name alone, e.g. ["hearth_and_home"].
+# If a quest is renamed or removed, the build stops and names the entry here, so nothing is lost quietly.
+#
+# Then regenerate and refresh (Python 3.11 or newer):
+#   python3 -I tools/gen/quests.py .
+#   packwiz refresh
+
+["hearth_and_home/hub"]
+title = "Hearth and Home"
+text = """
+The Meridian left you a world to save, not a house to live in. This chapter is for the house: the furniture, doors, roofs, glass, lights and tools this pack carries for building, one family at a time.
+
+Nothing in the story needs any of it, and every quest here is optional. Each pays a little, like everything in this book.
+"""

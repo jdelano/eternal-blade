@@ -1673,11 +1673,6 @@ hash = "7995f0abe1f7046244bd00762dbffc3770d223b019791be1be3b211dc358f98d"
 metafile = true
 
 [[files]]
-file = "mods/wds-selling-bin.pw.toml"
-hash = "c7d6575af7a9d4a81d1e2e8907d2aa0d544a7877a40865cfcf2dbef5ea350ce0"
-metafile = true
-
-[[files]]
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "0cd75ffafb20ec9048044e337b8c1720ee471a426c4dc6c389ba9a5765052bae"
 metafile = true
