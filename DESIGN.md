@@ -1515,14 +1515,19 @@ from the same list of mods.
   on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
   `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
   `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
-- **The main theme, "Blocks at Dusk"** (`client/ThemeMusic`, `registry/ModSounds`): about three minutes, made on Suno
-  with John's Pro plan, which gives a commercial licence for songs made while subscribed. `tools/gen/music/PROMPTS.md`
-  has the theme's prompt (gentle piano and pads, a darker middle, the melody returning hopeful) and the prompts for
-  its variations still to make: Halcyon, the Fold's fight, the ending and a short sting. It plays in place of
-  vanilla's menu music, on the title screen and every other screen shown with no world loaded, and under the legend's
-  telling and the ending; in a world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`;
-  `tools/gen/music.py` brings it to -20 LUFS (between vanilla's menu and game music; it came at -16) and writes it as
-  Ogg Vorbis.
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), four tracks and a sting made on Suno with John's
+  Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
+  vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
+  telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
+  Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
+  ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
+  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
+  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text. Elsewhere in a
+  world, vanilla's game music plays as before. The sting, six seconds, plays the first time each vault door is opened
+  in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks, on the Music slider over whatever
+  else is playing. `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
+  `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at
+  -15 to -17) and writes it as Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

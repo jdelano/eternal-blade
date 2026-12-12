@@ -7,10 +7,14 @@ vanilla's. Music generators and streaming services master louder (theme.mp3 came
 loudness is measured on a first pass and applied exactly on the second (ffmpeg's loudnorm).
 
 The tracks, and where they play (client/ThemeMusic):
-- theme: the main theme, "Blocks at Dusk". The title screen and every other menu, the legend's telling
-  (client/IntroScreen) and the ending (client/fold/EndingScreen).
+- theme: the main theme, "Blocks at Dusk". The title screen and every other menu, and the legend's telling
+  (client/IntroScreen).
+- halcyon: Halcyon's tune, "Islands at Dusk", the main theme's melody slower and lonelier. While in Halcyon.
+- entropy: the fight with Entropy, "Cracked Violet Stone". In the Fold while Entropy's bar is up, over and over.
+- ending: the ending, "The Final Homecoming", the theme at its fullest. Under the closing text (client/fold/EndingScreen).
+- vault: the sting, six seconds, the first time a vault's door opens in a world (block/VaultDoorBlock).
 
-usage: python3 -I tools/gen/music.py <pack dir>   (needs ffmpeg with libvorbis)
+usage: python3 -I tools/gen/music.py <pack dir> [--all]   (needs ffmpeg with libvorbis)
 """
 import json, os, subprocess, sys
 
@@ -43,9 +47,16 @@ def main(pack):
     os.makedirs(out, exist_ok=True)
     for name in sorted(os.listdir(sources)):
         stem, ext = os.path.splitext(name)
-        if ext.lower() in (".mp3", ".wav", ".flac", ".ogg"):
-            convert(os.path.join(sources, name), os.path.join(out, stem + ".ogg"))
+        if ext.lower() not in (".mp3", ".wav", ".flac", ".ogg"):
+            continue
+        source, target = os.path.join(sources, name), os.path.join(out, stem + ".ogg")
+        # The encoder stamps every file with a random serial number, so a track converted again changes even when
+        # its sound doesn't: leave alone any whose .ogg is newer than its source (--all converts them anyway).
+        if "--all" not in sys.argv and os.path.exists(target) and os.path.getmtime(target) >= os.path.getmtime(source):
+            print(f"{stem}.ogg: up to date")
+            continue
+        convert(source, target)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    main(next((a for a in sys.argv[1:] if not a.startswith("--")), "."))

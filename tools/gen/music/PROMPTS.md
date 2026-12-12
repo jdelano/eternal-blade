@@ -12,7 +12,7 @@ Make the tracks while subscribed: Suno doesn't license songs made before.
 ## theme.mp3: the main theme, "Blocks at Dusk"
 
 Made on Suno with a Pro plan, which gives a commercial licence for songs made while subscribed. Plays on the title
-screen and every other screen with no world loaded, under the legend's telling and under the ending.
+screen and every other screen with no world loaded, and under the legend's telling.
 
 **Style:** ambient instrumental, gentle solo piano, warm analog synth pads, soft strings, slow tempo around 70 bpm,
 wistful and hopeful, spacious reverb, video game soundtrack
@@ -26,12 +26,14 @@ something dangerous is stirring far away. Then it clears, and the opening piano 
 before. It ends quietly on a held piano chord that fades into the pads. No vocals, no lyrics, no drums or percussion.
 Gentle throughout and never loud, so it can sit under gameplay. About two and a half minutes long.
 
-## Variations, not made yet
+## Variations
 
-Make each from the main theme with the generator's cover, remix or extend feature where it has one, so the melody
+All are made. Make each from the main theme with the generator's cover, remix or extend feature where it has one, so the melody
 carries over.
 
-### Halcyon (chapter 7), while in Halcyon
+### halcyon.mp3: Halcyon (chapter 7), "Islands at Dusk", while in Halcyon
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** ambient instrumental, melancholic solo piano, airy synth pads, distant thunder, slow 60 bpm, vast and
 lonely, spacious reverb, video game soundtrack
@@ -44,7 +46,9 @@ and then a high, glassy bell tone echoes the melody, like something left behind 
 Beautiful but sad. No vocals, no drums. About three minutes, ending as quietly as it began so it can play again without
 a jump.
 
-### The Fold, during the fight with Entropy
+### entropy.mp3: the Fold, during the fight with Entropy, "Cracked Violet Stone"
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** dark orchestral, driving low strings, deep synth bass, heavy taiko and timpani, distorted pulses, choir,
 tense, epic boss battle, 120 bpm, video game soundtrack
@@ -58,7 +62,9 @@ a reminder of what's at stake, before everything crashes back in harder. Relentl
 choir only. About three minutes, staying at full intensity to the end with no big finale, so it can repeat for as long
 as the fight lasts.
 
-### The ending, under the closing text
+### ending.mp3: the ending, under the closing text, "The Final Homecoming"
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** cinematic orchestral, warm solo piano, soaring strings, gentle choir, emotional, triumphant then peaceful,
 72 bpm, video game soundtrack
@@ -70,7 +76,9 @@ emotional, the theme at its most complete. After the peak it settles down again,
 is left, playing the melody one last time, slower. It ends on a long, soft, hopeful chord. Gratitude and rest, a sense
 of coming home. No lyrics. About three and a half minutes.
 
-### A short sting, when a vault opens or a Relic is made
+### vault.mp3: the sting, the first time a vault's door opens
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** short orchestral fanfare, bright piano, shimmering bells, warm strings swell, magical, triumphant, video
 game reward sound

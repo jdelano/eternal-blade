@@ -192,6 +192,8 @@ public class Entropy extends EntropyMonster {
         setId(ENTITY_COUNTER.getAndAdd(parts.length + 1) + 1);
         this.xpReward = 500;
         bossEvent.setDarkenScreen(true);
+        // Players' games play the fight's music while this bar is up in the Fold (client.ThemeMusic).
+        bossEvent.setPlayBossMusic(true);
         setPersistenceRequired();
     }
 

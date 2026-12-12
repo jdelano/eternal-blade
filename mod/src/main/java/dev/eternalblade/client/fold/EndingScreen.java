@@ -21,8 +21,8 @@ import org.lwjgl.glfw.GLFW;
  * The ending, once Ada and the player are out of the Fold: the pack's name, then its last words rolling up the screen
  * like the credits, over the dark. Its text is lang entries, {@code ending.eternalblade.<n>} from 1 on, a paragraph
  * each; one starting {@code "# "} is a heading, centered, and one starting {@code "* "} a line centered right under the
- * one before (a name in a list). Holding space or Ctrl speeds it up; Escape ends it. The pack's theme plays under it
- * (ThemeMusic).
+ * one before (a name in a list). Holding space or Ctrl speeds it up; Escape ends it. "The Final Homecoming" plays
+ * under it (ThemeMusic).
  */
 public class EndingScreen extends Screen {
     private static final Identifier VIGNETTE = Identifier.withDefaultNamespace("textures/misc/credits_vignette.png");
@@ -156,11 +156,11 @@ public class EndingScreen extends Screen {
 
     @Override
     public void removed() {
-        minecraft.getMusicManager().stopPlaying(ThemeMusic.THEME);
+        minecraft.getMusicManager().stopPlaying(ThemeMusic.ENDING);
     }
 
     @Override
     public Music getBackgroundMusic() {
-        return ThemeMusic.THEME;
+        return ThemeMusic.ENDING;
     }
 }
