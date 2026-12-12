@@ -42,7 +42,7 @@ hash = "eec0ac928ea9302139e6ef670673b7fdb79c079150e72e5ba6b79f88edfaccef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "973f0c7a6579d970d399f9b5700a8ed6adde81f09880947659bc902932e77719"
+hash = "a036f960cc6632add91df3c20b9526342d663df948e45156045c1bd520a56b5d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -82,7 +82,7 @@ hash = "baf84ac0eb300a77266709e88348746ac88c451e4e6ecae674774fc288acb601"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "e84e1f3e3b029239ea8dafc3f0a3f6db66558e60b5e076ab4e2884de0ffeccb2"
+hash = "217a24706a98a054553f3944ab40720c39074f31e892f376e6006df2382fe68a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -102,7 +102,7 @@ hash = "d8c14abd55e5a758891e921a26acf32ed34b76f43c77b99f4444af6d10d0ee45"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "1887b90114e069709fcd9fdcb18138e303eae9246b5f0a5cd722d7cc2baee8fd"
+hash = "2f4d97fc7d0182a1938580d06fc7659c23204c14784fe06f637fdc18f3b7ddeb"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -142,7 +142,7 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "5564d716923e9a1709335839f575e3e3adcfe4ace24e5295af4032aab1d1032a"
+hash = "853d6128709eef3c031c0a537739cf86ced3e49db79eb518c7b9148c3b8f7cbd"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -765,11 +765,6 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "430d0ebb018edf74670f7a2aafb5c02b9907cddfd726dd47ec406b534618c955"
-metafile = true
-
-[[files]]
-file = "mods/cobblegen-galore.pw.toml"
-hash = "bbf3d6756358274a8e017c45f1f780ef7f1fcef3b040b6bfd1ca3043b87af52a"
 metafile = true
 
 [[files]]
@@ -1550,16 +1545,6 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
 hash = "26e3bead786bd2094e4394d158bbd996aab20a4d272362727229baf55ed1afb5"
-metafile = true
-
-[[files]]
-file = "mods/sophisticated-storage-in-motion.pw.toml"
-hash = "4a2ce04c4797fb820571fee457c897724c071943540ea5a737eedf972a620f78"
-metafile = true
-
-[[files]]
-file = "mods/sophisticated-storage.pw.toml"
-hash = "25c08b90d96e55cf695afbae803d6d4f933146ac390ef8cab73ef6d382f770b6"
 metafile = true
 
 [[files]]

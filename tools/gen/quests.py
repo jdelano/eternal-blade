@@ -142,13 +142,7 @@ p.q("backpack", 4.5, -3, "Pack Mule", [
 p.q("tool_belt", 4.5, -4.5, "A Tool Belt", [
     "A Tool Belt (string, leather and an iron ingot) holds tools you'd rather not keep on your hotbar: wear it in the Curios belt slot and press its key (set it in Controls) for a ring of them to pick from. Belt Pouches (gold, leather and string) give it more slots."],
     [item("toolbelt:belt")], deps=["backpack"], rewards=[levels(1)], optional=True)
-p.q("better_chests", 6, -3, "Better Chests", [
-    "Sophisticated Storage's chests and barrels are planks around a lever, and hold more than a plain chest. Right-click one with a tier upgrade to make it bigger in place, with everything still inside: copper ingots around a lever for copper, then iron, gold, diamond and netherite. Upgrades go in slots beside its grid, much like the backpack's: pickup, compacting, smelting and more. Packing Tape (slime and paper) lets you break a full one and carry it off with everything in it."],
-    [item("sophisticatedstorage:chest")], deps=["chest"], rewards=[levels(1)], optional=True)
-p.q("storage_motion", 7.5, -3, "Storage on the Move", [
-    "Storage in Motion puts a Sophisticated chest, barrel or shulker box on rails or in a boat: craft it with a minecart or a boat, and it travels with everything in it, its upgrades still working. A chest minecart or chest boat with a redstone torch does the same."],
-    [item("sophisticatedstorageinmotion:storage_minecart")], deps=["better_chests"], rewards=[levels(1)], optional=True)
-p.q("drawers", 6, -4.5, "Drawers", [
+p.q("drawers", 6, -3, "Drawers", [
     "Functional Storage's drawers each hold a lot of one thing and show it on the front. Eight planks around a chest make a 1x1 drawer, which holds 32 stacks of one item; a 1x2 holds two items, 16 stacks each, and a 2x2 four, 8 stacks each. Right-click the front to put in what you're holding, and hit it to take some out.",
     "",
     "Storage upgrades (copper, gold, diamond, netherite) multiply what each slot holds by 8, 16, 24 and 32, and a Compacting Drawer keeps nuggets, ingots and blocks as one. Once you have nether quartz, a Storage Controller gathers every drawer you link to it with the Linking Tool, within 8 blocks, behind one face."],
@@ -487,8 +481,7 @@ ch.append(c)
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
 # catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. Mekanism's power storage
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
-# Two optional utilities (Cobblegen Galore, More Red's gates) hang just under the journal; Pipez and the Energy Meter
-# end the power lane.
+# An optional utility (More Red's gates) hangs just under the journal; Pipez and the Energy Meter end the power lane.
 # A Village Below, an underground village, hangs under the journal too.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
@@ -596,17 +589,12 @@ c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
 c.q("pipez", 1.75, 10.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
-# Small utilities: Cobblegen Galore, More Red, Energy Meter. Optional.
-c.q("cobblegen", 1.75, 1.5, "Endless Stone", [
-    "Cobblegen Galore's Block Generators make stone without a messy cobblestone generator. Set one between a water source and a lava source and it makes a block of cobblestone every second, into a chest or a pipe on top of it. A block underneath changes what it makes: andesite under it makes andesite, granite granite, and so on (stone under it makes stone, but drinks the water); blue ice in place of the water makes basalt.",
-    "",
-    "A Stone Block Generator is three smooth stone above and below two glass. Copper, iron, gold, emerald, diamond and netherite in place of the smooth stone each make twice as many as the one before."],
-    [item("cobblegengalore:block_gen_stone")], deps=["journal"], optional=True, rewards=[levels(1)])
+# Small utilities: More Red, Energy Meter. Optional.
 c.q("underground_village", 0.75, 3.75, "A Village Below", [
     "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
     [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
     icon="minecraft:lantern")
-c.q("gates", 1.75, 3, "Logic Gates", [
+c.q("gates", 1.75, 1.5, "Logic Gates", [
     "More Red packs a redstone circuit into one flat block that sits on a surface like a repeater. A NOT gate is two redstone and a redstone torch on three Stone Plates (three smooth stone slabs make twelve plates); AND, OR, NAND, NOR, XOR, latches and pulse gates take a little more. Red Alloy Ingots (a copper ingot and four redstone) make Red Alloy Wire, which runs along floors, walls and ceilings; wool makes it into colored cable, and sixteen colors bundle into one Bundled Cable."],
     [item("morered:not_gate"), item("morered:red_alloy_wire", 12)], deps=["journal"], optional=True, rewards=[levels(1)])
 c.q("energy_meter", 3.5, 10.5, "Energy Meter", [
@@ -2393,7 +2381,7 @@ REWARDS = {
     "prologue": {
         "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
         "spiders": (1, ("minecraft:string", 8)),
-        "better_chests": (1, ("minecraft:lever", 2)), "storage_motion": (1, ("minecraft:rail", 16)), "drawers": (1, ("minecraft:chest", 2)),
+        "drawers": (1, ("minecraft:chest", 2)),
         "welcome": (5, ("minecraft:baked_potato", 4)),  # not bread: with the hoe from Stone Tools it would finish Plant Something
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
         "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),
@@ -2444,7 +2432,7 @@ REWARDS = {
     },
     "chapter_2_root_and_rot": {
         "underground_village": (1, ("minecraft:lantern", 4)),
-        "cobblegen": (1, ("minecraft:smooth_stone", 8)), "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
+        "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),

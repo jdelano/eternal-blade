@@ -38,6 +38,8 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Ender IO, Ender IO: Endergy | Removed by choice. Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism move items, fluids and power |
 | Refined Storage and its add-ons: Refined Types, Refined Construction Sticks, Refined Flow Analytics, Refined Fluid Substitution, RS Curios Integration, RS JEI Integration, RS Quartz Arsenal, Cable Tiers, Extra Disks, Universal Grid, Interdimensional Wireless Transmitter, Step Crafter | Iron Vault and AE2 already cover storage (and Iron Vault takes AE2 disks) |
 | Enderthing | DimStorage does shared chests, and tanks too |
+| Sophisticated Storage, Sophisticated Storage in Motion | Removed by choice: only Sophisticated Backpacks (and the Sophisticated Core it needs) stays. Functional Storage's drawers, Iron Vault and DimStorage cover storage, and nothing else in the pack needed either mod |
+| Cobblegen Galore | Removed by choice: no recipe in the pack takes more than 8 cobblestone, nothing uses compressed stone, and mining (Ultimine, the Mining Gadget, the quarry) or a plain cobblestone generator gives more than enough |
 | Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
@@ -179,7 +181,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Clickable advancements
 - Cloth Config API (Fabric/Forge/NeoForge)
 - Clumps
-- Cobblegen Galore
 - Collective
 - Comforts
 - Common Capabilities
@@ -336,8 +337,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Sodium Extra
 - Sophisticated Backpacks
 - Sophisticated Core
-- Sophisticated Storage
-- Sophisticated Storage in Motion
 - spark
 - Spice of Life: Carrot Edition
 - Spider Overhaul

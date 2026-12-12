@@ -802,93 +802,9 @@
 			]
 		},
 		{
-			id: "0553CBE859193A6F",
-			x: 6,
-			y: -3,
-			dependencies: ["3F0BE046C17DB932"],
-			optional: true,
-			tasks: [
-				{
-					id: "56EF83C893F04890",
-					type: "item",
-					item: {
-						id: "sophisticatedstorage:chest",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "3D1F236393E0207A",
-					type: "item",
-					item: {
-						id: "minecraft:lever",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "7E7F0D77ADFA441D",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "2EC687A1EC4EE906",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
-			id: "3120103CD8DEE3F3",
-			x: 7.5,
-			y: -3,
-			dependencies: ["0553CBE859193A6F"],
-			optional: true,
-			tasks: [
-				{
-					id: "32780854B5F6CE06",
-					type: "item",
-					item: {
-						id: "sophisticatedstorageinmotion:storage_minecart",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "3D3B7376F0E5066B",
-					type: "item",
-					item: {
-						id: "minecraft:rail",
-						count: 1
-					},
-					count: 16
-				},
-				{
-					id: "4CBDC96734ED93E4",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "38D8EAD521097996",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "73228EF77E909590",
 			x: 6,
-			y: -4.5,
+			y: -3,
 			dependencies: ["3F0BE046C17DB932"],
 			optional: true,
 			icon: {

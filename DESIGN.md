@@ -1564,15 +1564,15 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Charging Station and Copy and Paste.
 - [x] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5). *Built,* optional: Iron
   Jetpacks (any, from the wooden one up) and A Diamond Jetpack, after the Mekanism Jetpack.
-- [x] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red: small utilities. *Built,* optional:
-  Endless Stone and Logic Gates (chapter 2, off the journal), Energy Meter (chapter 2, after Pipes), Item Collectors
-  (chapter 4, off Ender Pearls), A Ranged Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are
-  building tools, so it moves to the building lane.
+- [x] Item Collectors, Ranged Pumps, Energy Meter, More Red: small utilities. *Built,* optional: Logic Gates (chapter
+  2, off the journal), Energy Meter (chapter 2, after Pipes), Item Collectors (chapter 4, off Ender Pearls), A Ranged
+  Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are building tools, so it moves to the
+  building lane. Cobblegen Galore was removed instead: no recipe needs much stone.
 
 **Storage and economy**
-- [x] Functional Storage, Sophisticated Storage (and Storage in Motion), DimStorage. *Built,* optional: Better Chests,
-  Storage on the Move and Drawers (prologue, off Somewhere to Put It), A Dimensional Chest (chapter 4, off Ender
-  Pearls).
+- [x] Functional Storage, DimStorage. *Built,* optional: Drawers (prologue, off Somewhere to Put It), A Dimensional
+  Chest (chapter 4, off Ender Pearls). Sophisticated Storage and Storage in Motion were removed instead: only the
+  backpacks stay.
 - [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built,* optional: A Barterer, after
   Bartering.
 - [ ] Farming for Blockheads' market, wd's Selling Bin. *Built,* optional: A Market (chapter 3, off Villagers). The
@@ -1630,6 +1630,5 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 ## Remind John later
 
 - **Agritech: Evolved:** play with it and decide whether to keep it, maybe with its planters behind tiered recipes.
-- **Cobblegen Galore:** keep it only if recipes end up using compressed stone (for example 6x compressed stone).
 - **wd's Selling Bin:** set it up to buy items for Meridian Marks, or remove it. It ships with no prices and no
   currency, so until a datapack gives it some it does nothing.
