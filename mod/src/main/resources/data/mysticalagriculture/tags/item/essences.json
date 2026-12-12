@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:cloggrum_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:forgotten_essence",
+      "required": false
+    }
+  ]
+}

@@ -17,7 +17,8 @@ def write(path, obj):
 for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/eternalblade/models", "assets/eternalblade/blockstates",
           "assets/eternalblade/equipment",
           "assets/eternalblade/patchouli_books", "data/eternalblade", "data/curios", "data/neoforge", "data/minecraft",
-          "data/storms", "data/c", "data/iceandfire", "data/trophymanager", "data/stellaris", "assets/mysticalagriculture"]:
+          "data/storms", "data/c", "data/iceandfire", "data/trophymanager", "data/stellaris", "assets/mysticalagriculture",
+          "data/mysticalagriculture"]:
     shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
@@ -712,6 +713,19 @@ for crop, colour in MA_CROPS.items():
     write(f"assets/mysticalagriculture/blockstates/{crop}_crop.json", {"variants": {
           f"age={age}": {"model": f"mysticalagriculture:block/mystical_resource_crop_{age}" if age < 7
                          else "mysticalagriculture:block/flower_ingot_resource"} for age in range(8)}})
+    # Agritech: Evolved's planters grow only the seeds they have a recipe for, and theirs cover Mystical Agriculture's
+    # own crops, not these: the seeds sat in a planter and never grew. This is their recipe for a tier 1 seed.
+    write(f"data/{NS}/recipe/agritech/{crop}_seeds.json", {"neoforge:conditions": cond("agritechevolved", "mysticalagriculture"),
+          "type": "agritechevolved:crop", "seed": f"mysticalagriculture:{crop}_seeds", "soils": ["#agritechevolved:ma_tier1_soils"],
+          "drops": [{"item": f"mysticalagriculture:{crop}_essence", "min": 1, "max": 1, "chance": 1.0},
+                    {"item": f"mysticalagriculture:{crop}_seeds", "min": 1, "max": 1, "chance": 0.2},
+                    {"item": "mysticalagriculture:fertilized_essence", "min": 1, "max": 1, "chance": 0.1}]})
+# Mystical Agriculture lists its own crops, seeds and essences in its tags by name, so these join them: minecraft:crops
+# takes in its crops tag, and AE2's Growth Accelerator only speeds up what's in that, so without it these grew at their
+# natural pace beside an inferium crop shooting up. Optional entries, in case Mystical Agriculture isn't there.
+for tag, suffix in (("block/crops", "crop"), ("item/seeds", "seeds"), ("item/essences", "essence")):
+    write(f"data/mysticalagriculture/tags/{tag}.json", {"replace": False,
+          "values": [{"id": f"mysticalagriculture:{crop}_{suffix}", "required": False} for crop in MA_CROPS]})
 # Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
 # metal essences do.
 shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
