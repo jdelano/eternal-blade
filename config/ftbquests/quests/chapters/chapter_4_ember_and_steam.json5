@@ -177,9 +177,10 @@
 		},
 		{
 			id: "6A3A659EE8249CF2",
-			x: 1.75,
-			y: -10.75,
-			dependencies: ["45428E65658F4E98"],
+			x: 3,
+			y: -11,
+			dependencies: ["35127467C8B44633", "45428E65658F4E98"],
+			dependency_requirement: "one_completed",
 			tasks: [
 				{
 					id: "0BA19AFE09D42C60",
@@ -2293,8 +2294,9 @@
 		{
 			id: "45428E65658F4E98",
 			x: 1.75,
-			y: -9,
+			y: -9.25,
 			dependencies: ["35127467C8B44633"],
+			optional: true,
 			tasks: [
 				{
 					id: "3B5991CA2BE19750",
@@ -2386,8 +2388,8 @@
 		},
 		{
 			id: "0196411ABB42BA97",
-			x: 3.5,
-			y: -10.75,
+			x: 3.75,
+			y: -12,
 			dependencies: ["6C9D2A5C21B4BF6A"],
 			optional: true,
 			tasks: [

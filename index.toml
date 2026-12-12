@@ -50,7 +50,7 @@ hash = "77f7e26d797d94235b8da4d58454d68a350582c20d8813a00dd1ae9c60b5740d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "9869797cde0f40e5fd172821561d0f3785f58aef20941421f2dfc406f8c1b177"
+hash = "b7082fb84b964d2f297790d243a88bb68acdf815bc95fdf40bd4b260274a510e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
