@@ -77,12 +77,16 @@ file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
 hash = "3903bf341ad0b9f5ad804543973e36f8ee861bf08ed77445923c5795526f0f2f"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/hearth_and_home.json5"
+hash = "baf84ac0eb300a77266709e88348746ac88c451e4e6ecae674774fc288acb601"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "d560032de8d35579430e6fa970d012e6ee5129facea375d7a1d3724528d20ac8"
+hash = "e84e1f3e3b029239ea8dafc3f0a3f6db66558e60b5e076ab4e2884de0ffeccb2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
-hash = "ac9b6d5792f70dd3813a7b536b6de1e12164c26538bcb14d20dc14cbe8fc79e5"
+hash = "ada6c199b7a483dffd43702b90cb82576af4a5d247d6b860002526d34508e14f"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -90,7 +94,7 @@ hash = "b03c915bd8d6eb038368fdf1c6d8ecb2f06f1a949955a80415d21420369f85ab"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapter.json5"
-hash = "df6ca8f2b5012c222a660a7c9bd6442ef9fca58ed1a28bd231890cb54f81658d"
+hash = "5911a4a80a512026df29d95cacca85166b2237ffca2ac0ca81283878a0eb49df"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
@@ -131,6 +135,10 @@ hash = "82b92c574d39973db96decc60a0bc674a4df38305a439d26d4b5c6e7655bb748"
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
 hash = "cd2b8df2a955064480d1db38479b752ba97e495b4b959876c763822c3f046cb7"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/hearth_and_home.json5"
+hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

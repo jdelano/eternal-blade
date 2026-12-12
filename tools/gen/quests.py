@@ -101,7 +101,7 @@ p.q("grave", 0, -2.5, "Death Isn't the End", [
     "Corail Tombstone keeps what you were carrying when you die in a grave where you fell. You come back as a ghost for two minutes: mobs leave you alone and nothing hurts you, until you attack, open a chest or break a block. You also get a Grave's Key that points the way back; crafted with an ender pearl, it takes you straight there, in any dimension. Right-click the grave, or sneak over it, to take everything back.",
     "",
     "Its Soulbound enchantment keeps an item through death."],
-    [check("Got it")], deps=["welcome"], optional=True, icon="tombstone:grave_simple")
+    [check("Got it")], deps=["welcome"], optional=True, icon="tombstone:decorative_grave_simple")
 
 # Day one
 p.q("logs", 1.5, 0, "Timber!", [
@@ -2231,10 +2231,79 @@ c.q("engine", 17.5, 3, "The Meridian Engine", [
     [item(EB + "meridian_engine")], deps=["entropy"], optional=True, rewards=[levels(10)])
 ch.append(c)
 
+# ---------------------------------------------------------------- Hearth and Home
+# An optional side chapter for building: no story, no Relic, every quest optional. Lanes run right from the hub, one
+# family of building mods each: Macaw's (furniture, then doors and windows, then roofs, stairs, fences and bridges, then
+# paths and lights), MrCrayfish's furniture, FramedBlocks and Camol (blocks that copy others), Chisel 3, Crystalix and
+# Luminax (new looks), Construction Sticks, Utilitarian's building tools and AllTheCompressed (building in bulk), and
+# Dyenamics' colours.
+h = Chapter("hearth_and_home", "hearth_and_home", "Hearth and Home", "Build a base worth coming back to.", "minecraft:campfire", 11)
+h.q("hub", 0, 0, "Hearth and Home", [
+    "The Meridian left you a world to save, not a house to live in. This chapter is for the house: the furniture, doors, roofs, glass, lights and tools this pack carries for building, one family at a time.",
+    "",
+    "Nothing in the story needs any of it, and every quest here is optional. Each pays a little, like everything in this book."],
+    [check("Show me")], shape="gear", size=1.5, optional=True, icon="minecraft:campfire")
+# Macaw's
+h.q("mcw_furniture", 2, -3.75, "Furniture", [
+    "Macaw's Furniture makes chairs, tables, desks, wardrobes, drawers, cabinets, bookshelves and kitchen counters in every wood and in stone, most of them working storage. Craft any of it at a crafting table."],
+    [from_mods(["mcwfurnitures"], title="Any of Macaw's furniture")], deps=["hub"], optional=True, rewards=[levels(1)], icon="mcwfurnitures:oak_chair")
+h.q("mcw_doors", 3.75, -3.75, "Doors and Windows", [
+    "Macaw's Doors, Trapdoors and Windows add dozens of each in every wood: barn doors, glass doors, stable doors, Japanese doors, and windows with shutters, curtains and blinds, plus four-pane windows that join up into big ones."],
+    [from_mods(["mcwdoors"], title="Any of Macaw's doors"), from_mods(["mcwtrpdoors"], title="Any of Macaw's trapdoors"),
+     from_mods(["mcwwindows"], title="Any of Macaw's windows")], deps=["mcw_furniture"], optional=True, rewards=[levels(1)], icon="mcwdoors:oak_barn_door")
+h.q("mcw_roofs", 5.5, -3.75, "A Roof Over Your Head", [
+    "Macaw's Roofs makes roof pieces that meet at proper angles: steep and shallow, attic roofs, gutters and lower roofs, in wood, stone, brick, terracotta and concrete. Macaw's Stairs adds stairs with railings and balconies, Macaw's Fences and Walls fences, hedges and railings, and Macaw's Bridges bridges in rope, wood and stone."],
+    [from_mods(["mcwroofs"], title="Any of Macaw's roofs"), from_mods(["mcwstairs", "mcwfences", "mcwbridges"], title="Any of Macaw's stairs, fences or bridges")],
+    deps=["mcw_doors"], optional=True, rewards=[levels(1)], icon="mcwroofs:oak_roof")
+h.q("mcw_paths", 7.25, -3.75, "Paths and Lights", [
+    "Macaw's Paths and Pavings lays paths, pavings and cobbled roads; Macaw's Lights and Lamps adds lamps, lanterns, chandeliers and street lights, in every wood and metal."],
+    [from_mods(["mcwpaths"], title="Any of Macaw's paths"), from_mods(["mcwlights"], title="Any of Macaw's lights")],
+    deps=["mcw_roofs"], optional=True, rewards=[levels(1)], icon="mcwlights:chain_lantern")
+# MrCrayfish
+h.q("refurbished", 2, -2.25, "Refurbished", [
+    "MrCrayfish's Furniture: Refurbished builds its furniture at a Workbench (wooden slabs, a stonecutter, planks, a redstone block and iron ingots): kitchens with working fridges, stoves, sinks and toasters, lamps, ceiling fans, mailboxes that other players can post to, and more."],
+    [item("refurbished_furniture:workbench")], deps=["hub"], optional=True, rewards=[levels(1)])
+# Blocks that copy other blocks
+h.q("framed", 2, -0.75, "Framed Blocks", [
+    "FramedBlocks makes shapes (slopes, panels, pillars, posts, stairs, doors and over a hundred more) that take the look of any block you right-click into them. Sticks and planks make four Framed Cubes; the Framing Saw cuts them into the other shapes, and the Framed Hammer takes a block back out."],
+    [item("framedblocks:framed_cube", 4), item("framedblocks:framing_saw")], deps=["hub"], optional=True, rewards=[levels(1)])
+h.q("camo", 3.75, -0.75, "Camouflage", [
+    "Camol's Camo Blocks (five dyes make four) disguise one block as another. Craft one with the block whose look you want, then right-click a chest, a machine or a door with it to hide it in a wall; right-click it again to take the disguise off. A plain Camo Block keeps the hidden block's shape, and a Shape Retaining one takes the shape of the block it copies."],
+    [item("camol:camo_item")], deps=["framed"], optional=True, rewards=[levels(1)])
+# New looks
+h.q("chisel", 2, 0.75, "A Chisel", [
+    "Chisel 3 carves a block into other versions of itself: bricks into tiles, planks into panels, stone into a dozen patterns. Right-click with the Chisel to open it, put blocks in, and take out the look you want."],
+    [item("chisel:chisel_iron")], deps=["hub"], optional=True, rewards=[levels(1)])
+h.q("crystalix", 3.75, 0.75, "Clear Glass", [
+    "Crystalix Glass (glass and nether quartz) joins up with its neighbours without frames, so a wall of it is one clear pane. The Crystalix Wand changes its colour, makes it give light, or lets you walk through it."],
+    [item("crystalix:crystalix_glass", 4)], deps=["chisel"], optional=True, rewards=[levels(1)])
+h.q("luminax", 5.5, 0.75, "Blocks That Glow", [
+    "Luminax Blocks (stone, glowstone dust and white dye) come in any colour and glow, with slabs, stairs, walls, buttons and pressure plates to match. The Luminax Wand recolours them and turns the glow on and off."],
+    [item("luminax:luminax_block", 4)], deps=["crystalix"], optional=True, rewards=[levels(1)])
+# Building in bulk
+h.q("construction_stick", 2, 2.25, "A Construction Stick", [
+    "A Construction Stick extends the face you click with blocks from your inventory: a whole floor or wall in a few clicks. Sticks and a wooden button make a Stick Template; at a smithing table, the template, a stick and copper, iron, diamond or netherite make a stick, each reaching further than the last."],
+    [from_items(["constructionstick:copper_stick", "constructionstick:iron_stick", "constructionstick:diamond_stick", "constructionstick:netherite_stick"],
+                title="Any Construction Stick")], deps=["hub"], optional=True, rewards=[levels(1)], icon="constructionstick:iron_stick")
+h.q("angel", 3.75, 2.25, "Building in Thin Air", [
+    "Utilitarian's Angel Block (gold, feathers and obsidian) can be placed in mid-air, with nothing next to it, to start a bridge or a tower from. Its Trowel places a random block from your hotbar each time you use it (sneak and right-click to draw from your whole inventory), for floors and walls that don't look painted on."],
+    [item("utilitarian:angel_block"), item("utilitarian:trowel")], deps=["construction_stick"], optional=True, rewards=[levels(1)])
+h.q("compressed", 5.5, 2.25, "Compressed Blocks", [
+    "AllTheCompressed packs nine blocks into one, and nine of those into one again, up to nine times: cobblestone, dirt, sand, logs, ores and more. Craft one back into nine whenever you need them."],
+    [item("allthecompressed:cobblestone_1x")], deps=["angel"], optional=True, rewards=[levels(1)])
+# Colours
+h.q("dyes", 2, 3.75, "More Colours", [
+    "Dyenamics adds eighteen new dyes, from peach and amber to navy, wine and the glowing cherenkov, each mixed from vanilla dyes, with wool, carpet, concrete, terracotta, glass, candles, beds and shulker boxes to match."],
+    [from_mods(["dyenamics"], title="Anything from Dyenamics")], deps=["hub"], optional=True, rewards=[levels(1)], icon="dyenamics:peach_dye")
+h.q("transmog", 5.5, -0.75, "Transmogrification", [
+    "Transmog's table makes one item look like another and changes nothing else: a netherite sword dressed as a wooden one, diamond armor that looks like leather. It burns amethyst shards. A Void Fragment (obsidian, an amethyst shard and an ender pearl) over glass and amethyst blocks makes the table."],
+    [item("transmog:transmogrification_table")], deps=["camo"], optional=True, rewards=[levels(1)])
+ch.append(h)
+
 # ---------------------------------------------------------------- The Exchange
 # A shop in the quest book: every offer is a repeatable quest whose task takes Meridian Marks (click it to pay). Offers
 # with a dependency stay hidden until it's done, so the stock grows as the story goes on.
-x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}.", COIN, 11)
+x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}.", COIN, 12)
 x.q("intro", 0, 0, "The Exchange", [
     f"The Meridian paid their crews in {MARKS}, and the supply caches they left behind still honor them. Every quest in this book pays a few.",
     "",
@@ -2444,6 +2513,16 @@ REWARDS = {
         "potions": (3, ("minecraft:glowstone_dust", 8)), "blaze_farm": (5, ("minecraft:blaze_rod", 8)),
         "skulls": (4, ("wstweaks:fragment", 4)),
         "netherite_armor": (5, "minecraft:netherite_upgrade_smithing_template"), "red_canister": (3, ("minecraft:bone", 8)),
+    },
+    "hearth_and_home": {
+        "hub": (1,), "mcw_furniture": (1, ("minecraft:oak_planks", 32)), "mcw_doors": (1, ("minecraft:glass_pane", 16)),
+        "mcw_roofs": (1, ("minecraft:bricks", 32)), "mcw_paths": (1, ("minecraft:lantern", 4)),
+        "refurbished": (1, ("minecraft:redstone_block", 1)), "framed": (1, ("minecraft:stick", 32)),
+        "camo": (1, ("minecraft:green_dye", 4)), "transmog": (1, ("minecraft:amethyst_shard", 16)),
+        "chisel": (1, ("minecraft:stone_bricks", 32)), "crystalix": (1, ("minecraft:glass", 16)),
+        "luminax": (1, ("minecraft:glowstone_dust", 8)), "construction_stick": (1, ("minecraft:cobblestone", 64)),
+        "angel": (1, ("minecraft:feather", 8)), "compressed": (1, ("minecraft:cobblestone", 64)),
+        "dyes": (1, ("minecraft:white_dye", 8)),
     },
     "chapter_5_wyrms_hoard": {
         "trophy": (1, ("minecraft:experience_bottle", 8)),

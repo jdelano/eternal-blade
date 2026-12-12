@@ -1391,6 +1391,10 @@ from the same list of mods.
   hidden until the previous chapter's vault is done. Every quest pays some experience, an item that helps with what
   comes next, and **Meridian Marks** (`eternalblade:coin`), about 2,000 across the story. Every armor tier and heart
   canister has its quest, in the chapter the table above puts it.
+- **Hearth and Home:** an optional side chapter for building, between the finale and the Exchange, with no story and
+  every quest optional: one lane per family of building mods (Macaw's, MrCrayfish's furniture, FramedBlocks and Camol,
+  Chisel 3, Crystalix and Luminax, Construction Sticks, Utilitarian and AllTheCompressed, Dyenamics, and Transmog).
+  Its quests take any item from a mod through FTB Filter System's `mod(...)` filter.
 - **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
   chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
   the story. Two caches sell one random find from an FTB Quests reward table.
@@ -1589,16 +1593,17 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Dragon Egg (Nullscape keeps `end_highlands`, which the Outer Islands checks for).
 
 **Building and decoration**
-- [ ] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,
+- [x] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,
   Dyenamics, Construction Sticks, AllTheCompressed, Utilitarian: an optional "build your base" lane, a quest per
-  family.
+  family. *Built* as a side chapter of its own, Hearth and Home (16 quests), since the story chapters have no room
+  left; see the quest book above.
 
 **Small extras**
-- [ ] Corail Tombstone (a prologue tip), Jonn's Trophies (boss rewards), Tool Belt, Training Dummy, Transmog, Lootr,
+- [x] Corail Tombstone (a prologue tip), Jonn's Trophies (boss rewards), Tool Belt, Training Dummy, Transmog, Lootr,
   Fireproof Boats, Jumpy Boats. *Built,* optional: Death Isn't the End (a prologue tip) and A Tool Belt (prologue,
   above Pack Mule), A Training Dummy (chapter 3, after Bookshelves), A Boat for the Lava (chapter 4, off Into the
   Nether), A Trophy (chapter 5, off the dragon, which always drops its own); Lootr and Jumpy Boats in the text of
-  Shipwrecks and Set Sail. Transmog goes with the building lane.
+  Shipwrecks and Set Sail. Transmogrification is in Hearth and Home.
 
 ## Still to decide
 

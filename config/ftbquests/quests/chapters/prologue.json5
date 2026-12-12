@@ -220,7 +220,7 @@
 			dependencies: ["1F4428D635FC1DB1"],
 			optional: true,
 			icon: {
-				id: "tombstone:grave_simple",
+				id: "tombstone:decorative_grave_simple",
 				count: 1
 			},
 			tasks: [
