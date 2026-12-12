@@ -574,8 +574,8 @@ c.q("wind", 1.75, 8.25, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
-# Getting around: Iron Jetpacks, under the power lane. The pack turns the wooden tier off (config/ironjetpacks), so the
-# copper jetpack is the first. Its parts run along the bottom from the coil (their lines from the journal show on
+# Getting around: Iron Jetpacks, under the power lane. The pack turns the wooden and stone jetpacks off
+# (config/ironjetpacks), so the copper jetpack is the only first one. Its parts run along the bottom from the coil (their lines from the journal show on
 # hover), the Strap above the charging line, and the jetpack waits for somewhere to charge it: the Wind Generator or
 # the Energy Cube, either one, both lines running into a charging step under the Wind Generator. The iron
 # parts run along under the copper jetpack in the same shape, to the iron jetpack, which upgrades the copper one. The
