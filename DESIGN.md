@@ -672,7 +672,11 @@ the Interface): put each of a pattern's items in the slot it has in the pattern,
 it. Iron Vault's patterns already keep their nine inputs in grid order; only its delivery merges them. With that, and
 a redstone pulse after each delivery (an option for Iron Vault's Pattern Provider), a Pattern Provider on the Interface
 lays the Blend over the netherite, pulses, and takes the ingot back out: it already collects the results it's waiting
-for. *Not built yet:* those two Iron Vault changes, which belong to Iron Vault.
+for. *Built in Iron Vault 0.6.2* (github.com/jdelano/ironvault, tag `v0.6.2`): tick **Blocking** and **Redstone pulse**
+in the Pattern Provider's window (one weak pulse, 2 ticks on and 2 off, toward the machine after each batch), and JEI
+encodes a Forge recipe into a pattern with its layout. Iron Vault's own end-to-end run filled a request for three
+Eternium Ingots this way. *The pack still ships Iron Vault 0.6.0:* 0.6.2 is on GitHub only, and the pack can use only
+what CurseForge hosts, so it moves to 0.6.2 once that's on CurseForge (`packwiz update iron-vault`).
 
 *Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
 
