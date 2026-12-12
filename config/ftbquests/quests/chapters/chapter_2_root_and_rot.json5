@@ -1148,7 +1148,7 @@
 					id: "3D371C70E0EBE9C7",
 					type: "item",
 					item: {
-						id: "minecraft:iron_ingot",
+						id: "minecraft:copper_ingot",
 						count: 1
 					},
 					count: 8
@@ -1368,7 +1368,7 @@
 					id: "25A582BDEB47CDC8",
 					type: "item",
 					item: {
-						id: "minecraft:redstone",
+						id: "minecraft:iron_ingot",
 						count: 1
 					},
 					count: 8
@@ -1462,7 +1462,7 @@
 					id: "26FE04C6F1453CD1",
 					type: "item",
 					item: {
-						id: "minecraft:redstone",
+						id: "minecraft:iron_ingot",
 						count: 1
 					},
 					count: 8
