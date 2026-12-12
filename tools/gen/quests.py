@@ -634,7 +634,7 @@ c.q("master", 7.75, -2.25, "A Master Cartographer", [
     "Expert: sells item frames and banners.",
     "Master: sells the woodland explorer map.",
     "",
-    "In a Trader it restocks every minute or two; at a table in a village, only a couple of times a day. If you'd rather not trade at all, an Explorer's Compass (chapter 1) finds woodland mansions too: tick this quest and the next."],
+    "In a Trader it restocks every minute or two; at a table in a village, only a couple of times a day."],
     [check("My cartographer is a master")], deps=["cartographer"], rewards=[levels(3)], icon="minecraft:filled_map")
 c.q("map", 9.25, -2.25, "The Woodland Explorer Map", [
     "Fourteen emeralds and a compass buy the map. Mansions stand deep in dark forests, often a thousand blocks or more away, so pack for a long trip: food, a bed, and a way home."],

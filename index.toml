@@ -6,7 +6,7 @@ hash = "1c9c29ee6a39a9634e10a7996d8c60bcbb371178cc8037aa711aaa394e5937d4"
 
 [[files]]
 file = "config/explorerscompass-common.toml"
-hash = "819ed2fea0bd870da3f440a6f644eab771f2ff09f333e2c522ff477d2d765cb1"
+hash = "4c040530fe1784af5b75b062f797e2ddfb9e20dfc8d64e206e86015e54fc7b88"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
@@ -102,7 +102,7 @@ hash = "6ed6ec84aff0702e15a832255f446129859949f57f59c66b900282f7a2630895"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "a803ca120e8f3a796a2a29ba438c3f546838f14568a24c51b06653a3d9ffe634"
+hash = "9e6e733fa65980a474573f67f6cc5ac7e1724436a3c31ef35da9789c35733a9b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"

@@ -1306,9 +1306,11 @@ the pack is set up so nothing gets around the doors or hands out the Relics' big
   chapter easier but can't open its vault.
 - **Explorer's Compass** can't find the companion mod's places (the Waygate, Halcyon's ruined towns, the Maelstrom):
   they aren't structures, but built by the mod's own code once their land loads, and chapter 7's quests give maps to
-  them. `config/explorerscompass-common.toml` also sets `structureBlacklist = ["eternalblade:*"]`, in case the mod
-  ever adds a structure of its own. The compass still finds everything else, including the structures the Meridian
-  vaults are built under (they aren't structures of their own), which is how the quests expect players to find them.
+  them. `config/explorerscompass-common.toml` also sets `structureBlacklist = ["eternalblade:*", "minecraft:mansion"]`:
+  the first in case the mod ever adds a structure of its own, the second because chapter 3's woodland mansion map comes
+  from a master cartographer (with Easy Villagers' Trader), not the compass. The compass still finds everything else,
+  including the other structures the Meridian vaults are built under (they aren't structures of their own), which is
+  how the quests expect players to find them.
 - **FTB Essentials:** `/home`, `/sethome`, `/back`, `/spawn` and `/tpa` are for everyone. `/fly` and `/god` are for
   server admins only (FTB Ranks). The Fold's seal still blocks `/home` and `/back` out of the Fold.
 - **JourneyMap:** teleporting to waypoints is for server admins only (its server setting).

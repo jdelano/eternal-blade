@@ -12,7 +12,7 @@
 	# Range: 0 ~ 1000000
 	maxRadius = 10000
 	#A list of structures that the compass will not display in the GUI and will not be able to search for. Wildcard character * can be used to match any number of characters.
-	structureBlacklist = ["eternalblade:*"]
+	structureBlacklist = ["eternalblade:*", "minecraft:mansion"]
 	#The default number of XP levels consumed when searching for a structure. Individual structures can be configured via perStructureXpLevels.
 	# Default: 0
 	# Range: 0 ~ 3
@@ -30,6 +30,7 @@
 
 # Explorer's Compass, set up for The Eternal Blade. Everything is the mod's default except structureBlacklist,
 # which hides the companion mod's structures (the Meridian vaults, the Waygate, Halcyon's ruined towns) so
-# players find them through the story. If the companion mod's ID changes, change the pattern to match.
+# players find them through the story, and the woodland mansion, whose map chapter 3 has players buy from a master
+# cartographer (Easy Villagers' Trader makes raising one quick). If the companion mod's ID changes, change the pattern to match.
 # It sits at the end because NeoForge reads a comment above a section as that section's own comment, and rewrites
 # the file (keeping a backup) when one doesn't match the mod's.
