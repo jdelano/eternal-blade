@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -17,8 +18,12 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -26,6 +31,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -48,7 +57,8 @@ import org.jspecify.annotations.Nullable;
  * its start loads, in new worlds and old ones alike, and its vault is built a moment later, once the chunks around it
  * are loaded, like the dig sites: nothing is generated early, and nothing is built in a chunk that isn't there yet.
  * Petra Quill's vault isn't under a structure: the Undergarden is cut into regions, and each region with some Infected
- * Depths in it gets one (see {@link RotVault#anchor}).
+ * Depths in it gets one (see {@link RotVault#anchor}). Petra's Compass ({@code /eternalblade rot_compass}, chapter 2's
+ * reward for reaching the Undergarden) points to the nearest of them: no map works under the Undergarden's ceiling.
  */
 public final class VaultSites extends SavedData {
     /** How often, in ticks, to look for vaults to build. One is built at a time. */
@@ -225,7 +235,93 @@ public final class VaultSites extends SavedData {
                                 .then(Commands.argument("kind", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(
                                                 Arrays.stream(VaultKind.values()).map(VaultKind::id), builder))
-                                        .executes(context -> here(context.getSource(), StringArgumentType.getString(context, "kind")))))));
+                                        .executes(context -> here(context.getSource(), StringArgumentType.getString(context, "kind"))))))
+                .then(Commands.literal("rot_compass")
+                        .executes(context -> rotCompass(context.getSource(), List.of(context.getSource().getPlayerOrException())))
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .executes(context -> rotCompass(context.getSource(), EntityArgument.getPlayers(context, "targets"))))));
+    }
+
+    // --- Petra's Compass
+
+    /** How far to look for Infected Depths around a player, in regions: eight are 2,048 blocks. */
+    private static final int COMPASS_RANGE = 8;
+
+    /**
+     * Gives each player Petra's Compass: a lodestone compass (with no lodestone) that points to the Petra vault nearest
+     * them in the Undergarden, and spins anywhere else.
+     */
+    private static int rotCompass(CommandSourceStack source, Collection<ServerPlayer> players) {
+        ServerLevel undergarden = source.getServer().getLevel(RotVault.UNDERGARDEN);
+        if (undergarden == null) {
+            source.sendFailure(Component.translatable("message.eternalblade.rot_compass.no_undergarden"));
+            return 0;
+        }
+        VaultSites data = get(source.getServer());
+        int given = 0;
+        for (ServerPlayer player : players) {
+            BlockPos target = data.nearestRotVault(undergarden, inUndergarden(player, undergarden));
+            if (target == null) {
+                player.sendSystemMessage(Component.translatable("message.eternalblade.rot_compass.none"));
+                continue;
+            }
+            ItemStack compass = new ItemStack(Items.COMPASS);
+            compass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(RotVault.UNDERGARDEN, target)), false));
+            // A compass with a target names itself "Lodestone Compass" over its item name, so this is its custom name.
+            compass.set(DataComponents.CUSTOM_NAME, Component.translatable("item.eternalblade.rot_compass").withStyle(style -> style.withItalic(false)));
+            compass.set(DataComponents.LORE, new ItemLore(List.of(hint("item.eternalblade.rot_compass.hint1"), hint("item.eternalblade.rot_compass.hint2"))));
+            if (!player.getInventory().add(compass)) player.drop(compass, false);
+            given++;
+        }
+        return given;
+    }
+
+    private static Component hint(String key) {
+        return Component.translatable(key).withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
+    }
+
+    /** Where the player is in the Undergarden's coordinates: their own there, or scaled from where they are, as a portal would. */
+    private static BlockPos inUndergarden(ServerPlayer player, ServerLevel undergarden) {
+        if (player.level() == undergarden) return player.blockPosition();
+        double scale = player.level().dimensionType().coordinateScale() / undergarden.dimensionType().coordinateScale();
+        return BlockPos.containing(player.getX() * scale, -32, player.getZ() * scale);
+    }
+
+    /**
+     * The Petra vault nearest pos, across: its door if it's built, or else the spot in the Infected Depths it'll be built
+     * near (within 32 blocks). That region is noted as a vault site if it wasn't, so it's built once a player comes near.
+     * Null if no region within {@link #COMPASS_RANGE} has any Infected Depths.
+     */
+    private @Nullable BlockPos nearestRotVault(ServerLevel level, BlockPos pos) {
+        int regionX = Math.floorDiv(pos.getX() >> 4, RotVault.REGION);
+        int regionZ = Math.floorDiv(pos.getZ() >> 4, RotVault.REGION);
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        int foundRing = -1;
+        for (int ring = 0; ring <= COMPASS_RANGE; ring++) {
+            // A spot in the next ring out can still be nearer than one found in this ring, but none two rings out can.
+            if (foundRing >= 0 && ring > foundRing + 1) break;
+            for (int dx = -ring; dx <= ring; dx++) {
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                    BlockPos anchor = RotVault.anchor(level, regionX + dx, regionZ + dz);
+                    if (anchor == null) continue;
+                    double distance = Math.pow(anchor.getX() - pos.getX(), 2) + Math.pow(anchor.getZ() - pos.getZ(), 2);
+                    if (distance < bestDistance) {
+                        best = anchor;
+                        bestDistance = distance;
+                        if (foundRing < 0) foundRing = ring;
+                    }
+                }
+            }
+        }
+        if (best == null) return null;
+        add(VaultKind.ROT, level.dimension(), Optional.empty(), best, new BoundingBox(best));
+        String key = Site.key(VaultKind.ROT, level.dimension(), best);
+        for (Site site : sites) {
+            if (site.key().equals(key) && site.door().isPresent()) return site.door().get();
+        }
+        return best;
     }
 
     /** Lists the vaults, nearest first in the player's dimension. */

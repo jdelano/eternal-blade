@@ -1441,7 +1441,11 @@ from the same list of mods.
   - **Petra Quill (Infected Depths):** four lantern-topped dreadrock pillars around a stairway in the cave floor, in a
     patch of coarse deepsoil and utherium, with a rotbelcher by it. Below, a cracked depthrock antechamber with two
     rotwalkers, and a clean vault of depthrock tiles and cloggrum. The Undergarden is cut into 16-chunk regions, and
-    each region with some Infected Depths gets one, placed from the biome layout before its chunks exist.
+    each region with some Infected Depths gets one, placed from the biome layout before its chunks exist. Petra's
+    Compass (`/eternalblade rot_compass`, the reward for reaching the Undergarden) points to the nearest: a compass with
+    a lodestone target and no lodestone, since no map shows anything under the Undergarden's ceiling. It finds the
+    nearest region with Infected Depths (within 2,048 blocks, counting from where the player is, scaled 4 to 1 if
+    they're not down there), notes it as a site, and points to the vault's door once it's built, its spot until then.
   - **Mirela Ost (mansion):** a dark oak trapdoor in the ground floor near the middle of the house, over a ladder down
     to a hidden gallery (shelves, log pillars, a red runner, cobwebs) with an evoker and two vindicators. The vault is
     panelled in dark oak.
