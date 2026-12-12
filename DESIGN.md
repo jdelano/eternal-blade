@@ -1521,9 +1521,10 @@ from the same list of mods.
   make: Halcyon, the Fold's fight, the ending and a short sting. It plays in place of vanilla's menu music, on the
   title screen and every other screen shown with no world loaded, and under the legend's telling and the ending; in a
   world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`; `tools/gen/music.py` brings
-  it to -20 LUFS (between vanilla's menu and game music; it came at -14) and writes it as Ogg Vorbis. Before the pack
-  is published, check makebestmusic.com's terms allow handing a free-plan track out with it, and whether they want
-  credit: some free plans don't allow it.
+  it to -20 LUFS (between vanilla's menu and game music; it came at -14) and writes it as Ogg Vorbis.
+  makebestmusic.com says its music is royalty-free, to use in your own projects; its licensing page has the specific
+  terms. Before the pack is published, read that page for whether the free plan asks for credit and how it treats
+  commercial use (CurseForge's creator rewards).
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.
