@@ -1168,6 +1168,141 @@
 					xp_levels: 1
 				}
 			]
+		},
+		{
+			id: "07A2D96F779F964C",
+			x: 1.75,
+			y: 1.5,
+			dependencies: ["10B1BD51C00C7DDC"],
+			optional: true,
+			tasks: [
+				{
+					id: "1903FC2EC5546670",
+					type: "item",
+					item: {
+						id: "cobblegengalore:block_gen_stone",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6B4F665B8A70BA0B",
+					type: "item",
+					item: {
+						id: "minecraft:smooth_stone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "265F711A50E4E96D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "659516A7A3FDF981",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "1F9B8F3D3D2AED08",
+			x: 1.75,
+			y: 3,
+			dependencies: ["10B1BD51C00C7DDC"],
+			optional: true,
+			tasks: [
+				{
+					id: "60F27ABE245B3210",
+					type: "item",
+					item: {
+						id: "morered:not_gate",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "592D4C64E421C3D3",
+					type: "item",
+					item: {
+						id: "morered:red_alloy_wire",
+						count: 1
+					},
+					count: 12,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "661041924E53BCF8",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "1664071606B4A302",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "5F88757DC88C1FE0",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "79DE650D2AA3DE29",
+			x: 3.5,
+			y: 10.5,
+			dependencies: ["1599CF1217275106"],
+			optional: true,
+			tasks: [
+				{
+					id: "747CECA013879D1C",
+					type: "item",
+					item: {
+						id: "energymeter:meter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5B6B75D63C49F197",
+					type: "item",
+					item: {
+						id: "minecraft:comparator",
+						count: 1
+					}
+				},
+				{
+					id: "26E2D19F3A88719A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "5E0E217EE7DA6A9C",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
 		}
 	],
 	quest_links: [ ],

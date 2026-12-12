@@ -452,6 +452,8 @@ ch.append(c)
 # rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium and ditchbulb paste. The
 # catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. Mekanism's power storage
 # hangs far under the journal, the Infused Alloy first, so the Energy Tablet's line runs to the Censer below the catacombs.
+# Two optional utilities (Cobblegen Galore, More Red's gates) hang just under the journal; Pipez and the Energy Meter
+# end the power lane.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
@@ -558,6 +560,18 @@ c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
 c.q("pipez", 1.75, 10.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
+# Small utilities: Cobblegen Galore, More Red, Energy Meter. Optional.
+c.q("cobblegen", 1.75, 1.5, "Endless Stone", [
+    "Cobblegen Galore's Block Generators make stone without a messy cobblestone generator. Set one between a water source and a lava source and it makes a block of cobblestone every second, into a chest or a pipe on top of it. A block underneath changes what it makes: andesite under it makes andesite, granite granite, and so on (stone under it makes stone, but drinks the water); blue ice in place of the water makes basalt.",
+    "",
+    "A Stone Block Generator is three smooth stone above and below two glass. Copper, iron, gold, emerald, diamond and netherite in place of the smooth stone each make twice as many as the one before."],
+    [item("cobblegengalore:block_gen_stone")], deps=["journal"], optional=True, rewards=[levels(1)])
+c.q("gates", 1.75, 3, "Logic Gates", [
+    "More Red packs a redstone circuit into one flat block that sits on a surface like a repeater. A NOT gate is two redstone and a redstone torch on three Stone Plates (three smooth stone slabs make twelve plates); AND, OR, NAND, NOR, XOR, latches and pulse gates take a little more. Red Alloy Ingots (a copper ingot and four redstone) make Red Alloy Wire, which runs along floors, walls and ceilings; wool makes it into colored cable, and sixteen colors bundle into one Bundled Cable."],
+    [item("morered:not_gate"), item("morered:red_alloy_wire", 12)], deps=["journal"], optional=True, rewards=[levels(1)])
+c.q("energy_meter", 3.5, 10.5, "Energy Meter", [
+    "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
+    [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
@@ -747,7 +761,7 @@ ch.append(c)
 # Loot Fabricator), and the three Ember Core lanes: quartz, the basalt deltas, and the ruined portal with the
 # Schematic. The Advanced Control Circuit feeds the Core from below. Under it are dead-end workshop lanes: ore
 # tripling, the Electrolytic Separator, Integrated Dynamics' logic network (optional), and Powah's first generator. After the fortress: blazes, brewing and wither
-# skeletons.
+# skeletons, and an optional Ranged Pump. Item Collectors sit above the ender pearls.
 c = chapter(4, "chapter_4_ember_and_steam", "Ember and Steam", "Tobias Krell's vault, sunk in a lava sea below a Nether fortress.", EB + "ember_core")
 opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
     "Tobias worked where the forge was hottest. His vault sits in a lava sea below a Nether fortress.",
@@ -965,6 +979,15 @@ c.q("lasers", 8.75, 2, "Lasers", [
 c.q("sfm", 10.5, 2, "A Factory Manager", [
     "Super Factory Manager runs everything on its Inventory Cables from one program: every few ticks, take this from those chests and put it in that machine. Name blocks with the Label Gun, and write the program on a Program Disk in the Factory Manager."],
     [item("sfm:manager"), item("sfm:disk")], deps=["lasers"], optional=True, rewards=[levels(2)])
+# Small utilities: Item Collectors and Ranged Pumps. Optional.
+c.q("collector", 3.5, -10.75, "Item Collectors", [
+    "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
+    [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
+c.q("pump", 14.5, 0.5, "A Ranged Pump", [
+    "A Ranged Pump drains a lake, a sea or a lava sea for you. Working outward from itself in widening squares, out to 64 blocks, it takes every source block of water or lava below it, down to the bottom of the world, and leaves stone in its place. What it drains goes into a tank or pipe beside it; once its own tank is full, it passes over what it can't hold. It runs on power, 100 FE a block.",
+    "",
+    "Obsidian, two iron pickaxes, a diamond block, and a bucket each of water and lava."],
+    [item("rangedpumps:pump")], deps=["vault"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
@@ -2261,6 +2284,7 @@ REWARDS = {
         "iron_armor": (4, potion("water_breathing", 2)),
     },
     "chapter_2_root_and_rot": {
+        "cobblegen": (1, ("minecraft:smooth_stone", 8)), "gates": (1, ("minecraft:redstone", 16)), "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
@@ -2298,6 +2322,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
     },
     "chapter_4_ember_and_steam": {
+        "collector": (1, ("minecraft:obsidian", 4)), "pump": (2, ("minecraft:bucket", 2)),
         "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
         "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
         "it_terminal": (2, ("minecraft:glowstone_dust", 8)), "ic_crafting": (2, ("minecraft:crafting_table", 2)),

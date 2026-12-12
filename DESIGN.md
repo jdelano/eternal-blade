@@ -1544,7 +1544,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Charging Station and Copy and Paste.
 - [x] Iron Jetpacks: flight that runs on power, a way to the dragon roost (chapter 5). *Built,* optional: Iron
   Jetpacks (any, from the wooden one up) and A Diamond Jetpack, after the Mekanism Jetpack.
-- [ ] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red, Utilitarian: small utilities.
+- [x] Cobblegen Galore, Item Collectors, Ranged Pumps, Energy Meter, More Red: small utilities. *Built,* optional:
+  Endless Stone and Logic Gates (chapter 2, off the journal), Energy Meter (chapter 2, after Pipes), Item Collectors
+  (chapter 4, off Ender Pearls), A Ranged Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are
+  building tools, so it moves to the building lane.
 
 **Storage and economy**
 - [ ] Functional Storage, Sophisticated Storage (and Storage in Motion), DimStorage.
@@ -1558,7 +1561,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 
 **Building and decoration**
 - [ ] Macaw's (ten mods), MrCrayfish's Furniture: Refurbished, FramedBlocks, Chisel 3, Crystalix, Camol, Luminax,
-  Dyenamics, Construction Sticks, AllTheCompressed: an optional "build your base" lane, a quest per family.
+  Dyenamics, Construction Sticks, AllTheCompressed, Utilitarian: an optional "build your base" lane, a quest per
+  family.
 
 **Small extras**
 - [ ] Corail Tombstone (a prologue tip), Jonn's Trophies (boss rewards), Tool Belt, Training Dummy, Transmog, Lootr,

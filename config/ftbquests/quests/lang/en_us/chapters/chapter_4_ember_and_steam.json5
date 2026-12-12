@@ -1,6 +1,8 @@
 {
 	"quest.01726AD6296A80FB.quest_desc": ["Nether wart grows on soul sand in the fortress's stairwell gardens. Plant it on soul sand anywhere, even at home."],
 	"quest.01726AD6296A80FB.title": "Nether Wart",
+	"quest.0196411ABB42BA97.quest_desc": ["An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
+	"quest.0196411ABB42BA97.title": "Item Collectors",
 	"quest.0209B710E776E435.quest_desc": ["Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper."],
 	"quest.0209B710E776E435.title": "Logic Networks",
 	"quest.048F32BC73973D82.quest_desc": ["Two rods, two horizontal rods and four iron ingots. Every Powah machine is built around one."],
@@ -35,6 +37,8 @@
 	"quest.34950008969278F9.title": "Blaze Farm",
 	"quest.35127467C8B44633.quest_desc": ["Piglins attack anyone who isn't wearing gold. One piece of gold armor is enough, and golden boots take only four ingots.", "", "Even in gold, don't open chests or break gold blocks near them. The brutes with axes in bastions attack regardless."],
 	"quest.35127467C8B44633.title": "Piglins",
+	"quest.35A23BFF5ACEBF3F.quest_desc": ["A Ranged Pump drains a lake, a sea or a lava sea for you. Working outward from itself in widening squares, out to 64 blocks, it takes every source block of water or lava below it, down to the bottom of the world, and leaves stone in its place. What it drains goes into a tank or pipe beside it; once its own tank is full, it passes over what it can't hold. It runs on power, 100 FE a block.", "", "Obsidian, two iron pickaxes, a diamond block, and a bucket each of water and lava."],
+	"quest.35A23BFF5ACEBF3F.title": "A Ranged Pump",
 	"quest.37178E4978BE0D67.quest_desc": ["An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior. Keep killing evokers with the model in your Deep Learner to raise it.", "", "In chapter 6 a Wither model does the same for Nether Stars."],
 	"quest.37178E4978BE0D67.title": "Totems on Demand",
 	"quest.382E1CF994806A3C.quest_desc": ["Integrated Crafting's Crafting Interface sits against a machine or a crafter and holds recipes written on Variable Cards with a Crafting Writer: the network then crafts what a Storage Terminal asks for, through whatever the interfaces are on."],
