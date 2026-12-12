@@ -193,6 +193,10 @@ file = "kubegroovy/data/constructionstick/tags/block/non_placable.json"
 hash = "f77b3246802d566888bc393d5648a65ae0cd720b6764d20cdd1c80b3d844dd3a"
 
 [[files]]
+file = "kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json"
+hash = "57eef2fd5e5cf74fa175961efaae4a92d44e6b1204cbe53164b1e522c5cf8980"
+
+[[files]]
 file = "kubegroovy/data/eternalblade/loot_modifiers/remove_removed_items.json"
 hash = "16b75dc689474a347cd22e38f3fe243ffa16ce56c821b3b3e458b9b6cd9c6a30"
 
@@ -259,6 +263,10 @@ hash = "69c39675fec607bd4bed963e7ac42245303a183512fd7397e5eafa0fc523a3b2"
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_sword.json"
 hash = "f0ae3680e9f3e3bbf97f6bd4a1d9bfd7da5eab2cb6fef33e81929fa04e7c3c52"
+
+[[files]]
+file = "kubegroovy/data/ironfurnaces/loot_table/blocks/heater.json"
+hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
@@ -399,6 +407,10 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/pylons/recipe/protection_pylon.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/sfm/loot_table/blocks/buffer.json"
+hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
 file = "kubegroovy/data/tombstone/recipe/ankh_of_prayer.json"

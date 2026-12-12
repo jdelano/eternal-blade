@@ -120,6 +120,9 @@ netherite smithing upgrades and Mystical Agriculture's prudentium to supremium r
 | Mod | Bug | Fix |
 |---|---|---|
 | ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
+| Dungeons Arise 2.1.71 | Its `ignores_ensnaring` entity tag names `minecraft:potion`, which Minecraft split into splash and lingering potions, so the whole tag fails to load, and with it the predicate that keeps the Ensnaring enchantment's fangs off players, items, arrows and the like. The log shows "Missing tag: 'dungeons_arise:ignores_ensnaring'" | `kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json` replaces it with the same list, naming both potions |
+| Super Factory Manager 4.34.0 | It registers its Buffer block only in its developers' own test runs, but ships the Buffer's loot table, which names an item that doesn't exist: "Unknown registry key ... sfm:buffer" | `kubegroovy/data/sfm/loot_table/blocks/buffer.json`, an empty table for the block that isn't there |
+| Iron Furnaces 4.4.2 | The Heater's loot table drops `minecraft:air` (the block drops itself in code, keeping its power and name), which Minecraft now refuses: "Item must not be minecraft:air" | `kubegroovy/data/ironfurnaces/loot_table/blocks/heater.json`, an empty table: the Heater still drops itself as before |
 
 ## Pinned versions
 
