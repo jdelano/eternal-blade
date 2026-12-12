@@ -50,6 +50,17 @@ for jid, pages in JOURNALS.items():
     for i, page in enumerate(pages, 1):
         lang[f"journal.{NS}.{jid}.{i}"] = page
 
+# --- The Legend of the Meridian, every player's first book, and the intro's title cards (client/IntroScreen)
+lang[f"item.{NS}.legend"] = "The Legend of the Meridian"
+lang[f"item.{NS}.legend.lore.1"] = "The story as this world's storytellers tell it."
+lang[f"item.{NS}.legend.lore.2"] = "Use it to read it. Sneak and use it to see it told."
+for i, page in enumerate(LEGEND, 1):
+    lang[f"journal.{NS}.legend.{i}"] = page
+for i, line in enumerate(INTRO, 1):
+    lang[f"intro.{NS}.{i}"] = line
+lang[f"intro.{NS}.title"] = "The Legend of the Meridian"
+lang[f"intro.{NS}.hint"] = "Space: next    Esc: skip"
+
 # --- Materials, blocks and the pieces still to come
 lang.update({
     f"item.{NS}.eternium_blend": "Eternium Blend",
@@ -1024,6 +1035,7 @@ for n, rid, sid, *_ in RELICS:
 for i in range(1, 10):
     flat_item(f"journal_{i}", "journal_ada" if ENGINEERS[i-1] == "Ada Vane" else "journal")
 flat_item("final_journal", "journal_ada")
+flat_item("legend", "legend")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
 for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin",

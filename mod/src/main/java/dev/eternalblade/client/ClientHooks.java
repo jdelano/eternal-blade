@@ -20,4 +20,9 @@ public final class ClientHooks {
         if (pages.isEmpty()) pages.add(Component.literal("..."));
         Minecraft.getInstance().setScreen(new BookViewScreen(new BookViewScreen.BookAccess(pages)));
     }
+
+    /** The Legend of the Meridian's telling, again: the book used while sneaking (item.LegendItem). */
+    public static void openIntro() {
+        Minecraft.getInstance().setScreen(new IntroScreen(false));
+    }
 }

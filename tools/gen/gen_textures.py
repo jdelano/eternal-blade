@@ -107,6 +107,7 @@ def book(name, cover, gilt):
     d.point((8, 10), shade(gilt, 1.1)); save(outline(img), "item/" + name)
 book("journal", (120, 75, 40), GOLD)
 book("journal_ada", (40, 50, 120), CYAN)
+book("legend", (128, 34, 40), GOLD)  # The Legend of the Meridian: red leather and gilt, an old storybook
 
 def ingot(name, c):
     img = new(); d = ImageDraw.Draw(img)
