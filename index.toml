@@ -58,19 +58,19 @@ hash = "0747d60964de8afb74bd51ce0bdce590f5f42d97fbfe1d50aa0bca39fa6aef6d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "ae62f18f83c21e2f3a426ec42f18e10b5ec177b7537976840e8f7c75eba7bba8"
+hash = "5cef2545278aa86a506b6f1bdc9f2e0474a7b3558c8dee539e523f2d31e0345b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "603d259d20bfe19144dadaf2405a42e5745c7ad84666a854c1da8892415b9df9"
+hash = "3e56b2f6dabcd25c1088fd2a7be9b11038be78357310b667cd540413f8f9289c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "7a1dcd6c9857c761b2141d26ae27b2fe18ee974efc5773331a4e85800f8a5a48"
+hash = "821da75c8a35fe2fa4d32bbdd5e06b7315a2e35ce030f5cd7b1b65263de8c2ad"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "aa94dd31fd373b88ffb052b40539be6ad17896464f1cdd3572e6d1db02ee6424"
+hash = "1905e5c9396cb367b3cf47671b4f03dc384d174b4b58d5670654ff9f6b432839"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
@@ -122,19 +122,19 @@ hash = "185fbdf25d2efec631e51e014be1c0cf8793807837b8bda6fef6103c3a52751d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "3977dd58c8d54907fd22cca30969caa9e5fdb5f1c52903d2b0cab1e9abe1999c"
+hash = "2df360b9f35c11c22360115380c67892afbdcc1ad77081be0ef8368d585d8198"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "1445d4503cc5f903f0e96f730930d288d1a3a6d037f41e42fb312730f05327e2"
+hash = "1cb40d7271bf2cb4021c5b1e7e3eccd0c5c82b9e5e8bda1df882c257c0eff660"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "709d9278767a956d46b3993ce79a452c179e9af5fa8f8d60915a588f71b88e17"
+hash = "747de60408390299a75ca37505dd3606bd3060fa91111e0f0e1701f8b075382f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "4e7e51905c7dc4dc0c2aaf9ddaa9a719cd91bd2c63a78e1db9653615fcca36dd"
+hash = "d5cf901a1cd0656b09f91df9bd7c6b0a48e16906bd61d8a1db6724b41182faea"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
@@ -174,7 +174,7 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
-hash = "a6c4c52fc9f973c6ae7bcfcd7a18ec854cbe6b2ecf9256706488b66171090afb"
+hash = "f88a92757a5bef4780259b933a4872f285b83952e61526503e2d119a81443d92"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward_table.json5"
@@ -383,10 +383,6 @@ hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 [[files]]
 file = "kubegroovy/data/kaisyn/worldgen/template_pool/village/sparse_jungle_polynesian/villager_village_chief.json"
 hash = "77c9c3f2a362f5f7311069563787cdd0a6d0cf1efe0496b26ba442ed884d871a"
-
-[[files]]
-file = "kubegroovy/data/laserio/recipe/my_book_recipe_shapeless.json"
-hash = "04e52a0cb1ab8cfdf20842feae50f4185ed7280fab495cb74d7ccb1e88996af4"
 
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
@@ -1277,11 +1273,6 @@ metafile = true
 [[files]]
 file = "mods/kubegroovy.pw.toml"
 hash = "db77c47295cc245b67ad4c163896a64666660df3e837840720f570be0cf904f3"
-metafile = true
-
-[[files]]
-file = "mods/laserio.pw.toml"
-hash = "7b10b2f9479245472877fb03f6ced88c08fc08b7fb13ae6eab2ad56dabba2a69"
 metafile = true
 
 [[files]]

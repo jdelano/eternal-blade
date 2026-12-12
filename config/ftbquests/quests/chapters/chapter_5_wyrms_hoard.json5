@@ -60,7 +60,7 @@
 			id: "0E5327930D3D9E53",
 			x: 0,
 			y: -6.25,
-			dependencies: ["18A8E39A3E53F916", "6C9D2A5C21B4BF6A", "3A2765F3746D5776"],
+			dependencies: ["18A8E39A3E53F916", "7760921E19463F72", "3A2765F3746D5776"],
 			dep_control_pts: {
 				"18A8E39A3E53F916": [-1.2381, -1.6548, -0.4048, -3.7381]
 			},
@@ -1141,13 +1141,233 @@
 			]
 		},
 		{
-			id: "483292F10EC2A587",
+			id: "5D897B7B88F50DEE",
 			x: 0,
 			y: 5.5,
-			dependencies: ["18A8E39A3E53F916", "048F32BC73973D82", "5820866F93C1B57B"],
+			dependencies: ["18A8E39A3E53F916"],
 			dep_control_pts: {
 				"18A8E39A3E53F916": [-1.2381, 2.2619, -0.4048, 4.0952]
 			},
+			tasks: [
+				{
+					id: "2728B2D703C5432C",
+					type: "item",
+					item: {
+						id: "powah:dielectric_paste",
+						count: 1
+					},
+					count: 24,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "26D2BAC817345C89",
+					type: "item",
+					item: {
+						id: "minecraft:clay_ball",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "1F77798337F335F8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "1689A5C878C030C5",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "79AA8D3BDE251F0D",
+			x: 1.75,
+			y: 5.5,
+			dependencies: ["5D897B7B88F50DEE"],
+			tasks: [
+				{
+					id: "2D89917F39274C53",
+					type: "item",
+					item: {
+						id: "powah:dielectric_rod",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "363AC3498E165270",
+					type: "item",
+					item: {
+						id: "minecraft:iron_bars",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "73B7306E5BA2E55F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "2CCD5DF2D53F9651",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2B451A275FF9A956",
+			x: 3.5,
+			y: 5.5,
+			dependencies: ["79AA8D3BDE251F0D"],
+			tasks: [
+				{
+					id: "5F568803BFE49EC3",
+					type: "item",
+					item: {
+						id: "powah:dielectric_casing",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6C4014D32D052B26",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "76707C0C430FF23E",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "6EB201D543611E3E",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "447C8C2A6EF946C2",
+			x: 3.5,
+			y: 7,
+			dependencies: ["5D897B7B88F50DEE"],
+			tasks: [
+				{
+					id: "3A2EF79B894CEA62",
+					type: "item",
+					item: {
+						id: "powah:capacitor_basic_tiny",
+						count: 1
+					},
+					count: 6,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "386D440DF1850495",
+					type: "item",
+					item: {
+						id: "minecraft:redstone_block",
+						count: 1
+					}
+				},
+				{
+					id: "78BD201585AEE6D7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0A461307102CF891",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2E16790AF095F791",
+			x: 5.25,
+			y: 7,
+			dependencies: ["447C8C2A6EF946C2", "2B451A275FF9A956"],
+			tasks: [
+				{
+					id: "2805BB7C90C0AA9E",
+					type: "item",
+					item: {
+						id: "powah:furnator_starter",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "43DA45D2F0AAFA04",
+					type: "item",
+					item: {
+						id: "powah:energy_cell_starter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2734C2843CC3412F",
+					type: "item",
+					item: {
+						id: "minecraft:coal_block",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4F2BD47019B6AC30",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "5A27F305A60F8E85",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "483292F10EC2A587",
+			x: 5.25,
+			y: 5.5,
+			dependencies: ["2B451A275FF9A956"],
 			tasks: [
 				{
 					id: "740ECDBBDE644989",
@@ -1187,9 +1407,9 @@
 		},
 		{
 			id: "5DE36F8245E273DA",
-			x: 1.75,
+			x: 7,
 			y: 5.5,
-			dependencies: ["483292F10EC2A587", "4C6A37B9E26997F4", "54AD66655472A71E"],
+			dependencies: ["483292F10EC2A587", "54AD66655472A71E"],
 			tasks: [
 				{
 					id: "2459FF05BDDA3550",
@@ -1230,7 +1450,7 @@
 		},
 		{
 			id: "50FF3228313186EF",
-			x: 3.25,
+			x: 8.75,
 			y: 5.5,
 			dependencies: ["5DE36F8245E273DA"],
 			tasks: [
@@ -1273,8 +1493,8 @@
 		},
 		{
 			id: "7A71FAA0F7583266",
-			x: 4.75,
-			y: 6.75,
+			x: 10.5,
+			y: 7,
 			dependencies: ["50FF3228313186EF"],
 			tasks: [
 				{
@@ -1316,9 +1536,12 @@
 		},
 		{
 			id: "3B946165A14EB028",
-			x: 6.25,
-			y: 6.75,
-			dependencies: ["7A71FAA0F7583266", "2A3122F1CED7D09A"],
+			x: 12.25,
+			y: 8.25,
+			dependencies: ["7A71FAA0F7583266", "2E16790AF095F791"],
+			dep_control_pts: {
+				"2E16790AF095F791": [8.0119, 7.8452, 10.3452, 8.2619]
+			},
 			tasks: [
 				{
 					id: "33B5EDFD669CD4F9",
@@ -1824,7 +2047,7 @@
 				"2CC90A547944AA7F": [7.1905, -1.3095, 10.2738, -0.2262],
 				"3EC7A670F5816E44": [7.1905, 0.3571, 10.2738, 0.6071],
 				"7E5949572DC21E17": [8.1905, 1.8571, 10.7738, 1.3571],
-				"50FF3228313186EF": [7.1905, 4.5238, 10.2738, 2.6905]
+				"50FF3228313186EF": [10.8571, 4.5238, 12.1071, 2.6905]
 			},
 			tasks: [
 				{
