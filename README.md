@@ -152,7 +152,9 @@ them in the pack updates them here too. The Eternal Armor builds on Modern Mekan
 after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield. Likewise
 the Eternium Furnace extends Iron Furnaces' own furnace classes: after updating Iron Furnaces, check that it still
 smelts a stack a tick, without fuel, and that its screen opens. It also
-compiles against JEI (`mods/jei.pw.toml`) for the Eternal Forge's recipe page, which loads only when JEI is installed.
+compiles against JEI (`mods/jei.pw.toml`) for the Eternal Forge's recipe page, which loads only when JEI is installed,
+and Mystical Agriculture (`mods/mystical-agriculture.pw.toml`) for the Forgotten crop, which Mystical Agriculture loads
+itself when it's installed.
 
 Start a test game with only this mod, Curios, Mekanism, Iron Furnaces and JEI (with Mezz Config, which JEI needs)
 loaded:

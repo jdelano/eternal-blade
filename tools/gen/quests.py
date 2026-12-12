@@ -640,9 +640,17 @@ relic_quest(c, "purity_censer", "Purity Censer", 15.75, 4.5, [
     "",
     "Petra's Compass comes with it: it points to her vault, the one nearest where you claim it, and its needle only settles in the Undergarden. Maps are no use under its ceiling."],
     ["schematic", "regalium", "paste", "utherium", "energy_tablet"], rewards=[rot_compass()])
-vault_quest(c, 2, 18.75, 4.5, "Into the Rot", [
+vault_quest(c, 2, 18.75, 0, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
+# Right after the vault, whose journal reveals the Blend's Forgotten Nugget square (John's choice of place): growing the
+# nuggets, as there's only one Forgotten Guardian to a catacomb. Like every Blend side quest, it gives its own reason and
+# never names the Codex or the Blend. The crop is the companion mod's, in compat/mysticalagriculture/.
+c.q("forgotten_seeds", 21.25, 0, "Forgotten Seeds", [
+    "Forgotten metal upgrades cloggrum tools, and you'll find more uses for it before long. The Forgotten Guardian drops its nuggets and the catacombs' chests hold a few, but there's one Guardian to a catacomb, and it doesn't come back.",
+    "",
+    "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
+    [item("mysticalagriculture:forgotten_seeds")], deps=["vault"], rewards=[levels(3)])
 # Mystical Agriculture's start, across the top: the ores to inferium seeds and an essence farm, and the seed base to the
 # Infusion Altar, which meet in the first resource seeds. The armor it leads to comes in chapter 5.
 c.q("ma_ores", 1.75, -5.25, "Mystical Ores", [
@@ -2600,6 +2608,7 @@ REWARDS = {
         "energy_tablet": (2, ("minecraft:gold_ingot", 3)), "energy_cube": (3, ("mekanism:basic_universal_cable", 8)),
         "wind": (2, ("mekanism:ingot_osmium", 3)),
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
+        "forgotten_seeds": (5, ("mysticalagriculture:inferium_essence", 32)),
     },
     "chapter_3_shrouded_manor": {
         "dummy": (1, ("minecraft:hay_block", 2)),

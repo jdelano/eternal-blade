@@ -729,11 +729,12 @@ each chapter, and each chapter's Codex page reveals one square. The Blend is hid
 9 the Codex is the only place the full pattern exists. The 3×3 Blend mirrors the 3×3 Forge.
 
 **The quests never give a square away** (John's call). Each chapter has an optional side quest for producing its
-component (a guardian farm, a gloomgourd patch, keeping a few totems, a blaze farm, a shulker farm, the polonium
+component (a guardian farm, Forgotten Seeds, keeping a few totems, a blaze farm, a shulker farm, the polonium
 pellet, a charged pearl farm, sculk by a mob farm), so a player who builds them is ready when the Codex shows the
 square. But each one stands on its own reason (sea lanterns, Eyes of Ender, shulker boxes, experience) and never names
 the Codex or the Blend. Where it can, it hangs off the quest where the item first comes up rather than the vault, so it
-doesn't read as the vault's reward.
+doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, right after the vault, where John
+put it.
 
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
 scavenged. The companion mod's recipe:
@@ -741,7 +742,7 @@ scavenged. The companion mod's recipe:
 | Square | Chapter | Component |
 |---|---|---|
 | 1 | Salt and Iron | Prismarine Crystals (a guardian farm) |
-| 2 | Root and Rot | Gloomgourd (an Undergarden crop farm; check in game that it grows outside the Undergarden) |
+| 2 | Root and Rot | Forgotten Nugget (a Mystical Agriculture farm of Forgotten Seeds, below) |
 | 3 | The Shrouded Manor | Totem of Undying (the Evoker data model) |
 | 4 | Ember and Steam | Blaze Powder |
 | 5 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
@@ -749,6 +750,16 @@ scavenged. The companion mod's recipe:
 | 7 | Halcyon | Charged Ender Pearl (a charged enderman farm in a Weather Controller's thunderstorm chunk) |
 | 8 | Beyond the Sky | Antimatter Pellet (SPS) |
 | 9 | The Deep Archive | Sculk, from a sculk catalyst farm |
+
+**Forgotten Nuggets** come only from the Forgotten Guardian (4 to 16, and there's one to a catacomb, which never
+comes back) and the catacombs' chests, too few for every Blend. So the companion mod adds a tier 1 Mystical
+Agriculture crop for them (`compat/mysticalagriculture/ForgottenCropPlugin.java`, through Mystical Agriculture's plugin
+API): Forgotten Seeds are a Prosperity Seed Base with four Inferium Essence and four Forgotten Nuggets on the Infusion
+Altar, and eight Forgotten Essence in a ring make four nuggets (half what a tier 1 crop's essence makes of dirt or
+stone, as the nuggets are rarer). Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
+itself, and draws them with its blank models tinted in the nuggets' teal; the essence's recipe is in
+`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes right after the vault. It replaced the Gloomgourd,
+which grows wild all over the Undergarden.
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
 recipe puts the whole cost on power. The Blend adds a cost from every chapter, keeps the Codex reveal meaningful,

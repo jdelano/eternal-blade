@@ -1,21 +1,21 @@
 {
   "name": "The second square",
-  "icon": "undergarden:gloomgourd",
+  "icon": "undergarden:forgotten_nugget",
   "category": "eternalblade:codex",
   "sortnum": 2,
   "advancement": "eternalblade:codex/square_2",
   "pages": [
     {
       "type": "patchouli:spotlight",
-      "item": "undergarden:gloomgourd",
+      "item": "undergarden:forgotten_nugget",
       "title": "Top middle",
-      "text": "The top middle square of the Blend is $(l)Gloomgourd$().$(br2)Grows from gloomgourd seeds, found in the Undergarden. A farm keeps them coming.",
+      "text": "The top middle square of the Blend is $(l)Forgotten Nugget$().$(br2)The Forgotten Guardian in the Undergarden's catacombs drops them, and the catacombs' chests hold a few. Four make Forgotten Seeds for Mystical Agriculture, and a farm keeps them coming.",
       "flag": "mod:undergarden"
     },
     {
       "type": "patchouli:text",
       "title": "Top middle",
-      "text": "The top middle square of the Blend is $(l)Gloomgourd$().$(br2)Grows from gloomgourd seeds, found in the Undergarden. A farm keeps them coming.",
+      "text": "The top middle square of the Blend is $(l)Forgotten Nugget$().$(br2)The Forgotten Guardian in the Undergarden's catacombs drops them, and the catacombs' chests hold a few. Four make Forgotten Seeds for Mystical Agriculture, and a farm keeps them coming.",
       "flag": "!mod:undergarden"
     }
   ]

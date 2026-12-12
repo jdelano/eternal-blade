@@ -145,6 +145,8 @@ for n, line in enumerate(["A pickaxe, axe and shovel in one: a Meka-Tool", "unde
 lang[f"tooltip.{NS}.charge"] = "Charge: %s / %s"
 lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
 # The Eternium Furnace (furnace/): its recipe, models and block states are with the Eternal Forge's recipes below.
+# The Forgotten crop (compat/mysticalagriculture/ in the mod): Mystical Agriculture names its seeds and essence from this.
+lang[f"crop.{NS}.forgotten"] = "Forgotten"
 lang[f"block.{NS}.eternium_furnace"] = "Eternium Furnace"
 lang[f"container.{NS}.eternium_furnace"] = "Eternium Furnace"
 for n, line in enumerate(["Holds four stacks a slot and smelts them all every tick.", "Takes every Iron Furnaces augment.",
@@ -776,6 +778,13 @@ write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:
       "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",
       "functions": [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:custom_name"]}]}]}],
       "random_sequence": f"{NS}:blocks/eternium_furnace"})
+# Forgotten Essence, from the Forgotten crop (compat/mysticalagriculture/ in the mod), back into Forgotten Nuggets for the
+# Blend's chapter 2 square: eight in a ring make four, half the dirt or stone a tier 1 crop's essence makes, as the
+# nuggets are rarer. Mystical Agriculture makes the seeds' own recipe from the crop.
+write(f"data/{NS}/recipe/forgotten_nuggets_from_essence.json", {"neoforge:conditions": [
+      {"type": "mysticalagriculture:crop_enabled", "crop": f"{NS}:forgotten"}, *cond("undergarden")],
+      "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["EEE", "E E", "EEE"],
+      "key": {"E": "mysticalagriculture:forgotten_essence"}, "result": {"id": "undergarden:forgotten_nugget", "count": 4}})
 # The Eternium Generator (the finale, optional): at a crafting table, Compressed Eternium Blocks at the corners round a
 # Compressed Nether Star Block, AllTheCompressed's Compressed Netherite Blocks above and below it, antimatter either side.
 shaped("eternium_generator", ["ENE", "ASA", "ENE"], {"E": f"{NS}:compressed_eternium_block", "N": "allthecompressed:netherite_block_1x",

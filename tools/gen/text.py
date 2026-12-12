@@ -115,7 +115,7 @@ JOURNALS = {
 # The Eternium Blend, square by square in reading order: (item id, name, where it comes from)
 BLEND = [
     ("minecraft:prismarine_crystals", "Prismarine Crystals", "Guardians drop them. A guardian farm at the monument keeps them coming."),
-    ("undergarden:gloomgourd", "Gloomgourd", "Grows from gloomgourd seeds, found in the Undergarden. A farm keeps them coming."),
+    ("undergarden:forgotten_nugget", "Forgotten Nugget", "The Forgotten Guardian in the Undergarden's catacombs drops them, and the catacombs' chests hold a few. Four make Forgotten Seeds for Mystical Agriculture, and a farm keeps them coming."),
     ("minecraft:totem_of_undying", "Totem of Undying", "Evokers drop them. After the Mansion, a Hostile Neural Networks Evoker model makes them without the fight."),
     ("minecraft:blaze_powder", "Blaze Powder", "From blaze rods. A blaze farm at the fortress, or a Blaze model, keeps it coming."),
     ("minecraft:shulker_shell", "Shulker Shell", "Shulkers in the End cities. A shulker farm, or a Shulker model."),

@@ -91,6 +91,9 @@ dependencies {
     var ironFurnaces = packModJar('iron-furnaces.pw.toml')
     compileOnly ironFurnaces
     localRuntime ironFurnaces
+    // Mystical Agriculture: compat/mysticalagriculture/ adds a crop for Forgotten Nuggets through its plugin API.
+    // Compiled against only; the plugin is loaded by Mystical Agriculture itself, when it's there.
+    compileOnly packModJar('mystical-agriculture.pw.toml')
 }
 
 neoForge {

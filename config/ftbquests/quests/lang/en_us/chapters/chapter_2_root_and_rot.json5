@@ -41,6 +41,8 @@
 	"quest.3A33E69B38558FE7.title": "Utherium Crystals",
 	"quest.3DFB86D70B389F06.quest_desc": ["A coil between two copper ingots, with redstone above and below. Each part after the coil is made of its jetpack's material, so copper ingots make a copper cell. The Capacitor takes three cells and each Thruster one: five in all."],
 	"quest.3DFB86D70B389F06.title": "Energy Cell",
+	"quest.3EF19D896DF821A4.quest_desc": ["Forgotten metal upgrades cloggrum tools, and you'll find more uses for it before long. The Forgotten Guardian drops its nuggets and the catacombs' chests hold a few, but there's one Guardian to a catacomb, and it doesn't come back.", "", "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
+	"quest.3EF19D896DF821A4.title": "Forgotten Seeds",
 	"quest.3F51D8F7F252BAA3.quest_desc": ["Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
 	"quest.3F51D8F7F252BAA3.title": "A Village Below",
 	"quest.3F9C6B51E366A5A1.quest_desc": ["Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating them soothes the Utheric Infection. Carry some until the Censer is done."],
