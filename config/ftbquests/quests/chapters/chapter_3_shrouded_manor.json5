@@ -913,8 +913,8 @@
 		},
 		{
 			id: "66FAE8460F5C8F84",
-			x: 1.75,
-			y: 3,
+			x: 5.5,
+			y: 5.5,
 			dependencies: ["2E2E20FC237C81AE", "31F5589E489426EA"],
 			tasks: [
 				{
@@ -1346,7 +1346,10 @@
 			y: -2,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["4570E3C8E092AE3F", "70C34DBB14400F02"],
+			dependencies: ["4570E3C8E092AE3F", "70C34DBB14400F02", "66FAE8460F5C8F84"],
+			dep_control_pts: {
+				"66FAE8460F5C8F84": [9.2381, 4.0714, 11.9048, 1.5714]
+			},
 			tasks: [
 				{
 					id: "1E571CFE0DD01BB0",

@@ -423,6 +423,12 @@ Elytra (one per End ship). The second set needs one more of each.
 Each tier of armor is crafted from the tier before it: the previous piece goes in the recipe, usually in the hole
 where it sits on a player. So nothing in the chain is a step back, and nothing can be skipped by crafting.
 
+**In the quests,** each set's quest unlocks the next set's, and the early chapters' goals wait for their set (John's
+call): the first journal for copper, Corin's vault under the monument for iron, Petra's vault in the rot for utherium
+(and so cloggrum before it), the mansion's vault for diamond. Each armor quest sits beside the goal it opens; where its
+line from its metal would cross the chapter (copper, iron), that line shows only while the quest is pointed at
+(FTB Quests' `hide_dependency_lines`, the `hide_lines` option in `tools/gen/quests_lib.py`).
+
 | Tier | Chapter | Made from | Armor / toughness (full set) | Damage taken from a 22-damage hit |
 |---|---|---|---|---|
 | Copper | Prologue | Copper ingots (vanilla) | 10 / 0 | 20.2 |

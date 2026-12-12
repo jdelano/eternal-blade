@@ -1033,7 +1033,10 @@
 			y: 4.5,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["544CF395EAFB56D1"],
+			dependencies: ["544CF395EAFB56D1", "31F5589E489426EA"],
+			dep_control_pts: {
+				"31F5589E489426EA": [16.6548, 0.5714, 18.2381, 3.0714]
+			},
 			tasks: [
 				{
 					id: "334F1FD4830FBE3F",

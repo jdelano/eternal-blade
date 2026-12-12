@@ -304,9 +304,13 @@
 		},
 		{
 			id: "7DF50BE3A9D794F1",
-			x: 3.25,
-			y: 1.5,
+			x: 27.75,
+			y: -2.25,
 			dependencies: ["5CE5E252D8C085D4", "045D9AB85FAD8BE9"],
+			dep_control_pts: {
+				"5CE5E252D8C085D4": [11.8452, -0.3214, 20.0119, -1.0714]
+			},
+			hide_dependency_lines: true,
 			tasks: [
 				{
 					id: "36AF64B0DB71D85B",
@@ -2144,7 +2148,7 @@
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["612DA12C0B265BB7"],
+			dependencies: ["612DA12C0B265BB7", "7DF50BE3A9D794F1"],
 			tasks: [
 				{
 					id: "74F4EC1B18C8269B",
