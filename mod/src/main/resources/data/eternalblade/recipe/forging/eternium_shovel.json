@@ -1,0 +1,14 @@
+{
+  "type": "eternalblade:forging",
+  "pattern": [
+    "I",
+    "N"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "N": "minecraft:netherite_shovel"
+  },
+  "result": "eternalblade:eternium_shovel",
+  "energy": 18000000000,
+  "from": "minecraft:netherite_shovel"
+}

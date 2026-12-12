@@ -1,0 +1,14 @@
+{
+  "type": "eternalblade:forging",
+  "pattern": [
+    "II",
+    "IN"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "N": "minecraft:netherite_axe"
+  },
+  "result": "eternalblade:eternium_axe",
+  "energy": 18000000000,
+  "from": "minecraft:netherite_axe"
+}

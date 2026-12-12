@@ -641,7 +641,9 @@ reference plant):
 | **Eternal Leggings** | `I I I` / `I P I` / `I . I`: the MekaSuit pants (P) in the leggings' gap | The pants | 18 billion (1 minute) |
 | **Eternal Boots** | `I . I` / `I M I`: the MekaSuit boots (M) between them | The boots | 18 billion (1 minute) |
 | **Eternal Blade** | `I` / `I` / `M`: two ingots on a Meka-Tool (M), the top of [the sword chain](#the-sword-chain) | The Meka-Tool | 18 billion (1 minute) |
-| **Eternium Paxel** | `P I A` / `I M I` / `. S .`: a netherite pickaxe (P), axe (A) and shovel (S) round a Meka-Tool (M), with three ingots | The Meka-Tool | 18 billion (1 minute) |
+| **Eternium Pickaxe** | `I I I` / `. N .`: three ingots over a netherite pickaxe (N), where its sticks would be | The netherite pickaxe | 18 billion (1 minute) |
+| **Eternium Axe** | `I I` / `I N`: three ingots round a netherite axe (N) | The netherite axe | 18 billion (1 minute) |
+| **Eternium Shovel** | `I` / `N`: an ingot over a netherite shovel (N) | The netherite shovel | 18 billion (1 minute) |
 
 The armor's Eternium counts are vanilla armor's (5, 8, 7, 4), and each piece's MekaSuit piece fills the gap vanilla's
 shape leaves. A pattern smaller than the grid can go anywhere in it, as at a crafting table. The armor's cost is in its
@@ -653,9 +655,9 @@ FE from Blends to Blade, 31 minutes of the reference plant (about 5 at 100M FE/t
 its pattern, result and FE, so a new one needs no code. A recipe made **from** an item keeps what that carried: an
 Eternal Armor piece keeps its MekaSuit piece's modules and their settings, its tanks, its enchantments (see
 [the armor chain](#the-armor-chain)) and its name, and its power goes into the piece's own charge, or the shield's on the
-chestplate (`armor/EternalMekaSuit.java`); the Blade and the Paxel are Meka-Tools underneath, and keep their Meka-Tool's
-modules and their settings, enchantments, name and power, in their own charge (`item/EternalMekaTool.java`). Modules
-what it makes doesn't take (Energy Units; and on the Blade the digging ones and Attack Amplification, see
+chestplate (`armor/EternalMekaSuit.java`); the Blade is a Meka-Tool underneath, and keeps its Meka-Tool's
+modules and their settings, enchantments, name and power, in its own charge (`item/EternalMekaTool.java`); an Eternium
+tool keeps its netherite tool's enchantments and name, but not its wear. Modules what it makes doesn't take (Energy Units; and on the Blade the digging ones and Attack Amplification, see
 [The Eternal Blade](#the-eternal-blade)) come back into the grid, where the MekaSuit piece or Meka-Tool was. The Forge
 fits a Blade with its first Arc Blade Unit. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
 
@@ -893,23 +895,33 @@ model the wearer has.
   gem; held like a sword. **It glimmers** every few seconds: a violet pulse runs up the fuller, the point flares and
   sparks fly off the edges (an animated texture, two glimmers at uneven gaps).
 
-### The Eternium Paxel
+### The Eternium tools
 
-John asked for Eternium tools, then for one paxel like ATM 10's: a pickaxe, axe and shovel in one. *Built*
-(`item/EterniumPaxelItem.java`, `item/EternalMekaTool.java`):
+John asked for an Eternium pickaxe, shovel and axe, and a paxel like ATM 10's. *Built* (`item/EterniumTools.java`,
+`item/EterniumPaxelItem.java`, `item/EternalMekaTool.java`); all optional: nothing in the fight needs them.
 
-- **Forged** in the Eternal Forge from a Meka-Tool, three Eternium Ingots and a netherite pickaxe, axe and shovel, for
-  18 billion FE (see [The Eternal Forge](#the-eternal-forge)). It's optional: nothing in the fight needs it.
-- **A Meka-Tool underneath:** it digs as one, anything at any hardness, as fast as its Excavation Escalation Unit
-  lets it, and it keeps the Meka-Tool's modules, enchantments and name. It takes every module the Meka-Tool takes but
-  the Energy Unit, which comes back out when it's forged: this is where the digging modules the Blade gives back belong.
-- **Its power is its own:** a billion FE ([`GearPower`](#the-eternal-armor)), which the Dynamo Heart refills from the
-  Uplink while it's in hand and anything that charges items can too; nothing but its own digging draws on it, so the
-  Breach can't drain it. Charged, it hits as a charged Meka-Tool does (32, 64 with Attack Amplification).
-- **Its look** is drawn in `eternium_art.py`: a pickaxe, a shovel and an axe laid over one another on one shaft, each
-  showing where it belongs (John's idea): the pickaxe's arm to the north-west, as a diamond pickaxe's; the shovel's
-  blade filling the north-east corner, in royal blue; and a broad axe blade fanning out to the south-east, its edge
-  silver, big enough to stand out; a violet gem where they meet, a bronze shaft and a violet pommel.
+- **The Eternium Pickaxe, Axe and Shovel** are forged in the Eternal Forge, each from its netherite tool and Eternium
+  Ingots in the vanilla tool's shape, the netherite tool where the sticks would go (three ingots, three, one; 18
+  billion FE each; see [The Eternal Forge](#the-eternal-forge)). Each keeps its netherite tool's enchantments and name,
+  but not its wear. They dig what netherite does at speed 20 (netherite's is 9), hit four points harder than netherite's,
+  take enchantments as their kinds do, are fireproof, and never wear out, like the rest of the Eternal gear.
+- **The Eternium Paxel** is the three across the top of a crafting grid over two sticks, keeping all three's
+  enchantments (`eternalblade:keep_shaped`; where two clash, as Silk Touch and Fortune do, the first in the grid's
+  reading order stays). It digs, strips logs, scrapes copper and makes paths as they do, at their speed, charged or
+  not.
+- **The Paxel is a Meka-Tool underneath:** at the Modification Station it takes every module the Meka-Tool takes but
+  the Energy Unit (this is where the digging modules the Blade gives back belong), and on its charge it digs as a
+  Meka-Tool does, anything at any hardness, as fast as its Excavation Escalation Unit lets it, with Vein Mining, Silk
+  Touch, Fortune and the rest. Its power is its own: a billion FE ([`GearPower`](#the-eternal-armor)), which the Dynamo
+  Heart refills from the Uplink while it's in hand and anything that charges items can too; nothing but its own digging
+  draws on it, so the Breach can't drain it. Charged, it hits as a charged Meka-Tool does (32, 64 with Attack
+  Amplification). It starts bare: no modules, no charge.
+- **Their look** is drawn in `eternium_art.py`, each on its diamond tool's lines in the Blade's colours: a silver
+  pickaxe with a violet gem where its head meets the shaft, a royal-blue shovel, a silver axe with a bright edge, each
+  on a bronze shaft with a violet pommel. The Paxel is the three laid over one another on one shaft, each showing where
+  it belongs (John's idea): the pickaxe's arm to the north-west, as a diamond pickaxe's; the shovel's blade filling the
+  north-east corner; and a broad axe blade fanning out to the south-east, its edge silver, big enough to stand out; a
+  violet gem where they meet.
 
 ### Eternium power
 
@@ -1473,8 +1485,8 @@ Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
 pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Meka-Tool at the top of
-[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Paxel, also
-from a Meka-Tool (see [The Eternium Paxel](#the-eternium-paxel)). **The Fold Gate is built** (see
+[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Pickaxe, Axe
+and Shovel from netherite ones, which with two sticks make the Eternium Paxel (see [The Eternium tools](#the-eternium-tools)). **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.

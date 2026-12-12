@@ -263,6 +263,64 @@ PAXEL = [  # the Eternium Paxel: a pickaxe, a shovel and an axe laid one over an
     ".Vv.............",
 ]
 
+# The Eternium Pickaxe, Shovel and Axe, the Paxel's three, each on its diamond tool's lines: a silver pickaxe with a
+# violet gem where its head meets the shaft, a royal-blue shovel, and a silver axe with a bright edge, each on a bronze
+# shaft with a violet pommel.
+ETERNIUM_PICKAXE = [
+    "................",
+    "................",
+    "......kkkkk.....",
+    ".....kWGggGkPV..",
+    "......kkkkggVv..",
+    "..........cGgk..",
+    ".........cCkgGk.",
+    "........cOk.kgk.",
+    ".......cCk..kgk.",
+    "......cOk...kGk.",
+    ".....cCk....kWk.",
+    "....cOk......k..",
+    "...cCk..........",
+    "..cOk...........",
+    "..Vv............",
+    "................",
+]
+ETERNIUM_SHOVEL = [
+    "................",
+    "................",
+    "...........kkk..",
+    "..........kLLbk.",
+    ".........kLBbLk.",
+    "........kLBbBLk.",
+    ".........cbBLk..",
+    "........cOkLk...",
+    ".......cOk.k....",
+    "......cCk.......",
+    ".....cOk........",
+    "....cCk.........",
+    "..ccOk..........",
+    "..cOk...........",
+    "...Vv...........",
+    "................",
+]
+ETERNIUM_AXE = [
+    "................",
+    ".........kk.....",
+    "........kWWk....",
+    ".......kWGWk....",
+    "......kWGGGcC...",
+    "......kWWGgGk...",
+    ".......kkcGgGk..",
+    "........cCkGGk..",
+    ".......cOk.kk...",
+    "......cCk.......",
+    ".....cCk........",
+    "....cOk.........",
+    "...cCk..........",
+    "..cOk...........",
+    "..Vv............",
+    "................",
+]
+
 def blade_frames():
     """The Blade's frames: the still blade, then each glimmer's frames."""
     return [BLADE] + [glimmer(sparks, f) for sparks in GLIMMER_SPARKS for f in range(1, GLIMMER_FRAMES + 1)]
@@ -389,7 +447,8 @@ def draw(root):
     def save(img, path):
         full = os.path.join(root, path + ".png"); os.makedirs(os.path.dirname(full), exist_ok=True); img.save(full)
     for name, rows in [("eternal_crown", CROWN), ("eternal_chestplate", CHESTPLATE), ("eternal_leggings", LEGGINGS),
-                       ("eternal_boots", BOOTS), ("eternium_paxel", PAXEL)]:
+                       ("eternal_boots", BOOTS), ("eternium_paxel", PAXEL), ("eternium_pickaxe", ETERNIUM_PICKAXE),
+                       ("eternium_shovel", ETERNIUM_SHOVEL), ("eternium_axe", ETERNIUM_AXE)]:
         save(sprite(rows), "item/" + name)
     frames = blade_frames()
     strip = Image.new("RGBA", (16, 16 * len(frames)), (0, 0, 0, 0))

@@ -123,8 +123,11 @@ lang[f"message.{NS}.arc_blade.no_unit"] = "The Blade throws Arc Blades only with
 # The Arc Blade Unit (item/ArcBladeUnit): a Mekanism module, the Blade's alone. Mekanism names a module item after its module.
 lang.update({f"item.{NS}.arc_blade_unit": "Arc Blade Unit", f"module.{NS}.arc_blade_unit": "Arc Blade Unit",
              f"description.{NS}.arc_blade_unit": "Lets the Eternal Blade throw Arc Blades. Each unit more throws sooner."})
-# The Eternium Paxel (item/EterniumPaxelItem): forged from a Meka-Tool, it digs as one on its own charge.
+# The Eternium Paxel (item/EterniumPaxelItem): crafted from the three Eternium tools, a Meka-Tool underneath on its own charge.
 lang[f"item.{NS}.eternium_paxel"] = "Eternium Paxel"
+# The Eternium Pickaxe, Axe and Shovel (item/EterniumTools), the Paxel's three.
+lang.update({f"item.{NS}.eternium_pickaxe": "Eternium Pickaxe", f"item.{NS}.eternium_axe": "Eternium Axe",
+             f"item.{NS}.eternium_shovel": "Eternium Shovel"})
 for n, line in enumerate(["A pickaxe, axe and shovel in one: a Meka-Tool", "underneath, on a billion FE of its own charge."], 1):
     lang[f"item.{NS}.eternium_paxel.lore.{n}"] = line
 # The Eternal gear's own power (power/GearPower): the chestplate's is the shield; the rest hold a billion FE each.
@@ -653,9 +656,9 @@ shapeless("forge_interface", [FCASING, "minecraft:hopper", "minecraft:dropper"],
 shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_control_circuit"], f"{NS}:eternal_forge",
           ("mekanism",), "building")
 # What the Eternal Forge makes (recipe/ForgingRecipe): shaped in its 3×3 grid, each with the FE it takes. One made from
-# another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade and the
-# Paxel their Meka-Tool's modules and enchantments. The Eternium counts are vanilla armor's, and each piece's MekaSuit
-# piece fills the gap.
+# another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade its
+# Meka-Tool's modules and enchantments, an Eternium tool its netherite tool's enchantments. The Eternium counts are
+# vanilla armor's, and each piece's MekaSuit piece fills the gap.
 def forging(name, pattern, key, result, energy, from_=None, mods=()):
     r = {"type": f"{NS}:forging", "pattern": pattern, "key": key, "result": result, "energy": energy}
     if from_: r["from"] = from_
@@ -674,10 +677,16 @@ for piece, pattern, meka in [("eternal_crown", ["III", "IMI", " R "], "helmet"),
     forging(piece, pattern, key, f"{NS}:{piece}", MINUTE, from_=f"mekanism:mekasuit_{meka}", mods=("mekanism",))
 forging("eternal_blade", ["I", "I", "M"], {"I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternal_blade", MINUTE,
         from_="mekanism:meka_tool", mods=("mekanism",))
-# The Eternium Paxel: a pickaxe, axe and shovel made one round a Meka-Tool, with three Eternium Ingots.
-forging("eternium_paxel", ["PIA", "IMI", " S "], {"P": "minecraft:netherite_pickaxe", "A": "minecraft:netherite_axe",
-        "S": "minecraft:netherite_shovel", "I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternium_paxel", MINUTE,
-        from_="mekanism:meka_tool", mods=("mekanism",))
+# The Eternium Pickaxe, Axe and Shovel: vanilla's tool shapes in Eternium, with the netherite tool in place of the
+# sticks, keeping its enchantments.
+for tool, pattern in [("pickaxe", ["III", " N "]), ("axe", ["II", "IN"]), ("shovel", ["I", "N"])]:
+    forging(f"eternium_{tool}", pattern, {"I": INGOT, "N": f"minecraft:netherite_{tool}"}, f"{NS}:eternium_{tool}", MINUTE,
+            from_=f"minecraft:netherite_{tool}")
+# The Eternium Paxel: the three over two sticks, at a crafting table, keeping all three's enchantments.
+write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mekanism"), "type": f"{NS}:keep_shaped",
+      "category": "equipment", "pattern": ["APS", " T ", " T "],
+      "key": {"A": f"{NS}:eternium_axe", "P": f"{NS}:eternium_pickaxe", "S": f"{NS}:eternium_shovel", "T": "#c:rods/wooden"},
+      "keep": [f"{NS}:eternium_axe", f"{NS}:eternium_pickaxe", f"{NS}:eternium_shovel"], "result": {"id": f"{NS}:eternium_paxel"}})
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
 # Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
@@ -791,6 +800,11 @@ write("data/ironvault/tags/block/keeps_pattern_layout.json", {"replace": False, 
 # The Eternal Blade is a sword: enchanted as one, at a table or an anvil (Sharpness, Looting, Sweeping Edge and the rest),
 # and it sweeps.
 write("data/minecraft/tags/item/swords.json", {"values": [f"{NS}:eternal_blade"]})
+# The Eternium tools are tools of their kinds (enchanted as them, at a table or an anvil); the Paxel is all three.
+for kind, tools_of in [("pickaxes", ["eternium_pickaxe", "eternium_paxel"]), ("axes", ["eternium_axe", "eternium_paxel"]),
+                       ("shovels", ["eternium_shovel", "eternium_paxel"])]:
+    write(f"data/minecraft/tags/item/{kind}.json", {"values": [f"{NS}:{t}" for t in tools_of]})
+write(f"data/{NS}/tags/item/eternium_tool_materials.json", {"values": [f"{NS}:eternium_ingot"]})
 # Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
 CONSTRUCTS = [f"{NS}:{e}" for e in ("entropy_zombie", "entropy_skeleton", "entropy_blaze", "resonator", "entropy")]
 for tag in ("no_oxygen_needed", "infection_immune"):
@@ -994,6 +1008,7 @@ write(f"{book}/entries/blend.json", {
               {"type": "patchouli:spotlight", "item": f"{NS}:eternium_blend", "text": "Every square filled. The Eternal Forge does the rest."}]})
 
 # --- Models and item definitions
+TOOLS = ["eternium_pickaxe", "eternium_axe", "eternium_shovel", "eternium_paxel"]
 def item_def(iid, model):
     write(f"assets/{NS}/items/{iid}.json", {"model": {"type": "minecraft:model", "model": model}})
 def flat_item(iid, texture=None, parent="minecraft:item/generated"):
@@ -1007,8 +1022,8 @@ flat_item("final_journal", "journal_ada")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
 for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin",
-            "space_module", "advanced_space_module", "arc_blade_unit", "eternium_paxel"] + list(LATER):
-    flat_item(iid, parent="minecraft:item/handheld" if iid in ("eternal_blade", "eternium_paxel") else "minecraft:item/generated")
+            "space_module", "advanced_space_module", "arc_blade_unit"] + list(LATER) + TOOLS:
+    flat_item(iid, parent="minecraft:item/handheld" if iid in ["eternal_blade"] + TOOLS else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
 write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],
                                                           "humanoid_leggings": [{"texture": f"{NS}:eternium"}]}})

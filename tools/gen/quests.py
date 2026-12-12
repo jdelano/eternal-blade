@@ -1753,7 +1753,7 @@ c.q("mekasuit", *P["mekasuit"], "The MekaSuit", [
 c.q("meka_tool", *P["meka_tool"], "The Meka-Tool", [
     "The next step of the sword chain: Mekanism's recipe, with your Atomic Disassembler in the middle (polonium pellets, Ultimate Control Circuits, HDPE sheets, a Configurator and a Basic Induction Cell around it). It keeps the Disassembler's enchantments and name, and an anvil puts sword enchantments on it as it does on the Disassembler.",
     "",
-    "Charged, it hits as hard as the Disassembler, 32; Attack Amplification Units take it to 64. It digs anything, and takes modules at the Modification Station. At the end, the Eternal Forge makes the Eternal Blade from it, or the Eternium Paxel."],
+    "Charged, it hits as hard as the Disassembler, 32; Attack Amplification Units take it to 64. It digs anything, and takes modules at the Modification Station. At the end, the Eternal Forge makes the Eternal Blade from it."],
     [item("mekanism:meka_tool")], deps=["polonium"], rewards=[levels(5)])
 c.q("modules", *P["modules"], "MekaSuit Modules", [
     "The Modification Station (HDPE, a chest, two Ultimate Control Circuits, a Steel Casing and a polonium pellet) fits modules to the MekaSuit. Every module starts from a Module Base (HDPE, tin and bronze nuggets). The Gravitational Modulating Unit gives flight; the Hydraulic Propulsion Unit, big jumps; the Magnetic Attraction Unit pulls in what you drop."],
@@ -1972,11 +1972,16 @@ c.q("arc_blade_units", 12.5, 2.75, "Arc Blade Units", [
     "",
     "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
     [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])
-c.q("paxel", 7.5, -3, "The Eternium Paxel", [
-    "A pickaxe, axe and shovel in one. In the Forge's grid, lay a netherite pickaxe, an Eternium Ingot and a netherite axe across the top, an ingot either side of a Meka-Tool in the middle, and a netherite shovel below it, and press Craft. It takes 18 billion FE, a minute of a 15M FE/t plant.",
+c.q("eternium_tools", 7.5, -3, "Eternium Tools", [
+    "Forge each from its netherite tool, in the Forge's grid in the vanilla tool's shape with the netherite tool where the sticks would go: three Eternium Ingots over a netherite pickaxe, three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the netherite tool's enchantments.",
     "",
-    "It's a Meka-Tool underneath: it digs anything, keeps the Meka-Tool's modules, enchantments and power, and takes every module the Meka-Tool takes but Energy Units, which come back into the grid. Its power is its own, a billion FE that the Dynamo Heart refills from your Uplink while it's in your hand."],
-    [item(EB + "eternium_paxel")], deps=["eternium"], optional=True, rewards=[levels(5)])
+    "They dig what netherite does, over twice as fast, and they never wear out."],
+    [item(EB + "eternium_pickaxe"), item(EB + "eternium_axe"), item(EB + "eternium_shovel")], deps=["eternium"], optional=True, rewards=[levels(5)])
+c.q("paxel", 10, -5, "The Eternium Paxel", [
+    "A pickaxe, axe and shovel in one: the Eternium Axe, Pickaxe and Shovel across the top of a crafting grid, two sticks down the middle below. It keeps all three's enchantments.",
+    "",
+    "It digs, strips logs and makes paths as the three do, and it's a Meka-Tool underneath: at the Modification Station it takes every module the Meka-Tool takes but Energy Units. Charged, it digs as a Meka-Tool does, anything, with its Excavation Escalation, Vein Mining, Silk Touch or Fortune Units. Its power is its own, a billion FE that the Dynamo Heart refills from your Uplink while it's in your hand."],
+    [item(EB + "eternium_paxel")], deps=["eternium_tools"], optional=True, rewards=[levels(5)])
 c.q("gate", 9, 3.25, "The Fold Gate", [
     "Sixteen blocks in a ring 5 by 5, corners included, standing on end round an opening 3 by 3, like Botania's portal to Alfheim with its corners filled. Fifteen are Eternium Frames; the middle of the bottom row is the Gate Controller. Right-click the Controller to open it: put the Fold Coordinates in its slot, and feed it power on any side. Its screen shows what's wrong with the frame, the charge and the power coming in.",
     "",
@@ -2285,6 +2290,7 @@ REWARDS = {
         "generator": (25, "mekanism:pellet_antimatter"), "crown": (25, ("minecraft:totem_of_undying", 2)),
         "armor": (25, ("minecraft:golden_apple", 8)), "blade": (25, "minecraft:enchanted_golden_apple"),
         "arc_blade_units": (10, ("mekanism:pellet_antimatter", 4)), "paxel": (10, "mekanism:module_excavation_escalation_unit"),
+        "eternium_tools": (10, ("minecraft:netherite_ingot", 2)),
         "gate": (25, ("minecraft:experience_bottle", 32)), "fold": (25, ("minecraft:enchanted_golden_apple", 2)),
         "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"), "engine": (50, ("minecraft:firework_rocket", 64)),
     },

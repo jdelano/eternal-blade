@@ -1,0 +1,14 @@
+{
+  "type": "eternalblade:forging",
+  "pattern": [
+    "III",
+    " N "
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "N": "minecraft:netherite_pickaxe"
+  },
+  "result": "eternalblade:eternium_pickaxe",
+  "energy": 18000000000,
+  "from": "minecraft:netherite_pickaxe"
+}

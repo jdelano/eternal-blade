@@ -6,6 +6,7 @@ import dev.eternalblade.armor.EternalArmorItem;
 import dev.eternalblade.item.EngineHeartItem;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.item.EterniumPaxelItem;
+import dev.eternalblade.item.EterniumTools;
 import dev.eternalblade.item.JournalItem;
 import dev.eternalblade.item.LoreBlockItem;
 import dev.eternalblade.item.LoreItem;
@@ -22,6 +23,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -86,7 +89,11 @@ public final class ModItems {
     public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
     /** The Eternal Blade (item/EternalBladeItem): set where the finale's items are registered, below. */
     public static DeferredItem<EternalBladeItem> ETERNAL_BLADE;
-    /** The Eternium Paxel (item/EterniumPaxelItem), forged from a Meka-Tool as the Blade is. */
+    /** The Eternium Pickaxe, Axe and Shovel (item/EterniumTools). */
+    public static final DeferredItem<Item> ETERNIUM_PICKAXE;
+    public static final DeferredItem<AxeItem> ETERNIUM_AXE;
+    public static final DeferredItem<ShovelItem> ETERNIUM_SHOVEL;
+    /** The Eternium Paxel (item/EterniumPaxelItem), crafted from the three. */
     public static final DeferredItem<EterniumPaxelItem> ETERNIUM_PAXEL;
     private static final Map<String, EquipmentSlot> WORN = Map.of("eternal_crown", EquipmentSlot.HEAD,
             "eternal_chestplate", EquipmentSlot.CHEST, "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET);
@@ -153,6 +160,9 @@ public final class ModItems {
             }
             NOT_BUILT_YET.add(lore(id, Rarity.EPIC, 1));
         }
+        ETERNIUM_PICKAXE = ITEMS.registerItem("eternium_pickaxe", Item::new, EterniumTools::pickaxe);
+        ETERNIUM_AXE = ITEMS.registerItem("eternium_axe", EterniumTools::axe, EterniumTools::common);
+        ETERNIUM_SHOVEL = ITEMS.registerItem("eternium_shovel", EterniumTools::shovel, EterniumTools::common);
         ETERNIUM_PAXEL = ITEMS.registerItem("eternium_paxel", EterniumPaxelItem::new, EterniumPaxelItem::properties);
         for (var type : List.of(ModEntities.ENTROPY_ZOMBIE, ModEntities.ENTROPY_SKELETON, ModEntities.ENTROPY_BLAZE,
                 ModEntities.RESONATOR, ModEntities.ENTROPY)) {
