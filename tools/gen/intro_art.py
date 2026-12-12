@@ -5,8 +5,8 @@ dark silhouettes against them, the way a shadow play would tell it: Halcyon at d
 Entropy, the Fold, the Waygate, and the nine vaults. The game scales them up with sharp pixels. Card 7 is the pack's
 own art (config/fml/eternal-blade-loading.png), title and all, scaled to 1280 x 720 and drawn smooth (its .mcmeta).
 
-A painting can stand in for any card: save it as tools/gen/intro/<n>.png (any size; 16:9 fits best, or it's cropped
-to 16:9 from the middle) and run this again. It's scaled to 1280 x 720 and drawn smooth, like card 7, in place of
+A painting can stand in for any card: save it as tools/gen/intro/<n>.png, .webp or .jpg (any size; 16:9 fits best,
+or it's cropped to 16:9 from the middle) and run this again. It's scaled to 1280 x 720 and drawn smooth, like card 7, in place of
 the drawing. The prompts the paintings were asked for are in tools/gen/intro/PROMPTS.md.
 
 usage: python3 -I tools/gen/intro_art.py <pack dir>
@@ -449,11 +449,12 @@ def main(pack):
     drawings = (halcyon, the_nine, entropy, the_fold, the_waygate, the_vaults,
                 os.path.join(pack, "config", "fml", "eternal-blade-loading.png"))
     for n, drawing in enumerate(drawings, 1):
-        source = os.path.join(paintings, f"{n}.png")
-        if not os.path.exists(source) and isinstance(drawing, str):
+        source = next((os.path.join(paintings, f"{n}.{ext}") for ext in ("png", "webp", "jpg")
+                       if os.path.exists(os.path.join(paintings, f"{n}.{ext}"))), None)
+        if source is None and isinstance(drawing, str):
             source = drawing
         meta = os.path.join(out, f"{n}.png.mcmeta")
-        if os.path.exists(source):
+        if source and os.path.exists(source):
             painting(source).save(os.path.join(out, f"{n}.png"), optimize=True)
             with open(meta, "w") as f:
                 json.dump({"texture": {"blur": True, "clamp": True}}, f, indent=2)

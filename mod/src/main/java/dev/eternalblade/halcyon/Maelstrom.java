@@ -240,8 +240,7 @@ public final class Maelstrom extends SavedData {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("maelstrom")
+                .then(Commands.literal("maelstrom").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("map")
                                 .executes(context -> map(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())

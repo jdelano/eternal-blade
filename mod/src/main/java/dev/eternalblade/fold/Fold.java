@@ -240,8 +240,7 @@ public final class Fold {
 
     private static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(EternalBlade.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("fold")
+                .then(Commands.literal("fold").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("enter")
                                 .executes(context -> enter(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
@@ -253,9 +252,9 @@ public final class Fold {
                         .then(Commands.literal("reset").executes(context -> reset(context.getSource(), false))
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource()))))
-                .then(Commands.literal("gate")
+                .then(Commands.literal("gate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("charge").executes(context -> chargeGates(context.getSource()))))
-                .then(Commands.literal("breach")
+                .then(Commands.literal("breach").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("charge").executes(context -> stabilizers(context.getSource(), false)))
                         .then(Commands.literal("finish").executes(context -> stabilizers(context.getSource(), true)))));
     }

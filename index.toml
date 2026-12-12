@@ -98,7 +98,7 @@ hash = "5911a4a80a512026df29d95cacca85166b2237ffca2ac0ca81283878a0eb49df"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "062ef03f44552cdaed01b0c7a948b7dec9697ebfc6e766bf477534b77220e743"
+hash = "06841299c136fa0176e3d1efe73c79c1f0f512971d7b84ffc1efb1b15fdeed12"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
@@ -142,7 +142,7 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "114e3b76f6c698fc170a0b4d4e04e2bb863e4a22c1ee93ed70d8df3af4a2f8fe"
+hash = "d4dd497efe64a9bb25dda7869362489c8e0069dbd100cb2a51f8bb46484eacb0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"

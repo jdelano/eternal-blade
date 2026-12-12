@@ -1429,10 +1429,11 @@ from the same list of mods.
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The Legend of the Meridian and its telling** (`story/Intro`, `client/IntroScreen`): the first time a player joins,
   they're given the book and shown the legend as seven title cards, each picture slowly drawing closer with its line
-  under it and a sound. Space moves on, Escape skips; sneak and use the book to see it again. In single player it
-  pauses the game; on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
-  `tools/gen/intro_art.py` as pixel art, and the last is the pack's key art; a painting saved as
-  `tools/gen/intro/<n>.png` takes a card's place (the prompts are in `tools/gen/intro/PROMPTS.md`).
+  under it and a sound. Space moves on, Escape skips; sneak and use the book, or type `/eternalblade legend` (open to
+  everyone; the mod's other subcommands are for game masters), to see it again. In single player it pauses the game;
+  on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
+  `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
+  `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

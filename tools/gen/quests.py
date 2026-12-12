@@ -68,7 +68,7 @@ p.q("welcome", 0, 0, "The Eternal Blade", [
     "",
     "They sealed it away in a pocket dimension, the Fold, and crossed into this world. The Fold is failing.",
     "",
-    "The Legend of the Meridian, the red book you started with, tells the story as this world's storytellers remember it. Sneak and use it to see it told again.",
+    "The Legend of the Meridian, the red book you started with, tells the story as this world's storytellers remember it. Sneak and use it, or type /eternalblade legend, to see it told again.",
     "",
     "This book follows the trail they left: nine chapters, nine Relics, and one blade forged to finish what they started. This first chapter covers your first days, from a punched tree to searchable storage. After that the book points the way and leaves the rest to you.",
     "",
@@ -461,7 +461,9 @@ relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 27.75, 0, [
 vault_quest(c, 1, 30.5, 0, "Beneath the Monument", [
     "Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.",
     "",
-    "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor."],
+    "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor.",
+    "",
+    "Take a shield in your off hand. When a guardian's beam locks on and starts to brighten, face it and raise the shield: it stops most of the hit."],
     [structure("minecraft:monument", "Enter an ocean monument")], ["relic", "iron_armor"])
 c.q("guardian_farm", 30.5, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
