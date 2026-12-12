@@ -6,6 +6,11 @@ import ironfurnaces.items.augments.ItemAugmentFuel;
 import ironfurnaces.items.augments.ItemAugmentSpeed;
 import ironfurnaces.tileentity.furnaces.BlockIronFurnaceTileBase;
 import javax.annotation.Nullable;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,8 +29,9 @@ import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
  * <p>Where it goes further than the best of them (the Unobtainium Furnace: a tick an operation, 64 items at a time,
  * when its metals exist):
  * <ul>
- *   <li>Every operation takes one tick and smelts a whole stack: each input slot, a full stack a tick, factory slots
- *       included. Neither augment slows it (the Fuel Augment normally costs a quarter more time).</li>
+ *   <li>Its slots hold four stacks each ({@link #STACKS}: 256 of anything that stacks to 64), and every tick each input
+ *       slot smelts all it holds into its output, factory slots included. Neither augment slows it (the Fuel Augment
+ *       normally costs a quarter more time).</li>
  *   <li>It needs no fuel: its fire burns whenever it has something to cook. In factory mode it needs no power.</li>
  *   <li>As a generator it makes {@link #GENERATION} FE a tick, twice the Unobtainium Furnace.</li>
  * </ul>
@@ -35,6 +41,8 @@ import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
  * collects it (its "recipeMaxXPLevel" setting is never read). A furnace stops only when its output is full.
  */
 public class EterniumFurnaceBlockEntity extends BlockIronFurnaceTileBase {
+    /** How many normal stacks a slot holds: 256 of anything that stacks to 64. */
+    public static final int STACKS = 4;
     /** FE a tick in generator mode, before augments: twice the Unobtainium Furnace's default. */
     public static final int GENERATION = 10_000;
     /** Burn time kept on the fire while there's something to cook; it dies down within a second of running out. */
@@ -68,14 +76,103 @@ public class EterniumFurnaceBlockEntity extends BlockIronFurnaceTileBase {
         return 1;
     }
 
+    // --- Four stacks a slot, all smelted at once. Iron Furnaces' own smelting stops at 64 in the output, so these replace
+    // it: the furnace slot (0 into 2) and each factory slot (into the one six along).
+
+    @Override
+    protected boolean canSmelt(@Nullable RecipeHolder<?> recipe) {
+        return canCook(recipe, 0, 2);
+    }
+
+    @Override
+    protected boolean canFactorySmelt(@Nullable RecipeHolder<?> recipe, int slot) {
+        return canCook(recipe, slot, slot + 6);
+    }
+
     @Override
     protected void smelt(@Nullable RecipeHolder<?> recipe) {
-        smeltItemMult(recipe, 64);
+        cook(recipe, 0, 2);
     }
 
     @Override
     protected void factorySmelt(@Nullable RecipeHolder<?> recipe, int slot) {
-        smeltFactoryItemMult(recipe, slot, 64);
+        cook(recipe, slot, slot + 6);
+    }
+
+    private static ItemStack result(@Nullable RecipeHolder<?> recipe, ItemStack input) {
+        return recipe != null && recipe.value() instanceof AbstractCookingRecipe cooking
+                ? cooking.assemble(new SingleRecipeInput(input)) : ItemStack.EMPTY;
+    }
+
+    private boolean canCook(@Nullable RecipeHolder<?> recipe, int in, int out) {
+        ItemStack input = getItem(in);
+        if (input.isEmpty()) return false;
+        ItemStack result = result(recipe, input);
+        if (result.isEmpty()) return false;
+        ItemStack output = getItem(out);
+        return output.isEmpty() || ItemStack.isSameItemSameComponents(output, result)
+                && output.getCount() + result.getCount() <= getMaxStackSize(output);
+    }
+
+    /** Smelts everything in the input that the output has room for, in one go. */
+    private void cook(@Nullable RecipeHolder<?> recipe, int in, int out) {
+        if (!canCook(recipe, in, out)) return;
+        ItemStack input = getItem(in), output = getItem(out), result = result(recipe, input);
+        int room = getMaxStackSize(result) - output.getCount();
+        int count = Math.min(input.getCount(), room / result.getCount());
+        if (count <= 0) return;
+        if (output.isEmpty()) setItem(out, result.copyWithCount(result.getCount() * count));
+        else output.grow(result.getCount() * count);
+        if (level != null && !level.isClientSide()) recipes.addTo(recipe.id(), count); // the experience, paid out on taking
+        input.shrink(count);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return 64 * STACKS;
+    }
+
+    /** Four stacks of anything that stacks; one of anything that doesn't. Pipes and hoppers fill to this too. */
+    @Override
+    public int getMaxStackSize(ItemStack stack) {
+        int max = stack.getMaxStackSize();
+        return max <= 1 ? max : max * STACKS;
+    }
+
+    /** Taken a stack at a time (by a click, a pipe or a hopper), so no one ends up holding more than a stack. */
+    @Override
+    public ItemStack removeItem(int slot, int count) {
+        ItemStack stack = getItem(slot);
+        return super.removeItem(slot, stack.isEmpty() ? count : Math.min(count, stack.getMaxStackSize()));
+    }
+
+    // A saved item stack holds at most 99, so stacks are saved at 99 at most, with their real counts beside them.
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        int[] counts = new int[inventory.size()];
+        for (int i = 0; i < counts.length; i++) {
+            ItemStack stack = inventory.get(i);
+            counts[i] = stack.getCount();
+            if (stack.getCount() > 99) stack.setCount(99);
+        }
+        try {
+            super.saveAdditional(output);
+        } finally {
+            for (int i = 0; i < counts.length; i++) if (!inventory.get(i).isEmpty()) inventory.get(i).setCount(counts[i]);
+        }
+        output.putIntArray("EterniumCounts", counts);
+    }
+
+    @Override
+    public void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        input.getIntArray("EterniumCounts").ifPresent(counts -> {
+            for (int i = 0; i < Math.min(counts.length, inventory.size()); i++) {
+                ItemStack stack = inventory.get(i);
+                if (!stack.isEmpty() && counts[i] > stack.getCount()) stack.setCount(counts[i]);
+            }
+        });
     }
 
     @Override

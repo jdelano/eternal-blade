@@ -147,7 +147,7 @@ lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
 # The Eternium Furnace (furnace/): its recipe, models and block states are with the Eternal Forge's recipes below.
 lang[f"block.{NS}.eternium_furnace"] = "Eternium Furnace"
 lang[f"container.{NS}.eternium_furnace"] = "Eternium Furnace"
-for n, line in enumerate(["Smelts a whole stack every tick, in every slot.", "Takes every Iron Furnaces augment.",
+for n, line in enumerate(["Holds four stacks a slot and smelts them all every tick.", "Takes every Iron Furnaces augment.",
                           "Needs no fuel, and as a factory, no power."], 1):
     lang[f"block.{NS}.eternium_furnace.lore.{n}"] = line
 # The Uplink and the Dynamo Heart (power/): Uplinks fill their owner's reserve, the Heart draws on it, wherever they are.

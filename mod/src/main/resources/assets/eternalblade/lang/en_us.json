@@ -35,7 +35,7 @@
   "block.eternalblade.eternium_frame.lore.2": "included, round a 3 by 3 opening. The Fold Gate",
   "block.eternalblade.eternium_frame.lore.3": "Controller is the middle of the bottom row.",
   "block.eternalblade.eternium_furnace": "Eternium Furnace",
-  "block.eternalblade.eternium_furnace.lore.1": "Smelts a whole stack every tick, in every slot.",
+  "block.eternalblade.eternium_furnace.lore.1": "Holds four stacks a slot and smelts them all every tick.",
   "block.eternalblade.eternium_furnace.lore.2": "Takes every Iron Furnaces augment.",
   "block.eternalblade.eternium_furnace.lore.3": "Needs no fuel, and as a factory, no power.",
   "block.eternalblade.fold_bricks": "Fold Stone Bricks",

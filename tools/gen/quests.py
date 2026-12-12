@@ -2185,7 +2185,7 @@ c.q("arc_blade_units", 12.5, 2.75, "Arc Blade Units", [
     "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
     [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])
 c.q("eternium_furnace", 7.5, -3, "The Eternium Furnace", [
-    "Optional, and a luxury: a Netherite Furnace from Iron Furnaces under five Eternium Ingots, forged. It is an Iron Furnaces furnace in every way but these: it smelts a whole stack every tick, in every slot, six slots with a Factory Augment; it needs no fuel, and as a factory no power; and as a generator it makes 10,000 FE a tick. It takes every augment the others do, though Speed and Fuel no longer change how fast it cooks.",
+    "Optional, and a luxury: a Netherite Furnace from Iron Furnaces under five Eternium Ingots, forged. It is an Iron Furnaces furnace in every way but these: each slot holds four stacks (256 of most things), and every tick it smelts all of them at once, in every slot, six slots with a Factory Augment; it needs no fuel, and as a factory no power; and as a generator it makes 10,000 FE a tick. It takes every augment the others do, though Speed and Fuel no longer change how fast it cooks.",
     "",
     "Like every Iron Furnaces furnace, it keeps the experience from what it smelts and pays it out when you take from the output. Nothing caps that or waits on it: the only thing that stops a furnace is a full output slot, so pipe the output away, or set a side to push it out."],
     [item(EB + "eternium_furnace")], deps=["eternium"], optional=True, rewards=[levels(5)])

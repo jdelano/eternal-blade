@@ -947,8 +947,14 @@ furnace underneath (it extends their furnace classes), so it takes every augment
 settings copier, and opens their screen, on the Unobtainium background. Where it goes further than the Unobtainium
 Furnace (a tick an operation and 64 items at once, when its metals exist; this pack has none):
 
-- **A whole stack every tick, in every slot:** each input slot, and all six factory slots with a Factory Augment.
-  Neither the Speed nor the Fuel Augment changes how fast it cooks (the Fuel Augment normally costs a quarter more time).
+- **Four stacks a slot, all smelted every tick:** each input and output slot holds four stacks (256 of anything that
+  stacks to 64, 64 ender pearls, one of anything that doesn't stack), and every tick each input slot smelts all it
+  holds, in the furnace slot or all six factory slots with a Factory Augment. Neither the Speed nor the Fuel Augment
+  changes how fast it cooks (the Fuel Augment normally costs a quarter more time). Pipes and hoppers fill a slot to
+  256 too. A click, pipe or hopper takes at most one stack at a time, so no one ends up holding more than a stack, and
+  since a saved item stack can't hold more than 99, the furnace saves its real counts beside its items. Its screen's
+  input and output slots are Iron Furnaces' own, swapped for ones that allow four stacks. Six lanes is as many as
+  there are: Iron Furnaces builds its factory around six, and more would mean a furnace of the mod's own.
 - **No fuel:** its fire burns while it has something to cook. **No power** in factory mode.
 - **10,000 FE a tick** as a generator (Generator Augment), twice the Unobtainium Furnace; the Speed and Fuel Augments
   change that as they do for the others.
@@ -959,9 +965,10 @@ Furnace (a tick an operation and 64 items at once, when its metals exist; this p
   in 4.4.2), so a furnace never pauses for experience. What pauses one is a full output slot: with nothing pulling
   the output away, smelting stops until someone takes it, and taking it is also what pays the stored experience,
   which is why the two seem linked. Pipe the output away, or set a side to push it out, and it never stops.
-- Tested on a server: 64 raw iron to 64 iron ingots in one tick with no fuel, six stacks of raw gold in one tick as a
-  factory (power topped up each tick), 10,000 FE a tick as a generator, and it waits, holding its experience, when
-  the output is full.
+- Tested on a server: 256 raw iron to 256 iron ingots in one tick with no fuel, six slots of 256 raw gold in one
+  tick as a factory (power topped up each tick), 10,000 FE a tick as a generator, waiting with its experience stored
+  when the output is full; clicking 64 onto 200 in the screen fills the slot to 256, a click on 256 ingots takes 64,
+  an inserting pipe stops at 256, and a slot of 256 comes back as 256 after a restart.
 
 ### Eternium power
 
