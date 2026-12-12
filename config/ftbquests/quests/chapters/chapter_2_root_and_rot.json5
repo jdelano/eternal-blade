@@ -1125,6 +1125,49 @@
 					xp_levels: 5
 				}
 			]
+		},
+		{
+			id: "1599CF1217275106",
+			x: 1.75,
+			y: 10.5,
+			dependencies: ["77366B8091776102"],
+			optional: true,
+			tasks: [
+				{
+					id: "2988DC83A48CF12D",
+					type: "item",
+					item: {
+						id: "pipez:item_pipe",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3AD7DCDD77A5083D",
+					type: "item",
+					item: {
+						id: "minecraft:dropper",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7987DA7C02EE1A3A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "7369BFAD10E032E7",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
 		}
 	],
 	quest_links: [ ],

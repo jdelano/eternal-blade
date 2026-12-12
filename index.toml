@@ -42,15 +42,15 @@ hash = "e3e8e1b007a04103d1bda8f7f22d803a937b3e2b7c9b39d26f13e3c8390855f0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "d862673fe200825ae49d209c611bf06d82fdef153f1a001234942f830c214a41"
+hash = "4c52903286ef622bb51ee099c57dfe35fd95a2718658f7afe12f8fbf849f2d38"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "7a7b87819627d8d2f0e66d548b5fbcff8ce6296cdf58f65a9eb0f0f244bd2d45"
+hash = "ce2af995a0cc4e8163f50524bd4f8337f9c27a013cb4cd5b9ff9d2115c6ae5a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "e4334653bce94386f311802b37f44c9da00e1b4e4b33d92b271bbe62eeb14056"
+hash = "4f41634ecb1a36710bd706cd8db0460849a69a2627abf6892975df1e191ac5b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
@@ -98,15 +98,15 @@ hash = "e6a761b6750866a88344eb1c22abbb0e6a4a6f3c4d6299f068e41d5f5f4897af"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "6ed6ec84aff0702e15a832255f446129859949f57f59c66b900282f7a2630895"
+hash = "f8814c1057c4fd1fc8159d0932f92cd4b1f1040e1cc961176f5586ed04874a59"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "9e6e733fa65980a474573f67f6cc5ac7e1724436a3c31ef35da9789c35733a9b"
+hash = "2a2d853bdbb60b3a845e29556041635e371641f2a3c49636001c2f9a09d01d13"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "2be4fd45e5ca9e320134e651ade3507aa92c22eb1c477304370e3d12e1d5cfff"
+hash = "aff9454bd7940d72008c3f41d1e8e0c870010fd0209009315922966c69a5ccf4"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"

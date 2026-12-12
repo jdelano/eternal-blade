@@ -2049,6 +2049,112 @@
 					xp_levels: 2
 				}
 			]
+		},
+		{
+			id: "3035E31E9682D58C",
+			x: 8.75,
+			y: 2,
+			dependencies: ["754E68AC46E74674"],
+			optional: true,
+			tasks: [
+				{
+					id: "2FCEB554C9BDDCC3",
+					type: "item",
+					item: {
+						id: "laserio:laser_node",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "2487EE38BF957F1F",
+					type: "item",
+					item: {
+						id: "laserio:card_item",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "16161B7DF024F599",
+					type: "item",
+					item: {
+						id: "minecraft:quartz",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "04B5342A7BA0E55C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1E8C58C92EE4EC1C",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0687F0831B52C9EF",
+			x: 10.5,
+			y: 2,
+			dependencies: ["3035E31E9682D58C"],
+			optional: true,
+			tasks: [
+				{
+					id: "591F2EE4E41CC134",
+					type: "item",
+					item: {
+						id: "sfm:manager",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "4835635ED66FD686",
+					type: "item",
+					item: {
+						id: "sfm:disk",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7A252EDB0735E00F",
+					type: "item",
+					item: {
+						id: "minecraft:repeater",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "2786A35EA89033D3",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7994F1D4961DA60D",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
 		}
 	],
 	quest_links: [ ],

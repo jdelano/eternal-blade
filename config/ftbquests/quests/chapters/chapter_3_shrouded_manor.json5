@@ -1430,6 +1430,66 @@
 					xp_levels: 5
 				}
 			]
+		},
+		{
+			id: "60487B8E40A07810",
+			x: 3.5,
+			y: 4.5,
+			dependencies: ["003D0AA82ED01291"],
+			optional: true,
+			tasks: [
+				{
+					id: "64E2A46C4424B710",
+					type: "item",
+					item: {
+						id: "modularrouters:modular_router",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "5CF1A5A7653DC92F",
+					type: "item",
+					item: {
+						id: "modularrouters:puller_module_1",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "587BF83387EA011E",
+					type: "item",
+					item: {
+						id: "modularrouters:sender_module_1",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "315371EA45AE162C",
+					type: "item",
+					item: {
+						id: "minecraft:gold_nugget",
+						count: 1
+					},
+					count: 9
+				},
+				{
+					id: "39EFA2093942AF09",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "486F9E87B73F34AD",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
 		}
 	],
 	quest_links: [ ],

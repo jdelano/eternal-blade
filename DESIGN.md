@@ -1531,7 +1531,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Certus Quartz, Fluix and Growth Accelerators, after An Essence Farm.
 - [x] Integrated Dynamics, Integrated Terminals, Integrated Crafting: a logic-and-terminals side lane. *Built:*
   chapter 4, optional: Menril, Logic Networks, A Storage Terminal and Crafting Interfaces, off the journal.
-- [ ] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
+- [x] Pipez, Modular Routers, LaserIO, Super Factory Manager: moving items, simplest to most capable (chapters 2 to 4).
+  *Built,* optional: Pipes (chapter 2, off the Energy Cube), Modular Routers (chapter 3, off the Smelting Factory),
+  Lasers and A Factory Manager (chapter 4, after Ore Tripling).
 - [ ] Mining Gadgets, Additional Enchanted Miner: mining (chapters 5 and 6).
 - [ ] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
   automation, beside Mystical Agriculture.

@@ -554,6 +554,10 @@ vault_quest(c, 2, 18.75, 4.5, "Into the Rot", [
 c.q("gloomgourds", 6.75, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
+# Pipez, for moving items, fluids and power. Optional.
+c.q("pipez", 1.75, 10.5, "Pipes", [
+    "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
+    [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
@@ -713,6 +717,11 @@ vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
 c.q("evokers", 13.5, 0.75, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)])
+# Modular Routers, to feed machines. Optional.
+c.q("routers", 3.5, 4.5, "Modular Routers", [
+    "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
+    [item("modularrouters:modular_router"), item("modularrouters:puller_module_1"), item("modularrouters:sender_module_1")], deps=["factory"],
+    optional=True, rewards=[levels(1)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
@@ -932,6 +941,13 @@ c.q("it_terminal", 5.25, 6, "A Storage Terminal", [
 c.q("ic_crafting", 5.25, 7.5, "Crafting Interfaces", [
     "Integrated Crafting's Crafting Interface sits against a machine or a crafter and holds recipes written on Variable Cards with a Crafting Writer: the network then crafts what a Storage Terminal asks for, through whatever the interfaces are on."],
     [item("integratedcrafting:part_interface_crafting")], deps=["id_logic"], optional=True, rewards=[levels(2)])
+# LaserIO and Super Factory Manager, to automate processing. Optional.
+c.q("lasers", 8.75, 2, "Lasers", [
+    "LaserIO moves items, fluids and power through the air between Laser Nodes. Link nodes with a Laser Wrench, and put Cards in a node's sides to say what goes in and out of the block beside it: an Item Card can pull, push or keep a machine stocked. Logic Chips are smelted from raw ones (redstone, gold and nether quartz)."],
+    [item("laserio:laser_node", 2), item("laserio:card_item", 2)], deps=["tripling"], optional=True, rewards=[levels(2)])
+c.q("sfm", 10.5, 2, "A Factory Manager", [
+    "Super Factory Manager runs everything on its Inventory Cables from one program: every few ticks, take this from those chests and put it in that machine. Name blocks with the Label Gun, and write the program on a Program Disk in the Factory Manager."],
+    [item("sfm:manager"), item("sfm:disk")], deps=["lasers"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
@@ -2198,6 +2214,7 @@ REWARDS = {
         "iron_armor": (4, potion("water_breathing", 2)),
     },
     "chapter_2_root_and_rot": {
+        "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
         "cloggrum": (2, ("undergarden:raw_cloggrum", 4)), "cloggrum_armor": (4, ("undergarden:cloggrum_ingot", 4)),
@@ -2212,6 +2229,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
     },
     "chapter_3_shrouded_manor": {
+        "routers": (1, ("minecraft:gold_nugget", 9)),
         "journal": (5, ("minecraft:emerald", 4)),
         "fruit": (1, ("minecraft:melon_seeds", 4)), "golden_apple": (2, ("minecraft:apple", 2)),
         "glistering": (2, ("minecraft:gold_nugget", 9)),
@@ -2229,6 +2247,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
     },
     "chapter_4_ember_and_steam": {
+        "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
         "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
         "it_terminal": (2, ("minecraft:glowstone_dust", 8)), "ic_crafting": (2, ("minecraft:crafting_table", 2)),
         "journal": (5, ("minecraft:gold_ingot", 8)), "flint_steel": (1, ("minecraft:flint", 4)), "nether": (3, "minecraft:golden_helmet"),
