@@ -1560,9 +1560,14 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   building tools, so it moves to the building lane.
 
 **Storage and economy**
-- [ ] Functional Storage, Sophisticated Storage (and Storage in Motion), DimStorage.
-- [ ] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4).
-- [ ] Farming for Blockheads' market, wd's Selling Bin.
+- [x] Functional Storage, Sophisticated Storage (and Storage in Motion), DimStorage. *Built,* optional: Better Chests,
+  Storage on the Move and Drawers (prologue, off Somewhere to Put It), A Dimensional Chest (chapter 4, off Ender
+  Pearls).
+- [x] Easy Piglins: bartering in blocks, the Nether's Easy Villagers (chapter 4). *Built,* optional: A Barterer, after
+  Bartering.
+- [ ] Farming for Blockheads' market, wd's Selling Bin. *Built,* optional: A Market (chapter 3, off Villagers). The
+  Selling Bin does nothing until a datapack gives it prices and a currency, and none is enabled (it ships optional
+  ones: emeralds as the currency, foods and enchanted books as things to sell). Enable some, or drop the mod.
 
 **Exploration**
 - [ ] When Dungeons Arise, Towns and Towers, Villages&Pillages, Underground Villages, Underwater Village, Nether Trials

@@ -134,6 +134,17 @@ p.q("chest", 4.5, -1.5, "Somewhere to Put It", [
 p.q("backpack", 4.5, -3, "Pack Mule", [
     "A Backpack (leather, string and a chest) holds 27 more stacks. Wear it in your chest slot or the Curios back slot and press B to open it. Upgrades add pickup, feeding, smelting and more."],
     [item("sophisticatedbackpacks:backpack")], deps=["chest"], rewards=[levels(2)], optional=True)
+p.q("better_chests", 6, -3, "Better Chests", [
+    "Sophisticated Storage's chests and barrels are planks around a lever, and hold more than a plain chest. Right-click one with a tier upgrade to make it bigger in place, with everything still inside: copper ingots around a lever for copper, then iron, gold, diamond and netherite. Upgrades go in slots beside its grid, much like the backpack's: pickup, compacting, smelting and more. Packing Tape (slime and paper) lets you break a full one and carry it off with everything in it."],
+    [item("sophisticatedstorage:chest")], deps=["chest"], rewards=[levels(1)], optional=True)
+p.q("storage_motion", 7.5, -3, "Storage on the Move", [
+    "Storage in Motion puts a Sophisticated chest, barrel or shulker box on rails or in a boat: craft it with a minecart or a boat, and it travels with everything in it, its upgrades still working. A chest minecart or chest boat with a redstone torch does the same."],
+    [item("sophisticatedstorageinmotion:storage_minecart")], deps=["better_chests"], rewards=[levels(1)], optional=True)
+p.q("drawers", 6, -4.5, "Drawers", [
+    "Functional Storage's drawers each hold a lot of one thing and show it on the front. Eight planks around a chest make a 1x1 drawer, which holds 32 stacks of one item; a 1x2 holds two items, 16 stacks each, and a 2x2 four, 8 stacks each. Right-click the front to put in what you're holding, and hit it to take some out.",
+    "",
+    "Storage upgrades (copper, gold, diamond, netherite) multiply what each slot holds by 8, 16, 24 and 32, and a Compacting Drawer keeps nuggets, ingots and blocks as one. Once you have nether quartz, a Storage Controller gathers every drawer you link to it with the Linking Tool, within 8 blocks, behind one face."],
+    [tag("functionalstorage:drawer", 1, "Any drawer")], deps=["chest"], rewards=[levels(1)], optional=True, icon="functionalstorage:oak_1")
 p.q("farming", 6, -1.5, "Plant Something", [
     "Break tall grass for seeds, then till dirt near water with a hoe and plant them. Three wheat makes a loaf of bread.",
     "",
@@ -745,6 +756,10 @@ c.q("mining_gadget", 3, 4.5, "Mining Gadget", [
 c.q("quarry", 5.25, 3.75, "A Quarry", [
     "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
     [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
+# Farming for Blockheads' Market: emeralds for seeds. Optional.
+c.q("market", 2.5, -1, "A Market", [
+    "Farming for Blockheads' Market (planks and red wool over logs) sells seeds, saplings and bone meal for an emerald each, the currency villagers pay in: melon seeds for the Locket, pumpkin seeds, every kind of sapling. Its Chicken Nest, Feeding Trough and Fertilized Farmland help a farm along."],
+    [item("farmingforblockheads:market")], deps=["village"], optional=True, rewards=[levels(1)])
 # Building Gadgets and Charging Gadgets: building with power. Optional.
 c.q("gadgets", 5.25, 6.75, "Building Gadgets", [
     "The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
@@ -981,6 +996,13 @@ c.q("lasers", 8.75, 2, "Lasers", [
 c.q("sfm", 10.5, 2, "A Factory Manager", [
     "Super Factory Manager runs everything on its Inventory Cables from one program: every few ticks, take this from those chests and put it in that machine. Name blocks with the Label Gun, and write the program on a Program Disk in the Factory Manager."],
     [item("sfm:manager"), item("sfm:disk")], deps=["lasers"], optional=True, rewards=[levels(2)])
+# Storage and bartering: Easy Piglins and DimStorage. Optional.
+c.q("barterer", 1.75, -10.75, "A Barterer", [
+    "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up (wear gold, or it won't be calm; one that's busy looking over gold won't come either). Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets."],
+    [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["barter"], optional=True, rewards=[levels(2)])
+c.q("dim_chest", 5.25, -11.75, "A Dimensional Chest", [
+    "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a Nether outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
+    [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
 # Small utilities: Item Collectors and Ranged Pumps. Optional.
 c.q("collector", 3.5, -10.75, "Item Collectors", [
     "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
@@ -2239,6 +2261,7 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
+        "better_chests": (1, ("minecraft:lever", 2)), "storage_motion": (1, ("minecraft:rail", 16)), "drawers": (1, ("minecraft:chest", 2)),
         "welcome": (5, ("minecraft:baked_potato", 4)),  # not bread: with the hoe from Stone Tools it would finish Plant Something
         "jei": (1, ("minecraft:apple", 3)), "map": (1, "minecraft:compass"), "claims": (1, "minecraft:campfire"),
         "ultimine": (1, ("minecraft:baked_potato", 4)), "exchange": (5,),
@@ -2302,6 +2325,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
     },
     "chapter_3_shrouded_manor": {
+        "market": (1, ("minecraft:emerald", 4)),
         "mining_gadget": (2, ("minecraft:lapis_lazuli", 8)), "quarry": (3, ("minecraft:glowstone_dust", 8)),
         "gadgets": (1, ("minecraft:lapis_lazuli", 16)),
         "charging": (1, ("minecraft:coal_block", 4)),
@@ -2324,6 +2348,7 @@ REWARDS = {
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "evokers": (5, ("minecraft:emerald", 8)),
     },
     "chapter_4_ember_and_steam": {
+        "barterer": (2, ("minecraft:gold_ingot", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)),
         "collector": (1, ("minecraft:obsidian", 4)), "pump": (2, ("minecraft:bucket", 2)),
         "lasers": (2, ("minecraft:quartz", 16)), "sfm": (2, ("minecraft:repeater", 4)),
         "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),

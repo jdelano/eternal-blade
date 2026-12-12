@@ -46,11 +46,11 @@ hash = "aa3cce2566ccad8f4400dc5f27d15a14b5205b2833ae98ae44c0a1257260091e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "54e6670f0930939714574b0032937921cae9402b01607e3e221eb5f70463488d"
+hash = "58f9e779cc32fd577e722d8cad51c1846639cf92ac3bf6cddc065cf5b7749c35"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "6276022a779c297f994b86fec101bf6834fb0e458be448da0958f48634373f4e"
+hash = "9c6063fa5274abb2aa2832cb35dde9253c4db5aad3b436e8a50051f7da680db7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
@@ -78,7 +78,7 @@ hash = "3903bf341ad0b9f5ad804543973e36f8ee861bf08ed77445923c5795526f0f2f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "2adfeeb698457f1a6dbb1824f6a446a6ba8a90e4c0980820a72964676c466f7b"
+hash = "af2b8b755f01ff937197f754da63176f9a695d4464dd323afc406c736af22bfe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -102,11 +102,11 @@ hash = "d9ce90175b54f5058048297afc648c5e5a21e6554339d8ad49c2f052b7cf0210"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "eeaf853c9591cb3a14a93ef7f4a9355b726bd7128b0a6dbabbf2750a0abeaa83"
+hash = "0938ebbde90c2c19fa5ccb42444bd88bb49e429bed8844c206b5d734faa32fd8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "7e164d16cc99f503d59bfe413627fc32309af0c38a49b7a1061ffe44bc1b6fc8"
+hash = "ebdd68587c0e610a7746b32a9f91b46d25e28b4ce9527322a8f9c4eb98f75f71"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
@@ -134,7 +134,7 @@ hash = "cd2b8df2a955064480d1db38479b752ba97e495b4b959876c763822c3f046cb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "cefba0f9931e9b1507869426c3883ddc5f9eaf844c9bdd992e97b96905b979f8"
+hash = "461c7e2f7e3b246d502b2eb66e70817c7ec38edefeeea4f3fc850bd5aaa9599b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"

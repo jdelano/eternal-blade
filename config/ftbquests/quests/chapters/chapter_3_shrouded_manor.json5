@@ -1597,6 +1597,48 @@
 			]
 		},
 		{
+			id: "13F7D0458734FBB9",
+			x: 2.5,
+			y: -1,
+			dependencies: ["305CE69A0AD59E3F"],
+			optional: true,
+			tasks: [
+				{
+					id: "74BF631E45854F75",
+					type: "item",
+					item: {
+						id: "farmingforblockheads:market",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "07325334A8FD752E",
+					type: "item",
+					item: {
+						id: "minecraft:emerald",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "134E1A5CDFEA951B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "3818CB80768F812E",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "0AB48B4E030193AF",
 			x: 5.25,
 			y: 6.75,
