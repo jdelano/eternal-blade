@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagradditions"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "quarryplus"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalagradditions:creative_essence",
+    "quarryplus:fuel_module_normal"
+  ],
+  "result": {
+    "id": "quarryplus:fuel_module_creative"
+  }
+}

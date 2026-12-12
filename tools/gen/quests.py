@@ -2276,11 +2276,12 @@ ch.append(c)
 
 # ---------------------------------------------------------------- Epilogue
 # After the story: Entropy can be fought again (each time a Gate opens, once Ada is out), and each fall gives every
-# player who hit it with the Blade one Core. Each Core forges one creative item, over the best survival version of the
-# same thing (gen_data.py's CORE_RECIPES). The hub fans out to two rings: the power ones on the inner ring, the rest on
-# the outer, each ring's lines passing between the inner ring's quests. The last quest, behind all seventeen (its lines
-# hidden), gives the three creative items that copy items, which no Core makes.
-e = Chapter("epilogue", "epilogue", "Epilogue: Pieces of Entropy", "Break Entropy again, and forge its Cores into creative items.",
+# player who hit it with the Blade one Core. A Core and an Insanium Block make Creative Essence; Creative Essence and the
+# best survival version of the same thing make each creative item, at a crafting table (gen_data.py's CREATIVE_RECIPES).
+# The hub leads to Creative Essence, which fans out to two rings: power sources on the inner ring, the rest on the
+# outer, each outer line passing between two inner quests. The last quest, behind all sixteen (its lines hidden),
+# gives the three creative items that copy items, which nothing makes.
+e = Chapter("epilogue", "epilogue", "Epilogue: Pieces of Entropy", "Break Entropy again, and turn its Cores into creative items.",
             EB + "entropys_core", 11)
 e.hidden = True
 e.q("hub", 0, 0, "Pieces of Entropy", [
@@ -2288,26 +2289,30 @@ e.q("hub", 0, 0, "Pieces of Entropy", [
     "",
     "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.",
     "",
-    "Each Core becomes one creative item, forged in the Eternal Forge: the Core over the best survival version of the same thing, for 18 billion FE. JEI shows them all."],
+    "Each Core becomes one creative item, at a crafting table."],
     [check("Show me")], deps=["finale_the_fold/entropy"], hide=True, shape="hexagon", size=2, icon=EB + "entropys_core")
-EPILOGUE_INNER = [  # (key, title, what it's forged from and what it does, task item, task components)
+e.q("essence", 2.5, 0, "Creative Essence", [
+    "A Core and an Insanium Block, at a crafting table, make Creative Essence: Mystical Agradditions' last essence, and the start of every creative item.",
+    "",
+    "Each creative item is Creative Essence and the best survival version of the same thing, at a crafting table. JEI shows them all."],
+    [item("mysticalagradditions:creative_essence")], deps=["hub"], shape="diamond", size=1.5, rewards=[levels(10)])
+EPILOGUE_INNER = [  # (key, title, what it's made from and what it does, task item, task components)
     ("energy_cube", "Creative Energy Cube", "Mekanism's, from an Ultimate Energy Cube. It comes full, never runs down, and pushes power out of every side.",
      "mekanism:creative_energy_cube", None),
-    ("powah_cell", "Energy Cell (Creative)", "Powah's, from an Energy Cell (Nitro). It never runs down.", "powah:energy_cell_creative", None),
+    ("powah_cell", "Energy Cell (Creative)", "Powah's, from an Energy Cell (Nitro). It never runs down.",
+     "powah:energy_cell_creative", None),
     ("energy_battery", "Creative Energy Battery", "Integrated Dynamics', from an Energy Battery. It never runs down.",
      "integrateddynamics:energy_battery_creative", None),
-    ("power_cell", "Creative Power Cell", "Iron Vault's, from a Power Cell. It powers the network it touches, however much the network uses, and never runs down.",
-     "ironvault:creative_power_cell", None),
     ("engine", "The Meridian Engine", "From the Eternium Generator. Unlimited power, pushed into whatever takes it on any side, as much as each side takes a tick (NeoForge caps one transfer at about 2.1 billion FE). The machine the Meridian built to run their world, finally doing its job.",
      EB + "meridian_engine", None),
+    ("power_cell", "Creative Power Cell", "Iron Vault's, from a Power Cell. It powers the network it touches, however much the network uses, and never runs down.",
+     "ironvault:creative_power_cell", None),
     ("me_energy_cell", "Creative Energy Cell", "Applied Energistics 2's, from a Dense Energy Cell. It powers an ME network with no FE at all.",
      "ae2:creative_energy_cell", None),
     ("quarry_generator", "Creative Generator", "QuarryPlus's. It has no survival version, so it takes Powah's Reactor (Nitro). It powers QuarryPlus's machines, and only theirs.",
      "quarryplus:creative_generator", None),
     ("quarry_module", "Quarry Creative Energy Module", "QuarryPlus's, from a Quarry Fuel Module. Fitted to a quarry, it runs it with no power at all.",
      "quarryplus:fuel_module_creative", None),
-    ("gadget_battery", "Upgrade: Creative Battery", "Mining Gadgets', from an Upgrade: Battery, Tier 3. Fitted to a Mining Gadget, it never needs charging.",
-     "mininggadgets:upgrade_battery_creative", None),
 ]
 EPILOGUE_OUTER = [
     ("fluid_tank", "Creative Fluid Tank", "Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it.",
@@ -2316,27 +2321,28 @@ EPILOGUE_OUTER = [
      "mekanism:creative_chemical_tank", None),
     ("power_card", "Infinite Power Card", "MFFS's, from a Fortron Capacitor. In a capacitor's slot, it gives a force field all the power it wants.",
      "mffs:infinite_power_card", None),
-    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It comes fueled.", "stellaris:creative_rocket", None),
+    ("gadget_battery", "Upgrade: Creative Battery", "Mining Gadgets', from an Upgrade: Battery, Tier 3. Fitted to a Mining Gadget, it never needs charging.",
+     "mininggadgets:upgrade_battery_creative", None),
+    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It comes fueled.",
+     "stellaris:creative_rocket", None),
     ("helmet", "Creative Space Suit Helmet", "Stellaris's, from a Space Suit Helmet. Its oxygen and power never run out.",
      "stellaris:creative_space_suit_helmet", None),
     ("jetpack", "Creative Jetpack", "Iron Jetpacks', from an Emerald Jetpack. It flies on no power at all.",
      "ironjetpacks:jetpack", {"ironjetpacks:jetpack_id": "ironjetpacks:creative"}),
     ("dragon_meal", "Creative Dragon Meal", "Ice and Fire's, from a Dragon Meal. Fed to any dragon, it tames it at once.",
      "iceandfire:creative_dragon_meal", None),
-    ("essence", "Creative Essence", "Mystical Agradditions', from an Insanium Block. It does nothing at all: it's for the farmer who has everything.",
-     "mysticalagradditions:creative_essence", None),
 ]
-for ring, radius, first in ((EPILOGUE_INNER, 4.5, -80), (EPILOGUE_OUTER, 7, -70)):
-    for n, (key, title, text, iid, components) in enumerate(ring):
-        a = math.radians(first + 20 * n)
+for ring, radius, angles in ((EPILOGUE_INNER, 5, range(-70, 71, 20)), (EPILOGUE_OUTER, 7.5, (-80, -60, -40, -20, 20, 40, 60, 80))):
+    for (key, title, text, iid, components), angle in zip(ring, angles, strict=True):
+        a = math.radians(angle)
         task = item(iid, title=title, components=components, match="fuzzy" if components else None)
-        big = {"shape": "gear", "size": 1.5} if key == "engine" else {}
-        e.q(key, round(radius * math.cos(a), 2), round(radius * math.sin(a), 2), title, [text], [task], deps=["hub"],
+        big = {"shape": "gear", "size": 1.25} if key == "engine" else {}
+        e.q(key, round(2.5 + radius * math.cos(a), 2), round(radius * math.sin(a), 2), title, [text], [task], deps=["essence"],
             rewards=[levels(10)], **big)
-e.q("everything", 9.5, 0, "Everything, Without End", [
+e.q("everything", 12.5, 0, "Everything, Without End", [
     "Every creative item in the pack but three, each made from a piece of Entropy.",
     "",
-    "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. No Core makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
+    "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. Nothing makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
     [check("Claim them")], deps=[k for k, *_ in EPILOGUE_INNER + EPILOGUE_OUTER], hide_lines=True, shape="octagon", size=2,
     rewards=[levels(30)], icon="mekanism:creative_bin")
 ch.append(e)
@@ -2748,10 +2754,10 @@ REWARDS = {
         "entropy": (100, ("minecraft:nether_star", 4)), "ada": (100, "minecraft:cake"),
     },
     "epilogue": {
-        "hub": (10, ("minecraft:experience_bottle", 16)),
+        "hub": (10, ("minecraft:experience_bottle", 16)), "essence": (25, ("mysticalagradditions:insanium_block", 2)),
         **{k: (25,) for k in ("energy_cube", "powah_cell", "energy_battery", "power_cell", "me_energy_cell", "quarry_generator",
                               "quarry_module", "gadget_battery", "fluid_tank", "chemical_tank", "power_card", "rocket", "helmet",
-                              "jetpack", "dragon_meal", "essence")},
+                              "jetpack", "dragon_meal")},
         "engine": (50, ("minecraft:firework_rocket", 64)),
         "everything": (100, "mekanism:creative_bin", "ae2:creative_storage_cell", "modularrouters:creative_module"),
     },

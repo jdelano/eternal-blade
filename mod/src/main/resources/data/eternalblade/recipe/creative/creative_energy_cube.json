@@ -2,18 +2,19 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
+      "modid": "mysticalagradditions"
+    },
+    {
+      "type": "neoforge:mod_loaded",
       "modid": "mekanism"
     }
   ],
-  "type": "eternalblade:forging",
-  "pattern": [
-    "C",
-    "S"
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mysticalagradditions:creative_essence",
+    "mekanism:ultimate_energy_cube"
   ],
-  "key": {
-    "C": "eternalblade:entropys_core",
-    "S": "mekanism:ultimate_energy_cube"
-  },
   "result": {
     "id": "mekanism:creative_energy_cube",
     "components": {
@@ -48,6 +49,5 @@
         ]
       }
     }
-  },
-  "energy": 18000000000
+  }
 }

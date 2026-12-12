@@ -1,7 +1,7 @@
 {
-	"quest.03AE6A5CFD7E8950.quest_desc": ["Every creative item in the pack but three, each made from a piece of Entropy.", "", "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. No Core makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
+	"quest.03AE6A5CFD7E8950.quest_desc": ["Every creative item in the pack but three, each made from a piece of Entropy.", "", "The last three come with this page: Mekanism's Creative Bin, Applied Energistics 2's Creative ME Storage Cell and Modular Routers' Creative Module. Each copies whatever you give it, without end. Nothing makes them: they would copy Cores and Eternium too, and every other quest in this chapter would stop mattering. By now, that's every one of them done."],
 	"quest.03AE6A5CFD7E8950.title": "Everything, Without End",
-	"quest.0DEC899C9ADB455F.quest_desc": ["Mystical Agradditions', from an Insanium Block. It does nothing at all: it's for the farmer who has everything."],
+	"quest.0DEC899C9ADB455F.quest_desc": ["A Core and an Insanium Block, at a crafting table, make Creative Essence: Mystical Agradditions' last essence, and the start of every creative item.", "", "Each creative item is Creative Essence and the best survival version of the same thing, at a crafting table. JEI shows them all."],
 	"quest.0DEC899C9ADB455F.title": "Creative Essence",
 	"quest.13F48484E2262B79.quest_desc": ["Stellaris's, from a Space Suit Helmet. Its oxygen and power never run out."],
 	"quest.13F48484E2262B79.title": "Creative Space Suit Helmet",
@@ -9,7 +9,7 @@
 	"quest.1A539C012C7E848B.title": "The Meridian Engine",
 	"quest.1D784574179203AF.quest_desc": ["Integrated Dynamics', from an Energy Battery. It never runs down."],
 	"quest.1D784574179203AF.title": "Creative Energy Battery",
-	"quest.1FB2654DA8721B85.quest_desc": ["Entropy can't be destroyed, only broken apart, and its Cores are the pieces that break off. Every time it falls, each player who hit it with the Blade in that fight gets one; anyone who isn't on then gets theirs when they next come on.", "", "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.", "", "Each Core becomes one creative item, forged in the Eternal Forge: the Core over the best survival version of the same thing, for 18 billion FE. JEI shows them all."],
+	"quest.1FB2654DA8721B85.quest_desc": ["Entropy can't be destroyed, only broken apart, and its Cores are the pieces that break off. Every time it falls, each player who hit it with the Blade in that fight gets one; anyone who isn't on then gets theirs when they next come on.", "", "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.", "", "Each Core becomes one creative item, at a crafting table."],
 	"quest.1FB2654DA8721B85.title": "Pieces of Entropy",
 	"quest.218153D08AE2CC54.quest_desc": ["Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it."],
 	"quest.218153D08AE2CC54.title": "Creative Fluid Tank",
@@ -54,6 +54,5 @@
 	"task.657262F356637B3C.title": "Creative Jetpack",
 	"task.69FEEEE67B890BB8.title": "Claim them",
 	"task.6B1DD1108E3B457F.title": "Upgrade: Creative Battery",
-	"task.6E5D5380871A7470.title": "Creative Essence",
 	"task.752AEC867612903B.title": "Energy Cell (Creative)"
 }

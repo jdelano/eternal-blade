@@ -994,7 +994,8 @@ Two generators from the companion mod, one before the fight and one after (all f
   It's a long-term investment for a team that wants an easier time powering the Uplink and the Gate, and a reward for
   a well-built plant. No one has to build it: it's a safety net for a team that wants spare power before the fight.
   If playtesting shows it's too steep, the netherite is the first thing to cut.
-- **The Meridian Engine** is built from one **Entropy's Core** (see [What the Cores make](#what-the-cores-make)). It
+- **The Meridian Engine** is built from one **Entropy's Core**, by way of Creative Essence, with the Generator (see
+  [What the Cores make](#what-the-cores-make)). It
   gives unlimited power, like a creative energy cell: the machine the Meridian built to run their world, finally
   doing that job. It is a reward for after the story, for whatever players build next. (NeoForge caps one transfer at
   about 2.1 billion FE, so it gives that much per tick on each face.)
@@ -1009,13 +1010,17 @@ tick between them, and nothing was left to pull; the Engine filled every cube th
 ### What the Cores make
 
 Every time Entropy falls, each player who fought it gets one Core (see [Fighting Entropy
-again](#fighting-entropy-again)), and each Core becomes one creative item, in the Eternal Forge: the Core over the best
-survival version of the same thing, for 18 billion FE, so there's still a reason to have built it. John chose to make
-every creative item in the pack this way but the three that copy items, which the Epilogue's last quest gives instead
-(see [The Epilogue](#the-epilogue)). The recipes are `CORE_RECIPES` in `tools/gen/gen_data.py`; each needs its mod.
+again](#fighting-entropy-again)), and each Core becomes one creative item, at a crafting table. A Core and an Insanium
+Block make **Creative Essence** (Mystical Agradditions' last essence, which nothing else uses); Creative Essence and the
+best survival version of the same thing make each creative item, so there's still a reason to have built it. John chose
+the crafting table over the Eternal Forge or Powah's Energizing Orb: the story is over by then, and waiting on power for
+each one would only drag out the last of the pack. Every creative item in the pack is made this way but the three that
+copy items, which the Epilogue's last quest gives instead (see [The Epilogue](#the-epilogue)). The recipes are
+`CREATIVE_RECIPES` in `tools/gen/gen_data.py`; each needs Mystical Agradditions and its own mod.
 
-| Creative item | From | Forged from | What it does |
+| Creative item | From | Made from, with Creative Essence | What it does |
 |---|---|---|---|
+| Creative Essence | Mystical Agradditions | A Core and an Insanium Block (no Creative Essence) | Makes every other creative item |
 | Meridian Engine | companion mod | Eternium Generator | Unlimited FE |
 | Creative Energy Cube | Mekanism | Ultimate Energy Cube | Unlimited FE. It comes full, as Mekanism's creative tab has it: Mekanism never changes what a creative cube holds, so an empty one would stay empty |
 | Energy Cell (Creative) | Powah | Energy Cell (Nitro) | Unlimited FE |
@@ -1032,8 +1037,7 @@ every creative item in the pack this way but the three that copy items, which th
 | Creative Space Suit Helmet | Stellaris | Space Suit Helmet | Oxygen and power that never run out |
 | Creative Jetpack | Iron Jetpacks | Emerald Jetpack | Flight on no power |
 | Creative Dragon Meal | Ice and Fire | Dragon Meal | Tames any dragon at once |
-| Creative Essence | Mystical Agradditions | Insanium Block | Nothing: no recipe or machine uses it. A trophy |
-| Creative Bin, Creative ME Storage Cell, Creative Module | Mekanism, AE2, Modular Routers | No Core recipe: the Epilogue's last quest gives them | Unlimited copies of one item. A Core recipe would copy Cores and Eternium too, and every other Core recipe would stop mattering |
+| Creative Bin, Creative ME Storage Cell, Creative Module | Mekanism, AE2, Modular Routers | No recipe: the Epilogue's last quest gives them | Unlimited copies of one item. A recipe would let them copy Cores and Eternium too, and every other recipe here would stop mattering |
 
 ## The finale: the Fold
 
@@ -1349,13 +1353,14 @@ It's what the story leaves behind: Entropy, fought again for its Cores, and the 
 
 - **The hub, Pieces of Entropy,** says how the rematch works (see [Fighting Entropy again](#fighting-entropy-again)) and
   what a Core is for.
-- **One quest for each creative item a Core makes** (see [What the Cores make](#what-the-cores-make)), 17 in all, each
-  needing only the hub, so players spend their Cores in any order: the nine that give power on an inner ring round the
-  hub, the Meridian Engine in the middle of it (the finale's old optional quest for it moved here), the other eight on
-  an outer ring.
-- **The last quest, Everything, Without End,** needs all 17 and gives the three creative items that copy items, which
-  no Core makes: Mekanism's Creative Bin, AE2's Creative ME Storage Cell and Modular Routers' Creative Module. Its lines
-  to the 17 are hidden, since they'd cross the whole chapter.
+- **Creative Essence,** next to the hub: a Core and an Insanium Block, and the start of every creative item.
+- **One quest for each of the 16 creative items** (see [What the Cores make](#what-the-cores-make)), each needing only
+  Creative Essence, so players spend their Cores in any order: eight power sources on an inner ring round Creative
+  Essence (the Meridian Engine among them: the finale's old optional quest for it moved here), the other eight on an
+  outer ring.
+- **The last quest, Everything, Without End,** needs all 16 and gives the three creative items that copy items, which
+  nothing makes: Mekanism's Creative Bin, AE2's Creative ME Storage Cell and Modular Routers' Creative Module. Its lines
+  to the 16 are hidden, since they'd cross the whole chapter.
 
 ## Making it a team challenge
 
@@ -1463,7 +1468,8 @@ from the same list of mods.
   comes next, and **Meridian Marks** (`eternalblade:coin`), about 2,000 across the story. Every armor tier and heart
   canister has its quest, in the chapter the table above puts it.
 - **The Epilogue,** after the finale (see [The Epilogue](#the-epilogue)): a hub on rematches and Cores, a quest for each
-  of the 17 creative items the Cores make, and a last quest behind all of them that gives the three that copy items.
+  of the 16 creative items made from Creative Essence (a Core and an Insanium Block), and a last quest behind all of
+  them that gives the three that copy items.
 - **Hearth and Home:** an optional side chapter for building, between the Epilogue and the Exchange, with no story and
   every quest optional: one lane per family of building mods (Macaw's, MrCrayfish's furniture, FramedBlocks and Camol,
   Chisel 3, Crystalix and Luminax, Construction Sticks, Utilitarian and AllTheCompressed, Dyenamics, and Transmog).
@@ -1692,9 +1698,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
    [The Breach](#the-breach)). Still open: how long the reading takes (draft 5 minutes), the waves, the slivers'
    bodies, the Stabilizer's strength, and how fast Entropy drains worn gear.
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
-6. **What the Cores make:** decided and built: every creative item but the three copiers, each forged from a Core over
-   its best survival version (see [What the Cores make](#what-the-cores-make)). Still open: whether the Creative Essence,
-   which does nothing, is worth a Core, and whether the Creative Rocket ever needs fuel.
+6. **What the Cores make:** decided and built: Creative Essence from a Core, then every creative item but the three
+   copiers from Creative Essence and its best survival version, at a crafting table (see [What the Cores
+   make](#what-the-cores-make)). Still open: whether the Creative Rocket ever needs fuel.
 7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:

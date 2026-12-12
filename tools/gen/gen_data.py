@@ -761,25 +761,42 @@ write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mek
 # jovial (their Halloween and Christmas looks, which this one doesn't take on).
 forging("eternium_furnace", ["III", "IFI"], {"I": INGOT, "F": "ironfurnaces:netherite_furnace"}, f"{NS}:eternium_furnace", MINUTE,
         mods=("ironfurnaces",))
+for kind, top in (("", "top"), ("_smoke", "top_smoke"), ("_blast", "top")):
+    for lit in ("", "_on"):
+        write(f"assets/{NS}/models/block/eternium_furnace{lit}{kind}.json", {"parent": "minecraft:block/orientable", "textures": {
+              "top": f"{NS}:block/eternium_furnace_{top}", "side": f"{NS}:block/eternium_furnace_side",
+              "front": f"{NS}:block/eternium_furnace_front{lit}{kind}"}})
+write(f"assets/{NS}/blockstates/eternium_furnace.json", {"variants": {
+      f"facing={facing},jovial={jovial},lit={lit},type={t}":
+          {"model": f"{NS}:block/eternium_furnace{'_on' if lit == 'true' else ''}{['', '_smoke', '_blast'][t]}", **({"y": y} if y else {})}
+      for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+      for jovial in range(3) for lit in ("false", "true") for t in range(3)}})
+write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
+write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+      "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",
+      "functions": [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:custom_name"]}]}]}],
+      "random_sequence": f"{NS}:blocks/eternium_furnace"})
 # The Eternium Generator (the finale, optional): at a crafting table, Compressed Eternium Blocks at the corners round a
 # Compressed Nether Star Block, AllTheCompressed's Compressed Netherite Blocks above and below it, antimatter either side.
 shaped("eternium_generator", ["ENE", "ASA", "ENE"], {"E": f"{NS}:compressed_eternium_block", "N": "allthecompressed:netherite_block_1x",
        "A": "#c:pellets/antimatter", "S": f"{NS}:compressed_nether_star_block"}, f"{NS}:eternium_generator",
        mods=("mekanism", "allthecompressed"))
-# The Epilogue: every creative item in the pack but the three that copy items, each forged from one of Entropy's Cores
-# over the best survival version of the same thing, so there's still a reason to have built it. (The QuarryPlus Creative
-# Generator has none, so it takes Powah's best reactor.) None keeps what its survival version carried: a creative
-# item's own components are what make it work. The Creative Energy Cube comes full, as Mekanism's creative tab has it:
-# Mekanism never changes what a creative cube holds, so an empty one would stay empty.
-CORE = f"{NS}:entropys_core"
+# The Epilogue: every creative item in the pack but the three that copy items, at a crafting table. A Core and an
+# Insanium Block make Creative Essence, Mystical Agradditions' last essence; Creative Essence and the best survival
+# version of the same thing make each of the rest, so one Core is one creative item, and there's still a reason to have
+# built the survival one. (The QuarryPlus Creative Generator has none, so it takes Powah's best reactor.) None keeps
+# what its survival version carried: a creative item's own components are what make it work. The Creative Energy Cube
+# comes full, as Mekanism's creative tab has it: Mekanism never changes what a creative cube holds, so an empty one
+# would stay empty.
+CORE, ESSENCE = f"{NS}:entropys_core", "mysticalagradditions:creative_essence"
 JETPACK = "ironjetpacks:jetpack"
 MEKANISM_FULL_CUBE = {  # the full one from Mekanism's creative tab: all its sides give power, and push it out
     "mekanism:side_config": {"config": {
         "energy": {"side": {s: "output" for s in ("front", "left", "right", "back", "top", "bottom")}, "eject": True},
         "items": {"side": {"front": "output", **{s: "input" for s in ("left", "right", "back", "top", "bottom")}}}}},
     "mekanism:energy": {"energy_containers": [2**63 - 1]}}
-CORE_RECIPES = [
-    # (recipe, result, made from, mods)
+CREATIVE_RECIPES = [
+    # (recipe, result, made from, mods besides Mystical Agradditions)
     ("meridian_engine", f"{NS}:meridian_engine", f"{NS}:eternium_generator", ()),
     ("creative_energy_cube", {"id": "mekanism:creative_energy_cube", "components": MEKANISM_FULL_CUBE}, "mekanism:ultimate_energy_cube", ("mekanism",)),
     ("creative_fluid_tank", "mekanism:creative_fluid_tank", "mekanism:ultimate_fluid_tank", ("mekanism",)),
@@ -798,27 +815,15 @@ CORE_RECIPES = [
     ("ironjetpacks_creative_jetpack", {"id": JETPACK, "components": {"ironjetpacks:jetpack_id": "ironjetpacks:creative"}},
      {"neoforge:ingredient_type": "neoforge:components", "items": JETPACK, "components": {"ironjetpacks:jetpack_id": "ironjetpacks:emerald"}},
      ("ironjetpacks",)),
-    ("mysticalagradditions_creative_essence", "mysticalagradditions:creative_essence", "mysticalagradditions:insanium_block",
-     ("mysticalagradditions",)),
     ("iceandfire_creative_dragon_meal", "iceandfire:creative_dragon_meal", "iceandfire:dragon_meal", ("iceandfire",)),
 ]
-for name, result, made_from, mods in CORE_RECIPES:
-    forging(f"core/{name}", ["C", "S"], {"C": CORE, "S": made_from}, result, MINUTE, mods=mods)
-for kind, top in (("", "top"), ("_smoke", "top_smoke"), ("_blast", "top")):
-    for lit in ("", "_on"):
-        write(f"assets/{NS}/models/block/eternium_furnace{lit}{kind}.json", {"parent": "minecraft:block/orientable", "textures": {
-              "top": f"{NS}:block/eternium_furnace_{top}", "side": f"{NS}:block/eternium_furnace_side",
-              "front": f"{NS}:block/eternium_furnace_front{lit}{kind}"}})
-write(f"assets/{NS}/blockstates/eternium_furnace.json", {"variants": {
-      f"facing={facing},jovial={jovial},lit={lit},type={t}":
-          {"model": f"{NS}:block/eternium_furnace{'_on' if lit == 'true' else ''}{['', '_smoke', '_blast'][t]}", **({"y": y} if y else {})}
-      for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
-      for jovial in range(3) for lit in ("false", "true") for t in range(3)}})
-write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
-write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
-      "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",
-      "functions": [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:custom_name"]}]}]}],
-      "random_sequence": f"{NS}:blocks/eternium_furnace"})
+def creative(name, ingredients, result, mods):
+    write(f"data/{NS}/recipe/creative/{name}.json", {"neoforge:conditions": cond("mysticalagradditions", *mods),
+          "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients,
+          "result": result if isinstance(result, dict) else {"id": result}})
+creative("creative_essence", [CORE, "mysticalagradditions:insanium_block"], ESSENCE, ())
+for name, result, made_from, mods in CREATIVE_RECIPES:
+    creative(name, [ESSENCE, made_from], result, mods)
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
 # Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
