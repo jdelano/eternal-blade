@@ -135,11 +135,8 @@ It charts explorer maps from loot once a player carries one, instead of while th
 no longer freezes the game (`map/MapCharting.java`, with a mixin in `mixin/map/`; see DESIGN.md). It also builds the
 prologue's dig site, where the first journal is buried (`site/DigSites.java`, run by `/eternalblade dig_site`).
 
-It also carries fixes for other mods' bugs, as mixins under `mod/src/main/java/dev/eternalblade/mixin/compat/`:
-
-| Mod | Bug | Fix |
-| --- | --- | --- |
-| ExtendedAE 1.1.2 | Its Assembler Matrix Glass model closes the block-atlas sprite it draws with, which frees the texture. Mekanism builds that model before the atlas is uploaded, so the upload reads freed memory. On a Mac, Apple's graphics driver crashes the game at startup (`SIGSEGV` in `AGXMetal…`, under `TextureAtlas.uploadInitialContents`). | Never close the sprite there. Remove the mixin once ExtendedAE fixes it. |
+It also carries fixes for other mods' bugs, as mixins under `mod/src/main/java/dev/eternalblade/mixin/compat/`;
+MODS.md's "Bugs the pack fixes" lists them.
 
 Build it (the jar lands in `mod/build/libs/`):
 

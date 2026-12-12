@@ -41,6 +41,7 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Sophisticated Storage, Sophisticated Storage in Motion | Removed by choice: only Sophisticated Backpacks (and the Sophisticated Core it needs) stays. Functional Storage's drawers, Iron Vault and DimStorage cover storage, and nothing else in the pack needed either mod |
 | Cobblegen Galore | Removed by choice: no recipe in the pack takes more than 8 cobblestone, nothing uses compressed stone, and mining (Ultimine, the Mining Gadget, the quarry) or a plain cobblestone generator gives more than enough |
 | wd's Selling Bin | Removed by choice: it ships with no prices and no currency, so it did nothing, and paying Meridian Marks would make them endless. Farming for Blockheads' Shipping Bin already buys crops for emeralds |
+| AE2's add-ons: Applied Energistics 2 Wireless Terminals, ExtendedAE, ME Requester, AE2 Import Export Card, AE2 Network Analyser, Applied Flow Analytics, AEInfinityBooster, Applied Construction Sticks (and Glodium) | Removed by choice: AE2 is in the pack for its Growth Accelerators beside Mystical Agriculture, not as a storage network (Iron Vault is that). Base AE2 still has its own Wireless Terminal. ExtendedAE also crashed Macs at startup |
 | Classic Pipes, BBL Routers, Logistics Network | Pipez, Modular Routers, Super Factory Manager, Integrated Tunnels and Mekanism already move items |
 | Generator Galore | Mekanism and Powah make the power |
 | Simple Magnets | Iron Vault, Sophisticated Backpacks, Utilitarian and the MekaSuit all have magnets |
@@ -123,7 +124,6 @@ netherite smithing upgrades and Mystical Agriculture's prudentium to supremium r
 
 | Mod | Bug | Fix |
 |---|---|---|
-| ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
 | The Undergarden 0.9.8 | Its Jade plugin was written for an older Jade: it builds on two harvest classes (`ToolHandler`, `SimpleToolHandler`) that Jade 26.1 no longer has, so the class can't load ("Failed to load plugin from The Undergarden" in the log). Without it, Jade gives away a Mysterious Pot lying in wait, and shows no tool for the blocks only a forgotten tool mines (dreadrock and its kin, rogdoric ancient root) | `config/jade/disabled_plugins.json` switches the broken plugin off, and the companion mod's own Jade plugin (`compat/undergarden/`) does both jobs on Jade's current API: the pot passes for a Depthrock Pot, and those blocks show the forgotten tool that mines them |
 | The Undergarden 0.9.8 | Its JEI plugin hands JEI every Infuser recipe as a conversion recipe, but one of them, `armor_infusing` (armor in, the same armor out), is another kind, so JEI throws the whole list away and the Infuser's page is empty, the utherium crystal recipe included. The log shows "Caught an error from mod plugin: class quek.undergarden.compat.jei.UGJEIPlugin" | A mixin in the companion mod passes JEI only the conversion recipes, so the page shows all five again |
 | Dungeons Arise 2.1.71 | Its `ignores_ensnaring` entity tag names `minecraft:potion`, which Minecraft split into splash and lingering potions, so the whole tag fails to load, and with it the predicate that keeps the Ensnaring enchantment's fangs off players, items, arrows and the like. The log shows "Missing tag: 'dungeons_arise:ignores_ensnaring'" | `kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json` replaces it with the same list, naming both potions |
@@ -156,16 +156,10 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 ## Everything in the pack
 
 - Additional Enchanted Miner
-- AE2 Import Export Card
-- AE2 Network Analyser
-- AEInfinityBooster
 - Agritech: Evolved (ATE)
 - AllTheCompressed
 - AppleSkin
-- Applied Construction Sticks
 - Applied Energistics 2
-- Applied Energistics 2 Wireless Terminals
-- Applied Flow Analytics
 - Architectury API
 - AttributeFix
 - Balm
@@ -216,7 +210,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Euphoria Patches
 - ExoConfig
 - Explorer's Compass
-- ExtendedAE
 - Extreme sound muffler - (Neo)Forge
 - Fancy Tab Sections
 - FancyMenu
@@ -243,7 +236,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - GeckoLib
 - GeOre
 - Get It Together, Drops!
-- Glodium
 - GuideME
 - Hide Experimental Warning
 - Hostile Neural Networks
@@ -292,7 +284,6 @@ Blade hurts it and only the Eternal Armor's shield stops its attacks.
 - Macaw's Trapdoors
 - Macaw's Windows
 - Max Health Fix
-- ME Requester
 - Measurements
 - Melody
 - MezzConfig

@@ -638,21 +638,6 @@ hash = "eeff1627f80ab519b6bb9e84ec5ad1e18268500d2faf8a7920c5a87200491aa3"
 metafile = true
 
 [[files]]
-file = "mods/ae2-import-export-card.pw.toml"
-hash = "866eb5e1e16d7c8b0e1119b32cc088c8afd0487b4e9ba3c223804f0ed3bd24ab"
-metafile = true
-
-[[files]]
-file = "mods/ae2-network-analyser.pw.toml"
-hash = "b7f7d416aef7544b719faad1062fd225fe99da94e0ef127ccaa79a3f32b226bd"
-metafile = true
-
-[[files]]
-file = "mods/aeinfinitybooster.pw.toml"
-hash = "bdb18ee3db2b8b31ca5fa7ee19cf3f1e6352ce34037dae5a321ddd0bab3320d4"
-metafile = true
-
-[[files]]
 file = "mods/agritech-evolved.pw.toml"
 hash = "3244df8e923b700984ab34065e05d67b0a3513a4201755ed5438cd17c1f14676"
 metafile = true
@@ -668,23 +653,8 @@ hash = "de7c7b5b18ca4d989b40dc3a2d2f6508af2af418558ae4f08af2c2b4635648b1"
 metafile = true
 
 [[files]]
-file = "mods/applied-construction-sticks.pw.toml"
-hash = "316e7733eea1f847c76af1b3d69d76f23bd2cdf64b8b8695258800062eedfba8"
-metafile = true
-
-[[files]]
-file = "mods/applied-energistics-2-wireless-terminals.pw.toml"
-hash = "96fb4a9cc505b80ed79eabe42b5f356e5ea5cbb37894ac4bec6910f775fb090d"
-metafile = true
-
-[[files]]
 file = "mods/applied-energistics-2.pw.toml"
 hash = "2f69dd99c4f7705db34cac1ad88d9d3db80889babbbe5d617473e79c86dc9df4"
-metafile = true
-
-[[files]]
-file = "mods/applied-flow-analytics.pw.toml"
-hash = "f3afb4a6cdc6e119222809f5bd204b159c26de01da0b526e5955b066c27a6611"
 metafile = true
 
 [[files]]
@@ -928,11 +898,6 @@ hash = "a2b11240a0e220e8e7d1ae96b93e1da01c4fc747e2c6ed90f847a880cc89fae2"
 metafile = true
 
 [[files]]
-file = "mods/ex-pattern-provider.pw.toml"
-hash = "9d0a1272373d1287933f286480a9050ea73709d3facf58edf13fff2bde06313d"
-metafile = true
-
-[[files]]
 file = "mods/exoconfig.pw.toml"
 hash = "de0983d08765c26c8a80905beaf9f7ad83f12315bf87fc344df257d5a8e04642"
 metafile = true
@@ -1070,11 +1035,6 @@ metafile = true
 [[files]]
 file = "mods/get-it-together-drops.pw.toml"
 hash = "bd378c5193e899f67bd1d60f942e4eff52d71083972c99af4d7d4b9ae63789a4"
-metafile = true
-
-[[files]]
-file = "mods/glodium.pw.toml"
-hash = "27b7d2b614124f6e0d99728aceb2516f33be4b7af12694a362d25f1a3404d82c"
 metafile = true
 
 [[files]]
@@ -1330,11 +1290,6 @@ metafile = true
 [[files]]
 file = "mods/melody.pw.toml"
 hash = "95aed3a748b3bb244b11b6a9328d1bf09440a2ed61ff12a3f644a9761610773f"
-metafile = true
-
-[[files]]
-file = "mods/merequester.pw.toml"
-hash = "6140d5889f4fedfb0a7be8f9de1f4ae9ad2c95810050af475e7285e36b74aba7"
 metafile = true
 
 [[files]]
