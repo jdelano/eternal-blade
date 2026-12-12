@@ -19,7 +19,7 @@
     "minecraft:spyglass",
     "#c:ingots/steel",
     "ironvault:ferrite_ingot",
-    "ironvault:ferrite_ingot",
+    "ironvault:blank_pattern",
     "ironvault:vault_circuit"
   ],
   "result": {

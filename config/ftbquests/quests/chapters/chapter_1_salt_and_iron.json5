@@ -211,7 +211,7 @@
 		{
 			id: "0DDD5B03CA67A72E",
 			x: 3.25,
-			y: -1.5,
+			y: 2,
 			dependencies: ["5CE5E252D8C085D4"],
 			tasks: [
 				{
@@ -304,13 +304,12 @@
 		},
 		{
 			id: "7DF50BE3A9D794F1",
-			x: 27.75,
-			y: -2.25,
+			x: 3.25,
+			y: -6.5,
 			dependencies: ["5CE5E252D8C085D4", "045D9AB85FAD8BE9"],
 			dep_control_pts: {
-				"5CE5E252D8C085D4": [11.8452, -0.3214, 20.0119, -1.0714]
+				"5CE5E252D8C085D4": [3.6786, -1.7381, 3.6786, -3.9048]
 			},
-			hide_dependency_lines: true,
 			tasks: [
 				{
 					id: "36AF64B0DB71D85B",
@@ -781,10 +780,10 @@
 		{
 			id: "3F96BBB14091112D",
 			x: 1.5,
-			y: -6,
+			y: -9.5,
 			dependencies: ["488380A486D5B33F"],
 			dep_control_pts: {
-				"488380A486D5B33F": [0.9286, -1.5714, 1.4286, -3.5714]
+				"488380A486D5B33F": [0.9286, -2.7381, 1.4286, -5.9048]
 			},
 			icon: {
 				id: "minecraft:oak_boat",
@@ -832,8 +831,8 @@
 		},
 		{
 			id: "7A6500BE3921906C",
-			x: 3,
-			y: -6.75,
+			x: 4,
+			y: -9.5,
 			dependencies: ["3F96BBB14091112D"],
 			icon: {
 				id: "minecraft:filled_map",
@@ -873,8 +872,8 @@
 		},
 		{
 			id: "73FF6EC9B08CD53C",
-			x: 4.5,
-			y: -6.75,
+			x: 6.5,
+			y: -9.5,
 			dependencies: ["7A6500BE3921906C"],
 			tasks: [
 				{
@@ -915,8 +914,8 @@
 		},
 		{
 			id: "6AF2DEE6CFD08593",
-			x: 3,
-			y: -5.25,
+			x: 4,
+			y: -8,
 			dependencies: ["3F96BBB14091112D"],
 			icon: {
 				id: "minecraft:suspicious_sand",
@@ -956,8 +955,8 @@
 		},
 		{
 			id: "34E31E319B35FE79",
-			x: 4.5,
-			y: -5.25,
+			x: 6.5,
+			y: -8,
 			shape: "diamond",
 			dependencies: ["6AF2DEE6CFD08593"],
 			tasks: [
@@ -999,8 +998,8 @@
 		},
 		{
 			id: "3941B9036DDD7C14",
-			x: 3,
-			y: -3.75,
+			x: 1.5,
+			y: -11,
 			dependencies: ["3F96BBB14091112D"],
 			optional: true,
 			icon: {
@@ -2151,14 +2150,16 @@
 			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["73FF6EC9B08CD53C", "34E31E319B35FE79", "6F5A04311254438B", "76A4F4CED619E341", "6C0BA92E87EE2480", "5153E6DBCC831C64"],
+			dependencies: ["73FF6EC9B08CD53C", "34E31E319B35FE79", "6F5A04311254438B", "76A4F4CED619E341", "6C0BA92E87EE2480", "5153E6DBCC831C64", "7DF50BE3A9D794F1", "62959F291A43DA23"],
 			dep_control_pts: {
-				"73FF6EC9B08CD53C": [13.1071, -3.6429, 20.8571, -1.3929],
-				"34E31E319B35FE79": [13.1071, -2.6429, 20.8571, -0.8929],
+				"73FF6EC9B08CD53C": [14.4405, -5.4762, 21.5238, -2.3095],
+				"34E31E319B35FE79": [14.4405, -4.4762, 21.5238, -1.8095],
 				"6F5A04311254438B": [15.6071, -1.6429, 22.1071, -0.3929],
 				"76A4F4CED619E341": [15.6071, 3.3571, 22.1071, 2.1071],
 				"6C0BA92E87EE2480": [15.1071, 4.3571, 21.8571, 2.6071],
-				"5153E6DBCC831C64": [19.2738, 5.3571, 23.9405, 3.1071]
+				"5153E6DBCC831C64": [19.2738, 5.3571, 23.9405, 3.1071],
+				"7DF50BE3A9D794F1": [12.2738, -3.4762, 20.4405, -1.3095],
+				"62959F291A43DA23": [22.2738, 0.8571, 25.4405, 0.8571]
 			},
 			tasks: [
 				{
@@ -2203,7 +2204,7 @@
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["612DA12C0B265BB7", "7DF50BE3A9D794F1"],
+			dependencies: ["612DA12C0B265BB7"],
 			icon: {
 				id: "eternalblade:vault_door_1",
 				count: 1

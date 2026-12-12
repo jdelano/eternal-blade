@@ -50,11 +50,11 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "7099ed6d3d29e9d27a84fe5ec6565dc7f94c3660a6c36f93177a9b249cff302e"
+hash = "28ae4959f14d90f2dc5cc1c8c4aedaafa9a9938ca5d67e8db633e455642a3fa8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "3bbd82d991ac9f37da0959b88e7686ae74ff32455539e59b243d1928da337f8f"
+hash = "ec059e4ad3fa4f1ad063bddf3d44051f8f42a71e150459d2132fdea13d4f2fd0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -66,7 +66,7 @@ hash = "603d259d20bfe19144dadaf2405a42e5745c7ad84666a854c1da8892415b9df9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "2efd192717ad58a8cdde9de99a9d3dc5f0fc8df3119fb0cab021b7b3eb5613fc"
+hash = "7a1dcd6c9857c761b2141d26ae27b2fe18ee974efc5773331a4e85800f8a5a48"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
@@ -114,11 +114,11 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "06841299c136fa0176e3d1efe73c79c1f0f512971d7b84ffc1efb1b15fdeed12"
+hash = "94f172724c6c33d804d4bacd2977c28318042fb702616dbaf6ddd8f816ee9e3d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "b7ddadfa4e2dca431b68d781c3cf22d003cdb6a205ebf841b1e564f4ca72d1ec"
+hash = "185fbdf25d2efec631e51e014be1c0cf8793807837b8bda6fef6103c3a52751d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -126,11 +126,11 @@ hash = "3977dd58c8d54907fd22cca30969caa9e5fdb5f1c52903d2b0cab1e9abe1999c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "4dd47e47ef304104a1a5774973b27c1aea710261663432c45120480c4f07e4cd"
+hash = "1445d4503cc5f903f0e96f730930d288d1a3a6d037f41e42fb312730f05327e2"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "26a85a22a30d1c092f815567405f352025dfc2b03ab7268f59249c2b3975311c"
+hash = "709d9278767a956d46b3993ce79a452c179e9af5fa8f8d60915a588f71b88e17"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -150,7 +150,7 @@ hash = "82b92c574d39973db96decc60a0bc674a4df38305a439d26d4b5c6e7655bb748"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/epilogue.json5"
-hash = "9dee7e53ace79e9815ac44f8dbc0e63776cf835f0f11f188d966e8c8a21238b2"
+hash = "d8ad2c24f1f06f1c54b9039e233a64e758331fb2650a144d71beb182cba06bac"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
@@ -274,7 +274,7 @@ hash = "a60e5ecd4c23f9d823af0ae3f9410346d32289a16c443f200224301d310ec323"
 
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"
-hash = "123407e64f1696d5cc1d1b0291d790ba5d0f0c5671f650460cab363776b3914c"
+hash = "07d20d625818b595fda507bc35f84d923196e7ebcde297aec80246f80f28eafc"
 
 [[files]]
 file = "kubegroovy/data/constructionstick/tags/block/non_placable.json"
@@ -393,6 +393,14 @@ file = "kubegroovy/data/mekanism/recipe/atomic_disassembler.json"
 hash = "ba56bde6e5a0d9a98e1511766bfbb6ab8db4a1c8f63e1c81bbe63ad7fe4417f6"
 
 [[files]]
+file = "kubegroovy/data/mekanism/recipe/jetpack.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/jetpack_armored.json"
+hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
 file = "kubegroovy/data/mekanism/recipe/meka_tool.json"
 hash = "51d17d5fbcfe89053646a2dac69851c5330ea40e70347936712249dc347b949a"
 
@@ -411,6 +419,10 @@ hash = "1a4ae100d908d90465941c70493a1947faa100758216fc36d7a4464b50fc1d43"
 [[files]]
 file = "kubegroovy/data/mekanism/recipe/mekasuit_pants.json"
 hash = "f095701f2ce57e48924a168bf95b8f4c3df31780361e5e2ef81531fb20644814"
+
+[[files]]
+file = "kubegroovy/data/mekanism/recipe/module_jetpack_unit.json"
+hash = "7327f55bcff79d228d043abbe6d884f997286116450ddca96bdde7fa04bf08a3"
 
 [[files]]
 file = "kubegroovy/data/mffs/recipe/reinforcement_module.json"
@@ -587,6 +599,10 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/blast_shiverstone_froststeel_ore.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/catalyst.json"
+hash = "ee190b29ba15b3eb8558113570ad37c9e174139370e85222708c6217332f095e"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/cloggrum_boots.json"

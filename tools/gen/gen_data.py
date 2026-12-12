@@ -22,6 +22,10 @@ for d in ["assets/eternalblade/lang", "assets/eternalblade/items", "assets/etern
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
 lang = {"itemGroup.eternalblade": "The Eternal Blade",
+        # The pack's own Mystical Agriculture crops (compat/mysticalagriculture/): Mystical Agriculture names their seeds,
+        # essence and crop from this.
+        "crop.eternalblade.cloggrum": "Cloggrum",
+        "crop.eternalblade.forgotten": "Forgotten",
         "curios.identifier.relic": "Relic",
         "curios.modifiers.relic": "When worn as a Relic:"}
 
@@ -145,8 +149,6 @@ for n, line in enumerate(["A pickaxe, axe and shovel in one: a Meka-Tool", "unde
 lang[f"tooltip.{NS}.charge"] = "Charge: %s / %s"
 lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
 # The Eternium Furnace (furnace/): its recipe, models and block states are with the Eternal Forge's recipes below.
-# The Forgotten crop (compat/mysticalagriculture/ in the mod): Mystical Agriculture names its seeds and essence from this.
-lang[f"crop.{NS}.forgotten"] = "Forgotten"
 lang[f"block.{NS}.eternium_furnace"] = "Eternium Furnace"
 lang[f"container.{NS}.eternium_furnace"] = "Eternium Furnace"
 for n, line in enumerate(["Holds four stacks a slot and smelts them all every tick.", "Takes every Iron Furnaces augment.",
@@ -652,14 +654,16 @@ def shaped(name, pattern, key, result, count=1, category="misc", mods=(), type_=
 STEEL, LEAD = "#c:ingots/steel", "#c:ingots/lead"
 RELIC_RECIPES = {
     "tidewalkers_astrolabe": (["minecraft:heart_of_the_sea", "minecraft:compass", "minecraft:clock", "minecraft:spyglass", STEEL,
-                               "ironvault:ferrite_ingot", "ironvault:ferrite_ingot", "ironvault:vault_circuit"], ("mekanism", "ironvault")),
+                               "ironvault:ferrite_ingot", "ironvault:blank_pattern", "ironvault:vault_circuit"], ("mekanism", "ironvault")),
     "last_breath_locket": (["minecraft:golden_apple", "minecraft:glistering_melon_slice", "minecraft:emerald", "minecraft:emerald",
                             "minecraft:gold_ingot", STEEL, STEEL, "mekanism:basic_control_circuit"], ("mekanism",)),
     "ember_core": (["minecraft:magma_cream", "minecraft:magma_cream", "minecraft:quartz", "minecraft:quartz", STEEL, STEEL,
                     "minecraft:lava_bucket", "mekanism:advanced_control_circuit"], ("mekanism",)),
-    "skyward_gyroscope": (["minecraft:elytra", "mekanism:jetpack", "minecraft:shulker_shell", "minecraft:shulker_shell",
+    "skyward_gyroscope": (["minecraft:elytra", {"neoforge:ingredient_type": "neoforge:components", "items": "ironjetpacks:jetpack",
+                           "components": {"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}},
+                           "minecraft:shulker_shell", "minecraft:shulker_shell",
                            "minecraft:breeze_rod", "powah:steel_energized", "powah:steel_energized",
-                           "mekanism:elite_control_circuit"], ("mekanism", "powah")),
+                           "mekanism:elite_control_circuit"], ("mekanism", "powah", "ironjetpacks")),
     "leadheart_filter": (["mekanism:hazmat_mask", LEAD, LEAD, "mekanism:hdpe_sheet", "mekanism:hdpe_sheet", "minecraft:milk_bucket",
                           "mekanism:alloy_reinforced", "mekanism:elite_control_circuit"], ("mekanism",)),
     "stormeye_anchor": (["storms:storm_core", "storms:charged_ender_pearl", "storms:charged_ender_pearl", "storms:hailstone",
@@ -669,8 +673,8 @@ RELIC_RECIPES = {
                     "mekanism:ingot_refined_glowstone", "minecraft:golden_carrot", "minecraft:sculk_sensor",
                     "minecraft:glow_ink_sac", "mekanism:ultimate_control_circuit"], ("mekanism",)),
     "purity_censer": (["undergarden:regalium_crystal", "undergarden:utherium_crystal", "undergarden:utherium_crystal",
-                       "undergarden:cloggrum_ingot", "undergarden:cloggrum_ingot", "undergarden:ditchbulb_paste",
-                       "undergarden:ditchbulb_paste", "mekanism:energy_tablet"], ("mekanism", "undergarden")),
+                       "mysticalagriculture:cloggrum_seeds", "mysticalagriculture:cloggrum_seeds", "undergarden:ditchbulb_paste",
+                       "undergarden:ditchbulb_paste", "mekanism:energy_tablet"], ("mekanism", "undergarden", "mysticalagriculture")),
     "dynamo_heart": (["mekanism:pellet_antimatter", "mekanism:teleportation_core", "mekanism:teleportation_core",
                       "mekanism:energy_tablet", "mekanism:energy_tablet", "ironvault:dimensional_upgrade",
                       "stellaris:desh_ingot", "stellaris:desh_ingot"], ("mekanism", "ironvault", "stellaris")),
@@ -694,6 +698,11 @@ shaped("advanced_space_module", ["DHD", "MPM", "DHD"], {"D": "#c:ingots/desh", "
 shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "T": "mekanism:teleportation_core",
        "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "#c:circuits/ultimate"}, f"{NS}:arc_blade_unit",
        category="equipment", mods=("mekanism",))
+
+# Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
+# metal essences do.
+shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
+       "undergarden:cloggrum_ingot", count=6, mods=("mysticalagriculture", "undergarden"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",
@@ -778,9 +787,9 @@ write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:
       "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",
       "functions": [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:custom_name"]}]}]}],
       "random_sequence": f"{NS}:blocks/eternium_furnace"})
-# Forgotten Essence, from the Forgotten crop (compat/mysticalagriculture/ in the mod), back into Forgotten Nuggets for the
-# Blend's chapter 2 square: eight in a ring make four, half the dirt or stone a tier 1 crop's essence makes, as the
-# nuggets are rarer. Mystical Agriculture makes the seeds' own recipe from the crop.
+# Forgotten Essence, from the pack's Forgotten crop (compat/mysticalagriculture/ in the mod), back into Forgotten Nuggets
+# for the Blend's chapter 2 square: eight in a ring make four, a nugget for every two essence, as each Blend takes one.
+# Mystical Agriculture makes the seeds' own recipe from the crop.
 write(f"data/{NS}/recipe/forgotten_nuggets_from_essence.json", {"neoforge:conditions": [
       {"type": "mysticalagriculture:crop_enabled", "crop": f"{NS}:forgotten"}, *cond("undergarden")],
       "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["EEE", "E E", "EEE"],

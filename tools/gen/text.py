@@ -41,15 +41,15 @@ JOURNALS = {
         "Each also holds a page of our Codex: one square of the recipe for Eternium, the only alloy Entropy can't unmake.\n\n" + A + "Corin buries the lede. Always. -A." + R,
         "My vault lies beneath an ocean monument. The water drowns, the guardians watch, and their curse slows the hands. I built the Tidewalker's Astrolabe for it.",
         "I hid its Schematic under the sand of the warm ocean ruins. Brush carefully. Shipwrecks keep maps to buried treasure, and the treasure holds a Heart of the Sea.",
-        "Add a compass, a clock, a spyglass, a steel ingot, two ferrite ingots and a vault circuit.\n\n" + A + "Wear it and you can breathe down there. He means that. -A." + R,
+        "Add a compass, a clock, a spyglass, a steel ingot, a ferrite ingot, a blank pattern and a vault circuit.\n\n" + A + "Wear it and you can breathe down there. He means that. -A." + R,
     ],
     "journal_2": [
         "Petra Quill.\n\nThe others looked up. I went down. Below your deep lies another world, the Undergarden, and my vault lies in its rot.",
         "The rotspawn carry a sickness. Virulence poisons slowly and hard. The Utheric Infection grows the longer you stay. Brittleness turns your own armor against you.",
         "The Purity Censer burns all three away. Its wearer stays clean, however deep the rot.",
-        "To get down, build a frame of stone bricks the shape of a Nether portal and light it with a catalyst: copper, stone and an ender pearl.",
+        "To get down, build a frame of stone bricks the shape of a Nether portal and light it with a catalyst: four iron capacitors, stone and an ender pearl.",
         "My Schematic is in the catacombs, where the Forgotten Guardian keeps watch. Cloggrum and utherium make good armor down there. Wear it before you knock.",
-        "A regalium crystal, two utherium crystals, two cloggrum ingots, two ditchbulb pastes and an energy tablet.\n\n" + A + "I'll leave the light on, Petra. -A." + R,
+        "A regalium crystal, two utherium crystals, two cloggrum seeds, two ditchbulb pastes and an energy tablet.\n\n" + A + "I'll leave the light on, Petra. -A." + R,
     ],
     "journal_3": [
         "Mirela Ost.\n\nPetra's vault is the strangest. Mine is the cruelest. The illagers built a mansion in the dark forest, and I sealed my vault in its secret rooms.",
@@ -67,7 +67,7 @@ JOURNALS = {
         "Sefa Lind.\n\nI was the one who looked up. Dragons nest in your skies, and I hid my vault in a dragon's roost, where only flight will reach it.",
         "Wing buffets, knockback, very long falls. The Skyward Gyroscope holds its wearer steady in the air: true flight, no falls, no knockback.",
         "The Schematic waits in the End, on a ship beside the elytra. Beat the dragon that guards the island, then search the outer cities.",
-        "An elytra, a jetpack, two shulker shells, a breeze rod from a trial chamber, two energized steel and an elite control circuit.\n\n" + A + "Sefa never once took the stairs. -A." + R,
+        "An elytra, a diamond jetpack, two shulker shells, a breeze rod from a trial chamber, two energized steel and an elite control circuit.\n\n" + A + "Sefa never once took the stairs. -A." + R,
     ],
     "journal_6": [
         "Oren Vask.\n\nI made power, and power has a cost. My bunker lies at the bottom of the deepest dungeon I could find, and its reactor hall is sealed.",

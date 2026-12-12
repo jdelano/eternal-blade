@@ -77,10 +77,10 @@ come back later to see what the Eternal Armor makes of it.
 |---|---|---|---|---|---|
 | | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), copper (a Copper Furnace, copper armor), and Iron Vault's first storage, a Vault Chest | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
-| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (copper, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar and the first resource seeds); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
+| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (four iron capacitors, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar, the first resource seeds, and the pack's own cloggrum seeds for the Censer); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
 | 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model for totems | Last Breath Locket |
 | 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | Powah's first generator (a starter Furnator and Energy Cell), Advanced Control Circuits, Mekanism ore tripling (Purification Chamber and Crusher) and the Electrolytic Separator, Iron Vault's Wireless Terminal and Magnet Card, netherite, and Hostile Neural Networks' Simulation Chamber and Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
-| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Mekanism Jetpack and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
+| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah energizing (energized steel, then the hardened tier and a Hardened Furnator), a Diamond Jetpack (Iron Jetpacks) and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
 | 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid, fissile fuel, a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
 | 7 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 6's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller | Stormeye Anchor |
 | 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on the far side of the Moon, and [the Breach](#the-breach): Entropy drains the power from everything nearby | Dragonsteel armor; a fusion reactor, antimatter (SPS) and the MekaSuit; the Uplink, Flux Network Recreated, and an off-world base joined to home with an Iron Vault Advanced Wireless Hub | Dynamo Heart |
@@ -388,11 +388,11 @@ needed once.
 
 | # | Relic | Recipe (9 slots) | Where the parts come from |
 |---|---|---|---|
-| 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, 2 Ferrite Ingots, Vault Circuit | Buried treasure, chapter 1's Iron Vault network, Mekanism steel |
-| 2 | Purity Censer | Schematic, Regalium Crystal, 2 Utherium Crystals, 2 Cloggrum Ingots, 2 Ditchbulb Paste, Energy Tablet | The Undergarden's ores and plants, Mekanism |
+| 1 | Tidewalker's Astrolabe | Schematic, Heart of the Sea, Compass, Clock, Spyglass, Steel Ingot, Ferrite Ingot, Blank Pattern, Vault Circuit | Buried treasure, chapter 1's Iron Vault network, Mekanism steel |
+| 2 | Purity Censer | Schematic, Regalium Crystal, 2 Utherium Crystals, 2 Cloggrum Seeds, 2 Ditchbulb Paste, Energy Tablet | The Undergarden's ores and plants, Mystical Agriculture, Mekanism |
 | 3 | Last Breath Locket | Schematic, Golden Apple, Glistering Melon Slice, 2 Emeralds, Gold Ingot, 2 Steel Ingots, Basic Control Circuit | Village trading, farming, Mekanism |
 | 4 | Ember Core | Schematic, 2 Magma Cream, 2 Nether Quartz, 2 Steel Ingots, Lava Bucket, Advanced Control Circuit | The Nether's wastes and basalt deltas, Mekanism |
-| 5 | Skyward Gyroscope | Schematic, Elytra, Mekanism Jetpack, 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
+| 5 | Skyward Gyroscope | Schematic, Elytra, Diamond Jetpack (Iron Jetpacks), 2 Shulker Shells, Breeze Rod, 2 Energized Steel, Elite Control Circuit | End cities, a trial chamber, Powah, Mekanism |
 | 6 | Leadheart Filter | Schematic, Hazmat Mask, 2 Lead Ingots, 2 HDPE Sheets, Milk Bucket, Reinforced Alloy, Elite Control Circuit | Mekanism |
 | 7 | Stormeye Anchor | Schematic, Storm Core, 2 Charged Ender Pearls, 2 Hailstones, Lightning in a Bottle, Weather Radar, Ultimate Control Circuit | Halcyon's storms (the Storm Core also takes chapter 6's Nether Star), Mekanism |
 | 8 | Dynamo Heart | Schematic, Antimatter Pellet, 2 Teleportation Cores, 2 Energy Tablets, Dimensional Upgrade, 2 Desh Ingots | The SPS, Mekanism, Iron Vault, the Moon |
@@ -753,10 +753,10 @@ scavenged. The companion mod's recipe:
 
 **Forgotten Nuggets** come only from the Forgotten Guardian (4 to 16, and there's one to a catacomb, which never
 comes back) and the catacombs' chests, too few for every Blend. So the companion mod adds a tier 1 Mystical
-Agriculture crop for them (`compat/mysticalagriculture/ForgottenCropPlugin.java`, through Mystical Agriculture's plugin
-API): Forgotten Seeds are a Prosperity Seed Base with four Inferium Essence and four Forgotten Nuggets on the Infusion
-Altar, and eight Forgotten Essence in a ring make four nuggets (half what a tier 1 crop's essence makes of dirt or
-stone, as the nuggets are rarer). Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
+Agriculture crop for them, beside its cloggrum crop (`compat/mysticalagriculture/EternalBladeCrops.java`, through
+Mystical Agriculture's plugin API): Forgotten Seeds are a Prosperity Seed Base with four Inferium Essence and four
+Forgotten Nuggets on the Infusion Altar, and eight Forgotten Essence in a ring make four nuggets, a nugget for every two
+essence, as each Blend takes one. Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
 itself, and draws them with its blank models tinted in the nuggets' teal; the essence's recipe is in
 `tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes right after the vault. It replaced the Gloomgourd,
 which grows wild all over the Undergarden.
@@ -1652,14 +1652,24 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Supremium).
 - [x] Building Gadgets, Charging Gadgets. *Built,* optional, in chapter 3 off Diamonds!: Building Gadgets, then A
   Charging Station and Copy and Paste.
+- [x] A cloggrum crop (John's call): Mystical Agriculture has no Undergarden crops, so the companion mod registers one
+  through Mystical Agriculture's plugin API (compat/mysticalagriculture/). It's tier 1 (Inferium Essence and cloggrum
+  ingots on the altar); Mystical Agriculture makes its seeds, essence, models and seed recipe as
+  mysticalagriculture:cloggrum_*, and the mod adds the name and the essence's recipe (eight make six ingots). The
+  Purity Censer takes two Cloggrum Seeds in place of its two cloggrum ingots.
 - [x] Iron Jetpacks: flight that runs on power, for the Undergarden's cliffs and chasms (chapter 2) and a way to the
   dragon roost (chapter 5). *Built:* a Copper Jetpack and an Iron Jetpack in chapter 2 (John's call: the Undergarden
   wants flying). The pack turns the wooden and stone jetpacks off (config/ironjetpacks/jetpacks, John's call), so copper
   is the only first jetpack, built a part at a time (coil, cell, thrusters, capacitor, strap); it waits for somewhere to charge
   it, a Wind Generator or an Energy Cube, either one (their charge slots; John's call, in place of a cheaper
-  Chargepad). The iron jetpack upgrades the copper one, its parts a step at a time. With wood gone, iron parts take
-  Basic Coils in place of Advanced ones; gold still takes Advanced, diamond Elite and emerald Ultimate. A Diamond Jetpack,
-  optional, in chapter 5.
+  Chargepad). The iron jetpack upgrades the copper one, its parts a step at a time, and the Catalyst waits for it: the pack's
+  Catalyst takes four iron capacitors in place of its copper ingots, so both jetpacks come before the Undergarden
+  (John's calls). With wood gone, iron parts take
+  Basic Coils in place of Advanced ones; gold still takes Advanced, diamond Elite and emerald Ultimate. A Diamond Jetpack in
+  chapter 5 goes into the Skyward Gyroscope (John's call): Mekanism's own Jetpack and Armored Jetpack are turned off,
+  and the MekaSuit's Jetpack Unit takes a diamond jetpack in their place. The Astrolabe takes a Blank Pattern in place of
+  one of its ferrite ingots and waits for chapter 1's last network quest, so the patterns lane is part of the story
+  (John's call).
 - [x] Item Collectors, Ranged Pumps, Energy Meter: small utilities. *Built,* optional: Energy Meter (chapter 2, after
   Pipes), Item Collectors (chapter 4, off Ender Pearls), A Ranged
   Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are building tools, so it moves to the
