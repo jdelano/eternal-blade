@@ -15,7 +15,8 @@
   "client": [
     "client.ClientInputAccessor",
     "compat.extendedae.AssemblerGlassBakedModelMixin",
-    "compat.mekanism.RenderTickHandlerMixin"
+    "compat.mekanism.RenderTickHandlerMixin",
+    "compat.undergarden.UGJEIPluginMixin"
   ],
   "injectors": {
     "defaultRequire": 1
