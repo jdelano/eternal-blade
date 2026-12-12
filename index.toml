@@ -122,11 +122,11 @@ hash = "d11fa2e0353e6cbbeb2f9ad77bbc6300bed111a6c1fae9e641aac42dae939ab2"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "2df360b9f35c11c22360115380c67892afbdcc1ad77081be0ef8368d585d8198"
+hash = "5e7ee05f43327844cf56c6acb214f2a2ce52c1ed7e747354a7db4b6786068a18"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "5c23e74c9155013bacc3889b59716e9c2c94dc8ba70df07339d799c777df5ae3"
+hash = "9c02afef171d8b36216c6372ae67349a87111ec17ca4da60a080a5b6628cb165"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
