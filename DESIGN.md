@@ -1566,8 +1566,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 - [x] Iron Jetpacks: flight that runs on power, for the Undergarden's cliffs and chasms (chapter 2) and a way to the
   dragon roost (chapter 5). *Built:* a Wooden Jetpack and an Iron Jetpack in chapter 2 (John's call: the Undergarden
   wants flying). The wooden one is built a part at a time (coil, cell, thrusters, capacitor, strap) and waits for the
-  Wind Generator, whose charge slot charges it (John's call, in place of a cheaper Chargepad). A Diamond Jetpack,
-  optional, in chapter 5.
+  Wind Generator, whose charge slot charges it (John's call, in place of a cheaper Chargepad). A copper jetpack
+  upgrades it (Iron Jetpacks' upgrades need the tier below: stone or copper before iron), then the iron parts a step at a
+  time (Advanced Coil, cell, thrusters, capacitor) to the iron jetpack. A Diamond Jetpack, optional, in chapter 5.
 - [x] Item Collectors, Ranged Pumps, Energy Meter, More Red: small utilities. *Built,* optional: Logic Gates (chapter
   2, off the journal), Energy Meter (chapter 2, after Pipes), Item Collectors (chapter 4, off Ender Pearls), A Ranged
   Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are building tools, so it moves to the
