@@ -741,6 +741,10 @@
 			x: 3.5,
 			y: -3.75,
 			dependencies: ["4863FF8CD4738974"],
+			icon: {
+				id: "minecraft:basalt",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "461B20FC3502E841",

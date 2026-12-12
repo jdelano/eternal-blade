@@ -145,6 +145,10 @@
 			x: 3.25,
 			y: -6.25,
 			dependencies: ["14071814DB8BED64"],
+			icon: {
+				id: "minecraft:end_stone",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "1362D8EB719EC3AD",
@@ -392,6 +396,10 @@
 			x: 6.25,
 			y: -6.25,
 			dependencies: ["2B4233D4D7451F84"],
+			icon: {
+				id: "minecraft:chorus_flower",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "0FC2A6C3CDE861DA",

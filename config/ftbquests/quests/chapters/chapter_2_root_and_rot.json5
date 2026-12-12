@@ -104,6 +104,10 @@
 			y: 0,
 			size: 1.25,
 			dependencies: ["45E4A259FFD5CF84"],
+			icon: {
+				id: "undergarden:deepturf_block",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "46DB79FD5EAD94A5",

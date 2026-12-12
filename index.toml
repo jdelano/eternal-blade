@@ -42,7 +42,7 @@ hash = "eec0ac928ea9302139e6ef670673b7fdb79c079150e72e5ba6b79f88edfaccef"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "a036f960cc6632add91df3c20b9526342d663df948e45156045c1bd520a56b5d"
+hash = "12f900d97bfb41008ed4495e938bea66e57583895a8ff73286ee1a5496b045ea"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -50,11 +50,11 @@ hash = "77f7e26d797d94235b8da4d58454d68a350582c20d8813a00dd1ae9c60b5740d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "9869797cde0f40e5fd172821561d0f3785f58aef20941421f2dfc406f8c1b177"
+hash = "8fef925d334488a4b350d19e70f64c922e9a2b4f7e73f677dfab14d3c808196d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "11b56d5a4979a5efb9a4e1b5332399df07f74c21bf091175b65ff19d15d07da9"
+hash = "98bea1a8ddf4eeae21a6db079c9001e897c3af70acd2eb81b8cab2b985a4f4a8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
@@ -62,19 +62,19 @@ hash = "25bca9d156667405ec9b6efa564554ad06e50b55a490481eb5a8ea211bb4c187"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "08a245e33d1b1acc5b019ddb8e33598ad6563b5dc21635d32bd209379ee6efd3"
+hash = "7a2d6b3fb12bb55fbbd2fe45757515e1d47502de202f462c0de5141a1163b084"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "e9b18252c1ae250210ec9784a3f21e3933d591d67f78bb8c49ffd6e4044dabc9"
+hash = "10d3d365a879320fdfc469e4666a761439eae1fe4b8a123e4cc161a9eb224c2b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
-hash = "dae647bec9cf1914f87e780e7866b0f84b58bf90f0246ace07223b4e88ecfbfe"
+hash = "3696e915f6b13bd68b6ae569f4b1f254e88d0f0f6aa423275fc6dbd9580e004f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/finale_the_fold.json5"
-hash = "3903bf341ad0b9f5ad804543973e36f8ee861bf08ed77445923c5795526f0f2f"
+hash = "e27a0b93ab41392cd657b60de1af213d4fac22175870a82568588dc6f489d7af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hearth_and_home.json5"

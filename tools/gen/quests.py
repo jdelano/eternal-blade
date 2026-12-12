@@ -499,7 +499,8 @@ c.q("undergarden", 3.5, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
     "",
     "The Undergarden is a whole world below your own: dark, damp, and full of things that bite. Bring torches, food and a bed, and note where your portal stands."],
-    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3)], size=1.25)
+    [dimension("undergarden:undergarden", "Enter the Undergarden")], deps=["catalyst"], rewards=[levels(3)], size=1.25,
+    icon="undergarden:deepturf_block")
 
 # Cloggrum, and the armor
 c.q("cloggrum", 4.5, -3, "Cloggrum", [
@@ -897,7 +898,8 @@ c.q("quartz", 3.5, -5.5, "Nether Quartz", [
     [item("minecraft:quartz", 8)], deps=["nether"], rewards=[levels(1)])
 c.q("deltas", 3.5, -3.75, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
-    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)])
+    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["nether"], rewards=[levels(2)],
+    icon="minecraft:basalt")
 c.q("portal", 3.5, -2, "A Ruined Portal", [
     "Tobias hid his Schematic in a ruined portal on the Nether side: a broken obsidian frame, with gold blocks and a chest beside it. About half of them hold it; if yours doesn't, try another."],
     [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["nether"], rewards=[levels(2)])
@@ -1081,7 +1083,7 @@ c.q("end", 3.25, -6.25, "The End", [
     "Fill the empty frames with eyes and the portal opens. The only ways home are beating the dragon or dying, so go in ready: good armor, food, blocks to climb with, a bow and plenty of arrows.",
     "",
     "Endermen are everywhere. A carved pumpkin on your head lets you look at them safely."],
-    [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)])
+    [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)], icon="minecraft:end_stone")
 c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
     "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; climb up to break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
     "",
@@ -1107,7 +1109,7 @@ c.q("outer", 6.25, -6.25, "The Outer Islands", [
     "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands.",
     "",
     "Nullscape has made the outer End stranger than it used to be: crystal peaks, shadowlands and void barrens, with long drops between the islands. Bring blocks to bridge with, and slow falling if you have it."],
-    [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)])
+    [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)], icon="minecraft:chorus_flower")
 c.q("city", 7.75, -6.25, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
     [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)])
 c.q("elytra", 10.75, -8.25, "Elytra", [
@@ -1630,7 +1632,7 @@ c.q("halcyon", *P["halcyon"], "Halcyon", [
     "The sun never rises here. It's always dusk, light enough to see by and dark enough to sleep, so solar panels make nothing; bring your power with you or make it here.",
     "",
     "Home stays calm. Only here do the storms leave things behind."],
-    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25)
+    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25, icon="storms:storm_core")
 c.q("teleporter", *P["teleporter"], "A Way Back", [
     "Halcyon isn't sealed, so once you've been there a Mekanism Teleporter can take you back.",
     "",
@@ -1867,7 +1869,8 @@ c.q("moon", *P["moon"], "The Moon", [
     "A lander takes you down with the rocket and your cargo, and it explodes when it lands, hard enough to hurt: come in at full health and away from anything you care about. Take your rocket out of the lander. It's your way home.",
     "",
     "Gravity is a sixth of Earth's. Without air, fire won't burn and crops won't grow. Moon villages hold Aliens, who trade and don't mind the vacuum."],
-    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25)
+    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25,
+    icon="stellaris:moon_globe")
 
 # On the Moon
 c.q("desh", *P["desh"], "Desh", [
@@ -2063,7 +2066,8 @@ c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
     "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk, and the ancient cities are in it. An Explorer's Compass set to ancient cities points the way.",
     "",
     "The Meridian's survey camp isn't built yet. Until it is, this quest gives you Dov's Schematic."],
-    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)])
+    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)],
+    icon="minecraft:sculk_shrieker")
 c.q("camp", *P["camp"], "The Survey Camp", [
     "The Meridian surveyed the Deep Dark from a camp at its edge, and Dov left his Schematic there when they pulled out."],
     [item(EB + "schematic_lumen_lens")], deps=["deep_dark"], rewards=[levels(2)], shape="diamond")
@@ -2203,7 +2207,7 @@ c.q("gate", 9, 3.25, "The Fold Gate", [
     [item(EB + "eternium_frame", 15), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])
 c.q("fold", 15, 0, "The Fold", [
     "Go through. The Fold is sealed: nothing but the Gate gets you in or out. Ada's lock, behind you when you arrive, takes you back out in front of the Gate."],
-    [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)])
+    [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)], icon=EB + "fold_stone")
 c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more.",
     "",

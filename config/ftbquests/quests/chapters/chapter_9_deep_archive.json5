@@ -69,6 +69,10 @@
 			dep_control_pts: {
 				"0824A4FDF9BF90D8": [-0.4881, 0.7619, 1.0952, -0.9048]
 			},
+			icon: {
+				id: "minecraft:sculk_shrieker",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "755536976876324F",

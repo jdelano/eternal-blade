@@ -120,6 +120,10 @@
 			y: 0,
 			size: 1.25,
 			dependencies: ["7648005F9C791634"],
+			icon: {
+				id: "storms:storm_core",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "08727B05959503F5",
