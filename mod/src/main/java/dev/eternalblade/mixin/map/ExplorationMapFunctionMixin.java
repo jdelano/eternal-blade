@@ -21,7 +21,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Explorer maps in loot are charted later, a little each tick, instead of while the chest opens. See {@link MapCharting}. */
+/**
+ * Explorer maps in loot are charted later, a little each tick, instead of while the chest opens. See {@link MapCharting}.
+ *
+ * <p>Not a villager's: its map trades (a cartographer's village, jungle, swamp, ocean, trial chamber and woodland
+ * mansion maps) end in a filter that drops the trade unless the map is already a filled map, so a map left to chart
+ * later lost the trade altogether. A trade's context is the only one with {@code ADDITIONAL_COST_COMPONENT_ALLOWED}
+ * (AbstractVillager's trades), and there the map is charted at once, as vanilla does.
+ */
 @Mixin(ExplorationMapFunction.class)
 public abstract class ExplorationMapFunctionMixin {
     @Shadow @Final private TagKey<Structure> destination;
@@ -33,6 +40,7 @@ public abstract class ExplorationMapFunctionMixin {
     @Inject(method = "run", at = @At("HEAD"), cancellable = true)
     private void eternalblade$chartWhenHeld(ItemStack stack, LootContext context, CallbackInfoReturnable<ItemStack> cir) {
         if (!stack.is(Items.MAP)) return;
+        if (context.hasParameter(LootContextParams.ADDITIONAL_COST_COMPONENT_ALLOWED)) return;
         Vec3 origin = context.getOptionalParameter(LootContextParams.ORIGIN);
         if (origin == null) return;
         ServerLevel level = context.getLevel();

@@ -1423,6 +1423,9 @@ from the same list of mods.
   hotbar; then it swaps in the explorer map vanilla would have made, or a plain empty map. The search reaches at least
   100 chunks (treasure maps look twice as far as vanilla's) and at most 500 (8,000 blocks). It rules out spots by
   biome before working out the terrain's height there, which in this pack's worlds takes tens of milliseconds.
+  Villagers' map trades are left to vanilla and charted at once: each ends in a filter that drops the trade unless
+  its map is already a filled map, so a map left blank lost the trade, and master cartographers sold only the globe
+  banner pattern (fixed: a trade's loot context is the only one with `additional_cost_component_allowed`).
 
 **Phase 2 (under way),** in story order:
 
