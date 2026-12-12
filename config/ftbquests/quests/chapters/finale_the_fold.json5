@@ -586,9 +586,52 @@
 			]
 		},
 		{
-			id: "75CE0A187D8A3756",
+			id: "7F82AA413C450A8E",
 			x: 7.5,
 			y: -3,
+			dependencies: ["423042222553E183"],
+			optional: true,
+			tasks: [
+				{
+					id: "6F7C92EE68C25117",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_furnace",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6F33E2660258E6FA",
+					type: "item",
+					item: {
+						id: "minecraft:raw_iron",
+						count: 1
+					},
+					count: 64
+				},
+				{
+					id: "3D05D12A977A0578",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "157105F99A3DFF06",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "75CE0A187D8A3756",
+			x: 9,
+			y: -3.75,
 			dependencies: ["423042222553E183"],
 			optional: true,
 			tasks: [

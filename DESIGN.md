@@ -940,6 +940,29 @@ John asked for an Eternium pickaxe, shovel and axe, and a paxel like ATM 10's. *
   north-east corner; and a broad axe blade fanning out to the south-east, its edge silver, big enough to stand out; a
   violet gem where they meet.
 
+### The Eternium Furnace
+
+John asked for a furnace beyond Iron Furnaces' best. *Built* (`furnace/` in the mod), optional. It is an Iron Furnaces
+furnace underneath (it extends their furnace classes), so it takes every augment, side setting, redstone mode and the
+settings copier, and opens their screen, on the Unobtainium background. Where it goes further than the Unobtainium
+Furnace (a tick an operation and 64 items at once, when its metals exist; this pack has none):
+
+- **A whole stack every tick, in every slot:** each input slot, and all six factory slots with a Factory Augment.
+  Neither the Speed nor the Fuel Augment changes how fast it cooks (the Fuel Augment normally costs a quarter more time).
+- **No fuel:** its fire burns while it has something to cook. **No power** in factory mode.
+- **10,000 FE a tick** as a generator (Generator Augment), twice the Unobtainium Furnace; the Speed and Fuel Augments
+  change that as they do for the others.
+- **Recipe (draft):** in the Eternal Forge, five Eternium Ingots over and round Iron Furnaces' Netherite Furnace
+  (`III` / `IFI`), 18 billion FE. Its quest is in the finale, off Eternium.
+- **Experience:** Iron Furnaces counts each recipe smelted and pays the experience out when a player takes from the
+  output, or breaks the furnace. Nothing caps that count or stops on it (its `recipeMaxXPLevel` setting is never read
+  in 4.4.2), so a furnace never pauses for experience. What pauses one is a full output slot: with nothing pulling
+  the output away, smelting stops until someone takes it, and taking it is also what pays the stored experience,
+  which is why the two seem linked. Pipe the output away, or set a side to push it out, and it never stops.
+- Tested on a server: 64 raw iron to 64 iron ingots in one tick with no fuel, six stacks of raw gold in one tick as a
+  factory (power topped up each tick), 10,000 FE a tick as a generator, and it waits, holding its experience, when
+  the output is full.
+
 ### Eternium power
 
 Two generators from the companion mod, one before the fight and one after (all figures are drafts):
@@ -1620,8 +1643,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
    recipe's other ingredients.
 7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
    out of trades and loot.
-8. **The Eternium Furnace:** to be built. What it does (how fast it smelts, what powers it, anything only it can
-   make) and its recipe are still open.
+8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:
+   five Eternium Ingots round a Netherite Furnace in the Eternal Forge.
 9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their
    damage, cooldowns, durations and speeds, and how many constructs it calls, in play testing.
 10. **Where Entropy's creatures appear,** and how many: the Breach, the Fold, and anywhere else (the Archive?).

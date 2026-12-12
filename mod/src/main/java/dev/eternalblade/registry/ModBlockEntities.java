@@ -8,6 +8,7 @@ import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.forge.EternalForgeBlockEntity;
 import dev.eternalblade.forge.ForgePortBlock;
 import dev.eternalblade.forge.RelicMountBlockEntity;
+import dev.eternalblade.furnace.EterniumFurnaceBlockEntity;
 import dev.eternalblade.power.UplinkBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -16,9 +17,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 
 public final class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EternalBlade.MODID);
+
+    public static final Supplier<BlockEntityType<EterniumFurnaceBlockEntity>> ETERNIUM_FURNACE = BLOCK_ENTITIES.register("eternium_furnace",
+            () -> new BlockEntityType<>(EterniumFurnaceBlockEntity::new, ModBlocks.ETERNIUM_FURNACE.get()));
 
     public static final Supplier<BlockEntityType<WaygateCoreBlockEntity>> WAYGATE_CORE = BLOCK_ENTITIES.register("waygate_core",
             () -> new BlockEntityType<>(WaygateCoreBlockEntity::new, ModBlocks.WAYGATE_CORE.get()));
@@ -53,6 +58,9 @@ public final class ModBlockEntities {
      */
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, WAYGATE_CORE.get(), (core, side) -> core.energy());
+        // As Iron Furnaces does for its own furnaces: its sided inventory for pipes and hoppers, and its FE buffer.
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ETERNIUM_FURNACE.get(), WorldlyContainerWrapper::new);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, ETERNIUM_FURNACE.get(), (furnace, side) -> furnace.energyStorage);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, UPLINK.get(), (uplink, side) -> uplink.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, FOLD_GATE.get(), (gate, side) -> gate.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, BREACH_STABILIZER.get(), (stabilizer, side) -> stabilizer.energy());

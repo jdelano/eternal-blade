@@ -146,6 +146,8 @@ public final class ModItems {
             ITEMS.registerItem(block.getId().getPath(), props -> new LoreBlockItem(block.get(), props),
                     () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
         }
+        ITEMS.registerItem("eternium_furnace", props -> new LoreBlockItem(ModBlocks.ETERNIUM_FURNACE.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
         ITEMS.registerItem("uplink", props -> new LoreBlockItem(ModBlocks.UPLINK.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC).fireResistant());
         for (var block : List.of(ModBlocks.BREACH_STABILIZER, ModBlocks.ETERNIUM_FRAME, ModBlocks.FOLD_GATE_CONTROLLER)) {

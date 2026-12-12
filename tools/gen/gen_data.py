@@ -144,6 +144,12 @@ for n, line in enumerate(["A pickaxe, axe and shovel in one: a Meka-Tool", "unde
 # The Eternal gear's own power (power/GearPower): the chestplate's is the shield; the rest hold a billion FE each.
 lang[f"tooltip.{NS}.charge"] = "Charge: %s / %s"
 lang[f"tooltip.{NS}.arc_blades"] = "Arc Blades: %s"
+# The Eternium Furnace (furnace/): its recipe, models and block states are with the Eternal Forge's recipes below.
+lang[f"block.{NS}.eternium_furnace"] = "Eternium Furnace"
+lang[f"container.{NS}.eternium_furnace"] = "Eternium Furnace"
+for n, line in enumerate(["Smelts a whole stack every tick, in every slot.", "Takes every Iron Furnaces augment.",
+                          "Needs no fuel, and as a factory, no power."], 1):
+    lang[f"block.{NS}.eternium_furnace.lore.{n}"] = line
 # The Uplink and the Dynamo Heart (power/): Uplinks fill their owner's reserve, the Heart draws on it, wherever they are.
 lang[f"block.{NS}.uplink"] = "Uplink"
 for n, line in enumerate(["Bound to whoever places it. Takes any FE on any side", "and sends it to its owner's reserve,",
@@ -737,6 +743,26 @@ write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mek
       "category": "equipment", "pattern": ["APS", " T ", " T "],
       "key": {"A": f"{NS}:eternium_axe", "P": f"{NS}:eternium_pickaxe", "S": f"{NS}:eternium_shovel", "T": "#c:rods/wooden"},
       "keep": [f"{NS}:eternium_axe", f"{NS}:eternium_pickaxe", f"{NS}:eternium_shovel"], "result": {"id": f"{NS}:eternium_paxel"}})
+# The Eternium Furnace (furnace/ in the mod): Iron Furnaces' Netherite Furnace in five Eternium Ingots, forged. It is
+# an Iron Furnaces furnace underneath, so its block states are theirs: facing, lit, type (1 smoking, 2 blasting) and
+# jovial (their Halloween and Christmas looks, which this one doesn't take on).
+forging("eternium_furnace", ["III", "IFI"], {"I": INGOT, "F": "ironfurnaces:netherite_furnace"}, f"{NS}:eternium_furnace", MINUTE,
+        mods=("ironfurnaces",))
+for kind, top in (("", "top"), ("_smoke", "top_smoke"), ("_blast", "top")):
+    for lit in ("", "_on"):
+        write(f"assets/{NS}/models/block/eternium_furnace{lit}{kind}.json", {"parent": "minecraft:block/orientable", "textures": {
+              "top": f"{NS}:block/eternium_furnace_{top}", "side": f"{NS}:block/eternium_furnace_side",
+              "front": f"{NS}:block/eternium_furnace_front{lit}{kind}"}})
+write(f"assets/{NS}/blockstates/eternium_furnace.json", {"variants": {
+      f"facing={facing},jovial={jovial},lit={lit},type={t}":
+          {"model": f"{NS}:block/eternium_furnace{'_on' if lit == 'true' else ''}{['', '_smoke', '_blast'][t]}", **({"y": y} if y else {})}
+      for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+      for jovial in range(3) for lit in ("false", "true") for t in range(3)}})
+write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
+write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
+      "conditions": [{"condition": "minecraft:survives_explosion"}], "entries": [{"type": "minecraft:item", "name": f"{NS}:eternium_furnace",
+      "functions": [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:custom_name"]}]}]}],
+      "random_sequence": f"{NS}:blocks/eternium_furnace"})
 # The Fold Gate: two Eternium Ingots a frame, in refined obsidian round atomic alloy; the controller is a frame with a
 # Teleportation Core, an Ultimate Control Circuit and a cable for its power.
 # Ada's Breach Stabilizer (chapter 8): her plans (which come back), desh, two Teleportation Cores, an antimatter pellet
@@ -841,8 +867,10 @@ METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nethe
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_interface")]
 GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller", f"{NS}:breach_stabilizer"]
 write("data/minecraft/tags/block/mineable/pickaxe.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS
-                                                          + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink"]})
-write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink"]})
+                                                          + [f"{NS}:mining_teleporter", f"{NS}:waygate_core", f"{NS}:uplink",
+                                                             f"{NS}:eternium_furnace"]})
+write("data/minecraft/tags/block/needs_diamond_tool.json", {"values": METAL + FORGE_BLOCKS + GATE_BLOCKS + [f"{NS}:uplink",
+                                                                 f"{NS}:eternium_furnace"]})
 write("data/minecraft/tags/block/beacon_base_blocks.json", {"values": METAL})
 # Iron Vault's Pattern Provider puts each of a pattern's items in the slot it has in the pattern, for blocks with this tag:
 # the Forge Interface's slots 0 to 8 are the Forge's grid in reading order.

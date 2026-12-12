@@ -108,6 +108,99 @@ ETERNIUM_BLOCK = [  # a pale frame round a sunken panel; a groove across it, bro
     "dddddddddddddddd",
 ]
 
+# --- The Eternium Furnace (mod/.../furnace/): the block's pale frame, a bronze-sealed mouth under the violet gem, and a
+# violet-blue fire that needs no fuel. Smoking and blasting fronts put bars across the mouth, as Iron Furnaces' do.
+FURNACE = dict(METAL, **{
+    "y": (14, 16, 26),     # the mouth, cold
+    "q": (52, 40, 96),     # embers
+    "l": (92, 132, 232),   # flame tips, blue
+    "w": (240, 228, 255),  # the fire's heart
+})
+FURNACE_SIDE = [
+    "dddddddddddddddd",
+    "dccTTTTTTTTTTccd",
+    "dcTFFFFFFFFFFFcd",
+    "dTFmmmmmmmmmmFfd",
+    "dTFnnnnnnnnnnFfd",
+    "dTFkkkkkkkkkkFfd",
+    "dTFmmmmmmmmmmFfd",
+    "dTFOmmmmmmmmOFfd",
+    "dTFommmmmmmmoFfd",
+    "dTFmmmmmmmmmmFfd",
+    "dTFkkkkkkkkkkFfd",
+    "dTFnnnnnnnnnnFfd",
+    "dTFmmmmmmmmmmFfd",
+    "dcFFFFFFFFFFFFcd",
+    "dccffffffffffccd",
+    "dddddddddddddddd",
+]
+FURNACE_TOP = [  # a bronze-rimmed vent; the smoking furnace's glows faintly violet
+    "dddddddddddddddd",
+    "dccTTTTTTTTTTccd",
+    "dcTFFFFFFFFFFFcd",
+    "dTFmmmmmmmmmmFfd",
+    "dTFmOOOOOOOOmFfd",
+    "dTFmOkkkkkkOmFfd",
+    "dTFmOmmmmmmOmFfd",
+    "dTFmOkkkkkkOmFfd",
+    "dTFmOmmmmmmOmFfd",
+    "dTFmOkkkkkkOmFfd",
+    "dTFmOmmmmmmOmFfd",
+    "dTFmoooooooomFfd",
+    "dTFmmmmmmmmmmFfd",
+    "dcFFFFFFFFFFFFcd",
+    "dccffffffffffccd",
+    "dddddddddddddddd",
+]
+FURNACE_FRONT = [  # the mouth's inside is rows 7 to 10, columns 5 to 10
+    "dddddddddddddddd",
+    "dccTTTTTTTTTTccd",
+    "dcTFFFFFFFFFFFcd",
+    "dTFmmmmPVmmmmFfd",
+    "dTFmmmmVvmmmmFfd",
+    "dTFOOOOOOOOOOFfd",
+    "dTFokkkkkkkkoFfd",
+    "dTFokyyyyyykoFfd",
+    "dTFokyyyyyykoFfd",
+    "dTFokyyyyyykoFfd",
+    "dTFokqqqqqqkoFfd",
+    "dTFokkkkkkkkoFfd",
+    "dTFOOOOOOOOOOFfd",
+    "dcFFFFFFFFFFFFcd",
+    "dccffffffffffccd",
+    "dddddddddddddddd",
+]
+FIRE = [  # the mouth's four rows in three frames: tips licking up, the heart white-hot
+    ["ylyyly", "VlPVlV", "PwPPwP", "VPwwPV"],
+    ["lyylyl", "lVPlVP", "PPwPPw", "PwwPwV"],
+    ["ylylyy", "PVlVPl", "wPPwPP", "VwPPwP"],
+]
+
+def furnace_front(fire=None, bars=None):
+    """A front: the mouth cold or on fire, with bars across it for blasting (rows) or smoking (columns)."""
+    rows = [list(r) for r in FURNACE_FRONT]
+    for i in range(4):
+        for j in range(6):
+            if fire: rows[7 + i][5 + j] = fire[i][j]
+            if bars == "blast" and i in (0, 2): rows[7 + i][5 + j] = "k"
+            if bars == "smoke" and j in (1, 4): rows[7 + i][5 + j] = "k"
+    if fire:  # the gem over the mouth burns brighter while the fire does
+        rows[3][7], rows[3][8], rows[4][7], rows[4][8] = "w", "P", "P", "V"
+    return ["".join(r) for r in rows]
+
+def furnace_textures():
+    """(path, image, animated): every texture the Eternium Furnace's models use."""
+    out = [("block/eternium_furnace_side", sprite(FURNACE_SIDE, FURNACE), False),
+           ("block/eternium_furnace_top", sprite(FURNACE_TOP, FURNACE), False),
+           ("block/eternium_furnace_top_smoke", sprite([r.replace("kkkkkk", "vvvvvv") for r in FURNACE_TOP], FURNACE), False)]
+    for suffix, bars in (("", None), ("_smoke", "smoke"), ("_blast", "blast")):
+        out.append((f"block/eternium_furnace_front{suffix}", sprite(furnace_front(bars=bars), FURNACE), False))
+        strip = Image.new("RGBA", (16, 16 * len(FIRE)), (0, 0, 0, 0))
+        for n, fire in enumerate(FIRE):
+            strip.alpha_composite(sprite(furnace_front(fire, bars), FURNACE), (0, 16 * n))
+        out.append((f"block/eternium_furnace_front_on{suffix}", strip, True))
+    return out
+
 def compressed(rows):
     """The Compressed Eternium Block: the block with its frame darkened and violet set at its corners."""
     out = [list(r.translate(str.maketrans({"T": "F", "F": "c", "f": "m"}))) for r in rows]
@@ -463,6 +556,11 @@ def draw(root):
     save(sprite(ETERNIUM_INGOT, METAL), "item/eternium_ingot")
     save(sprite(ETERNIUM_BLOCK, METAL), "block/eternium_block")
     save(sprite(compressed(ETERNIUM_BLOCK), METAL), "block/compressed_eternium_block")
+    for path, img, animated in furnace_textures():
+        save(img, path)
+        if animated:
+            with open(os.path.join(root, path + ".png.mcmeta"), "w") as f:
+                json.dump({"animation": {"interpolate": False, "frametime": 4}}, f, indent=2); f.write("\n")
 
 def preview(out):
     """The sprites, and the armor laid out flat from the front, back and side, all scaled up."""

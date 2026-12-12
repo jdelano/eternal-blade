@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "eternalblade:block/eternium_furnace_top",
+    "side": "eternalblade:block/eternium_furnace_side",
+    "front": "eternalblade:block/eternium_furnace_front"
+  }
+}

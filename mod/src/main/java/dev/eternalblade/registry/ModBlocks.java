@@ -21,6 +21,7 @@ import dev.eternalblade.forge.ForgeInterfaceBlock;
 import dev.eternalblade.forge.ForgePortBlock;
 import dev.eternalblade.forge.ForgeStructure;
 import dev.eternalblade.forge.RelicMountBlock;
+import dev.eternalblade.furnace.EterniumFurnaceBlock;
 import dev.eternalblade.relic.Relic;
 import java.util.EnumMap;
 import java.util.Map;
@@ -149,6 +150,10 @@ public final class ModBlocks {
             ForgeInterfaceBlock::new, () -> forge(5));
     public static final DeferredBlock<EternalForgeBlock> ETERNAL_FORGE = BLOCKS.registerBlock("eternal_forge", EternalForgeBlock::new,
             () -> forge(9));
+
+    /** The Eternium Furnace (dev.eternalblade.furnace): Iron Furnaces' furnace, a full stack a tick, no fuel. */
+    public static final DeferredBlock<EterniumFurnaceBlock> ETERNIUM_FURNACE = BLOCKS.registerBlock("eternium_furnace",
+            EterniumFurnaceBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.NETHERITE_BLOCK));
 
     /** The Uplink: takes FE and sends it to its owner's reserve, for the Dynamo Heart (dev.eternalblade.power). */
     public static final DeferredBlock<UplinkBlock> UPLINK = BLOCKS.registerBlock("uplink", UplinkBlock::new,

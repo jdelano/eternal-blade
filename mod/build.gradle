@@ -87,6 +87,10 @@ dependencies {
     // for an older Jade. Compiled against only; neither runs in this mod's test runs.
     compileOnly packModJar('jade.pw.toml')
     compileOnly packModJar('the-undergarden.pw.toml')
+    // Iron Furnaces: the Eternium Furnace (furnace/) is its furnace underneath, augments, settings and screen included.
+    var ironFurnaces = packModJar('iron-furnaces.pw.toml')
+    compileOnly ironFurnaces
+    localRuntime ironFurnaces
 }
 
 neoForge {

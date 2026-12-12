@@ -33,5 +33,7 @@
 	"quest.792B80AA591A6A61.title": "Where the Fold Is",
 	"quest.7E23968F3EB05AFC.quest_desc": ["Craft the Blend from the pattern in the Codex. Then automate it."],
 	"quest.7E23968F3EB05AFC.title": "Eternium Blend",
+	"quest.7F82AA413C450A8E.quest_desc": ["Optional, and a luxury: a Netherite Furnace from Iron Furnaces under five Eternium Ingots, forged. It is an Iron Furnaces furnace in every way but these: it smelts a whole stack every tick, in every slot, six slots with a Factory Augment; it needs no fuel, and as a factory no power; and as a generator it makes 10,000 FE a tick. It takes every augment the others do, though Speed and Fuel no longer change how fast it cooks.", "", "Like every Iron Furnaces furnace, it keeps the experience from what it smelts and pays it out when you take from the output. Nothing caps that or waits on it: the only thing that stops a furnace is a full output slot, so pipe the output away, or set a side to push it out."],
+	"quest.7F82AA413C450A8E.title": "The Eternium Furnace",
 	"task.3FCF1AB095C34B81.title": "Enter the Fold"
 }

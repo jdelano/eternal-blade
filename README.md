@@ -144,14 +144,18 @@ Build it (the jar lands in `mod/build/libs/`):
 cd mod && ./gradlew build
 ```
 
-The build compiles against the two other mods it needs: Curios (the Relics) and Mekanism (the Eternal Armor is a
-MekaSuit underneath, and the Space Modules are MekaSuit modules). Gradle downloads both from CurseForge's file server at
-exactly the versions in `mods/curios.pw.toml` and `mods/modern-mekanism.pw.toml`, checking their hashes, so updating
+The build compiles against the three other mods it needs: Curios (the Relics), Mekanism (the Eternal Armor is a
+MekaSuit underneath, and the Space Modules are MekaSuit modules) and Iron Furnaces (the Eternium Furnace is one of its
+furnaces underneath). Gradle downloads them from CurseForge's file server at exactly the versions in
+`mods/curios.pw.toml`, `mods/modern-mekanism.pw.toml` and `mods/iron-furnaces.pw.toml`, checking their hashes, so updating
 them in the pack updates them here too. The Eternal Armor builds on Modern Mekanism's own classes, not only its API, so
-after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield. It also
+after updating Mekanism, check the armor in game: the Modification Station, a module or two, and the shield. Likewise
+the Eternium Furnace extends Iron Furnaces' own furnace classes: after updating Iron Furnaces, check that it still
+smelts a stack a tick, without fuel, and that its screen opens. It also
 compiles against JEI (`mods/jei.pw.toml`) for the Eternal Forge's recipe page, which loads only when JEI is installed.
 
-Start a test game with only this mod, Curios, Mekanism and JEI (with Mezz Config, which JEI needs) loaded:
+Start a test game with only this mod, Curios, Mekanism, Iron Furnaces and JEI (with Mezz Config, which JEI needs)
+loaded:
 
 ```bash
 cd mod && ./gradlew runClient

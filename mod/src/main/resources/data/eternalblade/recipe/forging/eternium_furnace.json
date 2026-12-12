@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ironfurnaces"
+    }
+  ],
+  "type": "eternalblade:forging",
+  "pattern": [
+    "III",
+    "IFI"
+  ],
+  "key": {
+    "I": "eternalblade:eternium_ingot",
+    "F": "ironfurnaces:netherite_furnace"
+  },
+  "result": "eternalblade:eternium_furnace",
+  "energy": 18000000000
+}

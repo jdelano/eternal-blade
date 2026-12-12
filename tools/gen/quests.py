@@ -2182,7 +2182,12 @@ c.q("arc_blade_units", 12.5, 2.75, "Arc Blade Units", [
     "",
     "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
     [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])
-c.q("eternium_tools", 7.5, -3, "Eternium Tools", [
+c.q("eternium_furnace", 7.5, -3, "The Eternium Furnace", [
+    "Optional, and a luxury: a Netherite Furnace from Iron Furnaces under five Eternium Ingots, forged. It is an Iron Furnaces furnace in every way but these: it smelts a whole stack every tick, in every slot, six slots with a Factory Augment; it needs no fuel, and as a factory no power; and as a generator it makes 10,000 FE a tick. It takes every augment the others do, though Speed and Fuel no longer change how fast it cooks.",
+    "",
+    "Like every Iron Furnaces furnace, it keeps the experience from what it smelts and pays it out when you take from the output. Nothing caps that or waits on it: the only thing that stops a furnace is a full output slot, so pipe the output away, or set a side to push it out."],
+    [item(EB + "eternium_furnace")], deps=["eternium"], optional=True, rewards=[levels(5)])
+c.q("eternium_tools", 9, -3.75, "Eternium Tools", [
     "Forge each from its netherite tool, in the Forge's grid in the vanilla tool's shape with the netherite tool where the sticks would go: three Eternium Ingots over a netherite pickaxe, three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the netherite tool's enchantments.",
     "",
     "They dig what netherite does, over twice as fast, and they never wear out."],
@@ -2605,6 +2610,7 @@ REWARDS = {
         "advanced_autocrafter": (5, ("ironvault:blank_pattern", 16)), "upgrades": (3, "ironvault:speed_upgrade"), "job_requester": (2, ("ironvault:vault_circuit", 4)),
     },
     "finale_the_fold": {
+        "eternium_furnace": (5, ("minecraft:raw_iron", 64)),
         "coordinates": (10, ("minecraft:netherite_ingot", 2)), "second_set": (25, ("minecraft:netherite_ingot", 4)),
         "blend": (10, EB + "eternium_blend"), "forge": (25, "minecraft:netherite_block"), "eternium": (25, ("minecraft:netherite_ingot", 4)),
         "generator": (25, "mekanism:pellet_antimatter"), "crown": (25, ("minecraft:totem_of_undying", 2)),

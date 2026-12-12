@@ -39,5 +39,13 @@ Eternal Blade and Armor.
     ordering="AFTER"
     side="BOTH"
 
+# The Eternium Furnace is an Iron Furnaces furnace underneath.
+[[dependencies.${mod_id}]]
+    modId="ironfurnaces"
+    type="required"
+    versionRange="[4.4.2,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[mixins]]
 config="eternalblade.mixins.json"

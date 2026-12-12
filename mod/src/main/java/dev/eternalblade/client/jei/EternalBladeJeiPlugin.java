@@ -57,6 +57,9 @@ public class EternalBladeJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(FORGING, ModBlocks.ETERNAL_FORGE.get());
+        registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.SMELTING, ModBlocks.ETERNIUM_FURNACE.get());
+        registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.BLASTING, ModBlocks.ETERNIUM_FURNACE.get());
+        registration.addCraftingStation(mezz.jei.api.constants.RecipeTypes.SMOKING, ModBlocks.ETERNIUM_FURNACE.get());
     }
 
     @Override
