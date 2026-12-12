@@ -544,8 +544,8 @@
 		},
 		{
 			id: "1FBF8C6EEFC13EAC",
-			x: 12.5,
-			y: 2.75,
+			x: 11.25,
+			y: 1.5,
 			dependencies: ["4E5DA684B0D9D55A"],
 			optional: true,
 			tasks: [
