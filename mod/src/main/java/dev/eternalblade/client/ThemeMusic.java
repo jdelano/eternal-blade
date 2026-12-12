@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.SelectMusicEvent;
 
 /**
- * The pack's main theme, "The Eternal Blade", in place of vanilla's menu music: on the title screen and every other
+ * The pack's main theme, "Blocks at Dusk", in place of vanilla's menu music: on the title screen and every other
  * screen shown with no world loaded (the world list, options, the loading screens). The legend's telling
  * ({@link IntroScreen}) and the ending ({@link dev.eternalblade.client.fold.EndingScreen}) play it too. In a world,
  * vanilla's game music plays as before.

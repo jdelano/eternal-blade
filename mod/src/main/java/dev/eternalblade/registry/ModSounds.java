@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, EternalBlade.MODID);
 
-    /** The main theme, "The Eternal Blade" (sounds/music/theme.ogg, from tools/gen/music.py). See client.ThemeMusic. */
+    /** The main theme, "Blocks at Dusk" (sounds/music/theme.ogg, from tools/gen/music.py). See client.ThemeMusic. */
     public static final DeferredHolder<SoundEvent, SoundEvent> THEME = SOUNDS.register("music.theme",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.theme")));
 

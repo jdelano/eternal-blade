@@ -1515,18 +1515,14 @@ from the same list of mods.
   on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
   `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
   `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
-- **The main theme, "The Eternal Blade"** (`client/ThemeMusic`, `registry/ModSounds`): about four minutes, made on
-  makebestmusic.com's free plan (an AI music generator) from the prompt in `tools/gen/music/PROMPTS.md` (gentle piano
-  and pads, a darker middle, the melody returning hopeful), which also has the prompts for its variations still to
-  make: Halcyon, the Fold's fight, the ending and a short sting. It plays in place of vanilla's menu music, on the
-  title screen and every other screen shown with no world loaded, and under the legend's telling and the ending; in a
-  world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`; `tools/gen/music.py` brings
-  it to -20 LUFS (between vanilla's menu and game music; it came at -14) and writes it as Ogg Vorbis.
-  makebestmusic.com says its music is royalty-free, to use in your own projects. Its Terms of Service (section 13)
-  leave ownership to the plan: "Ownership of AI-generated content is determined by your subscription plan", with an
-  authorization certificate to download while subscribed. They ask for no credit. Still open: what the free plan
-  allows (its Pricing page, or ask contact@makebestmusic.com), and whether CurseForge's creator rewards would make the
-  pack commercial.
+- **The main theme, "Blocks at Dusk"** (`client/ThemeMusic`, `registry/ModSounds`): about three minutes, made on Suno
+  with John's Pro plan, which gives a commercial licence for songs made while subscribed. `tools/gen/music/PROMPTS.md`
+  has the theme's prompt (gentle piano and pads, a darker middle, the melody returning hopeful) and the prompts for
+  its variations still to make: Halcyon, the Fold's fight, the ending and a short sting. It plays in place of
+  vanilla's menu music, on the title screen and every other screen shown with no world loaded, and under the legend's
+  telling and the ending; in a world, vanilla's game music plays as before. The source is `tools/gen/music/theme.mp3`;
+  `tools/gen/music.py` brings it to -20 LUFS (between vanilla's menu and game music; it came at -16) and writes it as
+  Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
   square of the Blend.
 - **The Eternium Blend,** a recipe JEI doesn't show; the Eternium Ingot and blocks; the nether star blocks.

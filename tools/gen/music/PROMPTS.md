@@ -6,12 +6,13 @@ companion mod as `sounds/music/<name>.ogg`. A new track also needs a sound event
 `sounds.json` (`tools/gen/gen_data.py`) and somewhere to play (`client/ThemeMusic`).
 
 Set the generator to instrumental, make a few takes and keep the best, and name no composer or game in the prompt.
-Check its terms allow handing the music out with the pack: some free plans don't.
+Check its terms allow handing the music out with the pack: free plans usually don't (Suno's, makebestmusic.com's).
+Make the tracks while subscribed: Suno doesn't license songs made before.
 
-## theme.mp3: the main theme, "The Eternal Blade"
+## theme.mp3: the main theme, "Blocks at Dusk"
 
-Made on makebestmusic.com's free plan. Plays on the title screen and every other screen with no world loaded, under
-the legend's telling and under the ending.
+Made on Suno with a Pro plan, which gives a commercial licence for songs made while subscribed. Plays on the title
+screen and every other screen with no world loaded, under the legend's telling and under the ending.
 
 **Style:** ambient instrumental, gentle solo piano, warm analog synth pads, soft strings, slow tempo around 70 bpm,
 wistful and hopeful, spacious reverb, video game soundtrack
