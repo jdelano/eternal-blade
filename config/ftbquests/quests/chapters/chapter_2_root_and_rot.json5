@@ -686,11 +686,11 @@
 		},
 		{
 			id: "5B8BA1F49F668EEC",
-			x: 26.25,
+			x: 24.5,
 			y: 7,
 			dependencies: ["14B77D89E6ABF475"],
 			dep_control_pts: {
-				"14B77D89E6ABF475": [13.8452, 7.4286, 20.2619, 7.4286]
+				"14B77D89E6ABF475": [13.2619, 7.4286, 19.0952, 7.4286]
 			},
 			tasks: [
 				{
@@ -822,10 +822,9 @@
 		},
 		{
 			id: "17F83FE9919DF841",
-			x: 16.5,
-			y: 6,
-			dependencies: ["4E0E8AC7296A27C5"],
-			optional: true,
+			x: 26.5,
+			y: 7,
+			dependencies: ["5B8BA1F49F668EEC"],
 			icon: {
 				id: "undergarden:forgotten_ingot",
 				count: 1
@@ -1591,7 +1590,10 @@
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["544CF395EAFB56D1", "31F5589E489426EA"],
+			dependencies: ["544CF395EAFB56D1", "31F5589E489426EA", "3EF19D896DF821A4"],
+			dep_control_pts: {
+				"3EF19D896DF821A4": [30.5714, 5.7381, 31.3214, 3.4048]
+			},
 			icon: {
 				id: "eternalblade:vault_door_2",
 				count: 1
@@ -1631,9 +1633,9 @@
 		},
 		{
 			id: "3EF19D896DF821A4",
-			x: 33.5,
-			y: 0,
-			dependencies: ["666D23D3DC413AE6"],
+			x: 28.75,
+			y: 7,
+			dependencies: ["17F83FE9919DF841"],
 			tasks: [
 				{
 					id: "60EF36BBC4521190",

@@ -481,8 +481,9 @@ ch.append(c)
 # Then the Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum
 # armor and on to utherium armor, which Petra's vault waits for. Utherium below it: clusters from the ore, then down into
 # the Depths for dreadrock and rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium
-# and ditchbulb paste. The catacombs and the Schematic run along the bottom, with the Forgotten Guardian under them. The
-# Censer's Energy Tablet needs no line of its own: the jetpack, and so the whole Undergarden, already waits for one.
+# and ditchbulb paste. The catacombs and the Schematic run under them to the Censer. Along the very bottom, the seeds:
+# resource seeds to Cloggrum Seeds (which the Censer takes), the Forgotten Guardian and Forgotten Seeds, into the vault.
+# The Censer's Energy Tablet needs no line of its own: the jetpack, and so the whole Undergarden, already waits for one.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
     "Petra went down while the others looked up. Below the deepest caves lies the Undergarden, and her vault lies in its Depths, among the rotspawn. Her compass, which comes with the Censer, points the way.",
@@ -547,10 +548,11 @@ c.q("paste", 17.5, 1.5, "Ditchbulb Paste", [
     "Ditchbulbs glow in the Undergarden's caves. Each one crafts into a Ditchbulb Paste; the Censer takes two, and a paste on a stick makes a torch."],
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
 
-# Cloggrum Seeds: a tier 1 crop of the pack's own, from the first resource seeds, at the end of Mystical Agriculture's
-# row along the bottom, by the Censer, which takes two (John's layout). Cloggrum comes before it in play, as its seeds
-# take cloggrum ingots, but a line from Cloggrum would cross the whole Undergarden.
-c.q("cloggrum_seeds", 26.25, 7, "Cloggrum Seeds", [
+# The seeds run along the bottom to the vault (John's layout): Mystical Agriculture's first resource seeds, then the
+# pack's own Cloggrum Seeds, which the Censer takes two of, the Forgotten Guardian, and Forgotten Seeds grown from its
+# nuggets, which the vault waits for. Cloggrum comes before the seeds in play, as they take cloggrum ingots, and the
+# catacombs before the Guardian, but lines from either would cross the whole Undergarden.
+c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
     "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
     "",
     "The Purity Censer takes two of the seeds."],
@@ -563,9 +565,9 @@ c.q("catacombs", 16.5, 4.5, "The Catacombs", [
     icon="undergarden:cracked_depthrock_bricks")
 c.q("schematic", 18.5, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
-c.q("guardian", 16.5, 6, "The Forgotten Guardian", [
+c.q("guardian", 26.5, 7, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot, which upgrades cloggrum tools at a smithing table. A forgotten sword still goes on to utherium, as a cloggrum one does."],
-    [kill("undergarden:forgotten_guardian")], deps=["catacombs"], optional=True, rewards=[levels(5)], icon="undergarden:forgotten_ingot")
+    [kill("undergarden:forgotten_guardian")], deps=["cloggrum_seeds"], rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
 # Mekanism: storing power, a column in from the journal so its line down to Mystical Agriculture passes clear
 c.q("alloy", 1.75, 2.5, "Infused Alloy", [
@@ -648,15 +650,16 @@ relic_quest(c, "purity_censer", "Purity Censer", 28, 4.5, [
     ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
 vault_quest(c, 2, 31, 0, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
-    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor"])
-# Right after the vault, whose journal reveals the Blend's Forgotten Nugget square (John's choice of place): growing the
-# nuggets, as there's only one Forgotten Guardian to a catacomb. Like every Blend side quest, it gives its own reason and
-# never names the Codex or the Blend. The crop is the companion mod's, in compat/mysticalagriculture/.
-c.q("forgotten_seeds", 33.5, 0, "Forgotten Seeds", [
+    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor", "forgotten_seeds"])
+# Growing the Guardian's nuggets, as there's only one Forgotten Guardian to a catacomb. It comes before the vault, on the
+# seeds' row (John's call, so they don't get forgotten), though the vault's journal is what reveals the Blend's Forgotten
+# Nugget square. It gives its own reason and never names the Codex or the Blend. The crop is the companion mod's, in
+# compat/mysticalagriculture/.
+c.q("forgotten_seeds", 28.75, 7, "Forgotten Seeds", [
     "Forgotten metal upgrades cloggrum tools, and you'll find more uses for it before long. The Forgotten Guardian drops its nuggets and the catacombs' chests hold a few, but there's one Guardian to a catacomb, and it doesn't come back.",
     "",
     "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
-    [item("mysticalagriculture:forgotten_seeds")], deps=["vault"], rewards=[levels(3)])
+    [item("mysticalagriculture:forgotten_seeds")], deps=["guardian"], rewards=[levels(3)])
 # Mystical Agriculture's start, along the bottom (John's layout): the ores to inferium seeds and an essence farm, and the
 # seed base to the Infusion Altar, which meet in the first resource seeds, and those lead on to Cloggrum Seeds by the
 # Censer. The armor it leads to comes in chapter 5.

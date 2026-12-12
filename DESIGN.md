@@ -745,8 +745,9 @@ component (a guardian farm, Forgotten Seeds, keeping a few totems, a blaze farm,
 pellet, a charged pearl farm, sculk by a mob farm), so a player who builds them is ready when the Codex shows the
 square. But each one stands on its own reason (sea lanterns, Eyes of Ender, shulker boxes, experience) and never names
 the Codex or the Blend. Where it can, it hangs off the quest where the item first comes up rather than the vault, so it
-doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, right after the vault, where John
-put it.
+doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, which John put on the main line
+before the vault, so they don't get forgotten: Resource Seeds, Cloggrum Seeds, the Forgotten Guardian, Forgotten
+Seeds, then the vault.
 
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
 scavenged. The companion mod's recipe:
@@ -770,7 +771,8 @@ Mystical Agriculture's plugin API): Forgotten Seeds are a Prosperity Seed Base w
 Forgotten Nuggets on the Infusion Altar, and eight Forgotten Essence in a ring make four nuggets, a nugget for every two
 essence, as each Blend takes one. Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
 itself, and draws them with its blank models tinted in the nuggets' teal; the essence's recipe is in
-`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes right after the vault. It replaced the Gloomgourd,
+`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes after the Forgotten Guardian, and the vault waits for
+it. It replaced the Gloomgourd,
 which grows wild all over the Undergarden.
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
