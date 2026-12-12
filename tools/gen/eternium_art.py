@@ -241,26 +241,26 @@ def glimmer(sparks, f):
             put(sx, sy, "PVv"[age], empty_only=True)
     return ["".join(r) for r in g]
 
-PAXEL = [  # the Eternium Paxel, on a diamond pickaxe's lines: the pick runs straight out along the top from the corner
-    # where the head meets the shaft, as the pickaxe's arm does, and the axe blade hangs down the right side where its
-    # other arm is; a small spade pokes out past the corner and a violet gem sits in it, over a steel shaft with a
-    # bronze grip, the Blade's colours
+PAXEL = [  # the Eternium Paxel: a pickaxe, a shovel and an axe laid one over another on one shaft (their outlines traced
+    # from the diamond tools), each showing where it belongs. To the north-west, the pickaxe's arm, as a pickaxe's; at
+    # the tip, the shovel's blade, in royal blue; to the south-east, the axe's blade, turned over the shaft to face that
+    # way, silver-edged. A violet gem where they meet, a bronze shaft and a violet pommel, the Blade's colours
     "................",
-    "............kkk.",
-    "......kkkkk.kWBk",
-    ".....kWWGGGkWBBk",
-    "......kgggGGPVk.",
-    "......kkkkkGVvBk",
-    ".........kGkbBWk",
-    "........kGkkBLWk",
-    ".......kGk.kbBWk",
-    "......kOk..kbBWk",
-    ".....kCk...kbbk.",
-    "....kOk.....kk..",
-    "...kCk..........",
-    "..kOk...........",
-    "..kVk...........",
-    "...k............",
+    "................",
+    "......kkkkkkkk..",
+    ".....kWGggkLLbk.",
+    "......kkkkgBbLk.",
+    "..........PVWWk.",
+    ".........cGGGWk.",
+    "........cOWGWk..",
+    ".......cCkWWk...",
+    "......cOk.kk....",
+    ".....cCk........",
+    "....cOk.........",
+    "...cCk..........",
+    "..cOk...........",
+    "..Vv............",
+    "................",
 ]
 
 def blade_frames():
