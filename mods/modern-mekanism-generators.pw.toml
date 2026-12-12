@@ -1,13 +1,13 @@
 name = "Modern Mekanism: Generators"
-filename = "MekanismGenerators-26.1.2-10.8.3-NeoForge.jar"
+filename = "MekanismGenerators-26.1.2-10.8.6-NeoForge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "780a934f4cb3250a8ca6f414a4158391fd5a9620"
+hash = "2743e417ccbcbed846056b8bb110c95d4ebb0a2b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10123836
+file-id = 10227225
 project-id = 1850538

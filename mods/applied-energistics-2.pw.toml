@@ -1,13 +1,13 @@
 name = "Applied Energistics 2"
-filename = "appliedenergistics2-26.1.14-beta.jar"
+filename = "appliedenergistics2-26.1.15-beta.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "fdf22b72eeff78feba4ef3c3f335b839e3d8c59c"
+hash = "1764d427717782c3278d60355812e1947aa32897"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 9676909
+file-id = 10145046
 project-id = 223794

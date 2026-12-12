@@ -437,7 +437,7 @@ vault_quest(c, 1, 30.5, 0, "Beneath the Monument", [
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer."],
     [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
 c.q("guardian_farm", 30.5, 2.5, "Prismarine", [
-    "The Codex's first square calls for prismarine crystals. A guardian farm at the monument will keep them coming."],
+    "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
@@ -541,9 +541,9 @@ relic_quest(c, "purity_censer", "Purity Censer", 15.75, 3, [
 vault_quest(c, 2, 18.75, 3, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one. Look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
     [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic"])
-c.q("gloomgourds", 18.75, 5.75, "Gloomgourds", [
-    "The Codex's second square calls for Gloomgourds. They grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
-    [item("undergarden:gloomgourd", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("gloomgourds", 7, 1.5, "Gloomgourds", [
+    "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
+    [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
@@ -700,9 +700,7 @@ vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below."],
     [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
 c.q("evokers", 13.5, 0.75, "Evokers", [
-    "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it.",
-    "",
-    "The Codex will want totems. Keep a few."],
+    "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)])
 ch.append(c)
 
@@ -894,7 +892,7 @@ c.q("potions", 17.5, -3.25, "Potions", [
     [item("minecraft:potion", 3, title="Potions of Strength", components={"minecraft:potion_contents": {"potion": "minecraft:strength"}}, match="fuzzy")],
     deps=["brewing", "wart"], rewards=[levels(2)])
 c.q("blaze_farm", 16, -5.5, "Blaze Farm", [
-    "Blaze powder is one of the Codex's squares, and every Eye of Ender takes some. A farm around a fortress spawner keeps it coming, and so does a blaze data model in a Simulation Chamber."],
+    "Every Eye of Ender takes blaze powder, and so does every brew. A farm around a fortress spawner keeps it coming, and so does a blaze data model in a Simulation Chamber."],
     [item("minecraft:blaze_rod", 32)], deps=["blazes"], optional=True, rewards=[levels(5)])
 c.q("skulls", 14.5, -1, "Wither Skeletons", [
     "Wither skeletons patrol the fortress, and their hits wither you. Here every one drops a Wither Skull Fragment, and nine fragments make a skull. Skeletons that spawn anywhere in the Nether become wither skeletons, bows and all, so soul sand valleys are full of them.",
@@ -1086,9 +1084,9 @@ c.q("forge", 20.25, -1.5, "Dragonforge", [
 c.q("dragonsteel", 20.25, 0, "Dragonsteel", [
     "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has."],
     [tag("iceandfire:dragon_steels", 1, "Any dragonsteel ingot")], deps=["forge"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonsteel_fire_ingot")
-c.q("shulker_farm", 17.25, 1.5, "Shulker Farm", [
-    "Shulker shells are one of the Codex's squares. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
-    [item("minecraft:shulker_shell", 32)], deps=["vault"], optional=True, rewards=[levels(5)])
+c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
+    "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
+    [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 6. Half-Life
@@ -1308,7 +1306,7 @@ c.q("activator", *P["activator"], "Solar Neutron Activator", [
 c.q("waste", *P["waste"], "Waste Reprocessing", [
     "The centrifuge turns nuclear waste into plutonium, ten to one; the activator, into polonium. In the reaction chamber, 1000 mB of either with fluorite dust (a crushed gem) and water makes a pellet, and leaves spent waste for the barrel.",
     "",
-    "The next chapters need both pellets, and polonium is one of the Codex's squares."],
+    "The next chapters need both pellets."],
     [item("mekanism:pellet_plutonium"), item("mekanism:pellet_polonium")], deps=["barrel", "activator"], rewards=[levels(5)])
 
 # MFFS builds up to a Wither-proof force field, the cage for the Wither
@@ -1409,7 +1407,7 @@ P = {
     "relic": (12, 1.5),
     "heart": (14.5, 1.5),
     "vault": (17, 1.5),
-    "charged_farm": (17, -2.25),
+    "charged_farm": (12, -2.25),
     "imperium": (0, 6),
     "imperium_armor": (1.75, 6),
     "supremium": (1.75, 7.5),
@@ -1536,8 +1534,8 @@ vault_quest(c, 7, *P["vault"], "The Maelstrom", [
     "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to a hall with a pedestal in the middle. Set the Heart of the Engine on it, and the vault's door opens for the Stormeye Anchor."],
     [], ["heart"])
 c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
-    "Charged ender pearls are one of the Codex's squares. A Weather Controller holding a thunderstorm makes a farm possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
-    [item("storms:charged_ender_pearl", 16)], deps=["vault"], optional=True, rewards=[levels(5)])
+    "A Weather Controller holding a thunderstorm makes a farm of charged ender pearls possible: charged endermen spawn out in the open there, and drop their pearls only to a player's kill."],
+    [item("storms:charged_ender_pearl", 16)], deps=["controller"], optional=True, rewards=[levels(5)])
 
 # Mystical Agriculture's last tiers
 c.q("imperium", *P["imperium"], "Imperium", [
@@ -1675,7 +1673,7 @@ c.q("moon", *P["moon"], "The Moon", [
 
 # On the Moon
 c.q("desh", *P["desh"], "Desh", [
-    "Desh ore is found only on the Moon, below Y 32. Smelt the raw desh. The Dynamo Heart, the Codex and the suit's better modules all take it."],
+    "Desh ore is found only on the Moon, below Y 32. Smelt the raw desh. The Dynamo Heart, Ada's Breach Stabilizer and the suit's better modules all take it."],
     [item("stellaris:desh_ingot", 8)], deps=["moon"], rewards=[levels(3)])
 c.q("autopilot", *P["autopilot"], "Soft Landing", [
     "Desh and titanium around a compass. Use it to pick a destination, then fit it to the rocket at the Engineering Station: the rocket flies straight there, and the lander comes down gently instead of exploding. A Cargo Module (desh and titanium around a chest) gives it three rows of hold."],
@@ -1917,7 +1915,7 @@ c.q("echo", *P["echo"], "Echo Shards", ["Echo shards turn up only in ancient cit
 c.q("recovery", *P["recovery"], "Recovery Compass", ["It points to where you last died. Down here, that's worth a lot."],
     [item("minecraft:recovery_compass")], deps=["echo"], rewards=[levels(2)])
 c.q("sculk", *P["sculk"], "Sculk", [
-    "A sculk catalyst (mine it with Silk Touch) spreads sculk whenever something dies nearby, and the sculk soaks up the experience. Sculk is one of the Codex's squares: set a catalyst by your mob farm."],
+    "A sculk catalyst (mine it with Silk Touch) spreads sculk whenever something dies nearby, and the sculk soaks up the experience. Set one by your mob farm."],
     [item("minecraft:sculk_catalyst"), item("minecraft:sculk", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
 c.q("trims", *P["trims"], "Ward and Silence", [
     "Ancient city chests hold the Ward armor trim, and very rarely Silence, the rarest of them all. Seven diamonds and cobbled deepslate copy a template."],

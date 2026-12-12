@@ -20,7 +20,7 @@ required dependency in the pack. The full list is the `mods/` folder; this page 
 
 **Why Modern Mekanism:** the other 26.1.2 port, *Mekanism: Version Locked*, has more downloads and was tested with
 ATM 11, but its author has frozen it at 26.1.2 and won't fix a MekaSuit rendering bug. Modern Mekanism follows
-upstream Mekanism (10.8.3) and is actively updated, but it is only days old, so watch it closely in play testing.
+upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so watch it closely in play testing.
 
 ## Left out of ATM 11
 
@@ -120,6 +120,7 @@ netherite smithing upgrades and Mystical Agriculture's prudentium to supremium r
 | Mod | Bug | Fix |
 |---|---|---|
 | ExtendedAE 1.1.2 | Its Assembler Matrix Glass model frees two block textures before the game uploads them (Mekanism builds the model early). On a Mac, Apple's graphics driver crashes the game at startup | A mixin in the companion mod keeps the textures. Until the companion mod is on CurseForge, Mac players need its jar copied into the profile's `mods` folder, or ExtendedAE turned off |
+| The Undergarden 0.9.8 | Its JEI plugin hands JEI every Infuser recipe as a conversion recipe, but one of them, `armor_infusing` (armor in, the same armor out), is another kind, so JEI throws the whole list away and the Infuser's page is empty, the utherium crystal recipe included. The log shows "Caught an error from mod plugin: class quek.undergarden.compat.jei.UGJEIPlugin" | A mixin in the companion mod passes JEI only the conversion recipes, so the page shows all five again |
 | Dungeons Arise 2.1.71 | Its `ignores_ensnaring` entity tag names `minecraft:potion`, which Minecraft split into splash and lingering potions, so the whole tag fails to load, and with it the predicate that keeps the Ensnaring enchantment's fangs off players, items, arrows and the like. The log shows "Missing tag: 'dungeons_arise:ignores_ensnaring'" | `kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json` replaces it with the same list, naming both potions |
 | Super Factory Manager 4.34.0 | It registers its Buffer block only in its developers' own test runs, but ships the Buffer's loot table, which names an item that doesn't exist: "Unknown registry key ... sfm:buffer" | `kubegroovy/data/sfm/loot_table/blocks/buffer.json`, an empty table for the block that isn't there |
 | Iron Furnaces 4.4.2 | The Heater's loot table drops `minecraft:air` (the block drops itself in code, keeping its power and name), which Minecraft now refuses: "Item must not be minecraft:air" | `kubegroovy/data/ironfurnaces/loot_table/blocks/heater.json`, an empty table: the Heater still drops itself as before |
