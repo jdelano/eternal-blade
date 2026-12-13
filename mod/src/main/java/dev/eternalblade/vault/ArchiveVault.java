@@ -97,6 +97,13 @@ final class ArchiveVault {
                 Blocks.SCULK_CATALYST.defaultBlockState(), Blocks.DARK_OAK_WALL_SIGN);
         BlockPos door = Rooms.vault(c, VaultKind.ARCHIVE, palette, random);
         lock(c);
+        // The Meridian's survey camp, just outside the city, where Dov left the Lens's Schematic (near the player, for
+        // the vault here command).
+        if (host.start() != null) {
+            SurveyCamp.nearCity(level, host.start(), host.start().getPieces().getFirst().getBoundingBox(), random);
+        } else {
+            SurveyCamp.near(level, spot.relative(back.getOpposite(), 16), random);
+        }
         return door;
     }
 

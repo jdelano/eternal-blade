@@ -82,21 +82,13 @@
 					id: "35DE68F5F733EDFA",
 					type: "item",
 					item: {
-						id: "eternalblade:schematic_lumen_lens",
-						count: 1
-					}
-				},
-				{
-					id: "58C9C6934CB2DEC8",
-					type: "item",
-					item: {
 						id: "minecraft:white_wool",
 						count: 1
 					},
 					count: 16
 				},
 				{
-					id: "60BA417A022316C2",
+					id: "58C9C6934CB2DEC8",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -105,7 +97,7 @@
 					count: 4
 				},
 				{
-					id: "02ACCF734C15F8DE",
+					id: "60BA417A022316C2",
 					type: "xp_levels",
 					xp_levels: 3
 				}

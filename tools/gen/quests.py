@@ -2317,13 +2317,13 @@ C1, C4, C6, C7 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chap
 
 # The Deep Dark
 c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
-    "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk, and the ancient cities are in it. An Explorer's Compass set to ancient cities points the way.",
-    "",
-    "The Meridian's survey camp isn't built yet. Until it is, this quest gives you Dov's Schematic."],
-    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[give(EB + "schematic_lumen_lens"), levels(3)],
+    "The Deep Dark lies far below the mountains, under Y 0, carpeted in sculk, and the ancient cities are in it. An Explorer's Compass set to ancient cities points the way."],
+    [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[levels(3)],
     icon="minecraft:sculk_shrieker")
 c.q("camp", *P["camp"], "The Survey Camp", [
-    "The Meridian surveyed the Deep Dark from a camp at its edge, and Dov left his Schematic there when they pulled out."],
+    "The Meridian surveyed every ancient city from a camp just outside it, on the cave floor where nothing of the city stands: a grey canvas tent, a cold campfire, supply barrels and a surveyor's tripod, with soul lanterns on posts. Dov left his Schematic in the chest at the back of the tent when they pulled out.",
+    "",
+    "Find an ancient city, and look around its edges for the lanterns."],
     [item(EB + "schematic_lumen_lens")], deps=["softly"], rewards=[levels(2)], shape="diamond")
 c.q("sensor", *P["sensor"], "Sculk Sensors", [
     "A sculk sensor hears every vibration nearby (a footstep, a door, an arrow landing) and gives a redstone signal. It only drops whole to a Silk Touch tool. The Lens takes one."],

@@ -247,6 +247,8 @@ public final class VaultSites extends SavedData {
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(
                                                 Arrays.stream(VaultKind.values()).map(VaultKind::id), builder))
                                         .executes(context -> here(context.getSource(), StringArgumentType.getString(context, "kind"))))))
+                .then(Commands.literal("survey_camp").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(context -> surveyCamp(context.getSource())))
                 .then(Commands.literal("rot_compass").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(context -> rotCompass(context.getSource(), List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.argument("targets", EntityArgument.players())
@@ -353,6 +355,25 @@ public final class VaultSites extends SavedData {
     private static double distance(CommandSourceStack source, Site site, BlockPos from) {
         if (site.dimension() != source.getLevel().dimension()) return Double.MAX_VALUE;
         return site.door().orElse(site.anchor()).distSqr(from);
+    }
+
+    /**
+     * Builds a survey camp near the player: for a world whose ancient cities had their Archives built before the camps
+     * were added, or for seeing what one looks like.
+     */
+    private static int surveyCamp(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) {
+            source.sendFailure(Component.literal("Only a player can do that"));
+            return 0;
+        }
+        BlockPos camp = SurveyCamp.near(player.level(), player.blockPosition().below(), player.getRandom());
+        if (camp == null) {
+            source.sendFailure(Component.literal("No floor for a camp near here"));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Built a survey camp at " + camp.toShortString()), true);
+        return 1;
     }
 
     /** Builds a vault where the player stands, the way in facing the way they look: for seeing what one looks like. */

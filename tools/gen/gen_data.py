@@ -611,6 +611,11 @@ lang.update({
     f"sign.{NS}.archive_lock.1": "the Warden. Set",
     f"sign.{NS}.archive_lock.2": "its tendril in",
     f"sign.{NS}.archive_lock.3": "the lock. -D.A.",
+    # The Meridian's survey camp outside every ancient city, where Dov left the Lumen Lens's Schematic
+    f"sign.{NS}.survey_camp.0": "MERIDIAN SURVEY",
+    f"sign.{NS}.survey_camp.1": "The city below.",
+    f"sign.{NS}.survey_camp.2": "Listen before",
+    f"sign.{NS}.survey_camp.3": "you step. -D.A.",
     f"message.{NS}.maelstrom_heart_repels": "The heart's storm throws you back. Only someone wearing the %s could hold on to it.",
     f"message.{NS}.maelstrom_heart_taken": "You tear the heart out of the engine. Its ring is falling, and Halcyon's storms are dying with it!",
     f"message.{NS}.halcyon_still": "The Maelstrom is still, and every storm in Halcyon has died with its heart. The sky will stay clear for a day: time to go home.",
@@ -1017,6 +1022,11 @@ chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "
     counted("minecraft:experience_bottle", 2, 1, 3), counted("minecraft:ender_pearl", 1, 1, 2)]}])
 # Halcyon's towns: every storm cellar holds a copy of Ilse's Schematic, with a crew's storm supplies; the houses'
 # barrels, what their people left behind.
+# The survey camp's chest, in its tent (vault/SurveyCamp): Dov's Schematic, and what the surveyors left behind.
+chest_table("survey_camp", [one(f"{NS}:schematic_lumen_lens"), {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
+    counted("minecraft:candle", 2, 2, 5), counted("minecraft:paper", 2, 3, 8), counted("minecraft:bread", 2, 2, 4),
+    counted("minecraft:glow_berries", 1, 3, 8), counted("minecraft:soul_torch", 1, 4, 10), counted("minecraft:amethyst_shard", 1, 2, 6),
+    counted(f"{NS}:coin", 2, 2, 5)]}])
 chest_table("storm_cellar", [one(f"{NS}:schematic_stormeye"), {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [
     counted(f"{NS}:coin", 3, 3, 8), counted("minecraft:bread", 3, 2, 6), counted("minecraft:cooked_mutton", 2, 2, 5),
     counted("minecraft:torch", 2, 8, 16), counted("minecraft:candle", 1, 2, 4), counted("minecraft:iron_ingot", 2, 2, 5),
