@@ -572,18 +572,18 @@ c.q("guardian", 26.5, 7, "The Forgotten Guardian", [
     [kill("undergarden:forgotten_guardian")], deps=["cloggrum_seeds"], rewards=[levels(5)], icon="undergarden:forgotten_ingot")
 
 # Mekanism: storing power, a column in from the journal so its line down to Mystical Agriculture passes clear
-c.q("alloy", 1.75, 2.5, "Infused Alloy", [
+c.q("alloy", 1.75, 3.25, "Infused Alloy", [
     "Infuse a copper ingot with 10 redstone in the Metallurgic Infuser. Energy tablets and cubes take a lot of it, and so do the machines and circuits after them."],
     [item("mekanism:alloy_infused", 2)], deps=["journal", "chapter_1_salt_and_iron/powered"], rewards=[levels(1)])
-c.q("energy_tablet", 3.5, 2.5, "Energy Tablets", [
+c.q("energy_tablet", 3.5, 3.25, "Energy Tablets", [
     "Three gold ingots down the middle, Infused Alloy on either side, redstone in the corners. A tablet stores power, and it charges in any machine's power slot."],
     [item("mekanism:energy_tablet", 2)], deps=["alloy", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("energy_cube", 5.25, 3.75, "Energy Cube", [
+c.q("energy_cube", 5.25, 4.5, "Energy Cube", [
     "Redstone in the corners, an Energy Tablet above and below a Steel Casing, an iron ingot on either side.",
     "",
     "A Basic Energy Cube stores what your generators make, so a furnace-load of fuel isn't wasted while the machines are idle."],
     [item("mekanism:basic_energy_cube")], deps=["energy_tablet", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("wind", 5.25, 2.5, "Wind Power", [
+c.q("wind", 5.25, 3.25, "Wind Power", [
     "Three osmium ingots, an Infused Alloy, two Energy Tablets and a Basic Control Circuit. A Wind Generator needs no fuel and runs day and night, and the higher it stands the more it makes: put it on a tower or a mountaintop."],
     [item("mekanismgenerators:wind_generator")], deps=["energy_tablet", "chapter_1_salt_and_iron/circuit"], rewards=[levels(2)])
 
@@ -610,16 +610,19 @@ c.q("capacitor", 5.25, 0.75, "Capacitor", [
 c.q("strap", 5.25, -2.25, "Strap", [
     "Three leather across the middle, with an iron nugget above and below. The first jetpack is built around it."],
     [item("ironjetpacks:strap")], deps=["journal"], rewards=[levels(1)])
-c.q("charging", 7, 2.5, "Somewhere to Charge", [
-    "A jetpack flies on power, so it needs somewhere to charge. A Wind Generator or a Basic Energy Cube will do, whichever you made: each has a charge slot, and a jetpack in it fills from the block's power. The Wind Generator charges it as it generates; the cube from what your generators have stored in it."],
-    [check("I have a Wind Generator or an Energy Cube to charge with")], deps=["wind", "energy_cube"], any_dep=True,
+c.q("charging_station", 5.25, 2, "A Charging Station", [
+    "Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a jetpack, an energy tablet, and later a gadget. A coal block, iron, lapis and redstone. It's the cheapest way to charge, if not the fastest."],
+    [item("charginggadgets:charging_station")], deps=["journal"], rewards=[levels(1)])
+c.q("charging", 7, 3.25, "Somewhere to Charge", [
+    "A jetpack flies on power, so it needs somewhere to charge. A Wind Generator, a Basic Energy Cube or a Charging Station will do, whichever you made: each has a charge slot, and a jetpack in it fills. The Wind Generator charges it as it generates, the cube from what your generators have stored in it, and the Charging Station from the fuel it burns."],
+    [check("I have somewhere to charge a jetpack")], deps=["wind", "energy_cube", "charging_station"], any_dep=True,
     rewards=[levels(1)], icon="mekanism:basic_energy_cube")
 c.q("copper_jetpack", 7, 0, "Copper Jetpack", [
     "Copper ingots around the Capacitor and the Strap, with a Thruster under either side. A copper jetpack holds 250,000 FE, about two and a half minutes of thrust.",
     "",
     "Wear it on your chest or in a Curios back slot, and hold jump to fly. V turns the engine on and off, and H hovers.",
     "",
-    "To charge it, put it in the charge slot of your Wind Generator or Energy Cube."],
+    "To charge it, put it in the charge slot of your Wind Generator, Energy Cube or Charging Station."],
     [item("ironjetpacks:jetpack", title="A copper jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:copper"}, match="fuzzy")],
     deps=["charging", "thruster", "capacitor", "strap"], rewards=[levels(2)])
 c.q("iron_cell", 8.75, 0, "Iron Energy Cell", [
@@ -693,7 +696,7 @@ c.q("gloomgourds", 19, 2.75, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 # Pipez, for moving items, fluids and power. Optional.
-c.q("pipez", 7, 3.75, "Pipes", [
+c.q("pipez", 7, 4.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
 # Small utilities: the Energy Meter, an underground village. Optional.
@@ -701,7 +704,7 @@ c.q("underground_village", 1.75, -1.75, "A Village Below", [
     "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
     [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
     icon="minecraft:lantern")
-c.q("energy_meter", 8.75, 3.75, "Energy Meter", [
+c.q("energy_meter", 8.75, 4.5, "Energy Meter", [
     "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
     [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
 ch.append(c)
@@ -928,9 +931,6 @@ c.q("wda", 25.25, 0, "When Dungeons Arise", [
 c.q("gadgets", 1.75, 2, "Building Gadgets", [
     "The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
     [item("buildinggadgets2:gadget_building"), item("buildinggadgets2:gadget_exchanging")], deps=["diamonds"], optional=True, rewards=[levels(2)])
-c.q("charging", 1.75, 3.5, "A Charging Station", [
-    "Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a gadget, a Mining Gadget, an energy tablet. A coal block, iron, lapis and redstone."],
-    [item("charginggadgets:charging_station")], deps=["gadgets"], optional=True, rewards=[levels(1)])
 c.q("copy_paste", 3.5, 5, "Copy and Paste", [
     "The Copy Paste Gadget copies an area (right-click two corners, then copy) and builds it again elsewhere, from blocks in your inventory: an emerald on either side of the redstone. The Template Manager saves a copy on paper as a Template, to keep or share. The Cut Paste Gadget (shears for the emeralds) lifts a build up and sets it down somewhere else; the Destruction Gadget (ender pearls) clears an area."],
     [item("buildinggadgets2:gadget_copy_paste"), item("buildinggadgets2:template_manager")], deps=["gadgets"], optional=True, rewards=[levels(2)])
@@ -2678,7 +2678,8 @@ REWARDS = {
         "ma_ores": (2, ("mysticalagriculture:prosperity_shard", 4)), "seeds": (1, ("minecraft:bone_meal", 16)),
         "farm": (3, "mysticalagriculture:inferium_seeds"), "seed_base": (1, ("mysticalagriculture:prosperity_shard", 4)),
         "altar": (2, ("mysticalagriculture:prosperity_seed_base", 2)), "first_seeds": (3, ("mysticalagriculture:inferium_essence", 32)),
-        "charging": (1, ("minecraft:redstone", 8)), "energy_meter": (1, ("minecraft:comparator", 1)),
+        "charging": (1, ("minecraft:redstone", 8)), "charging_station": (1, ("minecraft:coal_block", 4)),
+        "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
@@ -2701,7 +2702,6 @@ REWARDS = {
         "market": (1, ("minecraft:emerald", 4)),
         "mining_gadget": (2, ("minecraft:lapis_lazuli", 8)), "quarry": (3, ("minecraft:glowstone_dust", 8)),
         "gadgets": (1, ("minecraft:lapis_lazuli", 16)),
-        "charging": (1, ("minecraft:coal_block", 4)),
         "copy_paste": (2, ("minecraft:emerald", 4)),
         "routers": (1, ("minecraft:gold_nugget", 9)),
         "journal": (5, ("minecraft:emerald", 4)),

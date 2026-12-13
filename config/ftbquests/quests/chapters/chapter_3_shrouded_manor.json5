@@ -2127,48 +2127,6 @@
 			]
 		},
 		{
-			id: "5DFAD733E6EAEECF",
-			x: 1.75,
-			y: 3.5,
-			dependencies: ["0AB48B4E030193AF"],
-			optional: true,
-			tasks: [
-				{
-					id: "60D9FBC3647771CE",
-					type: "item",
-					item: {
-						id: "charginggadgets:charging_station",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "6D7DFA33FDA7382B",
-					type: "item",
-					item: {
-						id: "minecraft:coal_block",
-						count: 1
-					},
-					count: 4
-				},
-				{
-					id: "590E9369EF53CC43",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "7696150C0DCE4705",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "7D1C768A63A7DD1E",
 			x: 3.5,
 			y: 5,

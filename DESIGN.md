@@ -1686,8 +1686,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), Tiered
   Crystals and Mystical Automation (chapter 6, off the Infusion Crystal and altar), Insanium (chapter 7, off
   Supremium).
-- [x] Building Gadgets, Charging Gadgets. *Built,* optional, in chapter 3 off Diamonds!: Building Gadgets, then A
-  Charging Station and Copy and Paste.
+- [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
+  Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
+  jetpack's charging step (John's call).
 - [x] A cloggrum crop (John's call): Mystical Agriculture has no Undergarden crops, so the companion mod registers one
   through Mystical Agriculture's plugin API (compat/mysticalagriculture/). It's tier 1 (Inferium Essence and cloggrum
   ingots on the altar); Mystical Agriculture makes its seeds, essence, models and seed recipe as

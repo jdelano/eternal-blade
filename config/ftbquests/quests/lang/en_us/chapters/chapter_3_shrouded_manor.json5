@@ -71,8 +71,6 @@
 	"quest.5DB4F03F292F7CFE.title": "A Village Somewhere New",
 	"quest.5DBC5E8A50907C1C.quest_desc": ["Eight gold nuggets around a melon slice. A gold ingot breaks into nine nuggets.", "", "A master farmer sells three for four emeralds, if you'd rather raise one."],
 	"quest.5DBC5E8A50907C1C.title": "Glistering Melon",
-	"quest.5DFAD733E6EAEECF.quest_desc": ["Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a gadget, a Mining Gadget, an energy tablet. A coal block, iron, lapis and redstone."],
-	"quest.5DFAD733E6EAEECF.title": "A Charging Station",
 	"quest.60487B8E40A07810.quest_desc": ["A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
 	"quest.60487B8E40A07810.title": "Modular Routers",
 	"quest.61320DE29D66C86E.quest_desc": ["Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
