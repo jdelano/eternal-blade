@@ -1476,8 +1476,9 @@ FISSILE_PROGRAM = (
 # comes down right of the vault. Below: MFFS builds up to the Wither-proof field for the cage, and under it refined
 # obsidian makes Ultimate circuits and the compressor's ingots. Right of the vault, the fuel and the reactor: the
 # dissolution chamber and centrifuge, hydrofluoric acid and yellowcake into fissile fuel, then the casing, the reactor
-# (which waits for the augment, its line hidden: John's call) and turbine in the mining dimension, the entangloporter
-# home, waste reprocessing, and Integrated Dynamics (optional) off the reactor. Lead sits under the suit.
+# (which waits for the augment, its line hidden: John's call) and turbine in the mining dimension, then Flux Networks
+# sending its power home (dust, cores, a network, a Plug and a Point, John's call over the Quantum Entangloporter), waste
+# reprocessing, and Integrated Dynamics (optional) off the reactor. Lead sits under the suit.
 P = {
     "lead": (10.5, 1.5),
     "geiger": (12.25, 1.5),
@@ -1524,7 +1525,11 @@ P = {
     "wither_model": (22, -1.75),
     "green_canister": (22, 1.75),
     "mining": (28.5, 1.75),
-    "entangloporter": (40.75, 4.75),
+    "flux_dust": (40.75, 4.75),
+    "flux_core": (42.5, 4.75),
+    "flux_network": (44.25, 4.75),
+    "power_home": (46, 4.75),
+    "flux_storage": (46, 6.25),
     "crystal": (1.75, 0),
     "altar": (3.5, 1.5),
     "prudentium": (3.5, 0),
@@ -1703,11 +1708,26 @@ c.q("turbine", *P["turbine"], "Turbine", [
     [item("mekanismgenerators:turbine_rotor"), item("mekanismgenerators:turbine_blade", 2), item("mekanismgenerators:rotational_complex"),
      item("mekanism:pressure_disperser", 8), item("mekanismgenerators:electromagnetic_coil")],
     deps=["turbine_shell", C2 + "energy_tablet"], rewards=[levels(5)])
-c.q("entangloporter", *P["entangloporter"], "Power Home", [
-    "A Quantum Entangloporter moves power, items, fluids and gases to every other entangloporter on the same frequency, across dimensions. Refined Obsidian in the corners, Ultimate Control Circuits above and below a Teleportation Core, Atomic Alloy either side. The core is ender pearls, Atomic Alloy, gold and a diamond.",
+# Flux Networks, to send the turbine's power home from the mining dimension.
+c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
+    "The turbine is a dimension away from home, and Flux Networks will carry its power there. It starts with flux dust.",
     "",
-    "Make two and give them the same frequency. Cable the turbine into the one beside it, and take the power out of the one at home."],
-    [item("mekanism:quantum_entangloporter", 2)], deps=["turbine"], rewards=[levels(5)])
+    "Drop redstone on bedrock, set a block of obsidian two above it with the gap left empty, and hit the obsidian: up to 512 redstone turns into flux dust at once, and the obsidian is used up. A Flux Block does as well as bedrock, once you have one."],
+    [item("fluxnetworks:flux_dust", 32)], deps=["turbine"], rewards=[levels(1)])
+c.q("flux_core", *P["flux_core"], "Flux Cores", [
+    "Four flux dust in the corners, obsidian between them and an Eye of Ender in the middle make four Flux Cores. Four cores and five flux dust make a Flux Block."],
+    [item("fluxnetworks:flux_core", 8), item("fluxnetworks:flux_block", 2)], deps=["flux_dust"], rewards=[levels(2)])
+c.q("flux_network", *P["flux_network"], "A Flux Network", [
+    "A Flux Controller (five Flux Blocks, a Flux Core and two flux dust) runs a network. Open it to make one and give it a name; every Plug and Point you join to that network shares its power, anywhere, between dimensions too. It also charges the gear of everyone on the network."],
+    [item("fluxnetworks:flux_controller")], deps=["flux_core"], rewards=[levels(3)])
+c.q("power_home", *P["power_home"], "Power Home", [
+    "A Flux Plug (four cores round a Flux Block) takes power in from what's beside it; a Flux Point (four cores round a block of redstone) gives it out. Set a Plug against the turbine's output in the mining dimension, a Point at home, and join both to your network.",
+    "",
+    "Open each and switch on Unlimited, or the transfer limit holds back the turbine's power. Switch on Chunk loading on the Plug, so the turbine keeps running while you're home."],
+    [item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["flux_network"], rewards=[levels(5)])
+c.q("flux_storage", *P["flux_storage"], "Flux Storage", [
+    "Basic Flux Storage (six Flux Blocks round two glass panes) holds the network's spare power for when the turbine can't keep up. Two of them make a Herculean, and two of those a Gargantuan."],
+    [item("fluxnetworks:basic_flux_storage")], deps=["flux_network"], optional=True, rewards=[levels(2)])
 
 # Waste
 c.q("barrel", *P["barrel"], "Radioactive Waste", [
@@ -1858,10 +1878,10 @@ C1, C4, C5, C6 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chap
 c.q("waygate", *P["waygate"], "The Waygate", [
     "The Meridian crossed into this world through a Waygate, and its ruins are still where Ilse's map shows: a round platform of Meridian stone, its ring half fallen, and an empty socket beside it.",
     "",
-    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too. Right-click the core to see its charge.",
+    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Flux Network that brings the turbine's power home can bring it to the gate too: set a Flux Point beside the core. Right-click the core to see its charge.",
     "",
     "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
-    [item(EB + "waygate_core")], deps=["supremium_armor", C6 + "entangloporter"], rewards=[levels(5)])
+    [item(EB + "waygate_core")], deps=["supremium_armor", C6 + "power_home"], rewards=[levels(5)])
 c.q("halcyon", *P["halcyon"], "Halcyon", [
     "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns and islands of rock floating overhead, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
     "",
@@ -2002,8 +2022,8 @@ ch.append(c)
 # reactor her Stabilizer's billion FE needs, antimatter, the MekaSuit and its modules, the link home, the Heart's parts,
 # the Dynamo Heart, the Stabilizer and the Breach. Above: silicon and the Engineering Station to the rocket, oil and fuel
 # to the Moon, and the Moon's sights (air, the infection and its bosses, the autopilot). Below: the dragonsteel weapons
-# to the Meka-Tool, the fusion reactor's fuel, frames and lasers from the left, and Flux Networks to the Uplink the
-# Heart draws on.
+# to the Meka-Tool, the fusion reactor's fuel, frames and lasers from the left, and the Uplink the Heart draws on, off
+# the link home (its Flux Controller and Plugs come from chapter 6's Flux Networks).
 P = {
     "journal": (0, 0),
     "tablet": (3.5, -1.75),
@@ -2031,8 +2051,6 @@ P = {
     "vaccine": (18, -4),
     "relic": (35.25, 0),
     "vault": (40.25, 0),
-    "flux_dust": (31.25, 1.75),
-    "flux": (33, 1.75),
     "uplink": (35.25, 2),
     "workshop": (18, 0),
     "stabilizer": (37.5, 0),
@@ -2240,17 +2258,11 @@ c.q("advanced_space_modules", *P["advanced_space_modules"], "Advanced Space Modu
     "With all four in, the suit makes its own air from power: 4,000 J a breath, one breath a second, twice that sprinting, from whichever piece holds the most. A full suit with no Energy Units makes about four and a half hours of air, and with the Dynamo Heart topping it up, as long as you like. When the power runs out, so does the air: in the Breach, Entropy drains it."],
     [item(EB + "advanced_space_module", 4)], deps=["space_modules"], rewards=[levels(5)])
 
-# Flux, the Uplink and the Stabilizer
-c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
-    "Drop redstone on bedrock, set an obsidian block two above it with the gap left empty, and hit the obsidian: the redstone turns into flux dust."],
-    [item("fluxnetworks:flux_dust", 16)], deps=["wireless"], rewards=[levels(1)])
-c.q("flux", *P["flux"], "Flux Networks", [
-    "Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points: Plugs take power in, Points give it out, anywhere, between dimensions too. A Controller runs the network. Set them to Unlimited."],
-    [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["flux_dust"], rewards=[levels(3)])
+# The Uplink and the Stabilizer
 c.q("uplink", *P["uplink"], "The Uplink", ["It's yours once you place it. It takes any power fed into it, on any side and with no cap, into your reserve (twenty billion FE at most), and the Dynamo Heart draws on that reserve wherever you are, in any dimension. Every Uplink you place feeds the same reserve. Use one to see your reserve and how much is coming in.",
     "",
     "Keep its chunk loaded while you're away, or nothing reaches it."],
-    [item(EB + "uplink")], deps=["flux"], rewards=[levels(5)])
+    [item(EB + "uplink")], deps=["wireless", C6 + "flux_network"], rewards=[levels(5)])
 c.q("workshop", *P["workshop"], "Ada's Workshop", [
     "Ada's workshop stands on the Moon's far side, where the map from your landing shows: a plated hall, and in front of it a round pad open to the sky. Her plans for the Breach Stabilizer are in the chest on her bench.",
     "",
@@ -2913,7 +2925,10 @@ REWARDS = {
         "wither_model": (5, ("minecraft:iron_block", 9)), "relic": (20, ("minecraft:golden_apple", 4)), "vault": (25,),
         "focus_matrix": (2, ("mekanism:ingot_steel", 8)), "deriver": (2, ("minecraft:redstone", 16)),
         "capacitor": (2, ("mffs:focus_matrix", 4)), "projector": (3, ("mffs:scale_module", 4)), "reinforced_field": (5, ("mffs:scale_module", 4)),
-        "green_canister": (3, "minecraft:shulker_shell"), "mining": (4, ("mekanism:ingot_lead", 16)), "entangloporter": (5, "mekanism:teleportation_core"),
+        "green_canister": (3, "minecraft:shulker_shell"), "mining": (4, ("mekanism:ingot_lead", 16)),
+        "flux_dust": (1, ("minecraft:redstone", 32)), "flux_core": (2, ("minecraft:obsidian", 8)),
+        "flux_network": (3, ("fluxnetworks:flux_dust", 32)), "power_home": (5, ("fluxnetworks:flux_core", 4)),
+        "flux_storage": (2, ("minecraft:glass_pane", 16)),
         "crystal": (2, ("mysticalagriculture:inferium_essence", 16)), "altar": (2, ("minecraft:red_wool", 4)),
         "prudentium": (3, ("mysticalagriculture:prosperity_shard", 16)), "prudentium_armor": (4, ("mysticalagriculture:prudentium_essence", 8)),
         "tertium": (3, "mysticalagriculture:infusion_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
@@ -2951,7 +2966,7 @@ REWARDS = {
         "dragonsteel_armor": (5, ("mekanism:hdpe_sheet", 8)), "mekasuit": (10, ("mekanism:ultimate_control_circuit", 2)), "modules": (3, ("mekanism:module_base", 4)),
         "space_modules": (5, ("stellaris:desh_ingot", 4)), "advanced_space_modules": (5, "mekanism:module_energy_unit"),
         "meka_tool": (5, "mekanism:module_attack_amplification_unit"),
-        "flux_dust": (1, ("minecraft:redstone", 32)), "flux": (3, ("fluxnetworks:flux_point", 2)), "uplink": (5, ("minecraft:redstone_block", 8)),
+        "uplink": (5, ("minecraft:redstone_block", 8)),
         "workshop": (5, ("stellaris:desh_ingot", 2)), "stabilizer": (5, "minecraft:netherite_ingot"), "cores": (5, ("stellaris:desh_ingot", 2)),
         "relic": (20, ("mekanism:energy_tablet", 2)), "vault": (25, ("minecraft:netherite_ingot", 2)),
     },

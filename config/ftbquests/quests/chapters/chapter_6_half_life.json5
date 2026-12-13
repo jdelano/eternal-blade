@@ -1892,16 +1892,68 @@
 			]
 		},
 		{
-			id: "38BC7B98C49A391A",
+			id: "0D554A31C2A42C75",
 			x: 40.75,
 			y: 4.75,
 			dependencies: ["7921F80074FF14B6"],
 			tasks: [
 				{
-					id: "6418D52034EE35A7",
+					id: "002CE36CA86106CD",
 					type: "item",
 					item: {
-						id: "mekanism:quantum_entangloporter",
+						id: "fluxnetworks:flux_dust",
+						count: 1
+					},
+					count: 32,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1E4B09193225C449",
+					type: "item",
+					item: {
+						id: "minecraft:redstone",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "0DB6DEB3ED6AE056",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "6A72A677C3A8F27F",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "1D4DBBB03BA0F9FE",
+			x: 42.5,
+			y: 4.75,
+			dependencies: ["0D554A31C2A42C75"],
+			tasks: [
+				{
+					id: "5483F4E5FFEF4195",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_core",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				},
+				{
+					id: "4C6CD2527B373A56",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_block",
 						count: 1
 					},
 					count: 2,
@@ -1910,15 +1962,109 @@
 			],
 			rewards: [
 				{
-					id: "63E5FB2EE978D402",
+					id: "78D95BBBB50D6900",
 					type: "item",
 					item: {
-						id: "mekanism:teleportation_core",
+						id: "minecraft:obsidian",
 						count: 1
-					}
+					},
+					count: 8
 				},
 				{
-					id: "4551FDA895D762FB",
+					id: "4F0E170D496EA700",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "255C794086C7E507",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2E98EEF29969AEE8",
+			x: 44.25,
+			y: 4.75,
+			dependencies: ["1D4DBBB03BA0F9FE"],
+			tasks: [
+				{
+					id: "1570ABBBDB7BDAED",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_controller",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "676A22ADE8906EF4",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_dust",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "52D26C31E34C9071",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "634650F18521EC66",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "1562043D7FA13A90",
+			x: 46,
+			y: 4.75,
+			dependencies: ["2E98EEF29969AEE8"],
+			tasks: [
+				{
+					id: "262589A74A92DC74",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_plug",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "6E7F26D3BFBA8D3F",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_point",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0A0E0CE40539A30A",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_core",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "680F2852D7D6EB28",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -1927,9 +2073,52 @@
 					count: 5
 				},
 				{
-					id: "687986F393638C95",
+					id: "1101C663DD8A3634",
 					type: "xp_levels",
 					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "793276AE9DF16D98",
+			x: 46,
+			y: 6.25,
+			dependencies: ["2E98EEF29969AEE8"],
+			optional: true,
+			tasks: [
+				{
+					id: "4DE43AD26B3A9FC9",
+					type: "item",
+					item: {
+						id: "fluxnetworks:basic_flux_storage",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6CEEBEC5BD83FA37",
+					type: "item",
+					item: {
+						id: "minecraft:glass_pane",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "33B517A3621A1B35",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "23C890DA39EB7FB7",
+					type: "xp_levels",
+					xp_levels: 2
 				}
 			]
 		},
