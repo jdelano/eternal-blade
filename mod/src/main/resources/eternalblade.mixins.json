@@ -9,6 +9,7 @@
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",
+    "world.AttachmentHolderMixin",
     "world.ChunkGeneratorMixin",
     "world.LevelMixin"
   ],

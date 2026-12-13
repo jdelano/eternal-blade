@@ -1,12 +1,13 @@
 """The intro's title cards (client/IntroScreen), as the legend tells the story: textures/gui/intro/<n>.png.
 
-Cards 1 to 6 are drawn here as pixel art, 320 x 180 (16:9), in flat bands of colour dithered into each other and
+Cards 1 to 9 are drawn here as pixel art, 320 x 180 (16:9), in flat bands of colour dithered into each other and
 dark silhouettes against them, the way a shadow play would tell it: Halcyon at dusk, the Nine and their machine,
-Entropy, the Fold, the Waygate, and the nine vaults. The game scales them up with sharp pixels. Card 7 is the pack's
-own art (config/fml/eternal-blade-loading.png), title and all, scaled to 1280 x 720 and drawn smooth (its .mcmeta).
+Entropy, the Fold, the Waygate, Halcyon's storms ever since, the Relics, the nine vaults, and the blade. The game
+scales them up with sharp pixels. Card 10 is the pack's own art (config/fml/eternal-blade-loading.png), title and all,
+scaled to 1280 x 720 and drawn smooth (its .mcmeta).
 
 A painting can stand in for any card: save it as tools/gen/intro/<n>.png, .webp or .jpg (any size; 16:9 fits best,
-or it's cropped to 16:9 from the middle) and run this again. It's scaled to 1280 x 720 and drawn smooth, like card 7, in place of
+or it's cropped to 16:9 from the middle) and run this again. It's scaled to 1280 x 720 and drawn smooth, like card 10, in place of
 the drawing. The prompts the paintings were asked for are in tools/gen/intro/PROMPTS.md.
 
 usage: python3 -I tools/gen/intro_art.py <pack dir>
@@ -389,8 +390,100 @@ def the_waygate():
     return c
 
 
+def halcyon_storms():
+    """6. Halcyon ever since: the same city, its towers dark and empty, under a storm that never ends."""
+    c = Card(16)
+    c.bands([(8, 6, 18), (18, 14, 34), (32, 24, 54), (50, 36, 74), (66, 46, 90)], 0, 128)
+    for cx, top, w, d, col in ((40, 60, 34, 18, (30, 24, 48)), (118, 46, 22, 12, (28, 22, 44)), (204, 68, 28, 14, (34, 26, 52)),
+                               (290, 52, 18, 10, (26, 20, 42))):
+        c.island(cx, top, w, d, col, edge=(56, 44, 74))
+    c.ridge(132, 6, (26, 20, 40), 1.3)
+    c.ridge(146, 8, (14, 10, 24), 1.0)
+    # The plateau and its nine towers, broken and unlit
+    c.rect(118, 122, 202, 150, (12, 9, 22))
+    for x, h, w in ((128, 20, 5), (138, 34, 5), (148, 28, 5), (156, 30, 4), (162, 40, 7), (170, 18, 4), (178, 42, 5),
+                    (188, 24, 5), (198, 26, 5)):
+        c.tower(x, 122, h, w, (16, 12, 28), lit=(58, 50, 82), rand_windows=0.04, spire=h > 30)
+    for x, y_end in ((86, 118), (232, 110)):
+        c.bolt(x, 0, y_end)
+        c.glow(x, 40, 40, VIOLET, 0.35)
+    # The lake, dark and choppy
+    for y in range(150, H):
+        for x in range(W):
+            c.put(x, y, (40, 34, 64) if (x * 3 + y * 5) % 11 == 0 else (14, 12, 28))
+    # Rain, slanting across all of it
+    for _ in range(900):
+        x, y = c.rand.randrange(W + 40) - 20, c.rand.randrange(H)
+        for k in range(4):
+            if 0 <= x - k < W and 0 <= y + 2 * k < H:
+                c.put(x - k, y + 2 * k, lerp(c.get(x - k, y + 2 * k), (130, 120, 160), 0.35))
+    return c
+
+
+def the_relics():
+    """7. The Relics: nine devices laid out on a workbench in the Meridian's workshop, each with its own light."""
+    c = Card(17)
+    c.bands([(10, 8, 20), (20, 16, 36), (30, 22, 46)], 0, 118)
+    # Plans pinned to the wall behind
+    for x0, y0 in ((40, 30), (120, 22), (200, 30), (260, 40)):
+        c.rect(x0, y0, x0 + 34, y0 + 26, (34, 44, 76))
+        for y in range(y0 + 4, y0 + 24, 4):
+            for x in range(x0 + 4, x0 + 30):
+                if (x + y) % 3:
+                    c.put(x, y, (70, 96, 150))
+    c.glow(160, 40, 120, GOLD, 0.25, squash=0.5)
+    # The bench
+    c.rect(0, 118, W, 124, (58, 40, 30))
+    c.rect(0, 125, W, H, (16, 12, 14))
+    for x in range(0, W, 3):
+        c.put(x, 121, (82, 58, 40))
+    # Nine Relics, each its own shape and glow
+    colours = (GOLD, CYAN, VIOLET_GLOW, (255, 120, 80), (140, 230, 140), (120, 170, 255), GOLD_PALE, (255, 170, 210), CYAN)
+    for k, col in enumerate(colours):
+        x = 24 + k * 34
+        shape = k % 3
+        if shape == 0:
+            c.disc(x, 108, 6, (40, 32, 44), shade=(26, 20, 30))
+            c.disc(x, 108, 3, col)
+        elif shape == 1:
+            c.rect(x - 5, 100, x + 5, 116, (40, 32, 44))
+            c.rect(x - 2, 104, x + 2, 112, col)
+        else:
+            for dy in range(12):
+                c.rect(x - dy // 2, 104 + dy // 2 - 6, x + dy // 2, 104 + dy // 2 - 6, (40, 32, 44))
+            c.disc(x, 104, 2, col)
+        c.glow(x, 106, 16, col, 0.6)
+    return c
+
+
+def the_blade():
+    """9. The blade the songs tell of: a sword of pale metal standing in light, the nine lights around it."""
+    c = Card(19)
+    c.bands([(4, 3, 12), (10, 8, 26), (18, 14, 42), (26, 18, 52)], 0, H)
+    c.stars(60, 120)
+    c.glow(160, 90, 110, GOLD_PALE, 0.35)
+    for k in range(9):
+        a = k / 9 * 6.283 - 1.571
+        x, y = 160 + math.cos(a) * 92, 92 + math.sin(a) * 50
+        c.glow(x, y, 9, GOLD if k % 2 else CYAN, 0.8)
+        c.disc(x, y, 1.5, GOLD_PALE)
+    # The sword, point down: blade, guard, grip, pommel
+    for y in range(52, 150):
+        half = 3 if y < 140 else max(0, 3 - (y - 140) // 3)
+        c.rect(160 - half, y, 160 + half, y, (232, 236, 246))
+        c.put(160, y, (255, 255, 255))
+        c.put(160 + half, y, (170, 176, 200))
+    c.rect(146, 48, 174, 51, GOLD_DIM)
+    c.rect(150, 47, 170, 47, GOLD)
+    c.rect(158, 32, 162, 46, (60, 40, 30))
+    c.disc(160, 29, 3, GOLD, shade=GOLD_DIM)
+    c.glow(160, 100, 40, (255, 255, 255), 0.5, squash=1.6)
+    c.ridge(160, 3, (8, 6, 16), 0.8)
+    return c
+
+
 def the_vaults():
-    """6. The nine vaults: this world at night, and nine lights where the Meridian hid them."""
+    """8. The nine vaults: this world at night, and nine lights where the Meridian hid them."""
     c = Card(6)
     c.bands([(6, 8, 24), (12, 18, 44), (22, 32, 66), (36, 48, 84)], 0, 140)
     c.stars(90, 90)
@@ -445,8 +538,8 @@ def main(pack):
     out = os.path.join(pack, "mod", "src", "main", "resources", "assets", "eternalblade", "textures", "gui", "intro")
     os.makedirs(out, exist_ok=True)
     paintings = os.path.join(pack, "tools", "gen", "intro")
-    # Card 7 is the pack's own art unless a painting stands in for it too.
-    drawings = (halcyon, the_nine, entropy, the_fold, the_waygate, the_vaults,
+    # Card 10 is the pack's own art unless a painting stands in for it too.
+    drawings = (halcyon, the_nine, entropy, the_fold, the_waygate, halcyon_storms, the_relics, the_vaults, the_blade,
                 os.path.join(pack, "config", "fml", "eternal-blade-loading.png"))
     for n, drawing in enumerate(drawings, 1):
         source = next((os.path.join(paintings, f"{n}.{ext}") for ext in ("png", "webp", "jpg")

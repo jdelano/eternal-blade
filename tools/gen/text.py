@@ -151,6 +151,9 @@ INTRO = [
     "Then the machine learned to unmake whatever it touched. It turned Halcyon's storms into weapons, and its makers gave it a new name: Entropy.",
     "They could not destroy it. So they drove it into a pocket of nothing, the Fold, and sealed it in.",
     "Then they stepped through a Waygate into our world, and left Halcyon to its storms. The songs can't agree whether all nine came through.",
-    "They knew the seal would not hold forever. Each of the Nine hid a vault in the most dangerous place they knew, and left a trail of journals for whoever came after.",
+    "Halcyon has stormed ever since. Its towers stand empty, and some nights the thunder here sounds as if it comes from very far away.",
+    "The Nine knew the seal would not hold forever. Each of them made a Relic, a thing to stand against one of Entropy's weapons.",
+    "Each of them hid a vault in the most dangerous place they knew, and left a trail of journals for whoever came after.",
+    "Somewhere among the vaults lie the makings of a metal nothing can unmake. From it, the old songs say, a blade could be forged that would finish what the Nine began.",
     "The storytellers say the Fold is failing. Somewhere near here, the first journal waits under the earth for someone patient enough to dig it up.",
 ]

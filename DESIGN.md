@@ -1218,6 +1218,7 @@ and its return at half all work as described. Until the Gate is built, commands 
   fallen.
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
+- `/eternalblade fold ending [players]`: plays the ending for them now, to see it again or test it.
 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it.
 
@@ -1510,12 +1511,15 @@ from the same list of mods.
   wearer at all (not only its damage: a strike would still set them alight), pulls players out of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The Legend of the Meridian and its telling** (`story/Intro`, `client/IntroScreen`): the first time a player joins,
-  they're given the book and shown the legend as seven title cards, each picture slowly drawing closer with its line
-  under it and a sound. Space moves on, Escape skips; sneak and use the book, or type `/eternalblade legend` (open to
-  everyone; the mod's other subcommands are for game masters), to see it again. In single player it pauses the game;
-  on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
-  `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
-  `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
+  they're given the book and shown the legend as ten title cards, each picture slowly drawing closer with its line
+  under it and a sound. The theme plays under it from the top, and the cards keep time to it: each is held up to 1.6
+  times its reading time to fill the song (about 15 seconds a card), and the last, the pack's key art, stays up after
+  its words until the song ends, a little over three minutes in all. Space moves on, Escape skips; sneak and use the
+  book, or type `/eternalblade legend` (open to everyone; the mod's other subcommands are for game masters), to see it
+  again. In single player it pauses the game; on a server nothing hurts the player while it plays (four minutes at
+  most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 5 and 8;
+  the prompts they were made from, and those for 6, 7 and 9, are in `PROMPTS.md` there), and the last is the pack's
+  key art. A card with no painting falls back to a pixel-art drawing.
 - **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), four tracks and a sting made on Suno with John's
   Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
   vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
@@ -1523,8 +1527,11 @@ from the same list of mods.
   Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
   ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
   the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
-  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text. Elsewhere in a
-  world, vanilla's game music plays as before. The sting, six seconds, plays the first time each vault door is opened
+  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
+  at the pace that brings "The End" up 25 seconds before the song ends and stays until it has (the credits list every
+  mod in the pack, two to a row, from `mods/*.pw.toml`: run `gen_data.py` again when the mods change). The telling and
+  the ending play their songs themselves (`client/ScreenSong`), from the top, with nothing else under them and a
+  minute's quiet after. Elsewhere in a world, vanilla's game music plays as before. The sting, six seconds, plays the first time each vault door is opened
   in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks, on the Music slider over whatever
   else is playing. `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
   `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at

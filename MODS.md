@@ -59,7 +59,7 @@ upstream Mekanism (10.8.6) and is actively updated, but it is only days old, so 
 | Productive Bees, Productive Trees, Productive Farming, Productive Metalworks | Removed by choice: bees and trees make almost every resource, which competes with Mystical Agriculture, the backbone of the middle chapters |
 | Energized Power | Removed by choice: a third power and machine mod next to Mekanism and Powah |
 | LaserIO | Removed by choice: Super Factory Manager (with its programmed fuel disk), Pipez and Modular Routers move everything, and nothing else in the pack used it |
-| More Red | Removed by choice: its logic gates and red alloy wire were only an optional side quest; nothing in the story or in any other mod used them |
+| More Red | Removed by choice: its logic gates and red alloy wire were only an optional side quest; nothing in the story or in any other mod used them. Worlds played with it keep its data on their chunks: the companion mod notes once that it's skipped, rather than an error per chunk (`mixin/world/AttachmentHolderMixin`, for any mod that leaves) |
 | BBL Strainers | Removed by choice: a slow, passive way to sift ores out of blocks, with no part in the story. BBL Core stays: In World Recipes uses its code without listing it as a dependency |
 | Allthemodium | ATM's own metals and dimensions; they would compete with Eternium as the ultimate metal and with the Fold as the special dimension |
 | All The Tweaks, ATM: Compat, Mystical Customization | Specific to the ATM packs |
