@@ -272,12 +272,12 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 
 # ---------------------------------------------------------------- 1. Salt and Iron
 # Iron comes first, along the middle row from the journal: ore, ingots (with the bucket and shield below, and the iron
-# armor high above), the pickaxe, redstone, then Iron Vault's network and a choice of three ways to power it, and its
-# patterns after the network, three ways round to letting it craft, which the Astrolabe waits for (it takes a Blank
-# Pattern). The sea runs along the very top from the journal: a boat, then shipwreck to buried treasure and warm ocean
-# ruins to the Schematic, with the sunken village above the boat. The compass comes off redstone, beside the Vault
-# Circuit, with the Explorer's Compass under it. The iron pickaxe opens the rest below the middle row: gold for a clock,
-# amethyst for a spyglass, and Mekanism along the bottom: osmium first (the infuser and the generator both need it),
+# armor high above), the pickaxe, redstone, then the Astrolabe's instruments (John's call): gold to the clock on the
+# row, amethyst to the spyglass on a track just under it, meeting at the compass (the Explorer's Compass above it); then
+# Iron Vault's network and a choice of three ways to power it, and its patterns after the network, three ways round to
+# letting it craft, which the Astrolabe waits for (it takes a Blank Pattern). The sea runs along the very top from the
+# journal: a boat, then shipwreck to buried treasure and warm ocean ruins to the Schematic, with the sunken village above
+# the boat. The iron pickaxe opens Mekanism below the middle row: osmium first (the infuser and the generator both need it),
 # then power, then the infuser's products (steel and circuits; its alloy is chapter 2's); steel casing plus circuits
 # make the Enrichment Chamber. Everything meets at the Astrolabe on the right, far enough past the patterns for every
 # line to reach it clear of them, the iron armor's included, and the vault beyond. No two lines cross.
@@ -315,32 +315,32 @@ c.q("iron_sword", 5, -5, "Iron Sword", [
 c.q("redstone", 6.25, 0, "Redstone", [
     "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
     [item("minecraft:redstone", 16)], deps=["iron_pickaxe"], rewards=[levels(2)])
-c.q("vault_circuit", 7.75, 0, "Vault Circuit", [
+c.q("vault_circuit", 12.25, 0, "Vault Circuit", [
     "A ferrite ingot between two iron ingots, with redstone above and below, makes two Vault Circuits. Iron Vault's machines need them, and so does the first Relic: keep a spare."],
-    [item("ironvault:vault_circuit", 2)], deps=["redstone", "prologue/ferrite"], rewards=[levels(2)])
-c.q("terminal", 9.25, -0.75, "Terminal", [
+    [item("ironvault:vault_circuit", 2)], deps=["north", "prologue/ferrite"], rewards=[levels(2)])
+c.q("terminal", 13.75, -0.75, "Terminal", [
     "A Terminal is a screen for the whole network: every Vault Chest, Disk Drive and linked container at once."],
     [item("ironvault:terminal")], deps=["vault_circuit"], rewards=[levels(2)])
-c.q("disk_drive", 9.25, 0.75, "Disk Drive", [
+c.q("disk_drive", 13.75, 0.75, "Disk Drive", [
     "A Disk Drive holds ten storage disks. A disk is a Disk Housing (copper and a glass pane) with a chip in it, and bigger chips come from better metals."],
     [item("ironvault:disk_drive")], deps=["vault_circuit"], rewards=[levels(2)])
-c.q("power_cell", 10.75, 0, "Powering the Network", [
+c.q("power_cell", 15.25, 0, "Powering the Network", [
     "Terminals and Disk Drives use power; Cable, Vault Chests and Power Cells don't. A Power Cell (iron, copper and a block of copper) stores power for the whole network.",
     "",
     "Then fill it. Any one of the three generators next to this quest will do, and you can mix them."],
     [item("ironvault:power_cell")], deps=["terminal", "disk_drive"], rewards=[levels(2)])
-c.q("coal_generator", 12.25, -1.5, "Coal Generator", [
+c.q("coal_generator", 16.75, -1.5, "Coal Generator", [
     "Copper around a furnace, on a row of stone. It burns any furnace fuel for 20 FE a tick, the most of the three, and hoppers can keep it fed."],
     [item("ironvault:coal_generator")], deps=["power_cell"], rewards=[levels(1)], optional=True)
-c.q("solar_panel", 12.25, 0, "Solar Panel", [
+c.q("solar_panel", 16.75, 0, "Solar Panel", [
     "Three glass over three copper ingots. It makes 8 FE a tick in daylight under open sky, half that in rain, and nothing at night. Set it on top of a Power Cell or a cable."],
     [item("ironvault:solar_panel")], deps=["power_cell"], rewards=[levels(1)], optional=True)
-c.q("potato_battery", 12.25, 1.5, "Potato Battery", [
+c.q("potato_battery", 16.75, 1.5, "Potato Battery", [
     "A potato with a copper nugget and an iron nugget stuck in it. Only 2 FE a tick, but day and night, forever, and so cheap that a few of them keep a small network running.",
     "",
     "No potatoes yet? Zombies sometimes drop them, villages grow them, and the Exchange sells them."],
     [item("ironvault:potato_battery")], deps=["power_cell"], rewards=[levels(1)], optional=True)
-c.q("network_online", 13.75, 0, "Network Online", [
+c.q("network_online", 18.25, 0, "Network Online", [
     "Put your generator beside the Power Cell, or beside any cable on the network. The gauge on the cell's sides fills as it charges; right-click it to see the stored energy and what the network uses.",
     "",
     "If the cells run dry the network goes offline, but nothing is lost: it restarts once there's power again."],
@@ -372,24 +372,24 @@ c.q("underwater_village", 1.5, -11, "A Sunken Village", [
     icon="minecraft:prismarine_bricks")
 
 # The navigator's kit
-c.q("north", 8.25, -3.75, "True North", [
+c.q("north", 10.75, 0, "True North", [
     "Four iron ingots around a redstone dust. A compass always points to where the world began, and it's the heart of both the Explorer's Compass and the Astrolabe."],
-    [item("minecraft:compass")], deps=["redstone"], rewards=[levels(1)])
-c.q("compass", 8.25, -2.25, "Explorer's Compass", [
+    [item("minecraft:compass")], deps=["clock", "spyglass"], rewards=[levels(1)])
+c.q("compass", 10.75, -1.5, "Explorer's Compass", [
     "The sea is wide and you can't fly yet. An Explorer's Compass points to the nearest structure of whatever kind you pick: shipwrecks, warm ocean ruins, ocean monuments. Right-click it to choose.",
     "",
     "Four cobwebs (shear them in a mineshaft), four cracked stone bricks (smelt stone bricks) and a compass. It can't find the Meridian's own vaults: those you'll have to track down yourself."],
     [item("explorerscompass:explorerscompass")], deps=["north"], optional=True, rewards=[levels(2)])
-c.q("gold", 6.75, 3.75, "Gold", [
+c.q("gold", 7.75, 0, "Gold", [
     "Gold ore lies deep, mostly below Y 32, but in badlands it's common right up to the surface. It needs an iron pickaxe. Smelt the raw gold."],
-    [tag("c:ingots/gold", 4, "Gold ingots")], deps=["iron_pickaxe"], rewards=[levels(1)], icon="minecraft:gold_ingot")
-c.q("clock", 8.25, 3.75, "Keeping Time", [
+    [tag("c:ingots/gold", 4, "Gold ingots")], deps=["redstone"], rewards=[levels(1)], icon="minecraft:gold_ingot")
+c.q("clock", 9.25, 0, "Keeping Time", [
     "Four gold ingots around a redstone dust. A clock tells the time of day anywhere, even deep underground."],
     [item("minecraft:clock")], deps=["gold"], rewards=[levels(1)])
-c.q("amethyst", 6, 5.25, "Amethyst", [
+c.q("amethyst", 7.75, 1.5, "Amethyst", [
     "Amethyst geodes are balls of smooth basalt and calcite hidden underground, lined with purple crystal. Break the fully grown clusters for shards: with a pickaxe each one drops four."],
-    [tag("c:gems/amethyst", 4, "Amethyst shards")], deps=["iron_pickaxe"], rewards=[levels(1)], icon="minecraft:amethyst_shard")
-c.q("spyglass", 7.5, 5.25, "Spyglass", [
+    [tag("c:gems/amethyst", 4, "Amethyst shards")], deps=["redstone"], rewards=[levels(1)], icon="minecraft:amethyst_shard")
+c.q("spyglass", 9.25, 1.5, "Spyglass", [
     "An amethyst shard on top of two copper ingots. Look through it to zoom in: handy for spotting ruins and monuments across the water."],
     [item("minecraft:spyglass")], deps=["amethyst"], rewards=[levels(1)])
 
@@ -448,37 +448,37 @@ c.q("enriched_carbon", 16.75, 6.75, "Richer Carbon", [
     [item("mekanism:enriched_carbon", 8)], deps=["enrichment"], optional=True, rewards=[levels(1)])
 
 # Iron Vault: let the network run the chamber
-c.q("blank_patterns", 15.25, 0, "Blank Patterns", [
+c.q("blank_patterns", 19.75, 0, "Blank Patterns", [
     "Iron Vault's autocrafting runs on patterns. Four paper around a Vault Circuit make four Blank Patterns. Paper comes from sugar cane, which grows at the water's edge."],
     [item("ironvault:blank_pattern", 4)], deps=["network_online"], rewards=[levels(1)])
-c.q("pattern_terminal", 16.75, -1.5, "Pattern Encoding Terminal", [
+c.q("pattern_terminal", 21.25, -1.5, "Pattern Encoding Terminal", [
     "A Terminal, a Blank Pattern and a Vault Circuit. Click items into its grid to write a pattern: nothing is used up. Crafting mode is for the Autocrafter; processing mode, with amounts, is for machines."],
     [item("ironvault:pattern_terminal")], deps=["blank_patterns"], rewards=[levels(2)])
-c.q("provider", 16.75, 1.5, "Pattern Provider", [
+c.q("provider", 21.25, 1.5, "Pattern Provider", [
     "Iron in the corners, a Vault Circuit above and below a hopper, a Blank Pattern on either side. It holds processing patterns and feeds the machine it stands against."],
     [item("ironvault:pattern_provider")], deps=["blank_patterns"], rewards=[levels(2)])
-c.q("autocrafter", 16.75, 0, "Autocrafter", [
+c.q("autocrafter", 21.25, 0, "Autocrafter", [
     "Iron in the corners, a Vault Circuit above and below a crafting table, redstone on either side. It holds crafting patterns, and every job needs one on the network, even a job that only uses machines."],
     [item("ironvault:autocrafter")], deps=["blank_patterns"], rewards=[levels(2)])
-c.q("automate", 18.25, 0, "Let the Network Do It", [
+c.q("automate", 22.75, 0, "Let the Network Do It", [
     "Write a processing pattern: three raw iron in, four iron dust out. Put it in the Pattern Provider and set the provider against any face of the Enrichment Chamber, with both on the network.",
     "",
     "Now ask any Terminal for iron dust: the network sends the ore in and brings the dust back. Add a smelting pattern in a provider on a furnace, and you can ask for ingots straight from raw ore."],
     [check("My network enriches ore")], deps=["pattern_terminal", "provider", "autocrafter"], rewards=[levels(3)], icon="ironvault:pattern_provider")
 
-relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 27.75, 0, [
+relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 29.25, 0, [
     "Craft the Astrolabe from its Schematic, the Heart of the Sea, a compass, a clock, a spyglass, a steel ingot, a ferrite ingot, a Blank Pattern and a Vault Circuit.",
     "",
     "Wearing it you breathe underwater, swim fast, mine at full speed underwater, and shrug off the guardians' Mining Fatigue."],
-    ["heart", "schematic", "north", "clock", "spyglass", "steel", "iron_armor", "automate"])
-vault_quest(c, 1, 30.5, 0, "Beneath the Monument", [
+    ["heart", "schematic", "steel", "iron_armor", "automate"])
+vault_quest(c, 1, 32.25, 0, "Beneath the Monument", [
     "Find an ocean monument and go down to its core room, in the middle, where the gold is. A flooded shaft in the core room's floor drops to Corin's vault; guardians keep the room in front of its door.",
     "",
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor.",
     "",
     "Take a shield in your off hand. When a guardian's beam locks on and starts to brighten, face it and raise the shield: it stops most of the hit."],
     [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
-c.q("guardian_farm", 30.5, 2.5, "Prismarine", [
+c.q("guardian_farm", 32.25, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
 ch.append(c)

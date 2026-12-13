@@ -78,7 +78,7 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "17627bbc5c5b15f663edb08e9021cd9ab718c40f0ec20fd2164a3a4539f35aa8"
+hash = "06293c9886b6ac918ae9f86853cd9a258df01db8e629411d2648654023243890"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
