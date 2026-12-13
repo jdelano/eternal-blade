@@ -231,8 +231,8 @@
 		},
 		{
 			id: "75AFF739F41AC28B",
-			x: 12.25,
-			y: -7.25,
+			x: 17.5,
+			y: -4.5,
 			dependencies: ["0BE2AC2FA86F0A37"],
 			optional: true,
 			tasks: [
@@ -274,8 +274,8 @@
 		},
 		{
 			id: "37178E4978BE0D67",
-			x: 14,
-			y: -7.25,
+			x: 19.25,
+			y: -4.5,
 			dependencies: ["75AFF739F41AC28B", "73960B7E4E794A0F"],
 			optional: true,
 			tasks: [
@@ -318,9 +318,9 @@
 		},
 		{
 			id: "697A809179DEE1A0",
-			x: 8.75,
-			y: -6,
-			dependencies: ["6A3A659EE8249CF2", "2E2E20FC237C81AE"],
+			x: 15.75,
+			y: -3,
+			dependencies: ["6F7F4A0AF27348D5", "2E2E20FC237C81AE"],
 			icon: {
 				id: "minecraft:ancient_debris",
 				count: 1
@@ -365,8 +365,8 @@
 		},
 		{
 			id: "0BE2AC2FA86F0A37",
-			x: 10.5,
-			y: -6,
+			x: 17.5,
+			y: -3,
 			dependencies: ["697A809179DEE1A0", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -407,9 +407,9 @@
 		},
 		{
 			id: "72E16668995C9849",
-			x: 12.25,
-			y: -5.25,
-			dependencies: ["6F7F4A0AF27348D5", "0BE2AC2FA86F0A37"],
+			x: 19.25,
+			y: -3,
+			dependencies: ["0BE2AC2FA86F0A37"],
 			icon: {
 				id: "minecraft:gilded_blackstone",
 				count: 1
@@ -458,8 +458,8 @@
 		},
 		{
 			id: "16BE10E18426C0F1",
-			x: 14,
-			y: -5.25,
+			x: 21,
+			y: -3,
 			dependencies: ["72E16668995C9849", "66FAE8460F5C8F84"],
 			tasks: [
 				{
@@ -526,9 +526,9 @@
 		},
 		{
 			id: "54AD66655472A71E",
-			x: 8.75,
+			x: 12.25,
 			y: -3,
-			dependencies: ["6A3A659EE8249CF2"],
+			dependencies: ["6CFC01E6186B6CB1"],
 			tasks: [
 				{
 					id: "2CE11CFF3748EE2E",
@@ -569,9 +569,9 @@
 		},
 		{
 			id: "6F7F4A0AF27348D5",
-			x: 8.75,
-			y: -4.5,
-			dependencies: ["6A3A659EE8249CF2"],
+			x: 14,
+			y: -3,
+			dependencies: ["54AD66655472A71E"],
 			icon: {
 				id: "minecraft:basalt",
 				count: 1
@@ -622,7 +622,7 @@
 		{
 			id: "54C7530A399D1355",
 			x: 8.75,
-			y: -1.5,
+			y: -3,
 			dependencies: ["6A3A659EE8249CF2"],
 			icon: {
 				id: "minecraft:crying_obsidian",
@@ -664,7 +664,7 @@
 		{
 			id: "6CFC01E6186B6CB1",
 			x: 10.5,
-			y: -1.5,
+			y: -3,
 			shape: "diamond",
 			dependencies: ["54C7530A399D1355"],
 			tasks: [
@@ -706,9 +706,12 @@
 		},
 		{
 			id: "5B4BC94C4A90710B",
-			x: 5.25,
+			x: 7,
 			y: 1,
 			dependencies: ["4BAE5A6A9155B77C", "58F2B1565B1EF3FE", "1439BF6244F4CE30"],
+			dep_control_pts: {
+				"4BAE5A6A9155B77C": [2.7619, 0.7619, 5.0952, 1.0952]
+			},
 			tasks: [
 				{
 					id: "78B3529752922C7C",
@@ -1057,16 +1060,13 @@
 		},
 		{
 			id: "58BC01332D961895",
-			x: 17.5,
+			x: 23.25,
 			y: -3,
 			shape: "gear",
 			size: 2,
-			dependencies: ["6CFC01E6186B6CB1", "6F7F4A0AF27348D5", "54AD66655472A71E", "5B4BC94C4A90710B", "16BE10E18426C0F1", "5153E6DBCC831C64"],
+			dependencies: ["16BE10E18426C0F1", "5B4BC94C4A90710B", "5153E6DBCC831C64"],
 			dep_control_pts: {
-				"6CFC01E6186B6CB1": [13.6905, -1.1429, 16.0238, -1.6429],
-				"6F7F4A0AF27348D5": [12.5238, -3.1429, 15.4405, -2.6429],
-				"54AD66655472A71E": [12.5238, -2.1429, 15.4405, -2.1429],
-				"5B4BC94C4A90710B": [10.1905, 0.5238, 14.2738, -0.8095]
+				"5B4BC94C4A90710B": [13.2738, 0.5238, 18.6905, -0.8095]
 			},
 			tasks: [
 				{
@@ -1107,7 +1107,7 @@
 		},
 		{
 			id: "3EB8CC16D26F4835",
-			x: 20.25,
+			x: 26,
 			y: -3,
 			shape: "hexagon",
 			size: 2.5,
@@ -1151,7 +1151,7 @@
 		},
 		{
 			id: "3A2765F3746D5776",
-			x: 22.5,
+			x: 28.25,
 			y: -4.5,
 			dependencies: ["3EB8CC16D26F4835"],
 			icon: {
@@ -1204,7 +1204,7 @@
 		},
 		{
 			id: "6590746574D9CE7F",
-			x: 24,
+			x: 29.75,
 			y: -4.5,
 			dependencies: ["3A2765F3746D5776"],
 			tasks: [
@@ -1246,7 +1246,7 @@
 		},
 		{
 			id: "01726AD6296A80FB",
-			x: 22.5,
+			x: 28.25,
 			y: -3,
 			dependencies: ["3EB8CC16D26F4835"],
 			tasks: [
@@ -1289,7 +1289,7 @@
 		},
 		{
 			id: "3BFCD65F8A97D775",
-			x: 25.5,
+			x: 31.25,
 			y: -3.75,
 			dependencies: ["6590746574D9CE7F", "01726AD6296A80FB"],
 			tasks: [
@@ -1338,7 +1338,7 @@
 		},
 		{
 			id: "34950008969278F9",
-			x: 24,
+			x: 29.75,
 			y: -6,
 			dependencies: ["3A2765F3746D5776"],
 			optional: true,
@@ -1382,7 +1382,7 @@
 		},
 		{
 			id: "3128E351508606C0",
-			x: 22.5,
+			x: 28.25,
 			y: -1.5,
 			dependencies: ["3EB8CC16D26F4835"],
 			icon: {
@@ -1434,7 +1434,7 @@
 		},
 		{
 			id: "5D174559C8E35655",
-			x: 24,
+			x: 29.75,
 			y: -1.5,
 			dependencies: ["3128E351508606C0"],
 			optional: true,
@@ -1486,7 +1486,7 @@
 		},
 		{
 			id: "4F8B6C0E4C2F2F6E",
-			x: 25.5,
+			x: 31.25,
 			y: -5.75,
 			dependencies: ["6590746574D9CE7F"],
 			optional: true,
@@ -1577,7 +1577,7 @@
 		},
 		{
 			id: "57CEFA83512CD444",
-			x: 24,
+			x: 29.75,
 			y: 0,
 			dependencies: ["3128E351508606C0"],
 			optional: true,
@@ -1672,7 +1672,7 @@
 		},
 		{
 			id: "35A23BFF5ACEBF3F",
-			x: 22.5,
+			x: 28.25,
 			y: 0,
 			dependencies: ["3EB8CC16D26F4835"],
 			optional: true,

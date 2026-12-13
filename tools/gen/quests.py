@@ -937,15 +937,15 @@ c.q("copy_paste", 3.5, 5, "Copy and Paste", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 4. Ember and Steam
-# One Nether line across the top: flint and steel, the portal, the piglins (gold armor, with an optional Barterer) and
-# bartering for fire resistance, which everything past the lava waits for. From there: ancient debris to netherite,
-# and with the basalt deltas, a bastion remnant for the smithing template, then netherite armor; quartz; the basalt
-# deltas; and the ruined portal with the Schematic. All of them, the armor too, feed the Ember Core. The Loot Fabricator
-# and its totems hang above netherite. One workshop chain underneath, in the order its recipes need: the Electrolytic
-# Core, the Separator and its oxygen, the Purification Chamber (with the Advanced Control Circuit, which feeds the Core
-# too), clumps, the Crusher and ore tripling. After the fortress: blazes, brewing and wither skeletons, and an optional
-# Ranged Pump. Also optional: a Fireproof Boat off Into the Nether, a witch village after the Brewing Stand, and a Nether
-# Trial after the wither skeletons.
+# One Nether line across the top, every step on it (John's layout): flint and steel, the portal, the piglins (gold
+# armor, with an optional Barterer) and bartering for fire resistance, which everything past the lava waits for; then the
+# ruined portal and its Schematic, the quartz and the basalt deltas' magma cream the Core takes, ancient debris to
+# netherite, a bastion remnant for the smithing template, netherite armor, and the Ember Core. The Loot Fabricator and
+# its totems hang above netherite. One workshop chain underneath, in the order its recipes need: the Electrolytic Core,
+# the Separator and its oxygen, the Purification Chamber (with the Advanced Control Circuit over it, whose line runs on up
+# to the Core), clumps, the Crusher and ore tripling. After the fortress: blazes, brewing and wither skeletons, and an
+# optional Ranged Pump. Also optional: a Fireproof Boat off Into the Nether, a witch village after the Brewing Stand, and
+# a Nether Trial after the wither skeletons.
 c = chapter(4, "chapter_4_ember_and_steam", "Ember and Steam", "Tobias Krell's vault, sunk in a lava sea below a Nether fortress.", EB + "ember_core")
 opening(c, 4, "chapter_3_shrouded_manor/vault", "Tobias Krell", [
     "Tobias worked where the forge was hottest. His vault sits in a lava sea below a Nether fortress.",
@@ -978,31 +978,31 @@ c.q("barter", 7, -3, "Bartering", [
 
 
 # Hostile Neural Networks: totems without the fight
-c.q("fabricator", 12.25, -7.25, "Loot Fabricator", [
+c.q("fabricator", 17.5, -4.5, "Loot Fabricator", [
     "A comparator, two diamonds, a netherite ingot, two gold ingots and an obsidian block. It turns Predictions into the mob's drops, whichever you pick from its list, for 256 FE/t."],
     [item("hostilenetworks:loot_fabricator")], deps=["netherite"], optional=True, rewards=[levels(2)])
-c.q("totems", 14, -7.25, "Totems on Demand", [
+c.q("totems", 19.25, -4.5, "Totems on Demand", [
     "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior, and every time at Self Aware.",
     "",
     "Two ways to raise a model: keep killing evokers with it in your Deep Learner, or let the Simulation Chamber train it. Switch the chamber to Training Mode and each run adds to the model instead of making Predictions. Training only works once the model has reached Basic, the first tier past Faulty: six evoker kills."],
     [item("minecraft:totem_of_undying", 2)], deps=["fabricator", "chapter_3_shrouded_manor/sim_chamber"], optional=True, rewards=[levels(3)])
 
 # Netherite
-c.q("debris", 8.75, -6, "Ancient Debris", [
+c.q("debris", 15.75, -3, "Ancient Debris", [
     "Ancient debris hides deep in the Nether, most of it around Y 15, and never touching air, so you have to dig for it. Only a diamond pickaxe breaks it, and explosions don't: a bed set off in a tunnel clears the netherrack around it. Smelt it into netherite scrap."],
-    [item("minecraft:netherite_scrap", 4)], deps=["barter", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
-c.q("netherite", 10.5, -6, "Netherite", [
+    [item("minecraft:netherite_scrap", 4)], deps=["deltas", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(2)], icon="minecraft:ancient_debris")
+c.q("netherite", 17.5, -3, "Netherite", [
     "Four netherite scrap and four gold ingots make an ingot.",
     "",
     "Netherite goes into the Loot Fabricator, the Weather Controller, the Advanced Autocrafter, the Advanced Wireless Hub and the Forge's fuel, so it pays to start a stockpile. Netherite gear takes a smithing template from a bastion remnant; the Exchange sells one."],
     [item("minecraft:netherite_ingot")], deps=["debris", "chapter_1_salt_and_iron/gold"], rewards=[levels(3)])
-c.q("bastion", 12.25, -5.25, "A Bastion Remnant", [
+c.q("bastion", 19.25, -3, "A Bastion Remnant", [
     "Bastion remnants are the piglins' ruined fortresses of blackstone, out in the wastes, the crimson and warped forests and the soul sand valleys (never the basalt deltas). Piglin brutes guard them with axes and attack even players in gold, and the gold blocks and chests set every piglin on you.",
     "",
     "The treasure room always holds a Netherite Upgrade smithing template, and other chests sometimes do. Seven diamonds and a netherrack around a template make another: netherite armor takes four."],
     [structure("minecraft:bastion_remnant", "Find a bastion remnant"), item("minecraft:netherite_upgrade_smithing_template")],
-    deps=["deltas", "netherite"], rewards=[levels(3)], icon="minecraft:gilded_blackstone")
-c.q("netherite_armor", 14, -5.25, "Netherite Armor", [
+    deps=["netherite"], rewards=[levels(3)], icon="minecraft:gilded_blackstone")
+c.q("netherite_armor", 21, -3, "Netherite Armor", [
     "Netherite armor is made at a smithing table: a Netherite Upgrade template, the diamond piece and a netherite ingot. The enchantments stay on, and netherite doesn't burn in lava.",
     "",
     "A full set takes four templates; the Exchange sells them too. Tobias's vault lies in a lava sea, so go down in it."],
@@ -1010,20 +1010,20 @@ c.q("netherite_armor", 14, -5.25, "Netherite Armor", [
     deps=["bastion", "chapter_3_shrouded_manor/armor"], rewards=[levels(5)])
 
 # The Ember Core: quartz, magma cream and the Schematic
-c.q("quartz", 8.75, -3, "Nether Quartz", [
+c.q("quartz", 12.25, -3, "Nether Quartz", [
     "Nether quartz ore is everywhere in the wastes, and pays out experience too. The Ember Core takes two, and plenty of machines take more, so mine extra."],
-    [item("minecraft:quartz", 8)], deps=["barter"], rewards=[levels(1)])
-c.q("deltas", 8.75, -4.5, "Basalt Deltas", [
+    [item("minecraft:quartz", 8)], deps=["schematic"], rewards=[levels(1)])
+c.q("deltas", 14, -3, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
-    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["barter"], rewards=[levels(2)],
+    [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["quartz"], rewards=[levels(2)],
     icon="minecraft:basalt")
-c.q("portal", 8.75, -1.5, "A Ruined Portal", [
+c.q("portal", 8.75, -3, "A Ruined Portal", [
     "Tobias hid his Schematic in a ruined portal on the Nether side: a broken obsidian frame, with gold blocks and a chest beside it. About half of them hold it; if yours doesn't, try another."],
     [structure("minecraft:ruined_portal_nether", "Find a ruined portal in the Nether")], deps=["barter"], rewards=[levels(2)],
     icon="minecraft:crying_obsidian")
-c.q("schematic", 10.5, -1.5, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
+c.q("schematic", 10.5, -3, "The Ember Core's Schematic", ["Singed at the edges, but whole."],
     [item(EB + "schematic_ember_core")], deps=["portal"], rewards=[levels(3)], shape="diamond")
-c.q("circuit", 5.25, 1, "Advanced Control Circuit", [
+c.q("circuit", 7, 1, "Advanced Control Circuit", [
     "A Basic Control Circuit between two Infused Alloy, or infuse the basic circuit with 60 redstone. The Ember Core takes one, and the Purification Chamber two."],
     [item("mekanism:advanced_control_circuit", 4)], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_2_root_and_rot/alloy"],
     rewards=[levels(2)])
@@ -1066,42 +1066,42 @@ c.q("oxygen", 5.25, 2.5, "Oxygen on Tap", [
 
 # Powah: the first generator
 
-relic_quest(c, "ember_core", "Ember Core", 17.5, -3, [
+relic_quest(c, "ember_core", "Ember Core", 23.25, -3, [
     "The Schematic, two magma cream, two nether quartz, two steel ingots, a lava bucket and an Advanced Control Circuit.",
     "",
     "Fire and lava can't hurt you, and lava is as clear as water."],
-    ["schematic", "deltas", "quartz", "circuit", "netherite_armor", "chapter_1_salt_and_iron/steel"])
-vault_quest(c, 4, 20.25, -3, "The Lava Sea", [
+    ["netherite_armor", "circuit", "chapter_1_salt_and_iron/steel"])
+vault_quest(c, 4, 26, -3, "The Lava Sea", [
     "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],
     [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
 
 # The fortress
-c.q("blazes", 22.5, -4.5, "Blazes", [
+c.q("blazes", 28.25, -4.5, "Blazes", [
     "Blazes spawn around the cages in a fortress, hover out of reach and throw fireballs. With the Ember Core on, the fireballs can't hurt you. Snowballs hurt blazes.",
     "",
     "A blaze rod crafts into two blaze powder."],
     [kill("minecraft:blaze"), item("minecraft:blaze_rod", 2)], deps=["vault"], rewards=[levels(3)], icon="minecraft:blaze_rod")
-c.q("brewing", 24, -4.5, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
+c.q("brewing", 29.75, -4.5, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
     [item("minecraft:brewing_stand")], deps=["blazes"], rewards=[levels(1)])
-c.q("wart", 22.5, -3, "Nether Wart", [
+c.q("wart", 28.25, -3, "Nether Wart", [
     "Nether wart grows on soul sand in the fortress's stairwell gardens. Plant it on soul sand anywhere, even at home."],
     [item("minecraft:nether_wart", 4)], deps=["vault"], rewards=[levels(1)])
-c.q("potions", 25.5, -3.75, "Potions", [
+c.q("potions", 31.25, -3.75, "Potions", [
     "Water bottles and nether wart brew into Awkward Potions, the base of almost every potion. Add blaze powder for Strength, a glistering melon slice for Healing, a golden carrot for Night Vision.",
     "",
     "Redstone makes a potion last longer, glowstone makes it stronger, and gunpowder turns it into a splash potion."],
     [item("minecraft:potion", 3, title="Potions of Strength", components={"minecraft:potion_contents": {"potion": "minecraft:strength"}}, match="fuzzy")],
     deps=["brewing", "wart"], rewards=[levels(2)])
-c.q("blaze_farm", 24, -6, "Blaze Farm", [
+c.q("blaze_farm", 29.75, -6, "Blaze Farm", [
     "Every Eye of Ender takes blaze powder, and so does every brew. A farm around a fortress spawner keeps it coming, and so does a blaze data model in a Simulation Chamber."],
     [item("minecraft:blaze_rod", 32)], deps=["blazes"], optional=True, rewards=[levels(5)])
-c.q("skulls", 22.5, -1.5, "Wither Skeletons", [
+c.q("skulls", 28.25, -1.5, "Wither Skeletons", [
     "Wither skeletons patrol the fortress, and their hits wither you. Here every one drops a Wither Skull Fragment, and nine fragments make a skull. Skeletons that spawn anywhere in the Nether become wither skeletons, bows and all, so soul sand valleys are full of them.",
     "",
     "Three skulls and four soul sand summon the Wither. Save them for when you're ready for that fight."],
     [kill("minecraft:wither_skeleton"), item("minecraft:wither_skeleton_skull")], deps=["vault"], rewards=[levels(3)],
     icon="minecraft:wither_skeleton_skull")
-c.q("red_canister", 24, -1.5, "Heart Canisters", [
+c.q("red_canister", 29.75, -1.5, "Heart Canisters", [
     "Baubley Heart Canisters add hearts that stay. Hostile mobs sometimes drop a Miniature Red Heart, and wither skeletons drop Wither Bones.",
     "",
     "A Canister is four iron around a bone. A Red Heart Canister is a canister, a red heart, a Relic Apple (an apple, two diamonds and two emeralds) and a wither bone.",
@@ -1110,7 +1110,7 @@ c.q("red_canister", 24, -1.5, "Heart Canisters", [
     [item("bhc:heart_amulet"), item("bhc:red_heart_canister")], deps=["skulls"], optional=True, rewards=[levels(3)])
 # Integrated Dynamics: a logic network, which Integrated Tunnels' parts can also move things through. Optional.
 # Storage and bartering: Easy Piglins and DimStorage. Optional.
-c.q("witch_village", 25.5, -5.75, "A Witch Village", [
+c.q("witch_village", 31.25, -5.75, "A Witch Village", [
     "Villages&Pillages builds a village of witches in swamps and mangrove swamps, with witches all around it. They throw harmful potions, so bring milk to drink them off; they drop what the Brewing Stand needs, glowstone, redstone, sugar, spider eyes and gunpowder, and now and then a potion of their own."],
     [structure("villagesandpillages:village_witch", "Find a witch village")], deps=["brewing"], optional=True, rewards=[levels(2)],
     icon="minecraft:cauldron")
@@ -1118,7 +1118,7 @@ c.q("lava_boat", 3.5, -1.5, "A Boat for the Lava", [
     "Fireproof Boats makes boats of crimson and warped planks that float on lava as well as water, and don't burn: the quick way across a lava sea before the Ember Core lets you swim it."],
     [from_items(["fireproofboats:crimson_boat", "fireproofboats:warped_boat", "fireproofboats:crimson_chest_boat", "fireproofboats:warped_chest_boat"],
                 title="A crimson or warped boat")], deps=["nether"], optional=True, rewards=[levels(1)], icon="fireproofboats:crimson_boat")
-c.q("nether_trial", 24, 0, "A Nether Trial", [
+c.q("nether_trial", 29.75, 0, "A Nether Trial", [
     "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armoured skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
     [structure("hellish_trials:nether_trial", "Find a Nether trial")], deps=["skulls"], optional=True, rewards=[levels(2)],
     icon="minecraft:trial_spawner")
@@ -1126,7 +1126,7 @@ c.q("barterer", 5.25, -4.5, "A Barterer", [
     "Easy Piglins does for piglins what Easy Villagers does for villagers. Sneak and right-click a calm piglin to pick it up: in gold you're no threat to it, though one that's busy looking over gold won't come. Put it in a Barterer (glass panes around a gold block, over iron ingots and nether bricks), feed it gold ingots, and it barters on its own and fills the output slots with what it gets. Take it home, and you need never stand among piglins throwing gold again."],
     [item("easy_piglins:piglin"), item("easy_piglins:barterer")], deps=["piglins"], optional=True, rewards=[levels(2)])
 # Small utilities: Item Collectors and Ranged Pumps. Optional.
-c.q("pump", 22.5, 0, "A Ranged Pump", [
+c.q("pump", 28.25, 0, "A Ranged Pump", [
     "A Ranged Pump drains a lake, a sea or a lava sea for you. Working outward from itself in widening squares, out to 64 blocks, it takes every source block of water or lava below it, down to the bottom of the world, and leaves stone in its place. What it drains goes into a tank or pipe beside it; once its own tank is full, it passes over what it can't hold. It runs on power, 100 FE a block.",
     "",
     "Obsidian, two iron pickaxes, a diamond block, and a bucket each of water and lava."],
