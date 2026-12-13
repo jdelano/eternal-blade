@@ -24,6 +24,9 @@ DUSK = [(10, 9, 30), (22, 17, 52), (40, 28, 82), (72, 42, 110), (122, 66, 128), 
 GOLD, GOLD_DIM, GOLD_PALE = (255, 204, 96), (214, 146, 56), (255, 236, 170)
 VIOLET, VIOLET_DEEP, VIOLET_GLOW = (168, 84, 255), (92, 36, 160), (226, 160, 255)
 CYAN = (96, 222, 232)
+# The nine Relics' glows, in chapter order: astrolabe, censer, locket, ember core, gyroscope, filter, anchor, dynamo, lens.
+RELIC_COLOURS = ((80, 170, 255), (220, 220, 235), (200, 210, 230), (255, 110, 60), GOLD, (140, 230, 140), VIOLET_GLOW,
+                 (230, 150, 90), (255, 244, 210))
 INK = (6, 5, 14)
 
 
@@ -438,8 +441,7 @@ def the_relics():
     for x in range(0, W, 3):
         c.put(x, 121, (82, 58, 40))
     # Nine Relics, each its own shape and glow
-    colours = (GOLD, CYAN, VIOLET_GLOW, (255, 120, 80), (140, 230, 140), (120, 170, 255), GOLD_PALE, (255, 170, 210), CYAN)
-    for k, col in enumerate(colours):
+    for k, col in enumerate(RELIC_COLOURS):
         x = 24 + k * 34
         shape = k % 3
         if shape == 0:
@@ -457,15 +459,20 @@ def the_relics():
 
 
 def the_blade():
-    """9. The blade the songs tell of: a sword of pale metal standing in light, the nine lights around it."""
+    """9. The blade the songs tell of: a sword of pale metal standing in light, forged by the nine Relics around it."""
     c = Card(19)
     c.bands([(4, 3, 12), (10, 8, 26), (18, 14, 42), (26, 18, 52)], 0, H)
     c.stars(60, 120)
     c.glow(160, 90, 110, GOLD_PALE, 0.35)
-    for k in range(9):
+    for k, col in enumerate(RELIC_COLOURS):
         a = k / 9 * 6.283 - 1.571
         x, y = 160 + math.cos(a) * 92, 92 + math.sin(a) * 50
-        c.glow(x, y, 9, GOLD if k % 2 else CYAN, 0.8)
+        # A thread of its light running to the blade
+        for t in range(0, 100, 2):
+            px, py = int(x + (160 - x) * t / 100), int(y + (96 - y) * t / 100)
+            if dither(px, py, 0.6):
+                c.put(px, py, lerp(c.get(px, py), col, 0.5))
+        c.glow(x, y, 9, col, 0.8)
         c.disc(x, y, 1.5, GOLD_PALE)
     # The sword, point down: blade, guard, grip, pommel
     for y in range(52, 150):

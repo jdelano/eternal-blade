@@ -81,8 +81,10 @@ Every prompt ends with the same style, so the cards match the key art and each o
 
 > A single great sword of pale, gleaming silver-white metal stands point-down on a dark stone floor in a vast, shadowy
 > hall, its guard and pommel worked in gold, light shining from the blade itself and lighting the dust in the air.
-> Around it, in a wide circle, nine small lights hang in the dark, alternating gold and cyan. Above, through a broken
-> roof, a violet sky. It looks less like a real place than like a legend of one: reverent, mythic. (Style.)
+> Around it, in a wide circle, nine small brass devices float in the dark, each glowing its own colour (sea blue, pale
+> smoke, silver, ember red, gold, lead green, storm violet, copper, warm white), with thin threads of light running
+> from each of them to the blade, as if the nine together are forging it. Above, through a broken roof, a violet sky.
+> It looks less like a real place than like a legend of one: reverent, mythic. (Style.)
 
 ## 10. The Fold is failing (optional)
 
