@@ -64,6 +64,8 @@ public final class ModItems {
     /** Torn out of the Maelstrom's wreck: Ilse Marrow's vault opens once it's set on the pedestal outside her door. */
     public static final DeferredItem<EngineHeartItem> ENGINE_HEART = ITEMS.registerItem("engine_heart", EngineHeartItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Dropped by a Warden a player kills: set in the Archive's sculk lock, it lets Dov Arkell's vault door open. */
+    public static final DeferredItem<LoreItem> WARDEN_TENDRIL = lore("warden_tendril", Rarity.EPIC, 16);
     /** The Meridian Mark: what quests pay, and what the quest book's Exchange chapter takes. */
     public static final DeferredItem<LoreItem> COIN = lore("coin", Rarity.UNCOMMON, 64);
 
@@ -135,6 +137,8 @@ public final class ModItems {
         ITEMS.registerItem("maelstrom_hull", props -> new BlockItem(ModBlocks.MAELSTROM_HULL.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("heart_pedestal", props -> new BlockItem(ModBlocks.HEART_PEDESTAL.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("archive_lock", props -> new BlockItem(ModBlocks.ARCHIVE_LOCK.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         for (var block : List.of(ModBlocks.FOLD_STONE, ModBlocks.FOLD_BRICKS, ModBlocks.FOLD_RIFT, ModBlocks.SEALED_ETERNIUM_FRAME,
                 ModBlocks.STASIS_FIELD)) {

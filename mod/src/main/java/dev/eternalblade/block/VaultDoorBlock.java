@@ -23,8 +23,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A Meridian vault door. It opens only for a player wearing its chapter's Relic, closes itself again after a moment,
- * and can't be broken, pushed or opened with redstone, so no other gear gets a player past it. An empty
- * {@link HeartPedestalBlock} beside it (Ilse Marrow's vault has one) keeps it shut even then. The first time it opens
+ * and can't be broken, pushed or opened with redstone, so no other gear gets a player past it. A {@link VaultLock}
+ * beside it with nothing set in it (Ilse Marrow's heart pedestal, Dov Arkell's sculk lock) keeps it shut even then. The first time it opens
  * in a world, the pack's sting plays ({@link VaultSeals}).
  */
 public class VaultDoorBlock extends DoorBlock {
@@ -49,8 +49,9 @@ public class VaultDoorBlock extends DoorBlock {
             player.sendOverlayMessage(Component.translatable("message.eternalblade.vault_door_locked", Component.translatable(relic.item().getDescriptionId())));
             return InteractionResult.SUCCESS;
         }
-        if (HeartPedestalBlock.holdsShut(level, pos)) {
-            player.sendOverlayMessage(Component.translatable("message.eternalblade.vault_door_heart"));
+        VaultLock lock = VaultLock.holding(level, pos);
+        if (lock != null) {
+            player.sendOverlayMessage(Component.translatable(lock.lockedMessage()));
             return InteractionResult.SUCCESS;
         }
         setOpen(player, level, state, pos, true);

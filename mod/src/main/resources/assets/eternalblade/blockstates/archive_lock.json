@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tendril=false": {
+      "model": "eternalblade:block/archive_lock"
+    },
+    "tendril=true": {
+      "model": "eternalblade:block/archive_lock_filled"
+    }
+  }
+}

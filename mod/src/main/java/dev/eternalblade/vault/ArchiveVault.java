@@ -1,7 +1,9 @@
 package dev.eternalblade.vault;
 
+import dev.eternalblade.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
@@ -9,6 +11,8 @@ import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SculkShriekerBlock;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.jspecify.annotations.Nullable;
@@ -16,7 +20,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Dov Arkell's Archive, under the middle of an ancient city. Deepslate stairs lead down from the city's floor into a
  * reading room lined with shelves, which the sculk has got into: its shriekers can still call the Warden, and its
- * sensors listen for footsteps. The vault beyond is the Archive itself, walled in books.
+ * sensors listen for footsteps. The vault beyond is the Archive itself, walled in books. Before its door stands Dov's
+ * sculk lock (John's idea), which keeps the door shut until a Warden Tendril is set in it, and a note from Dov saying so.
  */
 final class ArchiveVault {
     private static final int DEPTH = 9;
@@ -90,6 +95,21 @@ final class ArchiveVault {
 
         Palette palette = new Palette(shelf, polished, tiles, Blocks.REINFORCED_DEEPSLATE.defaultBlockState(), soulLantern, true,
                 Blocks.SCULK_CATALYST.defaultBlockState(), Blocks.DARK_OAK_WALL_SIGN);
-        return Rooms.vault(c, VaultKind.ARCHIVE, palette, random);
+        BlockPos door = Rooms.vault(c, VaultKind.ARCHIVE, palette, random);
+        lock(c);
+        return door;
+    }
+
+    /** The sculk lock, in the middle of the room under its first lantern, and Dov's note beside the door. */
+    private static void lock(Canvas c) {
+        c.set(5, 1, -3, Blocks.SCULK.defaultBlockState());
+        c.set(5, 2, -3, ModBlocks.ARCHIVE_LOCK.get().defaultBlockState());
+        c.set(3, 3, -1, Rooms.facing(Blocks.DARK_OAK_WALL_SIGN.defaultBlockState(), c.front));
+        if (c.level.getBlockEntity(c.pos(3, 3, -1)) instanceof SignBlockEntity sign) {
+            SignText text = sign.getFrontText();
+            for (int line = 0; line < 4; line++) text = text.setMessage(line, Component.translatable("sign.eternalblade.archive_lock." + line));
+            sign.setText(text, true);
+            sign.setWaxed(true);
+        }
     }
 }

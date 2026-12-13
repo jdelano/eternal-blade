@@ -598,6 +598,19 @@ lang.update({
     f"item.{NS}.engine_heart.lore.1": "Torn out of the engine that became Entropy. It's still beating.",
     f"item.{NS}.engine_heart.lore.2": "Set it on the pedestal outside Ilse Marrow's vault, and her door will open.",
     f"block.{NS}.heart_pedestal": "Heart Pedestal",
+    # Dov's sculk lock before the Archive's vault door, and the Warden's tendril that opens it (John's idea)
+    f"item.{NS}.warden_tendril": "Warden Tendril",
+    f"item.{NS}.warden_tendril.lore.1": "One of the tendrils a Warden hears with. It still trembles at every sound.",
+    f"item.{NS}.warden_tendril.lore.2": "Set it in the sculk lock before Dov Arkell's vault door, and his door will open.",
+    f"block.{NS}.archive_lock": "Sculk Lock",
+    f"message.{NS}.tendril_set": "The lock drinks the tendril in, and somewhere in the door a bolt draws back.",
+    f"message.{NS}.vault_door_tendril": "The door won't move: the sculk lock before it is listening for a Warden. Bring it a Warden's tendril.",
+    f"message.{NS}.archive_lock_empty": "The lock listens for the one thing that guards this city. Kill a Warden, and set its tendril here.",
+    f"message.{NS}.archive_lock_full": "The tendril is set. The door will open now for the Lumen Lens.",
+    f"sign.{NS}.archive_lock.0": "It listens for",
+    f"sign.{NS}.archive_lock.1": "the Warden. Set",
+    f"sign.{NS}.archive_lock.2": "its tendril in",
+    f"sign.{NS}.archive_lock.3": "the lock. -D.A.",
     f"message.{NS}.maelstrom_heart_repels": "The heart's storm throws you back. Only someone wearing the %s could hold on to it.",
     f"message.{NS}.maelstrom_heart_taken": "You tear the heart out of the engine. Its ring is falling, and Halcyon's storms are dying with it!",
     f"message.{NS}.halcyon_still": "The Maelstrom is still, and every storm in Halcyon has died with its heart. The sky will stay clear for a day: time to go home.",
@@ -961,6 +974,8 @@ MODIFIERS = {
     # Until the Meridian lander exists: Stellaris's lunar outposts. (Until the survey camp on the Deep Dark's edge
     # exists, the Lumen Lens's Schematic is a quest reward.)
     "schematic_dynamo_heart": (f"{NS}:schematic_dynamo_heart", False, [table("stellaris:chests/lunar_outpost"), chance(0.5)]),
+    # Every Warden a player kills drops a tendril, for the sculk lock before the Archive's vault door (John's idea)
+    "warden_tendril": (f"{NS}:warden_tendril", False, [table("minecraft:entities/warden"), {"condition": "minecraft:killed_by_player"}]),
 }
 for name, (item, replace, conds) in MODIFIERS.items():
     m = {"type": f"{NS}:add_item", "conditions": conds, "item": {"id": item}}
@@ -1028,7 +1043,7 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
-    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal"] \
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal", f"{NS}:archive_lock"] \
     + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_interface")]
@@ -1273,7 +1288,7 @@ flat_item("legend", "legend")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
 for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin",
-            "space_module", "advanced_space_module", "arc_blade_unit"] + list(LATER) + TOOLS:
+            "space_module", "advanced_space_module", "arc_blade_unit", "warden_tendril"] + list(LATER) + TOOLS:
     flat_item(iid, parent="minecraft:item/handheld" if iid in ["eternal_blade"] + TOOLS else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).
 write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture": f"{NS}:eternium"}],
@@ -1443,6 +1458,20 @@ write(f"assets/{NS}/models/block/heart_pedestal_filled.json", {"parent": "minecr
 write(f"assets/{NS}/blockstates/heart_pedestal.json", {"variants": {"heart=false": {"model": f"{NS}:block/heart_pedestal"},
                                                                      "heart=true": {"model": f"{NS}:block/heart_pedestal_filled"}}})
 item_def("heart_pedestal", f"{NS}:block/heart_pedestal")
+# Dov's sculk lock before the Archive's vault door, built like Ilse's pedestal in deepslate and sculk; set in it, the
+# Warden's tendril stands up off the seat, a cross of the sculk sensor's own tendrils. ArchiveLockBlock's shapes follow.
+lock_tex = {"particle": "minecraft:block/polished_deepslate", "tuff": "minecraft:block/polished_deepslate",
+            "copper": "minecraft:block/sculk", "seat": "minecraft:block/sculk_sensor_top"}
+write(f"assets/{NS}/models/block/archive_lock.json", {"parent": "minecraft:block/block", "textures": lock_tex, "elements": pedestal_parts})
+tendril = {"north": [0, 8, 16, 16], "south": [0, 8, 16, 16]}
+write(f"assets/{NS}/models/block/archive_lock_filled.json", {"parent": "minecraft:block/block", "textures": {
+      **lock_tex, "tendril": "minecraft:block/sculk_sensor_tendril_active"}, "elements": pedestal_parts + [
+    box((3, 10, 8), (13, 15, 8), {"north": "#tendril", "south": "#tendril"}, tendril, light_emission=10, shade=False),
+    box((8, 10, 3), (8, 15, 13), {"east": "#tendril", "west": "#tendril"}, {"east": [0, 8, 16, 16], "west": [0, 8, 16, 16]},
+        light_emission=10, shade=False)]})
+write(f"assets/{NS}/blockstates/archive_lock.json", {"variants": {"tendril=false": {"model": f"{NS}:block/archive_lock"},
+                                                                   "tendril=true": {"model": f"{NS}:block/archive_lock_filled"}}})
+item_def("archive_lock", f"{NS}:block/archive_lock")
 write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"model": f"{NS}:block/waygate_portal"},
                                                                      "axis=z": {"model": f"{NS}:block/waygate_portal", "y": 90}}})
 # The Fold's stone: dark, its cracks (a second, glowing layer) violet; the rift's seam glows the same way. Ada's lock

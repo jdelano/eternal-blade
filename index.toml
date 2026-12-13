@@ -110,7 +110,7 @@ hash = "2212e8cc225a4a5bc37c64c3333383f3f7042f10656c4f5674b9b0e6d8a91a20"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
-hash = "f5c5c177bd8ddcb4d8f080bed394e21418b02facbc6719f10a7b954f0a4470f5"
+hash = "317c83fafbbc47b4145a6183dfc343e1cfa103f09d57a977b6d0ec372b63d3cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/epilogue.json5"
@@ -174,7 +174,7 @@ hash = "9e4e1521b485dd9803273c8287ce08c08fa15f5ccc7f674801e048cbe974693b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
-hash = "82b92c574d39973db96decc60a0bc674a4df38305a439d26d4b5c6e7655bb748"
+hash = "01d86823dc0fb0d10ad7621af3c2fa4089500eab79044b2609cdfdbcce54d0fe"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/epilogue.json5"

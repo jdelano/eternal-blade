@@ -28,14 +28,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The pedestal in the hall outside Ilse Marrow's vault, where the Heart of the Engine goes. Until the heart is set on
  * it, the vault door won't open, Stormeye Anchor or no (see {@link VaultDoorBlock}). Once set, the heart stays.
  */
-public class HeartPedestalBlock extends Block {
+public class HeartPedestalBlock extends Block implements VaultLock {
     public static final MapCodec<HeartPedestalBlock> CODEC = simpleCodec(HeartPedestalBlock::new);
     public static final BooleanProperty HEART = BooleanProperty.create("heart");
     /** A plinth, a copper column and a seat, as the model draws them; and the heart on the seat. */
     private static final VoxelShape EMPTY = Shapes.or(Block.column(14, 0, 2), Block.column(8, 2, 8), Block.column(12, 8, 10));
     private static final VoxelShape FULL = Shapes.or(EMPTY, Block.column(10, 10, 16));
-    /** How near a vault door an empty pedestal keeps it shut. */
-    private static final int REACH = 5;
 
     public HeartPedestalBlock(Properties properties) {
         super(properties);
@@ -57,13 +55,14 @@ public class HeartPedestalBlock extends Block {
         return state.getValue(HEART) ? FULL : EMPTY;
     }
 
-    /** Whether an empty pedestal near this vault door is keeping it shut. */
-    public static boolean holdsShut(Level level, BlockPos door) {
-        for (BlockPos pos : BlockPos.betweenClosed(door.offset(-REACH, -2, -REACH), door.offset(REACH, 1, REACH))) {
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof HeartPedestalBlock && !state.getValue(HEART)) return true;
-        }
-        return false;
+    @Override
+    public boolean locked(BlockState state) {
+        return !state.getValue(HEART);
+    }
+
+    @Override
+    public String lockedMessage() {
+        return "message.eternalblade.vault_door_heart";
     }
 
     @Override

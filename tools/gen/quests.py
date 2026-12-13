@@ -2279,40 +2279,40 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive
-# The Lens's lanes fan out right from the journal: the Deep Dark (the survey camp's Schematic, a sculk sensor, and how
-# to move unheard), then refined glowstone, tinted glass, golden carrots and a glow ink sac. After the Archive: the
-# Warden and the last heart canisters, the ancient city's echo shards and trims, and a sculk farm. Under the Lens's
-# lanes, the records: Iron Vault's biggest disks and the Advanced Autocrafter. The journal sits left of the first
-# column, so its lines fan out.
+# One line, every step in a row (John's call): the Deep Dark, how to move unheard, the survey camp's Schematic, a
+# column of the Lens's parts (refined glowstone, tinted glass, a sculk sensor, golden carrots, glow ink), the Lens,
+# the Warden (its tendril opens the sculk lock before the vault door: John's idea), and the Archive. The last heart
+# canisters sit above the Warden. After the Archive: echo shards and the recovery compass, the Stellar Disk off them
+# (its Netherite Chips beside it), the sculk farm and the trims. Under the journal, the Advanced Autocrafter.
 P = {
-    "deep_dark": (2.25, -3),
-    "camp": (4.25, -4.5),
-    "sensor": (4.25, -3),
-    "softly": (4.25, -1.5),
-    "glowstone": (2.25, -0.75),
-    "tinted": (2.25, 0.75),
-    "carrot": (2.25, 2.25),
-    "glow_ink": (2.25, 4),
-    "relic": (8, 0.5),
-    "vault": (11.5, 0.5),
-    "warden": (14.25, -2),
-    "blue_canister": (16, -2),
-    "soul_canister": (17.75, -2),
-    "echo": (14.25, -0.25),
-    "recovery": (16, -0.25),
-    "sculk": (14.25, 1.5),
-    "trims": (14.25, 3.25),
-    "netherite_disk": (2.25, 5.75),
-    "stellar_disk": (4.25, 5.75),
-    "advanced_autocrafter": (2.25, 7.5),
-    "upgrades": (4.25, 7.5),
-    "job_requester": (4.25, 9),
+    "deep_dark": (1.75, 0),
+    "camp": (5.25, 0),
+    "sensor": (7, 0),
+    "softly": (3.5, 0),
+    "glowstone": (7, -3),
+    "tinted": (7, -1.5),
+    "carrot": (7, 1.5),
+    "glow_ink": (7, 3),
+    "relic": (9.25, 0),
+    "vault": (14, 0),
+    "warden": (11.5, 0),
+    "blue_canister": (11.5, -2),
+    "soul_canister": (13.25, -2.5),
+    "echo": (16.75, 0),
+    "recovery": (18.5, 0),
+    "sculk": (16.75, 3.25),
+    "trims": (16.75, 4.75),
+    "netherite_disk": (16.75, 1.75),
+    "stellar_disk": (18.5, 1.75),
+    "advanced_autocrafter": (1.75, 4.75),
+    "upgrades": (3.5, 4.75),
+    "job_requester": (3.5, 6.25),
 }
 c = chapter(9, "chapter_9_deep_archive", "The Deep Archive", "Dov Arkell's Archive, inside an ancient city.", EB + "lumen_lens")
 opening(c, 9, "chapter_8_beyond_the_sky/vault", "Dov Arkell", [
     "Dov kept the Meridian's records in the Archive, inside an ancient city, where the sculk listens and the Warden comes for anyone who makes a sound. The plans for the Eternal Forge are there, and the last page of the Codex.",
     "",
-    "His Schematic is at the Meridian's survey camp on the Deep Dark's edge. The Lumen Lens he built lets you see in the dark and walk unheard."], -2.5, 2)
+    "His Schematic is at the Meridian's survey camp on the Deep Dark's edge. The Lumen Lens he built lets you see in the dark and walk unheard."])
 C1, C4, C6, C7 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_6_half_life/", "chapter_7_halcyon/"
 
 # The Deep Dark
@@ -2324,10 +2324,10 @@ c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
     icon="minecraft:sculk_shrieker")
 c.q("camp", *P["camp"], "The Survey Camp", [
     "The Meridian surveyed the Deep Dark from a camp at its edge, and Dov left his Schematic there when they pulled out."],
-    [item(EB + "schematic_lumen_lens")], deps=["deep_dark"], rewards=[levels(2)], shape="diamond")
+    [item(EB + "schematic_lumen_lens")], deps=["softly"], rewards=[levels(2)], shape="diamond")
 c.q("sensor", *P["sensor"], "Sculk Sensors", [
     "A sculk sensor hears every vibration nearby (a footstep, a door, an arrow landing) and gives a redstone signal. It only drops whole to a Silk Touch tool. The Lens takes one."],
-    [item("minecraft:sculk_sensor")], deps=["deep_dark"], rewards=[levels(2)])
+    [item("minecraft:sculk_sensor")], deps=["camp"], rewards=[levels(2)])
 c.q("softly", *P["softly"], "Treading Softly", [
     "Sneaking makes no vibrations, and wool soaks them up: walk on carpet and nothing hears you. A sculk shrieker that hears you sends out a warning and covers you in Darkness, and at the fourth warning the Warden digs its way up.",
     "",
@@ -2337,29 +2337,31 @@ c.q("softly", *P["softly"], "Treading Softly", [
 # Light in the dark
 c.q("glowstone", *P["glowstone"], "Refined Glowstone", [
     "Glowstone dust, from the Nether's ceilings, pressed with osmium in the Osmium Compressor makes Refined Glowstone. The Lens takes two."],
-    [item("mekanism:ingot_refined_glowstone", 2)], deps=["journal", C6 + "compressor"], rewards=[levels(2)])
+    [item("mekanism:ingot_refined_glowstone", 2)], deps=["camp", C6 + "compressor"], rewards=[levels(2)])
 c.q("tinted", *P["tinted"], "Tinted Glass", ["A glass block in four amethyst shards makes two tinted glass, which lets no light through. The Lens takes two."],
-    [item("minecraft:tinted_glass", 2)], deps=["journal", C1 + "amethyst"], rewards=[levels(1)])
+    [item("minecraft:tinted_glass", 2)], deps=["camp", C1 + "amethyst"], rewards=[levels(1)])
 c.q("carrot", *P["carrot"], "Golden Carrots", [
     "A carrot in eight gold nuggets. Brewed into an Awkward Potion it makes a Potion of Night Vision. The Lens takes one."],
-    [item("minecraft:golden_carrot", 2)], deps=["journal"], rewards=[levels(1)])
+    [item("minecraft:golden_carrot", 2)], deps=["camp"], rewards=[levels(1)])
 c.q("glow_ink", *P["glow_ink"], "Glow Ink", ["Glow squids live in dark water deep underground, and drop glow ink sacs. The Lens takes one."],
-    [item("minecraft:glow_ink_sac")], deps=["journal"], rewards=[levels(1)])
+    [item("minecraft:glow_ink_sac")], deps=["camp"], rewards=[levels(1)])
 relic_quest(c, "lumen_lens", "Lumen Lens", *P["relic"], [
     "The Schematic, two tinted glass, two Refined Glowstone ingots, a golden carrot, a sculk sensor, a glow ink sac and an Ultimate Control Circuit.",
     "",
     "Night vision, no Darkness or Blindness, and the sculk can't hear you."],
-    ["camp", "sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
+    ["sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
 vault_quest(c, 9, *P["vault"], "The Archive", [
-    "Find an ancient city. In its middle, near the great portal, deepslate stairs lead down into the Archive's reading room. The sculk has got into it: its shriekers can still call the Warden."],
-    [structure("minecraft:ancient_city", "Enter an ancient city")], ["relic"])
+    "Find an ancient city. In its middle, near the great portal, deepslate stairs lead down into the Archive's reading room. The sculk has got into it: its shriekers can still call the Warden. Set the Warden's tendril in the sculk lock before the vault door, and the door opens for the Lumen Lens."],
+    [structure("minecraft:ancient_city", "Enter an ancient city")], ["warden"])
 
 # The city
 c.q("warden", *P["warden"], "The Warden", [
     "The Warden is blind and hunts by sound and smell. It has 500 health, hits through any armor, and its sonic boom goes through walls and shields alike. Even a MekaSuit only softens it.",
     "",
-    "With the Lens on, it can't hear you coming. It drops a Miniature Blue Heart."],
-    [kill("minecraft:warden")], deps=["vault"], optional=True, rewards=[levels(10)], icon="minecraft:sculk_catalyst")
+    "To bring one up, take the Lens off by a shrieker: at its fourth warning a Warden digs its way out of the ground. Put the Lens back on, and it can't hear you coming.",
+    "",
+    "Dov sealed the Archive with a lock that listens for the Warden: every Warden a player kills drops a tendril, and the lock before his vault door opens for nothing else. It drops a Miniature Blue Heart too."],
+    [kill("minecraft:warden"), item(EB + "warden_tendril")], deps=["relic"], rewards=[levels(10)], icon="minecraft:sculk_catalyst")
 c.q("blue_canister", *P["blue_canister"], "Blue Heart Canister", [
     "The green canister, a Miniature Blue Heart, a block of netherite and an amethyst shard."],
     [item("bhc:blue_heart_canister")], deps=["warden", C6 + "green_canister"], optional=True, rewards=[levels(3)])
@@ -2380,10 +2382,10 @@ c.q("trims", *P["trims"], "Ward and Silence", [
 # The records
 c.q("netherite_disk", *P["netherite_disk"], "Bigger Disks", [
     "Each storage chip is three chips of the tier below with a circuit, redstone and the tier's material: iron, gold, diamond, then netherite (diamonds and a netherite ingot). Iron takes a Vault Circuit; the rest take an Advanced Vault Circuit (two Vault Circuits, a diamond, gold and nether quartz make two). A Netherite Storage Disk holds 262,144 items of 256 kinds. Sneak-use an empty disk in the air to get its parts back."],
-    [item("ironvault:netherite_storage_disk")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
+    [item("ironvault:netherite_storage_disk")], deps=["journal", C4 + "netherite"], rewards=[levels(3)], hide_lines=True)
 c.q("stellar_disk", *P["stellar_disk"], "Stellar Disks", [
     "Three Netherite Chips, four End Crystals, a Nether Star and a Stellar Vault Circuit (two Advanced Vault Circuits, two of the city's Echo Shards and netherite scrap) make a Stellar Chip, and its disk holds 1,048,576 items of 512 kinds. Galactic and Cosmic chips go further still. A Fluid Disk Housing (copper, a glass pane and a bucket) makes a fluid disk from the same chip instead."],
-    [item("ironvault:stellar_storage_disk")], deps=["netherite_disk", C6 + "wither", "chapter_5_wyrms_hoard/end_crystal"], rewards=[levels(5)])
+    [item("ironvault:stellar_storage_disk")], deps=["echo", "netherite_disk", C6 + "wither", "chapter_5_wyrms_hoard/end_crystal"], rewards=[levels(5)])
 c.q("advanced_autocrafter", *P["advanced_autocrafter"], "Advanced Autocrafter", [
     "Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Advanced Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter. It crafts four times as fast, works on up to four steps of a job at once, and queues 32 jobs."],
     [item("ironvault:advanced_autocrafter")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])

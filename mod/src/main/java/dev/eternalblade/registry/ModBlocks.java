@@ -3,6 +3,7 @@ package dev.eternalblade.registry;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.power.PowerSourceBlock;
 import dev.eternalblade.power.UplinkBlock;
+import dev.eternalblade.block.ArchiveLockBlock;
 import dev.eternalblade.block.HeartPedestalBlock;
 import dev.eternalblade.block.FoldPortalBlock;
 import dev.eternalblade.block.MaelstromHeartBlock;
@@ -100,6 +101,10 @@ public final class ModBlocks {
     public static final DeferredBlock<HeartPedestalBlock> HEART_PEDESTAL = BLOCKS.registerBlock("heart_pedestal", HeartPedestalBlock::new,
             () -> unbreakable().mapColor(MapColor.TERRACOTTA_GRAY).noOcclusion().sound(SoundType.TUFF_BRICKS)
                     .lightLevel(state -> state.getValue(HeartPedestalBlock.HEART) ? 12 : 0));
+    /** The sculk lock before Dov Arkell's vault door: the door opens once a Warden Tendril is set in it. */
+    public static final DeferredBlock<ArchiveLockBlock> ARCHIVE_LOCK = BLOCKS.registerBlock("archive_lock", ArchiveLockBlock::new,
+            () -> unbreakable().mapColor(MapColor.DEEPSLATE).noOcclusion().sound(SoundType.DEEPSLATE_BRICKS)
+                    .lightLevel(state -> state.getValue(ArchiveLockBlock.TENDRIL) ? 6 : 0));
 
     // The Fold (see dev.eternalblade.fold.Fold): Entropy's stone, which nothing can break, and Ada's lock and cell.
     /** The Fold's ground: dark stone, split with violet light. */

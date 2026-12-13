@@ -13,8 +13,8 @@
 	quests: [
 		{
 			id: "0824A4FDF9BF90D8",
-			x: -2.5,
-			y: 2,
+			x: 0,
+			y: 0,
 			shape: "rsquare",
 			size: 1.5,
 			dependencies: ["02C9E124B9CA168E"],
@@ -63,12 +63,9 @@
 		},
 		{
 			id: "75D2BC1092A2B2B8",
-			x: 2.25,
-			y: -3,
+			x: 1.75,
+			y: 0,
 			dependencies: ["0824A4FDF9BF90D8"],
-			dep_control_pts: {
-				"0824A4FDF9BF90D8": [-0.4881, 0.7619, 1.0952, -0.9048]
-			},
 			icon: {
 				id: "minecraft:sculk_shrieker",
 				count: 1
@@ -116,10 +113,10 @@
 		},
 		{
 			id: "2621F230C7ACBC61",
-			x: 4.25,
-			y: -4.5,
+			x: 5.25,
+			y: 0,
 			shape: "diamond",
-			dependencies: ["75D2BC1092A2B2B8"],
+			dependencies: ["21C6909911AEA9BB"],
 			tasks: [
 				{
 					id: "46A24CBB5D4C74B4",
@@ -159,9 +156,9 @@
 		},
 		{
 			id: "1439A200C1F8FCC7",
-			x: 4.25,
-			y: -3,
-			dependencies: ["75D2BC1092A2B2B8"],
+			x: 7,
+			y: 0,
+			dependencies: ["2621F230C7ACBC61"],
 			tasks: [
 				{
 					id: "2B40A244632278EF",
@@ -201,8 +198,8 @@
 		},
 		{
 			id: "21C6909911AEA9BB",
-			x: 4.25,
-			y: -1.5,
+			x: 3.5,
+			y: 0,
 			dependencies: ["75D2BC1092A2B2B8"],
 			icon: {
 				id: "minecraft:sculk_shrieker",
@@ -241,9 +238,9 @@
 		},
 		{
 			id: "60AE85CFAB2DBF83",
-			x: 2.25,
-			y: -0.75,
-			dependencies: ["0824A4FDF9BF90D8", "2B1FFA8ED659A5CE"],
+			x: 7,
+			y: -3,
+			dependencies: ["2621F230C7ACBC61", "2B1FFA8ED659A5CE"],
 			tasks: [
 				{
 					id: "7FCCCE271EB1C261",
@@ -284,9 +281,9 @@
 		},
 		{
 			id: "0E7CE6EFDB849AF3",
-			x: 2.25,
-			y: 0.75,
-			dependencies: ["0824A4FDF9BF90D8", "5DF8486D25D5F81F"],
+			x: 7,
+			y: -1.5,
+			dependencies: ["2621F230C7ACBC61", "5DF8486D25D5F81F"],
 			tasks: [
 				{
 					id: "76470DAC6744FBB9",
@@ -326,9 +323,9 @@
 		},
 		{
 			id: "6426A6A307F56662",
-			x: 2.25,
-			y: 2.25,
-			dependencies: ["0824A4FDF9BF90D8"],
+			x: 7,
+			y: 1.5,
+			dependencies: ["2621F230C7ACBC61"],
 			tasks: [
 				{
 					id: "21F53B33188CAD43",
@@ -368,9 +365,9 @@
 		},
 		{
 			id: "15217EF303313BF2",
-			x: 2.25,
-			y: 4,
-			dependencies: ["0824A4FDF9BF90D8"],
+			x: 7,
+			y: 3,
+			dependencies: ["2621F230C7ACBC61"],
 			tasks: [
 				{
 					id: "08980A87482BBC63",
@@ -409,16 +406,11 @@
 		},
 		{
 			id: "530A1F9F9776E8C7",
-			x: 8,
-			y: 0.5,
+			x: 9.25,
+			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["2621F230C7ACBC61", "1439A200C1F8FCC7", "60AE85CFAB2DBF83", "0E7CE6EFDB849AF3", "6426A6A307F56662", "15217EF303313BF2", "6E71AED4B56D48EF"],
-			dep_control_pts: {
-				"2621F230C7ACBC61": [6.3571, -1.9762, 7.6071, -0.3095],
-				"6426A6A307F56662": [5.0238, 2.5238, 6.9405, 1.9405],
-				"15217EF303313BF2": [5.0238, 3.6905, 6.9405, 2.5238]
-			},
+			dependencies: ["1439A200C1F8FCC7", "60AE85CFAB2DBF83", "0E7CE6EFDB849AF3", "6426A6A307F56662", "15217EF303313BF2", "6E71AED4B56D48EF"],
 			tasks: [
 				{
 					id: "50F7B6360FB23964",
@@ -458,11 +450,11 @@
 		},
 		{
 			id: "72E4E73F6D8A11E5",
-			x: 11.5,
-			y: 0.5,
+			x: 14,
+			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["530A1F9F9776E8C7"],
+			dependencies: ["33BE06C587E9D370"],
 			icon: {
 				id: "eternalblade:vault_door_9",
 				count: 1
@@ -502,10 +494,9 @@
 		},
 		{
 			id: "33BE06C587E9D370",
-			x: 14.25,
-			y: -2,
-			dependencies: ["72E4E73F6D8A11E5"],
-			optional: true,
+			x: 11.5,
+			y: 0,
+			dependencies: ["530A1F9F9776E8C7"],
 			icon: {
 				id: "minecraft:sculk_catalyst",
 				count: 1
@@ -516,6 +507,15 @@
 					type: "kill",
 					entity: "minecraft:warden",
 					value: 1
+				},
+				{
+					id: "21C2042511CF077A",
+					type: "item",
+					item: {
+						id: "eternalblade:warden_tendril",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
@@ -546,7 +546,7 @@
 		},
 		{
 			id: "66353BDDD8DB73B9",
-			x: 16,
+			x: 11.5,
 			y: -2,
 			dependencies: ["33BE06C587E9D370", "1923CD7A4D9CC39A"],
 			optional: true,
@@ -588,8 +588,8 @@
 		},
 		{
 			id: "75AB5ECBF09B24A8",
-			x: 17.75,
-			y: -2,
+			x: 13.25,
+			y: -2.5,
 			dependencies: ["66353BDDD8DB73B9"],
 			optional: true,
 			tasks: [
@@ -631,8 +631,8 @@
 		},
 		{
 			id: "0C99A7A89C5E34A6",
-			x: 14.25,
-			y: -0.25,
+			x: 16.75,
+			y: 0,
 			dependencies: ["72E4E73F6D8A11E5"],
 			tasks: [
 				{
@@ -673,8 +673,8 @@
 		},
 		{
 			id: "0001CA143186C7AD",
-			x: 16,
-			y: -0.25,
+			x: 18.5,
+			y: 0,
 			dependencies: ["0C99A7A89C5E34A6"],
 			tasks: [
 				{
@@ -715,8 +715,8 @@
 		},
 		{
 			id: "27B80058FF965A9F",
-			x: 14.25,
-			y: 1.5,
+			x: 16.75,
+			y: 3.25,
 			dependencies: ["72E4E73F6D8A11E5"],
 			optional: true,
 			tasks: [
@@ -768,8 +768,8 @@
 		},
 		{
 			id: "0F14C1F4A46E7E9F",
-			x: 14.25,
-			y: 3.25,
+			x: 16.75,
+			y: 4.75,
 			dependencies: ["72E4E73F6D8A11E5"],
 			optional: true,
 			tasks: [
@@ -811,12 +811,13 @@
 		},
 		{
 			id: "0A4282F2A3C6038F",
-			x: 2.25,
-			y: 5.75,
+			x: 16.75,
+			y: 1.75,
 			dependencies: ["0824A4FDF9BF90D8", "0BE2AC2FA86F0A37"],
 			dep_control_pts: {
-				"0824A4FDF9BF90D8": [-0.4881, 3.6786, 1.0952, 4.9286]
+				"0824A4FDF9BF90D8": [6.0119, 1.0119, 11.5952, 1.5952]
 			},
+			hide_dependency_lines: true,
 			tasks: [
 				{
 					id: "285968022EEB638E",
@@ -855,9 +856,9 @@
 		},
 		{
 			id: "06A57B5F4788E1F8",
-			x: 4.25,
-			y: 5.75,
-			dependencies: ["0A4282F2A3C6038F", "3E7F61C4F19811F1", "11D717A2248E3538"],
+			x: 18.5,
+			y: 1.75,
+			dependencies: ["0C99A7A89C5E34A6", "0A4282F2A3C6038F", "3E7F61C4F19811F1", "11D717A2248E3538"],
 			tasks: [
 				{
 					id: "63D38622921B6154",
@@ -896,12 +897,9 @@
 		},
 		{
 			id: "2B76D06F8E412252",
-			x: 2.25,
-			y: 7.5,
+			x: 1.75,
+			y: 4.75,
 			dependencies: ["0824A4FDF9BF90D8", "0BE2AC2FA86F0A37"],
-			dep_control_pts: {
-				"0824A4FDF9BF90D8": [-0.4881, 4.2619, 1.0952, 6.0952]
-			},
 			tasks: [
 				{
 					id: "3EAC10F252A0C240",
@@ -941,8 +939,8 @@
 		},
 		{
 			id: "49E3CD4F0E8A556A",
-			x: 4.25,
-			y: 7.5,
+			x: 3.5,
+			y: 4.75,
 			dependencies: ["2B76D06F8E412252"],
 			tasks: [
 				{
@@ -991,8 +989,8 @@
 		},
 		{
 			id: "041B4232680567DF",
-			x: 4.25,
-			y: 9,
+			x: 3.5,
+			y: 6.25,
 			dependencies: ["2B76D06F8E412252"],
 			optional: true,
 			tasks: [
