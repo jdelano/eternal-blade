@@ -482,6 +482,10 @@ its metal would cross the chapter, that line shows only while the quest is point
 | MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
 | Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set's shield takes every hit first, in every dimension | 0 while the shield holds (4.4 once it's empty) |
 
+- **Diamond armor comes only from the chain** (John's call): armorers no longer sell it (their level 4 and 5 trades were
+  only enchanted diamond armor, so those levels now add none), and the companion mod's `remove_items` loot modifier
+  takes it out of every loot table, chests and mobs' gear included (the `eternalblade:not_in_loot` tag; both written
+  by `tools/gen/armor_chain.py`). Weaponsmiths and toolsmiths still sell enchanted diamond swords, axes and tools.
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
@@ -1084,7 +1088,7 @@ copy items, which the Epilogue's last quest gives instead (see [The Epilogue](#t
 | Creative Fluid Tank | Mekanism | Ultimate Fluid Tank | Unlimited amount of one fluid, set from its slot |
 | Creative Chemical Tank | Mekanism | Ultimate Chemical Tank | Unlimited amount of one chemical, antimatter included |
 | Infinite Power Card | MFFS | Fortron Capacitor | Unlimited power for a force field's capacitor |
-| Creative Rocket | Stellaris | Rocket | A rocket that comes fueled (check in game whether it ever needs more) |
+| Creative Rocket | Stellaris | Rocket | A rocket that never needs fuel (John's call). Stellaris's own comes with three launches' fuel and lands as a plain Rocket; the companion mod keeps its tank full and gives it back as a Creative Rocket (`compat/stellaris/CreativeRocket`) |
 | Creative Space Suit Helmet | Stellaris | Space Suit Helmet | Oxygen and power that never run out |
 | Creative Jetpack | Iron Jetpacks | Emerald Jetpack | Flight on no power |
 | Creative Dragon Meal | Ice and Fire | Dragon Meal | Tames any dragon at once |
@@ -1846,9 +1850,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** decided and built: Creative Essence from a Core, then every creative item but the three
    copiers from Creative Essence and its best survival version, at a crafting table (see [What the Cores
-   make](#what-the-cores-make)). Still open: whether the Creative Rocket ever needs fuel.
-7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
-   out of trades and loot.
+   make](#what-the-cores-make)). The Creative Rocket never needs fuel (decided and built).
+7. **Chests that scale with the player:** Lootr rolls each player's own copy of a chest when they first open it, with
+   them in the loot context, so a loot modifier could suit it to how far they've got (say, the chapter the quest book
+   has them in): hold back finds from later chapters, or add some of their chapter's materials. Not yet decided.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:
    five Eternium Ingots round a Netherite Furnace in the Eternal Forge.
 9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their

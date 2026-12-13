@@ -1,4 +1,5 @@
-# The armor and sword chains' recipes and Froststeel's removal, written into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
+# The armor and sword chains' recipes, diamond armor's removal from trades and loot, and Froststeel's removal, written
+# into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
 #
 # Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player (a sword's in
 # its hilt, where the stick goes), and Cucumber's shaped_transfer_damage recipe (the one Mystical Agriculture uses for
@@ -99,6 +100,17 @@ for r in ["blast_froststeel_item", "blast_raw_froststeel", "blast_shiverstone_fr
     write(f"undergarden/recipe/{r}.json", NEVER)
 write("undergarden/worldgen/placed_feature/froststeel_ore.json", {"feature": "undergarden:froststeel_ore",
       "placement": [{"type": "minecraft:count", "count": 0}, {"type": "minecraft:in_square"}, {"type": "minecraft:biome"}]})
+
+# Diamond armor comes only from the chain (John's call), never ready-made. Armorers' level 4 and 5 trades were nothing but
+# enchanted diamond armor, so those levels now add no trades; the tags keep #common_smith (empty in vanilla) for anything
+# a mod adds there. The companion mod's remove_items loot modifier takes it out of every loot table: chests (Lootr's
+# too), mobs' gear, fishing and archaeology.
+for level in [4, 5]:
+    write(f"minecraft/tags/villager_trade/armorer/level_{level}.json",
+          {"replace": True, "values": [f"#minecraft:common_smith/level_{level}"]})
+write("eternalblade/tags/item/not_in_loot.json", {"values": [f"minecraft:diamond_{slot}" for slot in SLOTS]})
+write("eternalblade/loot_modifiers/remove_not_in_loot.json",
+      {"type": "eternalblade:remove_items", "conditions": [], "tag": "eternalblade:not_in_loot"})
 
 # JEI hides what can't be had.
 FROSTSTEEL_ITEMS = [f"undergarden:{i}" for i in ["froststeel_ingot", "froststeel_nugget", "raw_froststeel", "froststeel_block",

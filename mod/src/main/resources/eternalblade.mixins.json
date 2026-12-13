@@ -6,6 +6,7 @@
   "mixins": [
     "compat.mekanism.ItemMekaSuitArmorAccessor",
     "compat.mekanism.ModuleHelperMixin",
+    "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",

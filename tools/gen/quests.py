@@ -2540,7 +2540,7 @@ EPILOGUE_OUTER = [
      "mffs:infinite_power_card", None),
     ("gadget_battery", "Upgrade: Creative Battery", "Mining Gadgets', from an Upgrade: Battery, Tier 3. Fitted to a Mining Gadget, it never needs charging.",
      "mininggadgets:upgrade_battery_creative", None),
-    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It comes fueled.",
+    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It never needs fuel, and it comes back a Creative Rocket wherever it lands.",
      "stellaris:creative_rocket", None),
     ("helmet", "Creative Space Suit Helmet", "Stellaris's, from a Space Suit Helmet. Its oxygen and power never run out.",
      "stellaris:creative_space_suit_helmet", None),
