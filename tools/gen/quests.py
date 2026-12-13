@@ -1457,70 +1457,71 @@ FISSILE_PROGRAM = (
 )
 
 # ---------------------------------------------------------------- 6. Half-Life
-# Chemistry runs across the top: the reaction chamber makes substrate, the condensentrator liquefies its ethene for
-# plastics (up to the Filter), and sulfur turns into sulfuric acid through the oxidizer and infuser. The Filter's own
-# lane is the middle row: lead, the suit, the dungeon and the Schematic. Below it, uranium to yellowcake, then refined
-# obsidian into Ultimate circuits, the compressor and the dissolution chamber, which with the acid and fluorite make
-# hydrofluoric acid; the centrifuge turns it all into fissile fuel. Super Factory Manager runs the fuel line: its quest,
-# after the condensentrator, gives Oren's programmed disk, and the acid waits for it. The reactor, turbine and waste
-# reprocessing run up the right side, with Integrated Dynamics (optional) off the reactor: the reactor goes in the mining dimension, and a Quantum Entangloporter sends its power home. Along
-# the bottom, MFFS builds up to a Wither-proof force field, the cage for the Wither. Across the top left, Mystical
-# Agriculture's next two tiers of essence and armor.
+# One story line across the middle (John's call): the Infusion Crystal, Prudentium and Tertium essence and armor, the
+# dungeon, the Schematic, the Filter, the cage, the Wither (whose withering the Filter keeps off) and the reactor hall,
+# whose door takes the Wither's Nether Star. The swords sit above the armor, Mystical Agriculture's extras below it.
+# Above: the reaction chamber, substrate and the condensentrator's ethene make plastics for the Filter; over them,
+# sulfur turns into sulfuric acid through the oxidizer and infuser, run by Oren's Factory Manager disk, and fluorite
+# comes down right of the vault. Below: MFFS builds up to the Wither-proof field for the cage, and under it refined
+# obsidian makes Ultimate circuits and the compressor's ingots. Right of the vault, the fuel and the reactor: the
+# dissolution chamber and centrifuge, hydrofluoric acid and yellowcake into fissile fuel, then lead and the Hazmat suit
+# (John's call: the suit starts the reactor), the casing, the reactor and turbine in the mining dimension, the
+# entangloporter home, waste reprocessing, and Integrated Dynamics (optional) off the reactor.
 P = {
-    "lead": (1.75, 0),
-    "geiger": (3.5, 0),
-    "hazmat": (3.5, -1.5),
-    "dungeon": (7, -1.5),
-    "schematic": (10.5, -1.5),
-    "dynamic_tank": (1.75, -3.25),
-    "prc": (3.5, -4.75),
+    "lead": (25, -1.5),
+    "geiger": (26.75, -1.5),
+    "hazmat": (26.75, 1.75),
+    "dungeon": (10.5, 0),
+    "schematic": (12.25, 0),
+    "dynamic_tank": (1.75, -3),
+    "prc": (3.5, -3),
     "bio_fuel": (1.75, -1.5),
-    "substrate": (5.25, -4.75),
-    "condensentrator": (8.75, -4.75),
-    "plastics": (10.5, -6.25),
-    "sulfur": (5.25, -3.25),
-    "oxidizer": (7, -3.25),
-    "chem_infuser": (8.75, -3.25),
-    "acid": (10.5, -3.25),
-    "refined_obsidian": (1.75, 3.5),
-    "atomic": (3.5, 3.75),
-    "ultimate": (5.25, 3.75),
-    "compressor": (3.5, 5.25),
-    "ro_ingots": (5.25, 5.25),
-    "dissolution": (7.5, 5.25),
-    "fluorite": (12.25, -1.5),
-    "hf": (12.25, 5.25),
-    "uranium": (1.75, 1.5),
-    "yellowcake": (3.5, 2.25),
-    "centrifuge": (7, 3.75),
-    "fissile": (14, 3.75),
-    "reactor_casing": (15.75, 3.75),
-    "fission": (17.5, 3.75),
-    "turbine_shell": (17.5, 5.25),
-    "turbine": (19.25, 5.25),
-    "barrel": (19.25, 2.25),
-    "bronze": (17.5, -3.5),
-    "activator": (19.25, -1.75),
-    "waste": (19.25, 0),
-    "focus_matrix": (0.75, 7),
-    "deriver": (2.5, 7),
-    "capacitor": (4.25, 7),
-    "projector": (6, 7),
-    "reinforced_field": (7.75, 7),
-    "cage": (9.5, 7),
-    "wither": (11.25, 7),
-    "wither_model": (13, 7),
-    "green_canister": (11.25, 8.5),
-    "mining": (15.75, 2.25),
-    "entangloporter": (21, 5.25),
-    "crystal": (1.75, -6.5),
-    "altar": (3.5, -8),
-    "prudentium": (3.5, -6.5),
-    "prudentium_armor": (5.25, -6.5),
-    "tertium": (5.25, -8),
-    "tertium_armor": (7, -7.25),
-    "relic": (13.5, -6.75),
-    "vault": (16.5, -6.75),
+    "substrate": (5.25, -3),
+    "condensentrator": (7, -3),
+    "plastics": (10.5, -1.5),
+    "sulfur": (5.25, -4.5),
+    "oxidizer": (7, -4.5),
+    "chem_infuser": (8.75, -4.5),
+    "acid": (10.5, -4.5),
+    "refined_obsidian": (1.75, 4.5),
+    "atomic": (3.5, 4.5),
+    "ultimate": (5.25, 4.5),
+    "compressor": (3.5, 6),
+    "ro_ingots": (5.25, 6),
+    "dissolution": (21.5, 3.25),
+    "fluorite": (23.25, -4.5),
+    "hf": (23.25, 1.75),
+    "uranium": (23.25, 6.25),
+    "yellowcake": (25, 4.75),
+    "centrifuge": (21.5, 4.75),
+    "fissile": (25, 3.25),
+    "reactor_casing": (26.75, 3.25),
+    "fission": (28.5, 3.25),
+    "turbine_shell": (28.5, 4.75),
+    "turbine": (30.25, 4.75),
+    "barrel": (30.25, 1.75),
+    "bronze": (30.25, -1.5),
+    "activator": (32, -1.5),
+    "waste": (32, 1.75),
+    "focus_matrix": (1.75, 3),
+    "deriver": (3.5, 3),
+    "capacitor": (5.25, 3),
+    "projector": (7, 3),
+    "reinforced_field": (14, 1.75),
+    "cage": (16.75, 0),
+    "wither": (18.5, 0),
+    "wither_model": (18.5, -1.75),
+    "green_canister": (18.5, 1.75),
+    "mining": (25, 1.75),
+    "entangloporter": (32, 4.75),
+    "crystal": (1.75, 0),
+    "altar": (3.5, 1.5),
+    "prudentium": (3.5, 0),
+    "prudentium_armor": (5.25, 0),
+    "tertium": (7, 0),
+    "tertium_armor": (8.75, 0),
+    "relic": (14.5, 0),
+    "vault": (21, 0),
 }
 c = chapter(6, "chapter_6_half_life", "Half-Life", "Oren Vask's bunker, at the bottom of a dungeon, and its sealed reactor hall.", EB + "leadheart_filter")
 opening(c, 6, "chapter_5_wyrms_hoard/vault", "Oren Vask", [
@@ -1533,24 +1534,26 @@ C1, C2, C3, C4, C5 = ("chapter_1_salt_and_iron/", "chapter_2_root_and_rot/", "ch
 # The Filter's own lane: lead, the suit and the bunker
 c.q("lead", *P["lead"], "Lead", [
     "Lead ore is common underground, from deep in the deepslate up to about sea level. Smelt it, or enrich it for twice as much. The suit, the Filter, the reactor and the centrifuge all take lead, so keep digging."],
-    [tag("c:ingots/lead", 32, "Lead ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_lead")
+    [tag("c:ingots/lead", 32, "Lead ingots")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:ingot_lead")
 c.q("geiger", *P["geiger"], "Measuring Radiation", [
     "A Geiger Counter (four lead around a Basic Control Circuit) reads the radiation where you stand. A Dosimeter (four lead around redstone) reads how much you've taken in.",
     "",
     "Radioactive gas or waste that escapes a pipe or tank leaves the ground around it radioactive for a long time. Keep both in your pocket once you start working with uranium."],
     [item("mekanism:geiger_counter"), item("mekanism:dosimeter")], deps=["lead", C1 + "circuit"], rewards=[levels(1)])
 c.q("hazmat", *P["hazmat"], "Hazmat Suit", [
-    "Five lead and an orange dye make the mask, eight the gown, seven the pants; the boots take four lead and a black dye. Radiation goes straight through ordinary armor. A full hazmat suit keeps you safe in the bunker's upper rooms."],
+    "Five lead and an orange dye make the mask, eight the gown, seven the pants; the boots take four lead and a black dye. Radiation goes straight through ordinary armor. A full hazmat suit keeps you safe around a reactor and its fuel, your own or Oren's: wear it in his bunker's upper rooms."],
     [item("mekanism:hazmat_mask"), item("mekanism:hazmat_gown"), item("mekanism:hazmat_pants"), item("mekanism:hazmat_boots")],
     deps=["lead"], rewards=[levels(3)])
 c.q("dungeon", *P["dungeon"], "Into the Deep", [
-    "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one: a ladder down from somewhere on its lowest floor."],
-    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat"], rewards=[levels(3)], icon="minecraft:spawner")
+    "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one: a ladder down from somewhere on its lowest floor.",
+    "",
+    "His reactor is still running, and its radiation reaches the bunker's upper rooms. Go down in a Hazmat suit: it's four pieces of lead and dye, and the Hazmat Suit quest, by the reactor, shows how."],
+    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["tertium_armor"], rewards=[levels(3)], icon="minecraft:spawner")
 c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep the suit on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
 # A chemical tank, which the reaction chamber and the machines after it are built around; its line from the journal shows on hover
-c.q("tank", 2.0, -5.0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
+c.q("tank", 3.5, -4.5, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
     [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)], hide_lines=True)
 
 # Plastics
@@ -1583,7 +1586,7 @@ c.q("oxidizer", *P["oxidizer"], "Chemical Oxidizer", [
 c.q("chem_infuser", *P["chem_infuser"], "Chemical Infuser", [
     "Four Infused Alloy, two Basic Control Circuits, two Basic Chemical Tanks and a Steel Casing. It mixes two gases into a third. You'll want three: two for the acid's two steps, and one for the uranium later."],
     [item("mekanism:chemical_infuser")], deps=["oxidizer", C1 + "steel_casing"], rewards=[levels(2)])
-c.q("sfm", 10.5, -4.75, "A Factory Manager", [
+c.q("sfm", 8.75, -3, "A Factory Manager", [
     "Oren ran his fuel line from one Factory Manager, and left its program behind: this quest's disk. A manager (chests and Inventory Cables around a repeater) moves items, fluids and Mekanism's gases between every block its Inventory Cables touch, as its disk says. The Label Gun (signs, dyes and sticks) names the blocks.",
     "",
     "The line: an Electrolytic Separator; a Rotary Condensentrator set to decondense; two Chemical Oxidizers, one for sulfur and one for yellowcake; three Chemical Infusers, for sulfur trioxide, sulfuric acid and uranium hexafluoride; the Dissolution Chamber and the Isotopic Centrifuge. Add Water Tanks (Super Factory Manager's: iron bars, water buckets and a pressure plate), each beside two water sources, a chest for sulfur dust, fluorite and yellowcake, and two chemical tanks, for the fuel and the spare hydrogen.",
@@ -1626,12 +1629,12 @@ c.q("hf", *P["hf"], "Hydrofluoric Acid", [
     [check("Hydrofluoric acid is flowing")], deps=["fluorite", "dissolution"], rewards=[levels(3)], icon="mekanism:fluorite_gem")
 c.q("uranium", *P["uranium"], "Uranium", [
     "Uranium ore is deep, below Y 8, and most of it is buried, out of sight from any cave. Smelt the raw uranium, or process it, into ingots."],
-    [tag("c:raw_materials/uranium", 16, "Raw uranium")], deps=["journal"], rewards=[levels(1)], icon="mekanism:raw_uranium")
+    [tag("c:raw_materials/uranium", 16, "Raw uranium")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:raw_uranium")
 c.q("yellowcake", *P["yellowcake"], "Yellowcake", ["Enrich a uranium ingot into two yellowcake."],
     [item("mekanism:yellow_cake_uranium", 8)], deps=["uranium", C1 + "enrichment"], rewards=[levels(1)])
 c.q("centrifuge", *P["centrifuge"], "Isotopic Centrifuge", [
     "Two Ultimate Control Circuits, six lead and a Basic Chemical Tank. It spins one isotope out of a gas: fissile fuel from uranium hexafluoride, and plutonium from nuclear waste."],
-    [item("mekanism:isotopic_centrifuge")], deps=["ultimate", "lead"], rewards=[levels(3)])
+    [item("mekanism:isotopic_centrifuge")], deps=["dissolution"], rewards=[levels(3)])
 c.q("fissile", *P["fissile"], "Fissile Fuel", [
     "Oxidize yellowcake into uranium oxide. In a Chemical Infuser, uranium oxide and hydrofluoric acid make twice as much uranium hexafluoride, and the centrifuge turns that into fissile fuel, one for one. One yellowcake comes out as 500 mB of fuel.",
     "",
@@ -1641,12 +1644,12 @@ c.q("fissile", *P["fissile"], "Fissile Fuel", [
 # The reactor and turbine
 c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
     "Four lead around a Steel Casing. The smallest reactor that forms is a box 3 wide, 3 deep and 4 tall: 31 casings for the shell, and 12 more for its three ports."],
-    [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", C1 + "steel_casing"], rewards=[levels(2)])
+    [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", "hazmat", C1 + "steel_casing"], rewards=[levels(2)])
 # Integrated Dynamics, to watch the reactor. Optional.
-c.q("id_menril", 19.25, 3.75, "Menril", [
+c.q("id_menril", 30.25, 3.25, "Menril", [
     "A logic network keeps an eye on a reactor. Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
     [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["fission"], optional=True, rewards=[levels(1)])
-c.q("id_logic", 21, 3.75, "Logic Networks", [
+c.q("id_logic", 32, 3.25, "Logic Networks", [
     "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
     "",
     "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
@@ -1689,11 +1692,11 @@ c.q("barrel", *P["barrel"], "Radioactive Waste", [
     "Every mB of fuel burned leaves a mB of nuclear waste. A Radioactive Waste Barrel (four lead, four steel) holds it safely while it decays. Better still, reprocess it."],
     [item("mekanism:radioactive_waste_barrel", 2)], deps=["fission"], rewards=[levels(2)])
 # Tin, for the bronze; its line from the journal shows on hover
-c.q("tin", 15.75, -3.5, "Tin", [
+c.q("tin", 28.5, -1.5, "Tin", [
     "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
     [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:ingot_tin")
 c.q("bronze", *P["bronze"], "Bronze", ["Infuse copper with tin: three copper ingots and 10 tin make four bronze."],
-    [tag("c:ingots/bronze", 3, "Bronze ingots")], deps=["plastics", "tin"], rewards=[levels(1)], icon="mekanism:ingot_bronze")
+    [tag("c:ingots/bronze", 3, "Bronze ingots")], deps=["tin"], rewards=[levels(1)], icon="mekanism:ingot_bronze")
 c.q("activator", *P["activator"], "Solar Neutron Activator", [
     "An HDPE sheet, two Reinforced Alloy, two Elite Control Circuits, three bronze and a Steel Casing. It needs open sky and daylight: in the sun it turns nuclear waste into polonium, ten to one."],
     [item("mekanism:solar_neutron_activator")], deps=["bronze", C5 + "reinforced", C5 + "circuit"], rewards=[levels(2)])
@@ -1726,10 +1729,12 @@ c.q("reinforced_field", *P["reinforced_field"], "Wither-Proof Field", [
 c.q("cage", *P["cage"], "A Cage for the Wither", [
     "Industrial Foregoing isn't in this pack, so there's no Wither Builder. Summon the Wither by hand, inside a cage: it breaks almost anything it touches.",
     "",
+    "Wear the Leadheart Filter for the fight: the Wither's withering can't touch you.",
+    "",
     "Put the Reinforcement Module in your projector with a Cube or Sphere mode and enough Scale Modules to close the field around your arena. Keep the Deriver powered for the whole fight: a field without Fortron drops.",
     "",
     "Mystical Agriculture's witherproof blocks hold the Wither too (they take wither skeleton essence, from that mod's crops)."],
-    [check("My arena is ready")], deps=["reinforced_field"], rewards=[levels(2)], icon="mffs:reinforcement_module")
+    [check("My arena is ready")], deps=["relic", "reinforced_field"], rewards=[levels(2)], icon="mffs:reinforcement_module")
 c.q("wither", *P["wither"], "The Wither", [
     "Four soul sand in a T with three wither skeleton skulls on top. Beat it: the Nether Star is your key to the reactor hall."],
     [kill("minecraft:wither"), item("minecraft:nether_star")], deps=["cage", C4 + "skulls"], rewards=[levels(10)], icon="minecraft:nether_star")
@@ -1755,15 +1760,15 @@ c.q("prudentium_armor", *P["prudentium_armor"], "Prudentium Armor", [
      item("mysticalagriculture:prudentium_boots")], deps=["prudentium", C5 + "inferium_armor"], rewards=[levels(3)])
 c.q("tertium", *P["tertium"], "Tertium", [
     "Four Prudentium Essence around the crystal make a Tertium Essence, and Tertium Ingots and Gemstones come the same way. A Harvester Pylon on the farm saves a lot of walking."],
-    [item("mysticalagriculture:tertium_essence", 32)], deps=["prudentium"], rewards=[levels(3)])
+    [item("mysticalagriculture:tertium_essence", 32)], deps=["prudentium_armor"], rewards=[levels(3)])
 c.q("tertium_armor", *P["tertium_armor"], "Tertium Armor", [
     "The Prudentium piece between two Tertium Ingots, with two Tertium Gemstones."],
     [item("mysticalagriculture:tertium_helmet"), item("mysticalagriculture:tertium_chestplate"), item("mysticalagriculture:tertium_leggings"),
-     item("mysticalagriculture:tertium_boots")], deps=["tertium", "prudentium_armor"], rewards=[levels(5)])
-c.q("prudentium_sword", 5.25, -9.5, "Prudentium Sword", [
+     item("mysticalagriculture:tertium_boots")], deps=["tertium"], rewards=[levels(5)])
+c.q("prudentium_sword", 5.25, -1.5, "Prudentium Sword", [
     "A Prudentium Ingot either side of the Inferium sword, a Prudentium Gemstone above and below."],
     [item("mysticalagriculture:prudentium_sword")], deps=["prudentium", C5 + "inferium_sword"], rewards=[levels(2)])
-c.q("tertium_sword", 7, -9.5, "Tertium Sword", [
+c.q("tertium_sword", 7, -1.5, "Tertium Sword", [
     "The Prudentium sword between two Tertium Ingots, with two Tertium Gemstones."],
     [item("mysticalagriculture:tertium_sword")], deps=["tertium", "prudentium_sword"], rewards=[levels(3)])
 
@@ -1774,12 +1779,12 @@ relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     ["schematic", "plastics", C5 + "reinforced", C5 + "circuit"])
 vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
-    [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["relic"])
+    [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["wither"])
 # Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
-c.q("tiered_crystals", 1.75, -8, "Tiered Crystals", [
+c.q("tiered_crystals", 1.75, 1.5, "Tiered Crystals", [
     "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
     [item("matc:inferium_crystal")], deps=["crystal"], optional=True, rewards=[levels(1)])
-c.q("ma_automation", 3.75, -9.75, "Mystical Automation", [
+c.q("ma_automation", 5.25, 1.5, "Mystical Automation", [
     "Mystical Automation's machines run Mystical Agriculture for you. The Farmer grows a seed on its own soil, more on better farmland, and the Altarnators do the infusion and awakening altars' crafts. They take Soulium Ingots. Its section in Mystical Agriculture's guide book covers the rest: the Fertilizer, Infuser, Crafter and Enchanternator."],
     [item("mysticalautomation:farmer")], deps=["altar"], optional=True, rewards=[levels(2)])
 ch.append(c)
