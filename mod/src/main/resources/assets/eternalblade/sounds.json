@@ -38,5 +38,45 @@
         "stream": false
       }
     ]
+  },
+  "music.journal_found": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/journal",
+        "stream": false
+      }
+    ]
+  },
+  "music.day": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/day",
+        "stream": true
+      }
+    ]
+  },
+  "music.night": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/night",
+        "stream": true
+      }
+    ]
+  },
+  "music.underground": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/underground",
+        "stream": true
+      }
+    ]
+  },
+  "music.mining": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/mining",
+        "stream": true
+      }
+    ]
   }
 }

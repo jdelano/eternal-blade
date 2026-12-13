@@ -1,7 +1,7 @@
 # The intro's paintings
 
 The prompts for the telling's title cards (the intro a player sees the first time they join), and the paintings made
-from them (`1.webp` to `5.webp` and `8.webp`, by ChatGPT; 6, 7 and 9 are still to paint). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
+from them (`1.webp` to `5.webp` and `7.webp` to `9.webp`, by ChatGPT; 6 is still to paint). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
 `python3 -I tools/gen/intro_art.py .`: it crops the painting to 16:9 from the middle,
 scales it to 1280 x 720, and uses it in place of the drawn card. A card with no painting here keeps its drawing.
 Card 10 is the pack's key art (`config/fml/eternal-blade-loading.png`) unless a `10.png` is put here too.
@@ -70,6 +70,10 @@ Every prompt ends with the same style, so the cards match the key art and each o
 > Careful, hopeful craftsmanship. (Style.)
 
 ## 8. The nine vaults
+
+The painting now in `8.webp` was made from the card's line instead: a Meridian engineer pulling the lever on a
+vault door in a volcano, a journal and a map in the foreground, and lights rising from far-off vaults. The first one,
+from this prompt, is in the history.
 
 > A wide panorama of a Minecraft overworld at night under a starry sky and a bright moon. On the left, the sea, with
 > the teal glow of an ocean monument beneath the waves; a dark forest with the silhouette of a woodland mansion;

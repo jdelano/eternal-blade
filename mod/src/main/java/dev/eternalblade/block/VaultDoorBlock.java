@@ -3,11 +3,12 @@ package dev.eternalblade.block;
 import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.relic.Relic;
 import dev.eternalblade.relic.Relics;
+import dev.eternalblade.story.Stings;
 import dev.eternalblade.vault.VaultSeals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -30,8 +32,8 @@ import org.jspecify.annotations.Nullable;
 public class VaultDoorBlock extends DoorBlock {
     /** How long the door stays open: long enough to step through, too short to hold it for a team. */
     private static final int OPEN_TICKS = 40;
-    /** The sting's volume: above 1, it reaches further (24 blocks) without getting louder. */
-    private static final float UNSEALED_VOLUME = 1.5F;
+    /** How near a player must be to hear the sting. */
+    private static final double UNSEALED_RANGE = 24.0;
 
     private final Relic relic;
 
@@ -60,7 +62,9 @@ public class VaultDoorBlock extends DoorBlock {
         // The first time it ever opens, the vault is unsealed: the pack's sting, for everyone near.
         BlockPos lower = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
         if (level instanceof ServerLevel server && VaultSeals.unseal(server, lower)) {
-            level.playSound(null, pos, ModSounds.VAULT_UNSEALED.get(), SoundSource.MUSIC, UNSEALED_VOLUME, 1.0F);
+            for (ServerPlayer near : server.getPlayers(p -> p.distanceToSqr(Vec3.atCenterOf(pos)) <= UNSEALED_RANGE * UNSEALED_RANGE)) {
+                Stings.play(near, ModSounds.VAULT_UNSEALED, Stings.VAULT_TICKS);
+            }
         }
         return InteractionResult.SUCCESS;
     }

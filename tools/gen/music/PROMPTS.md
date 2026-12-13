@@ -90,7 +90,7 @@ No vocals, no drums.
 
 ## Still to make
 
-Thirteen more, for fifteen downloads: keep two for retakes (a sting that runs long, a loop with a jump in it). Make the
+Thirteen more, for fifteen downloads (five are made: the mining, day, night and underground tracks and the journal's sting): keep two for retakes (a sting that runs long, a loop with a jump in it). Make the
 variations from the main theme with Suno's cover or extend feature, as before, so the melody carries over; the second
 phase of the fight is made from "Cracked Violet Stone" instead. A track that repeats (marked "loops") should end as it
 began, with no big finale, so it can start again without a jump. Each needs wiring up once it's here; where it plays
@@ -191,6 +191,8 @@ No vocals, no drums. About three minutes, ending as quietly as it began.
 
 #### mining.mp3: the mining dimension (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** calm ambient electronic, soft plucked synth arpeggios, warm bass, gentle piano, light steady pulse, focused,
 relaxed, 80 bpm, video game soundtrack
 
@@ -204,6 +206,8 @@ start.
 
 #### day.mp3: the overworld by day
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** ambient instrumental, gentle piano, warm strings, soft acoustic guitar, airy pads, peaceful, curious, 76
 bpm, video game soundtrack
 
@@ -213,6 +217,8 @@ plenty of space and breath between phrases. Curious and content, with a hint of 
 drums. About three minutes, ending quietly.
 
 #### night.mp3: the overworld at night
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** ambient instrumental, sparse solo piano, soft synth pads, faint chimes, calm, starry, a little lonely, 60
 bpm, video game soundtrack
@@ -224,6 +230,8 @@ minutes, ending quietly.
 
 #### underground.mp3: caves and deep underground
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** dark ambient, low drones, echoing piano, dripping water textures, deep reverb, mysterious, 55 bpm, video
 game soundtrack
 
@@ -233,6 +241,8 @@ if heard down a long tunnel. Mysterious and a bit tense, but calm enough to mine
 minutes, ending quietly.
 
 #### journal.mp3: the sting, when a Meridian journal is picked up
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** tiny musical cue, soft piano, gentle bell, warm, discovery, video game pickup sound
 
