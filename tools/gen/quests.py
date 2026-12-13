@@ -1997,61 +1997,61 @@ c.q("insanium", 7, 1.5, "Insanium", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 8. Beyond the Sky
-# Everything flows left to right from the journal, which sits at the left, halfway down, so its lines fan out to one
-# column of first quests. Across the top, the space program: titanium and silicon to the
-# suit, the rocket and its fuel, then the Moon. From the Moon: desh (the Heart's parts and the autopilot), the link
-# home, the Meridian lander, air for a base, and the infection, with the vaccine and the Moon's two bosses. Below the
-# journal, Flux Networks to the Uplink and Ada's Breach Stabilizer (her workshop, off the Moon, just above it); under
-# that, the fusion reactor's fuel, frames and lasers (the Meka-Tool off polonium), then antimatter, and along the bottom
-# dragonsteel to the MekaSuit and its Space Modules. The Dynamo Heart and the Breach on the far right.
+# One line, every step in a row (John's call): the dragonsteel armor, the space program (titanium, the suit and its
+# modules, the rocket), the Moon, the Meridian lander's Schematic, desh, Ada's workshop and her plans, the fusion
+# reactor her Stabilizer's billion FE needs, antimatter, the MekaSuit and its modules, the link home, the Heart's parts,
+# the Dynamo Heart, the Stabilizer and the Breach. Above: silicon and the Engineering Station to the rocket, oil and fuel
+# to the Moon, and the Moon's sights (air, the infection and its bosses, the autopilot). Below: the dragonsteel weapons
+# to the Meka-Tool, the fusion reactor's fuel, frames and lasers from the left, and Flux Networks to the Uplink the
+# Heart draws on.
 P = {
-    "journal": (-2.5, 2.5),
-    "tablet": (1.75, -6),
-    "titanium": (1.75, -4.5),
-    "silicon": (1.75, -1.5),
-    "suit": (3.5, -6),
-    "rocket_parts": (3.5, -4.5),
-    "station": (3.5, -3),
-    "oil": (3.5, -1.5),
-    "suit_modules": (5.25, -6),
-    "rocket": (5.25, -4.5),
-    "fuel": (5.25, -1.5),
-    "moon": (7.25, -3.75),
-    "desh": (9.5, -6.75),
-    "wireless": (9.5, -5.25),
-    "lander": (9.5, -3.75),
-    "air": (9.5, -2.25),
-    "infection": (9.5, -0.75),
-    "heart_of_luna": (9.5, 0.5),
-    "autopilot": (11.75, -7.75),
-    "cores": (11.75, -6),
-    "space_farm": (11.5, -2.25),
-    "laboratory": (11.5, -0.75),
-    "crawler": (11.5, 0.5),
-    "vaccine": (13.25, -0.75),
-    "relic": (14.25, -4.5),
-    "vault": (17.25, -1.5),
-    "flux_dust": (1.75, 1.5),
-    "flux": (3.5, 1.5),
-    "uplink": (5.25, 1.5),
-    "workshop": (13.5, -2.25),
-    "stabilizer": (14.25, 1.5),
-    "deuterium": (1.75, 3.25),
-    "lithium": (1.75, 4.75),
-    "polonium": (1.75, 6.25),
-    "laser": (1.75, 7.75),
-    "dt_fuel": (3.5, 4),
-    "fusion": (5.5, 5.5),
-    "sps": (7.5, 5.5),
-    "nucleosynthesizer": (9.25, 5.5),
-    "dragonsteel_armor": (0, 9.25),
-    "mekasuit": (7.5, 9.25),
-    "modules": (9.25, 9.25),
-    "space_modules": (11, 9.25),
-    "advanced_space_modules": (12.75, 9.25),
-    "dragonsteel_sword": (0, 10.75),
-    "disassembler": (1.75, 10.75),
-    "meka_tool": (3.5, 10.75),
+    "journal": (0, 0),
+    "tablet": (3.5, -1.75),
+    "titanium": (3.5, 0),
+    "silicon": (5.25, -1.75),
+    "suit": (5.25, 0),
+    "rocket_parts": (8.75, 0),
+    "station": (7, -1.75),
+    "oil": (7, -3.25),
+    "suit_modules": (7, 0),
+    "rocket": (10.5, 0),
+    "fuel": (8.75, -3.25),
+    "moon": (12.5, 0),
+    "desh": (16.25, 0),
+    "wireless": (31.25, 0),
+    "lander": (14.5, 0),
+    "air": (12.5, -1.75),
+    "infection": (14.5, -1.75),
+    "heart_of_luna": (14.5, -3.25),
+    "autopilot": (16.25, -1.75),
+    "cores": (33, 0),
+    "space_farm": (12.5, -3.25),
+    "laboratory": (16.25, -3.25),
+    "crawler": (16.25, -4.75),
+    "vaccine": (18, -4),
+    "relic": (35.25, 0),
+    "vault": (40.25, 0),
+    "flux_dust": (31.25, 1.75),
+    "flux": (33, 1.75),
+    "uplink": (35.25, 2),
+    "workshop": (18, 0),
+    "stabilizer": (37.5, 0),
+    "deuterium": (1.75, 3.5),
+    "lithium": (1.75, 5.25),
+    "polonium": (1.25, 6.75),
+    "laser": (0, 8.25),
+    "dt_fuel": (3.5, 4.375),
+    "fusion": (20, 0),
+    "sps": (22, 0),
+    "nucleosynthesizer": (22, 1.75),
+    "dragonsteel_armor": (1.75, 0),
+    "mekasuit": (24, 0),
+    "modules": (26, 0),
+    "space_modules": (27.75, 0),
+    "advanced_space_modules": (29.5, 0),
+    "dragonsteel_sword": (1.75, 1.75),
+    "disassembler": (3.5, 1.75),
+    "meka_tool": (5.25, 1.75),
 }
 c = chapter(8, "chapter_8_beyond_the_sky", "Beyond the Sky", "Ada Vane's workshop, on the far side of the Moon, and the Breach.", EB + "dynamo_heart")
 opening(c, 8, "chapter_7_halcyon/vault", "Ada Vane", [
@@ -2064,10 +2064,10 @@ C2, C4, C5, C6, C7 = ("chapter_2_root_and_rot/", "chapter_4_ember_and_steam/", "
 # The space program
 c.q("titanium", *P["titanium"], "Titanium", [
     "Stellaris's rockets, suits and machines are titanium. Its ore lies below Y 32, in stone and deepslate, and on the Moon too. Smelt the raw titanium; nine nuggets make an ingot. A titanium tool set sits between iron and diamond."],
-    [tag("c:ingots/titanium", 32, "Titanium ingots")], deps=["journal"], rewards=[levels(1)], icon="stellaris:titanium_ingot")
+    [tag("c:ingots/titanium", 32, "Titanium ingots")], deps=["dragonsteel_armor"], rewards=[levels(1)], icon="stellaris:titanium_ingot")
 c.q("silicon", *P["silicon"], "Silicon", [
     "The Crusher turns sand into silicon. Stellaris's Blender (titanium, iron and glass around an Engine Fan) also blends two quartz and a coal into three, and certus quartz dust smelts into it. Any silicon will do."],
-    [tag("c:silicon", 8, "Silicon")], deps=["journal", C4 + "crusher"], rewards=[levels(1)], icon="stellaris:silicon")
+    [tag("c:silicon", 8, "Silicon")], deps=["titanium", C4 + "crusher"], rewards=[levels(1)], icon="stellaris:silicon")
 c.q("tablet", *P["tablet"], "The Tablet", [
     "Titanium nuggets around a glass pane, over a titanium ingot. It's Stellaris's own guide: every machine, item, mob and rocket part has a page, and the Planets app lists each world's gravity and air. Sneak-use it on a block to open that block's page.",
     "",
@@ -2081,7 +2081,7 @@ c.q("suit", *P["suit"], "Space Suit", [
     deps=["titanium"], rewards=[levels(3)])
 c.q("station", *P["station"], "Engineering Station", [
     "Two diamonds, four titanium ingots, a crafting table and two silicon. It builds rockets, fits modules to rockets and space suits (the only way to fit them), and plans space stations."],
-    [item("stellaris:engineering_station")], deps=["titanium", "silicon"], rewards=[levels(2)])
+    [item("stellaris:engineering_station")], deps=["silicon"], rewards=[levels(2)])
 c.q("suit_modules", *P["suit_modules"], "Suit Modules", [
     "Fit them in the Engineering Station's Upgrade tab: the suit piece on the left, the module in the middle.",
     "",
@@ -2089,7 +2089,7 @@ c.q("suit_modules", *P["suit_modules"], "Suit Modules", [
     [item("stellaris:space_suit_oxygen_module_tier_1"), item("stellaris:space_suit_damage_protection_module_tier_1")], deps=["suit"], rewards=[levels(2)])
 c.q("rocket_parts", *P["rocket_parts"], "Rocket Parts", [
     "A Rocket Nose Cone (titanium under redstone), four Rocket Fins (five titanium each) and a Rocket Engine (two iron blocks, redstone and titanium)."],
-    [item("stellaris:rocket_nose_cone"), item("stellaris:rocket_fin", 4), item("stellaris:rocket_engine")], deps=["titanium"], rewards=[levels(2)])
+    [item("stellaris:rocket_nose_cone"), item("stellaris:rocket_fin", 4), item("stellaris:rocket_engine")], deps=["suit_modules"], rewards=[levels(2)])
 c.q("rocket", *P["rocket"], "Rocket", [
     "Lay the parts out in the station's Rocket Station tab: the nose cone on top, eight titanium ingots for the hull, the fins at the sides and the engine at the bottom.",
     "",
@@ -2111,19 +2111,19 @@ c.q("moon", *P["moon"], "The Moon", [
     "A lander takes you down with the rocket and your cargo, and it explodes when it lands, hard enough to hurt: come in at full health and away from anything you care about. Take your rocket out of the lander. It's your way home.",
     "",
     "Gravity is a sixth of Earth's. Without air, fire won't burn and crops won't grow. Moon villages hold Aliens, who trade and don't mind the vacuum."],
-    [dimension("stellaris:moon", "Land on the Moon")], deps=["suit_modules", "rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25,
+    [dimension("stellaris:moon", "Land on the Moon")], deps=["rocket", "fuel"], rewards=[levels(5), workshop_map()], size=1.25,
     icon="stellaris:moon_globe")
 
 # On the Moon
 c.q("desh", *P["desh"], "Desh", [
     "Desh ore is found only on the Moon, below Y 32. Smelt the raw desh. The Dynamo Heart, Ada's Breach Stabilizer and the suit's better modules all take it."],
-    [item("stellaris:desh_ingot", 8)], deps=["moon"], rewards=[levels(3)])
+    [item("stellaris:desh_ingot", 8)], deps=["lander"], rewards=[levels(3)])
 c.q("autopilot", *P["autopilot"], "Soft Landing", [
     "Desh and titanium around a compass. Use it to pick a destination, then fit it to the rocket at the Engineering Station: the rocket flies straight there, and the lander comes down gently instead of exploding. A Cargo Module (desh and titanium around a chest) gives it three rows of hold."],
     [item("stellaris:autopilot_module")], deps=["desh"], optional=True, rewards=[levels(2)])
 c.q("wireless", *P["wireless"], "A Link to Home", [
     "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. The hub takes four netherite ingots, two Dimensional Upgrades, two Eyes of Ender and a Wireless Hub. A Dimensional Upgrade is a Range Upgrade with diamonds, Eyes of Ender and two Advanced Vault Circuits (two Vault Circuits, a diamond, gold and nether quartz make two). What you build up there should feed what you build down here."],
-    [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["moon", C4 + "netherite"], rewards=[levels(5)])
+    [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["advanced_space_modules", C4 + "netherite"], rewards=[levels(5)])
 c.q("lander", *P["lander"], "The Meridian Lander", [
     "Not the lander you rode down in: the Meridian's own, standing on the Moon's near side, with the Dynamo Heart's Schematic aboard.",
     "",
@@ -2186,7 +2186,7 @@ c.q("fusion", *P["fusion"], "Fusion", [
     "",
     "Build it from the frames, a Reactor Controller (frames, two Ultimate Control Circuits, glass panes and a chemical tank) and Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out. Charge the amplifier, put the filled Hohlraum in the controller and fire."],
     [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 32), item("mekanismgenerators:fusion_reactor_port", 2)],
-    deps=["dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
+    deps=["workshop", "dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
 c.q("sps", *P["sps"], "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
     "",
@@ -2217,7 +2217,7 @@ c.q("mekasuit", *P["mekasuit"], "The MekaSuit", [
     "",
     "Powered, the suit blocks the damage itself. It can't hold air until it has Space Modules, one in every piece. Keep it charged: the Dynamo Heart will help."],
     [item("mekanism:mekasuit_helmet"), item("mekanism:mekasuit_bodyarmor"), item("mekanism:mekasuit_pants"), item("mekanism:mekasuit_boots")],
-    deps=["sps", "dragonsteel_armor"], rewards=[levels(10)], size=1.25)
+    deps=["sps"], rewards=[levels(10)], size=1.25)
 c.q("meka_tool", *P["meka_tool"], "The Meka-Tool", [
     "The next step of the sword chain: Mekanism's recipe, with your Atomic Disassembler in the middle (polonium pellets, Ultimate Control Circuits, HDPE sheets, a Configurator and a Basic Induction Cell around it). It keeps the Disassembler's enchantments and name, and an anvil puts sword enchantments on it as it does on the Disassembler.",
     "",
@@ -2240,7 +2240,7 @@ c.q("advanced_space_modules", *P["advanced_space_modules"], "Advanced Space Modu
 # Flux, the Uplink and the Stabilizer
 c.q("flux_dust", *P["flux_dust"], "Flux Dust", [
     "Drop redstone on bedrock, set an obsidian block two above it with the gap left empty, and hit the obsidian: the redstone turns into flux dust."],
-    [item("fluxnetworks:flux_dust", 16)], deps=["journal"], rewards=[levels(1)])
+    [item("fluxnetworks:flux_dust", 16)], deps=["wireless"], rewards=[levels(1)])
 c.q("flux", *P["flux"], "Flux Networks", [
     "Flux Cores (obsidian, flux dust and an Eye of Ender) make Plugs and Points: Plugs take power in, Points give it out, anywhere, between dimensions too. A Controller runs the network. Set them to Unlimited."],
     [item("fluxnetworks:flux_controller"), item("fluxnetworks:flux_plug"), item("fluxnetworks:flux_point")], deps=["flux_dust"], rewards=[levels(3)])
@@ -2252,27 +2252,27 @@ c.q("workshop", *P["workshop"], "Ada's Workshop", [
     "Ada's workshop stands on the Moon's far side, where the map from your landing shows: a plated hall, and in front of it a round pad open to the sky. Her plans for the Breach Stabilizer are in the chest on her bench.",
     "",
     "The pad is the one place the Stabilizer can reach the Fold from. Come back to it with the Stabilizer and the power to run it."],
-    [item(EB + "stabilizer_plans")], deps=["moon"], rewards=[levels(3)], shape="diamond")
+    [item(EB + "stabilizer_plans")], deps=["desh"], rewards=[levels(3)], shape="diamond")
 c.q("stabilizer", *P["stabilizer"], "Breach Stabilizer", ["Ada's machine for opening a crack into the Fold, long enough to read where it is: her plans (they come back), desh, two Teleportation Cores, an antimatter pellet and an Ultimate Control Circuit. It needs a billion FE to open the crack, and it only reaches the Fold from her pad."],
-    [item(EB + "breach_stabilizer")], deps=["uplink", "workshop"], rewards=[levels(5)])
+    [item(EB + "breach_stabilizer")], deps=["relic"], rewards=[levels(5)])
 
 # The Dynamo Heart and the Breach
 c.q("cores", *P["cores"], "The Heart's Parts", [
     "An antimatter pellet, two Teleportation Cores, two Energy Tablets, a Dimensional Upgrade and two desh ingots."],
     [item("mekanism:pellet_antimatter"), item("mekanism:teleportation_core", 2), item("mekanism:energy_tablet", 2), item("ironvault:dimensional_upgrade"),
-     item("stellaris:desh_ingot", 2)], deps=["desh", "wireless"], rewards=[levels(3)])
+     item("stellaris:desh_ingot", 2)], deps=["wireless"], rewards=[levels(3)])
 relic_quest(c, "dynamo_heart", "Dynamo Heart", *P["relic"], [
     "The Schematic, an antimatter pellet, two Teleportation Cores, two Energy Tablets, a Dimensional Upgrade and two desh ingots.",
     "",
     "It draws power from your Uplink into your worn armor and held items, in any dimension."],
-    ["lander", "cores"])
+    ["cores", "uplink"])
 vault_quest(c, 8, *P["vault"], "The Breach", [
     "Take the Stabilizer to Ada's workshop, set it in the middle of her pad and charge it: a billion FE, and room over it for the crack, three blocks across and six up. Use it, and use it again to confirm, and the Breach opens. Hold it for five minutes while the reading completes, and keep the Stabilizer fed: the reading takes 250k FE a tick, and stops while it's short. Entropy drains every machine, battery and worn item nearby and sends its constructs through; only the Dynamo Heart keeps your gear running, and Advanced Space Modules make no air without power.",
     "",
     "The crack is narrow, and only a sliver of each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and nothing you carry now will break that. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds. Their hits are as hard as ever, so keep the MekaSuit charged. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
     "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
-    [item(EB + "fold_coordinates")], ["relic", "stabilizer"], built=False)
+    [item(EB + "fold_coordinates")], ["stabilizer"], built=False)
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive
