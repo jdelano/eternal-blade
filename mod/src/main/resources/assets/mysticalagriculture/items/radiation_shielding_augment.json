@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mysticalagriculture:item/radiation_shielding_augment",
+    "tints": [
+      {
+        "type": "mysticalagriculture:augment",
+        "id": "eternalblade:radiation_shielding",
+        "index": 0
+      },
+      {
+        "type": "mysticalagriculture:augment",
+        "id": "eternalblade:radiation_shielding",
+        "index": 1
+      }
+    ]
+  }
+}

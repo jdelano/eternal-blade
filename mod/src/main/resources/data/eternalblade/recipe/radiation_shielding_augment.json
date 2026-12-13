@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    },
+    {
+      "type": "mysticalagriculture:augment_enabled",
+      "augment": "eternalblade:radiation_shielding"
+    }
+  ],
+  "type": "mysticalagriculture:infusion",
+  "input": "mysticalagriculture:blank_augment",
+  "ingredients": [
+    "mekanism:hazmat_mask",
+    "mysticalagriculture:tertium_essence",
+    "mekanism:hazmat_gown",
+    "mysticalagriculture:tertium_essence",
+    "mekanism:hazmat_pants",
+    "mysticalagriculture:tertium_essence",
+    "mekanism:hazmat_boots",
+    "mysticalagriculture:tertium_essence"
+  ],
+  "result": {
+    "id": "mysticalagriculture:radiation_shielding_augment"
+  }
+}

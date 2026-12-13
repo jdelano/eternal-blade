@@ -12,7 +12,7 @@ import net.neoforged.fml.ModList;
 /**
  * The core of the reactor in Oren Vask's bunker, still running. It can't be broken, and while Mekanism is loaded it
  * keeps the air around it radioactive: {@link #SIEVERTS} at the core, falling off with the square of the distance (40
- * Sv/h five blocks away, 10 at the vault's door), which a Hazmat suit or the Leadheart Filter keeps out.
+ * Sv/h five blocks away, 10 at the vault's door), which a Hazmat suit, the Radiation Shielding augment or the Leadheart Filter keeps out.
  */
 public class ReactorCoreBlock extends Block {
     /** Sv/h at the core. */

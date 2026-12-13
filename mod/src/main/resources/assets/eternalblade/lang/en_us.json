@@ -19,6 +19,8 @@
   "advancements.eternalblade.codex.square_8.title": "The eighth square",
   "advancements.eternalblade.codex.square_9.description": "Reveal the bottom right square of the Eternium Blend",
   "advancements.eternalblade.codex.square_9.title": "The ninth square",
+  "augment.eternalblade.radiation_shielding": "Radiation Shielding",
+  "augment.eternalblade.radiation_shielding.description": "Keeps out radiation, as a whole Hazmat suit does.",
   "block.eternalblade.breach_stabilizer": "Breach Stabilizer",
   "block.eternalblade.breach_stabilizer.lore.1": "Ada's machine: on the Moon, it opens a crack into",
   "block.eternalblade.breach_stabilizer.lore.2": "the Fold long enough to read where the Fold is.",

@@ -14,7 +14,7 @@ Follow the trail. Build the Relics. Forge the **Eternal Blade**, and finish what
 
 ## A story you play, not a checklist
 
-- **About 470 quests** in FTB Quests: a prologue, nine chapters, a finale and an epilogue, plus a building chapter
+- **About 530 quests** in FTB Quests: a prologue, nine chapters, a finale and an epilogue, plus a building chapter
   and a shop.
 - **Every chapter is a journey to one Meridian vault.** Find the chapter's Schematic, build the machines that make
   its parts, craft its Relic, and use it to survive the vault.

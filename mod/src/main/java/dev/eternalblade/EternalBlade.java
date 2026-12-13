@@ -7,6 +7,7 @@ import dev.eternalblade.item.EternalMekaTool;
 import dev.eternalblade.item.Durability;
 import dev.eternalblade.item.SwordStats;
 import dev.eternalblade.armor.EternalMekaSuit;
+import dev.eternalblade.compat.mekanism.RadiationShielding;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.breach.AdaWorkshop;
 import dev.eternalblade.fold.Fold;
@@ -42,6 +43,7 @@ import dev.eternalblade.world.WorldDefaults;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
@@ -75,6 +77,9 @@ public final class EternalBlade {
         SwordStats.register(modBus, NeoForge.EVENT_BUS);
         Durability.register(modBus);
         EternalMekaSuit.register(modBus);
+        // Mystical Agriculture's Radiation Shielding augment (compat/mysticalagriculture/EternalBladeCrops) keeps out
+        // Mekanism's radiation; Mystical Agriculture is only compiled against, so only when it's there.
+        if (ModList.get().isLoaded("mysticalagriculture")) RadiationShielding.register(modBus);
         EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);

@@ -27,6 +27,9 @@ lang = {"itemGroup.eternalblade": "The Eternal Blade",
         # essence and crop from this.
         "crop.eternalblade.cloggrum": "Cloggrum",
         "crop.eternalblade.forgotten": "Forgotten",
+        # Its Radiation Shielding augment: Mystical Agriculture names the augment (and its item, "... Augment") from this.
+        "augment.eternalblade.radiation_shielding": "Radiation Shielding",
+        "augment.eternalblade.radiation_shielding.description": "Keeps out radiation, as a whole Hazmat suit does.",
         "curios.identifier.relic": "Relic",
         "curios.modifiers.relic": "When worn as a Relic:"}
 
@@ -748,6 +751,21 @@ for crop, colour in MA_CROPS.items():
 for tag, suffix in (("block/crops", "crop"), ("item/seeds", "seeds"), ("item/essences", "essence")):
     write(f"data/mysticalagriculture/tags/{tag}.json", {"replace": False,
           "values": [{"id": f"mysticalagriculture:{crop}_{suffix}", "required": False} for crop in MA_CROPS]})
+# The pack's Radiation Shielding augment (compat/mysticalagriculture/EternalBladeCrops, with the same colours): its item is
+# Mystical Agriculture's, drawn as its own tier 3 augments are, with the augment's two colours. The Infusion Altar
+# makes it as it makes Mystical Agriculture's tier 3 augments (a Blank Augment with Tertium Essence), with the four
+# Hazmat pieces between the essence (John's recipe).
+write("assets/mysticalagriculture/items/radiation_shielding_augment.json", {"model": {"type": "minecraft:model",
+      "model": "mysticalagriculture:item/radiation_shielding_augment",
+      "tints": [{"type": "mysticalagriculture:augment", "id": f"{NS}:radiation_shielding", "index": i} for i in (0, 1)]}})
+write("assets/mysticalagriculture/models/item/radiation_shielding_augment.json",
+      {"parent": "mysticalagriculture:item/augment", "textures": {"layer1": "mysticalagriculture:item/augment_3"}})
+write(f"data/{NS}/recipe/radiation_shielding_augment.json", {
+      "neoforge:conditions": cond("mysticalagriculture", "mekanism") + [
+          {"type": "mysticalagriculture:augment_enabled", "augment": f"{NS}:radiation_shielding"}],
+      "type": "mysticalagriculture:infusion", "input": "mysticalagriculture:blank_augment",
+      "ingredients": [x for piece in ("mask", "gown", "pants", "boots") for x in (f"mekanism:hazmat_{piece}", "mysticalagriculture:tertium_essence")],
+      "result": {"id": "mysticalagriculture:radiation_shielding_augment"}})
 # Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
 # metal essences do.
 shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
