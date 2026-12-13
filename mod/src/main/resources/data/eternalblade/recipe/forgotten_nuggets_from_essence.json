@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "mysticalagriculture:crop_enabled",
-      "crop": "eternalblade:forgotten"
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagriculture"
     },
     {
       "type": "neoforge:mod_loaded",

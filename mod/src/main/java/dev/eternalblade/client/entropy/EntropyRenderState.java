@@ -20,6 +20,10 @@ public class EntropyRenderState extends LivingEntityRenderState {
     public float beamLength;
     /** Whether its crystals shield it, in the Fold. */
     public boolean shielded;
+    /** Ticks into the finishing move it's falling to (fold.Finisher), partial ticks included; -1 if it isn't. */
+    public float finisher = -1.0F;
+    /** How far through coming apart it is in the finishing move, from 0 to 1. */
+    public float dissolve;
 
     /** Ticks into {@code attack}, or -1 if that isn't the one under way. */
     public float tickOf(int attack) {

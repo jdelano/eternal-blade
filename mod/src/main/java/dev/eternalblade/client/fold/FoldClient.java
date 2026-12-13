@@ -21,6 +21,7 @@ public final class FoldClient {
         event.register(FoldNet.State.TYPE, (state, context) -> FoldHud.update(state));
         event.register(FoldNet.Cloud.TYPE, (cloud, context) -> WeaponClouds.start(cloud));
         event.register(FoldNet.Ending.TYPE, (ending, context) -> EndingScreen.queue());
+        event.register(FoldNet.FinishingMove.TYPE, (move, context) -> FinisherClient.start(move));
     }
 
     /** Drawn after the air bubbles: the last of the rows over the hotbar, so it goes over all of them. */

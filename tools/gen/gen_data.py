@@ -824,8 +824,7 @@ write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:
 # Forgotten Essence, from the pack's Forgotten crop (compat/mysticalagriculture/ in the mod), back into Forgotten Nuggets
 # for the Blend's chapter 2 square: eight in a ring make four, a nugget for every two essence, as each Blend takes one.
 # Mystical Agriculture makes the seeds' own recipe from the crop.
-write(f"data/{NS}/recipe/forgotten_nuggets_from_essence.json", {"neoforge:conditions": [
-      {"type": "mysticalagriculture:crop_enabled", "crop": f"{NS}:forgotten"}, *cond("undergarden")],
+write(f"data/{NS}/recipe/forgotten_nuggets_from_essence.json", {"neoforge:conditions": cond("mysticalagriculture", "undergarden"),
       "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["EEE", "E E", "EEE"],
       "key": {"E": "mysticalagriculture:forgotten_essence"}, "result": {"id": "undergarden:forgotten_nugget", "count": 4}})
 # The Eternium Generator (the finale, optional): at a crafting table, Compressed Eternium Blocks at the corners round a

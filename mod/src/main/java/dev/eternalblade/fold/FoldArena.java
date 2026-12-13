@@ -93,6 +93,8 @@ public final class FoldArena extends SavedData {
     private final Set<UUID> strikers = new LinkedHashSet<>();
     /** Cores owed to players who weren't on when Entropy fell, for when they come on. */
     private final Map<UUID, Integer> coresOwed = new LinkedHashMap<>();
+    /** Game time until which the finishing move plays ({@link Finisher}): no one in the Fold comes to harm. Not saved. */
+    private long finisherUntil;
 
     private static final Codec<FoldArena> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("built", 0).forGetter(a -> a.built),
@@ -316,6 +318,27 @@ public final class FoldArena extends SavedData {
         sendState(level);
     }
 
+    /** The finishing move plays until {@code until}, in game time: no one in the Fold comes to harm meanwhile. */
+    public void startFinisher(long until) {
+        finisherUntil = until;
+    }
+
+    /** Whether the finishing move is playing. */
+    public boolean inFinisher(ServerLevel level) {
+        return level.getGameTime() < finisherUntil;
+    }
+
+    /** Keeps the camera of the finishing move inside the arena, a block in from its walls and under its ceiling. */
+    public static Vec3 insideArena(Vec3 at) {
+        return new Vec3(Mth.clamp(at.x, 2.0, FoldBuilder.SIZE - 2.0), Mth.clamp(at.y, FoldBuilder.GROUND + 1.0, FoldBuilder.CEILING - 4.0),
+                Mth.clamp(at.z, 2.0, FoldBuilder.SIZE - 2.0));
+    }
+
+    /** How far {@code at} is from the arena's nearest wall, along the ground; less than 0 outside it. */
+    public static double roomAt(Vec3 at) {
+        return Math.min(Math.min(at.x, FoldBuilder.SIZE - at.x), Math.min(at.z, FoldBuilder.SIZE - at.z));
+    }
+
     /** {@code player} hit the arena's Entropy with the Blade: they get a Core when it falls. */
     public void struck(Entropy e, ServerPlayer player) {
         if (owns(e) && !defeated && strikers.add(player.getUUID())) setDirty();
@@ -355,13 +378,23 @@ public final class FoldArena extends SavedData {
     }
 
     /**
-     * The arena's Entropy fell: its crystals go dark for good. Everyone who hit it with the Blade gets a Core. The first
-     * time, everyone here gets its trophy; and while Ada's cell is sealed, it will take its key now.
+     * The arena's Entropy fell: its crystals go dark for good. With {@code rewardNow}, its rewards come at once
+     * ({@link #reward}); a finishing move gives them when the Blade goes in.
      */
-    public void defeat(ServerLevel level) {
+    public void defeat(ServerLevel level, boolean rewardNow) {
         defeated = true;
         lit = 0;
         windowEnd = 0;
+        setDirty();
+        sendState(level);
+        if (rewardNow) reward(level);
+    }
+
+    /**
+     * What Entropy's fall gives: everyone who hit it with the Blade gets a Core. The first time, everyone here gets its
+     * trophy; and while Ada's cell is sealed, it will take its key now.
+     */
+    public void reward(ServerLevel level) {
         for (UUID id : strikers) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
             if (player != null) giveCores(player, 1);
@@ -376,7 +409,6 @@ public final class FoldArena extends SavedData {
             }
         }
         setDirty();
-        sendState(level);
         if (cell == SEALED) {
             Vec3 at = FoldBuilder.ADA_AT.add(0.0, 1.0, 0.0);
             level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 60, 1.5, 1.5, 1.5, 0.05);

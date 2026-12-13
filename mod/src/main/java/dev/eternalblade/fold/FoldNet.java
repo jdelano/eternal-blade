@@ -5,14 +5,15 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
  * What the server tells players' games about the Fold's fight: the crystals and the window, for the bar over the
- * hotbar (client.fold.FoldHud), Entropy's weapon clouds (client.fold.WeaponClouds), and when to play the ending
- * (client.fold.EndingScreen). Clients handle them; servers only send them.
+ * hotbar (client.fold.FoldHud), Entropy's weapon clouds (client.fold.WeaponClouds), when to play the ending
+ * (client.fold.EndingScreen), and the finishing move (client.fold.FinisherClient). Clients handle them; servers only send them.
  */
 public final class FoldNet {
     private FoldNet() {}
@@ -55,6 +56,23 @@ public final class FoldNet {
         }
     }
 
+    /**
+     * Entropy has fallen to the Blade: play the finishing move ({@link Finisher}). Entropy and the hero by entity id;
+     * where the hero started, where Entropy stands and the way it faces; and the game time of the blow.
+     */
+    public record FinishingMove(int entropy, int hero, Vec3 start, Vec3 at, float yaw, long time) implements CustomPacketPayload {
+        public static final Type<FinishingMove> TYPE = new Type<>(EternalBlade.id("finishing_move"));
+        public static final StreamCodec<ByteBuf, FinishingMove> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, FinishingMove::entropy, ByteBufCodecs.VAR_INT, FinishingMove::hero,
+                Vec3.STREAM_CODEC, FinishingMove::start, Vec3.STREAM_CODEC, FinishingMove::at,
+                ByteBufCodecs.FLOAT, FinishingMove::yaw, ByteBufCodecs.VAR_LONG, FinishingMove::time, FinishingMove::new);
+
+        @Override
+        public Type<FinishingMove> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(IEventBus modBus) {
         modBus.addListener(FoldNet::onRegisterPayloads);
     }
@@ -64,5 +82,6 @@ public final class FoldNet {
         registrar.playToClient(State.TYPE, State.STREAM_CODEC);
         registrar.playToClient(Cloud.TYPE, Cloud.STREAM_CODEC);
         registrar.playToClient(Ending.TYPE, Ending.STREAM_CODEC);
+        registrar.playToClient(FinishingMove.TYPE, FinishingMove.STREAM_CODEC);
     }
 }

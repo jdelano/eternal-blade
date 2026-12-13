@@ -31,6 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jspecify.annotations.Nullable;
@@ -69,6 +70,7 @@ public final class Fold {
         bus.addListener(Fold::onRespawn);
         bus.addListener(Fold::onLoggedIn);
         bus.addListener(Fold::onTravel);
+        bus.addListener(Fold::onIncomingDamage);
     }
 
     private static @Nullable ServerLevel level(MinecraftServer server) {
@@ -223,6 +225,14 @@ public final class Fold {
         if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return;
         event.setCanceled(true);
         if (entity instanceof ServerPlayer player) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.sealed"));
+    }
+
+    /** While the finishing move plays (Finisher), no player in the Fold comes to harm: nothing should end it early. */
+    private static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof Player player && player.level() instanceof ServerLevel level && is(level)
+                && FoldArena.get(level).inFinisher(level)) {
+            event.setCanceled(true);
+        }
     }
 
     private static void onLevelTick(LevelTickEvent.Post event) {

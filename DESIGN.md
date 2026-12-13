@@ -1218,7 +1218,8 @@ and its return at half all work as described. Until the Gate is built, commands 
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
 
-To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it.
+To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it (with
+no finishing move, since no player struck the blow).
 
 Not yet: the scaling with the team. (The Gate, its power and the seal are built; see below. The Cores and the rematch
 are built; see [Fighting Entropy again](#fighting-entropy-again).)
@@ -1313,6 +1314,34 @@ big the fight is, and the server sends only the start.
 
 All the numbers are first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
 body).
+
+### The finishing move
+
+John's son's idea. When the Blade brings Entropy's body to nothing, the fight stops for a cut scene of about seven
+seconds, every time it falls (rematches included), and every player in the Fold sees it:
+
+- **The leap:** the player who struck the blow (the hero) leaps from wherever they were to above Entropy's head, the
+  Blade raised over their head in both hands. Entropy turns to face them, looking up, arms raised against them.
+- **The blow:** they drop and drive the Blade into the crack in its chest. Thunder, Entropy's death cry, light bursting
+  from the crack; its six circling stones shatter. This is when the Cores, the trophy and Ada's cell come (see
+  [What the Cores make](#what-the-cores-make)), as before, only later.
+- **The fall:** Entropy topples backwards, slowly and then fast, about its heels, with the hero riding it down leaning
+  on the hilt, and hits the floor with a blow that shakes the camera and throws up dust.
+- **The end:** the hero pulls the Blade out and jumps clear, landing in front of its feet, and Entropy comes apart where
+  it lies: its pieces drift up off it and fade, ash and violet light rising, until it's gone.
+
+The camera is a cut scene's: a wide shot from the side, looking up at the hero over its head, close in on its chest for
+the blow, wide for the fall, then circling slowly round it to end behind the hero. It keeps to whichever side of
+Entropy has more of the arena, and stays inside it. The HUD makes way for letterbox bars and the controls do nothing
+until it's over. Entropy's constructs fall apart the moment it falls (its thrown stones and bolts with them), and no
+player in the Fold can be hurt while it plays, so nothing ends it early. Entropy felled any other way (`/kill`) comes
+apart standing, as it always did.
+
+*Built* (`fold/Finisher.java` holds the timing and the hero's path, the same on the server and every player's game;
+`entropy/Entropy.java` plays it on the server; `client/fold/FinisherClient.java` the camera, HUD and the hero;
+`client/fold/FinisherPoses.java` the hero's two-handed grip, a new arm pose added through
+`META-INF/enumextensions.json`; `client/entropy/EntropyRenderer.java` and `EntropyModel.java` Entropy's stagger, fall
+and coming apart). The server moves the hero along the leap each tick, and every game draws them along it exactly.
 
 ### Fighting Entropy again
 

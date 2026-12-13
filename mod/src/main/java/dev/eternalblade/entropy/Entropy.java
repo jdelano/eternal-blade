@@ -1,5 +1,6 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.fold.Finisher;
 import dev.eternalblade.fold.FoldArena;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.item.EternalBladeItem;
@@ -7,6 +8,8 @@ import dev.eternalblade.registry.ModEntities;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -179,6 +182,13 @@ public class Entropy extends EntropyMonster {
     private float beamYaw, beamPitch, beamSweep;
     /** How many of its nine weapons it has used: one more each {@link #MAJOR_EVERY} of its body lost. */
     private int majorsDone;
+
+    // The finishing move (fold.Finisher), on the server: who struck the blow, where they were, where it fell and the way
+    // it faced, and whether its fall has been rewarded yet.
+    private boolean finishing, rewarded;
+    private @Nullable UUID hero;
+    private Vec3 heroStart = Vec3.ZERO, fellAt = Vec3.ZERO;
+    private float fellYaw;
 
     // Where the hand and the beam were last tick and are this tick, to draw them smoothly between ticks.
     private Vec3 handOffsetO = Vec3.ZERO, handOffsetNow = Vec3.ZERO, beamO = new Vec3(0.0, 0.0, 1.0), beamNow = beamO;
@@ -371,11 +381,23 @@ public class Entropy extends EntropyMonster {
         return arena == null ? 0.0F : arena.bodyFloor(this);
     }
 
-    /** Its crystals go dark when it falls in the Fold. */
+    /**
+     * Its crystals go dark when it falls in the Fold. Brought down by a player's Blade there, it falls to the finishing
+     * move ({@link Finisher}), and what its fall gives comes when the Blade goes into its chest.
+     */
     @Override
     public void die(DamageSource source) {
+        if (isRemoved() || dead || !(level() instanceof ServerLevel level)) {
+            super.die(source);
+            return;
+        }
+        FoldArena arena = FoldArena.in(level);
+        boolean own = arena != null && arena.owns(this);
+        if (own && source.getEntity() instanceof ServerPlayer player && player.level() == level && player.isAlive()) {
+            startFinisher(level, arena, player);
+        }
         super.die(source);
-        if (level() instanceof ServerLevel level && FoldArena.in(level) instanceof FoldArena arena && arena.owns(this)) arena.defeat(level);
+        if (own) arena.defeat(level, !finishing);
     }
 
     /** A hit on the hand: lands on Entropy, and if a player struck it while it holds someone, it lets go. */
@@ -505,12 +527,22 @@ public class Entropy extends EntropyMonster {
         super.customServerAiStep(level);
     }
 
-    /** Three seconds coming apart, light pouring out of the cracks, before it's gone. */
+    /**
+     * Three seconds coming apart, light pouring out of the cracks, before it's gone; or, felled by a player's Blade in
+     * the Fold, the finishing move.
+     */
     @Override
     protected void tickDeath() {
         deathTime++;
+        if (finishing && level() instanceof ServerLevel level) {
+            tickFinisher(level);
+            return;
+        }
         if (level() instanceof ServerLevel level) {
-            if (deathTime == 1) endAttack();
+            if (deathTime == 1) {
+                endAttack();
+                level.playSound(null, getX(), getY() + getBbHeight(), getZ(), SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 4.0F, 0.6F);
+            }
             AABB box = getBoundingBox();
             level.sendParticles(RIFT, getX(), getY() + box.getYsize() / 2, getZ(), 12, box.getXsize() / 2, box.getYsize() / 2, box.getZsize() / 2, 0.0);
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + box.getYsize() / 2, getZ(), 8, 1.0, 2.0, 1.0, 0.3);
@@ -525,6 +557,139 @@ public class Entropy extends EntropyMonster {
         }
     }
 
+    // --- The finishing move
+
+    /**
+     * {@code player}'s Blade brought it down: it turns to face them, its constructs fall apart with it (and its thrown
+     * stones and bolts), no one in the Fold comes to harm until the move is over, and every player there sees it.
+     */
+    private void startFinisher(ServerLevel level, FoldArena arena, ServerPlayer player) {
+        endAttack();
+        finishing = true;
+        hero = player.getUUID();
+        heroStart = player.position();
+        fellAt = position();
+        Vec3 toHero = new Vec3(player.getX() - getX(), 0.0, player.getZ() - getZ());
+        fellYaw = toHero.lengthSqr() < 0.01 ? yBodyRot : Finisher.yawOf(toHero);
+        setYRot(fellYaw);
+        setXRot(0.0F);
+        yBodyRot = yBodyRotO = yHeadRot = yHeadRotO = fellYaw;
+        setDeltaMovement(Vec3.ZERO);
+        arena.startFinisher(level.getGameTime() + Finisher.END);
+        List<Entity> gone = new ArrayList<>();
+        for (Entity e : level.getAllEntities()) {
+            if (e != this && (e instanceof EntropyMonster || e instanceof EntropyStone || e instanceof EntropyBolt)) gone.add(e);
+        }
+        for (Entity e : gone) {
+            if (e instanceof EntropyMonster monster) monster.crumble(level);
+            else e.discard();
+        }
+        player.setNoGravity(true);
+        player.resetFallDistance();
+        FoldNet.FinishingMove move = new FoldNet.FinishingMove(getId(), player.getId(), heroStart, fellAt, fellYaw, level.getGameTime());
+        for (ServerPlayer p : level.players()) PacketDistributor.sendToPlayer(p, move);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_RIPTIDE_3, SoundSource.PLAYERS, 2.5F, 0.9F);
+    }
+
+    /** One tick of the finishing move: the hero carried along their leap, and the light and sound of each beat. */
+    private void tickFinisher(ServerLevel level) {
+        int t = deathTime;
+        ServerPlayer player = hero == null ? null : level.getServer().getPlayerList().getPlayer(hero);
+        if (player != null && player.level() != level) player = null;
+        if (player != null && t <= Finisher.LANDED) {
+            Vec3 at = Finisher.heroAt(heroStart, fellAt, fellYaw, t);
+            player.teleportTo(level, at.x, at.y, at.z, Set.of(), fellYaw + 180.0F, Finisher.heroPitch(t), false);
+            player.setDeltaMovement(Vec3.ZERO);
+            player.resetFallDistance();
+        }
+        Vec3 chest = Finisher.chest(fellAt, fellYaw, t);
+        if (t < Finisher.STRIKE && t % 3 == 0) {
+            // It staggers, light leaking from its cracks.
+            level.sendParticles(RIFT, getX(), getY() + getBbHeight() * 0.6, getZ(), 6, 1.2, 2.0, 1.2, 0.0);
+        }
+        if (t == Finisher.HANG) {
+            level.playSound(null, chest.x, chest.y + 5.0, chest.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 3.0F, 1.6F);
+        }
+        if (t == Finisher.STRIKE) {
+            level.playSound(null, chest.x, chest.y, chest.z, SoundEvents.TRIDENT_THUNDER, SoundSource.PLAYERS, 4.0F, 0.8F);
+            level.playSound(null, chest.x, chest.y, chest.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 2.5F, 0.5F);
+            level.playSound(null, getX(), getY() + getBbHeight(), getZ(), SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 4.0F, 0.6F);
+            level.sendParticles(ParticleTypes.END_ROD, chest.x, chest.y, chest.z, 90, 0.3, 0.3, 0.3, 0.4);
+            level.sendParticles(RIFT, chest.x, chest.y, chest.z, 60, 0.8, 0.8, 0.8, 0.0);
+            level.sendParticles(ParticleTypes.EXPLOSION, chest.x, chest.y, chest.z, 3, 0.5, 0.5, 0.5, 0.0);
+            // The stones circling it shatter.
+            for (int i = 0; i < STONES; i++) {
+                if ((getThrownStones() & 1 << i) != 0) continue;
+                Vec3 stone = inWorld(stoneOnModel(i, level.getGameTime()));
+                level.sendParticles(RIFT, stone.x, stone.y, stone.z, 10, 0.4, 0.4, 0.4, 0.0);
+                level.sendParticles(ParticleTypes.WHITE_ASH, stone.x, stone.y, stone.z, 12, 0.4, 0.4, 0.4, 0.05);
+            }
+            level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 3.0F, 0.5F);
+            reward(level);
+        }
+        if (t > Finisher.STRIKE && t < Finisher.FALL_END) {
+            // Light pours out where the Blade went in.
+            level.sendParticles(ParticleTypes.END_ROD, chest.x, chest.y, chest.z, 4, 0.2, 0.2, 0.2, 0.15);
+        }
+        if (t == Finisher.FALL_END) {
+            // It hits the floor.
+            Vec3 middle = Finisher.onBody(fellAt, fellYaw, 0.0, 4.0, t);
+            level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
+            level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 3.0F, 0.6F);
+            for (int i = 0; i <= 8; i++) {
+                Vec3 p = Finisher.onBody(fellAt, fellYaw, 0.0, i, t);
+                level.sendParticles(ParticleTypes.CLOUD, p.x, fellAt.y + 0.3, p.z, 8, 1.2, 0.2, 1.2, 0.08);
+            }
+            level.sendParticles(ParticleTypes.EXPLOSION, middle.x, middle.y, middle.z, 4, 2.0, 0.5, 2.0, 0.0);
+        }
+        if (t == Finisher.DISMOUNT && player != null) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 2.0F, 0.7F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.5F, 1.0F);
+        }
+        if (t == Finisher.LANDED) freeHero(level);
+        if (t >= Finisher.DISSOLVE && t < Finisher.GONE) {
+            // It comes apart where it lies, light and ash rising from it.
+            for (int i = 0; i < 6; i++) {
+                Vec3 p = Finisher.onBody(fellAt, fellYaw, random.nextDouble() * 2.0 - 0.8, random.nextDouble() * 8.0, t);
+                level.sendParticles(RIFT, p.x, p.y, p.z, 1, 0.4, 0.3, 0.4, 0.0);
+                level.sendParticles(ParticleTypes.WHITE_ASH, p.x, p.y, p.z, 3, 0.5, 0.3, 0.5, 0.02);
+                level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.x, p.y, p.z, 1, 0.3, 0.2, 0.3, 0.05);
+            }
+            if (t % 8 == 0) {
+                Vec3 middle = Finisher.onBody(fellAt, fellYaw, 0.0, 4.0, t);
+                level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 2.0F, 0.5F + random.nextFloat() * 0.3F);
+            }
+        }
+        if (t == Finisher.GONE) {
+            Vec3 middle = Finisher.onBody(fellAt, fellYaw, 0.0, 4.0, t);
+            level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 4.0F, 0.5F);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, middle.x, middle.y, middle.z, 120, 1.5, 0.6, 4.0, 0.2);
+        }
+        if (t >= Finisher.END && !isRemoved()) remove(Entity.RemovalReason.KILLED);
+    }
+
+    /** What its fall gives, once: when the Blade goes in, or if it's gone before that. */
+    private void reward(ServerLevel level) {
+        if (rewarded) return;
+        rewarded = true;
+        if (FoldArena.in(level) instanceof FoldArena arena && arena.owns(this)) arena.reward(level);
+    }
+
+    /** The hero falls as anyone does again, once they've landed. */
+    private void freeHero(ServerLevel level) {
+        ServerPlayer player = hero == null ? null : level.getServer().getPlayerList().getPlayer(hero);
+        if (player != null) player.setNoGravity(false);
+    }
+
+    @Override
+    public void remove(Entity.RemovalReason reason) {
+        if (finishing && level() instanceof ServerLevel level) {
+            if (reason.shouldDestroy()) reward(level);
+            freeHero(level);
+        }
+        super.remove(reason);
+    }
+
     // --- Sounds
 
     @Override
@@ -537,9 +702,10 @@ public class Entropy extends EntropyMonster {
         return SoundEvents.IRON_GOLEM_DAMAGE;
     }
 
+    /** Its death cry comes from tickDeath: at once, or in a finishing move when the Blade goes in. */
     @Override
-    protected SoundEvent getDeathSound() {
-        return SoundEvents.WITHER_DEATH;
+    protected @Nullable SoundEvent getDeathSound() {
+        return null;
     }
 
     @Override

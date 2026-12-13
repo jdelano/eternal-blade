@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "ETERNALBLADE_FINISHER_GRIP",
+      "constructor": "(ZZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/eternalblade/client/fold/FinisherPoses",
+        "field": "GRIP"
+      }
+    }
+  ]
+}

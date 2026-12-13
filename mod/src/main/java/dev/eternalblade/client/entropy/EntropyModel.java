@@ -1,6 +1,7 @@
 package dev.eternalblade.client.entropy;
 
 import dev.eternalblade.entropy.Entropy;
+import dev.eternalblade.fold.Finisher;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -20,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
  * <li>a weapon (one of the nine, each 100,000 of its body) lifts its arms and head through the warning, rising,
  *     then lunges forward as it strikes.</li>
  * </ul>
+ * In the finishing move (fold.Finisher), it looks up at the hero, falls with its arms thrown out, and comes apart.
  */
 public class EntropyModel extends EntityModel<EntropyRenderState> {
     /** Radians the great arm rises for the slam, and where it stops when it hits. */
@@ -68,10 +70,12 @@ public class EntropyModel extends EntityModel<EntropyRenderState> {
         call(state.tickOf(Entropy.CALL));
         shrug(state.tickOf(Entropy.SHRUG));
         major(state.tickOf(Entropy.MAJOR), t);
+        finisher(state);
         float spin = state.tickOf(Entropy.BARRAGE) >= 0.0F ? 4.0F : 1.0F;
         for (int i = 0; i < stones.length; i++) {
             Vec3 at = Entropy.stoneOnModel(i, state.time);
-            stones[i].visible = (state.thrownStones & 1 << i) == 0;
+            // In the finishing move the stones shatter as the Blade goes in (Entropy sends the dust).
+            stones[i].visible = (state.thrownStones & 1 << i) == 0 && (state.finisher < 0.0F || state.finisher < Finisher.STRIKE);
             stones[i].x = (float) at.x;
             stones[i].y = (float) at.y;
             stones[i].z = (float) at.z;
@@ -214,6 +218,58 @@ public class EntropyModel extends EntityModel<EntropyRenderState> {
         rightUpper.xRot -= 0.8F * k;
         torso.xRot += 0.2F * k;
         head.xRot += 0.15F * k;
+    }
+
+    /**
+     * The finishing move (fold.Finisher; EntropyRenderer topples the whole body): it looks up at the hero over its head
+     * and raises its arms against them; jolts back as the Blade goes in; throws its arms out as it goes over, and lies
+     * with them spread flat on the floor; then comes apart, each piece drifting up off it, turning and shrinking.
+     */
+    private void finisher(EntropyRenderState state) {
+        float t = state.finisher;
+        if (t < 0.0F) return;
+        float up = smooth(progress(t, 0.0F, Finisher.LEAP));
+        // Its arms go out to the sides, not forward, so its chest stays open to the Blade and the camera.
+        if (t < Finisher.STRIKE) {
+            head.xRot -= 0.7F * up;
+            torso.xRot -= 0.15F * up;
+            leftArm.zRot -= 0.7F * up;
+            leftArm.xRot -= 0.2F * up;
+            rightUpper.zRot += 0.6F * up;
+            rightFore.zRot += 0.7F * up;
+        } else {
+            // Flung out by the blow, the arms trail up as it goes over backwards (forward, on its back, is up), then
+            // slam down flat to the sides as it lands, and lie spread on the floor.
+            float jolt = 1.0F - smooth(progress(t, Finisher.STRIKE, Finisher.STRIKE + 8));
+            float spread = smooth(progress(t, Finisher.STRIKE, Finisher.FALL_END));
+            float trail = smooth(progress(t, Finisher.FALL_START, Finisher.FALL_START + 8)) * (1.0F - smooth(progress(t, Finisher.FALL_END - 2, Finisher.FALL_END + 3)));
+            head.xRot -= 0.7F * (1.0F - spread) + 0.5F * jolt;
+            torso.xRot -= 0.15F * (1.0F - spread) + 0.3F * jolt;
+            leftArm.zRot -= Mth.lerp(spread, 0.7F, 1.35F);
+            leftArm.xRot -= 0.2F * (1.0F - spread) + 0.7F * trail;
+            rightUpper.zRot += Mth.lerp(spread, 0.6F, 1.2F);
+            rightFore.zRot += Mth.lerp(spread, 0.7F, 1.3F);
+            rightUpper.xRot -= 0.6F * trail;
+        }
+        float d = state.dissolve;
+        if (d <= 0.0F) return;
+        // Lying on its back, its front (-z on the model) faces up: the pieces drift that way, and apart, turning.
+        float k = d * d;
+        ModelPart[] pieces = {torso, head, leftArm, rightUpper, rightFore, rightLeg, leftLeg, rightHand};
+        for (int i = 0; i < pieces.length; i++) {
+            ModelPart piece = pieces[i];
+            float seed = (i + 1) * 0.37F;
+            piece.x += Mth.sin(seed * 5.1F) * 5.0F * k;
+            piece.y += Mth.cos(seed * 2.3F) * 3.0F * k;
+            piece.z -= (5.0F + i % 3 * 3.0F) * k;
+            piece.xRot += Mth.sin(seed * 7.0F) * 1.2F * k;
+            piece.zRot += Mth.cos(seed * 4.0F) * 1.2F * k;
+            // Crumbling smaller as it goes, and fading (EntropyRenderer).
+            float size = 1.0F - 0.85F * smooth(progress(d, 0.3F, 1.0F));
+            piece.xScale *= size;
+            piece.yScale *= size;
+            piece.zScale *= size;
+        }
     }
 
     private static float progress(float tick, float from, float to) {

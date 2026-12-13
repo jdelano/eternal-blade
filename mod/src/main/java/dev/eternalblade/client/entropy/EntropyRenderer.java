@@ -2,7 +2,10 @@ package dev.eternalblade.client.entropy;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import dev.eternalblade.client.fold.FinisherClient;
 import dev.eternalblade.entropy.Entropy;
+import dev.eternalblade.fold.Finisher;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -16,10 +19,12 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Entropy, four times over its model's size, and its light: the beam from its chest, the thin line showing where the
- * beam will sweep, and the beam its hand flies out on, each a glowing ribbon turned to face the camera.
+ * beam will sweep, and the beam its hand flies out on, each a glowing ribbon turned to face the camera. In the finishing
+ * move (fold.Finisher) it staggers, topples backwards about its heels, and comes apart, fading.
  */
 public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, EntropyModel> {
     private static final Identifier TEXTURE = EntropyModels.texture("entropy");
@@ -29,7 +34,8 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
 
     public EntropyRenderer(EntityRendererProvider.Context context) {
         super(context, new EntropyModel(context.bakeLayer(EntropyModels.ENTROPY)), 2.5F);
-        addLayer(new GlowLayer<>(this, EntropyModels.glow("entropy")));
+        // The light in its cracks goes out halfway through coming apart in the finishing move.
+        addLayer(new GlowLayer<>(this, EntropyModels.glow("entropy"), state -> state.dissolve < 0.5F));
         addLayer(new ShieldLayer(this, context));
     }
 
@@ -50,6 +56,47 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
         state.beamDirection = entity.getBeamDirection(partialTicks);
         state.beamLength = entity.getBeamLength();
         state.shielded = entity.isShielded();
+        state.finisher = FinisherClient.entropyTick(entity.getId(), partialTicks);
+        if (state.finisher >= 0.0F) {
+            // Falling to the finishing move: turned to the hero, not tinted red with dying, and coming apart at the end.
+            state.bodyRot = FinisherClient.entropyYaw();
+            state.yRot = 0.0F;
+            state.xRot = 0.0F;
+            state.deathTime = 0.0F;
+            state.hasRedOverlay = false;
+            state.walkAnimationSpeed = 0.0F;
+            state.dissolve = Finisher.dissolve(state.finisher);
+        } else {
+            state.dissolve = 0.0F;
+        }
+    }
+
+    /** In the finishing move, it topples backwards about its heels (Finisher.fallDegrees), shaking as it staggers. */
+    @Override
+    protected void setupRotations(EntropyRenderState state, PoseStack poseStack, float bodyRot, float scale) {
+        super.setupRotations(state, poseStack, bodyRot, scale);
+        float t = state.finisher;
+        if (t < 0.0F) return;
+        if (t < Finisher.STRIKE) poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 1.7F) * 1.5F));
+        // Here, ahead of it is -z: it goes over backwards towards +z, about a pivot behind its feet.
+        float pivot = (float) Finisher.PIVOT_BACK;
+        poseStack.translate(0.0F, 0.0F, pivot);
+        poseStack.mulPose(Axis.XP.rotationDegrees(Finisher.fallDegrees(t)));
+        poseStack.translate(0.0F, 0.0F, -pivot);
+    }
+
+    /** Fading as it comes apart: drawn translucent once it starts to. */
+    @Override
+    protected @Nullable RenderType getRenderType(EntropyRenderState state, boolean isBodyVisible, boolean forceTransparent, boolean appearGlowing) {
+        if (state.dissolve > 0.0F && isBodyVisible) return RenderTypes.entityTranslucent(TEXTURE);
+        return super.getRenderType(state, isBodyVisible, forceTransparent, appearGlowing);
+    }
+
+    @Override
+    protected int getModelTint(EntropyRenderState state) {
+        if (state.dissolve <= 0.0F) return -1;
+        float fade = Finisher.smooth(Finisher.progress(state.dissolve, 0.25F, 1.0F));
+        return ARGB.color(Math.round(255 * (1.0F - fade)), 255, 255, 255);
     }
 
     @Override
@@ -120,6 +167,7 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
     @Override
     protected AABB getBoundingBoxForCulling(Entropy entity) {
         AABB box = super.getBoundingBoxForCulling(entity);
+        if (FinisherClient.entropyTick(entity.getId(), 0.0F) >= 0.0F) return box.inflate(10.0); // lying full length on the floor
         return entity.getAttack() == Entropy.BEAM || entity.isHandOut() ? box.inflate(Entropy.BEAM_RANGE) : box.inflate(5.0);
     }
 
