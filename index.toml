@@ -10,7 +10,27 @@ hash = "4c040530fe1784af5b75b062f797e2ddfb9e20dfc8d64e206e86015e54fc7b88"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "c44ca046d202d866bc942fdb91ffc5e96192625d1116434467768f7ac3533354"
+hash = "8acd25d14f84e85bdf8f56f877a684d680ace1eae712d4400b14214fc2039e2e"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_create_world_screen.txt"
+hash = "3110dcc594260e47f2cab2898575ca9e69e2f5430ee50649d3a9a331e28d8a46"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_direct_join_server_screen.txt"
+hash = "e9f24e9144f15c24cff66457994ede865ae43bd9794921ca27fb6d053586c8ec"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_edit_server_screen.txt"
+hash = "81acfddda4d103c95b602387c42e2b7c368070de91cd97a37e3451a6fd1fcc2e"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_edit_world_screen.txt"
+hash = "89ac3ae82f6828a06852dd9571263de54f738f5be0872ec822e2f2be8da20884"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_join_multiplayer_screen.txt"
+hash = "eed3ab8913e22556ac9e51b710b4f8e61121877cb4fd6952b31baf69e51fae24"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_level_loading_screen.txt"
@@ -23,6 +43,14 @@ hash = "3361f7046aade5d2ef6638d604b8e3547f6a34487acded0d091d26e17130e11b"
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_progress_screen.txt"
 hash = "f53de8adad805405a9f1cc48163bebac66e6c3bae847752aaeec4c181c78d521"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_safety_screen.txt"
+hash = "1042c5452a947329d4c35ecafa2b6978ebeb2bde9521eb80cb95921427fdb790"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_select_world_screen.txt"
+hash = "063032e06b8710a7e4fc0eba79be9eb07564ac9a1b61709d40dbf5ffb6c6af97"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
@@ -54,11 +82,11 @@ hash = "28ae4959f14d90f2dc5cc1c8c4aedaafa9a9938ca5d67e8db633e455642a3fa8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "bab88525a45647350c2315d9e1fa1fed67ad9a4eb1fa4f55513ddbf7765d0890"
+hash = "bb7f30097e6d05d88ed8cbdf90c781ac2664f9b6f2c1ece67ada9ce8fdd37a9a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "5cef2545278aa86a506b6f1bdc9f2e0474a7b3558c8dee539e523f2d31e0345b"
+hash = "4e9d116d2b96d1f7b7964975008b46ca340322e47dc662fa836a99beff58955d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
@@ -118,11 +146,11 @@ hash = "94f172724c6c33d804d4bacd2977c28318042fb702616dbaf6ddd8f816ee9e3d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "c040773d0252295889ac9075b621a0fe0c1b34169f15479a31f9d204d4e206b2"
+hash = "7d92d4fdcfc8f895f0b110fc01344f31289771fd8ca36d5bff7991115fd3d1a3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "5e7ee05f43327844cf56c6acb214f2a2ce52c1ed7e747354a7db4b6786068a18"
+hash = "079234f657e89a48b27294f0e7d7f5e0c85e34b512ea35fdc2393ff90d6926c9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"

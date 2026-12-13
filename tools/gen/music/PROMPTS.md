@@ -87,3 +87,165 @@ game reward sound
 artifact is finished. A bright piano plays the first few notes of the main theme's melody, answered by shimmering bells
 and a quick, warm swell of strings that resolves on a full major chord and rings out. Magical and rewarding, but brief.
 No vocals, no drums.
+
+## Still to make
+
+Thirteen more, for fifteen downloads (five are made: the mining, day, night and underground tracks and the journal's sting): keep two for retakes (a sting that runs long, a loop with a jump in it). Make the
+variations from the main theme with Suno's cover or extend feature, as before, so the melody carries over; the second
+phase of the fight is made from "Cracked Violet Stone" instead. A track that repeats (marked "loops") should end as it
+began, with no big finale, so it can start again without a jump. Each needs wiring up once it's here; where it plays
+is the plan.
+
+### Story moments
+
+#### ada.mp3: Ada's theme, from her cell opening until the ending
+
+**Style:** intimate instrumental, music box and solo piano, soft cello, warm pads, tender, hopeful, 66 bpm, video game
+soundtrack
+
+**Description:** A gentle variation on the main theme for a character who sealed herself away in a frozen moment to
+guard a prison, and has just been woken after a very long time. It opens with the theme's simple melody (a phrase that
+rises and falls gently back home) on a delicate music box, slightly slow, as if a clock is starting again. A soft solo
+piano joins and answers it, then a warm cello carries the melody, tender and a little amused, like an old friend
+catching up. A faint pad underneath grows brighter toward the end, leading toward home. Quiet, personal and warm,
+never grand. No vocals, no drums. About two minutes, ending softly on a held chord.
+
+#### fold.mp3: the Fold, outside the fight (loops)
+
+**Style:** dark ambient, deep drones, distant metallic resonances, sparse detuned piano, eerie, still, 50 bpm, video
+game soundtrack
+
+**Description:** Ambient music for a prison dimension of cracked violet stone floating in nothing, where a machine that
+unmakes everything waits. Deep, slowly shifting drones and low hums, like enormous machinery heard through walls.
+Faint metallic pings and glassy resonances drift past now and then. Every so often a few notes of the main theme's
+melody appear on a detuned, distant piano, broken off before they finish, as if the place itself is unmaking them.
+Uneasy and lonely, never loud, with no beat. No vocals, no drums. About three minutes, the same at the end as at the
+start.
+
+#### entropy2.mp3: the fight's second half, once the crystals light again (loops)
+
+Make this one from entropy.mp3 with Suno's cover or extend feature.
+
+**Style:** dark orchestral, faster driving strings, heavy taiko, distorted synth bass, glitching electronics, full
+choir, desperate, epic boss battle, 135 bpm, video game soundtrack
+
+**Description:** The second, harder phase of the final battle against Entropy, after it has drawn new power and raised
+its shield again. Faster and heavier than the first phase, the same dark minor-key take on the main theme's melody
+now played by full strings and brass over relentless drums. The electronic glitches are louder and more frequent,
+tearing through the orchestra, and the choir is urgent. No quiet moment this time: it pushes forward the whole way,
+desperate but heroic. No lyrics; wordless choir only. About three minutes, at full intensity to the end with no finale.
+
+#### blade.mp3: the sting, when the Eternal Forge finishes the Eternal Blade
+
+**Style:** short orchestral fanfare, full brass, soaring strings, choir, bells, timpani roll, triumphant, legendary,
+video game reward sound
+
+**Description:** A short, grand musical cue, 10 to 15 seconds, for the moment a legendary sword is finally forged after
+a whole adventure. A timpani roll and rising strings lead into the first notes of the main theme's melody played boldly
+by full brass and choir, with bright bells ringing over it, resolving on a huge, shining major chord that rings out and
+fades. The biggest reward in the game: awe and triumph. No lyrics; wordless choir only.
+
+#### relic.mp3: the sting, when a Relic is made
+
+**Style:** short magical cue, bright celesta, plucked harp, soft string swell, wonder, video game item reward sound
+
+**Description:** A very short musical cue, 4 to 6 seconds, for crafting an ancient artifact. A bright celesta plays the
+first four notes of the main theme's melody, answered by a quick harp flourish and a small, warm string swell that
+resolves on a major chord. Smaller and lighter than a big fanfare, satisfying enough to hear nine times. No vocals, no
+drums.
+
+### Places
+
+#### breach.mp3: the Breach, while a Breach Stabilizer holds its crack open (loops)
+
+**Style:** tense electronic orchestral, ticking pulse, low strings ostinato, metallic percussion, rising synths,
+suspense, defend the machine, 110 bpm, video game soundtrack
+
+**Description:** Music for defending a humming machine for five minutes while it holds open a crack into a prison
+dimension, and things reach through. A steady ticking pulse, like a countdown, under an anxious ostinato in low strings.
+Metallic hits and crackling electronic bursts suggest something trying to break through. The main theme's melody
+appears in fragments on a high, strained synth, never completed. Tense and driving but less overwhelming than a final
+battle: this is a first glimpse of the enemy. No vocals. About three minutes, steady to the end.
+
+#### maelstrom.mp3: the Maelstrom in Halcyon, near the engine's ruins (loops)
+
+**Style:** stormy orchestral, roaring low brass, churning strings, mechanical rhythmic percussion, wind and thunder
+textures, urgent, epic, 100 bpm, video game soundtrack
+
+**Description:** Music for crossing an endless superstorm around the ruins of a giant ancient weather machine, through
+tornadoes and earthquakes, to tear out its still-beating heart. Churning strings swirl like wind, low brass roars like
+the storm, and a heavy mechanical rhythm, like great gears and pistons, drives underneath. The main theme's melody
+breaks through on horns now and then, defiant, before being swept away. Thunder and wind blend into the music. Urgent
+and huge. No vocals. About three minutes, the same intensity at the end as at the start.
+
+#### archive.mp3: Dov Arkell's Archive, deep in an Ancient City (loops)
+
+**Style:** dark ambient, very quiet, low sustained cello, soft choir pad, distant chimes, deep reverb, reverent,
+hushed, 55 bpm, video game soundtrack
+
+**Description:** Very quiet music for creeping through a vast, dark underground library of an ancient civilization,
+hidden inside a city where a blind monster listens for every sound. Low, sustained cello notes and a faint wordless
+choir pad, far away. Soft chimes ring once in a while like distant crystals. Fragments of the main theme's melody on
+the cello, slow and reverent, like reading the last pages of a long story. Hushed and careful, never sudden or loud.
+No vocals, no drums. About three minutes, ending as quietly as it began.
+
+#### mining.mp3: the mining dimension (loops)
+
+Made on Suno with a Pro plan, from this prompt.
+
+**Style:** calm ambient electronic, soft plucked synth arpeggios, warm bass, gentle piano, light steady pulse, focused,
+relaxed, 80 bpm, video game soundtrack
+
+**Description:** Relaxed background music for long sessions of digging and building in a quiet, flat world made for
+mining. Soft plucked synth patterns repeat and slowly change, over a warm bass and a light, steady pulse like a
+heartbeat. Now and then a gentle piano plays a few notes of the main theme's melody, then steps back. Focused and
+comfortable, never demanding attention. No vocals, no heavy drums. About four minutes, the same at the end as at the
+start.
+
+### Everyday, mixed in with vanilla's game music
+
+#### day.mp3: the overworld by day
+
+Made on Suno with a Pro plan, from this prompt.
+
+**Style:** ambient instrumental, gentle piano, warm strings, soft acoustic guitar, airy pads, peaceful, curious, 76
+bpm, video game soundtrack
+
+**Description:** A calm, open variation on the main theme for wandering a world of blocks on a sunny day: green hills,
+forests and rivers. A gentle piano plays the theme's melody lightly, with soft guitar and warm strings around it, and
+plenty of space and breath between phrases. Curious and content, with a hint of adventure further on. No vocals, no
+drums. About three minutes, ending quietly.
+
+#### night.mp3: the overworld at night
+
+Made on Suno with a Pro plan, from this prompt.
+
+**Style:** ambient instrumental, sparse solo piano, soft synth pads, faint chimes, calm, starry, a little lonely, 60
+bpm, video game soundtrack
+
+**Description:** A quiet variation on the main theme for a clear night in a world of blocks, under stars and a bright
+moon. A sparse solo piano plays the melody slowly, with long pauses, over soft pads like night air. Faint, high chimes
+glint like stars. Peaceful and a little lonely, with something watchful in the dark. No vocals, no drums. About three
+minutes, ending quietly.
+
+#### underground.mp3: caves and deep underground
+
+Made on Suno with a Pro plan, from this prompt.
+
+**Style:** dark ambient, low drones, echoing piano, dripping water textures, deep reverb, mysterious, 55 bpm, video
+game soundtrack
+
+**Description:** A low, echoing variation on the main theme for exploring deep caves of stone and ore. Low drones hum
+like the earth itself, with soft drips and distant echoes. An echoing piano plays fragments of the melody far off, as
+if heard down a long tunnel. Mysterious and a bit tense, but calm enough to mine to. No vocals, no drums. About three
+minutes, ending quietly.
+
+#### journal.mp3: the sting, when a Meridian journal is picked up
+
+Made on Suno with a Pro plan, from this prompt.
+
+**Style:** tiny musical cue, soft piano, gentle bell, warm, discovery, video game pickup sound
+
+**Description:** A tiny musical cue, 2 to 3 seconds, for finding an old journal left by an ancient engineer. A soft
+piano plays the first three notes of the main theme's melody, with a gentle bell on the last one that rings out
+briefly. Warm and curious, like opening a letter. No vocals, no drums.

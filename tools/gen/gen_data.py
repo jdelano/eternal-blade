@@ -522,7 +522,8 @@ lang.update({
     f"hud.{NS}.fold_window": "%1$s of 4 crystals lit: %2$s s",
 })
 # Ada (fold/Ada and FoldArena): her cell, what she says as she wakes and at her lock, and the ending
-# (client/fold/EndingScreen: a paragraph a line; "# " for a heading, "* " for a centered line under it).
+# (client/fold/EndingScreen: a paragraph a line; "# " for a heading, "* " for a centered line under it, "+ " for a name
+# in a list two to a row).
 lang.update({
     f"entity.{NS}.ada": "Ada Vane",
     f"message.{NS}.ada.cell": "Ada's stasis cell. It opens for one key, a Block of Eternium, and only once Entropy has fallen.",
@@ -536,6 +537,26 @@ lang.update({
     f"message.{NS}.ada.5": "After you. No, wait: after me. I've waited long enough.",
     f"ending.{NS}.title": "The Eternal Blade",
 })
+
+
+def mod_names():
+    """Every mod in the pack by name, from mods/*.pw.toml, without the loaders some put in theirs or emoji (Jade's): the
+    ending credits them all, so run this again when the mods change."""
+    import re, tomllib
+    folder = os.path.join(os.path.dirname(__file__), "..", "..", "mods")
+    names = []
+    for file in os.listdir(folder):
+        if file.endswith(".pw.toml"):
+            with open(os.path.join(folder, file), "rb") as f:
+                name = tomllib.load(f)["name"]
+            name = re.sub(r"\s*\(\(Neo\)Forge\)$", "", name)
+            name = re.sub(r"\s*\((?:Fabric|Forge|NeoForge)(?:\s*(?:/|&)\s*(?:Fabric|Forge|NeoForge))*\)$", "", name)
+            name = re.sub(r"\s*-\s*(?:\(Neo\))?Forge!?$", "", name)
+            name = re.sub(r"[^\x20-\x7E]", "", name).strip()
+            names.append(re.sub(r"\(\s*(.*?)\s*\)", r"(\1)", name))
+    return sorted(names, key=str.casefold)
+
+
 ENDING = [
     "Ada Vane stepped out of the Fold, and you came after her.",
     "Behind you, Entropy lies in pieces, held by a lock it can never open. Without its Cores it can't unmake "
@@ -550,6 +571,7 @@ ENDING = [
     "* Dr_Delano",
     "# Thank you for playing",
     "The Eternal Blade is built on the work of every mod in it, and of the people who made them.",
+] + ["+ " + name for name in mod_names()] + [
     "# The End",
 ]
 for i, text in enumerate(ENDING, 1):
@@ -810,11 +832,15 @@ write(f"assets/{NS}/blockstates/eternium_furnace.json", {"variants": {
       for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
       for jovial in range(3) for lit in ("false", "true") for t in range(3)}})
 # --- Sounds: the music comes from tools/gen/music.py (sounds/music/<name>.ogg); streamed, as vanilla's music is
-# The tracks stream; the vault's sting is short enough to load whole.
+# The tracks stream; the stings are short enough to load whole.
 write(f"assets/{NS}/sounds.json", {event: {"sounds": [{"name": f"{NS}:music/{file}", "stream": stream}]}
                                    for event, file, stream in (("music.theme", "theme", True), ("music.halcyon", "halcyon", True),
                                                                ("music.entropy", "entropy", True), ("music.ending", "ending", True),
-                                                               ("music.vault_unsealed", "vault", False))})
+                                                               ("music.vault_unsealed", "vault", False),
+                                                               ("music.journal_found", "journal", False),
+                                                               ("music.day", "day", True), ("music.night", "night", True),
+                                                               ("music.underground", "underground", True),
+                                                               ("music.mining", "mining", True))})
 
 write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
 write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,

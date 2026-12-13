@@ -27,14 +27,15 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * see it again with {@code /eternalblade legend}, or by sneaking and using the book.
  * <p>
  * In single player the telling pauses the game. On a server the world goes on, so until the player's game says the
- * telling is over ({@link Done}), or two minutes have passed, nothing hurts them: they're standing at spawn, unable to
- * see. Damage that ignores invulnerability (/kill, the void) still applies.
+ * telling is over ({@link Done}), or four minutes have passed (it runs as long as the theme, a little over three),
+ * nothing hurts them: they're standing at spawn, unable to see. Damage that ignores invulnerability (/kill, the void)
+ * still applies.
  */
 public final class Intro {
     private Intro() {}
 
     /** Longest a player is kept from harm while the telling plays, in ticks. */
-    private static final long GUARD = 20 * 120;
+    private static final long GUARD = 20 * 240;
     /** Players watching the telling, and the game time their guard runs out. */
     private static final Map<UUID, Long> WATCHING = new ConcurrentHashMap<>();
 

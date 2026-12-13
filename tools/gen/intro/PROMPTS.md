@@ -1,10 +1,10 @@
 # The intro's paintings
 
 The prompts for the telling's title cards (the intro a player sees the first time they join), and the paintings made
-from them (`1.webp` to `6.webp`, by ChatGPT). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
+from them (`1.webp` to `5.webp` and `7.webp` to `9.webp`, by ChatGPT; 6 is still to paint). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
 `python3 -I tools/gen/intro_art.py .`: it crops the painting to 16:9 from the middle,
 scales it to 1280 x 720, and uses it in place of the drawn card. A card with no painting here keeps its drawing.
-Card 7 is the pack's key art (`config/fml/eternal-blade-loading.png`) unless a `7.png` is put here too.
+Card 10 is the pack's key art (`config/fml/eternal-blade-loading.png`) unless a `10.png` is put here too.
 
 Each card's line of the legend is drawn over the bottom of the picture, so keep the lower fifth calm and darkish.
 Wide (landscape) images fit best; a 3:2 one loses a strip off the top and bottom, so keep what matters away from
@@ -52,7 +52,28 @@ Every prompt ends with the same style, so the cards match the key art and each o
 > the light, seen from behind, the first already stepping through, the last still in the storm. Escape and hope.
 > (Style.)
 
-## 6. The nine vaults
+## 6. Halcyon ever since
+
+> The same city of nine slender towers on its plateau above the lake, years later and abandoned: the towers dark and
+> empty, some broken off partway up, no light in any window. A violet-grey storm fills the sky, rain slanting hard
+> across the scene, violet lightning forking down behind the towers. The floating islands still drift, tilted and
+> bare, waterfalls torn sideways by the wind. The lake is black and choppy. Lonely and wild, not evil: a world left to
+> its weather. (Style.)
+
+## 7. The Relics
+
+> Inside a Meridian engineer's workshop of dark stone and brass, lit by warm lamplight: a long workbench seen from the
+> front, with nine small brass devices laid out on it in a row, each glowing its own colour: a sea-blue astrolabe, a
+> censer trailing pale smoke, a silver locket, a glowing ember-red core in a cage, a gyroscope of nested rings, a
+> lead-grey filter with a green glow, a storm-grey anchor charm crackling with violet sparks, a humming copper dynamo
+> heart, and a lens shining warm white. Blueprints of each are pinned on the wall behind, with notes in the margins.
+> Careful, hopeful craftsmanship. (Style.)
+
+## 8. The nine vaults
+
+The painting now in `8.webp` was made from the card's line instead: a Meridian engineer pulling the lever on a
+vault door in a volcano, a journal and a map in the foreground, and lights rising from far-off vaults. The first one,
+from this prompt, is in the history.
 
 > A wide panorama of a Minecraft overworld at night under a starry sky and a bright moon. On the left, the sea, with
 > the teal glow of an ocean monument beneath the waves; a dark forest with the silhouette of a woodland mansion;
@@ -60,7 +81,16 @@ Every prompt ends with the same style, so the cards match the key art and each o
 > scattered, dangerous places: one from under the sea, one from the mansion, one from a mountain peak, one from the
 > volcano, one rising toward the moon. A trail waiting to be followed. (Style.)
 
-## 7. The Fold is failing (optional)
+## 9. The blade
+
+> A single great sword of pale, gleaming silver-white metal stands point-down on a dark stone floor in a vast, shadowy
+> hall, its guard and pommel worked in gold, light shining from the blade itself and lighting the dust in the air.
+> Around it, in a wide circle, nine small brass devices float in the dark, each glowing its own colour (sea blue, pale
+> smoke, silver, ember red, gold, lead green, storm violet, copper, warm white), with thin threads of light running
+> from each of them to the blade, as if the nine together are forging it. Above, through a broken roof, a violet sky.
+> It looks less like a real place than like a legend of one: reverent, mythic. (Style.)
+
+## 10. The Fold is failing (optional)
 
 The pack's key art already fills this card. To replace it:
 

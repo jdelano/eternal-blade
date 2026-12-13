@@ -1,6 +1,7 @@
 package dev.eternalblade.client;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.story.Intro;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +15,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -30,6 +30,10 @@ import org.lwjgl.glfw.GLFW;
  * The cards are {@code textures/gui/intro/<n>.png}, each with the lang entry {@code intro.eternalblade.<n>}, from 1 for
  * as long as there's a line; tools/gen/intro_art.py draws them, or puts paintings in their place. Each picture is fitted
  * to cover the screen, so any 16:9 one fits. Space, Enter or a click moves on a card; Escape ends it.
+ * <p>
+ * The pack's theme plays under it from the top ({@link ScreenSong}), and the telling keeps time to it: every card is
+ * held longer in proportion, up to {@link #MAX_STRETCH} times its reading time, so the cards fill the song, and the last
+ * picture (the pack's key art, title and all) stays up after its words have gone until the song ends.
  */
 public class IntroScreen extends Screen {
     /** Ticks a card takes to fade in and out, and its words to follow it in. */
@@ -40,6 +44,9 @@ public class IntroScreen extends Screen {
     private static final int TITLE_LENGTH = 70, TEXT_WIDTH = 320, LINE = 11;
     /** How much closer a picture draws over its card. */
     private static final float DRIFT = 0.06F;
+    /** How much longer a card may be held to fill the song, and how long the last picture should get to itself. */
+    private static final float MAX_STRETCH = 1.6F;
+    private static final int FINALE = 400;
     /** One sound as each card comes up, in order; the title's is the page turning. */
     private static final SoundEvent[] SOUNDS = {SoundEvents.AMETHYST_BLOCK_CHIME, SoundEvents.BEACON_ACTIVATE,
             SoundEvents.LIGHTNING_BOLT_THUNDER, SoundEvents.BEACON_DEACTIVATE, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN,
@@ -52,6 +59,11 @@ public class IntroScreen extends Screen {
     /** The server asked for it: when it's over, the server hears so. */
     private final boolean fromServer;
     private final List<Card> cards = new ArrayList<>();
+    private final ScreenSong song = new ScreenSong(ModSounds.THEME.get(), this);
+    /** How much longer than its reading time each card is held, to fill the song. */
+    private final float stretch;
+    /** How long the last picture has stayed up past its words, waiting for the song to end. */
+    private int held;
     /** -1 is the title. */
     private int card = -1;
     private int age;
@@ -66,6 +78,8 @@ public class IntroScreen extends Screen {
             cards.add(new Card(EternalBlade.id("textures/gui/intro/" + n + ".png"), Component.literal(words),
                     BASE + Math.round(words.length() * PER_LETTER)));
         }
+        int reading = TITLE_LENGTH + LAST_EXTRA + cards.stream().mapToInt(Card::length).sum();
+        stretch = Mth.clamp((song.ticks() - FINALE) / (float) reading, 1.0F, MAX_STRETCH);
     }
 
     /** The server says it's time: it plays once the world has loaded in and nothing else is on the screen. */
@@ -92,13 +106,20 @@ public class IntroScreen extends Screen {
 
     @Override
     protected void init() {
+        song.start();
         if (card >= 0) lines = font.split(cards.get(card).words(), Math.min(TEXT_WIDTH, width - 40));
         if (card == -1 && age == 0) sound(SoundEvents.BOOK_PAGE_TURN, 1.0F);
     }
 
+    /** How long the current card's words stay up. */
+    private int wordsLength() {
+        if (card < 0) return Math.round(TITLE_LENGTH * stretch);
+        return Math.round((cards.get(card).length() + (card == cards.size() - 1 ? LAST_EXTRA : 0)) * stretch);
+    }
+
+    /** How long the current card's picture stays up: the last one's, until the song has ended. */
     private int length() {
-        if (card < 0) return TITLE_LENGTH;
-        return cards.get(card).length() + (card == cards.size() - 1 ? LAST_EXTRA : 0);
+        return wordsLength() + (card == cards.size() - 1 ? held : 0);
     }
 
     private void next() {
@@ -122,6 +143,7 @@ public class IntroScreen extends Screen {
             minecraft.getMusicManager().tick();
             minecraft.getSoundManager().tick(false);
         }
+        if (card == cards.size() - 1 && song.isPlaying() && age >= length() - FADE - 1) held++;
         if (++age >= length()) next();
     }
 
@@ -194,10 +216,11 @@ public class IntroScreen extends Screen {
                 alpha << 24 | 0xFFFFFF);
         graphics.pose().popMatrix();
 
-        // A dark band behind the words, then the words.
+        // A dark band behind the words, then the words. Once the last card's words have gone, so has the band.
         int bandTop = height - 30 - lines.size() * LINE;
-        graphics.fillGradient(0, bandTop - 24, width, height, 0x00000000, Math.round(shown * 0xC0) << 24);
-        float words = Mth.clamp(Math.min((t - WORDS_AFTER) / FADE, (length - t) / FADE), 0.0F, 1.0F);
+        float band = shown * Mth.clamp((wordsLength() - t) / FADE, 0.0F, 1.0F);
+        graphics.fillGradient(0, bandTop - 24, width, height, 0x00000000, Math.round(band * 0xC0) << 24);
+        float words = Mth.clamp(Math.min((t - WORDS_AFTER) / FADE, (wordsLength() - t) / FADE), 0.0F, 1.0F);
         int textAlpha = Math.round(words * 255);
         if (textAlpha > 8) {
             int y = height - 22 - lines.size() * LINE;
@@ -227,11 +250,6 @@ public class IntroScreen extends Screen {
 
     @Override
     public void removed() {
-        minecraft.getMusicManager().stopPlaying(ThemeMusic.THEME);
-    }
-
-    @Override
-    public Music getBackgroundMusic() {
-        return ThemeMusic.THEME;
+        song.stop();
     }
 }

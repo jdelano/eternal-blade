@@ -441,9 +441,10 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 
 **In the quests,** each set's quest unlocks the next set's, and the early chapters' goals wait for their set (John's
 call): the first journal for copper, Corin's vault under the monument for iron, Petra's vault in the rot for utherium
-(and so cloggrum before it), the mansion's vault for diamond. Each armor quest sits beside the goal it opens; where its
-line from its metal would cross the chapter (copper, iron), that line shows only while the quest is pointed at
-(FTB Quests' `hide_dependency_lines`, the `hide_lines` option in `tools/gen/quests_lib.py`).
+(and so cloggrum before it), the mansion's vault for diamond: in chapter 3 the illagers wait for the diamond armor, so
+the pillager outpost, the Schematic and the Locket all come after it (John's call). Where an armor quest's line from
+its metal would cross the chapter, that line shows only while the quest is pointed at (FTB Quests'
+`hide_dependency_lines`, the `hide_lines` option in `tools/gen/quests_lib.py`).
 
 | Tier | Chapter | Made from | Armor / toughness (full set) | Damage taken from a 22-damage hit |
 |---|---|---|---|---|
@@ -1217,6 +1218,7 @@ and its return at half all work as described. Until the Gate is built, commands 
   fallen.
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
+- `/eternalblade fold ending [players]`: plays the ending for them now, to see it again or test it.
 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it (with
 no finishing move, since no player struck the blow).
@@ -1538,23 +1540,35 @@ from the same list of mods.
   wearer at all (not only its damage: a strike would still set them alight), pulls players out of the void, and sets Storms 1.11.0's three shelter attributes (above) to 1, so the wind can't move its wearer,
   earthquakes can't throw them and storms don't blind them. The Eternal Crown gives every Relic's perk.
 - **The Legend of the Meridian and its telling** (`story/Intro`, `client/IntroScreen`): the first time a player joins,
-  they're given the book and shown the legend as seven title cards, each picture slowly drawing closer with its line
-  under it and a sound. Space moves on, Escape skips; sneak and use the book, or type `/eternalblade legend` (open to
-  everyone; the mod's other subcommands are for game masters), to see it again. In single player it pauses the game;
-  on a server nothing hurts the player while it plays (two minutes at most). The cards are drawn by
-  `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 6; the prompts they were made from are in
-  `PROMPTS.md` there), and the last is the pack's key art. A card with no painting falls back to a pixel-art drawing.
-- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), four tracks and a sting made on Suno with John's
-  Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
+  they're given the book and shown the legend as ten title cards, each picture slowly drawing closer with its line
+  under it and a sound. The theme plays under it from the top, and the cards keep time to it: each is held up to 1.6
+  times its reading time to fill the song (about 15 seconds a card), and the last, the pack's key art, stays up after
+  its words until the song ends, a little over three minutes in all. Space moves on, Escape skips; sneak and use the
+  book, or type `/eternalblade legend` (open to everyone; the mod's other subcommands are for game masters), to see it
+  again. In single player it pauses the game; on a server nothing hurts the player while it plays (four minutes at
+  most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9 but 6;
+  the prompts they were made from, and the one for 6, are in `PROMPTS.md` there), and the last is the pack's key art.
+  A card with no painting falls back to a pixel-art drawing.
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eight tracks and two stings made on Suno with
+  John's Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
   vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
   telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
   Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
   ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
   the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
-  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text. Elsewhere in a
-  world, vanilla's game music plays as before. The sting, six seconds, plays the first time each vault door is opened
-  in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks, on the Music slider over whatever
-  else is playing. `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
+  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
+  at the pace that brings "The End" up 25 seconds before the song ends and stays until it has (the credits list every
+  mod in the pack, two to a row, from `mods/*.pw.toml`: run `gen_data.py` again when the mods change). The telling and
+  the ending play their songs themselves (`client/ScreenSong`), from the top, with nothing else under them and a
+  minute's quiet after. The mining dimension has its own track, "Mining", in place of vanilla's (a minute to three
+  between plays). In the overworld, "Day", "Night" and "Underground" join vanilla's game music: when a song ends, the
+  next is one of the pack's 40% of the time, picked for where the player is (below sea level with no sky above:
+  Underground; after dark: Night; otherwise Day), as far apart as vanilla's and never cutting a song off. Elsewhere,
+  vanilla's game music plays as before. The vault's sting, six seconds, plays the first time each vault door is
+  opened in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks; the journal's, seven seconds,
+  the first time each player gets each Meridian journal or the Forge's plans (their hidden Codex advancements). Both
+  play on the Music slider over whatever else is playing, and never over each other: one that comes due while the
+  other plays waits for it to end (`story/Stings`). `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
   `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at
   -15 to -17) and writes it as Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
@@ -1707,8 +1721,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), Tiered
   Crystals and Mystical Automation (chapter 6, off the Infusion Crystal and altar), Insanium (chapter 7, off
   Supremium).
-- [x] Building Gadgets, Charging Gadgets. *Built,* optional, in chapter 3 off Diamonds!: Building Gadgets, then A
-  Charging Station and Copy and Paste.
+- [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
+  Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
+  jetpack's charging step (John's call).
 - [x] A cloggrum crop (John's call): Mystical Agriculture has no Undergarden crops, so the companion mod registers one
   through Mystical Agriculture's plugin API (compat/mysticalagriculture/). It's tier 1 (Inferium Essence and cloggrum
   ingots on the altar); Mystical Agriculture makes its seeds, essence, models and seed recipe as

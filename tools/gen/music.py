@@ -13,6 +13,9 @@ The tracks, and where they play (client/ThemeMusic):
 - entropy: the fight with Entropy, "Cracked Violet Stone". In the Fold while Entropy's bar is up, over and over.
 - ending: the ending, "The Final Homecoming", the theme at its fullest. Under the closing text (client/fold/EndingScreen).
 - vault: the sting, six seconds, the first time a vault's door opens in a world (block/VaultDoorBlock).
+- journal: the sting, seven seconds, the first time a player gets each Meridian journal (story/Stings).
+- mining: the mining dimension's track.
+- day, night, underground: the overworld's own, mixed in with vanilla's game music by where the player is.
 
 usage: python3 -I tools/gen/music.py <pack dir> [--all]   (needs ffmpeg with libvorbis)
 """

@@ -34,6 +34,7 @@ import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -276,7 +277,11 @@ public final class Fold {
                                         .executes(context -> leave(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("reset").executes(context -> reset(context.getSource(), false))
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
-                        .then(Commands.literal("info").executes(context -> info(context.getSource()))))
+                        .then(Commands.literal("info").executes(context -> info(context.getSource())))
+                        .then(Commands.literal("ending")
+                                .executes(context -> ending(List.of(context.getSource().getPlayerOrException())))
+                                .then(Commands.argument("targets", EntityArgument.players())
+                                        .executes(context -> ending(EntityArgument.getPlayers(context, "targets"))))))
                 .then(Commands.literal("gate").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.literal("charge").executes(context -> chargeGates(context.getSource()))))
                 .then(Commands.literal("breach").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -290,6 +295,12 @@ public final class Fold {
             if (enter(player)) count++;
         }
         return count;
+    }
+
+    /** Plays the ending for them now, as if they had just brought Ada home, to see it again. */
+    private static int ending(Collection<ServerPlayer> players) {
+        for (ServerPlayer player : players) PacketDistributor.sendToPlayer(player, FoldNet.Ending.INSTANCE);
+        return players.size();
     }
 
     private static int leave(Collection<ServerPlayer> players) {

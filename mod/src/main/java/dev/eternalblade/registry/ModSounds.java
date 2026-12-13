@@ -26,5 +26,19 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> VAULT_UNSEALED = SOUNDS.register("music.vault_unsealed",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.vault_unsealed")));
 
+    /** The sting when a Meridian journal (or the Forge's plans) is first found (sounds/music/journal.ogg). See story.Stings. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> JOURNAL_FOUND = SOUNDS.register("music.journal_found",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.journal_found")));
+    /** The overworld's own tracks, mixed in with vanilla's game music (sounds/music/day, night and underground.ogg). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> DAY = SOUNDS.register("music.day",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.day")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> NIGHT = SOUNDS.register("music.night",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.night")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> UNDERGROUND = SOUNDS.register("music.underground",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.underground")));
+    /** The mining dimension's track (sounds/music/mining.ogg). See client.ThemeMusic. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> MINING = SOUNDS.register("music.mining",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.mining")));
+
     private ModSounds() {}
 }

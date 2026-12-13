@@ -866,7 +866,7 @@
 		{
 			id: "1439BF6244F4CE30",
 			x: 1.75,
-			y: 2.5,
+			y: 3.25,
 			dependencies: ["10B1BD51C00C7DDC", "485A46B0375B86AA"],
 			tasks: [
 				{
@@ -909,7 +909,7 @@
 		{
 			id: "23831B10FACA5AF2",
 			x: 3.5,
-			y: 2.5,
+			y: 3.25,
 			dependencies: ["1439BF6244F4CE30", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -952,7 +952,7 @@
 		{
 			id: "77366B8091776102",
 			x: 5.25,
-			y: 3.75,
+			y: 4.5,
 			dependencies: ["23831B10FACA5AF2", "437B181B26299DE2"],
 			tasks: [
 				{
@@ -994,7 +994,7 @@
 		{
 			id: "4549A0B2AE9B4D11",
 			x: 5.25,
-			y: 2.5,
+			y: 3.25,
 			dependencies: ["23831B10FACA5AF2", "58F2B1565B1EF3FE"],
 			tasks: [
 				{
@@ -1253,10 +1253,51 @@
 			]
 		},
 		{
+			id: "342D35B62A4A1743",
+			x: 5.25,
+			y: 2,
+			dependencies: ["10B1BD51C00C7DDC"],
+			tasks: [
+				{
+					id: "322A91C0929D9D35",
+					type: "item",
+					item: {
+						id: "charginggadgets:charging_station",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "16023713DBCF841A",
+					type: "item",
+					item: {
+						id: "minecraft:coal_block",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "64123B19CBD593D7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "71770B79D5D53F18",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "02E95F2ED0E840A3",
 			x: 7,
-			y: 2.5,
-			dependencies: ["4549A0B2AE9B4D11", "77366B8091776102"],
+			y: 3.25,
+			dependencies: ["4549A0B2AE9B4D11", "77366B8091776102", "342D35B62A4A1743"],
 			dependency_requirement: "one_completed",
 			icon: {
 				id: "mekanism:basic_energy_cube",
@@ -2012,7 +2053,7 @@
 		{
 			id: "1599CF1217275106",
 			x: 7,
-			y: 3.75,
+			y: 4.5,
 			dependencies: ["77366B8091776102"],
 			optional: true,
 			tasks: [
@@ -2097,7 +2138,7 @@
 		{
 			id: "79DE650D2AA3DE29",
 			x: 8.75,
-			y: 3.75,
+			y: 4.5,
 			dependencies: ["1599CF1217275106"],
 			optional: true,
 			tasks: [
