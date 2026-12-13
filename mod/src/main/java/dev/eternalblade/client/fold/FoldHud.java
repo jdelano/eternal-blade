@@ -21,7 +21,7 @@ public final class FoldHud {
     private static final int WIDTH = 182, BAR = 5, TEXT = 9, GAP = 2, HEIGHT = TEXT + GAP + BAR + 2;
     private static final int VIOLET = 0xFFB070FF, RED = 0xFFFF4848;
     private static int lit, remaining, length;
-    private static boolean secondHalf;
+    private static boolean stands, secondHalf;
     /** Client ticks since the last state came; the server sends one every half second. */
     private static int age = 1000;
 
@@ -31,8 +31,14 @@ public final class FoldHud {
         lit = state.lit();
         remaining = state.remaining();
         length = state.length();
+        stands = state.stands();
         secondHalf = state.secondHalf();
         age = 0;
+    }
+
+    /** Whether Entropy still stands to be fought, by the server's latest word (for the fight's music, client.ThemeMusic). */
+    public static boolean entropyStands() {
+        return stands && age <= 30;
     }
 
     /** Whether the fight is in its second half, by the server's latest word (for its music, client.ThemeMusic). */

@@ -1556,8 +1556,9 @@ from the same list of mods.
   telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
   Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
   ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
-  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), and **"Part 2"**, harder,
-  once the crystals have lit again at half its body, stopping once the bar goes or the player leaves the Fold, with
+  the Fold from the moment the player arrives while Entropy stands (the Fold's state says so twice a second, before
+  its bar comes up; the bar asks for boss music too, as the Ender Dragon's does), and **"Part 2"**, harder, once the
+  crystals have lit again at half its body, stopping once Entropy falls or the player leaves the Fold, with
   twenty seconds' quiet after; the Fold's own, quieter, the rest of the time there; Ada's theme from the moment her
   cell opens until the player leaves the Fold, when the ending takes over (a change of dimension stops the game's
   sounds); and three for places only the server knows about, told to each player's game once a second

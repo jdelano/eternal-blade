@@ -35,9 +35,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
  * minute of arriving, as the End's music does, and comes back a minute or few after it ends (the player's Music
  * Frequency setting has its say). Underwater, vanilla's underwater music still plays.
  * <p>
- * In the Fold, while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), the fight has its own,
+ * In the Fold, from the moment the player arrives while Entropy stands (the server says so twice a second; its bar,
+ * which asks for boss music as the Ender Dragon's does, only comes up once Entropy is in sight), the fight has its own,
  * "Cracked Violet Stone", over and over with no gap, and "Part 2" once the crystals have lit again at half its body;
- * once the bar goes, or the player leaves the Fold, the fight's music stops rather than playing on past the end, and
+ * once Entropy falls, or the player leaves the Fold, the fight's music stops rather than playing on past the end, and
  * it's quiet for twenty seconds. Otherwise the Fold has its own, quieter music. From the moment Ada's cell opens, her
  * theme plays, through the walk home, until it ends or the ending's song takes over.
  * <p>
@@ -98,15 +99,18 @@ public final class ThemeMusic {
             event.setMusic(THEME);
             return;
         }
-        if (ScreenSong.holdsMusic()) {
+        Minecraft minecraft = Minecraft.getInstance();
+        // From the moment the player arrives while Entropy stands, not only once its bar is up (it only comes up once
+        // Entropy is in sight); the minute's quiet after the telling or the ending doesn't hold it back.
+        boolean inFold = minecraft.level != null && Fold.is(minecraft.level);
+        boolean fight = inFold && (FoldHud.entropyStands() || minecraft.gui.getBossOverlay().shouldPlayMusic());
+        if (ScreenSong.onScreen() || ScreenSong.holdsMusic() && !fight) {
             event.setMusic(null);
             return;
         }
-        Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || minecraft.player == null) return;
         if (minecraft.screen != null && minecraft.screen.getBackgroundMusic() != null) return;
-        boolean inFold = Fold.is(minecraft.level);
-        if (inFold && minecraft.gui.getBossOverlay().shouldPlayMusic()) {
+        if (fight) {
             event.setMusic(FoldHud.secondHalf() ? ENTROPY2 : ENTROPY);
             return;
         }

@@ -19,14 +19,15 @@ public final class FoldNet {
     private FoldNet() {}
 
     /**
-     * The crystals, a bit each, lit or not; the window: ticks left and how long it was, both 0 while there's none; and
-     * whether the fight is in its second half, the crystals having lit again at half Entropy's body.
+     * The crystals, a bit each, lit or not; the window: ticks left and how long it was, both 0 while there's none;
+     * whether Entropy still stands, to be fought; and whether the fight is in its second half, the crystals having lit
+     * again at half Entropy's body.
      */
-    public record State(int lit, int remaining, int length, boolean secondHalf) implements CustomPacketPayload {
+    public record State(int lit, int remaining, int length, boolean stands, boolean secondHalf) implements CustomPacketPayload {
         public static final Type<State> TYPE = new Type<>(EternalBlade.id("fold_state"));
         public static final StreamCodec<ByteBuf, State> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, State::lit, ByteBufCodecs.VAR_INT, State::remaining, ByteBufCodecs.VAR_INT, State::length,
-                ByteBufCodecs.BOOL, State::secondHalf, State::new);
+                ByteBufCodecs.BOOL, State::stands, ByteBufCodecs.BOOL, State::secondHalf, State::new);
 
         @Override
         public Type<State> type() {
