@@ -130,7 +130,7 @@ hash = "7212721d80df0174a8412d340ae697a6df11a43bd0391ec3285c57affcc317bf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
-hash = "4f42b78630e60c106c1bfee16033126f9a78677cdb20b464da0c40f153139dca"
+hash = "5bafc9c23c523e36cef8ce6cfa6b5a0ed9f6de1b2fd4cc3738799f98b4b1cb69"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"
@@ -142,11 +142,11 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "e3f915f389c07139b233dd2a307b737ca737271edc41caa38f4b8de5d1173f0d"
+hash = "cd322c644fa5d0015530eeb9ddaa2cf56e419df4cc49eb3da7c9efdbc28c367e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "c18a4e3614ea522e866af20c68909a38c3c2a225a99c28c2eab938314efd0f36"
+hash = "9b881643e163766eff3f7d29094e7937a56b1c6fd88b1795cefe03e0c2d4b0c7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -158,7 +158,7 @@ hash = "91ce5a0473ad0e114da82ab7161dfc31cad3d1fe79222cdb055c2e04fe48b8f8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "cb4d4e6f091132a891e5a97f0068bd08137a8db45ce2de4364179c56948f29ad"
+hash = "7584920fad47429f497433618147786c596b77aa99efba73b72a567de67918d3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -190,11 +190,11 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "1cc1e85e8f8cc2008eaabd23f90ecd0fef5eb8a7609eb6352f00236ba1541b9c"
+hash = "442f6b7cddfc91e375bba6065615058bfd00f5a0fe7901c41a560d8fa692249f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
-hash = "8c88e95b44882e26f122f2262adf0d03779dbcb73f249fa255745efd1b5dd6e6"
+hash = "e7e8cc11039538a38f6891caaa0bdcc6f4d68fcde1ffc0c59393ff8ccd222b01"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/file.json5"
@@ -210,7 +210,7 @@ hash = "fd6d99f683507c8d6f09fbe77e89fdf8cb148c04445acfe40c2cfe3384d01b8f"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/explorers_cache.json5"
-hash = "8d80e1331ae456f0a344558b04242f6d841b7fa63651c3b184d5108ef23fa369"
+hash = "8cafc819a5dc889885465ac60443e1ba18936b14addcec5d2b0e8c28eb89fa77"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/miners_cache.json5"

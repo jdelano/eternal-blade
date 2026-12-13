@@ -95,7 +95,7 @@ p.q("ultimine", 1.5, 3.5, "Vein Mining", [
 p.q("exchange", 0, 2.5, "Spend Your Marks", [
     f"The Exchange, the last chapter in this book, sells supplies, travel aids and hard-to-find treasures for {MARKS}.",
     "",
-    "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
+    "Click an offer's task to pay, then claim what you bought. Every offer can be bought again. Most appear only once you've made or found that thing yourself, so the stock grows as you go."],
     [check("Got it")], deps=["welcome"], optional=True, icon=COIN)
 p.q("grave", 0, -2.5, "Death Isn't the End", [
     "Corail Tombstone keeps what you were carrying when you die in a grave where you fell. You come back as a ghost for two minutes: mobs leave you alone and nothing hurts you, until you attack, open a chest or break a block. You also get a Grave's Key that points the way back; crafted with an ender pearl, it takes you straight there, in any dimension. Right-click the grave, or sneak over it, to take everything back.",
@@ -354,7 +354,7 @@ c.q("boat", 1.5, -9.5, "Set Sail", [
     "Keep the water breathing potions from his journal for diving."],
     [tag("minecraft:boats", 1, "Any boat")], deps=["journal"], rewards=[levels(1)], icon="minecraft:oak_boat")
 c.q("shipwreck", 4, -9.5, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.",
+    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. Once you've found a shipwreck, the Exchange sells treasure maps too.",
     "",
     "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)], icon="minecraft:filled_map")
@@ -507,7 +507,7 @@ opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
 c.q("catalyst", 14, 0, "The Catalyst", [
     "Four iron Capacitors in the corners, stone between them, an ender pearl in the middle. It lights the way down.",
     "",
-    "Endermen drop pearls. They wander the overworld at night and fight back if you look them in the eye. The Exchange sells pearls too."],
+    "Endermen drop pearls. They wander the overworld at night and fight back if you look them in the eye. Once you've made the Catalyst, the Exchange sells pearls too."],
     [item("undergarden:catalyst")], deps=["iron_jetpack"], rewards=[levels(2)])
 c.q("undergarden", 15.75, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
@@ -1263,7 +1263,7 @@ c.q("keys", 8.75, -1.75, "Trial Keys", [
 c.q("mace", 10.5, -1.75, "The Mace", [
     "A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.",
     "",
-    "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
+    "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. Once you've made a mace, the Exchange sells cores too."],
     [item("minecraft:mace")], deps=["breeze"], optional=True, rewards=[levels(3)])
 
 c.q("enriched", 1.75, 6.25, "Enriched Diamond", [
@@ -2640,7 +2640,7 @@ x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}
 x.q("intro", 0, 0, "The Exchange", [
     f"The Meridian paid their crews in {MARKS}, and the supply caches they left behind still honor them. Every quest in this book pays a few.",
     "",
-    "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults.",
+    "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again. Most appear only once you've made or found that thing yourself, so the stock grows as you go.",
     "",
     "The caches are a gamble: each gives one thing from the list in its tooltip."],
     [check("Got it")], shape="gear", size=1.5, icon=COIN)
@@ -2650,58 +2650,71 @@ def offer(key, x_, y_, title, price, rewards, desc=(), after=None, icon=None):
         deps=[after] if after else [], hide=bool(after), rewards=rewards, optional=True, repeat=True,
         subtitle=f"{price} {MARK if price == 1 else MARKS}", icon=icon)
 # Supplies
-offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], icon="minecraft:torch")
-offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], icon="minecraft:bread")
+offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], after="prologue/torches", icon="minecraft:torch")
+offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], after="prologue/farming", icon="minecraft:bread")
 offer("potatoes", 5, -3, "Potatoes", 1, [give("minecraft:potato", 4)],
       ["One, a copper nugget and an iron nugget make a Potato Battery. Plant the rest."], icon="minecraft:potato")
-offer("iron", 6.5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)], icon="minecraft:iron_ingot")
-offer("emeralds", 8, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."], icon="minecraft:emerald")
-offer("pearls", 9.5, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)], icon="minecraft:ender_pearl")
-offer("name_tag", 11, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."], icon="minecraft:name_tag")
-offer("saddle", 12.5, -3, "Saddle", 6, [give("minecraft:saddle")], icon="minecraft:saddle")
-offer("xp", 14, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)], icon="minecraft:experience_bottle")
+offer("iron", 6.5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:iron_ingot")
+offer("emeralds", 8, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."],
+      after="chapter_3_shrouded_manor/emeralds", icon="minecraft:emerald")
+offer("pearls", 9.5, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)],
+      after="chapter_2_root_and_rot/catalyst", icon="minecraft:ender_pearl")
+offer("name_tag", 11, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:name_tag")
+offer("saddle", 12.5, -3, "Saddle", 6, [give("minecraft:saddle")],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:saddle")
+offer("xp", 14, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)],
+      after="chapter_3_shrouded_manor/village", icon="minecraft:experience_bottle")
 # Getting around
 offer("nature_compass", 2, -1.5, "Nature's Compass", 15, [give("naturescompass:naturescompass")],
-      ["Points the way to any biome you pick."], icon="naturescompass:naturescompass")
+      ["Points the way to any biome you pick."], after="chapter_1_salt_and_iron/north", icon="naturescompass:naturescompass")
 offer("explorer_compass", 3.5, -1.5, "Explorer's Compass", 30, [give("explorerscompass:explorerscompass")],
-      ["Points the way to any structure you pick, except the Meridian's vaults."], after="prologue/journal_1",
+      ["Points the way to any structure you pick, except the Meridian's vaults."], after="chapter_1_salt_and_iron/north",
       icon="explorerscompass:explorerscompass")
 offer("warp_scrolls", 5, -1.5, "Warp Scrolls", 10, [give("waystones:warp_scroll", 3)],
-      ["Each one takes you once to any waystone you've activated."], icon="waystones:warp_scroll")
+      ["Each one takes you once to any waystone you've activated."],
+      after="chapter_1_salt_and_iron/north", icon="waystones:warp_scroll")
 offer("treasure_map", 8, -1.5, "Buried Treasure Map", 8, [explorer_map("buried_treasure", "A map to the nearest buried treasure")],
       ["Drawn from wherever you stand when you claim it, so stand on a beach: buried treasure is only ever under a beach."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:filled_map")
+      after="chapter_1_salt_and_iron/shipwreck", icon="minecraft:filled_map")
 offer("warp_stone", 6.5, -1.5, "Warp Stone", 40, [give("waystones:warp_stone")],
-      ["A Warp Scroll that never runs out; it needs a short rest between uses."], icon="waystones:warp_stone")
+      ["A Warp Scroll that never runs out; it needs a short rest between uses."],
+      after="chapter_2_root_and_rot/catalyst", icon="waystones:warp_stone")
 # Caches
-offer("miners_cache", 2, 0, "Miner's Cache", 6, [random_from("miners_cache")], ["One stack of ore, ingots or gems."], icon="minecraft:raw_iron")
+offer("miners_cache", 2, 0, "Miner's Cache", 6, [random_from("miners_cache")], ["One stack of ore, ingots or gems."],
+      after="chapter_3_shrouded_manor/diamonds", icon="minecraft:raw_iron")
 offer("explorers_cache", 3.5, 0, "Explorer's Cache", 20, [random_from("explorers_cache")],
-      ["One find from the kind of chests explorers dream about."], after="prologue/journal_1", icon="minecraft:chest")
-# Rare finds, each in stock from the chapter that first needs it
-offer("heart", 2, 1.5, "Heart of the Sea", 30, [give("minecraft:heart_of_the_sea")], ["For when buried treasure won't turn up."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:heart_of_the_sea")
+      ["One find from the kind of chests explorers dream about."], after="chapter_5_wyrms_hoard/trial", icon="minecraft:chest")
+# Rare finds. Every offer but potatoes stays hidden until you've made or found the thing yourself.
+offer("heart", 2, 1.5, "Heart of the Sea", 30, [give("minecraft:heart_of_the_sea")],
+      ["The heart of a Conduit, with eight Nautilus Shells around it."],
+      after="chapter_1_salt_and_iron/heart", icon="minecraft:heart_of_the_sea")
 offer("nautilus", 3.5, 1.5, "Nautilus Shells", 12, [give("minecraft:nautilus_shell", 4)], ["Eight and a Heart of the Sea make a Conduit."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:nautilus_shell")
-offer("trident", 5, 1.5, "Trident", 40, [give("minecraft:trident")], after="chapter_1_salt_and_iron/vault", icon="minecraft:trident")
-offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undying")], after="chapter_3_shrouded_manor/vault",
+      after="chapter_1_salt_and_iron/heart", icon="minecraft:nautilus_shell")
+offer("trident", 5, 1.5, "Trident", 40, [give("minecraft:trident")],
+      after="chapter_1_salt_and_iron/vault", icon="minecraft:trident")
+offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undying")], after="chapter_3_shrouded_manor/evokers",
       icon="minecraft:totem_of_undying")
-offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)], after="chapter_4_ember_and_steam/journal", icon="minecraft:blaze_rod")
+offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)],
+      after="chapter_4_ember_and_steam/blazes", icon="minecraft:blaze_rod")
 offer("netherite_template", 9.5, 1.5, "Netherite Upgrade", 40, [give("minecraft:netherite_upgrade_smithing_template")],
       ["The smithing template that turns diamond gear into netherite."], after="chapter_4_ember_and_steam/bastion",
       icon="minecraft:netherite_upgrade_smithing_template")
 offer("wither_skull", 11, 1.5, "Wither Skeleton Skull", 25, [give("minecraft:wither_skeleton_skull")], ["You'll need three for the Wither."],
-      after="chapter_4_ember_and_steam/vault", icon="minecraft:wither_skeleton_skull")
+      after="chapter_4_ember_and_steam/skulls", icon="minecraft:wither_skeleton_skull")
 offer("elytra", 2, 3, "Elytra", 120, [give("minecraft:elytra")], ["A spare pair, or a pair for a friend."],
-      after="chapter_5_wyrms_hoard/journal", icon="minecraft:elytra")
-offer("shulker_shells", 3.5, 3, "Shulker Shells", 30, [give("minecraft:shulker_shell", 4)], after="chapter_5_wyrms_hoard/vault",
-      icon="minecraft:shulker_shell")
-offer("heavy_core", 5, 3, "Heavy Core", 60, [give("minecraft:heavy_core")], ["The heart of a mace."], after="chapter_5_wyrms_hoard/journal",
-      icon="minecraft:heavy_core")
-offer("notch_apple", 6.5, 3, "Enchanted Golden Apple", 60, [give("minecraft:enchanted_golden_apple")], after="chapter_5_wyrms_hoard/journal",
-      icon="minecraft:enchanted_golden_apple")
-offer("nether_star", 8, 3, "Nether Star", 150, [give("minecraft:nether_star")], after="chapter_6_half_life/vault", icon="minecraft:nether_star")
+      after="chapter_5_wyrms_hoard/elytra", icon="minecraft:elytra")
+offer("shulker_shells", 3.5, 3, "Shulker Shells", 30, [give("minecraft:shulker_shell", 4)],
+      after="chapter_5_wyrms_hoard/shulkers", icon="minecraft:shulker_shell")
+offer("heavy_core", 5, 3, "Heavy Core", 60, [give("minecraft:heavy_core")], ["The heart of a mace."],
+      after="chapter_5_wyrms_hoard/mace", icon="minecraft:heavy_core")
+offer("notch_apple", 6.5, 3, "Enchanted Golden Apple", 60, [give("minecraft:enchanted_golden_apple")],
+      after="chapter_5_wyrms_hoard/journal", icon="minecraft:enchanted_golden_apple")
+offer("nether_star", 8, 3, "Nether Star", 150, [give("minecraft:nether_star")],
+      after="chapter_6_half_life/wither", icon="minecraft:nether_star")
 offer("echo_shards", 9.5, 3, "Echo Shards", 25, [give("minecraft:echo_shard", 4)], ["Eight and a compass make a Recovery Compass."],
-      after="chapter_9_deep_archive/journal", icon="minecraft:echo_shard")
+      after="chapter_9_deep_archive/echo", icon="minecraft:echo_shard")
 ch.append(x)
 
 TABLES = [
@@ -2713,7 +2726,7 @@ TABLES = [
         (give("minecraft:emerald", 12), 10), (give("minecraft:ender_pearl", 8), 10), (give("minecraft:experience_bottle", 16), 10),
         (give("minecraft:golden_apple", 3), 8), (give("minecraft:diamond", 4), 8), (give("minecraft:name_tag"), 8),
         (give("minecraft:saddle"), 8), (give("minecraft:nautilus_shell", 2), 6), (give("minecraft:trial_key", 2), 6),
-        (give("minecraft:totem_of_undying"), 3), (give("minecraft:echo_shard", 2), 3), (give("minecraft:heart_of_the_sea"), 2),
+        (give("minecraft:totem_of_undying"), 3), (give("minecraft:heart_of_the_sea"), 2),
         (give("minecraft:netherite_scrap"), 2), (give("minecraft:sniffer_egg"), 2), (give("minecraft:trident"), 1),
         (give("minecraft:enchanted_golden_apple"), 1)]),
 ]

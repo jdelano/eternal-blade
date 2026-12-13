@@ -1,7 +1,7 @@
 {
 	"quest.0390F14220B8FD44.quest_subtitle": "3 Meridian Marks",
 	"quest.0390F14220B8FD44.title": "Bread",
-	"quest.089D5132AC86B989.quest_desc": ["For when buried treasure won't turn up."],
+	"quest.089D5132AC86B989.quest_desc": ["The heart of a Conduit, with eight Nautilus Shells around it."],
 	"quest.089D5132AC86B989.quest_subtitle": "30 Meridian Marks",
 	"quest.089D5132AC86B989.title": "Heart of the Sea",
 	"quest.14C2AF8C8E25E7DC.quest_desc": ["One, a copper nugget and an iron nugget make a Potato Battery. Plant the rest."],
@@ -27,7 +27,7 @@
 	"quest.336242C9EC8B8539.quest_desc": ["Eight and a Heart of the Sea make a Conduit."],
 	"quest.336242C9EC8B8539.quest_subtitle": "12 Meridian Marks",
 	"quest.336242C9EC8B8539.title": "Nautilus Shells",
-	"quest.3CE0774CDA93B98E.quest_desc": ["The Meridian paid their crews in Meridian Marks, and the supply caches they left behind still honor them. Every quest in this book pays a few.", "", "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults.", "", "The caches are a gamble: each gives one thing from the list in its tooltip."],
+	"quest.3CE0774CDA93B98E.quest_desc": ["The Meridian paid their crews in Meridian Marks, and the supply caches they left behind still honor them. Every quest in this book pays a few.", "", "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again. Most appear only once you've made or found that thing yourself, so the stock grows as you go.", "", "The caches are a gamble: each gives one thing from the list in its tooltip."],
 	"quest.3CE0774CDA93B98E.title": "The Exchange",
 	"quest.3D8476C7081DBB6F.quest_subtitle": "150 Meridian Marks",
 	"quest.3D8476C7081DBB6F.title": "Nether Star",

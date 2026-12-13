@@ -95,22 +95,13 @@
 		{
 			id: "6FE0047ED97039D5",
 			item: {
-				id: "minecraft:echo_shard",
-				count: 1
-			},
-			count: 2,
-			weight: 3
-		},
-		{
-			id: "7D3A097ABAE02FBE",
-			item: {
 				id: "minecraft:heart_of_the_sea",
 				count: 1
 			},
 			weight: 2
 		},
 		{
-			id: "487E999860938B83",
+			id: "7D3A097ABAE02FBE",
 			item: {
 				id: "minecraft:netherite_scrap",
 				count: 1
@@ -118,7 +109,7 @@
 			weight: 2
 		},
 		{
-			id: "3CFFF018B9B41B70",
+			id: "487E999860938B83",
 			item: {
 				id: "minecraft:sniffer_egg",
 				count: 1
@@ -126,7 +117,7 @@
 			weight: 2
 		},
 		{
-			id: "211A4FF2C7E71A8D",
+			id: "3CFFF018B9B41B70",
 			item: {
 				id: "minecraft:trident",
 				count: 1
@@ -134,7 +125,7 @@
 			weight: 1
 		},
 		{
-			id: "7B337E26E465B12F",
+			id: "211A4FF2C7E71A8D",
 			item: {
 				id: "minecraft:enchanted_golden_apple",
 				count: 1

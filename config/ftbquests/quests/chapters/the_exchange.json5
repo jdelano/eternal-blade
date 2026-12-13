@@ -31,8 +31,10 @@
 			id: "286925B74F2E0A1D",
 			x: 2,
 			y: -3,
+			dependencies: ["4A2A037E226C6BD2"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:torch",
 				count: 1
@@ -65,8 +67,10 @@
 			id: "0390F14220B8FD44",
 			x: 3.5,
 			y: -3,
+			dependencies: ["4925B39165A61874"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:bread",
 				count: 1
@@ -132,8 +136,10 @@
 			id: "3E22FC1C117B66BC",
 			x: 6.5,
 			y: -3,
+			dependencies: ["5CE5E252D8C085D4"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:iron_ingot",
 				count: 1
@@ -166,8 +172,10 @@
 			id: "4AD2FD66D0C6B787",
 			x: 8,
 			y: -3,
+			dependencies: ["023003ED55338F17"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:emerald",
 				count: 1
@@ -200,8 +208,10 @@
 			id: "525E3B6F3D2DC441",
 			x: 9.5,
 			y: -3,
+			dependencies: ["45E4A259FFD5CF84"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:ender_pearl",
 				count: 1
@@ -234,8 +244,10 @@
 			id: "1D9054B9D000C6FC",
 			x: 11,
 			y: -3,
+			dependencies: ["5CE5E252D8C085D4"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:name_tag",
 				count: 1
@@ -267,8 +279,10 @@
 			id: "6B6EC75D2FAA5C18",
 			x: 12.5,
 			y: -3,
+			dependencies: ["5CE5E252D8C085D4"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:saddle",
 				count: 1
@@ -300,8 +314,10 @@
 			id: "50481500B488AE98",
 			x: 14,
 			y: -3,
+			dependencies: ["305CE69A0AD59E3F"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:experience_bottle",
 				count: 1
@@ -334,8 +350,10 @@
 			id: "44F179FFAE8F74C8",
 			x: 2,
 			y: -1.5,
+			dependencies: ["6F5A04311254438B"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "naturescompass:naturescompass",
 				count: 1
@@ -367,7 +385,7 @@
 			id: "50DF1E56E59E7205",
 			x: 3.5,
 			y: -1.5,
-			dependencies: ["247A015CEC6A95D9"],
+			dependencies: ["6F5A04311254438B"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -402,8 +420,10 @@
 			id: "77DC0F9FF93CBB1F",
 			x: 5,
 			y: -1.5,
+			dependencies: ["6F5A04311254438B"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "waystones:warp_scroll",
 				count: 1
@@ -436,7 +456,7 @@
 			id: "489A31080451C126",
 			x: 8,
 			y: -1.5,
-			dependencies: ["488380A486D5B33F"],
+			dependencies: ["7A6500BE3921906C"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -475,8 +495,10 @@
 			id: "29813B6B44014245",
 			x: 6.5,
 			y: -1.5,
+			dependencies: ["45E4A259FFD5CF84"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "waystones:warp_stone",
 				count: 1
@@ -508,8 +530,10 @@
 			id: "518FF90738BA1F2A",
 			x: 2,
 			y: 0,
+			dependencies: ["2E2E20FC237C81AE"],
 			optional: true,
 			can_repeat: true,
+			hide_until_deps_complete: true,
 			icon: {
 				id: "minecraft:raw_iron",
 				count: 1
@@ -538,7 +562,7 @@
 			id: "5F42C8E4FEE127C9",
 			x: 3.5,
 			y: 0,
-			dependencies: ["247A015CEC6A95D9"],
+			dependencies: ["54DD337B6B1FFBC6"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -570,7 +594,7 @@
 			id: "089D5132AC86B989",
 			x: 2,
 			y: 1.5,
-			dependencies: ["488380A486D5B33F"],
+			dependencies: ["73FF6EC9B08CD53C"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -605,7 +629,7 @@
 			id: "336242C9EC8B8539",
 			x: 3.5,
 			y: 1.5,
-			dependencies: ["488380A486D5B33F"],
+			dependencies: ["73FF6EC9B08CD53C"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -676,7 +700,7 @@
 			id: "2EACC8B8FBEBAB0F",
 			x: 6.5,
 			y: 1.5,
-			dependencies: ["03D5B1429642420B"],
+			dependencies: ["01E6DBA2695D1A28"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -711,7 +735,7 @@
 			id: "162B1C6B043A241B",
 			x: 8,
 			y: 1.5,
-			dependencies: ["4BAE5A6A9155B77C"],
+			dependencies: ["3A2765F3746D5776"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -782,7 +806,7 @@
 			id: "71CC9F759E8E9566",
 			x: 11,
 			y: 1.5,
-			dependencies: ["3EB8CC16D26F4835"],
+			dependencies: ["3128E351508606C0"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -817,7 +841,7 @@
 			id: "4A086FBF5B56FA0F",
 			x: 2,
 			y: 3,
-			dependencies: ["18A8E39A3E53F916"],
+			dependencies: ["248F3619FDA1A917"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -852,7 +876,7 @@
 			id: "60195587EE102E12",
 			x: 3.5,
 			y: 3,
-			dependencies: ["0774ACF66955B780"],
+			dependencies: ["56CEC581F85A76AA"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -888,7 +912,7 @@
 			id: "778D0067EB771B02",
 			x: 5,
 			y: 3,
-			dependencies: ["18A8E39A3E53F916"],
+			dependencies: ["2151A96FE1354436"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -958,7 +982,7 @@
 			id: "3D8476C7081DBB6F",
 			x: 8,
 			y: 3,
-			dependencies: ["499B67D3B41A55D3"],
+			dependencies: ["3E7F61C4F19811F1"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
@@ -993,7 +1017,7 @@
 			id: "168620064E8B11EC",
 			x: 9.5,
 			y: 3,
-			dependencies: ["0824A4FDF9BF90D8"],
+			dependencies: ["0C99A7A89C5E34A6"],
 			optional: true,
 			can_repeat: true,
 			hide_until_deps_complete: true,
