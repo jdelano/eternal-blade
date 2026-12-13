@@ -16,7 +16,8 @@
     "recipe.SmithingTransformRecipeMixin",
     "world.AttachmentHolderMixin",
     "world.ChunkGeneratorMixin",
-    "world.LevelMixin"
+    "world.LevelMixin",
+    "world.SavedDataStorageMixin"
   ],
   "client": [
     "client.ClientInputAccessor",
