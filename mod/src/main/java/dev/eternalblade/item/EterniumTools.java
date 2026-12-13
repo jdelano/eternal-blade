@@ -14,8 +14,9 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The Eternium Pickaxe, Axe and Shovel (DESIGN.md, "The Eternium tools"): each forged in the Eternal Forge from its
- * netherite tool and Eternium Ingots, keeping that tool's enchantments, and the three together with two sticks make the
+ * The Eternium Pickaxe, Axe and Shovel (DESIGN.md, "The Eternium tools"): each forged in the Eternal Forge from the
+ * tool before it (a dragonsteel pickaxe, a netherite axe or shovel) and Eternium Ingots, keeping that tool's
+ * enchantments, and the three together with two sticks make the
  * Eternium Paxel ({@link EterniumPaxelItem}). They mine what netherite does, over twice as fast, and like the rest of
  * the Eternal gear they never wear out.
  */

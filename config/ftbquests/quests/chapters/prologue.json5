@@ -1445,6 +1445,48 @@
 			]
 		},
 		{
+			id: "70F93E538C426FCA",
+			x: 20.5,
+			y: 4.5,
+			dependencies: ["3B68FFF160B74111"],
+			hide_dependency_lines: true,
+			tasks: [
+				{
+					id: "72905B2C18E27EFF",
+					type: "item",
+					item: {
+						id: "minecraft:copper_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5AF576787EBD1BF0",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "502EDDD5B29393F1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "04FB96A09657C2D2",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "74A7B38CC376DEDA",
 			x: 12.5,
 			y: 4.5,

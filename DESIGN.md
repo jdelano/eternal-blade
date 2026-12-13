@@ -559,6 +559,31 @@ too, and it keeps the Meka-Tool's when it's forged. Like any sword it sweeps, an
 carries its hit (with Sweeping Edge III, three quarters of it) to everything round the target: John wants it to feel
 all-powerful.
 
+### The pickaxe chain
+
+The pickaxes climb the same way (John's call: the iron pickaxe didn't need a copper one), each crafted from the one
+before, so enchantments put on an early pickaxe last all the way up. Each is three of its tier's material over the
+pickaxe before it, which takes the upper stick's place in the handle, with the lower stick under it (Cucumber's
+`shaped_transfer_damage`, as for the swords; `tools/gen/armor_chain.py`):
+
+| Tier | Made from |
+|---|---|
+| Copper | Copper ingots (vanilla); the prologue's Copper Pickaxe quest starts the line |
+| Iron | Three iron ingots over the copper pickaxe |
+| Cloggrum | Three cloggrum ingots over the iron pickaxe |
+| Utherium | Three utherium crystals over the cloggrum pickaxe, or over a forgotten pickaxe (the Forgotten Guardian's ingot upgrades a cloggrum one) |
+| Diamond | Three diamonds over the utherium pickaxe |
+| Netherite | The diamond pickaxe at a smithing table (vanilla) |
+| Inferium | Mystical Agriculture's recipe round the netherite pickaxe |
+| Prudentium to Supremium | Mystical Agriculture's own, each round the one before |
+| Dragonsteel (one element) | Three dragonsteel ingots over the supremium pickaxe, a wither bone under it |
+| Eternium | Forged from a dragonsteel pickaxe of any element (see [The Eternium tools](#the-eternium-tools)) |
+
+Chapter 2's Cloggrum Pickaxe and Utherium Pickaxe quests are on the main path now, since the diamond pickaxe (and so
+obsidian and the Nether) waits for them. Outside the line, and left as their mods have them: the golden pickaxe, Ice
+and Fire's silver and dragonbone pickaxes, Applied Energistics 2's quartz and fluix pickaxes, Stellaris's titanium one
+and Mystical Agriculture's Awakened Supremium.
+
 ### Breathing on the Moon
 
 Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with air in the helmet's Oxygen
@@ -973,9 +998,10 @@ model the wearer has.
 John asked for an Eternium pickaxe, shovel and axe, and a paxel like ATM 10's. *Built* (`item/EterniumTools.java`,
 `item/EterniumPaxelItem.java`, `item/EternalMekaTool.java`); all optional: nothing in the fight needs them.
 
-- **The Eternium Pickaxe, Axe and Shovel** are forged in the Eternal Forge, each from its netherite tool and Eternium
-  Ingots in the vanilla tool's shape, the netherite tool where the sticks would go (three ingots, three, one; 18
-  billion FE each; see [The Eternal Forge](#the-eternal-forge)). Each keeps its netherite tool's enchantments and name,
+- **The Eternium Pickaxe, Axe and Shovel** are forged in the Eternal Forge, each from the tool before it and Eternium
+  Ingots in the vanilla tool's shape, the old tool where the sticks would go (three ingots, three, one; 18 billion FE
+  each; see [The Eternal Forge](#the-eternal-forge)): the pickaxe from a dragonsteel pickaxe of any element, the top of
+  [the pickaxe chain](#the-pickaxe-chain), the axe and shovel from netherite ones. Each keeps the old tool's enchantments and name,
   but not its wear. They dig what netherite does at speed 20 (netherite's is 9), hit four points harder than netherite's,
   take enchantments as their kinds do, are fireproof, and never wear out, like the rest of the Eternal gear.
 - **The Eternium Paxel** is the three across the top of a crafting grid over two sticks, keeping all three's
@@ -1759,8 +1785,8 @@ Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
 pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Meka-Tool at the top of
-[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Pickaxe, Axe
-and Shovel from netherite ones, which with two sticks make the Eternium Paxel (see [The Eternium tools](#the-eternium-tools)). **The Fold Gate is built** (see
+[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Pickaxe (from a
+dragonsteel one), Axe and Shovel (from netherite ones), which with two sticks make the Eternium Paxel (see [The Eternium tools](#the-eternium-tools)). **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.

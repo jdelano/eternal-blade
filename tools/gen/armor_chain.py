@@ -1,4 +1,4 @@
-# The armor and sword chains' recipes, diamond armor's removal from trades and loot, and Froststeel's removal, written
+# The armor, sword and pickaxe chains' recipes, diamond armor's removal from trades and loot, and Froststeel's removal, written
 # into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
 #
 # Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player (a sword's in
@@ -76,6 +76,23 @@ for tool in ["sickle", "scythe"]:
 for element in ["fire", "ice", "lightning"]:
     sword("iceandfire", f"dragonsteel_{element}_sword", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_sword",
           f"iceandfire:dragonsteel_{element}_sword")
+# The pickaxe chain (John's call), like the swords': copper, iron, cloggrum, utherium, diamond, netherite, the five
+# Mystical Agriculture tiers, dragonsteel, then the Eternium Pickaxe in the Eternal Forge (gen_data.py). Each pickaxe is
+# three of its material over the pickaxe before it, which takes the upper stick's place in the handle, with the lower
+# stick (dragonsteel's: a wither bone) under it. Netherite stays vanilla's smithing upgrade, Inferium is above, and
+# prudentium to supremium are Mystical Agriculture's own, each from the one before.
+PICKAXE = ["###", " S ", " / "]
+def pickaxe(file_ns, name, material, old, new, handle="#c:rods/wooden"):
+    upgrade(f"{file_ns}/recipe/{name}.json", PICKAXE, {"#": material, "S": old, "/": handle}, new)
+pickaxe("minecraft", "iron_pickaxe", "#c:ingots/iron", "minecraft:copper_pickaxe", "minecraft:iron_pickaxe")
+pickaxe("undergarden", "cloggrum_pickaxe", "undergarden:cloggrum_ingot", "minecraft:iron_pickaxe", "undergarden:cloggrum_pickaxe")
+# Like the utherium sword, from a forgotten pickaxe too (the Forgotten Guardian's ingot upgrades a cloggrum one).
+pickaxe("undergarden", "utherium_pickaxe", "undergarden:utherium_crystal", ["undergarden:cloggrum_pickaxe", "undergarden:forgotten_pickaxe"],
+        "undergarden:utherium_pickaxe")
+pickaxe("minecraft", "diamond_pickaxe", "#c:gems/diamond", "undergarden:utherium_pickaxe", "minecraft:diamond_pickaxe")
+for element in ["fire", "ice", "lightning"]:
+    pickaxe("iceandfire", f"dragonsteel_{element}_pickaxe", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_pickaxe",
+            f"iceandfire:dragonsteel_{element}_pickaxe", handle="#c:bones/wither")
 # The Atomic Disassembler: Mekanism's recipe, with a dragonsteel sword of any element in the middle where the atomic alloy
 # was (the alloy moves to the corners beside the handle). Cucumber copies from the sword, the grid's one item that wears.
 upgrade("mekanism/recipe/atomic_disassembler.json", ["AEA", "ASA", "#I#"],

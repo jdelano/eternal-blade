@@ -6,9 +6,9 @@
   ],
   "key": {
     "I": "eternalblade:eternium_ingot",
-    "N": "minecraft:netherite_pickaxe"
+    "N": "#eternalblade:dragonsteel_pickaxe"
   },
   "result": "eternalblade:eternium_pickaxe",
   "energy": 18000000000,
-  "from": "minecraft:netherite_pickaxe"
+  "from": "#eternalblade:dragonsteel_pickaxe"
 }

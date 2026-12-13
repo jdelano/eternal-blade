@@ -78,15 +78,15 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "bd0ca45b14cc8e8dbe4b28769a40f13266837e10bfae126dcc9158363c3918cb"
+hash = "53336f6c030f4b23fc1c0d4b13862f5805571a407d3f66d019526d3af619a620"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "268bf18f68763c7910451e4a9149fa1a90dfb2c62ea99424d9feefa6fb722f7f"
+hash = "11bfbf90ec285d300d2505b11d02437a89ad39f642c685b90a47084a1241a78a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "a2b6c7013bfd016fb99a9039415d16c73c3d6315e9c0a15e04edafc60849d315"
+hash = "e4cfcc055f59731abf5e7a9e593af8ba41a372074960925291a3dbd91111d15e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
@@ -126,7 +126,7 @@ hash = "94e7403dd5d2a62e15f9309f93f88d57acbecb2abaf6dd6f840f53fa4ab2d64e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "7212721d80df0174a8412d340ae697a6df11a43bd0391ec3285c57affcc317bf"
+hash = "dfc154ec6f226332f1c2548b05213f6f66f5f01293e863399491ab3892b4580c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -142,15 +142,15 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "cd322c644fa5d0015530eeb9ddaa2cf56e419df4cc49eb3da7c9efdbc28c367e"
+hash = "f735c9239620f4c34edfafb8749e8a99d8494d5b42081496b6d60839f204d968"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "9b881643e163766eff3f7d29094e7937a56b1c6fd88b1795cefe03e0c2d4b0c7"
+hash = "a080af500afdeda1bde66f8d673119e422f3548d5b6db983fdccd61cce503423"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "f0db9fd6cd4ea936627b2885518de6bd37e23ba0f59e1f7a313292e1b2406aec"
+hash = "5d22c935a170941f438d423b1bfae12c26a1bb5472521a0068bcba016ffb3554"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
@@ -182,7 +182,7 @@ hash = "49d04bea1c458329ca99178bc299cabe4c8017514edbde3f6f12f9866f2f1124"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "ecce1c5e6b921b3daeb12337ff3b416018c312821dead76ce7fd2c96e5ae5693"
+hash = "e8938f34180303d2fe80c14916e71a57eea5625f997117b6118a103450639d87"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/hearth_and_home.json5"
@@ -190,7 +190,7 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "442f6b7cddfc91e375bba6065615058bfd00f5a0fe7901c41a560d8fa692249f"
+hash = "36703e8cba210172ee79261b8166d94323135e219374b354d8d1442e90557161"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -354,7 +354,7 @@ hash = "f89419c12f2b6ecb2c2a81ce4a909684439642f0f053ca9e703dbe3ae085e53a"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/2.json"
-hash = "bfee0aa8e2df2b3297e9236e1ce85dc21459142e65efd7200450ce9b3d5ac537"
+hash = "8134c8b968bf637093922dfd54703c4f6162095664838cebfdf16905c60d9c39"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/3.json"
@@ -409,6 +409,10 @@ file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_leggings.json"
 hash = "fddd213bbeccee93c722f96295db3d77058756b496de7c78e9d7d4b375150c77"
 
 [[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_pickaxe.json"
+hash = "8accca062ceeb1061e5de1a8cfb34f4ee8dae3cbafe9fc47cea9af06f853e1e2"
+
+[[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_sword.json"
 hash = "b93c61cd0f7b8151751ed6c97163657b8e4c8ba03de750dee4f70381c2230645"
 
@@ -429,6 +433,10 @@ file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_leggings.json"
 hash = "9a80efca391d3908ec1685667653196fb7c071a204247c1cc5a2894c5a8cd089"
 
 [[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_pickaxe.json"
+hash = "097a30377218fb095bca00c198d708d94d4d75e66e335c764c188d7e075c2340"
+
+[[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_ice_sword.json"
 hash = "4801b1213145020214fefbf4a2b170d92583ac382f60e57f5d4fbea0e67399ef"
 
@@ -447,6 +455,10 @@ hash = "90effd3ae35fb6fda3d7816c3fc8a83302101d12f5dd5e6b03c12eb594fe637a"
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_leggings.json"
 hash = "69c39675fec607bd4bed963e7ac42245303a183512fd7397e5eafa0fc523a3b2"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_pickaxe.json"
+hash = "51f673ea15facaf9a6612edd3a89f9477edc1464020217f065b9c7b54a831e48"
 
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_lightning_sword.json"
@@ -517,6 +529,10 @@ file = "kubegroovy/data/minecraft/recipe/diamond_leggings.json"
 hash = "48de7862aac475f8397962adeeb941b65e16b5ac09e17f54260f16c7213bf81b"
 
 [[files]]
+file = "kubegroovy/data/minecraft/recipe/diamond_pickaxe.json"
+hash = "05774aac26d9960d055259e05929277105e100184407f4457a1a54674c255b28"
+
+[[files]]
 file = "kubegroovy/data/minecraft/recipe/diamond_sword.json"
 hash = "9f4c75a039c0e7be0d12f199b66f7132c72f17f75c4860e195e9bf9f102e4806"
 
@@ -535,6 +551,10 @@ hash = "1e36b4a872ca5b8988445114e70883f753cee275c2bc3e090f2ee753b9e70b91"
 [[files]]
 file = "kubegroovy/data/minecraft/recipe/iron_leggings.json"
 hash = "568b1f40320a141f7824a57c94431787cade53f26f833d19968885b18b03cac4"
+
+[[files]]
+file = "kubegroovy/data/minecraft/recipe/iron_pickaxe.json"
+hash = "e81dc0dab1a33e6c4d28c2c10d7b1a1970990220a1943652ae5b3afc21fe8dca"
 
 [[files]]
 file = "kubegroovy/data/minecraft/recipe/iron_sword.json"
@@ -729,6 +749,10 @@ file = "kubegroovy/data/undergarden/recipe/cloggrum_leggings.json"
 hash = "64b702643441c3caf20c31904dd3850e37f822abe249b4853217ce163c9a0784"
 
 [[files]]
+file = "kubegroovy/data/undergarden/recipe/cloggrum_pickaxe.json"
+hash = "06cd2f22ccb175f5b80179100b5da947ebb264a49c161903bcbf658005de2933"
+
+[[files]]
 file = "kubegroovy/data/undergarden/recipe/cloggrum_sword.json"
 hash = "e929a6d0de35a53f54e30dc98ea77b2b54de9f293ae34ea37cbe382f90c3a242"
 
@@ -823,6 +847,10 @@ hash = "4b63a07c3cad55a9320c7ec6a3ba3148430b87504b4131c5e1d3c795e68a2401"
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/utherium_leggings.json"
 hash = "452a0962650ff7a510da0defb61a83e47178d4202abbefa02f59096f0ab8c668"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utherium_pickaxe.json"
+hash = "aa7e356ec1faeca1b4290603d514538e1ccfa2543910e836c601d343a3fb25eb"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/utherium_sword.json"

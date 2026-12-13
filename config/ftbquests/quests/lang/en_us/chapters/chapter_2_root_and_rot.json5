@@ -1,6 +1,6 @@
 {
-	"quest.0106BA3386300210.quest_desc": ["Cloggrum makes pickaxes, axes, shovels, hoes and spears in the usual shapes, with sticks.", "", "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in."],
-	"quest.0106BA3386300210.title": "Cloggrum Tools",
+	"quest.0106BA3386300210.quest_desc": ["Three cloggrum ingots over your iron pickaxe, a stick under it. Cloggrum's axe, shovel, hoe and spear are the usual shapes, with sticks.", "", "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in. A forgotten pickaxe still goes on to utherium."],
+	"quest.0106BA3386300210.title": "Cloggrum Pickaxe",
 	"quest.02E95F2ED0E840A3.quest_desc": ["A jetpack flies on power, so it needs somewhere to charge. A Wind Generator, a Basic Energy Cube or a Charging Station will do, whichever you made: each has a charge slot, and a jetpack in it fills. The Wind Generator charges it as it generates, the cube from what your generators have stored in it, and the Charging Station from the fuel it burns."],
 	"quest.02E95F2ED0E840A3.title": "Somewhere to Charge",
 	"quest.0B011876F431567F.quest_desc": ["The Undergarden's common metal. Its ore runs all through the depthrock and shiverstone. Smelt the raw cloggrum: a full set of armor takes 24 ingots, and the Censer's cloggrum seeds eight more."],
@@ -33,6 +33,8 @@
 	"quest.2A5A65C8B58EB988.title": "Cloggrum Armor",
 	"quest.31F5589E489426EA.quest_desc": ["The cloggrum piece with Utherium Crystals around it. Utherium cuts deeper into rotspawn, and holds up better against them.", "", "The Censer burns away Brittleness, so wear the heaviest armor you can."],
 	"quest.31F5589E489426EA.title": "Utherium Armor",
+	"quest.3209268DDEA040AF.quest_desc": ["Three Utherium Crystals over your cloggrum pickaxe, or over a forgotten one, a stick under it. The diamond pickaxe is made from this one."],
+	"quest.3209268DDEA040AF.title": "Utherium Pickaxe",
 	"quest.3295897FC5799A71.quest_desc": ["The Undergarden is all cliffs and chasms, so build a jetpack before you go down. Iron Jetpacks fly on power, and every part of one is crafted, starting with the coil.", "", "Four iron ingots around a stick, with redstone in two opposite corners. A copper jetpack takes eleven coils, 44 iron ingots in all: one in each of its five Energy Cells, and three more in each Thruster."],
 	"quest.3295897FC5799A71.title": "Basic Coil",
 	"quest.342D35B62A4A1743.quest_desc": ["Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a jetpack, an energy tablet, and later a gadget. A coal block, iron, lapis and redstone. It's the cheapest way to charge, if not the fastest."],

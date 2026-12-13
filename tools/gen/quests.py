@@ -202,6 +202,11 @@ p.q("copper_sword", 20.5, 3, "Copper Sword", [
     "",
     "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go, and its enchantments, name and wear come along. The line ends with the Eternal Blade, so start it here."],
     [item("minecraft:copper_sword")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
+p.q("copper_pickaxe", 20.5, 4.5, "Copper Pickaxe", [
+    "Three copper ingots over two sticks.",
+    "",
+    "Pickaxes make a line of their own too, like the swords: every pickaxe after this one is three of the new material over the pickaxe before it, where the upper stick would go, and its enchantments, name and wear come along. Start it here."],
+    [item("minecraft:copper_pickaxe")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
 p.q("sand", 12.5, 4.5, "Sand", [
     "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],
     [tag("c:sands", 8, "Sand")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:sand")
@@ -303,8 +308,8 @@ c.q("iron_ingot", 3.25, 0, "Iron", [
     "Smelt the raw iron. You'll go through a lot of it."],
     [tag("c:ingots/iron", 1, "Iron ingot")], deps=["raw_iron"], rewards=[levels(1)], icon="minecraft:iron_ingot")
 c.q("iron_pickaxe", 4.75, 0, "Iron Pickaxe", [
-    "An iron pickaxe mines redstone, gold and diamonds."],
-    [item("minecraft:iron_pickaxe")], deps=["iron_ingot"], rewards=[levels(2)])
+    "Three iron ingots over your copper pickaxe, where the upper stick would go, and a stick under it. An iron pickaxe mines redstone, gold and diamonds, and whatever was enchanted on the copper comes along."],
+    [item("minecraft:iron_pickaxe")], deps=["iron_ingot", "prologue/copper_pickaxe"], rewards=[levels(2)])
 c.q("iron_age", 3.25, 2, "Iron Age", [
     "A bucket carries water and lava. A shield (six planks and an iron ingot) blocks arrows and most melee hits while you hold right-click."],
     [item("minecraft:bucket"), item("minecraft:shield")], deps=["iron_ingot"], rewards=[levels(2)])
@@ -536,17 +541,20 @@ c.q("cloggrum_armor", 18.5, -3, "Cloggrum Armor", [
 c.q("cloggrum_sword", 18.5, -4.5, "Cloggrum Sword", [
     "Two cloggrum ingots over the iron sword. It hits harder than iron, and the enchantments come along."],
     [item("undergarden:cloggrum_sword")], deps=["cloggrum", "chapter_1_salt_and_iron/iron_sword"], rewards=[levels(2)])
-c.q("cloggrum_tools", 16.75, -4.5, "Cloggrum Tools", [
-    "Cloggrum makes pickaxes, axes, shovels, hoes and spears in the usual shapes, with sticks.",
+c.q("cloggrum_tools", 16.75, -4.5, "Cloggrum Pickaxe", [
+    "Three cloggrum ingots over your iron pickaxe, a stick under it. Cloggrum's axe, shovel, hoe and spear are the usual shapes, with sticks.",
     "",
-    "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in."],
-    [item("undergarden:cloggrum_pickaxe"), item("undergarden:cloggrum_axe")], deps=["cloggrum"], optional=True, rewards=[levels(1)])
+    "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in. A forgotten pickaxe still goes on to utherium."],
+    [item("undergarden:cloggrum_pickaxe")], deps=["cloggrum"], rewards=[levels(1)])
 c.q("utherium_armor", 26.25, -3, "Utherium Armor", [
     "The cloggrum piece with Utherium Crystals around it. Utherium cuts deeper into rotspawn, and holds up better against them.",
     "",
     "The Censer burns away Brittleness, so wear the heaviest armor you can."],
     [item("undergarden:utherium_helmet"), item("undergarden:utherium_chestplate"), item("undergarden:utherium_leggings"), item("undergarden:utherium_boots")],
     deps=["cloggrum_armor", "utherium"], rewards=[levels(3)])
+c.q("utherium_pickaxe", 26.25, -6, "Utherium Pickaxe", [
+    "Three Utherium Crystals over your cloggrum pickaxe, or over a forgotten one, a stick under it. The diamond pickaxe is made from this one."],
+    [item("undergarden:utherium_pickaxe")], deps=["utherium_sword"], rewards=[levels(2)])
 c.q("utherium_sword", 26.25, -4.5, "Utherium Sword", [
     "Two Utherium Crystals over the cloggrum sword, or over a forgotten one. Utherium cuts deepest into rotspawn, so carry it into the rot."],
     [item("undergarden:utherium_sword")], deps=["utherium_armor", "cloggrum_sword"], rewards=[levels(2)])
@@ -836,10 +844,10 @@ c.q("diamonds", 1.75, 0, "Diamonds!", [
     "This chapter takes about thirty: three for a diamond pickaxe, the only pickaxe that mines obsidian, two for the enchanting table, and 24 for a set of armor."],
     [item("minecraft:diamond", 3)], deps=["journal"], rewards=[levels(3)])
 c.q("diamond_pickaxe", 3.5, 2, "Diamond Pickaxe", [
-    "Three diamonds across the top, two sticks down the middle. It mines obsidian, which nothing else does.",
+    "Three diamonds over your utherium pickaxe, a stick under it. It mines obsidian, which nothing else does.",
     "",
     "Enchant it once the table is up, with Efficiency and Fortune: the better pickaxes later are made from a diamond one, and they keep its enchantments."],
-    [item("minecraft:diamond_pickaxe")], deps=["diamonds"], rewards=[levels(2)])
+    [item("minecraft:diamond_pickaxe")], deps=["diamonds", "chapter_2_root_and_rot/utherium_pickaxe"], rewards=[levels(2)])
 c.q("obsidian", 5.25, 2, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
     [item("minecraft:obsidian", 8)], deps=["diamond_pickaxe"], rewards=[levels(1)])
@@ -2472,7 +2480,7 @@ c.q("eternium_furnace", 7.5, -3, "The Eternium Furnace", [
     "Like every Iron Furnaces furnace, it keeps the experience from what it smelts and pays it out when you take from the output. Nothing caps that or waits on it: the only thing that stops a furnace is a full output slot, so pipe the output away, or set a side to push it out."],
     [item(EB + "eternium_furnace")], deps=["eternium"], optional=True, rewards=[levels(5)])
 c.q("eternium_tools", 9, -3.75, "Eternium Tools", [
-    "Forge each from its netherite tool, in the Forge's grid in the vanilla tool's shape with the netherite tool where the sticks would go: three Eternium Ingots over a netherite pickaxe, three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the netherite tool's enchantments.",
+    "Forge each in the Forge's grid in the vanilla tool's shape, with the tool before it where the sticks would go: three Eternium Ingots over a dragonsteel pickaxe of any element (three dragonsteel ingots over your Supremium pickaxe, a wither bone under it), three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the old tool's enchantments.",
     "",
     "They dig what netherite does, over twice as fast, and they never wear out."],
     [item(EB + "eternium_pickaxe"), item(EB + "eternium_axe"), item(EB + "eternium_shovel")], deps=["eternium"], optional=True, rewards=[levels(5)])
@@ -2745,7 +2753,7 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
-        "copper_sword": (2, ("minecraft:copper_ingot", 4)), "bow": (1, ("minecraft:arrow", 16)),
+        "copper_sword": (2, ("minecraft:copper_ingot", 4)), "copper_pickaxe": (1, ("minecraft:torch", 8)), "bow": (1, ("minecraft:arrow", 16)),
         "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
         "spiders": (1, ("minecraft:string", 8)),
        
@@ -2799,7 +2807,7 @@ REWARDS = {
     },
     "chapter_2_root_and_rot": {
         "cloggrum_sword": (3, ("undergarden:cloggrum_ingot", 2)), "cloggrum_tools": (2, ("undergarden:cloggrum_ingot", 3)),
-        "utherium_sword": (3, ("undergarden:utherium_crystal", 2)),
+        "utherium_sword": (3, ("undergarden:utherium_crystal", 2)), "utherium_pickaxe": (2, ("undergarden:utherium_crystal", 2)),
         "underground_village": (1, ("minecraft:lantern", 4)),
         "coil": (1, ("minecraft:copper_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:copper_ingot", 8)),
         "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),

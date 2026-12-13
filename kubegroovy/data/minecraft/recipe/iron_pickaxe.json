@@ -1,0 +1,18 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    " S ",
+    " / "
+  ],
+  "key": {
+    "#": "#c:ingots/iron",
+    "S": "minecraft:copper_pickaxe",
+    "/": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "minecraft:iron_pickaxe"
+  }
+}

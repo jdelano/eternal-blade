@@ -33,7 +33,7 @@ import net.minecraft.world.level.Level;
  * A recipe of the Eternal Forge (DESIGN.md, "The Eternal Forge"): a shaped 3×3 pattern laid in the Forge's grid, the FE
  * it takes ({@code energy}), and what it makes. A recipe with a {@code from} ingredient makes its result from that item,
  * keeping what it carries: an Eternal Armor piece from its MekaSuit piece ({@link EternalMekaSuit#forge}), the Eternal
- * Blade from a Meka-Tool ({@link EternalMekaTool#forge}), an Eternium tool from its netherite one (its enchantments and
+ * Blade from a Meka-Tool ({@link EternalMekaTool#forge}), an Eternium tool from the tool before it (its enchantments and
  * name, but not its wear). The Forge starts one only when told to, with
  * its Craft button or a redstone pulse on its Interface, so nothing laid in the grid is used up by accident.
  *

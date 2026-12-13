@@ -1,0 +1,18 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    " S ",
+    " / "
+  ],
+  "key": {
+    "#": "#c:gems/diamond",
+    "S": "undergarden:utherium_pickaxe",
+    "/": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "minecraft:diamond_pickaxe"
+  }
+}

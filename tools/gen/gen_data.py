@@ -858,11 +858,12 @@ for piece, pattern, meka in [("eternal_crown", ["III", "IMI", " R "], "helmet"),
     forging(piece, pattern, key, f"{NS}:{piece}", MINUTE, from_=f"mekanism:mekasuit_{meka}", mods=("mekanism",))
 forging("eternal_blade", ["I", "I", "M"], {"I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternal_blade", MINUTE,
         from_="mekanism:meka_tool", mods=("mekanism",))
-# The Eternium Pickaxe, Axe and Shovel: vanilla's tool shapes in Eternium, with the netherite tool in place of the
-# sticks, keeping its enchantments.
-for tool, pattern in [("pickaxe", ["III", " N "]), ("axe", ["II", "IN"]), ("shovel", ["I", "N"])]:
-    forging(f"eternium_{tool}", pattern, {"I": INGOT, "N": f"minecraft:netherite_{tool}"}, f"{NS}:eternium_{tool}", MINUTE,
-            from_=f"minecraft:netherite_{tool}")
+# The Eternium Pickaxe, Axe and Shovel: vanilla's tool shapes in Eternium, with the tool before it in place of the
+# sticks, keeping its enchantments. The pickaxe tops the pickaxe chain (armor_chain.py), so it's forged from a
+# dragonsteel pickaxe of any element; the axe and shovel from netherite ones.
+for tool, pattern, before in [("pickaxe", ["III", " N "], f"#{NS}:dragonsteel_pickaxe"), ("axe", ["II", "IN"], "minecraft:netherite_axe"),
+                              ("shovel", ["I", "N"], "minecraft:netherite_shovel")]:
+    forging(f"eternium_{tool}", pattern, {"I": INGOT, "N": before}, f"{NS}:eternium_{tool}", MINUTE, from_=before)
 # The Eternium Paxel: the three over two sticks, at a crafting table, keeping all three's enchantments.
 write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mekanism"), "type": f"{NS}:keep_shaped",
       "category": "equipment", "pattern": ["APS", " T ", " T "],
@@ -1139,7 +1140,10 @@ for kind, tools_of in [("pickaxes", ["eternium_pickaxe", "eternium_paxel"]), ("a
                        ("shovels", ["eternium_shovel", "eternium_paxel"])]:
     write(f"data/minecraft/tags/item/{kind}.json", {"values": [f"{NS}:{t}" for t in tools_of]})
 write(f"data/{NS}/tags/item/eternium_tool_materials.json", {"values": [f"{NS}:eternium_ingot"]})
-# The quest for a dragonsteel sword (quests.py) takes any of Ice and Fire's three.
+# The quest for a dragonsteel sword (quests.py) takes any of Ice and Fire's three, and the Eternium Pickaxe any of the
+# three pickaxes.
+write(f"data/{NS}/tags/item/dragonsteel_pickaxe.json", {"values": [{"id": f"iceandfire:dragonsteel_{kind}_pickaxe", "required": False}
+                                                                   for kind in ("fire", "ice", "lightning")]})
 write(f"data/{NS}/tags/item/dragonsteel_sword.json", {"values": [{"id": f"iceandfire:dragonsteel_{kind}_sword", "required": False}
                                                                  for kind in ("fire", "ice", "lightning")]})
 # Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
