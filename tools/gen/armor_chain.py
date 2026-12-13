@@ -62,6 +62,10 @@ sword("minecraft", "diamond_sword", "#c:gems/diamond", "undergarden:utherium_swo
 upgrade("mysticalagriculture/recipe/gear/inferium_sword.json", [" G ", "ISI", " G "],
         {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": "minecraft:netherite_sword"},
         "mysticalagriculture:inferium_sword")
+# The Inferium pickaxe goes on from a netherite one too (John's call); the other Inferium tools keep the diamond tool.
+upgrade("mysticalagriculture/recipe/gear/inferium_pickaxe.json", [" G ", "ISI", " G "],
+        {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": "minecraft:netherite_pickaxe"},
+        "mysticalagriculture:inferium_pickaxe")
 for element in ["fire", "ice", "lightning"]:
     sword("iceandfire", f"dragonsteel_{element}_sword", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_sword",
           f"iceandfire:dragonsteel_{element}_sword")

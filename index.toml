@@ -94,7 +94,7 @@ hash = "2af8f1a8ceb32341ca8ac8e9617b8a6140c11730122f0031b531ea8fc7c177b1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "1d4cca1cb08a565cb73775a581ce558d4e4c80988c17131f555dba5bfe89abce"
+hash = "a5ac6a0a5b8a2c2589e0ddfa0451fbfcc70b6b20b9184d62f813ff8b00f21ccb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
@@ -154,11 +154,11 @@ hash = "f0db9fd6cd4ea936627b2885518de6bd37e23ba0f59e1f7a313292e1b2406aec"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "b143a5e565260bd19ae7719610323a704ee806246bff478a6095ef86e139605d"
+hash = "24a5853ff24e5488d70ec223ed84704ca4e3db26c761e31819e364667df5e780"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "c0e1296e8b18731ece39bde46f10b28c10d468776e4c3649b609103a64b74eff"
+hash = "f9b515e26c34e99165e945d8af4b38c88e5783e59f51554275488dcc45bea11d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -511,6 +511,10 @@ hash = "c6d228056d182599ad07609e0df454248cc84047e03d48cbba22e44888eb7a1e"
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_leggings.json"
 hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_pickaxe.json"
+hash = "9562f9a7c36009e56c110bef21404639e3ce837a3c6eaec99f3825cf429e0c1b"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json"

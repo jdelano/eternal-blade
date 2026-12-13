@@ -1045,7 +1045,7 @@ c.q("netherite_armor", 21, -3, "Netherite Armor", [
 c.q("netherite_sword", 21, -4.5, "Netherite Sword", [
     "The same as the armor: a Netherite Upgrade template, the diamond sword and a netherite ingot, at a smithing table. That's a fifth template, so copy another.",
     "",
-    "A diamond pickaxe goes to netherite the same way, but keep a diamond one too: Mystical Agriculture's pickaxe is made from a diamond pickaxe."],
+    "Your diamond pickaxe goes to netherite the same way, with a sixth template, and it's worth it: it digs faster, doesn't burn, and Mystical Agriculture's pickaxe is made from a netherite one."],
     [item("minecraft:netherite_sword")], deps=["bastion", "chapter_3_shrouded_manor/diamond_sword"], rewards=[levels(2)])
 
 # The Ember Core: quartz, magma cream and the Schematic
@@ -1341,8 +1341,8 @@ c.q("inferium_sword", 5.25, -1.75, "Inferium Sword", [
     "An Inferium Ingot either side of the netherite sword, an Inferium Gemstone above and below it. Mystical Agriculture's swords climb its tiers from here, like the armor."],
     [item("mysticalagriculture:inferium_sword")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_sword"], rewards=[levels(2)])
 c.q("inferium_tools", 3.5, -1.75, "Inferium Tools", [
-    "The same recipe round a diamond pickaxe, axe, shovel or hoe makes its Inferium version, faster and tougher, and the enchantments come along. Mystical Agriculture's tools also take augments, and it has a sickle and a scythe, made from diamond ones, that harvest a whole patch of crops at once."],
-    [item("mysticalagriculture:inferium_pickaxe")], deps=["inferium_metal", "chapter_3_shrouded_manor/diamond_pickaxe"], optional=True, rewards=[levels(2)])
+    "The same recipe round a netherite pickaxe, or a diamond axe, shovel or hoe, makes its Inferium version, faster and tougher, and the enchantments come along. Mystical Agriculture's tools also take augments, and it has a sickle and a scythe, made from diamond ones, that harvest a whole patch of crops at once."],
+    [item("mysticalagriculture:inferium_pickaxe")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_sword"], optional=True, rewards=[levels(2)])
 c.q("inferium_bow", 5.25, -3.25, "Inferium Bow", [
     "The same recipe round a bow: it draws faster, and its arrows hit harder. A crossbow goes up the same way.",
     "",
