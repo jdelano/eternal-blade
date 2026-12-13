@@ -1122,6 +1122,11 @@ c.q("blazes", 28.25, -4.5, "Blazes", [
     [kill("minecraft:blaze"), item("minecraft:blaze_rod", 2)], deps=["vault"], rewards=[levels(3)], icon="minecraft:blaze_rod")
 c.q("brewing", 29.75, -4.5, "Brewing Stand", ["A blaze rod over three cobblestone or blackstone. Blaze powder fuels it."],
     [item("minecraft:brewing_stand")], deps=["blazes"], rewards=[levels(1)])
+c.q("ghast_tear", 28.25, -6, "Ghast Tears", [
+    "Ghasts drift over the Nether's open wastes and soul sand valleys and spit fireballs; hit one back and it bursts on them. Each drops a ghast tear. Kill them over solid ground, or the tear falls into the lava.",
+    "",
+    "A ghast tear in a brewing stand makes Regeneration, and every End Crystal takes one."],
+    [item("minecraft:ghast_tear", 2)], deps=["vault"], rewards=[levels(2)])
 c.q("wart", 28.25, -3, "Nether Wart", [
     "Nether wart grows on soul sand in the fortress's stairwell gardens. Plant it on soul sand anywhere, even at home."],
     [item("minecraft:nether_wart", 4)], deps=["vault"], rewards=[levels(1)])
@@ -1215,6 +1220,11 @@ c.q("end_egg", 17.5, 1.75, "The Dragon Egg", [
     "",
     "With More Dragon Eggs, every dragon leaves an egg, not just the first: four End crystals on the edges of the exit portal call another dragon."],
     [item("minecraft:dragon_egg")], deps=["dragon"], optional=True, rewards=[levels(3)])
+c.q("end_crystal", 19.25, 1.75, "End Crystals", [
+    "Seven glass around an Eye of Ender, with a ghast tear below. Set four on the edges of the exit portal, one on each side, and the dragon comes back to fight again; with More Dragon Eggs, every one leaves an egg.",
+    "",
+    "Make a few more than you need. They go into bigger things later."],
+    [item("minecraft:end_crystal", 4)], deps=["dragon", "chapter_4_ember_and_steam/ghast_tear"], rewards=[levels(2)])
 c.q("trophy", 19.25, -3.25, "A Trophy", [
     "Jonn's Trophies: now and then a mob drops a small figure of itself on a pedestal, to set on a shelf. The Ender Dragon always drops its own."],
     [item("trophymanager:trophy")], deps=["dragon"], optional=True, rewards=[levels(1)])
@@ -1497,13 +1507,13 @@ P = {
     "centrifuge": (25, 4.75),
     "fissile": (28.5, 3.25),
     "reactor_casing": (30.25, 3.25),
-    "fission": (32, 3.25),
-    "turbine_shell": (32, 4.75),
-    "turbine": (33.75, 4.75),
-    "barrel": (33.75, 1.75),
-    "bronze": (33.75, -1.5),
-    "activator": (35.5, -1.5),
-    "waste": (35.5, 1.75),
+    "fission": (37.25, 3.25),
+    "turbine_shell": (37.25, 4.75),
+    "turbine": (39, 4.75),
+    "barrel": (39, 1.75),
+    "bronze": (39, -1.5),
+    "activator": (40.75, -1.5),
+    "waste": (40.75, 1.75),
     "focus_matrix": (1.75, 3),
     "deriver": (3.5, 3),
     "capacitor": (5.25, 3),
@@ -1514,7 +1524,7 @@ P = {
     "wither_model": (22, -1.75),
     "green_canister": (22, 1.75),
     "mining": (28.5, 1.75),
-    "entangloporter": (35.5, 4.75),
+    "entangloporter": (40.75, 4.75),
     "crystal": (1.75, 0),
     "altar": (3.5, 1.5),
     "prudentium": (3.5, 0),
@@ -1652,16 +1662,19 @@ c.q("fissile", *P["fissile"], "Fissile Fuel", [
 c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
     "Four lead around a Steel Casing. The smallest reactor that forms is a box 3 wide, 3 deep and 4 tall: 31 casings for the shell, and 12 more for its three ports."],
     [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", C1 + "steel_casing"], rewards=[levels(2)])
-# Integrated Dynamics, to watch the reactor. Optional.
+# Water for the reactor (John's call: before its ports): a sink that never runs dry, and a logic network to carry it
+c.q("sink", 32, 3.25, "A Kitchen Sink", [
+    "A fission reactor boils water faster than a pump can draw it. Cooking for Blockheads' Sink never runs dry: three iron ingots over terracotta round a water bucket, with terracotta below. Set one beside the reactor and pull water from it as fast as you like."],
+    [tag("cookingforblockheads:sinks", 1, "Any sink")], deps=["reactor_casing"], rewards=[levels(1)], icon="cookingforblockheads:sink")
 c.q("id_menril", 33.75, 3.25, "Menril", [
-    "A logic network keeps an eye on a reactor. Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
-    [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["fission"], optional=True, rewards=[levels(1)])
-c.q("id_logic", 35.5, 3.25, "Logic Networks", [
-    "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
+    "Integrated Tunnels' cables can carry the sink's water to the reactor, and they run on Integrated Dynamics' Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
+    [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["sink"], rewards=[levels(1)])
+c.q("id_logic", 35.5, 3.25, "Water to the Reactor", [
+    "Logic Cables join Integrated Tunnels' parts into one network. A Fluid Importer on the sink pulls its water into a Fluid Interface on a tank; a Fluid Exporter on the same network pushes it from there into the reactor's input port. An empty Variable Card (menril chunks around paper) in the importer and another in the exporter tells each to move every fluid it can, so nothing needs programming.",
     "",
-    "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
-    [item("integrateddynamics:cable", 8), item("integrateddynamics:logic_programmer"), item("integrateddynamics:variable", 8)], deps=["id_menril"],
-    optional=True, rewards=[levels(2)])
+    "Have the water flowing before the reactor's first burn: without it, a reactor heats up fast."],
+    [item("integrateddynamics:cable", 8), item("integratedtunnels:part_importer_fluid"), item("integratedtunnels:part_interface_fluid"),
+     item("integratedtunnels:part_exporter_fluid"), item("integrateddynamics:variable", 2)], deps=["id_menril"], rewards=[levels(2)])
 c.q("mining", *P["mining"], "Somewhere Else", [
     "A reactor that overheats melts down: it blows a crater and leaves the ground around it radioactive for a very long time. Build it where that can't touch your home.",
     "",
@@ -1674,9 +1687,9 @@ c.q("fission", *P["fission"], "Fission", [
     "",
     "Keep your Radiation Shielding on while you work on it. A leak of fuel or waste, or a meltdown, leaves everything around it radioactive.",
     "",
-    "Start the burn rate low and watch the temperature. At a high burn rate the reactor boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
+    "Start the burn rate low and watch the temperature. At a high burn rate it boils water very fast: check the sink's water is reaching the input port before you raise it."],
     [item("mekanismgenerators:fission_fuel_assembly"), item("mekanismgenerators:control_rod_assembly"), item("mekanismgenerators:fission_reactor_port", 3)],
-    deps=["reactor_casing", "shielding", C5 + "circuit"], rewards=[levels(5)])
+    deps=["id_logic", "shielding", C5 + "circuit"], rewards=[levels(5)])
 c.q("turbine_shell", *P["turbine_shell"], "Turbine Casing", [
     "Turbine Casing is four steel around an osmium ingot. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars.",
     "",
@@ -1701,7 +1714,7 @@ c.q("barrel", *P["barrel"], "Radioactive Waste", [
     "Every mB of fuel burned leaves a mB of nuclear waste. A Radioactive Waste Barrel (four lead, four steel) holds it safely while it decays. Better still, reprocess it."],
     [item("mekanism:radioactive_waste_barrel", 2)], deps=["fission"], rewards=[levels(2)])
 # Tin, for the bronze; its line from the journal shows on hover
-c.q("tin", 32, -1.5, "Tin", [
+c.q("tin", 37.25, -1.5, "Tin", [
     "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
     [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:ingot_tin")
 c.q("bronze", *P["bronze"], "Bronze", ["Infuse copper with tin: three copper ingots and 10 tin make four bronze."],
@@ -1799,41 +1812,39 @@ c.q("ma_automation", 5.25, 1.5, "Mystical Automation", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. Halcyon
-# The way in runs right from the journal: the Waygate, then Halcyon, with the teleporters above it and the radar, the
-# siren and a primer on the storms below. From Halcyon, a column of what the storms leave behind (and the ruined towns
-# at its foot). Hail, rain, lightning, twisted wood and shaken sand make the Storm Core; the core, an End Crystal and
-# charged pearls the Weather Controller. The controller and the cellar's Schematic make the Anchor; wearing it, take the
-# engine's heart out of the Maelstrom's wreck, and set it on the pedestal outside Ilse's vault.
-# Under the journal, Mystical Agriculture's last two tiers.
+# One line, every step in a row (John's call): Mystical Agriculture's last two tiers of essence and armor, the
+# Waygate, Halcyon, the radar, the ruined towns and the cellar's Schematic, then a column of what the storms leave behind
+# (hail, rain, lightning, twisted wood and shaken sand) into the Storm Core, charged endermen for their pearls, the
+# Weather Controller (its End Crystal comes from chapter 5), the Anchor, the engine's heart and Ilse's vault. The swords
+# sit above the armor; the teleporters above Halcyon; the siren and a primer on the storms below the radar.
 P = {
-    "waygate": (1.75, 0),
-    "halcyon": (3.75, 0),
-    "teleporter": (3.75, -2.5),
-    "portable": (3.75, -4),
-    "radar": (1.75, 2.25),
-    "siren": (1.75, 3.75),
-    "weathering": (3.75, 2.75),
-    "endermen": (5.25, -4.5),
-    "hail": (6, -3),
-    "rain": (6, -1.5),
-    "lightning": (6, 0),
-    "twisted": (6, 1.5),
-    "shaken": (6, 3),
-    "towns": (5.25, 4.5),
-    "storm_core": (8, 0),
-    "end_crystal": (8, -2.25),
-    "controller": (10, -2.25),
-    "harbor": (12, -4),
-    "cellar": (8, 4.5),
-    "relic": (12, 1.5),
-    "heart": (14.5, 1.5),
-    "vault": (17, 1.5),
-    "charged_farm": (12, -2.25),
-    "imperium": (0, 6),
-    "imperium_armor": (1.75, 6),
-    "supremium": (1.75, 7.5),
-    "supremium_armor": (3.5, 6),
-    "master_crystal": (3.5, 7.5),
+    "waygate": (8.75, 0),
+    "halcyon": (10.5, 0),
+    "teleporter": (10.5, -1.5),
+    "portable": (10.5, -3),
+    "radar": (12.25, 0),
+    "siren": (12.25, 1.5),
+    "weathering": (14, 1.5),
+    "endermen": (21, 0),
+    "hail": (17.5, -3),
+    "rain": (17.5, -1.5),
+    "lightning": (17.5, 0),
+    "twisted": (17.5, 1.5),
+    "shaken": (17.5, 3),
+    "towns": (14, 0),
+    "storm_core": (19.25, 0),
+    "controller": (22.75, 0),
+    "harbor": (22.75, -1.75),
+    "cellar": (15.75, 0),
+    "relic": (25, 0),
+    "heart": (27.25, 0),
+    "vault": (29.75, 0),
+    "charged_farm": (24.5, -2.25),
+    "imperium": (1.75, 0),
+    "imperium_armor": (3.5, 0),
+    "supremium": (5.25, 0),
+    "supremium_armor": (7, 0),
+    "master_crystal": (5.25, 1.5),
 }
 c = chapter(7, "chapter_7_halcyon", "Halcyon", "Ilse Marrow's vault, at home, under the Maelstrom.", EB + "stormeye_anchor")
 opening(c, 7, "chapter_6_half_life/vault", "Ilse Marrow", [
@@ -1850,7 +1861,7 @@ c.q("waygate", *P["waygate"], "The Waygate", [
     "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Entangloporter that brings the turbine's power home can bring it to the gate too. Right-click the core to see its charge.",
     "",
     "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
-    [item(EB + "waygate_core")], deps=["journal", C6 + "entangloporter"], rewards=[levels(5)])
+    [item(EB + "waygate_core")], deps=["supremium_armor", C6 + "entangloporter"], rewards=[levels(5)])
 c.q("halcyon", *P["halcyon"], "Halcyon", [
     "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns and islands of rock floating overhead, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
     "",
@@ -1872,7 +1883,7 @@ c.q("radar", *P["radar"], "Weather Radar", [
     "A lightning rod over glass panes and a compass, on iron and redstone. It shows every storm around it, which way each is heading and how fast, long before it arrives.",
     "",
     "Bright red right beside bright green on its wind view means the storm is spinning there: watch for a tornado. While one is near, the radar gives a redstone signal."],
-    [item("storms:weather_radar")], deps=["journal"], rewards=[levels(2)])
+    [item("storms:weather_radar")], deps=["halcyon"], rewards=[levels(2)])
 c.q("siren", *P["siren"], "Tornado Siren", [
     "The radar between note blocks, on iron and redstone. It wails while a tornado is near, or while it has a redstone signal, so everyone in earshot knows to take shelter. Use it to silence it; then only redstone sounds it."],
     [item("storms:tornado_siren")], deps=["radar"], rewards=[levels(2)])
@@ -1882,54 +1893,51 @@ c.q("weathering", *P["weathering"], "Weathering the Storm", [
     "Hurricanes push storm surge up the coast. Blizzards drift snow deep and hide everything a few blocks away; sand storms do the same in the desert. Earthquakes from magnitude 7 split the ground open, down to the void, and big ones near the sea send tsunamis inland. Storm wind shoves anyone flying.",
     "",
     "You can still sleep in Halcyon, except while a tornado is on the ground nearby."],
-    [check("Got it")], deps=["halcyon", "siren"], rewards=[levels(2)], icon="storms:tornado_siren")
+    [check("Got it")], deps=["siren"], rewards=[levels(2)], icon="storms:tornado_siren")
 
 # What the storms leave behind
 c.q("endermen", *P["endermen"], "Charged Endermen", [
     "Lightning that strikes an enderman charges it, and charged endermen wander out of thunderstorms on their own. Unlike ordinary endermen they don't mind the rain. They have 60 health, hit for 10, and drop a Charged Ender Pearl when a player kills them.",
     "",
     "The Weather Controller takes two pearls and the Anchor two more."],
-    [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["halcyon"], rewards=[levels(3)],
+    [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["storm_core"], rewards=[levels(3)],
     icon="storms:charged_ender_pearl")
 c.q("hail", *P["hail"], "Hailstones", [
     "Hail falls from a supercell's hail core, the darkest part of the storm. Pick the stones up quickly: they melt within a few minutes, and none land in water. Wear a helmet; big hail hurts.",
     "",
     "Each Storm Core takes two, and the Anchor two more."],
-    [item("storms:hailstone", 6)], deps=["halcyon"], rewards=[levels(2)])
+    [item("storms:hailstone", 6)], deps=["cellar"], rewards=[levels(2)])
 c.q("rain", *P["rain"], "Bottled Rain", [
     "Hold up an empty glass bottle out in a storm's rain (a supercell's rain core, or a thunderstorm) and use it. Plain rain doesn't count, and a bottle dipped in water is still just water."],
-    [item("storms:bottled_rain", 2)], deps=["halcyon"], rewards=[levels(2)])
+    [item("storms:bottled_rain", 2)], deps=["cellar"], rewards=[levels(2)])
 c.q("lightning", *P["lightning"], "Lightning in a Bottle", [
     "Lightning that strikes a creeper charges it. Use an empty glass bottle on a charged creeper to take the charge away from it: it won't thank you, so step back.",
     "",
     "A trident with Channeling, thrown at a creeper in a thunderstorm, calls the lightning down for you. Each Storm Core takes one, and the Anchor one more."],
-    [item("storms:lightning_in_a_bottle", 3)], deps=["halcyon"], rewards=[levels(3)])
+    [item("storms:lightning_in_a_bottle", 3)], deps=["cellar"], rewards=[levels(3)])
 c.q("twisted", *P["twisted"], "Twisted Wood", [
     "When a tornado tears wood away, the logs and planks it was fixed to can be left twisted where they stand: logs into Twisted Logs, planks into Twisted Timber. The ruined towns' wooden houses are full of it after a tornado passes, or build a wooden shack in one's path.",
     "",
     "Mine Twisted Timber for Twisted Planks, or craft a Twisted Log into four. Each Storm Core takes two."],
-    [item("storms:twisted_planks", 4)], deps=["halcyon"], rewards=[levels(2)])
+    [item("storms:twisted_planks", 4)], deps=["cellar"], rewards=[levels(2)])
 c.q("shaken", *P["shaken"], "Shaken Sand", [
     "Every earthquake you feel settles some of the sand around you into Shaken Sand (red sand into Shaken Red Sand), so be on a beach or in a desert when the ground shakes. Each Storm Core takes two."],
-    [tag(EB + "shaken_sand", 4, "Shaken sand")], deps=["halcyon"], rewards=[levels(2)], icon="storms:shaken_sand")
+    [tag(EB + "shaken_sand", 4, "Shaken sand")], deps=["cellar"], rewards=[levels(2)], icon="storms:shaken_sand")
 c.q("towns", *P["towns"], "Ruined Towns", [
     "The Meridian's towns stand in ruins across Halcyon, battered by a hundred years of storms. The Waygate stands in the middle of their capital, and the signposts on its platform point the way to the nearest.",
     "",
     "The people who lived there dug storm cellars beside their wells, and Ilse left something in every one of them. Here's a map to the nearest town."],
-    [check("Got it")], deps=["halcyon"], rewards=[levels(2), town_map()], icon="minecraft:cracked_stone_bricks")
+    [check("Got it")], deps=["radar"], rewards=[levels(2), town_map()], icon="minecraft:cracked_stone_bricks")
 
 # The Storm Core and the Weather Controller
 c.q("storm_core", *P["storm_core"], "Storm Core", [
     "Two hailstones, bottled rain, two twisted planks, a Nether Star, lightning in a bottle and two shaken sand: a tiny storm sealed in an orb. The Anchor is built around one, and the Weather Controller around another, so make two."],
     [item("storms:storm_core", 2)], deps=["hail", "rain", "lightning", "twisted", "shaken", C6 + "wither"], rewards=[levels(5)])
-c.q("end_crystal", *P["end_crystal"], "End Crystal", [
-    "The Weather Controller's other part. Seven glass around an Eye of Ender, with a ghast tear below. Ghasts drop tears; kill them over solid ground, or the tear falls into the lava."],
-    [item("minecraft:end_crystal")], deps=["storm_core", C5 + "eyes"], rewards=[levels(2)])
 c.q("controller", *P["controller"], "Weather Controller", [
     "A Storm Core, four netherite ingots, an End Crystal, two charged ender pearls and a Heart of the Sea.",
     "",
     "It sets the weather in the chunk it stands in: clear, rain, thunderstorm or snowstorm. In Halcyon it can also call a storm (a tornado to watch, a supercell, a hurricane, an earthquake or a tsunami), so you can make your own hail and shaken sand. Back home it can keep your base dry, water your crops, or hold a thunderstorm for charged endermen."],
-    [item("storms:weather_controller")], deps=["end_crystal", "endermen", C4 + "netherite", C1 + "heart"], rewards=[levels(5)], size=1.25)
+    [item("storms:weather_controller")], deps=["endermen", C5 + "end_crystal", C4 + "netherite", C1 + "heart"], rewards=[levels(5)], size=1.25)
 c.q("harbor", *P["harbor"], "A Safe Harbor", [
     "Set a Weather Controller to clear skies and its chunk is shielded: tornadoes, hail and storm lightning can't touch it. Put one under your Halcyon base, or under the Waygate, and you'll have somewhere safe to stand."],
     [check("Got it")], deps=["controller"], optional=True, rewards=[levels(2)], icon="storms:weather_controller")
@@ -1944,7 +1952,7 @@ relic_quest(c, "stormeye_anchor", "Stormeye Anchor", *P["relic"], [
     "Wherever you stand is the eye of the storm: wind, hail, storm lightning and earthquakes can't touch you, storms can't blind you, and it pulls you back if you fall into the void.",
     "",
     "Here's a map to the Maelstrom."],
-    ["cellar", "controller", C6 + "ultimate"], rewards=[maelstrom_map()])
+    ["controller", C6 + "ultimate"], rewards=[maelstrom_map()])
 c.q("heart", *P["heart"], "The Heart of the Engine", [
     "Walk into the Maelstrom: a hurricane's eyewall and supercells that never end, putting down tornadoes of EF3 and up one after another. You'll see it from far off, under the storm: the hull of the engine that became Entropy, floating over its eye with the broken ring of its plates still circling it.",
     "",
@@ -1968,22 +1976,22 @@ c.q("imperium_armor", *P["imperium_armor"], "Imperium Armor", ["The Tertium piec
      item("mysticalagriculture:imperium_boots")], deps=["imperium", C6 + "tertium_armor"], rewards=[levels(5)])
 c.q("supremium", *P["supremium"], "Supremium", [
     "Four Imperium Essence around the crystal make a Supremium Essence, the best there is."],
-    [item("mysticalagriculture:supremium_essence", 32)], deps=["imperium"], rewards=[levels(3)])
+    [item("mysticalagriculture:supremium_essence", 32)], deps=["imperium_armor"], rewards=[levels(3)])
 c.q("supremium_armor", *P["supremium_armor"], "Supremium Armor", [
     "The Imperium piece between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's tiers: dragonsteel comes next."],
     [item("mysticalagriculture:supremium_helmet"), item("mysticalagriculture:supremium_chestplate"), item("mysticalagriculture:supremium_leggings"),
-     item("mysticalagriculture:supremium_boots")], deps=["supremium", "imperium_armor"], rewards=[levels(5)])
-c.q("imperium_sword", 0, 7.5, "Imperium Sword", [
+     item("mysticalagriculture:supremium_boots")], deps=["supremium"], rewards=[levels(5)])
+c.q("imperium_sword", 3.5, -1.5, "Imperium Sword", [
     "The Tertium sword between two Imperium Ingots, with two Imperium Gemstones."],
     [item("mysticalagriculture:imperium_sword")], deps=["imperium", C6 + "tertium_sword"], rewards=[levels(3)])
-c.q("supremium_sword", 1.75, 9, "Supremium Sword", [
+c.q("supremium_sword", 7, -1.5, "Supremium Sword", [
     "The Imperium sword between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's swords, and a big step: 24 a hit."],
     [item("mysticalagriculture:supremium_sword")], deps=["supremium", "imperium_sword"], rewards=[levels(3)])
 c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
     "Supremium Essence, Prosperity Shards and a Supremium Gemstone. Unlike the Infusion Crystal, it never wears out."],
     [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
 # Mystical Agradditions' sixth tier. Optional.
-c.q("insanium", 3.5, 9, "Insanium", [
+c.q("insanium", 7, 1.5, "Insanium", [
     "Mystical Agradditions adds a sixth tier. Four Supremium Essence round any infusion crystal make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
     [item("mysticalagradditions:insanium_essence", 16)], deps=["supremium"], optional=True, rewards=[levels(2)])
 ch.append(c)
@@ -2372,7 +2380,7 @@ c.q("netherite_disk", *P["netherite_disk"], "Bigger Disks", [
     [item("ironvault:netherite_storage_disk")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
 c.q("stellar_disk", *P["stellar_disk"], "Stellar Disks", [
     "Three Netherite Chips, four End Crystals, a Nether Star and a Stellar Vault Circuit (two Advanced Vault Circuits, two of the city's Echo Shards and netherite scrap) make a Stellar Chip, and its disk holds 1,048,576 items of 512 kinds. Galactic and Cosmic chips go further still. A Fluid Disk Housing (copper, a glass pane and a bucket) makes a fluid disk from the same chip instead."],
-    [item("ironvault:stellar_storage_disk")], deps=["netherite_disk", C6 + "wither", C7 + "end_crystal"], rewards=[levels(5)])
+    [item("ironvault:stellar_storage_disk")], deps=["netherite_disk", C6 + "wither", "chapter_5_wyrms_hoard/end_crystal"], rewards=[levels(5)])
 c.q("advanced_autocrafter", *P["advanced_autocrafter"], "Advanced Autocrafter", [
     "Its upgrade kit takes four netherite ingots, an End Crystal, a Nether Star, two Advanced Vault Circuits and an Autocrafter; sneak-use it on a placed Autocrafter. It crafts four times as fast, works on up to four steps of a job at once, and queues 32 jobs."],
     [item("ironvault:advanced_autocrafter")], deps=["journal", C4 + "netherite"], rewards=[levels(3)])
@@ -2812,6 +2820,7 @@ REWARDS = {
         "matrices": (1, ("minecraft:clay_ball", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)), "collector": (1, ("minecraft:obsidian", 4)),
     },
     "chapter_4_ember_and_steam": {
+        "ghast_tear": (2, potion("regeneration")),
         "netherite_sword": (4, ("minecraft:diamond", 4)),
         "lava_boat": (1, ("minecraft:crimson_planks", 8)),
         "witch_village": (2, ("minecraft:milk_bucket", 1)),
@@ -2846,6 +2855,7 @@ REWARDS = {
         "dyes": (1, ("minecraft:white_dye", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "end_crystal": (2, ("minecraft:ghast_tear", 2)),
         "inferium_sword": (4, ("mysticalagriculture:inferium_essence", 16)), "inferium_tools": (3, ("mysticalagriculture:inferium_essence", 16)),
         "inferium_bow": (3, ("minecraft:arrow", 32)),
         "paste": (1, ("minecraft:clay_ball", 8)), "rods": (1, ("minecraft:iron_bars", 6)), "casing": (2, ("minecraft:iron_ingot", 4)),
@@ -2875,10 +2885,11 @@ REWARDS = {
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {
+        "sink": (1, ("minecraft:terracotta", 8)),
         "shielding": (3, ("mysticalagriculture:tertium_essence", 8)),
         "prudentium_sword": (4, ("mysticalagriculture:prudentium_essence", 8)), "tertium_sword": (4, ("mysticalagriculture:tertium_essence", 4)),
         "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)),
-        "sfm": (3, ("sfm:cable", 16)), "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
+        "sfm": (3, ("sfm:cable", 16)), "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("integrateddynamics:variable", 4)),
         "tiered_crystals": (1, ("mysticalagriculture:prosperity_shard", 16)), "ma_automation": (2, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "geiger": (2, ("minecraft:orange_dye", 3)),
         "hazmat": (4, potion("night_vision", 2)), "dungeon": (4, ("minecraft:golden_apple", 2)), "schematic": (5, ("mekanism:ingot_lead", 2)),
@@ -2913,7 +2924,7 @@ REWARDS = {
         "radar": (3, ("minecraft:redstone", 16)), "siren": (2, ("minecraft:iron_ingot", 8)), "weathering": (2, ("minecraft:glass_bottle", 8)),
         "endermen": (4, ("minecraft:ender_pearl", 8)), "hail": (3, ("storms:hailstone", 2)), "rain": (2, "storms:bottled_rain"),
         "lightning": (4, "storms:lightning_in_a_bottle"), "twisted": (3, ("storms:twisted_planks", 4)), "shaken": (3, ("storms:shaken_sand", 4)),
-        "towns": (2, ("minecraft:torch", 32)), "storm_core": (5, ("storms:bottled_rain", 2)), "end_crystal": (2, ("minecraft:ghast_tear", 2)),
+        "towns": (2, ("minecraft:torch", 32)), "storm_core": (5, ("storms:bottled_rain", 2)),
         "controller": (6, "storms:lightning_in_a_bottle"), "harbor": (2, ("minecraft:lightning_rod", 4)),
         "cellar": (5, ("storms:charged_ender_pearl", 2)), "relic": (20, ("mekanism:ultimate_control_circuit", 2)),
         "heart": (10, ("minecraft:golden_apple", 2)), "vault": (25,), "charged_farm": (5, "minecraft:ender_chest"),

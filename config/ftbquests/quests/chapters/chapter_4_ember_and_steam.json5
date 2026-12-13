@@ -1287,6 +1287,53 @@
 			]
 		},
 		{
+			id: "7A3DA3BA025A8E8D",
+			x: 28.25,
+			y: -6,
+			dependencies: ["3EB8CC16D26F4835"],
+			tasks: [
+				{
+					id: "1D9628D21CC3B51F",
+					type: "item",
+					item: {
+						id: "minecraft:ghast_tear",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6DB58E04B7808F4F",
+					type: "item",
+					item: {
+						id: "minecraft:potion",
+						count: 1,
+						components: {
+							"minecraft:potion_contents": {
+								potion: "minecraft:regeneration"
+							}
+						}
+					}
+				},
+				{
+					id: "37FC7AFED16708E1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1D02FB81EA46E233",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "01726AD6296A80FB",
 			x: 28.25,
 			y: -3,

@@ -70,9 +70,9 @@
 		},
 		{
 			id: "7648005F9C791634",
-			x: 1.75,
+			x: 8.75,
 			y: 0,
-			dependencies: ["5329E411E4D2926A", "38BC7B98C49A391A"],
+			dependencies: ["4676EA75E46A1660", "38BC7B98C49A391A"],
 			tasks: [
 				{
 					id: "4E5E98B654AE3E43",
@@ -116,7 +116,7 @@
 		},
 		{
 			id: "2B979AF508BE6855",
-			x: 3.75,
+			x: 10.5,
 			y: 0,
 			size: 1.25,
 			dependencies: ["7648005F9C791634"],
@@ -158,8 +158,8 @@
 		},
 		{
 			id: "2917F5610905CA7C",
-			x: 3.75,
-			y: -2.5,
+			x: 10.5,
+			y: -1.5,
 			dependencies: ["2B979AF508BE6855", "24569AAB8C6DDD3F", "18616B7EF3FB460C"],
 			tasks: [
 				{
@@ -209,8 +209,8 @@
 		},
 		{
 			id: "2A936E629D1BFC9F",
-			x: 3.75,
-			y: -4,
+			x: 10.5,
+			y: -3,
 			dependencies: ["2917F5610905CA7C"],
 			optional: true,
 			tasks: [
@@ -252,9 +252,9 @@
 		},
 		{
 			id: "1367806E66AE29C9",
-			x: 1.75,
-			y: 2.25,
-			dependencies: ["5329E411E4D2926A"],
+			x: 12.25,
+			y: 0,
+			dependencies: ["2B979AF508BE6855"],
 			tasks: [
 				{
 					id: "728F026AA0BFAF49",
@@ -294,8 +294,8 @@
 		},
 		{
 			id: "5BE45B7FD75E102C",
-			x: 1.75,
-			y: 3.75,
+			x: 12.25,
+			y: 1.5,
 			dependencies: ["1367806E66AE29C9"],
 			tasks: [
 				{
@@ -336,9 +336,9 @@
 		},
 		{
 			id: "0F14C3B973F2B5C7",
-			x: 3.75,
-			y: 2.75,
-			dependencies: ["2B979AF508BE6855", "5BE45B7FD75E102C"],
+			x: 14,
+			y: 1.5,
+			dependencies: ["5BE45B7FD75E102C"],
 			icon: {
 				id: "storms:tornado_siren",
 				count: 1
@@ -377,9 +377,9 @@
 		},
 		{
 			id: "182156CE436DDDB2",
-			x: 5.25,
-			y: -4.5,
-			dependencies: ["2B979AF508BE6855"],
+			x: 21,
+			y: 0,
+			dependencies: ["5C120DFA2A693499"],
 			icon: {
 				id: "storms:charged_ender_pearl",
 				count: 1
@@ -430,9 +430,9 @@
 		},
 		{
 			id: "190A90C39AE79C7D",
-			x: 6,
+			x: 17.5,
 			y: -3,
-			dependencies: ["2B979AF508BE6855"],
+			dependencies: ["5E824F4321C5C451"],
 			tasks: [
 				{
 					id: "421337030AEB2507",
@@ -473,9 +473,9 @@
 		},
 		{
 			id: "5F2D02CF675FB89C",
-			x: 6,
+			x: 17.5,
 			y: -1.5,
-			dependencies: ["2B979AF508BE6855"],
+			dependencies: ["5E824F4321C5C451"],
 			tasks: [
 				{
 					id: "204EE2BC1E05B014",
@@ -515,9 +515,9 @@
 		},
 		{
 			id: "2AECF417F719B07D",
-			x: 6,
+			x: 17.5,
 			y: 0,
-			dependencies: ["2B979AF508BE6855"],
+			dependencies: ["5E824F4321C5C451"],
 			tasks: [
 				{
 					id: "2790086B48B1E359",
@@ -557,9 +557,9 @@
 		},
 		{
 			id: "2599DF57625FA344",
-			x: 6,
+			x: 17.5,
 			y: 1.5,
-			dependencies: ["2B979AF508BE6855"],
+			dependencies: ["5E824F4321C5C451"],
 			tasks: [
 				{
 					id: "6757CF7E2C47EA3A",
@@ -600,9 +600,9 @@
 		},
 		{
 			id: "0C396C6C9E04B15F",
-			x: 6,
+			x: 17.5,
 			y: 3,
-			dependencies: ["2B979AF508BE6855"],
+			dependencies: ["5E824F4321C5C451"],
 			icon: {
 				id: "storms:shaken_sand",
 				count: 1
@@ -650,9 +650,9 @@
 		},
 		{
 			id: "777984D8F35F2F27",
-			x: 5.25,
-			y: 4.5,
-			dependencies: ["2B979AF508BE6855"],
+			x: 14,
+			y: 0,
+			dependencies: ["1367806E66AE29C9"],
 			icon: {
 				id: "minecraft:cracked_stone_bricks",
 				count: 1
@@ -703,7 +703,7 @@
 		},
 		{
 			id: "5C120DFA2A693499",
-			x: 8,
+			x: 19.25,
 			y: 0,
 			dependencies: ["190A90C39AE79C7D", "5F2D02CF675FB89C", "2AECF417F719B07D", "2599DF57625FA344", "0C396C6C9E04B15F", "3E7F61C4F19811F1"],
 			tasks: [
@@ -745,53 +745,11 @@
 			]
 		},
 		{
-			id: "247609F52FA9767F",
-			x: 8,
-			y: -2.25,
-			dependencies: ["5C120DFA2A693499", "0E5327930D3D9E53"],
-			tasks: [
-				{
-					id: "507C696CA9A2DC94",
-					type: "item",
-					item: {
-						id: "minecraft:end_crystal",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "707570A3EB455D62",
-					type: "item",
-					item: {
-						id: "minecraft:ghast_tear",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "0519D658CC363373",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					},
-					count: 2
-				},
-				{
-					id: "390F3685EAAAF408",
-					type: "xp_levels",
-					xp_levels: 2
-				}
-			]
-		},
-		{
 			id: "070476C941A48577",
-			x: 10,
-			y: -2.25,
+			x: 22.75,
+			y: 0,
 			size: 1.25,
-			dependencies: ["247609F52FA9767F", "182156CE436DDDB2", "0BE2AC2FA86F0A37", "73FF6EC9B08CD53C"],
+			dependencies: ["182156CE436DDDB2", "11D717A2248E3538", "0BE2AC2FA86F0A37", "73FF6EC9B08CD53C"],
 			tasks: [
 				{
 					id: "092C6D5E1C816D12",
@@ -830,8 +788,8 @@
 		},
 		{
 			id: "0CD30283D3FACB0B",
-			x: 12,
-			y: -4,
+			x: 22.75,
+			y: -1.75,
 			dependencies: ["070476C941A48577"],
 			optional: true,
 			icon: {
@@ -872,8 +830,8 @@
 		},
 		{
 			id: "5E824F4321C5C451",
-			x: 8,
-			y: 4.5,
+			x: 15.75,
+			y: 0,
 			shape: "diamond",
 			dependencies: ["777984D8F35F2F27"],
 			tasks: [
@@ -915,11 +873,11 @@
 		},
 		{
 			id: "5A610DCF250D2B86",
-			x: 12,
-			y: 1.5,
+			x: 25,
+			y: 0,
 			shape: "gear",
 			size: 2,
-			dependencies: ["5E824F4321C5C451", "070476C941A48577", "6E71AED4B56D48EF"],
+			dependencies: ["070476C941A48577", "6E71AED4B56D48EF"],
 			tasks: [
 				{
 					id: "3E4559D5667D2911",
@@ -971,8 +929,8 @@
 		},
 		{
 			id: "5608A335D3E9C4C6",
-			x: 14.5,
-			y: 1.5,
+			x: 27.25,
+			y: 0,
 			shape: "diamond",
 			size: 1.5,
 			dependencies: ["5A610DCF250D2B86"],
@@ -1015,8 +973,8 @@
 		},
 		{
 			id: "0CD68AB99B8D5F6D",
-			x: 17,
-			y: 1.5,
+			x: 29.75,
+			y: 0,
 			shape: "hexagon",
 			size: 2.5,
 			dependencies: ["5608A335D3E9C4C6"],
@@ -1054,7 +1012,7 @@
 		},
 		{
 			id: "18D8B41B84112169",
-			x: 12,
+			x: 24.5,
 			y: -2.25,
 			dependencies: ["070476C941A48577"],
 			optional: true,
@@ -1097,8 +1055,8 @@
 		},
 		{
 			id: "208FFF63D07C5BCE",
-			x: 0,
-			y: 6,
+			x: 1.75,
+			y: 0,
 			dependencies: ["5329E411E4D2926A", "0DB998DA2AF87BF2"],
 			tasks: [
 				{
@@ -1139,8 +1097,8 @@
 		},
 		{
 			id: "225E16B8740BE4DE",
-			x: 1.75,
-			y: 6,
+			x: 3.5,
+			y: 0,
 			dependencies: ["208FFF63D07C5BCE", "2BDA821760C965B8"],
 			tasks: [
 				{
@@ -1208,9 +1166,9 @@
 		},
 		{
 			id: "4B3ECA4FAA07DFE6",
-			x: 1.75,
-			y: 7.5,
-			dependencies: ["208FFF63D07C5BCE"],
+			x: 5.25,
+			y: 0,
+			dependencies: ["225E16B8740BE4DE"],
 			tasks: [
 				{
 					id: "7D94F390A5252A76",
@@ -1251,9 +1209,9 @@
 		},
 		{
 			id: "4676EA75E46A1660",
-			x: 3.5,
-			y: 6,
-			dependencies: ["4B3ECA4FAA07DFE6", "225E16B8740BE4DE"],
+			x: 7,
+			y: 0,
+			dependencies: ["4B3ECA4FAA07DFE6"],
 			tasks: [
 				{
 					id: "16A04E7A3914F10F",
@@ -1320,8 +1278,8 @@
 		},
 		{
 			id: "608242929AEACA9A",
-			x: 0,
-			y: 7.5,
+			x: 3.5,
+			y: -1.5,
 			dependencies: ["208FFF63D07C5BCE", "1D364DDBA743A75C"],
 			tasks: [
 				{
@@ -1362,8 +1320,8 @@
 		},
 		{
 			id: "731447A10210CBF2",
-			x: 1.75,
-			y: 9,
+			x: 7,
+			y: -1.5,
 			dependencies: ["4B3ECA4FAA07DFE6", "608242929AEACA9A"],
 			tasks: [
 				{
@@ -1404,8 +1362,8 @@
 		},
 		{
 			id: "5E5414A90A345998",
-			x: 3.5,
-			y: 7.5,
+			x: 5.25,
+			y: 1.5,
 			dependencies: ["4B3ECA4FAA07DFE6"],
 			optional: true,
 			tasks: [
@@ -1447,8 +1405,8 @@
 		},
 		{
 			id: "08231979C484B2F5",
-			x: 3.5,
-			y: 9,
+			x: 7,
+			y: 1.5,
 			dependencies: ["4B3ECA4FAA07DFE6"],
 			optional: true,
 			tasks: [

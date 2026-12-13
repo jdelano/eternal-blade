@@ -1479,11 +1479,58 @@
 			]
 		},
 		{
+			id: "1A9762BF82820A62",
+			x: 32,
+			y: 3.25,
+			dependencies: ["790F7D9F76FFE64D"],
+			icon: {
+				id: "cookingforblockheads:sink",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0BE665A4EC851F53",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(cookingforblockheads:sinks)"
+						}
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "56AC718C8C3FFE84",
+					type: "item",
+					item: {
+						id: "minecraft:terracotta",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "427B5F1B40DB893C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "6BE8E38D18529B6A",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "0DD30D055F3A5B60",
 			x: 33.75,
 			y: 3.25,
-			dependencies: ["02D35A31F219994D"],
-			optional: true,
+			dependencies: ["1A9762BF82820A62"],
 			tasks: [
 				{
 					id: "717DE4D69BD4B4F6",
@@ -1526,7 +1573,6 @@
 			x: 35.5,
 			y: 3.25,
 			dependencies: ["0DD30D055F3A5B60"],
-			optional: true,
 			tasks: [
 				{
 					id: "753EC861442CAF46",
@@ -1542,7 +1588,7 @@
 					id: "034E530EFD767577",
 					type: "item",
 					item: {
-						id: "integrateddynamics:logic_programmer",
+						id: "integratedtunnels:part_importer_fluid",
 						count: 1
 					},
 					consume_items: false
@@ -1551,10 +1597,28 @@
 					id: "085AF8C7908CBFE8",
 					type: "item",
 					item: {
+						id: "integratedtunnels:part_interface_fluid",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "554B476C2FA875EB",
+					type: "item",
+					item: {
+						id: "integratedtunnels:part_exporter_fluid",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "69161337EAEF16E9",
+					type: "item",
+					item: {
 						id: "integrateddynamics:variable",
 						count: 1
 					},
-					count: 8,
+					count: 2,
 					consume_items: false
 				}
 			],
@@ -1563,10 +1627,10 @@
 					id: "66F39552D33A6543",
 					type: "item",
 					item: {
-						id: "minecraft:paper",
+						id: "integrateddynamics:variable",
 						count: 1
 					},
-					count: 16
+					count: 4
 				},
 				{
 					id: "58A99676C130F5F7",
@@ -1633,11 +1697,11 @@
 		},
 		{
 			id: "02D35A31F219994D",
-			x: 32,
+			x: 37.25,
 			y: 3.25,
-			dependencies: ["790F7D9F76FFE64D", "0B1AE3DFEEC93B72", "7E5949572DC21E17"],
+			dependencies: ["54CD69E90A585C75", "0B1AE3DFEEC93B72", "7E5949572DC21E17"],
 			dep_control_pts: {
-				"0B1AE3DFEEC93B72": [19.2619, 1.5119, 25.8452, 2.5952]
+				"0B1AE3DFEEC93B72": [21.0119, 1.5119, 29.3452, 2.5952]
 			},
 			tasks: [
 				{
@@ -1696,7 +1760,7 @@
 		},
 		{
 			id: "4E748293897E2B93",
-			x: 32,
+			x: 37.25,
 			y: 4.75,
 			dependencies: ["02D35A31F219994D", "5B4BC94C4A90710B"],
 			tasks: [
@@ -1759,7 +1823,7 @@
 		},
 		{
 			id: "7921F80074FF14B6",
-			x: 33.75,
+			x: 39,
 			y: 4.75,
 			dependencies: ["4E748293897E2B93", "23831B10FACA5AF2"],
 			tasks: [
@@ -1839,7 +1903,7 @@
 		},
 		{
 			id: "38BC7B98C49A391A",
-			x: 35.5,
+			x: 40.75,
 			y: 4.75,
 			dependencies: ["7921F80074FF14B6"],
 			tasks: [
@@ -1881,7 +1945,7 @@
 		},
 		{
 			id: "361CB1FAF19E9797",
-			x: 33.75,
+			x: 39,
 			y: 1.75,
 			dependencies: ["02D35A31F219994D"],
 			tasks: [
@@ -1924,11 +1988,11 @@
 		},
 		{
 			id: "7DDB737D93A34CAD",
-			x: 32,
+			x: 37.25,
 			y: -1.5,
 			dependencies: ["0F1F03896C433F5C"],
 			dep_control_pts: {
-				"0F1F03896C433F5C": [11.0952, -0.0714, 21.7619, -0.5714]
+				"0F1F03896C433F5C": [12.8452, -0.0714, 25.2619, -0.5714]
 			},
 			hide_dependency_lines: true,
 			icon: {
@@ -1978,7 +2042,7 @@
 		},
 		{
 			id: "281D4CC98DC2EF20",
-			x: 33.75,
+			x: 39,
 			y: -1.5,
 			dependencies: ["7DDB737D93A34CAD"],
 			icon: {
@@ -2028,7 +2092,7 @@
 		},
 		{
 			id: "01FDD90C115730B9",
-			x: 35.5,
+			x: 40.75,
 			y: -1.5,
 			dependencies: ["281D4CC98DC2EF20", "6C375610FAE510EA", "7E5949572DC21E17"],
 			tasks: [
@@ -2070,7 +2134,7 @@
 		},
 		{
 			id: "1E4FAFC580843C52",
-			x: 35.5,
+			x: 40.75,
 			y: 1.75,
 			dependencies: ["361CB1FAF19E9797", "01FDD90C115730B9"],
 			tasks: [

@@ -355,6 +355,49 @@
 			]
 		},
 		{
+			id: "11D717A2248E3538",
+			x: 19.25,
+			y: 1.75,
+			dependencies: ["2B4233D4D7451F84", "7A3DA3BA025A8E8D"],
+			tasks: [
+				{
+					id: "368E04CE6F37ACC6",
+					type: "item",
+					item: {
+						id: "minecraft:end_crystal",
+						count: 1
+					},
+					count: 4,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "73FB6C1020527F57",
+					type: "item",
+					item: {
+						id: "minecraft:ghast_tear",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "20CE01895039A629",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "09AEDC7337ADC19B",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "41EEDF20805E6C2E",
 			x: 19.25,
 			y: -3.25,
