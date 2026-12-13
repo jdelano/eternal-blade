@@ -62,10 +62,16 @@ sword("minecraft", "diamond_sword", "#c:gems/diamond", "undergarden:utherium_swo
 upgrade("mysticalagriculture/recipe/gear/inferium_sword.json", [" G ", "ISI", " G "],
         {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": "minecraft:netherite_sword"},
         "mysticalagriculture:inferium_sword")
-# The Inferium pickaxe goes on from a netherite one too (John's call); the other Inferium tools keep the diamond tool.
-upgrade("mysticalagriculture/recipe/gear/inferium_pickaxe.json", [" G ", "ISI", " G "],
-        {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot", "S": "minecraft:netherite_pickaxe"},
-        "mysticalagriculture:inferium_pickaxe")
+# The Inferium tools go on from netherite too (John's call): the netherite tool where the recipe takes the diamond one.
+INFERIUM = {"G": "mysticalagriculture:inferium_gemstone", "I": "mysticalagriculture:inferium_ingot"}
+for tool in ["pickaxe", "axe", "shovel", "hoe", "spear"]:
+    upgrade(f"mysticalagriculture/recipe/gear/inferium_{tool}.json", [" G ", "ISI", " G "], {**INFERIUM, "S": f"minecraft:netherite_{tool}"},
+            f"mysticalagriculture:inferium_{tool}")
+# There's no netherite sickle or scythe, so those keep Mystical Agriculture's diamond one and take a netherite ingot as
+# well, in the corner by the handle.
+for tool in ["sickle", "scythe"]:
+    upgrade(f"mysticalagriculture/recipe/gear/inferium_{tool}.json", [" G ", "ISI", "NG "],
+            {**INFERIUM, "S": f"mysticalagriculture:diamond_{tool}", "N": "#c:ingots/netherite"}, f"mysticalagriculture:inferium_{tool}")
 for element in ["fire", "ice", "lightning"]:
     sword("iceandfire", f"dragonsteel_{element}_sword", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_sword",
           f"iceandfire:dragonsteel_{element}_sword")

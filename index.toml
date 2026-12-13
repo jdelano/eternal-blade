@@ -154,11 +154,11 @@ hash = "f0db9fd6cd4ea936627b2885518de6bd37e23ba0f59e1f7a313292e1b2406aec"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "24a5853ff24e5488d70ec223ed84704ca4e3db26c761e31819e364667df5e780"
+hash = "05068721adea7cfce388eceec73a39df42c8d1ff8aab3980e4258d2d70124c63"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "f9b515e26c34e99165e945d8af4b38c88e5783e59f51554275488dcc45bea11d"
+hash = "c08b3f9bed91da9bda64f3131cdb7f16636367be1263063e478e1013c0fe4f0b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -497,6 +497,10 @@ file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_axe.json"
+hash = "989a8896a9b1cefe525f94b88756114a7e9d9286c0df0325ad5b30a04ec54404"
+
+[[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_boots.json"
 hash = "a1e02ca6c73c1044a9756dbed3b5eb36fa53069e0818577cd43797b6c674319a"
 
@@ -509,12 +513,32 @@ file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_helmet.json"
 hash = "c6d228056d182599ad07609e0df454248cc84047e03d48cbba22e44888eb7a1e"
 
 [[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_hoe.json"
+hash = "7d87d1bd33c44a554e28307d9803503fc1b467907ad09b421fff8716f0c9250a"
+
+[[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_leggings.json"
 hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_pickaxe.json"
 hash = "9562f9a7c36009e56c110bef21404639e3ce837a3c6eaec99f3825cf429e0c1b"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_scythe.json"
+hash = "d877b7928aa71a4fa90b65e37b7940381af3a2bd2cf1de7dea4fd521c43b8972"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_shovel.json"
+hash = "26bdea995b62ffe5c98e69c8ebad56fc02085768209b8a52a4d172011713e531"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sickle.json"
+hash = "87926d9b54fb3300fef03cedf53e2becd7169f91ef068059d8dfe3dd8cabdbcc"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_spear.json"
+hash = "2838b65d2276eea6d5f468c74ff8effd99eb73a5faeb2bf1b991eb808c10d888"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json"

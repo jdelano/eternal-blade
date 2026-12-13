@@ -511,7 +511,7 @@ sword before it (John's call): copper in the prologue, iron, cloggrum and utheri
 wait for it, after the diamond armor), netherite, the five Mystical Agriculture swords, dragonsteel, then the Atomic
 Disassembler, which the Meka-Tool quest waits for. Tools and bows sit beside them: a bow in the prologue, cloggrum tools
 (the ones the Forgotten Guardian's ingots upgrade), the diamond pickaxe before the obsidian, and Mystical Agriculture's
-Inferium tools and bow before the End, the pickaxe made from a netherite one (John's call) and the bow from a bow.
+Inferium tools and bow before the End, the tools made from netherite ones (John's call; the sickle and scythe, which have no netherite tier, from diamond ones and a netherite ingot) and the bow from a bow.
 
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
 mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
