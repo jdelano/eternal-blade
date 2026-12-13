@@ -10,7 +10,27 @@ hash = "4c040530fe1784af5b75b062f797e2ddfb9e20dfc8d64e206e86015e54fc7b88"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
-hash = "c44ca046d202d866bc942fdb91ffc5e96192625d1116434467768f7ac3533354"
+hash = "8acd25d14f84e85bdf8f56f877a684d680ace1eae712d4400b14214fc2039e2e"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_create_world_screen.txt"
+hash = "3110dcc594260e47f2cab2898575ca9e69e2f5430ee50649d3a9a331e28d8a46"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_direct_join_server_screen.txt"
+hash = "e9f24e9144f15c24cff66457994ede865ae43bd9794921ca27fb6d053586c8ec"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_edit_server_screen.txt"
+hash = "81acfddda4d103c95b602387c42e2b7c368070de91cd97a37e3451a6fd1fcc2e"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_edit_world_screen.txt"
+hash = "89ac3ae82f6828a06852dd9571263de54f738f5be0872ec822e2f2be8da20884"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_join_multiplayer_screen.txt"
+hash = "eed3ab8913e22556ac9e51b710b4f8e61121877cb4fd6952b31baf69e51fae24"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_level_loading_screen.txt"
@@ -23,6 +43,14 @@ hash = "3361f7046aade5d2ef6638d604b8e3547f6a34487acded0d091d26e17130e11b"
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_progress_screen.txt"
 hash = "f53de8adad805405a9f1cc48163bebac66e6c3bae847752aaeec4c181c78d521"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_safety_screen.txt"
+hash = "1042c5452a947329d4c35ecafa2b6978ebeb2bde9521eb80cb95921427fdb790"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_select_world_screen.txt"
+hash = "063032e06b8710a7e4fc0eba79be9eb07564ac9a1b61709d40dbf5ffb6c6af97"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
