@@ -178,6 +178,9 @@ item, Meridian Marks and experience) and the Exchange's offers sit just above it
 draws the intro's title cards (the legend a player is shown the first time they join); a painting saved as
 `tools/gen/intro/<n>.png` takes a card's place, and `tools/gen/intro/PROMPTS.md` has the prompts for them. `music.py` turns
 the tracks in `tools/gen/music/` into the companion mod's Ogg Vorbis music, all at the same loudness (it needs ffmpeg).
+`tools/text_review.py` gathers every piece of text players see (the companion mod's, the quest book's and the Codex's)
+into a workbook to read and edit: `python3 -I tools/text_review.py . text-review.xlsx`. Edits made in it go back into
+the generators above.
 
 ```bash
 python3 -I tools/gen/gen_data.py mod/src/main/resources
