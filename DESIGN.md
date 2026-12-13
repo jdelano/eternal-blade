@@ -1735,8 +1735,12 @@ from the same list of mods.
     corridor runs past a lab (the Leadheart Filter's Schematic, in a chest) and a bunk room (supply barrels) to the
     reactor hall's sealed door (`block/StarDoorBlock`), which a Nether Star opens for good. In the hall the reactor's
     core (`block/ReactorCoreBlock`) is still running: while Mekanism is loaded it keeps the radiation at 1,000 Sv/h at
-    the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms), which a
-    Hazmat suit, the Radiation Shielding augment or the Filter keeps out. All three give Mekanism's full radiation
+    the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms). It stays
+    in the bunker (John's call): Mekanism would carry it through the rock to the dungeon and the surface (about 1 Sv/h
+    thirty blocks up), so the core's source gets a box that fits the bunker, 25 blocks across either way and from 4
+    below the core to the hall's ceiling, and nothing outside it feels the core, a Geiger counter included
+    (`compat/mekanism/ReactorCores`, kept in a list saved with the world). A Hazmat suit, the Radiation Shielding
+    augment or the Filter keeps it out. All three give Mekanism's full radiation
     shielding, so no dose builds up: the Filter's from its Curios slot (`compat/mekanism/Radiation`), since blocking
     only radiation's damage still let the dose drain hunger fast beside the core (John found this in game). The vault
     is at the hall's far end.

@@ -8,6 +8,7 @@ import dev.eternalblade.item.Durability;
 import dev.eternalblade.item.SwordStats;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.Radiation;
+import dev.eternalblade.compat.mekanism.ReactorCores;
 import dev.eternalblade.compat.mekanism.RadiationShielding;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.breach.AdaWorkshop;
@@ -83,7 +84,11 @@ public final class EternalBlade {
         // Mekanism's radiation; Mystical Agriculture is only compiled against, so only when it's there.
         if (ModList.get().isLoaded("mysticalagriculture")) RadiationShielding.register(modBus);
         // The Leadheart Filter's radiation shielding (compat/mekanism/Radiation).
-        if (ModList.get().isLoaded("mekanism")) Radiation.register(modBus);
+        if (ModList.get().isLoaded("mekanism")) {
+            Radiation.register(modBus);
+            // The reactor cores' radiation stays in their bunkers.
+            ReactorCores.register(NeoForge.EVENT_BUS);
+        }
         EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);

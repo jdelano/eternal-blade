@@ -32,10 +32,14 @@ public final class Radiation {
         event.registerItem(Capabilities.RADIATION_SHIELDING, (stack, context) -> FULL, Relic.LEADHEART_FILTER.item());
     }
 
-    /** Raises the radiation at pos to sieverts (Sv/h), if it's lower and Mekanism's radiation is on. */
+    /**
+     * Raises the radiation of the reactor core at pos to sieverts (Sv/h), if it's lower and Mekanism's radiation is on.
+     * It reaches only the core's bunker ({@link ReactorCores}).
+     */
     public static void topUp(ServerLevel level, BlockPos pos, double sieverts) {
         IRadiationManager manager = IRadiationManager.INSTANCE;
         if (!manager.isRadiationEnabled()) return;
+        ReactorCores.note(level, pos);
         double now = manager.getRadiationLevel(level, pos);
         if (now < sieverts) manager.radiate(level, pos, sieverts - now);
     }
