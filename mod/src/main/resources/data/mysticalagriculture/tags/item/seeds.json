@@ -8,6 +8,10 @@
     {
       "id": "mysticalagriculture:forgotten_seeds",
       "required": false
+    },
+    {
+      "id": "mysticalagriculture:desh_seeds",
+      "required": false
     }
   ]
 }

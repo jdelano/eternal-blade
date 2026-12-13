@@ -1772,6 +1772,7 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   ingots on the altar); Mystical Agriculture makes its seeds, essence, models and seed recipe as
   mysticalagriculture:cloggrum_*, and the mod adds the name and the essence's recipe (eight make six ingots). The
   Purity Censer takes two Cloggrum Seeds in place of its two cloggrum ingots.
+- [x] A desh crop (John's call): Stellaris's Moon metal as a tier 4 Mystical Agriculture crop, from the same plugin. Its seeds take desh blocks, not ingots (John's call too), so a good haul from the Moon comes first: a Prosperity Seed Base with four Imperium Essence and four desh blocks. Eight Desh Essence make four desh ingots, as gold's do. Its quest, Desh Seeds, is optional, off Desh in chapter 8.
 - [x] Iron Jetpacks: flight that runs on power, for the Undergarden's cliffs and chasms (chapter 2) and a way to the
   dragon roost (chapter 5). *Built:* a Copper Jetpack and an Iron Jetpack in chapter 2 (John's call: the Undergarden
   wants flying). The pack turns the wooden and stone jetpacks off (config/ironjetpacks/jetpacks, John's call), so copper

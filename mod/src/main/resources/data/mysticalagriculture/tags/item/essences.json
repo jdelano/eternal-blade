@@ -8,6 +8,10 @@
     {
       "id": "mysticalagriculture:forgotten_essence",
       "required": false
+    },
+    {
+      "id": "mysticalagriculture:desh_essence",
+      "required": false
     }
   ]
 }

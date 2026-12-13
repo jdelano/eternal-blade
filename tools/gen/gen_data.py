@@ -27,6 +27,7 @@ lang = {"itemGroup.eternalblade": "The Eternal Blade",
         # essence and crop from this.
         "crop.eternalblade.cloggrum": "Cloggrum",
         "crop.eternalblade.forgotten": "Forgotten",
+        "crop.eternalblade.desh": "Desh",
         # Its Radiation Shielding augment: Mystical Agriculture names the augment (and its item, "... Augment") from this.
         "augment.eternalblade.radiation_shielding": "Radiation Shielding",
         "augment.eternalblade.radiation_shielding.description": "Keeps out radiation, as a whole Hazmat suit does.",
@@ -730,8 +731,9 @@ shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "
 # means to do this itself for a crop with no models of its own, through Cucumber, but in game the seeds came out as the
 # missing texture, so they're spelled out here, as Mystical Agradditions does for its crops. The crop's flower takes its
 # tint from Mystical Agriculture's block tint, which it gives every crop.
-MA_CROPS = {"cloggrum": 0x8F7A63, "forgotten": 0x50C8A0}
-for crop, colour in MA_CROPS.items():
+# Each with its colour and tier: desh, Stellaris's Moon metal, is tier 4 like gold (its seeds take desh blocks: John's call).
+MA_CROPS = {"cloggrum": (0x8F7A63, 1), "forgotten": (0x50C8A0, 1), "desh": (0xC07849, 4)}
+for crop, (colour, tier) in MA_CROPS.items():
     for kind, model in (("seeds", "mysticalagriculture:item/mystical_seeds"), ("essence", "mysticalagriculture:item/essence_ingot")):
         write(f"assets/mysticalagriculture/items/{crop}_{kind}.json", {"model": {"type": "minecraft:model", "model": model,
               "tints": [{"type": "minecraft:constant", "value": colour}]}})
@@ -739,9 +741,9 @@ for crop, colour in MA_CROPS.items():
           f"age={age}": {"model": f"mysticalagriculture:block/mystical_resource_crop_{age}" if age < 7
                          else "mysticalagriculture:block/flower_ingot_resource"} for age in range(8)}})
     # Agritech: Evolved's planters grow only the seeds they have a recipe for, and theirs cover Mystical Agriculture's
-    # own crops, not these: the seeds sat in a planter and never grew. This is their recipe for a tier 1 seed.
+    # own crops, not these: the seeds sat in a planter and never grew. This is their recipe for a seed of the crop's tier.
     write(f"data/{NS}/recipe/agritech/{crop}_seeds.json", {"neoforge:conditions": cond("agritechevolved", "mysticalagriculture"),
-          "type": "agritechevolved:crop", "seed": f"mysticalagriculture:{crop}_seeds", "soils": ["#agritechevolved:ma_tier1_soils"],
+          "type": "agritechevolved:crop", "seed": f"mysticalagriculture:{crop}_seeds", "soils": [f"#agritechevolved:ma_tier{tier}_soils"],
           "drops": [{"item": f"mysticalagriculture:{crop}_essence", "min": 1, "max": 1, "chance": 1.0},
                     {"item": f"mysticalagriculture:{crop}_seeds", "min": 1, "max": 1, "chance": 0.2},
                     {"item": "mysticalagriculture:fertilized_essence", "min": 1, "max": 1, "chance": 0.1}]})
@@ -768,6 +770,9 @@ write(f"data/{NS}/recipe/radiation_shielding_augment.json", {
       "result": {"id": "mysticalagriculture:radiation_shielding_augment"}})
 # Cloggrum Essence, from the pack's own cloggrum crop, back into ingots: eight make six, as Mystical Agriculture's own
 # metal essences do.
+# Desh Essence back into desh: eight make four, as Mystical Agriculture's gold, its tier 4 metal, does.
+shaped("desh_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:desh_essence"}, "stellaris:desh_ingot", count=4,
+       mods=("mysticalagriculture", "stellaris"))
 shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
        "undergarden:cloggrum_ingot", count=6, mods=("mysticalagriculture", "undergarden"))
 

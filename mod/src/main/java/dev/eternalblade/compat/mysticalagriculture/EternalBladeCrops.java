@@ -15,7 +15,7 @@ import java.util.EnumSet;
 import net.minecraft.resources.Identifier;
 
 /**
- * The pack's own Mystical Agriculture crops, cloggrum and Forgotten Nuggets, and its one augment, Radiation Shielding. Mystical Agriculture finds this class by its annotation and calls it while
+ * The pack's own Mystical Agriculture crops, cloggrum, Forgotten Nuggets and desh, and its one augment, Radiation Shielding. Mystical Agriculture finds this class by its annotation and calls it while
  * it registers its crops, then makes each crop's block, seeds and essence (as mysticalagriculture:&lt;name&gt;_seeds and
  * _essence), their tinted models and the seeds' Infusion Altar recipe itself. Only the crop's name (lang, as
  * crop.eternalblade.&lt;name&gt;) and the essence's crafting recipe come from this mod.
@@ -33,6 +33,13 @@ public final class EternalBladeCrops implements IMysticalAgriculturePlugin {
      * Seed Base with Inferium Essence and four Forgotten Nuggets. Tinted the nuggets' teal, a little lighter.
      */
     public static final Identifier FORGOTTEN = EternalBlade.id("forgotten");
+    /**
+     * Desh, Stellaris's Moon metal, as a tier 4 crop (John's call), so the Advanced Space Modules, the Dynamo Heart and the
+     * Stabilizer don't each need another trip to the Moon. Its seeds take desh blocks, not ingots (John's call too), so
+     * the first good haul from the Moon still comes first: a Prosperity Seed Base with four Imperium Essence and four
+     * desh blocks. Tinted the orange of a desh ingot.
+     */
+    public static final Identifier DESH = EternalBlade.id("desh");
 
     /**
      * Radiation Shielding, a tier 3 armor augment (John's idea): on any piece of Mystical Agriculture armor from Tertium
@@ -60,5 +67,6 @@ public final class EternalBladeCrops implements IMysticalAgriculturePlugin {
     public void onRegisterCrops(ICropRegistry registry) {
         registry.register(new Crop(CLOGGRUM, CropTier.ONE, CropType.RESOURCE, 0x8F7A63, LazyIngredient.tag("c:ingots/cloggrum")));
         registry.register(new Crop(FORGOTTEN, CropTier.ONE, CropType.RESOURCE, 0x50C8A0, LazyIngredient.tag("c:nuggets/forgotten_metal")));
+        registry.register(new Crop(DESH, CropTier.FOUR, CropType.RESOURCE, 0xC07849, LazyIngredient.tag("c:storage_blocks/desh")));
     }
 }

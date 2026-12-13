@@ -2121,6 +2121,9 @@ c.q("desh", *P["desh"], "Desh", [
 c.q("autopilot", *P["autopilot"], "Soft Landing", [
     "Desh and titanium around a compass. Use it to pick a destination, then fit it to the rocket at the Engineering Station: the rocket flies straight there, and the lander comes down gently instead of exploding. A Cargo Module (desh and titanium around a chest) gives it three rows of hold."],
     [item("stellaris:autopilot_module")], deps=["desh"], optional=True, rewards=[levels(2)])
+c.q("desh_seeds", 18, -1.75, "Desh Seeds", [
+    "Desh grows too, once you've brought enough home. A Prosperity Seed Base on the Infusion Altar, with four Imperium Essence and four desh blocks on the pedestals, makes Desh Seeds, a fourth-tier crop. Eight Desh Essence make four desh ingots, and every Advanced Space Module takes two."],
+    [item("mysticalagriculture:desh_seeds")], deps=["desh"], optional=True, rewards=[levels(3)])
 c.q("wireless", *P["wireless"], "A Link to Home", [
     "An Advanced Wireless Hub with a Dimensional Upgrade joins an off-world base to your network at home. The hub takes four netherite ingots, two Dimensional Upgrades, two Eyes of Ender and a Wireless Hub. A Dimensional Upgrade is a Range Upgrade with diamonds, Eyes of Ender and two Advanced Vault Circuits (two Vault Circuits, a diamond, gold and nether quartz make two). What you build up there should feed what you build down here."],
     [item("ironvault:advanced_wireless_hub"), item("ironvault:dimensional_upgrade")], deps=["advanced_space_modules", C4 + "netherite"], rewards=[levels(5)])
@@ -2938,7 +2941,7 @@ REWARDS = {
         "tablet": (1, ("stellaris:titanium_nugget", 9)), "suit": (4, "stellaris:space_suit_night_vision_module"), "station": (3, ("stellaris:titanium_ingot", 8)),
         "suit_modules": (3, "stellaris:fluid_cell"), "rocket_parts": (2, ("stellaris:titanium_ingot", 8)), "rocket": (5, "stellaris:space_suit_oxygen_module_tier_1"),
         "oil": (3, ("stellaris:titanium_ingot", 4)), "fuel": (4, "stellaris:fuel_bucket"), "moon": (5, ("stellaris:coal_torch", 16)),
-        "desh": (5, ("stellaris:desh_ingot", 4)), "autopilot": (2, "stellaris:cargo_module"), "wireless": (5, "ironvault:dimensional_upgrade"),
+        "desh": (5, ("stellaris:desh_ingot", 4)), "autopilot": (2, "stellaris:cargo_module"), "desh_seeds": (3, ("mysticalagriculture:imperium_essence", 4)), "wireless": (5, "ironvault:dimensional_upgrade"),
         "lander": (5, ("mekanism:energy_tablet", 2)), "air": (3, "stellaris:oxygen_propagator"), "space_farm": (1, ("minecraft:wheat_seeds", 16)),
         "infection": (3, ("minecraft:honey_bottle", 2)), "laboratory": (2, "stellaris:pathogen_storage_cell"), "crawler": (5, ("minecraft:golden_apple", 2)),
         "heart_of_luna": (5, ("minecraft:golden_apple", 2)), "vaccine": (3, ("minecraft:honey_bottle", 4)),

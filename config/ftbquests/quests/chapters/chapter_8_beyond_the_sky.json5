@@ -711,6 +711,49 @@
 			]
 		},
 		{
+			id: "645EBEC9031ACA3D",
+			x: 18,
+			y: -1.75,
+			dependencies: ["0A0F18A5908B4F43"],
+			optional: true,
+			tasks: [
+				{
+					id: "6A8E8E6CE500376D",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:desh_seeds",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6310FEA5EB3181DC",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:imperium_essence",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "568250EDB619DED4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "4E78C9C9B39A7E73",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "3D5A300A45ED25E3",
 			x: 31.25,
 			y: 0,
