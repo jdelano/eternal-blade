@@ -1,0 +1,252 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/titanium",
+      "required": false
+    },
+    {
+      "id": "#c:silicon",
+      "required": false
+    },
+    {
+      "id": "#eternalblade:dragonsteel_boots",
+      "required": false
+    },
+    {
+      "id": "#eternalblade:dragonsteel_chestplate",
+      "required": false
+    },
+    {
+      "id": "#eternalblade:dragonsteel_helmet",
+      "required": false
+    },
+    {
+      "id": "#eternalblade:dragonsteel_leggings",
+      "required": false
+    },
+    {
+      "id": "#eternalblade:dragonsteel_sword",
+      "required": false
+    },
+    {
+      "id": "ironvault:advanced_wireless_hub",
+      "required": false
+    },
+    {
+      "id": "ironvault:dimensional_upgrade",
+      "required": false
+    },
+    {
+      "id": "mekanism:antiprotonic_nucleosynthesizer",
+      "required": false
+    },
+    {
+      "id": "mekanism:atomic_disassembler",
+      "required": false
+    },
+    {
+      "id": "mekanism:electric_pump",
+      "required": false
+    },
+    {
+      "id": "mekanism:laser",
+      "required": false
+    },
+    {
+      "id": "mekanism:laser_amplifier",
+      "required": false
+    },
+    {
+      "id": "mekanism:meka_tool",
+      "required": false
+    },
+    {
+      "id": "mekanism:mekasuit_bodyarmor",
+      "required": false
+    },
+    {
+      "id": "mekanism:mekasuit_boots",
+      "required": false
+    },
+    {
+      "id": "mekanism:mekasuit_helmet",
+      "required": false
+    },
+    {
+      "id": "mekanism:mekasuit_pants",
+      "required": false
+    },
+    {
+      "id": "mekanism:modification_station",
+      "required": false
+    },
+    {
+      "id": "mekanism:module_base",
+      "required": false
+    },
+    {
+      "id": "mekanism:pellet_antimatter",
+      "required": false
+    },
+    {
+      "id": "mekanism:sps_casing",
+      "required": false
+    },
+    {
+      "id": "mekanism:sps_port",
+      "required": false
+    },
+    {
+      "id": "mekanism:supercharged_coil",
+      "required": false
+    },
+    {
+      "id": "mekanism:teleportation_core",
+      "required": false
+    },
+    {
+      "id": "mekanism:thermal_evaporation_block",
+      "required": false
+    },
+    {
+      "id": "mekanism:thermal_evaporation_controller",
+      "required": false
+    },
+    {
+      "id": "mekanism:thermal_evaporation_valve",
+      "required": false
+    },
+    {
+      "id": "mekanism:upgrade_filter",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_controller",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_frame",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_port",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:hohlraum",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:laser_focus_matrix",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:desh_seeds",
+      "required": false
+    },
+    {
+      "id": "stellaris:autopilot_module",
+      "required": false
+    },
+    {
+      "id": "stellaris:desh_ingot",
+      "required": false
+    },
+    {
+      "id": "stellaris:electrolyzer",
+      "required": false
+    },
+    {
+      "id": "stellaris:engineering_station",
+      "required": false
+    },
+    {
+      "id": "stellaris:fuel_bucket",
+      "required": false
+    },
+    {
+      "id": "stellaris:fuel_refinery",
+      "required": false
+    },
+    {
+      "id": "stellaris:laboratory",
+      "required": false
+    },
+    {
+      "id": "stellaris:oil_finder",
+      "required": false
+    },
+    {
+      "id": "stellaris:oxygen_distributor",
+      "required": false
+    },
+    {
+      "id": "stellaris:parasite",
+      "required": false
+    },
+    {
+      "id": "stellaris:pathogen_storage_cell",
+      "required": false
+    },
+    {
+      "id": "stellaris:pumpjack",
+      "required": false
+    },
+    {
+      "id": "stellaris:rocket",
+      "required": false
+    },
+    {
+      "id": "stellaris:rocket_engine",
+      "required": false
+    },
+    {
+      "id": "stellaris:rocket_fin",
+      "required": false
+    },
+    {
+      "id": "stellaris:rocket_launch_pad",
+      "required": false
+    },
+    {
+      "id": "stellaris:rocket_nose_cone",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_farm",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_boots",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_chestplate",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_damage_protection_module_tier_1",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_helmet",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_leggings",
+      "required": false
+    },
+    {
+      "id": "stellaris:space_suit_oxygen_module_tier_1",
+      "required": false
+    },
+    {
+      "id": "stellaris:tablet",
+      "required": false
+    },
+    {
+      "id": "stellaris:vaccine",
+      "required": false
+    }
+  ]
+}

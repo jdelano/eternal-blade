@@ -1,0 +1,344 @@
+{
+  "values": [
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/bronze",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/lead",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/tin",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/uranium",
+      "required": false
+    },
+    {
+      "id": "#cookingforblockheads:sinks",
+      "required": false
+    },
+    {
+      "id": "bhc:green_heart_canister",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:basic_flux_storage",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_block",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_controller",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_core",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_dust",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_plug",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_point",
+      "required": false
+    },
+    {
+      "id": "integrateddynamics:cable",
+      "required": false
+    },
+    {
+      "id": "integrateddynamics:crystalized_menril_chunk",
+      "required": false
+    },
+    {
+      "id": "integrateddynamics:variable",
+      "required": false
+    },
+    {
+      "id": "integratedtunnels:part_importer_fluid",
+      "required": false
+    },
+    {
+      "id": "integratedtunnels:part_interface_fluid",
+      "required": false
+    },
+    {
+      "id": "matc:inferium_crystal",
+      "required": false
+    },
+    {
+      "id": "mekanism:alloy_atomic",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_chemical_tank",
+      "required": false
+    },
+    {
+      "id": "mekanism:bio_fuel",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_dissolution_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_infuser",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_oxidizer",
+      "required": false
+    },
+    {
+      "id": "mekanism:dosimeter",
+      "required": false
+    },
+    {
+      "id": "mekanism:dust_refined_obsidian",
+      "required": false
+    },
+    {
+      "id": "mekanism:dynamic_tank",
+      "required": false
+    },
+    {
+      "id": "mekanism:fluorite_gem",
+      "required": false
+    },
+    {
+      "id": "mekanism:geiger_counter",
+      "required": false
+    },
+    {
+      "id": "mekanism:hazmat_boots",
+      "required": false
+    },
+    {
+      "id": "mekanism:hazmat_gown",
+      "required": false
+    },
+    {
+      "id": "mekanism:hazmat_mask",
+      "required": false
+    },
+    {
+      "id": "mekanism:hazmat_pants",
+      "required": false
+    },
+    {
+      "id": "mekanism:hdpe_sheet",
+      "required": false
+    },
+    {
+      "id": "mekanism:ingot_refined_obsidian",
+      "required": false
+    },
+    {
+      "id": "mekanism:isotopic_centrifuge",
+      "required": false
+    },
+    {
+      "id": "mekanism:osmium_compressor",
+      "required": false
+    },
+    {
+      "id": "mekanism:pellet_plutonium",
+      "required": false
+    },
+    {
+      "id": "mekanism:pellet_polonium",
+      "required": false
+    },
+    {
+      "id": "mekanism:pressure_disperser",
+      "required": false
+    },
+    {
+      "id": "mekanism:pressurized_reaction_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:radioactive_waste_barrel",
+      "required": false
+    },
+    {
+      "id": "mekanism:rotary_condensentrator",
+      "required": false
+    },
+    {
+      "id": "mekanism:solar_neutron_activator",
+      "required": false
+    },
+    {
+      "id": "mekanism:substrate",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_control_circuit",
+      "required": false
+    },
+    {
+      "id": "mekanism:yellow_cake_uranium",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:control_rod_assembly",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:electromagnetic_coil",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fission_fuel_assembly",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fission_reactor_casing",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:fission_reactor_port",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:rotational_complex",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:turbine_blade",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:turbine_casing",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:turbine_rotor",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:turbine_valve",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:turbine_vent",
+      "required": false
+    },
+    {
+      "id": "mffs:coercion_deriver",
+      "required": false
+    },
+    {
+      "id": "mffs:focus_matrix",
+      "required": false
+    },
+    {
+      "id": "mffs:fortron_capacitor",
+      "required": false
+    },
+    {
+      "id": "mffs:projector",
+      "required": false
+    },
+    {
+      "id": "mffs:reinforcement_module",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_star",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:coal_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:infusion_crystal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_boots",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_chestplate",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_helmet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_leggings",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prudentium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:radiation_shielding_augment",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_boots",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_chestplate",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_helmet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_leggings",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:tertium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalautomation:farmer",
+      "required": false
+    },
+    {
+      "id": "sfm:cable",
+      "required": false
+    },
+    {
+      "id": "sfm:labelgun",
+      "required": false
+    },
+    {
+      "id": "sfm:manager",
+      "required": false
+    }
+  ]
+}

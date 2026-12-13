@@ -16,6 +16,7 @@ import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.power.GearPower;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.story.Intro;
+import dev.eternalblade.story.Chapters;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.halcyon.Maelstrom;
@@ -98,6 +99,7 @@ public final class EternalBlade {
         WorldDefaults.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         AdaWorkshop.register(NeoForge.EVENT_BUS);
+        Chapters.register(NeoForge.EVENT_BUS);
         FoldNet.register(modBus);
         Intro.register(modBus, NeoForge.EVENT_BUS);
         FoldGateBlockEntity.registerTickets(modBus);

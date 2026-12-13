@@ -1633,6 +1633,18 @@ from the same list of mods.
   Exchange sells through `/loot`. The Stormeye Anchor's Schematic is in Halcyon's storm cellars, and the Lumen Lens's
   is in the survey camp outside every ancient city (`vault/SurveyCamp`, built with the city's Archive, on cave floor clear
   of the city; `/eternalblade survey_camp` builds one by a player, for worlds whose Archives came before the camps).
+- **Chests suited to the chapter** (John's call: chests should feel rewarding, with a fair chance at the chapter's
+  own things, and never anything from a later chapter). The companion mod keeps each player's chapter (`story/Chapters`:
+  0 the prologue, 1 to 9, 10 the finale and after), which each chapter's journal quest and the finale's first quest
+  set with an invisible reward FTB Quests claims for every member of the team (`/eternalblade chapter reached <n>`).
+  Lootr rolls each player's own copy of a chest the first time they open it, with them in the roll, and
+  `loot/ChapterLootModifier` then takes out anything the quest book first asks for in a later chapter (the item tags
+  `eternalblade:chapter/1` to `/10`, which `tools/gen/quests.py` writes into `kubegroovy/data` from the book, leaving
+  out the mod's own items and a few everyday things such as apples, paper and buckets), makes up each stack it took out
+  with a roll from the player's chapter, and half the time adds one more (`loot_table/chapter_loot/chapter_<n>`, the
+  chapter's own materials, written by `tools/gen/gen_data.py` with the chance). Only what a player opens: not drops,
+  fishing, trial vaults, brushing or machines, and not the mod's own chests. `/eternalblade chapter` shows a player's
+  chapter and `/eternalblade chapter set <n>` sets it, for testing or for a world begun before the chapter was kept.
 - **The Space Modules** for the MekaSuit and the Eternal Armor, in two tiers (see
   [Breathing on the Moon](#breathing-on-the-moon)). Mekanism is a required mod of the companion mod.
 - **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
@@ -1858,9 +1870,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 6. **What the Cores make:** decided and built: Creative Essence from a Core, then every creative item but the three
    copiers from Creative Essence and its best survival version, at a crafting table (see [What the Cores
    make](#what-the-cores-make)). The Creative Rocket never needs fuel (decided and built).
-7. **Chests that scale with the player:** Lootr rolls each player's own copy of a chest when they first open it, with
-   them in the loot context, so a loot modifier could suit it to how far they've got (say, the chapter the quest book
-   has them in): hold back finds from later chapters, or add some of their chapter's materials. Not yet decided.
+7. **Chests that scale with the player:** decided and built: nothing from a later chapter, and a fair chance at the
+   player's own chapter's things (see *Chests suited to the chapter*). Still open: the chance (draft one in two) and
+   what each chapter's pool holds, in play testing.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:
    five Eternium Ingots round a Netherite Furnace in the Eternal Forge.
 9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their

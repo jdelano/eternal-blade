@@ -1,0 +1,200 @@
+{
+  "values": [
+    {
+      "id": "#agritechevolved:basic_planter_items",
+      "required": false
+    },
+    {
+      "id": "#iceandfire:dragon_hearts",
+      "required": false
+    },
+    {
+      "id": "#iceandfire:dragon_steels",
+      "required": false
+    },
+    {
+      "id": "ae2:certus_quartz_crystal",
+      "required": false
+    },
+    {
+      "id": "ae2:charger",
+      "required": false
+    },
+    {
+      "id": "ae2:fluix_crystal",
+      "required": false
+    },
+    {
+      "id": "ae2:growth_accelerator",
+      "required": false
+    },
+    {
+      "id": "ae2:meteorite_compass",
+      "required": false
+    },
+    {
+      "id": "bhc:yellow_heart_canister",
+      "required": false
+    },
+    {
+      "id": "mekanism:alloy_reinforced",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_control_circuit",
+      "required": false
+    },
+    {
+      "id": "mekanism:enriched_diamond",
+      "required": false
+    },
+    {
+      "id": "minecraft:breeze_rod",
+      "required": false
+    },
+    {
+      "id": "minecraft:dragon_breath",
+      "required": false
+    },
+    {
+      "id": "minecraft:dragon_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:elytra",
+      "required": false
+    },
+    {
+      "id": "minecraft:enchanted_golden_apple",
+      "required": false
+    },
+    {
+      "id": "minecraft:end_crystal",
+      "required": false
+    },
+    {
+      "id": "minecraft:ender_eye",
+      "required": false
+    },
+    {
+      "id": "minecraft:firework_rocket",
+      "required": false
+    },
+    {
+      "id": "minecraft:mace",
+      "required": false
+    },
+    {
+      "id": "minecraft:shulker_box",
+      "required": false
+    },
+    {
+      "id": "minecraft:shulker_shell",
+      "required": false
+    },
+    {
+      "id": "minecraft:trial_key",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_boots",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_bow",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_chestplate",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_gemstone",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_helmet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_ingot",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_leggings",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_gemstone",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_ingot",
+      "required": false
+    },
+    {
+      "id": "powah:capacitor_basic_tiny",
+      "required": false
+    },
+    {
+      "id": "powah:capacitor_hardened",
+      "required": false
+    },
+    {
+      "id": "powah:dielectric_casing",
+      "required": false
+    },
+    {
+      "id": "powah:dielectric_paste",
+      "required": false
+    },
+    {
+      "id": "powah:dielectric_rod",
+      "required": false
+    },
+    {
+      "id": "powah:energizing_orb",
+      "required": false
+    },
+    {
+      "id": "powah:energizing_rod_starter",
+      "required": false
+    },
+    {
+      "id": "powah:energy_cell_starter",
+      "required": false
+    },
+    {
+      "id": "powah:furnator_basic",
+      "required": false
+    },
+    {
+      "id": "powah:furnator_hardened",
+      "required": false
+    },
+    {
+      "id": "powah:furnator_starter",
+      "required": false
+    },
+    {
+      "id": "powah:steel_energized",
+      "required": false
+    },
+    {
+      "id": "pylons:harvester_pylon",
+      "required": false
+    },
+    {
+      "id": "trophymanager:trophy",
+      "required": false
+    }
+  ]
+}

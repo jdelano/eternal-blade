@@ -1026,6 +1026,54 @@ for n, (first, extras) in VAULT_LOOT.items():
     chest_table(f"vault_{n}", [one(f"{NS}:{first}"),
                                {"rolls": 1, "entries": [counted(f"{NS}:coin", 1, 10, 20)]},
                                {"rolls": 2, "entries": [counted(i, 1, lo, hi) for i, lo, hi in extras]}])
+# What a chest adds for a player in each chapter (loot/ChapterLootModifier, John's call): the chapter's own materials,
+# one stack a roll. Every chest a player opens rolls one with CHAPTER_CHANCE, and once more for each stack it held back
+# for belonging to a later chapter (the tags quests.py writes). 0 is the prologue, 10 the finale and after.
+# (item, weight, min, max)
+CHAPTER_LOOT = {
+    0: [("minecraft:raw_copper", 3, 6, 12), ("minecraft:copper_ingot", 3, 4, 8), ("ironvault:raw_ferrite", 2, 4, 8),
+        ("ironvault:ferrite_ingot", 2, 2, 6), ("minecraft:coal", 3, 8, 16), ("minecraft:torch", 2, 8, 16),
+        ("minecraft:bread", 2, 3, 6), ("minecraft:cooked_beef", 1, 3, 6), ("minecraft:leather", 1, 2, 5),
+        ("minecraft:glass", 1, 8, 16)],
+    1: [("minecraft:raw_iron", 3, 6, 12), ("minecraft:iron_ingot", 3, 4, 8), ("minecraft:raw_gold", 2, 3, 6),
+        ("minecraft:gold_ingot", 2, 2, 5), ("minecraft:redstone", 3, 8, 16), ("minecraft:amethyst_shard", 1, 4, 8),
+        ("mekanism:raw_osmium", 2, 6, 12), ("mekanism:ingot_osmium", 2, 3, 6), ("mekanism:ingot_steel", 2, 2, 4),
+        ("minecraft:prismarine_crystals", 1, 4, 8), ("mekanism:basic_control_circuit", 1, 1, 2)],
+    2: [("undergarden:cloggrum_ingot", 3, 3, 6), ("undergarden:utherium_crystal", 3, 3, 6), ("undergarden:regalium_crystal", 1, 1, 2),
+        ("mysticalagriculture:inferium_essence", 3, 8, 16), ("mysticalagriculture:prosperity_shard", 2, 2, 4),
+        ("mekanism:alloy_infused", 2, 2, 4), ("undergarden:rogdorium", 1, 1, 3)],
+    3: [("minecraft:diamond", 3, 1, 3), ("minecraft:emerald", 3, 4, 8), ("minecraft:ender_pearl", 3, 2, 4),
+        ("minecraft:lapis_lazuli", 2, 6, 12), ("minecraft:obsidian", 2, 2, 4), ("minecraft:experience_bottle", 2, 4, 8),
+        ("minecraft:golden_apple", 1, 1, 2), ("minecraft:totem_of_undying", 1, 1, 1)],
+    4: [("minecraft:blaze_rod", 3, 2, 4), ("minecraft:quartz", 3, 8, 16), ("minecraft:glowstone_dust", 2, 6, 12),
+        ("minecraft:magma_cream", 2, 2, 4), ("minecraft:nether_wart", 2, 4, 8), ("minecraft:ghast_tear", 1, 1, 2),
+        ("mekanism:advanced_control_circuit", 2, 1, 2), ("minecraft:netherite_scrap", 1, 1, 1),
+        ("minecraft:wither_skeleton_skull", 1, 1, 1)],
+    5: [("ae2:certus_quartz_crystal", 3, 4, 8), ("ae2:fluix_crystal", 2, 2, 4), ("mysticalagriculture:inferium_ingot", 2, 2, 4),
+        ("mysticalagriculture:prosperity_ingot", 2, 2, 4), ("mekanism:alloy_reinforced", 2, 2, 4), ("powah:dielectric_paste", 2, 4, 8),
+        ("minecraft:breeze_rod", 2, 2, 4), ("minecraft:ender_eye", 2, 2, 4), ("minecraft:firework_rocket", 2, 8, 16),
+        ("minecraft:shulker_shell", 1, 1, 2), ("minecraft:trial_key", 1, 1, 2), ("mekanism:elite_control_circuit", 1, 1, 1)],
+    6: [("mekanism:ingot_lead", 3, 4, 8), ("mekanism:ingot_tin", 3, 4, 8), ("mekanism:ingot_bronze", 2, 2, 4),
+        ("mekanism:raw_uranium", 2, 2, 6), ("mekanism:dust_sulfur", 2, 4, 8), ("mekanism:fluorite_gem", 2, 4, 8),
+        ("mysticalagriculture:prudentium_essence", 3, 8, 16), ("mysticalagriculture:tertium_essence", 2, 4, 8),
+        ("fluxnetworks:flux_dust", 2, 4, 8), ("mekanism:hdpe_sheet", 1, 2, 4), ("mekanism:ingot_refined_obsidian", 1, 1, 2),
+        ("mekanism:alloy_atomic", 1, 1, 2)],
+    7: [("mysticalagriculture:imperium_essence", 3, 6, 12), ("mysticalagriculture:supremium_essence", 1, 2, 4),
+        ("storms:hailstone", 2, 4, 8), ("storms:bottled_rain", 2, 2, 4), ("storms:charged_ender_pearl", 1, 1, 2),
+        ("storms:lightning_in_a_bottle", 1, 1, 1), ("mysticalagradditions:insanium_essence", 1, 1, 2)],
+    8: [("stellaris:desh_ingot", 3, 2, 4), ("stellaris:titanium_ingot", 3, 3, 6), ("stellaris:silicon", 2, 4, 8),
+        ("mekanism:pellet_polonium", 2, 1, 3), ("mekanism:teleportation_core", 1, 1, 1), ("mekanism:supercharged_coil", 1, 1, 1),
+        ("stellaris:fuel_bucket", 1, 1, 1)],
+    9: [("minecraft:echo_shard", 3, 2, 4), ("minecraft:sculk", 2, 16, 32), ("minecraft:golden_carrot", 2, 4, 8),
+        ("minecraft:glow_ink_sac", 2, 2, 4), ("minecraft:tinted_glass", 1, 2, 4), ("mekanism:ingot_refined_glowstone", 2, 2, 4)],
+    10: [("minecraft:echo_shard", 2, 4, 8), ("stellaris:desh_ingot", 2, 4, 8), ("mekanism:pellet_polonium", 2, 2, 4),
+         ("mekanism:alloy_atomic", 2, 4, 8), ("minecraft:experience_bottle", 2, 16, 32), ("minecraft:nether_star", 1, 1, 1)],
+}
+CHAPTER_CHANCE = 0.5
+for n, entries in CHAPTER_LOOT.items():
+    write(f"data/{NS}/loot_table/chapter_loot/chapter_{n}.json", {"type": "minecraft:chest", "pools": [
+        {"rolls": 1, "entries": [counted(i, w, lo, hi) for i, w, lo, hi in entries]}], "random_sequence": f"{NS}:chapter_loot/chapter_{n}"})
+write(f"data/{NS}/loot_modifiers/chapter_loot.json", {"type": f"{NS}:chapter_loot", "conditions": [], "chance": CHAPTER_CHANCE})
 # The chests some of Halcyon's island ruins keep (halcyon/IslandFeature).
 chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
     counted(f"{NS}:coin", 4, 3, 8), counted("minecraft:iron_ingot", 3, 2, 6), counted("minecraft:gold_ingot", 2, 1, 4),

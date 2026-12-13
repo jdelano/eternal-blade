@@ -1,7 +1,7 @@
 # The Eternal Blade's quest book. Run: python3 quests.py <pack repo root>
 # Every chapter reads left to right: a quest is never left of another quest in its chapter that it depends on (build()
 # checks this), so the order on screen is the order of play.
-import math, os, sys
+import json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quests_lib import *
 
@@ -49,6 +49,13 @@ def maelstrom_map():
     title = "A map to the Maelstrom"
     return ({"_key": "maelstrom_map", "type": "command", "command": "/eternalblade maelstrom map", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
+
+def chapter_reached(n):
+    """An invisible reward, claimed for every member of the team, that runs /eternalblade chapter reached <n> as the
+    player: the companion mod's record of how far each player has got, which the chests they open roll for (Chapters and
+    ChapterLootModifier in the mod)."""
+    return ({"_key": "chapter", "type": "command", "command": f"/eternalblade chapter reached {n}", "permission_level": 2,
+             "silent": True, "auto": "invisible"}, None)
 
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
@@ -247,7 +254,7 @@ def chapter(n, key, title, subtitle, icon):
 def opening(c, n, prev, engineer, desc, x=0, y=0, rewards=()):
     """The chapter's first quest: the journal that leads into it. Hidden until the previous vault is done."""
     return c.q("journal", x, y, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
-               rewards=[levels(2), *rewards], shape="rsquare", size=1.5, hide=True)
+               rewards=[levels(2), chapter_reached(n), *rewards], shape="rsquare", size=1.5, hide=True)
 
 def relic_quest(c, rid, name, x, y, desc, deps, rewards=()):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
@@ -2414,7 +2421,8 @@ c = Chapter("finale_the_fold", "finale_the_fold", "The Fold", "Forge the Eternal
 c.hidden = True
 c.q("coordinates", 0, 0, "Where the Fold Is", [
     "You have the Fold's coordinates from the Breach and the Forge's plans from the Archive, and the Codex is complete. Everything from here is a production goal: Eternium, the armor, the Blade and the Gate."],
-    [item(EB + "fold_coordinates"), item(EB + "forge_plans")], deps=["chapter_9_deep_archive/vault"], shape="rsquare", size=1.5, hide=True)
+    [item(EB + "fold_coordinates"), item(EB + "forge_plans")], deps=["chapter_9_deep_archive/vault"], rewards=[chapter_reached(10)],
+    shape="rsquare", size=1.5, hide=True)
 c.q("second_set", 2.5, -2.5, "The Forge's Key", [
     "The Eternal Forge only works with a full set of Relics mounted in it, and they stay there for good. Keep wearing your first set; make a second one for the Forge. The Schematics came back, so nobody replays a chapter."],
     [item(EB + r) for r in ("tidewalkers_astrolabe", "purity_censer", "last_breath_locket", "ember_core", "skyward_gyroscope",
@@ -3047,4 +3055,42 @@ with open(os.path.join(qdir, "chapter_groups.json5"), "w") as f:
     f.write(j5({"chapter_groups": []}) + "\n")
 with open(os.path.join(qdir, "lang/en_us/file.json5"), "w") as f:
     f.write(j5({"file.0000000000000001.title": "The Eternal Blade"}) + "\n")
+
+# The chapter each item belongs to, for the chests (loot/ChapterLootModifier in the mod: a chest never gives a player
+# anything from a chapter after theirs, John's call): an item tag per chapter, eternalblade:chapter/1 to /10, of what
+# its quests are the first to ask for, written into the pack's own data. The finale and the epilogue are 10. Left out:
+# the mod's own items (a journal or Schematic in a chest is always meant to be there), and everyday things a later quest
+# happens to ask for, which chests may give any time.
+EVERYDAY = {"minecraft:apple", "minecraft:paper", "minecraft:book", "minecraft:bucket", "#minecraft:boats", "minecraft:melon_slice",
+            "minecraft:glistering_melon_slice", "minecraft:golden_carrot", "minecraft:potion", "minecraft:flint_and_steel"}
+# Things no quest asks for that the Exchange also keeps back (see its offers).
+LATER_FINDS = {5: ["minecraft:enchanted_golden_apple"]}
+def story_chapter(c):
+    if c.key == "prologue": return 0
+    if c.key.startswith("chapter_"): return int(c.key.split("_")[1])
+    if c.key in ("finale_the_fold", "epilogue"): return 10
+    return None
+def asked_for(task):
+    """The items and #tags an item task asks for (through FTB Filter System's smart filter too)."""
+    if task.get("type") != "item": return []
+    it = task["item"]
+    if it["id"] != "ftbfiltersystem:smart_filter": return [it["id"]]
+    f = it.get("components", {}).get("ftbfiltersystem:filter", "")
+    return ["#" + t for t in re.findall(r"item_tag\(([^)]*)\)", f)] + re.findall(r"(?<![_a-z])item\(([^)]*)\)", f)
+first = {}
+for c in sorted((c for c in ch if story_chapter(c) is not None), key=story_chapter):
+    for q in c.quests:
+        for task, _ in q["tasks"]:
+            for entry in asked_for(task):
+                first.setdefault(entry, story_chapter(c))
+for n, extra in LATER_FINDS.items():
+    for entry in extra: first.setdefault(entry, n)
+tag_dir = os.path.join(out, "kubegroovy/data/eternalblade/tags/item/chapter")
+shutil.rmtree(tag_dir, ignore_errors=True)
+os.makedirs(tag_dir)
+for n in range(1, 11):
+    entries = sorted(e for e, at in first.items() if at == n and e not in EVERYDAY and not e.startswith(EB))
+    with open(os.path.join(tag_dir, f"{n}.json"), "w") as f:
+        json.dump({"values": [{"id": e, "required": False} for e in entries]}, f, indent=2)
+        f.write("\n")
 print(sum(len(c.quests) for c in ch), "quests in", len(ch), "chapters;", marks_total, "Marks from the story quests")

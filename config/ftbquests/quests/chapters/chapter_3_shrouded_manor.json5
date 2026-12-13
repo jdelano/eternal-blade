@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "17D70F85E84166E3",
+					id: "236ED5D771A90398",
+					type: "command",
+					command: "/eternalblade chapter reached 3",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "013C72D7CCD302E0",
 					type: "item",
 					item: {
 						id: "minecraft:emerald",
@@ -41,7 +49,7 @@
 					count: 4
 				},
 				{
-					id: "013C72D7CCD302E0",
+					id: "1AD6238D9F2A09F7",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "1AD6238D9F2A09F7",
+					id: "344358DF449403AC",
 					type: "xp_levels",
 					xp_levels: 2
 				}

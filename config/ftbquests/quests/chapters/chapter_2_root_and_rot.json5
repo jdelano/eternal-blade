@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "3EAAD7AA797044F7",
+					id: "6EB4DCE9C2437FAB",
+					type: "command",
+					command: "/eternalblade chapter reached 2",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "367B3B98533A248A",
 					type: "item",
 					item: {
 						id: "minecraft:ender_pearl",
@@ -41,7 +49,7 @@
 					count: 2
 				},
 				{
-					id: "367B3B98533A248A",
+					id: "502C910D05871481",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "502C910D05871481",
+					id: "720605EFA279939B",
 					type: "xp_levels",
 					xp_levels: 2
 				}

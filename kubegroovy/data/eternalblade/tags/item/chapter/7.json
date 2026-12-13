@@ -1,0 +1,112 @@
+{
+  "values": [
+    {
+      "id": "#eternalblade:shaken_sand",
+      "required": false
+    },
+    {
+      "id": "mekanism:portable_teleporter",
+      "required": false
+    },
+    {
+      "id": "mekanism:teleporter",
+      "required": false
+    },
+    {
+      "id": "mekanism:teleporter_frame",
+      "required": false
+    },
+    {
+      "id": "mysticalagradditions:insanium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_boots",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_chestplate",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_helmet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_leggings",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:imperium_sword",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:master_infusion_crystal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_boots",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_chestplate",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_helmet",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_leggings",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:supremium_sword",
+      "required": false
+    },
+    {
+      "id": "storms:bottled_rain",
+      "required": false
+    },
+    {
+      "id": "storms:charged_ender_pearl",
+      "required": false
+    },
+    {
+      "id": "storms:hailstone",
+      "required": false
+    },
+    {
+      "id": "storms:lightning_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "storms:storm_core",
+      "required": false
+    },
+    {
+      "id": "storms:tornado_siren",
+      "required": false
+    },
+    {
+      "id": "storms:twisted_planks",
+      "required": false
+    },
+    {
+      "id": "storms:weather_controller",
+      "required": false
+    },
+    {
+      "id": "storms:weather_radar",
+      "required": false
+    }
+  ]
+}

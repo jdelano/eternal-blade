@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "317A7819203A624C",
+					id: "0B4926ED3E10C9D0",
+					type: "command",
+					command: "/eternalblade chapter reached 8",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "18CFF8B973BE8875",
 					type: "item",
 					item: {
 						id: "mekanism:ultimate_control_circuit",
@@ -41,7 +49,7 @@
 					count: 2
 				},
 				{
-					id: "18CFF8B973BE8875",
+					id: "21B734D4D80291EB",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "21B734D4D80291EB",
+					id: "3E4A784488E5B3FE",
 					type: "xp_levels",
 					xp_levels: 2
 				}

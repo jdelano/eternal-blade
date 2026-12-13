@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "6E0CF472526F0A3F",
+					id: "52210B66171F8BB5",
+					type: "command",
+					command: "/eternalblade chapter reached 6",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "2D0EE521E8F08B94",
 					type: "item",
 					item: {
 						id: "minecraft:milk_bucket",
@@ -40,7 +48,7 @@
 					}
 				},
 				{
-					id: "2D0EE521E8F08B94",
+					id: "3284374E307FA30C",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -49,7 +57,7 @@
 					count: 5
 				},
 				{
-					id: "3284374E307FA30C",
+					id: "032AB9FAC786451F",
 					type: "xp_levels",
 					xp_levels: 2
 				}

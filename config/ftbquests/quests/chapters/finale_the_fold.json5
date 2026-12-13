@@ -41,7 +41,15 @@
 			],
 			rewards: [
 				{
-					id: "20C076215D4A09C3",
+					id: "5B2D89B93AA797A3",
+					type: "command",
+					command: "/eternalblade chapter reached 10",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "250082A24C35C15D",
 					type: "item",
 					item: {
 						id: "minecraft:netherite_ingot",
@@ -50,7 +58,7 @@
 					count: 2
 				},
 				{
-					id: "250082A24C35C15D",
+					id: "7E8FE2B30EE2C305",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
