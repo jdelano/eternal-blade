@@ -441,9 +441,10 @@ where it sits on a player. So nothing in the chain is a step back, and nothing c
 
 **In the quests,** each set's quest unlocks the next set's, and the early chapters' goals wait for their set (John's
 call): the first journal for copper, Corin's vault under the monument for iron, Petra's vault in the rot for utherium
-(and so cloggrum before it), the mansion's vault for diamond. Each armor quest sits beside the goal it opens; where its
-line from its metal would cross the chapter (copper, iron), that line shows only while the quest is pointed at
-(FTB Quests' `hide_dependency_lines`, the `hide_lines` option in `tools/gen/quests_lib.py`).
+(and so cloggrum before it), the mansion's vault for diamond: in chapter 3 the illagers wait for the diamond armor, so
+the pillager outpost, the Schematic and the Locket all come after it (John's call). Where an armor quest's line from
+its metal would cross the chapter, that line shows only while the quest is pointed at (FTB Quests'
+`hide_dependency_lines`, the `hide_lines` option in `tools/gen/quests_lib.py`).
 
 | Tier | Chapter | Made from | Armor / toughness (full set) | Damage taken from a 22-damage hit |
 |---|---|---|---|---|

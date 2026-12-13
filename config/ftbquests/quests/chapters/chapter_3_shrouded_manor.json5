@@ -58,12 +58,9 @@
 		},
 		{
 			id: "67436919B6739833",
-			x: 0,
-			y: -7.75,
-			dependencies: ["4FF0991C39536C0B"],
-			dep_control_pts: {
-				"4FF0991C39536C0B": [0.4286, -2.1548, 0.4286, -4.7381]
-			},
+			x: 15.75,
+			y: -3,
+			dependencies: ["3ECFD9FD4CED0809"],
 			icon: {
 				id: "minecraft:melon_slice",
 				count: 1
@@ -115,8 +112,8 @@
 		},
 		{
 			id: "4504DDABBDD4F6CD",
-			x: 1.75,
-			y: -8.5,
+			x: 17.5,
+			y: -3.75,
 			dependencies: ["67436919B6739833", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -157,8 +154,8 @@
 		},
 		{
 			id: "5DBC5E8A50907C1C",
-			x: 1.75,
-			y: -7,
+			x: 17.5,
+			y: -2.25,
 			dependencies: ["67436919B6739833", "7EE10E82ECD07790"],
 			tasks: [
 				{
@@ -198,51 +195,13 @@
 			]
 		},
 		{
-			id: "061A68214CA42D93",
-			x: 1.75,
-			y: -5.5,
-			dependencies: ["4FF0991C39536C0B"],
-			tasks: [
-				{
-					id: "544E893F4149A1C6",
-					type: "item",
-					item: {
-						id: "minecraft:shield",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "27ACC9447A2D37BD",
-					type: "item",
-					item: {
-						id: "minecraft:arrow",
-						count: 1
-					},
-					count: 16
-				},
-				{
-					id: "53F5749DE121E92B",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "3AE3E42AA817E407",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
-		},
-		{
 			id: "7C1ECCE33AF19034",
-			x: 3.25,
-			y: -5.5,
-			dependencies: ["061A68214CA42D93"],
+			x: 12.25,
+			y: -3,
+			dependencies: ["66FAE8460F5C8F84", "36A9634F0A384A88"],
+			dep_control_pts: {
+				"66FAE8460F5C8F84": [6.8452, -2.5714, 9.7619, -2.5714]
+			},
 			icon: {
 				id: "minecraft:crossbow",
 				count: 1
@@ -281,8 +240,8 @@
 		},
 		{
 			id: "3ECFD9FD4CED0809",
-			x: 4.75,
-			y: -5.5,
+			x: 14,
+			y: -3,
 			shape: "diamond",
 			dependencies: ["7C1ECCE33AF19034"],
 			tasks: [
@@ -324,9 +283,9 @@
 		},
 		{
 			id: "305CE69A0AD59E3F",
-			x: 1.75,
-			y: -2.25,
-			dependencies: ["4FF0991C39536C0B"],
+			x: 3.5,
+			y: 0,
+			dependencies: ["2E2E20FC237C81AE"],
 			icon: {
 				id: "minecraft:bell",
 				count: 1
@@ -366,8 +325,8 @@
 		},
 		{
 			id: "3FDCA74757F97832",
-			x: 3.25,
-			y: -2.25,
+			x: 5.25,
+			y: 0,
 			dependencies: ["305CE69A0AD59E3F"],
 			tasks: [
 				{
@@ -407,8 +366,8 @@
 		},
 		{
 			id: "3D3F6C439FA5E73B",
-			x: 4.75,
-			y: -2.25,
+			x: 7,
+			y: 0,
 			dependencies: ["3FDCA74757F97832"],
 			tasks: [
 				{
@@ -448,8 +407,8 @@
 		},
 		{
 			id: "4099E5B7E94DCCFF",
-			x: 6.25,
-			y: -0.75,
+			x: 8.75,
+			y: -1.5,
 			dependencies: ["3D3F6C439FA5E73B"],
 			optional: true,
 			tasks: [
@@ -490,9 +449,9 @@
 		},
 		{
 			id: "023003ED55338F17",
-			x: 3.25,
-			y: -3.75,
-			dependencies: ["305CE69A0AD59E3F"],
+			x: 8.75,
+			y: 0,
+			dependencies: ["3D3F6C439FA5E73B"],
 			tasks: [
 				{
 					id: "60A709D129C0F6F8",
@@ -533,9 +492,9 @@
 		},
 		{
 			id: "36A9634F0A384A88",
-			x: 6.25,
-			y: -2.25,
-			dependencies: ["3D3F6C439FA5E73B", "023003ED55338F17"],
+			x: 10.5,
+			y: 0,
+			dependencies: ["023003ED55338F17"],
 			icon: {
 				id: "minecraft:cartography_table",
 				count: 1
@@ -574,8 +533,8 @@
 		},
 		{
 			id: "19DCB22BBC681848",
-			x: 7.75,
-			y: -2.25,
+			x: 12.25,
+			y: 0,
 			dependencies: ["36A9634F0A384A88"],
 			icon: {
 				id: "minecraft:filled_map",
@@ -614,8 +573,8 @@
 		},
 		{
 			id: "70C34DBB14400F02",
-			x: 9.25,
-			y: -2.25,
+			x: 14,
+			y: 0,
 			dependencies: ["19DCB22BBC681848", "6F5A04311254438B"],
 			icon: {
 				id: "minecraft:filled_map",
@@ -654,8 +613,8 @@
 		},
 		{
 			id: "2BE59CB8440F62F2",
-			x: 1.75,
-			y: 0,
+			x: 0,
+			y: -5,
 			dependencies: ["4FF0991C39536C0B"],
 			tasks: [
 				{
@@ -696,8 +655,8 @@
 		},
 		{
 			id: "4E7D5226870B7D11",
-			x: 3.25,
-			y: 0,
+			x: 1.75,
+			y: -5,
 			dependencies: ["2BE59CB8440F62F2"],
 			tasks: [
 				{
@@ -739,7 +698,7 @@
 		{
 			id: "2E2E20FC237C81AE",
 			x: 1.75,
-			y: 1.5,
+			y: 0,
 			dependencies: ["4FF0991C39536C0B"],
 			tasks: [
 				{
@@ -780,8 +739,8 @@
 		},
 		{
 			id: "533B95D91F2F08D9",
-			x: 3.25,
-			y: 1.5,
+			x: 3.5,
+			y: 2,
 			dependencies: ["2E2E20FC237C81AE"],
 			tasks: [
 				{
@@ -823,9 +782,9 @@
 		},
 		{
 			id: "7B62F393D50E03C7",
-			x: 4.75,
-			y: 0.75,
-			dependencies: ["4E7D5226870B7D11", "533B95D91F2F08D9"],
+			x: 3.5,
+			y: -5,
+			dependencies: ["4E7D5226870B7D11"],
 			tasks: [
 				{
 					id: "5E169AD5D9B848D8",
@@ -878,8 +837,8 @@
 		},
 		{
 			id: "22DBCED46644DCB7",
-			x: 6.25,
-			y: 0.75,
+			x: 5.25,
+			y: -5,
 			dependencies: ["7B62F393D50E03C7"],
 			tasks: [
 				{
@@ -921,8 +880,8 @@
 		},
 		{
 			id: "11D6870F9B46AF79",
-			x: 7.75,
-			y: 0.75,
+			x: 7,
+			y: -5,
 			dependencies: ["22DBCED46644DCB7"],
 			optional: true,
 			tasks: [
@@ -963,8 +922,8 @@
 		},
 		{
 			id: "66FAE8460F5C8F84",
-			x: 5.5,
-			y: 5.5,
+			x: 3.5,
+			y: -3,
 			dependencies: ["2E2E20FC237C81AE", "31F5589E489426EA"],
 			tasks: [
 				{
@@ -1037,8 +996,8 @@
 		},
 		{
 			id: "53B5D47023CAA990",
-			x: 4.75,
-			y: 2.25,
+			x: 5.25,
+			y: 2,
 			dependencies: ["533B95D91F2F08D9"],
 			optional: true,
 			tasks: [
@@ -1080,8 +1039,8 @@
 		},
 		{
 			id: "27B968E54C8FFD57",
-			x: 6.25,
-			y: 2.25,
+			x: 7,
+			y: 2,
 			dependencies: ["53B5D47023CAA990"],
 			optional: true,
 			tasks: [
@@ -1123,8 +1082,8 @@
 		},
 		{
 			id: "7BE283DE5BAD77FD",
-			x: 7.75,
-			y: 2.25,
+			x: 8.75,
+			y: 2,
 			dependencies: ["27B968E54C8FFD57"],
 			optional: true,
 			tasks: [
@@ -1167,8 +1126,11 @@
 		{
 			id: "4C27FE3646EB5F30",
 			x: 0,
-			y: 4,
+			y: 6.5,
 			dependencies: ["4FF0991C39536C0B", "58F2B1565B1EF3FE", "437B181B26299DE2"],
+			dep_control_pts: {
+				"4FF0991C39536C0B": [0.4286, 2.5952, 0.4286, 4.7619]
+			},
 			tasks: [
 				{
 					id: "5D9E0AE2491CD079",
@@ -1209,7 +1171,7 @@
 		{
 			id: "003D0AA82ED01291",
 			x: 1.75,
-			y: 4.5,
+			y: 7,
 			dependencies: ["4C27FE3646EB5F30"],
 			tasks: [
 				{
@@ -1250,7 +1212,7 @@
 		{
 			id: "1C49B44B3964D0ED",
 			x: 1.75,
-			y: 6,
+			y: 8.5,
 			dependencies: ["4C27FE3646EB5F30", "5AD99630CAC53087", "1439BF6244F4CE30"],
 			tasks: [
 				{
@@ -1301,7 +1263,7 @@
 		{
 			id: "1B40D6A683756E1D",
 			x: 0,
-			y: 6,
+			y: 8.5,
 			dependencies: ["4C27FE3646EB5F30", "5153E6DBCC831C64"],
 			tasks: [
 				{
@@ -1342,13 +1304,9 @@
 		},
 		{
 			id: "7760921E19463F72",
-			x: 9.25,
-			y: 5.25,
-			dependencies: ["4FF0991C39536C0B"],
-			dep_control_pts: {
-				"4FF0991C39536C0B": [3.5119, 2.1786, 6.5952, 3.9286]
-			},
-			hide_dependency_lines: true,
+			x: 5.25,
+			y: 3.5,
+			dependencies: ["533B95D91F2F08D9"],
 			tasks: [
 				{
 					id: "7ECF894AB07D70C4",
@@ -1389,8 +1347,8 @@
 		},
 		{
 			id: "73960B7E4E794A0F",
-			x: 11,
-			y: 4.5,
+			x: 7,
+			y: 3.5,
 			dependencies: ["7760921E19463F72"],
 			optional: true,
 			tasks: [
@@ -1432,8 +1390,8 @@
 		},
 		{
 			id: "5684D4EDBC547684",
-			x: 12.75,
-			y: 4.5,
+			x: 8.75,
+			y: 3.5,
 			dependencies: ["73960B7E4E794A0F"],
 			optional: true,
 			tasks: [
@@ -1475,8 +1433,8 @@
 		},
 		{
 			id: "3EBB27754ADB1D73",
-			x: 11,
-			y: 6,
+			x: 7,
+			y: 5,
 			dependencies: ["7760921E19463F72", "5620BA7B2801AFD6"],
 			tasks: [
 				{
@@ -1516,8 +1474,8 @@
 		},
 		{
 			id: "62CD6C3587C71AD7",
-			x: 12.75,
-			y: 6,
+			x: 8.75,
+			y: 5,
 			dependencies: ["3EBB27754ADB1D73", "1BBFA32A66E7419E"],
 			tasks: [
 				{
@@ -1558,8 +1516,8 @@
 		},
 		{
 			id: "54C245CE47D8B439",
-			x: 14.5,
-			y: 6,
+			x: 10.5,
+			y: 5,
 			dependencies: ["62CD6C3587C71AD7"],
 			tasks: [
 				{
@@ -1600,8 +1558,8 @@
 		},
 		{
 			id: "0E68CCF38712044D",
-			x: 9.25,
-			y: 6.75,
+			x: 7,
+			y: 6.5,
 			dependencies: ["7760921E19463F72"],
 			optional: true,
 			tasks: [
@@ -1643,8 +1601,8 @@
 		},
 		{
 			id: "2149BC99FD70B4D8",
-			x: 11,
-			y: 8.25,
+			x: 5.25,
+			y: 5,
 			dependencies: ["7760921E19463F72"],
 			optional: true,
 			tasks: [
@@ -1685,17 +1643,11 @@
 		},
 		{
 			id: "4570E3C8E092AE3F",
-			x: 11,
-			y: -4.5,
+			x: 19.25,
+			y: -3,
 			shape: "gear",
 			size: 2,
-			dependencies: ["3ECFD9FD4CED0809", "023003ED55338F17", "4504DDABBDD4F6CD", "5DBC5E8A50907C1C", "58F2B1565B1EF3FE", "5153E6DBCC831C64"],
-			dep_control_pts: {
-				"3ECFD9FD4CED0809": [7.6905, -4.3095, 9.7738, -3.9762],
-				"023003ED55338F17": [6.6905, -3.1429, 9.2738, -3.3929],
-				"4504DDABBDD4F6CD": [5.6905, -6.3095, 8.7738, -4.9762],
-				"5DBC5E8A50907C1C": [5.6905, -5.3095, 8.7738, -4.4762]
-			},
+			dependencies: ["4504DDABBDD4F6CD", "5DBC5E8A50907C1C", "58F2B1565B1EF3FE", "5153E6DBCC831C64"],
 			tasks: [
 				{
 					id: "146E676E5876F5D2",
@@ -1735,13 +1687,13 @@
 		},
 		{
 			id: "03D5B1429642420B",
-			x: 13.5,
-			y: -2,
+			x: 21,
+			y: 0,
 			shape: "hexagon",
 			size: 2.5,
-			dependencies: ["4570E3C8E092AE3F", "70C34DBB14400F02", "66FAE8460F5C8F84"],
+			dependencies: ["4570E3C8E092AE3F", "70C34DBB14400F02"],
 			dep_control_pts: {
-				"66FAE8460F5C8F84": [9.2381, 4.0714, 11.9048, 1.5714]
+				"70C34DBB14400F02": [17.4048, 1.0714, 19.7381, 1.0714]
 			},
 			icon: {
 				id: "eternalblade:vault_door_3",
@@ -1782,8 +1734,8 @@
 		},
 		{
 			id: "01E6DBA2695D1A28",
-			x: 13.5,
-			y: 0.75,
+			x: 23.5,
+			y: 0,
 			dependencies: ["03D5B1429642420B"],
 			icon: {
 				id: "minecraft:totem_of_undying",
@@ -1834,8 +1786,8 @@
 		},
 		{
 			id: "60487B8E40A07810",
-			x: 3.75,
-			y: 6,
+			x: 3.5,
+			y: 8.5,
 			dependencies: ["003D0AA82ED01291"],
 			optional: true,
 			tasks: [
@@ -1894,8 +1846,8 @@
 		},
 		{
 			id: "12265ECBAC444B1E",
-			x: 3,
-			y: 4.5,
+			x: 1.75,
+			y: -1.75,
 			dependencies: ["2E2E20FC237C81AE"],
 			optional: true,
 			tasks: [
@@ -1946,8 +1898,8 @@
 		},
 		{
 			id: "61320DE29D66C86E",
-			x: 5.25,
-			y: 3.75,
+			x: 3.5,
+			y: 3.5,
 			dependencies: ["533B95D91F2F08D9"],
 			optional: true,
 			tasks: [
@@ -1999,8 +1951,8 @@
 		},
 		{
 			id: "13F7D0458734FBB9",
-			x: 4.75,
-			y: -0.75,
+			x: 7,
+			y: -1.5,
 			dependencies: ["3D3F6C439FA5E73B"],
 			optional: true,
 			tasks: [
@@ -2041,8 +1993,8 @@
 		},
 		{
 			id: "5DB4F03F292F7CFE",
-			x: 2.5,
-			y: -1,
+			x: 3.5,
+			y: -1.5,
 			dependencies: ["305CE69A0AD59E3F"],
 			optional: true,
 			icon: {
@@ -2083,8 +2035,8 @@
 		},
 		{
 			id: "556DCA89AF31BE4C",
-			x: 15.25,
-			y: 0.75,
+			x: 25.25,
+			y: 0,
 			dependencies: ["01E6DBA2695D1A28"],
 			optional: true,
 			icon: {
@@ -2125,12 +2077,9 @@
 		},
 		{
 			id: "0AB48B4E030193AF",
-			x: 5.25,
-			y: 6.75,
+			x: 1.75,
+			y: 2,
 			dependencies: ["2E2E20FC237C81AE"],
-			dep_control_pts: {
-				"2E2E20FC237C81AE": [3.3452, 3.6786, 4.5119, 5.4286]
-			},
 			optional: true,
 			tasks: [
 				{
@@ -2179,8 +2128,8 @@
 		},
 		{
 			id: "5DFAD733E6EAEECF",
-			x: 6.75,
-			y: 6.75,
+			x: 1.75,
+			y: 3.5,
 			dependencies: ["0AB48B4E030193AF"],
 			optional: true,
 			tasks: [
@@ -2221,8 +2170,8 @@
 		},
 		{
 			id: "7D1C768A63A7DD1E",
-			x: 6,
-			y: 8.25,
+			x: 3.5,
+			y: 5,
 			dependencies: ["0AB48B4E030193AF"],
 			optional: true,
 			tasks: [

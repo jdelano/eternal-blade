@@ -707,18 +707,16 @@ c.q("energy_meter", 8.75, 3.75, "Energy Meter", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
-# The road to the Locket runs across the top: fruit for the gold recipes, the outpost and its Schematic, then the
-# village, with emeralds above it: Easy Villagers carries a villager home into a Trader, where it becomes a cartographer
-# and the emeralds buy its way up to master and the woodland explorer map. A Breeder hangs off the Trader. Each lane ends in a
-# column that feeds the Locket on the right; the map leads past it to the mansion. Below the journal is the
-# preparation for the fight and the workshop: diamonds first, with obsidian beside them and the armor further down, its
-# line clear of the Deep Learner's lane on its way up to the mansion, which waits for it; paper and obsidian to an
-# enchanting table, obsidian again to a Deep Learner, then Mekanism's powered smelting. None of the lower lanes feed the
-# Locket.
-# Ender pearls hang in the bottom right (their line from the journal shows on hover): the Simulation Chamber and its
-# matrices for the evoker model, Iron Vault's wireless gear, a Dimensional Chest and Item Collectors.
-# Optional extras: a Towns and Towers village under Villagers, a Market off the Trader, a Training Dummy after the
-# Bookshelves, and When Dungeons Arise after the Evokers.
+# One main line across the middle (John's layout): diamonds, then the village, where Easy Villagers carries a villager
+# home into a Trader, the emeralds it earns, and a cartographer worked up to master and the woodland explorer map, which
+# leads to the mansion. The illagers wait for diamond armor: from it and the cartographer, a lane above runs to the
+# pillager outpost, its Schematic, the fruit the Locket takes, and the Locket, which the vault also waits for.
+# Enchanting runs along the top from the journal (paper, books, the table, bookshelves). Under the main line, obsidian
+# opens the workshop: the Deep Learner's evoker model, and ender pearls for the Simulation Chamber and its matrices,
+# Iron Vault's wireless gear, a Dimensional Chest and Item Collectors. Mekanism's powered smelting runs along the bottom.
+# Optional extras: a Towns and Towers village, a Market and a Breeder over the main line, the Mining Gadget off diamonds,
+# Building Gadgets under it, a Quarry off obsidian, a Training Dummy after the Bookshelves, and When Dungeons Arise after
+# the Evokers.
 c = chapter(3, "chapter_3_shrouded_manor", "The Shrouded Manor", "Mirela Ost's vault, in a woodland mansion's secret rooms.", EB + "last_breath_locket")
 opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "Mirela sealed her vault in the secret rooms of a woodland mansion, among vindicators and evokers that hit hard.",
@@ -726,60 +724,57 @@ opening(c, 3, "chapter_2_root_and_rot/vault", "Mirela Ost", [
     "The illagers raided her camp and carried her Schematic off to one of their outposts. Only a master cartographer sells the map to the mansion, so you'll need a village, and plenty of emeralds."])
 
 # Gold for the Locket
-c.q("fruit", 0, -7.75, "Fruit for the Locket", [
+c.q("fruit", 15.75, -3, "Fruit for the Locket", [
     "The Locket takes a golden apple and a glistering melon slice.",
     "",
     "Apples drop now and then from oak and dark oak leaves, and an apprentice farmer sells four for an emerald. Melons grow wild in jungles: break one for slices, and craft a slice into seeds to plant on farmland. The stem grows melons on the block beside it."],
-    [item("minecraft:apple"), item("minecraft:melon_slice")], deps=["journal"], rewards=[levels(1)], icon="minecraft:melon_slice")
-c.q("golden_apple", 1.75, -8.5, "Golden Apple", [
+    [item("minecraft:apple"), item("minecraft:melon_slice")], deps=["schematic"], rewards=[levels(1)], icon="minecraft:melon_slice")
+c.q("golden_apple", 17.5, -3.75, "Golden Apple", [
     "Eight gold ingots around an apple. Eaten, it heals you and gives you a few hearts of Absorption: worth carrying into the mansion as well as into the Locket."],
     [item("minecraft:golden_apple")], deps=["fruit", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
-c.q("glistering", 1.75, -7, "Glistering Melon", [
+c.q("glistering", 17.5, -2.25, "Glistering Melon", [
     "Eight gold nuggets around a melon slice. A gold ingot breaks into nine nuggets.",
     "",
     "A master farmer sells three for four emeralds, if you'd rather raise one."],
     [item("minecraft:glistering_melon_slice")], deps=["fruit", "chapter_1_salt_and_iron/gold"], rewards=[levels(1)])
 
 # The outpost
-c.q("shield", 1.75, -5.5, "Shield", [
-    "Pillagers shoot crossbows. A shield (six planks around an iron ingot, in a Y) blocks the bolts while you hold it up with right-click.",
-    "",
-    "An axe hit knocks a shield down for a few seconds, and vindicators carry axes, so don't lean on it in the mansion."],
-    [item("minecraft:shield")], deps=["journal"], rewards=[levels(1)])
-c.q("outpost", 3.25, -5.5, "Pillager Outpost", [
+c.q("outpost", 12.25, -3, "Pillager Outpost", [
     "The illagers took Mirela's Schematic to one of their outposts: a dark wooden watchtower on open ground or in the mountains, with pillagers all around and sometimes a caged iron golem.",
     "",
+    "Pillagers shoot crossbows: hold up a shield (right-click) to block the bolts. An axe hit knocks a shield down for a few seconds, though, and vindicators carry axes, so don't lean on one in the mansion.",
+    "",
     "The captain carries a banner. Killing it drops an Ominous Bottle: drinking one brings a raid down on the next village you enter, and the later waves bring evokers."],
-    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["shield"], rewards=[levels(2)], icon="minecraft:crossbow")
-c.q("schematic", 4.75, -5.5, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
+    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["armor", "cartographer"], rewards=[levels(2)], icon="minecraft:crossbow")
+c.q("schematic", 14, -3, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
     [item(EB + "schematic_locket")], deps=["outpost"], rewards=[levels(3)], shape="diamond")
 
 # The village and the map
-c.q("village", 1.75, -2.25, "Villagers", [
+c.q("village", 3.5, 0, "Villagers", [
     "Find a village. Villagers trade for emeralds, and with enough trading one of them will sell you the woodland explorer map."],
-    [structure("#minecraft:village", "Find a village")], deps=["journal"], rewards=[levels(2)], icon="minecraft:bell")
-c.q("carry", 3.25, -2.25, "Carry a Villager", [
+    [structure("#minecraft:village", "Find a village")], deps=["diamonds"], rewards=[levels(2)], icon="minecraft:bell")
+c.q("carry", 5.25, 0, "Carry a Villager", [
     "Easy Villagers lets you pick a villager up: sneak and right-click it, and it goes in your inventory like an item. Right-click a block with it to set it down again. A villager in your pocket is safe from zombies and can't wander off, so bring home the ones you want."],
     [item("easy_villagers:villager")], deps=["village"], rewards=[levels(1)])
-c.q("trader", 4.75, -2.25, "A Trader", [
+c.q("trader", 7, 0, "A Trader", [
     "Glass panes around a redstone dust, over three iron ingots. Put a villager in it and its workstation in the other slot, and it trades through the glass as it would in a village, anywhere you like, and restocks every minute or two instead of twice a day. A villager with no job takes the job of the workstation you give it.",
     "",
     "Until you've traded with a villager, Cycle Trades on its trading screen rolls it new offers."],
     [item("easy_villagers:trader")], deps=["carry"], rewards=[levels(2)])
-c.q("breeder", 6.25, -0.75, "A Breeder", [
+c.q("breeder", 8.75, -1.5, "A Breeder", [
     "Glass panes around a bed, over iron ingots and planks. Two villagers and food (bread, carrots, potatoes or beetroot) make a baby villager now and then: a new villager with no job, to grow up and give a workstation. An Incubator (white wool where the bed goes) grows babies up faster."],
     [item("easy_villagers:breeder")], deps=["trader"], optional=True, rewards=[levels(1)])
-c.q("emeralds", 3.25, -3.75, "Emeralds", [
+c.q("emeralds", 8.75, 0, "Emeralds", [
     "Every villager with a job buys something for an emerald: a farmer 20 wheat (or 26 potatoes, or 22 carrots), a fletcher 32 sticks, a librarian 24 paper. Emerald ore turns up in mountains too.",
     "",
     "The map costs 14, a cartographer's other trades take more, and the Locket needs two."],
-    [item("minecraft:emerald", 16)], deps=["village"], rewards=[levels(1)])
-c.q("cartographer", 6.25, -2.25, "A Cartographer", [
+    [item("minecraft:emerald", 16)], deps=["trader"], rewards=[levels(1)])
+c.q("cartographer", 10.5, 0, "A Cartographer", [
     "A villager's job comes from its workstation. A cartographer's is the cartography table: two paper above four planks. Put one in your Trader with a villager in plain robes (no apron, hat or tools), or set one down near such a villager in a village, and it takes the job. Green-robed villagers never work.",
     "",
     "Trade with it once to fix it in the job: until then, taking the table away can send it back to looking for work."],
-    [check("I have a cartographer")], deps=["trader", "emeralds"], rewards=[levels(1)], icon="minecraft:cartography_table")
-c.q("master", 7.75, -2.25, "A Master Cartographer", [
+    [check("I have a cartographer")], deps=["emeralds"], rewards=[levels(1)], icon="minecraft:cartography_table")
+c.q("master", 12.25, 0, "A Master Cartographer", [
     "The woodland explorer map is a master's trade, so your cartographer has to work up through all five levels. Every trade earns it experience; the bar at the top of its trading screen shows how close it is to the next level.",
     "",
     "Novice: buys 24 paper for an emerald, sells empty maps.",
@@ -790,37 +785,37 @@ c.q("master", 7.75, -2.25, "A Master Cartographer", [
     "",
     "In a Trader it restocks every minute or two; at a table in a village, only a couple of times a day."],
     [check("My cartographer is a master")], deps=["cartographer"], rewards=[levels(3)], icon="minecraft:filled_map")
-c.q("map", 9.25, -2.25, "The Woodland Explorer Map", [
+c.q("map", 14, 0, "The Woodland Explorer Map", [
     "Fourteen emeralds and a compass buy the map. Mansions stand deep in dark forests, often a thousand blocks or more away, so pack for a long trip: food, a bed, and a way home."],
     [check("I know where a woodland mansion is")], deps=["master", "chapter_1_salt_and_iron/north"], rewards=[levels(2)],
     icon="minecraft:filled_map")
 
 # Ready for the fight: enchanting
-c.q("paper", 1.75, 0, "Paper", [
+c.q("paper", 0, -5, "Paper", [
     "Sugar cane grows on sand or dirt beside water. Three cane make three paper. Books take three each, and novice librarians and cartographers buy 24 for an emerald."],
     [item("minecraft:paper", 24)], deps=["journal"], rewards=[levels(1)])
-c.q("books", 3.25, 0, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
+c.q("books", 1.75, -5, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
     [item("minecraft:book", 4)], deps=["paper"], rewards=[levels(1)])
-c.q("diamonds", 1.75, 1.5, "Diamonds!", [
+c.q("diamonds", 1.75, 0, "Diamonds!", [
     "Diamonds are most common near the bottom of the world, around Y -58, and the Undergarden's depthrock and shiverstone hold diamond ore too. You need an iron pickaxe to mine them.",
     "",
     "This chapter takes about thirty: three for a diamond pickaxe, the only pickaxe that mines obsidian, two for the enchanting table, and 24 for a set of armor."],
     [item("minecraft:diamond", 3)], deps=["journal"], rewards=[levels(3)])
-c.q("obsidian", 3.25, 1.5, "Obsidian", [
+c.q("obsidian", 3.5, 2, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
     [item("minecraft:obsidian", 8)], deps=["diamonds"], rewards=[levels(1)])
-c.q("table", 4.75, 0.75, "Enchanting Table", [
+c.q("table", 3.5, -5, "Enchanting Table", [
     "A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.",
     "",
     "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too."],
-    [item("minecraft:enchanting_table"), tag("c:gems/lapis", 9, "Lapis lazuli")], deps=["books", "obsidian"], rewards=[levels(2)])
-c.q("shelves", 6.25, 0.75, "Bookshelves", [
+    [item("minecraft:enchanting_table"), tag("c:gems/lapis", 9, "Lapis lazuli")], deps=["books"], rewards=[levels(2)])
+c.q("shelves", 5.25, -5, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
-c.q("dummy", 7.75, 0.75, "A Training Dummy", [
+c.q("dummy", 7, -5, "A Training Dummy", [
     "An armor stand on a hay bale makes a Training Dummy. Hit it and it shows the damage each blow does, so you can see what an enchantment or a new sword is worth before you meet an evoker. Right-click it with a stick to dress it in armor, and hit it with a stick to pick it back up."],
     [item("trainingdummy:dummy_spawner")], deps=["shelves"], optional=True, rewards=[levels(1)])
-c.q("armor", 5.5, 5.5, "Dressed for the Manor", [
+c.q("armor", 3.5, -3, "Dressed for the Manor", [
     "Vindicators' axes hit hard, and evokers' fangs bite up from the floor. Each diamond piece is its utherium piece with diamonds around it, filling the gap in the usual recipe: 24 diamonds for the set.",
     "",
     "Once the enchanting table is up, enchant it with Protection. Every set of armor from here to the end is crafted from this one, and the enchantments go all the way up."],
@@ -828,32 +823,32 @@ c.q("armor", 5.5, 5.5, "Dressed for the Manor", [
     deps=["diamonds", "chapter_2_root_and_rot/utherium_armor"], rewards=[levels(3)])
 
 # Hostile Neural Networks
-c.q("learner", 4.75, 2.25, "Deep Learner", [
+c.q("learner", 5.25, 2, "Deep Learner", [
     "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
     [item("hostilenetworks:deep_learner")], deps=["obsidian"], optional=True, rewards=[levels(2)])
-c.q("framework", 6.25, 2.25, "Model Framework", [
+c.q("framework", 7, 2, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
     [item("hostilenetworks:blank_data_model")], deps=["learner"], optional=True, rewards=[levels(1)])
-c.q("evoker_model", 7.75, 2.25, "An Evoker Model", [
+c.q("evoker_model", 8.75, 2, "An Evoker Model", [
     "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
     "",
     "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
     [item("hostilenetworks:data_model", title="An evoker data model")], deps=["framework"], optional=True, rewards=[levels(3)])
 
 # Mekanism: smelting with power
-c.q("smelter", 0, 4, "Energized Smelter", [
+c.q("smelter", 0, 6.5, "Energized Smelter", [
     "Redstone in the corners, a Basic Control Circuit above and below a Steel Casing, glass on either side. It smelts with power instead of fuel."],
     [item("mekanism:energized_smelter")], deps=["journal", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel_casing"], rewards=[levels(2)])
-c.q("factory", 1.75, 4.5, "Three at Once", [
+c.q("factory", 1.75, 7, "Three at Once", [
     "The Energized Smelter in the middle, redstone in the corners, Basic Control Circuits above and below, iron ingots on either side. A Basic Smelting Factory works three stacks side by side."],
     [item("mekanism:basic_smelting_factory")], deps=["smelter"], rewards=[levels(2)])
-c.q("upgrades", 1.75, 6, "Upgrades", [
+c.q("upgrades", 1.75, 8.5, "Upgrades", [
     "Two Infused Alloy and two glass around a dust: osmium dust for a Speed Upgrade, gold dust for an Energy Upgrade. The Enrichment Chamber makes the dusts from raw ore.",
     "",
     "A machine takes up to eight of each in the upgrade tab of its screen. Speed makes it work faster but use more power; Energy cuts the power it needs."],
     [item("mekanism:upgrade_speed"), item("mekanism:upgrade_energy")],
     deps=["smelter", "chapter_1_salt_and_iron/enrichment", "chapter_2_root_and_rot/alloy"], rewards=[levels(2)])
-c.q("configurator", 0, 6, "Configurator", [
+c.q("configurator", 0, 8.5, "Configurator", [
     "Two iron ingots, an osmium ingot and a steel ingot.",
     "",
     "Every Mekanism machine's screen has a side-configuration tab: set a side to output and turn on auto-eject, and results push themselves into whatever sits there. The Configurator does the same in the world, and can rotate and wrench machines."],
@@ -861,82 +856,82 @@ c.q("configurator", 0, 6, "Configurator", [
 
 # Ender pearls, from endermen at night: Hostile Neural Networks' Simulation Chamber (it runs the evoker model), Iron
 # Vault's wireless gear, a Dimensional Chest and Item Collectors. The pearls' line from the journal shows on hover.
-c.q("pearls", 9.25, 5.25, "Ender Pearls", [
+c.q("pearls", 5.25, 3.5, "Ender Pearls", [
     "Endermen drop ender pearls. They wander the overworld at night, tall and black, and they leave you alone unless you look one in the eye. Then it fights. Later, the Nether's blue warped forests are full of them, and piglins barter pearls too.",
     "",
     "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
-    [item("minecraft:ender_pearl", 6)], deps=["journal"], rewards=[levels(1)], hide_lines=True)
-c.q("sim_chamber", 11, 4.5, "Simulation Chamber", [
+    [item("minecraft:ender_pearl", 6)], deps=["obsidian"], rewards=[levels(1)])
+c.q("sim_chamber", 7, 3.5, "Simulation Chamber", [
     "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
     "",
     "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
     [item("hostilenetworks:sim_chamber")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("matrices", 12.75, 4.5, "Prediction Matrices", [
+c.q("matrices", 8.75, 3.5, "Prediction Matrices", [
     "Clay, four glass panes, an iron ingot and a gold ingot make a Prediction Matrix. Every simulation uses one, so keep the chamber's input slot stocked."],
     [item("hostilenetworks:prediction_matrix", 8)], deps=["sim_chamber"], optional=True, rewards=[levels(1)])
-c.q("antenna", 11, 6, "Wireless Antenna", [
+c.q("antenna", 7, 5, "Wireless Antenna", [
     "An ender pearl over a Vault Circuit, four iron ingots around it and a gold ingot below. Cable it to your network: Wireless Terminals work within 64 blocks of it.",
     "",
     "A Range Upgrade (an ender pearl, two gold ingots, a Vault Circuit and redstone) in the Antenna adds 64 blocks. It takes four."],
     [item("ironvault:wireless_antenna")], deps=["pearls", "chapter_1_salt_and_iron/vault_circuit"], rewards=[levels(2)])
-c.q("wireless", 12.75, 6, "Wireless Terminal", [
+c.q("wireless", 8.75, 5, "Wireless Terminal", [
     "A Terminal with an ender pearl above it and three gold ingots around it. Sneak-use it on any block of your network to link it; from then on it opens your storage from anywhere near an Antenna.",
     "",
     "Add a crafting table and a Vault Circuit for a Wireless Crafting Terminal."],
     [item("ironvault:wireless_terminal")], deps=["antenna", "chapter_1_salt_and_iron/terminal"], rewards=[levels(2)])
-c.q("magnet", 14.5, 6, "Magnet Card", [
+c.q("magnet", 10.5, 5, "Magnet Card", [
     "Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
     [item("ironvault:magnet_card")], deps=["wireless"], rewards=[levels(2)])
-c.q("dim_chest", 9.25, 6.75, "A Dimensional Chest", [
+c.q("dim_chest", 7, 6.5, "A Dimensional Chest", [
     "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a far-off outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
     [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("collector", 11, 8.25, "Item Collectors", [
+c.q("collector", 5.25, 5, "Item Collectors", [
     "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
     [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
 
-relic_quest(c, "last_breath_locket", "Last Breath Locket", 11, -4.5, [
+relic_quest(c, "last_breath_locket", "Last Breath Locket", 19.25, -3, [
     "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
     "",
     "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you."],
-    ["schematic", "emeralds", "golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
-vault_quest(c, 3, 13.5, -2, "The Secret Rooms", [
+    ["golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
+vault_quest(c, 3, 21, 0, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
-    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map", "armor"])
-c.q("evokers", 13.5, 0.75, "Evokers", [
+    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
+c.q("evokers", 23.5, 0, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
 # Modular Routers, to feed machines. Optional.
-c.q("routers", 3.75, 6, "Modular Routers", [
+c.q("routers", 3.5, 8.5, "Modular Routers", [
     "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
     [item("modularrouters:modular_router"), item("modularrouters:puller_module_1"), item("modularrouters:sender_module_1")], deps=["factory"],
     optional=True, rewards=[levels(1)])
 # Mining Gadgets and Additional Enchanted Miner's quarry: digging with power. Optional.
-c.q("mining_gadget", 3, 4.5, "Mining Gadget", [
+c.q("mining_gadget", 1.75, -1.75, "Mining Gadget", [
     "Mining Gadgets digs with a laser, a whole area at a time, on power. Craft an Empty Upgrade (redstone, lapis, diamonds and a glass pane) into the gadget with diamonds, iron, gold and redstone, and charge it in any charger. A Modification Table takes upgrades in and out: size, range, Fortune or Silk Touch, a magnet, and more."],
     [item("mininggadgets:mininggadget"), item("mininggadgets:modificationtable")], deps=["diamonds"], optional=True, rewards=[levels(2)])
-c.q("quarry", 5.25, 3.75, "A Quarry", [
+c.q("quarry", 3.5, 3.5, "A Quarry", [
     "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
     [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
 # Farming for Blockheads' Market: emeralds for seeds. Optional.
-c.q("market", 4.75, -0.75, "A Market", [
+c.q("market", 7, -1.5, "A Market", [
     "Farming for Blockheads' Market (planks and red wool over logs) sells seeds, saplings and bone meal for an emerald each, the currency villagers pay in: melon seeds for the Locket, pumpkin seeds, every kind of sapling. Its Chicken Nest, Feeding Trough and Fertilized Farmland help a farm along."],
     [item("farmingforblockheads:market")], deps=["trader"], optional=True, rewards=[levels(1)])
-c.q("tt_village", 2.5, -1, "A Village Somewhere New", [
+c.q("tt_village", 3.5, -1.5, "A Village Somewhere New", [
     "Towns and Towers builds villages where vanilla never puts them, each in its own style: forests, birch woods, beaches, jungles, swamps, badlands, mountain slopes, snowy taigas, even out on the ocean. Rarer still are its towns: Tudor, Swedish, Iberian, Mediterranean, Nilotic, rustic and classic."],
     [structure("#eternalblade:towns_and_towers_villages", "Find a Towns and Towers village")], deps=["village"], optional=True, rewards=[levels(1)],
     icon="minecraft:bell")
-c.q("wda", 15.25, 0.75, "When Dungeons Arise", [
+c.q("wda", 25.25, 0, "When Dungeons Arise", [
     "The mansion was only the start. When Dungeons Arise raises more places like it across the world: illager forts, camps, windmills and galleys, bandit towers and villages, monasteries, mines, a coliseum, a plague asylum, lighthouses, pirate ships at sea and airships in the sky. Each is a dungeon of its own, with loot to match. Find any one of them."],
     [structure("#eternalblade:dungeons_arise", "Find a When Dungeons Arise structure")], deps=["evokers"], optional=True, rewards=[levels(2)],
     icon="minecraft:mossy_stone_bricks")
 # Building Gadgets and Charging Gadgets: building with power. Optional.
-c.q("gadgets", 5.25, 6.75, "Building Gadgets", [
+c.q("gadgets", 1.75, 2, "Building Gadgets", [
     "The Building Gadget places whole rows, walls and floors at once, from blocks in your inventory, on power. Sneak and right-click a block to choose it, then right-click to build; G opens its menu of modes and range, and U undoes the last build. The Exchanging Gadget swaps blocks already placed for the one you've chosen. Each is iron, redstone and lapis, with two diamonds."],
     [item("buildinggadgets2:gadget_building"), item("buildinggadgets2:gadget_exchanging")], deps=["diamonds"], optional=True, rewards=[levels(2)])
-c.q("charging", 6.75, 6.75, "A Charging Station", [
+c.q("charging", 1.75, 3.5, "A Charging Station", [
     "Charging Gadgets' Charging Station burns coal, or any fuel, for power, and charges whatever sits in its top slot: a gadget, a Mining Gadget, an energy tablet. A coal block, iron, lapis and redstone."],
     [item("charginggadgets:charging_station")], deps=["gadgets"], optional=True, rewards=[levels(1)])
-c.q("copy_paste", 6, 8.25, "Copy and Paste", [
+c.q("copy_paste", 3.5, 5, "Copy and Paste", [
     "The Copy Paste Gadget copies an area (right-click two corners, then copy) and builds it again elsewhere, from blocks in your inventory: an emerald on either side of the redstone. The Template Manager saves a copy on paper as a Template, to keep or share. The Cut Paste Gadget (shears for the emeralds) lifts a build up and sets it down somewhere else; the Destruction Gadget (ender pearls) clears an area."],
     [item("buildinggadgets2:gadget_copy_paste"), item("buildinggadgets2:template_manager")], deps=["gadgets"], optional=True, rewards=[levels(2)])
 ch.append(c)
@@ -2712,7 +2707,7 @@ REWARDS = {
         "journal": (5, ("minecraft:emerald", 4)),
         "fruit": (1, ("minecraft:melon_seeds", 4)), "golden_apple": (2, ("minecraft:apple", 2)),
         "glistering": (2, ("minecraft:gold_nugget", 9)),
-        "shield": (1, ("minecraft:arrow", 16)), "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)),
+        "outpost": (4, "minecraft:crossbow"), "schematic": (5, ("minecraft:gold_ingot", 2)),
         "village": (3, ("minecraft:emerald", 4)), "emeralds": (2, ("minecraft:paper", 24)),
         "carry": (1, ("minecraft:glass_pane", 6)), "trader": (2, "minecraft:cartography_table"), "breeder": (1, ("minecraft:bread", 12)),
         "cartographer": (2, ("minecraft:glass_pane", 22)), "master": (3, "minecraft:compass"), "map": (3, "minecraft:saddle"),
