@@ -6,6 +6,7 @@ import dev.eternalblade.fold.Ada;
 import dev.eternalblade.fold.Fold;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.registry.ModSounds;
+import dev.eternalblade.story.MusicPlaces;
 import dev.eternalblade.world.MiningDimension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.Minecraft;
@@ -18,7 +19,9 @@ import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.SelectMusicEvent;
+import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
@@ -37,6 +40,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
  * once the bar goes, or the player leaves the Fold, the fight's music stops rather than playing on past the end, and
  * it's quiet for twenty seconds. Otherwise the Fold has its own, quieter music. From the moment Ada's cell opens, her
  * theme plays, through the walk home, until it ends or the ending's song takes over.
+ * <p>
+ * Three places the server tells the game about (story.MusicPlaces) have their own, over and over while the player is
+ * there: a Breach held open, the Maelstrom while its heart beats, Dov Arkell's Archive. Leaving one, or its ending,
+ * stops it, with twenty seconds' quiet after.
  * <p>
  * The mining dimension has a track of its own, "Mining", in place of vanilla's. In the overworld, the pack's own
  * tracks join vanilla's game music: when one song ends, the next is the pack's {@link #MIX} of the time, picked for
@@ -58,7 +65,13 @@ public final class ThemeMusic {
     public static final Music FOLD = new Music(ModSounds.FOLD, 600, 2400, true);
     /** Ada's, from the moment her cell opens. */
     public static final Music ADA = new Music(ModSounds.ADA, 0, 0, true);
-    /** How long it's quiet after the fight's music stops. */
+    /** A Breach held open, the Maelstrom, the Archive: over and over for as long as the player is there. */
+    public static final Music BREACH = new Music(ModSounds.BREACH, 0, 0, true);
+    public static final Music MAELSTROM = new Music(ModSounds.MAELSTROM, 0, 0, true);
+    public static final Music ARCHIVE = new Music(ModSounds.ARCHIVE, 0, 0, true);
+    /** The place the server last said the player is in (story.MusicPlaces), and client ticks since it said so. */
+    private static int place = MusicPlaces.NONE, placeAge = 1000;
+    /** How long it's quiet after the fight's music, or a place's, stops. */
     private static final long AFTER_FIGHT_MS = 20_000L;
     private static long quietUntil;
     /** The mining dimension's: a minute to three between plays. */
@@ -103,6 +116,17 @@ public final class ThemeMusic {
             quietUntil = Util.getMillis() + AFTER_FIGHT_MS;
             return;
         }
+        int at = place();
+        if (at != MusicPlaces.NONE) {
+            event.setMusic(at == MusicPlaces.BREACH ? BREACH : at == MusicPlaces.MAELSTROM ? MAELSTROM : ARCHIVE);
+            return;
+        }
+        if (playing(event, ModSounds.BREACH) || playing(event, ModSounds.MAELSTROM) || playing(event, ModSounds.ARCHIVE)) {
+            // Out of the place, or it's done (the Breach closed, the heart torn out): quiet for a while, as after the fight.
+            event.setMusic(null);
+            quietUntil = Util.getMillis() + AFTER_FIGHT_MS;
+            return;
+        }
         if (Util.getMillis() < quietUntil) {
             event.setMusic(null);
             return;
@@ -136,6 +160,24 @@ public final class ThemeMusic {
             }
             if (ours) event.setMusic(overworld(minecraft));
         }
+    }
+
+    /** The place the player is in, by the server's word of the last few seconds. */
+    private static int place() {
+        return placeAge < 60 ? place : MusicPlaces.NONE;
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        if (placeAge < 1000) placeAge++;
+    }
+
+    @SubscribeEvent
+    public static void onRegisterPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
+        event.register(MusicPlaces.Place.TYPE, (message, context) -> {
+            place = message.place();
+            placeAge = 0;
+        });
     }
 
     private static boolean playing(SelectMusicEvent event, DeferredHolder<?, ?> sound) {

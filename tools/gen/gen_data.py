@@ -844,7 +844,9 @@ write(f"assets/{NS}/sounds.json", {event: {"sounds": [{"name": f"{NS}:music/{fil
                                                                ("music.relic_made", "relic", False),
                                                                ("music.blade_forged", "blade", False),
                                                                ("music.entropy2", "entropy2", True), ("music.fold", "fold", True),
-                                                               ("music.ada", "ada", True))})
+                                                               ("music.ada", "ada", True), ("music.breach", "breach", True),
+                                                               ("music.maelstrom", "maelstrom", True),
+                                                               ("music.archive", "archive", True))})
 
 write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
 write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,

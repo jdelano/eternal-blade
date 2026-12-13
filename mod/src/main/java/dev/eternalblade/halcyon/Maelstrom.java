@@ -101,6 +101,12 @@ public final class Maelstrom extends SavedData {
         bus.addListener(Maelstrom::onRegisterCommands);
     }
 
+    /** Where the eye is while the engine's heart still beats in it, or null (not chosen yet, or the heart taken). */
+    public static @Nullable BlockPos activeEye(MinecraftServer server) {
+        Maelstrom data = get(server);
+        return data.heartTaken ? null : data.eye;
+    }
+
     /** Where the eye is, or null if it hasn't been chosen. */
     static @Nullable BlockPos eye(MinecraftServer server) {
         return get(server).eye;

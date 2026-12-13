@@ -88,9 +88,9 @@ artifact is finished. A bright piano plays the first few notes of the main theme
 and a quick, warm swell of strings that resolves on a full major chord and rings out. Magical and rewarding, but brief.
 No vocals, no drums.
 
-## Still to make
+## The rest
 
-Thirteen more, for fifteen downloads (ten are made; the Breach, the Maelstrom and the Archive are still to make): keep two for retakes (a sting that runs long, a loop with a jump in it). Make the
+Thirteen more, all made, for fifteen downloads, keeping two for retakes (a sting that runs long, a loop with a jump in it). Make the
 variations from the main theme with Suno's cover or extend feature, as before, so the melody carries over; the second
 phase of the fight is made from "Cracked Violet Stone" instead. A track that repeats (marked "loops") should end as it
 began, with no big finale, so it can start again without a jump. Each needs wiring up once it's here; where it plays
@@ -168,6 +168,8 @@ drums.
 
 #### breach.mp3: the Breach, while a Breach Stabilizer holds its crack open (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** tense electronic orchestral, ticking pulse, low strings ostinato, metallic percussion, rising synths,
 suspense, defend the machine, 110 bpm, video game soundtrack
 
@@ -179,6 +181,8 @@ battle: this is a first glimpse of the enemy. No vocals. About three minutes, st
 
 #### maelstrom.mp3: the Maelstrom in Halcyon, near the engine's ruins (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** stormy orchestral, roaring low brass, churning strings, mechanical rhythmic percussion, wind and thunder
 textures, urgent, epic, 100 bpm, video game soundtrack
 
@@ -189,6 +193,8 @@ breaks through on horns now and then, defiant, before being swept away. Thunder 
 and huge. No vocals. About three minutes, the same intensity at the end as at the start.
 
 #### archive.mp3: Dov Arkell's Archive, deep in an Ancient City (loops)
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** dark ambient, very quiet, low sustained cello, soft choir pad, distant chimes, deep reverb, reverent,
 hushed, 55 bpm, video game soundtrack

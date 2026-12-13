@@ -53,5 +53,13 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ADA = SOUNDS.register("music.ada",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.ada")));
 
+    /** The Breach while its crack is held open, the Maelstrom while its heart beats, Dov Arkell's Archive. See story.MusicPlaces. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> BREACH = SOUNDS.register("music.breach",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.breach")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAELSTROM = SOUNDS.register("music.maelstrom",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.maelstrom")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARCHIVE = SOUNDS.register("music.archive",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.archive")));
+
     private ModSounds() {}
 }

@@ -118,5 +118,29 @@
         "stream": true
       }
     ]
+  },
+  "music.breach": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/breach",
+        "stream": true
+      }
+    ]
+  },
+  "music.maelstrom": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/maelstrom",
+        "stream": true
+      }
+    ]
+  },
+  "music.archive": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/archive",
+        "stream": true
+      }
+    ]
   }
 }

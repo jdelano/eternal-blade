@@ -47,6 +47,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -122,6 +123,17 @@ public final class VaultSites extends SavedData {
         this.sites = new ArrayList<>(sites);
         this.rotRegions = new HashSet<>(rotRegions);
         for (Site site : this.sites) keys.add(site.key());
+    }
+
+    /** Whether {@code at} is within {@code range} of the door of an Archive (Dov Arkell's vault) built in {@code level}. */
+    public static boolean nearArchive(ServerLevel level, Vec3 at, double range) {
+        for (Site site : get(level.getServer()).sites) {
+            if (site.kind() == VaultKind.ARCHIVE && site.dimension() == level.dimension() && site.door().isPresent()
+                    && Vec3.atCenterOf(site.door().get()).distanceToSqr(at) <= range * range) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static VaultSites get(MinecraftServer server) {
@@ -361,6 +373,13 @@ public final class VaultSites extends SavedData {
         if (door == null) {
             source.sendFailure(Component.literal("Couldn't build it here"));
             return 0;
+        }
+        // It counts as one of the world's vaults, as one built at a host would (its music, the vault list).
+        VaultSites data = get(player.level().getServer());
+        Site site = new Site(kind, player.level().dimension(), Optional.empty(), door, door, door, true, Optional.of(door));
+        if (data.keys.add(site.key())) {
+            data.sites.add(site);
+            data.setDirty();
         }
         source.sendSuccess(() -> Component.literal("Built a " + id + " vault; its door is at " + door.toShortString()), true);
         return 1;

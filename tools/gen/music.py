@@ -20,6 +20,7 @@ The tracks, and where they play (client/ThemeMusic):
 - fold: the Fold outside the fight.
 - ada: Ada's theme, from her cell opening until the player leaves the Fold.
 - relic, blade: the stings when a Relic is made and when the Eternal Forge finishes the Blade (story/Stings).
+- breach, maelstrom, archive: a Breach held open, the Maelstrom while its heart beats, Dov Arkell's Archive (story/MusicPlaces).
 
 usage: python3 -I tools/gen/music.py <pack dir> [--all]   (needs ffmpeg with libvorbis)
 """

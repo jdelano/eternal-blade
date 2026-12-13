@@ -1550,7 +1550,7 @@ from the same list of mods.
   most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9;
   the prompts they were made from are in `PROMPTS.md` there), and the last is the pack's key art.
   A card with no painting falls back to a pixel-art drawing.
-- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eleven tracks and four stings made on Suno with
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), fourteen tracks and four stings made on Suno with
   John's Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
   vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
   telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
@@ -1560,7 +1560,11 @@ from the same list of mods.
   once the crystals have lit again at half its body, stopping once the bar goes or the player leaves the Fold, with
   twenty seconds' quiet after; the Fold's own, quieter, the rest of the time there; Ada's theme from the moment her
   cell opens until the player leaves the Fold, when the ending takes over (a change of dimension stops the game's
-  sounds); and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
+  sounds); and three for places only the server knows about, told to each player's game once a second
+  (`story/MusicPlaces`), over and over while they're there and stopping, with twenty seconds' quiet, when they leave or
+  it's done: **"Breach"** while a Breach Stabilizer within 48 blocks holds its crack open, **"Maelstrom"** within 320
+  blocks of the Maelstrom's eye while the engine's heart still beats, and **"Archive"** within 40 blocks of Dov
+  Arkell's door; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
   at the pace that brings "The End" up 25 seconds before the song ends and stays until it has (the credits list every
   mod in the pack, two to a row, from `mods/*.pw.toml`: run `gen_data.py` again when the mods change). The telling and
   the ending play their songs themselves (`client/ScreenSong`), from the top, with nothing else under them and a
@@ -1663,7 +1667,8 @@ from the same list of mods.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
-  lava cistern under their feet).
+  lava cistern under their feet). It counts as one of the world's vaults from then on (in the list, and for the
+  Archive's music).
 
 - **Halcyon** (`halcyon/`; the world itself is data from `tools/gen/halcyon.py`): the dimension with its ground,
   floating islands and their ruins, and endless dusk. Also:
