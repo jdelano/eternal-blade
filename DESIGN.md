@@ -1077,7 +1077,6 @@ copy items, which the Epilogue's last quest gives instead (see [The Epilogue](#t
 | Creative Power Cell | Iron Vault | Power Cell | Powers the Iron Vault network it touches |
 | Creative Energy Cell | AE2 | Dense Energy Cell | Powers an ME network with no FE |
 | Creative Generator | QuarryPlus | Powah's Reactor (Nitro), as it has no survival version | Powers QuarryPlus's machines only |
-| Quarry Creative Energy Module | QuarryPlus | Quarry Fuel Module | Runs a quarry with no power |
 | Upgrade: Creative Battery | Mining Gadgets | Upgrade: Battery, Tier 3 | A Mining Gadget that never needs charging |
 | Creative Fluid Tank | Mekanism | Ultimate Fluid Tank | Unlimited amount of one fluid, set from its slot |
 | Creative Chemical Tank | Mekanism | Ultimate Chemical Tank | Unlimited amount of one chemical, antimatter included |

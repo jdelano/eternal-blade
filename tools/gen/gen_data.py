@@ -931,7 +931,6 @@ CREATIVE_RECIPES = [
     ("ironvault_creative_power_cell", "ironvault:creative_power_cell", "ironvault:power_cell", ("ironvault",)),
     ("ae2_creative_energy_cell", "ae2:creative_energy_cell", "ae2:dense_energy_cell", ("ae2",)),
     ("quarryplus_creative_generator", "quarryplus:creative_generator", "powah:reactor_nitro", ("quarryplus", "powah")),
-    ("quarryplus_fuel_module_creative", "quarryplus:fuel_module_creative", "quarryplus:fuel_module_normal", ("quarryplus",)),
     ("mininggadgets_upgrade_battery_creative", "mininggadgets:upgrade_battery_creative", "mininggadgets:upgrade_battery_3", ("mininggadgets",)),
     ("mffs_infinite_power_card", "mffs:infinite_power_card", "mffs:fortron_capacitor", ("mffs",)),
     ("stellaris_creative_rocket", "stellaris:creative_rocket", "stellaris:rocket", ("stellaris",)),

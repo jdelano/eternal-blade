@@ -2518,8 +2518,6 @@ EPILOGUE_INNER = [  # (key, title, what it's made from and what it does, task it
      "ae2:creative_energy_cell", None),
     ("quarry_generator", "Creative Generator", "QuarryPlus's. It has no survival version, so it takes Powah's Reactor (Nitro). It powers QuarryPlus's machines, and only theirs.",
      "quarryplus:creative_generator", None),
-    ("quarry_module", "Quarry Creative Energy Module", "QuarryPlus's, from a Quarry Fuel Module. Fitted to a quarry, it runs it with no power at all.",
-     "quarryplus:fuel_module_creative", None),
 ]
 EPILOGUE_OUTER = [
     ("fluid_tank", "Creative Fluid Tank", "Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it.",
@@ -2539,7 +2537,7 @@ EPILOGUE_OUTER = [
     ("dragon_meal", "Creative Dragon Meal", "Ice and Fire's, from a Dragon Meal. Fed to any dragon, it tames it at once.",
      "iceandfire:creative_dragon_meal", None),
 ]
-for ring, radius, angles in ((EPILOGUE_INNER, 5, range(-70, 71, 20)), (EPILOGUE_OUTER, 7.5, (-80, -60, -40, -20, 20, 40, 60, 80))):
+for ring, radius, angles in ((EPILOGUE_INNER, 5, range(-60, 61, 20)), (EPILOGUE_OUTER, 7.5, range(-70, 71, 20))):
     for (key, title, text, iid, components), angle in zip(ring, angles, strict=True):
         a = math.radians(angle)
         task = item(iid, title=title, components=components, match="fuzzy" if components else None)
@@ -2982,7 +2980,7 @@ REWARDS = {
     "epilogue": {
         "hub": (10, ("minecraft:experience_bottle", 16)), "essence": (25, ("mysticalagradditions:insanium_block", 2)),
         **{k: (25,) for k in ("energy_cube", "powah_cell", "energy_battery", "power_cell", "me_energy_cell", "quarry_generator",
-                              "quarry_module", "gadget_battery", "fluid_tank", "chemical_tank", "power_card", "rocket", "helmet",
+                              "gadget_battery", "fluid_tank", "chemical_tank", "power_card", "rocket", "helmet",
                               "jetpack", "dragon_meal")},
         "engine": (50, ("minecraft:firework_rocket", 64)),
         "everything": (100, "mekanism:creative_bin", "ae2:creative_storage_cell", "modularrouters:creative_module"),
