@@ -1546,8 +1546,8 @@ from the same list of mods.
   its words until the song ends, a little over three minutes in all. Space moves on, Escape skips; sneak and use the
   book, or type `/eternalblade legend` (open to everyone; the mod's other subcommands are for game masters), to see it
   again. In single player it pauses the game; on a server nothing hurts the player while it plays (four minutes at
-  most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9 but 6;
-  the prompts they were made from, and the one for 6, are in `PROMPTS.md` there), and the last is the pack's key art.
+  most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9;
+  the prompts they were made from are in `PROMPTS.md` there), and the last is the pack's key art.
   A card with no painting falls back to a pixel-art drawing.
 - **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eight tracks and two stings made on Suno with
   John's Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of

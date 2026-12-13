@@ -1,7 +1,7 @@
 # The intro's paintings
 
 The prompts for the telling's title cards (the intro a player sees the first time they join), and the paintings made
-from them (`1.webp` to `5.webp` and `7.webp` to `9.webp`, by ChatGPT; 6 is still to paint). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
+from them (`1.webp` to `9.webp`, by ChatGPT). Save a painting here as `<n>.png`, `.webp` or `.jpg` and run
 `python3 -I tools/gen/intro_art.py .`: it crops the painting to 16:9 from the middle,
 scales it to 1280 x 720, and uses it in place of the drawn card. A card with no painting here keeps its drawing.
 Card 10 is the pack's key art (`config/fml/eternal-blade-loading.png`) unless a `10.png` is put here too.
