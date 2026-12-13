@@ -127,7 +127,7 @@ again instead: the script warns you.
 
 ## The companion mod
 
-`mod/` holds the source of the pack's own mod, **The Eternal Blade** (mod ID `eternalblade`): the Relics, the
+`mod/` holds the source of the pack's own mod, **Eternal Blade Core** (mod ID `eternalblade`): the Relics, the
 Meridian vaults, Halcyon, the Fold, Entropy, and the Eternal Blade and Armor (see [DESIGN.md](DESIGN.md)). It's a
 NeoForge mod built with Gradle, and needs Java 25. `.packwizignore` keeps the folder out of the pack.
 

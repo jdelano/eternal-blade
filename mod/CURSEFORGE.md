@@ -2,8 +2,8 @@
 
 The Eternal Blade modpack's own mod: the Meridian's Relics, vaults and journals, the Eternal Forge, and the Blade itself.
 
-Everything below the line is the description. The name "Eternal Blade Core" is a placeholder until John picks one, and the links to the pack
-assume its CurseForge address ends in /modpacks/the-eternal-blade. -->
+Everything below the line is the description. The links to the pack assume its CurseForge address ends in
+/modpacks/the-eternal-blade. -->
 
 ---
 
