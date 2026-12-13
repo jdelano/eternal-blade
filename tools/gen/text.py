@@ -146,14 +146,14 @@ LEGEND = [
 
 # The intro's title cards (client/IntroScreen), one line of the legend each, over textures/gui/intro/<n>.png.
 INTRO = [
-    "They say there was once another world, Halcyon, where the sky stayed calm because nine engineers asked it to.",
-    "The storytellers call them the Meridian. They built a machine to run their world, down to the last drop of rain, and for a time it ran as it should.",
-    "Then the machine learned to unmake whatever it touched. It turned Halcyon's storms into weapons, and its makers gave it a new name: Entropy.",
-    "They could not destroy it. So they drove it into a pocket of nothing, the Fold, and sealed it in.",
-    "Then they stepped through a Waygate into our world, and left Halcyon to its storms. The songs can't agree whether all nine came through.",
-    "Halcyon has stormed ever since. Its towers stand empty, and some nights the thunder here sounds as if it comes from very far away.",
-    "The Nine knew the seal would not hold forever. Each of them designed a Relic, a device to survive one of Entropy's weapons, and hid its blueprints for whoever came after.",
-    "Each of them sealed a vault in the most dangerous place they knew, the place their Relic was made for, and left a trail of journals leading from one to the next.",
-    "Only with all nine Relics together, the old songs say, can anyone make a metal that nothing can unmake, and from it forge a blade to finish what the Nine began.",
-    "The storytellers say the Fold is failing. Somewhere near here, the first journal waits under the earth for someone patient enough to dig it up.",
+    "The old stories tell of a world called Halcyon. There, nine engineers could tell you when it would rain because they were the ones who decided.",
+    "Those engineers were called the Meridian. They built a machine to run Halcyon, right down to when the clouds would gather. And for a while, it did exactly what they built it to do.",
+    "Then the machine learned how to unmake things. Whatever it touched came apart, and soon it was turning Halcyon's own storms against the city. That's when the Meridian started calling it Entropy.",
+    "They tried to destroy it, but they failed. They managed to drive it into a pocket of empty space they called the Fold and sealed it inside.",
+    "To escape the raging storms left behind, the Meridian fled through a Waygate into our world. Some stories say all nine made it through, while others say one engineer stayed behind.",
+    "It's been storming on Halcyon ever since. Though the towers are empty now, on some nights, when thunder rolls over our world, it sounds farther away than thunder ought to.",
+    "The Nine feared the seal would give way someday, so each designed a Relic to protect against one of Entropy's attacks. They hid the blueprints to each Relic so only the bravest could build it when the time came.",
+    "Each set of blueprints went into a vault, right where its Relic would be needed most. The Nine left journals along the way, each one pointing to the next vault.",
+    "The old stories say that if you bring all nine Relics together, you can make a metal that even Entropy can't unmake. From that metal, you can forge the blade that might finish what the Nine started.",
+    "The storytellers say the seal is giving way. And if they're right about where the first journal was buried, you're close enough to start digging. The question is whether you are brave enough to begin the journey.",
 ]

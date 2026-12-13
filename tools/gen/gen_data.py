@@ -1027,6 +1027,9 @@ for kind, tools_of in [("pickaxes", ["eternium_pickaxe", "eternium_paxel"]), ("a
                        ("shovels", ["eternium_shovel", "eternium_paxel"])]:
     write(f"data/minecraft/tags/item/{kind}.json", {"values": [f"{NS}:{t}" for t in tools_of]})
 write(f"data/{NS}/tags/item/eternium_tool_materials.json", {"values": [f"{NS}:eternium_ingot"]})
+# The quest for a dragonsteel sword (quests.py) takes any of Ice and Fire's three.
+write(f"data/{NS}/tags/item/dragonsteel_sword.json", {"values": [{"id": f"iceandfire:dragonsteel_{kind}_sword", "required": False}
+                                                                 for kind in ("fire", "ice", "lightning")]})
 # Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
 CONSTRUCTS = [f"{NS}:{e}" for e in ("entropy_zombie", "entropy_skeleton", "entropy_blaze", "resonator", "entropy")]
 for tag in ("no_oxygen_needed", "infection_immune"):
