@@ -3,7 +3,8 @@
 #
 # Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player (a sword's in
 # its hilt, where the stick goes), and Cucumber's shaped_transfer_damage recipe (the one Mystical Agriculture uses for
-# its own gear) copies its enchantments, name and wear onto the new piece. Netherite stays vanilla's smithing upgrade;
+# its own gear) copies its enchantments and name onto the new piece; the companion mod mends what it makes, so an
+# upgrade comes out unworn (recipe/FreshUpgrade, John's call). Netherite stays vanilla's smithing upgrade;
 # prudentium to supremium stay Mystical Agriculture's own; the MekaSuit's recipes are hand-written in
 # kubegroovy/data/mekanism. The sword chain goes on to Mekanism's Atomic Disassembler, made here from a dragonsteel sword,
 # and its Meka-Tool; the Eternal Forge forges the Eternal Blade from that (the companion mod's EternalForgeBlockEntity).

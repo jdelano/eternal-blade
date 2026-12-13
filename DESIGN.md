@@ -489,6 +489,11 @@ its metal would cross the chapter, that line shows only while the quest is point
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
+- **An upgrade comes out new** (John's call): the new piece, sword, pickaxe or tool keeps the old one's enchantments,
+  name, trim and augments, but none of its wear. The companion mod mends the result of every recipe that makes the
+  next tier from the one before (`recipe/FreshUpgrade`, through mixins): Cucumber's `shaped_transfer_damage` (the
+  pack's chains and all of Mystical Agriculture's own tiers, the only recipes in the pack that use it), vanilla's
+  smithing upgrades (diamond to netherite, and the Undergarden's forgotten one) and Mystical Agriculture's awakening.
 - **Stats:** the companion mod (`armor/ArmorStats`) sets each tier's armor and toughness to the table's numbers, so
   every tier is a clear step up. Armor is split across helmet, chestplate, leggings and boots in vanilla diamond's
   3:8:6:3, in whole points (the rule gives vanilla's own copper and iron splits); toughness is split evenly. Mystical
@@ -508,8 +513,8 @@ its metal would cross the chapter, that line shows only while the quest is point
 
 The swords climb the same tiers as the armor, each crafted from the one before, so the Eternal Blade is the top of a
 line that starts with the first copper sword. Each sword is two of its tier's material over the sword before it, in
-the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments, name
-and wear, so a sword enchanted early keeps its enchantments all the way up, into the Blade.
+the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments and
+name (the new sword comes out unworn), so a sword enchanted early keeps its enchantments all the way up, into the Blade.
 
 | Tier | Made from | Damage a hit (was) |
 |---|---|---|

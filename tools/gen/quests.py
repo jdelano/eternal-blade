@@ -194,18 +194,18 @@ p.q("copper_furnace", 17, 1.5, "Faster Fires", [
 p.q("copper_armor", 20.5, 1.5, "Copper Armor", [
     "Copper makes armor in the usual shapes: five ingots for a helmet, eight for a chestplate, seven for leggings, four for boots.",
     "",
-    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
+    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each new piece comes out good as new, however worn the old one was. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
     [item("minecraft:copper_helmet"), item("minecraft:copper_chestplate"), item("minecraft:copper_leggings"), item("minecraft:copper_boots")],
     deps=["copper_ingot"], rewards=[levels(2)], hide_lines=True)
 p.q("copper_sword", 20.5, 3, "Copper Sword", [
     "Two copper ingots over a stick.",
     "",
-    "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go, and its enchantments, name and wear come along. The line ends with the Eternal Blade, so start it here."],
+    "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go. Its enchantments and name come along, and the new sword comes out good as new. The line ends with the Eternal Blade, so start it here."],
     [item("minecraft:copper_sword")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
 p.q("copper_pickaxe", 20.5, 4.5, "Copper Pickaxe", [
     "Three copper ingots over two sticks.",
     "",
-    "Pickaxes make a line of their own too, like the swords: every pickaxe after this one is three of the new material over the pickaxe before it, where the upper stick would go, and its enchantments, name and wear come along. Start it here."],
+    "Pickaxes make a line of their own too, like the swords: every pickaxe after this one is three of the new material over the pickaxe before it, where the upper stick would go. Its enchantments and name come along, and the new pickaxe comes out good as new. Start it here."],
     [item("minecraft:copper_pickaxe")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
 p.q("sand", 12.5, 4.5, "Sand", [
     "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],

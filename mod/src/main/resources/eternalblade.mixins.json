@@ -5,11 +5,14 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "compat.mekanism.ItemMekaSuitArmorAccessor",
+    "compat.cucumber.ShapedTransferDamageRecipeMixin",
     "compat.mekanism.ModuleHelperMixin",
+    "compat.mysticalagriculture.AwakeningRecipeMixin",
     "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",
+    "recipe.SmithingTransformRecipeMixin",
     "world.AttachmentHolderMixin",
     "world.ChunkGeneratorMixin",
     "world.LevelMixin"
