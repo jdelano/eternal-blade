@@ -1134,219 +1134,207 @@ c.q("pump", 28.25, 0, "A Ranged Pump", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 5. The Wyrm's Hoard
-# The End runs across the top: eyes of ender to the stronghold, the dragon, the outer islands, and an End city's elytra,
-# shells and the Schematic, which feed the Gyroscope on the right. Below are the other lanes that feed it, each ending in
-# its ingredient: the trial chambers' breeze rod, Iron Jetpacks' diamond jetpack (with tin and a chemical tank under it,
-# for chapter 6's chemistry), the Elite
-# Control Circuit, and Powah's lane along the bottom: dielectric paste, rods and casing, the starter Furnator under them,
-# then the Energizing Orb and rods to energized steel, with the hardened Furnator as a dead end under it. After the roost, Ice and Fire's dragons. Under
-# everything, Mystical Agriculture (its start is in chapter 2): prosperity metal and a bigger essence farm, which meet
-# in inferium metal and the Inferium armor; AE2's Growth Accelerators run off the farm along the bottom. The journal
-# sits left of the first column, so its lines fan out.
+# One main line, left to right: gear up first (prosperity and inferium metal into the Inferium armor, then the diamond
+# jetpack), then the trial chambers' breeze rod, eyes of ender, the stronghold, the dragon, the outer islands, the
+# Schematic, shulker shells and the elytra, into the Gyroscope, the roost and Ice and Fire's dragons. Side quests sit above
+# it. Under it: the bigger essence farm that feeds the inferium metal, with the Harvester, AE2's Growth Accelerators and
+# planters off it; then Mekanism's Elite Control Circuit and Powah's lane to energized steel, the Gyroscope's other two
+# ingredients, whose long lines run up to it.
 c = chapter(5, "chapter_5_wyrms_hoard", "The Wyrm's Hoard", "Sefa Lind's vault, in a dragon's roost: only flight reaches it.", EB + "skyward_gyroscope")
 opening(c, 5, "chapter_4_ember_and_steam/vault", "Sefa Lind", [
     "Sefa hid her vault in a dragon's roost, where wing buffets and long falls kill anyone who can't fly.",
     "",
-    "Her Schematic is somewhere in the End cities, past the Ender Dragon. The Skyward Gyroscope she designed gives true flight."], -2.5, 0)
+    "Her Schematic is somewhere in the End cities, past the Ender Dragon. The Skyward Gyroscope she designed gives true flight."])
 
 # The End
-c.q("eyes", 0, -6.25, "Eyes of Ender", [
+c.q("eyes", 12.25, 0, "Eyes of Ender", [
     "An ender pearl and blaze powder make an Eye of Ender. Throw one and it flies a few blocks toward the nearest stronghold, then drops back to you, or shatters, about one time in five. The End portal holds twelve, and usually has a few already."],
-    [item("minecraft:ender_eye", 12)], deps=["journal", "chapter_3_shrouded_manor/pearls", "chapter_4_ember_and_steam/blazes"], rewards=[levels(2)])
-c.q("stronghold", 1.75, -6.25, "The Stronghold", [
+    [item("minecraft:ender_eye", 12)], deps=["breeze", "chapter_3_shrouded_manor/pearls", "chapter_4_ember_and_steam/blazes"], rewards=[levels(2)])
+c.q("stronghold", 14, 0, "The Stronghold", [
     "Follow the eyes until one sinks into the ground, then dig. A stronghold is a maze of stone-brick corridors, cells and libraries, with silverfish in the walls. The portal room has a pool of lava under the frame and a silverfish spawner on the stairs."],
     [structure("minecraft:stronghold", "Find a stronghold")], deps=["eyes"], rewards=[levels(2)], icon="minecraft:end_portal_frame")
-c.q("end", 3.25, -6.25, "The End", [
-    "Fill the empty frames with eyes and the portal opens. The only ways home are beating the dragon or dying, so go in ready: good armor, food, blocks to climb with, a bow and plenty of arrows.",
+c.q("end", 15.75, 0, "The End", [
+    "Fill the empty frames with eyes and the portal opens. The only ways home are beating the dragon or dying, so go in ready: your Inferium armor, a fully charged jetpack, food, a bow and plenty of arrows.",
     "",
     "Endermen are everywhere. A carved pumpkin on your head lets you look at them safely."],
     [dimension("minecraft:the_end", "Enter the End")], deps=["stronghold"], rewards=[levels(3)], icon="minecraft:end_stone")
-c.q("dragon", 4.75, -6.25, "The Ender Dragon", [
-    "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; climb up to break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
+c.q("dragon", 17.5, 0, "The Ender Dragon", [
+    "The dragon heals from the End crystals on top of the obsidian towers, so shoot those out first. Two sit in iron cages; fly up and break them. When it perches on the portal in the middle, hit it hard, and stay out of its purple breath.",
     "",
     "Beds explode in the End too, and the dragon takes the blast."],
     [kill("minecraft:ender_dragon")], deps=["end"], rewards=[levels(10)], icon="minecraft:dragon_head")
-c.q("breath", 6.25, -7.75, "Dragon's Breath", [
+c.q("breath", 19.25, -1.75, "Dragon's Breath", [
     "Hold an empty bottle in the purple cloud the dragon breathes while it perches. Dragon's breath turns splash potions into lingering ones."],
     [item("minecraft:dragon_breath", 3)], deps=["dragon"], optional=True, rewards=[levels(1)])
-c.q("yellow_canister", 4.75, -7.75, "Yellow Heart Canister", [
+c.q("yellow_canister", 17.5, -1.75, "Yellow Heart Canister", [
     "Bosses drop a Miniature Yellow Heart, and the Ender Dragon is a boss. A Yellow Heart Canister is the red canister, a yellow heart and an enchanted golden apple; the Exchange sells the apple now.",
     "",
     "The dragon drops a green heart too. Keep it: another canister takes one later."],
     [item("bhc:yellow_heart_canister")], deps=["dragon", "chapter_4_ember_and_steam/red_canister"], optional=True, rewards=[levels(3)])
-c.q("end_egg", 6.25, -4.75, "The Dragon Egg", [
+c.q("end_egg", 17.5, 1.75, "The Dragon Egg", [
     "The egg sits on top of the exit portal, and teleports away when you hit it. Push it with a piston, or break the block under it so it falls onto a torch, and it drops as an item.",
     "",
     "With More Dragon Eggs, every dragon leaves an egg, not just the first: four End crystals on the edges of the exit portal call another dragon."],
     [item("minecraft:dragon_egg")], deps=["dragon"], optional=True, rewards=[levels(3)])
-c.q("trophy", 6.25, -9.25, "A Trophy", [
+c.q("trophy", 19.25, -3.25, "A Trophy", [
     "Jonn's Trophies: now and then a mob drops a small figure of itself on a pedestal, to set on a shelf. The Ender Dragon always drops its own."],
     [item("trophymanager:trophy")], deps=["dragon"], optional=True, rewards=[levels(1)])
-c.q("outer", 6.25, -6.25, "The Outer Islands", [
+c.q("outer", 19.25, 0, "The Outer Islands", [
     "When the dragon dies, a gateway opens at the edge of the main island. Throw an ender pearl into it and you come out about a thousand blocks away, among the outer islands. End cities stand in the highlands.",
     "",
-    "Nullscape has made the outer End stranger than it used to be: crystal peaks, shadowlands and void barrens, with long drops between the islands. Bring blocks to bridge with, and slow falling if you have it."],
+    "Nullscape has made the outer End stranger than it used to be: crystal peaks, shadowlands and void barrens, with long gaps between the islands. Your jetpack crosses them; keep it charged, and carry blocks in case it runs dry."],
     [biome("minecraft:end_highlands", "Reach the End highlands")], deps=["dragon"], rewards=[levels(2)], icon="minecraft:chorus_flower")
-c.q("city", 7.75, -6.25, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
+c.q("city", 21, 0, "End Cities", ["Purple towers out on the islands, guarded by shulkers. Some have a ship floating beside them."],
     [structure("minecraft:end_city", "Find an End city")], deps=["outer"], rewards=[levels(3)], icon="minecraft:purpur_block")
-c.q("elytra", 10.75, -8.25, "Elytra", [
+c.q("elytra", 26.25, 0, "Elytra", [
     "Every End ship carries a pair, in an item frame at its stern. Wear them in the chest slot and press jump while falling to glide. Phantom membranes mend them at an anvil."],
-    [item("minecraft:elytra")], deps=["city"], rewards=[levels(3)])
-c.q("schematic", 9.25, -6.25, "The Gyroscope's Schematic", [
+    [item("minecraft:elytra")], deps=["shulkers"], rewards=[levels(3)])
+c.q("schematic", 22.75, 0, "The Gyroscope's Schematic", [
     "Sefa left it in an End city. About one treasure chest in four holds it, so search the towers and the ships until it turns up."],
     [item(EB + "schematic_gyroscope")], deps=["city"], rewards=[levels(3)], shape="diamond")
-c.q("shulkers", 7.75, -4.75, "Shulker Shells", [
+c.q("shulkers", 24.5, 0, "Shulker Shells", [
     "Shulkers hide in purpur shells on the towers and fire homing bullets that make you float. Fight them where a fall won't kill you, and drink milk to come down. Each drops its shell half the time; the Gyroscope takes two."],
-    [item("minecraft:shulker_shell", 2)], deps=["city"], rewards=[levels(2)])
-c.q("fireworks", 12.25, -8.75, "Firework Rockets", [
+    [item("minecraft:shulker_shell", 2)], deps=["schematic"], rewards=[levels(2)])
+c.q("fireworks", 26.25, -1.75, "Firework Rockets", [
     "A paper and a gunpowder make three rockets. Use one while gliding for a burst of speed; up to three gunpowder makes each burst last longer."],
     [item("minecraft:firework_rocket", 16)], deps=["elytra"], rewards=[levels(1)])
-c.q("shulker_box", 7.75, -3.25, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
+c.q("shulker_box", 24.5, -1.75, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
     [item("minecraft:shulker_box")], deps=["shulkers"], optional=True, rewards=[levels(1)])
 
 # Trial chambers
-c.q("trial", 1.75, -3.25, "Trial Chambers", [
+c.q("trial", 8.75, 0, "Trial Chambers", [
     "Copper and tuff halls deep underground, usually between Y -40 and -20. A Trial Explorer map from a journeyman cartographer leads to one. Their spawners release a wave of mobs for every player nearby, and pay out when the wave is beaten."],
-    [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["journal"], rewards=[levels(2)], icon="minecraft:trial_spawner")
-c.q("breeze", 3.25, -3.25, "Breezes", [
+    [structure("minecraft:trial_chambers", "Find trial chambers")], deps=["diamond_jetpack"], rewards=[levels(2)], icon="minecraft:trial_spawner")
+c.q("breeze", 10.5, 0, "Breezes", [
     "Breezes hop around, shrug off arrows, and fire gusts that knock you back, so close in with a sword. Each drops a breeze rod or two. The Gyroscope takes one, and a rod crafts into four wind charges, which launch you up when thrown at your feet."],
     [kill("minecraft:breeze"), item("minecraft:breeze_rod", 2)], deps=["trial"], rewards=[levels(3)], icon="minecraft:breeze_rod")
-c.q("keys", 3.25, -4.5, "Trial Keys", [
+c.q("keys", 8.75, -1.75, "Trial Keys", [
     "A beaten trial spawner drops trial keys. Each opens one of the chambers' vaults once, for diamonds, emeralds, enchanted gear, golden apples, even a trident."],
     [item("minecraft:trial_key")], deps=["trial"], optional=True, rewards=[levels(2)])
-c.q("mace", 4.75, -4.5, "The Mace", [
+c.q("mace", 10.5, -1.75, "The Mace", [
     "A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.",
     "",
     "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
     [item("minecraft:mace")], deps=["breeze"], optional=True, rewards=[levels(3)])
 
-# Mekanism: tin and a chemical tank, for the next chapter's chemistry
-c.q("tin", 1.75, -1.5, "Tin", [
-    "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
-    [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], icon="mekanism:ingot_tin")
-c.q("tank", 1.75, 0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
-    [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)])
-c.q("enriched", 1.75, 1.5, "Enriched Diamond", [
+c.q("enriched", 1.75, 6.25, "Enriched Diamond", [
     "Diamonds don't go into the infuser as they are. Enrich one in the Enrichment Chamber: an Enriched Diamond is worth 80 diamond in the infuser."],
     [item("mekanism:enriched_diamond")], deps=["journal", "chapter_1_salt_and_iron/enrichment", "chapter_3_shrouded_manor/diamonds"], rewards=[levels(1)])
-c.q("reinforced", 3.25, 1.5, "Reinforced Alloy", ["Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
+c.q("reinforced", 3.5, 6.25, "Reinforced Alloy", ["Infused Alloy soaked in 20 diamond becomes Reinforced Alloy."],
     [item("mekanism:alloy_reinforced", 2)], deps=["enriched", "chapter_2_root_and_rot/alloy"], rewards=[levels(2)])
-c.q("circuit", 4.75, 1.5, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
+c.q("circuit", 5.25, 6.25, "Elite Control Circuit", ["An Advanced Control Circuit between two Reinforced Alloy, or infuse it with 120 diamond."],
     [item("mekanism:elite_control_circuit", 2)], deps=["reinforced", "chapter_4_ember_and_steam/circuit"], rewards=[levels(2)])
-c.q("runners", 1.75, 3.5, "Free Runners", [
-    "Two Infused Alloy, two Basic Control Circuits and two Energy Tablets. While they hold a charge, they cancel fall damage and step you up full blocks. Charge them in an Energy Cube's slot."],
-    [item("mekanism:free_runners")], deps=["journal", "chapter_2_root_and_rot/alloy", "chapter_2_root_and_rot/energy_tablet"], rewards=[levels(2)])
 
 # Powah: energizing
 # Powah: its first generator, then energizing.
-c.q("paste", 0, 5.5, "Dielectric Paste", [
+c.q("paste", 0, 7.75, "Dielectric Paste", [
     "Powah's machines start from dielectric paste: three coal or charcoal, two clay balls and a lava bucket make 24. Once you have blaze powder, two coal, a clay ball and a blaze powder make 16."],
     [item("powah:dielectric_paste", 24)], deps=["journal"], rewards=[levels(1)])
-c.q("rods", 1.75, 5.5, "Dielectric Rods", [
+c.q("rods", 1.75, 7.75, "Dielectric Rods", [
     "Three iron bars down the middle and six paste either side make eight rods. Craft a rod on its own to turn it on its side, and back again: casings take both kinds."],
     [item("powah:dielectric_rod", 4)], deps=["paste"], rewards=[levels(1)])
-c.q("casing", 3.5, 5.5, "Dielectric Casing", [
+c.q("casing", 3.5, 7.75, "Dielectric Casing", [
     "Two rods, two horizontal rods and four iron ingots. Every Powah machine is built around one."],
     [item("powah:dielectric_casing", 2)], deps=["rods"], rewards=[levels(1)])
-c.q("capacitors", 3.5, 7, "Capacitors", [
+c.q("capacitors", 1.75, 9.25, "Capacitors", [
     "Four iron ingots, two paste and a block of redstone make a Basic Capacitor. Craft it on its own to split it into two Tiny Capacitors, which the starter machines take."],
     [item("powah:capacitor_basic_tiny", 6)], deps=["paste"], rewards=[levels(1)])
-c.q("generator", 5.25, 7, "Furnator", [
+c.q("generator", 3.5, 9.25, "Furnator", [
     "Two Tiny Capacitors, a casing, a furnace and five paste make a starter Furnator. It burns anything that burns for 20 FE/t. An Energy Cell (four Tiny Capacitors, a casing and four iron ingots) stores what it makes.",
     "",
     "Powah's cables carry it (six horizontal rods, two iron nuggets and a Tiny Capacitor make twelve), and so do Mekanism's Universal Cables."],
     [item("powah:furnator_starter"), item("powah:energy_cell_starter")], deps=["capacitors", "casing"], rewards=[levels(2)])
-c.q("orb", 5.25, 5.5, "Energizing Orb", [
+c.q("orb", 5.25, 7.75, "Energizing Orb", [
     "Three glass across the top, glass either side of a dielectric casing, three horizontal dielectric rods along the bottom.",
     "",
     "Put the ingredients of a recipe into the orb and Energizing Rods pour power into them until they become something new."],
     [item("powah:energizing_orb")], deps=["casing"], rewards=[levels(2)])
-c.q("energizing_rods", 7, 5.5, "Energizing Rods", [
+c.q("energizing_rods", 7, 7.75, "Energizing Rods", [
     "Two Tiny Capacitors, a casing, a dielectric rod and a nether quartz. Set rods within four blocks of the orb and power them by cable; each starter rod passes on 100 FE/t."],
     [item("powah:energizing_rod_starter", 2)], deps=["orb", "chapter_4_ember_and_steam/quartz"], rewards=[levels(2)])
-c.q("energized", 8.75, 5.5, "Energized Steel", [
+c.q("energized", 8.75, 7.75, "Energized Steel", [
     "An iron ingot and a gold ingot in the orb become two energized steel, for 10,000 FE. The Gyroscope takes two, and Powah's hardened tier many more."],
     [item("powah:steel_energized", 4)], deps=["energizing_rods"], rewards=[levels(2)])
-c.q("hardened", 10.5, 7, "Hardened Capacitors", [
+c.q("hardened", 10.5, 9.25, "Hardened Capacitors", [
     "Craft two Basic Capacitors together into a Large one, then set it among four energized steel and four dielectric paste."],
     [item("powah:capacitor_hardened", 2)], deps=["energized"], rewards=[levels(2)])
-c.q("furnator", 12.25, 8.25, "A Stronger Furnator", [
+c.q("furnator", 12.25, 10.75, "A Stronger Furnator", [
     "Two Basic Capacitors, a casing, five iron ingots and your starter Furnator make a Basic Furnator: 80 FE/t. Two Hardened Capacitors, a casing, five energized steel and the Basic Furnator make a Hardened one: 200 FE/t.",
     "",
     "Every Powah machine climbs the tiers the same way."],
     [item("powah:furnator_basic"), item("powah:furnator_hardened")], deps=["hardened", "generator"], rewards=[levels(3)])
 
 # Mystical Agriculture: the Inferium armor. Its start (the ores, inferium seeds and the first farm) is in chapter 2.
-c.q("prosperity", 1.75, 8.5, "Prosperity Metal", [
+c.q("prosperity", 1.75, 0, "Prosperity Metal", [
     "Four Prosperity Shards around an iron ingot make a Prosperity Ingot; around a diamond, a Prosperity Gemstone. Every tier of Mystical Agriculture's armor is made from them, and a set takes eight of each."],
-    [item("mysticalagriculture:prosperity_ingot", 8), item("mysticalagriculture:prosperity_gemstone", 8)], deps=["chapter_2_root_and_rot/ma_ores"], rewards=[levels(2)])
-c.q("farm", 3.5, 10, "A Bigger Essence Farm", [
+    [item("mysticalagriculture:prosperity_ingot", 8), item("mysticalagriculture:prosperity_gemstone", 8)], deps=["journal", "chapter_2_root_and_rot/ma_ores"], rewards=[levels(2)])
+c.q("farm", 3.5, 1.75, "A Bigger Essence Farm", [
     "Time to grow the essence farm you started in the Undergarden chapter. The armor takes 32 essence, and every tier after it takes four times as much of the tier below.",
     "",
     "The machines below make it bigger and faster: a Harvester Pylon to harvest it, Growth Accelerators to speed it up, and planters to grow a crop in a box."],
     [item("mysticalagriculture:inferium_essence", 256)], deps=["chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
-c.q("harvester", 5.25, 10, "Harvester Pylon", [
+c.q("harvester", 5.25, 1.75, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
 # Applied Energistics 2, for its Growth Accelerators: they make the essence farm grow faster.
-c.q("ae_charger", 5.25, 11.5, "The Charger", [
+c.q("ae_charger", 5.25, 3.25, "The Charger", [
     "Applied Energistics 2 is in the pack for its Growth Accelerators, which make crops grow faster, Mystical Agriculture's too. They start with a Charger: iron ingots around a copper ingot, in a C. Give it power and put in a compass: it becomes a Meteorite Compass, pointing to the nearest meteorite."],
     [item("ae2:charger"), item("ae2:meteorite_compass")], deps=["farm"], rewards=[levels(1)])
-c.q("ae_certus", 7, 11.5, "Certus Quartz", [
+c.q("ae_certus", 7, 3.25, "Certus Quartz", [
     "Meteorites fell long ago: craters of Sky Stone, and at their heart, Certus Quartz growing on budding blocks. Break the fully grown clusters for Certus Quartz Crystals."],
     [item("ae2:certus_quartz_crystal", 16)], deps=["ae_charger"], rewards=[levels(2)])
-c.q("ae_fluix", 8.75, 11.5, "Fluix", [
+c.q("ae_fluix", 8.75, 3.25, "Fluix", [
     "The Charger charges Certus Quartz too. Drop a Charged Certus Quartz Crystal, a redstone dust and a nether quartz into water together, and they make two Fluix Crystals."],
     [item("ae2:fluix_crystal", 16)], deps=["ae_certus"], rewards=[levels(2)])
-c.q("ae_accelerator", 10.5, 11.5, "Growth Accelerators", [
+c.q("ae_accelerator", 10.5, 3.25, "Growth Accelerators", [
     "Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. Line your essence farm with them."],
     [item("ae2:growth_accelerator", 4)], deps=["ae_fluix"], rewards=[levels(3)])
-c.q("inferium_metal", 3.5, 8.5, "Inferium Metal", [
+c.q("inferium_metal", 3.5, 0, "Inferium Metal", [
     "A Prosperity Ingot and two Inferium Essence make an Inferium Ingot; a Prosperity Gemstone and two essence, an Inferium Gemstone."],
     [item("mysticalagriculture:inferium_ingot", 8), item("mysticalagriculture:inferium_gemstone", 8)], deps=["prosperity", "farm"], rewards=[levels(2)])
-c.q("inferium_armor", 5.25, 8.5, "Inferium Armor", [
-    "An Inferium Ingot either side of the netherite piece, an Inferium Gemstone above and below it. The enchantments come along.",
+c.q("inferium_armor", 5.25, 0, "Inferium Armor", [
+    "Wear it into the End. An Inferium Ingot either side of the netherite piece, an Inferium Gemstone above and below it. The enchantments come along.",
     "",
     "From here the armor climbs Mystical Agriculture's tiers, Prudentium, Tertium, Imperium and Supremium, each made from the one before and better essence."],
     [item("mysticalagriculture:inferium_helmet"), item("mysticalagriculture:inferium_chestplate"), item("mysticalagriculture:inferium_leggings"),
      item("mysticalagriculture:inferium_boots")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_armor"], rewards=[levels(5)])
 
-relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 12.5, 0, [
+relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 28.5, 0.5, [
     "The Schematic, an elytra, a diamond jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
     "",
     "Creative flight, and you mine as fast in the air as on the ground. No fall damage, and nothing knocks you back."],
-    ["elytra", "schematic", "shulkers", "breeze", "diamond_jetpack", "circuit", "energized"])
-vault_quest(c, 5, 15, 0, "The Roost", [
+    ["elytra", "circuit", "energized"])
+vault_quest(c, 5, 31.25, 0, "The Roost", [
     "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
     [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
 
 # Ice and Fire's dragons
-c.q("slayer", 17.25, -1.5, "Dragon Slayer", [
+c.q("slayer", 33.5, 0, "Dragon Slayer", [
     "Every roost has its dragon. With the Gyroscope you can fight it in the air. Its body stays where it falls: right-click it to strip it for scales, bones and its heart, and use an empty bottle on it for blood. A female drops an egg."],
     [tag("iceandfire:dragon_hearts", 1, "A dragon heart")], deps=["vault"], optional=True, rewards=[levels(10)], icon="iceandfire:fire_dragon_heart")
-c.q("hatch", 18.75, -1.5, "A Dragon of Your Own", [
+c.q("hatch", 35.25, 0, "A Dragon of Your Own", [
     "Set the egg in an open flame if it's a fire dragon's, underwater if it's an ice dragon's, or out in the rain if it's a lightning dragon's, and wait a long time. The hatchling bonds with the nearest player. Feed it meat and it grows."],
     [check("My dragon has hatched")], deps=["slayer"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonegg_red")
-c.q("forge", 20.25, -1.5, "Dragonforge", [
+c.q("forge", 37, 0, "Dragonforge", [
     "Nine dragon scales make a scale block. Scale blocks and stone bricks make Dragonforge Bricks, and eight bricks around the heart of a dragon make a Dragonforge Core. Build the Core into the middle of a 3×3×3 of bricks, with an Aperture (bricks and iron) where your dragon can see it.",
     "",
     "A dragon of the same kind breathing into the Aperture fires the forge."],
     [check("My dragonforge is built")], deps=["hatch"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonforge_fire_brick")
-c.q("dragonsteel", 20.25, 0, "Dragonsteel", [
+c.q("dragonsteel", 38.75, 0, "Dragonsteel", [
     "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has."],
     [tag("iceandfire:dragon_steels", 1, "Any dragonsteel ingot")], deps=["forge"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonsteel_fire_ingot")
-c.q("shulker_farm", 9.25, -4.75, "Shulker Farm", [
+c.q("shulker_farm", 26.25, -3.25, "Shulker Farm", [
     "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],
     [item("minecraft:shulker_shell", 32)], deps=["shulkers"], optional=True, rewards=[levels(5)])
-# Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
-# Iron Jetpacks: the diamond jetpack the Gyroscope is built around.
-c.q("diamond_jetpack", 3.25, -0.75, "A Diamond Jetpack", [
-    "The Gyroscope is built around a diamond jetpack. It goes on from the iron jetpack, the Undergarden's side quest: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take Advanced Coils, of gold ingots, and diamond parts Elite Coils, of diamonds.",
+# Iron Jetpacks: the diamond jetpack, for the End's long drops, which the Gyroscope is built around too.
+c.q("diamond_jetpack", 7, 0, "A Diamond Jetpack", [
+    "Before the End, build a diamond jetpack. The End is islands over the void, and a jetpack gets you back up when you fall. It goes on from your iron jetpack: each better jetpack is the one before in the middle, with its own capacitor and two thrusters made from the next material: gold or steel, then diamond. Gold parts take Advanced Coils, of gold ingots, and diamond parts Elite Coils, of diamonds.",
     "",
-    "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs three times as fast as a copper one. Emerald, with emerald coils, is the last."],
+    "A diamond jetpack holds 30 million FE, about 40 minutes of steady thrust, and climbs three times as fast as a copper one. Emerald, with emerald coils, is the last. The Gyroscope is built around a diamond one, too."],
     [item("ironjetpacks:jetpack", title="A diamond jetpack", components={"ironjetpacks:jetpack_id": "ironjetpacks:diamond"}, match="fuzzy")],
-    deps=["journal", "chapter_2_root_and_rot/iron_jetpack"], rewards=[levels(2)])
-c.q("planter", 5.25, 13, "A Planter", [
+    deps=["inferium_armor", "chapter_2_root_and_rot/iron_jetpack"], rewards=[levels(2)])
+# Agritech: Evolved's planters, for growing one crop at a time without a farm. Optional.
+c.q("planter", 5.25, 4.75, "A Planter", [
     "Agritech: Evolved's Planter grows a crop in a box: planks round a hopper. Put in soil (dirt or farmland; essence farmland grows more) and a seed, Mystical Agriculture's included, and it grows and harvests into its own slots, ready to pipe out. Mulch and Infused Farmland grow it faster, and so does a Cloche set on top."],
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
 ch.append(c)
@@ -1511,6 +1499,10 @@ c.q("dungeon", *P["dungeon"], "Into the Deep", [
 c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep the suit on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
+# A chemical tank, which the reaction chamber and the machines after it are built around
+c.q("tank", 1.75, -4.75, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
+    [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)])
+
 # Plastics
 c.q("dynamic_tank", *P["dynamic_tank"], "Dynamic Tank", [
     "A bucket in four steel. Stacked into a hollow box, these make a tank as big as you like; one on its own is a part in two of this chapter's machines."],
@@ -1518,7 +1510,7 @@ c.q("dynamic_tank", *P["dynamic_tank"], "Dynamic Tank", [
 c.q("prc", *P["prc"], "Pressurized Reaction Chamber", [
     "An Enrichment Chamber, a Dynamic Tank, two Basic Chemical Tanks, two steel ingots, two Basic Control Circuits and an Infused Alloy. It works an item, a fluid and a gas together into something new."],
     [item("mekanism:pressurized_reaction_chamber")],
-    deps=["dynamic_tank", C1 + "enrichment", C1 + "circuit", C2 + "alloy", C5 + "tank"], rewards=[levels(2)])
+    deps=["dynamic_tank", "tank", C1 + "enrichment", C1 + "circuit", C2 + "alloy"], rewards=[levels(2)])
 c.q("bio_fuel", *P["bio_fuel"], "Bio Fuel", ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
     [item("mekanism:bio_fuel", 16)], deps=["journal", C4 + "crusher"], rewards=[levels(1)])
 c.q("substrate", *P["substrate"], "Substrate", [
@@ -1526,7 +1518,7 @@ c.q("substrate", *P["substrate"], "Substrate", [
     [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", C4 + "separator"], rewards=[levels(2)])
 c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
     "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again: set it to condense your ethene."],
-    [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet", C5 + "tank"], rewards=[levels(2)])
+    [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet"], rewards=[levels(2)])
 c.q("plastics", *P["plastics"], "Plastics", [
     "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich the pellets into sheets. The Filter takes two, and so does the Solar Neutron Activator."],
     [item("mekanism:hdpe_sheet", 2)], deps=["condensentrator", C4 + "oxygen"], rewards=[levels(3)])
@@ -1537,7 +1529,7 @@ c.q("sulfur", *P["sulfur"], "Sulfur", [
     [tag("c:dusts/sulfur", 16, "Sulfur dust")], deps=["prc", C4 + "oxygen"], rewards=[levels(1)], icon="mekanism:dust_sulfur")
 c.q("oxidizer", *P["oxidizer"], "Chemical Oxidizer", [
     "A Dynamic Tank, four Infused Alloy, two Basic Control Circuits, a Basic Chemical Tank and a Personal Chest (five steel, glass, two chests and a Basic Control Circuit). It burns a solid into a gas: sulfur dust into sulfur dioxide, and later, yellowcake into uranium oxide."],
-    [item("mekanism:chemical_oxidizer")], deps=["sulfur", C5 + "tank"], rewards=[levels(2)])
+    [item("mekanism:chemical_oxidizer")], deps=["sulfur"], rewards=[levels(2)])
 c.q("chem_infuser", *P["chem_infuser"], "Chemical Infuser", [
     "Four Infused Alloy, two Basic Control Circuits, two Basic Chemical Tanks and a Steel Casing. It mixes two gases into a third. You'll want three: two for the acid's two steps, and one for the uranium later."],
     [item("mekanism:chemical_infuser")], deps=["oxidizer", C1 + "steel_casing"], rewards=[levels(2)])
@@ -1573,7 +1565,7 @@ c.q("ro_ingots", *P["ro_ingots"], "Refined Obsidian Ingots", ["Refined Obsidian 
     [item("mekanism:ingot_refined_obsidian", 4)], deps=["compressor"], rewards=[levels(2)])
 c.q("dissolution", *P["dissolution"], "Chemical Dissolution Chamber", [
     "Two Ultimate Control Circuits, four Refined Obsidian Ingots, two Basic Chemical Tanks and a Steel Casing. It dissolves solids in sulfuric acid."],
-    [item("mekanism:chemical_dissolution_chamber")], deps=["ultimate", "ro_ingots", C5 + "tank"], rewards=[levels(3)])
+    [item("mekanism:chemical_dissolution_chamber")], deps=["ultimate", "ro_ingots"], rewards=[levels(3)])
 
 # Fuel
 c.q("fluorite", *P["fluorite"], "Fluorite", [
@@ -1589,7 +1581,7 @@ c.q("yellowcake", *P["yellowcake"], "Yellowcake", ["Enrich a uranium ingot into 
     [item("mekanism:yellow_cake_uranium", 8)], deps=["uranium", C1 + "enrichment"], rewards=[levels(1)])
 c.q("centrifuge", *P["centrifuge"], "Isotopic Centrifuge", [
     "Two Ultimate Control Circuits, six lead and a Basic Chemical Tank. It spins one isotope out of a gas: fissile fuel from uranium hexafluoride, and plutonium from nuclear waste."],
-    [item("mekanism:isotopic_centrifuge")], deps=["ultimate", "lead", C5 + "tank"], rewards=[levels(3)])
+    [item("mekanism:isotopic_centrifuge")], deps=["ultimate", "lead"], rewards=[levels(3)])
 c.q("fissile", *P["fissile"], "Fissile Fuel", [
     "Oxidize yellowcake into uranium oxide. In a Chemical Infuser, uranium oxide and hydrofluoric acid make twice as much uranium hexafluoride, and the centrifuge turns that into fissile fuel, one for one. One yellowcake comes out as 500 mB of fuel.",
     "",
@@ -1622,7 +1614,7 @@ c.q("fission", *P["fission"], "Fission", [
     "",
     "Start the burn rate low and watch the temperature. At a high burn rate the reactor boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
     [item("mekanismgenerators:fission_fuel_assembly"), item("mekanismgenerators:control_rod_assembly"), item("mekanismgenerators:fission_reactor_port", 3)],
-    deps=["reactor_casing", C5 + "circuit", C5 + "tank"], rewards=[levels(5)])
+    deps=["reactor_casing", C5 + "circuit"], rewards=[levels(5)])
 c.q("turbine_shell", *P["turbine_shell"], "Turbine Casing", [
     "Turbine Casing is four steel around an osmium ingot. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars.",
     "",
@@ -1646,8 +1638,12 @@ c.q("entangloporter", *P["entangloporter"], "Power Home", [
 c.q("barrel", *P["barrel"], "Radioactive Waste", [
     "Every mB of fuel burned leaves a mB of nuclear waste. A Radioactive Waste Barrel (four lead, four steel) holds it safely while it decays. Better still, reprocess it."],
     [item("mekanism:radioactive_waste_barrel", 2)], deps=["fission"], rewards=[levels(2)])
+# Tin, for the bronze; its line from the journal shows on hover
+c.q("tin", 15.75, -3.5, "Tin", [
+    "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
+    [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:ingot_tin")
 c.q("bronze", *P["bronze"], "Bronze", ["Infuse copper with tin: three copper ingots and 10 tin make four bronze."],
-    [tag("c:ingots/bronze", 3, "Bronze ingots")], deps=["plastics", C5 + "tin"], rewards=[levels(1)], icon="mekanism:ingot_bronze")
+    [tag("c:ingots/bronze", 3, "Bronze ingots")], deps=["plastics", "tin"], rewards=[levels(1)], icon="mekanism:ingot_bronze")
 c.q("activator", *P["activator"], "Solar Neutron Activator", [
     "An HDPE sheet, two Reinforced Alloy, two Elite Control Circuits, three bronze and a Steel Casing. It needs open sky and daylight: in the sun it turns nuclear waste into polonium, ten to one."],
     [item("mekanism:solar_neutron_activator")], deps=["bronze", C5 + "reinforced", C5 + "circuit"], rewards=[levels(2)])
@@ -2771,9 +2767,8 @@ REWARDS = {
         "fireworks": (2, ("minecraft:gunpowder", 8)), "shulker_box": (2, ("minecraft:chest", 2)),
         "trial": (4, ("minecraft:golden_carrot", 8)), "breeze": (4, ("minecraft:wind_charge", 8)), "keys": (3, "minecraft:ominous_bottle"),
         "mace": (4, ("minecraft:experience_bottle", 8)),
-        "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)), 
         "enriched": (2, "minecraft:diamond"), "reinforced": (3, ("minecraft:diamond", 2)),
-        "circuit": (3, "mekanism:elite_control_circuit"), "runners": (3, "mekanism:energy_tablet"),
+        "circuit": (3, "mekanism:elite_control_circuit"),
         "orb": (3, ("minecraft:glass", 8)), "energizing_rods": (3, ("minecraft:quartz", 8)), "energized": (3, ("minecraft:gold_ingot", 4)),
         "hardened": (3, ("powah:dielectric_paste", 16)), "furnator": (4, ("minecraft:coal_block", 8)),
         "relic": (20, ("minecraft:wind_charge", 16)), "vault": (25,),
@@ -2785,6 +2780,7 @@ REWARDS = {
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {
+        "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)),
         "sfm": (3, ("sfm:cable", 16)), "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
         "tiered_crystals": (1, ("mysticalagriculture:prosperity_shard", 16)), "ma_automation": (2, ("mysticalagriculture:inferium_essence", 32)),
         "journal": (5, "minecraft:milk_bucket"), "lead": (2, ("mekanism:ingot_lead", 8)), "geiger": (2, ("minecraft:orange_dye", 3)),

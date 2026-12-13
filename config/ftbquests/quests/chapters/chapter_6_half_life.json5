@@ -316,6 +316,48 @@
 			]
 		},
 		{
+			id: "3F7EB12167D4F8C9",
+			x: 1.75,
+			y: -4.75,
+			dependencies: ["0F1F03896C433F5C", "7DA215EABF94EE53"],
+			tasks: [
+				{
+					id: "2456212F6E707F1D",
+					type: "item",
+					item: {
+						id: "mekanism:basic_chemical_tank",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "77A2F041B9070303",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_osmium",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "13DFBD5B10F52373",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5FDB71C86C38FAA8",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "0EFE7646D2751C92",
 			x: 1.75,
 			y: -3.25,
@@ -362,7 +404,7 @@
 			id: "03D993831C37A7D8",
 			x: 3.5,
 			y: -4.75,
-			dependencies: ["0EFE7646D2751C92", "5AD99630CAC53087", "58F2B1565B1EF3FE", "1439BF6244F4CE30", "6FB9A64678D82CC5"],
+			dependencies: ["0EFE7646D2751C92", "3F7EB12167D4F8C9", "5AD99630CAC53087", "58F2B1565B1EF3FE", "1439BF6244F4CE30"],
 			tasks: [
 				{
 					id: "64796AA806878CBB",
@@ -489,7 +531,7 @@
 			id: "431E617FDB8578DA",
 			x: 8.75,
 			y: -4.75,
-			dependencies: ["09DA951C453DC448", "23831B10FACA5AF2", "6FB9A64678D82CC5"],
+			dependencies: ["09DA951C453DC448", "23831B10FACA5AF2"],
 			tasks: [
 				{
 					id: "13E7B433C4CB45C8",
@@ -624,7 +666,7 @@
 			id: "52BCB03A2C6C409D",
 			x: 7,
 			y: -3.25,
-			dependencies: ["2F7AA0223126D98D", "6FB9A64678D82CC5"],
+			dependencies: ["2F7AA0223126D98D"],
 			tasks: [
 				{
 					id: "59D400E493F0D176",
@@ -1033,7 +1075,7 @@
 			id: "21B4592C4AFE75C3",
 			x: 7.5,
 			y: 5.25,
-			dependencies: ["6E71AED4B56D48EF", "18616B7EF3FB460C", "6FB9A64678D82CC5"],
+			dependencies: ["6E71AED4B56D48EF", "18616B7EF3FB460C"],
 			tasks: [
 				{
 					id: "0C310ABC5882FBBA",
@@ -1255,7 +1297,7 @@
 			id: "60E749BE46294CC5",
 			x: 7,
 			y: 3.75,
-			dependencies: ["6E71AED4B56D48EF", "412F17A2DEF81D49", "6FB9A64678D82CC5"],
+			dependencies: ["6E71AED4B56D48EF", "412F17A2DEF81D49"],
 			dep_control_pts: {
 				"412F17A2DEF81D49": [3.9286, 1.6786, 5.6786, 2.9286]
 			},
@@ -1541,7 +1583,7 @@
 			id: "02D35A31F219994D",
 			x: 17.5,
 			y: 3.75,
-			dependencies: ["790F7D9F76FFE64D", "7E5949572DC21E17", "6FB9A64678D82CC5"],
+			dependencies: ["790F7D9F76FFE64D", "7E5949572DC21E17"],
 			tasks: [
 				{
 					id: "44340EC2E0679346",
@@ -1826,10 +1868,64 @@
 			]
 		},
 		{
+			id: "7DDB737D93A34CAD",
+			x: 15.75,
+			y: -3.5,
+			dependencies: ["0F1F03896C433F5C"],
+			dep_control_pts: {
+				"0F1F03896C433F5C": [5.6786, -0.7381, 10.9286, -1.9048]
+			},
+			hide_dependency_lines: true,
+			icon: {
+				id: "mekanism:ingot_tin",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5A2050BBF265C9AA",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(c:ingots/tin)"
+						}
+					},
+					count: 3,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5DEF551498837E0E",
+					type: "item",
+					item: {
+						id: "mekanism:ingot_tin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "7C1FF581772766A9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "37CCD682EF21CE7D",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "281D4CC98DC2EF20",
 			x: 17.5,
 			y: -3.5,
-			dependencies: ["368053104139E97D", "05FA79502E3AF7DA"],
+			dependencies: ["368053104139E97D", "7DDB737D93A34CAD"],
 			dep_control_pts: {
 				"368053104139E97D": [13.2619, -4.9048, 15.5952, -3.9881]
 			},
