@@ -103,3 +103,8 @@ Follow the trail. Build the Relics. Forge the **Eternal Blade**, and finish what
 - Minecraft **26.1.2**, NeoForge **26.1.2.130**.
 - 195 mods. Give the game at least **8 GB** of memory.
 - **Early access** (version 0.1.0): expect changes between versions.
+
+## Bugs and feedback
+
+Report problems and ideas on [GitHub](https://github.com/jdelano/eternal-blade/issues). The pack is All Rights
+Reserved: play it, stream it and host it on your server, but please don't re-upload it.

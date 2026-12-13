@@ -213,3 +213,8 @@ description in `quests.py`. The picture fills the quest panel's width. Hide the 
 
 CurseForge only accepts packs whose mods are hosted on CurseForge, so add mods with `packwiz cf add`, not from
 Modrinth or a URL.
+
+## License
+
+All rights reserved: see [LICENSE](LICENSE). Players may play the pack, host it unchanged on a server, and stream or
+record it; redistributing it or building on it takes permission. The other mods keep their own licences.
