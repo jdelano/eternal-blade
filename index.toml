@@ -58,7 +58,7 @@ hash = "bab88525a45647350c2315d9e1fa1fed67ad9a4eb1fa4f55513ddbf7765d0890"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "1dd04584e865b687be1d9a153dd3564953528222078cd6c6c8aefd0b5c6e3a3d"
+hash = "895522e649f69b18aaa25e8ae25e6e7b56539908c23a8a8882eaf98bf4cfc127"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"

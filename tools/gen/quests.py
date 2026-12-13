@@ -711,9 +711,9 @@ ch.append(c)
 # home into a Trader, the emeralds it earns, and a cartographer worked up to master and the woodland explorer map, which
 # leads to the mansion. The illagers wait for diamond armor: from it and the cartographer, a lane above runs to the
 # pillager outpost, its Schematic, the fruit the Locket takes, and the Locket, which the vault also waits for.
-# Enchanting runs along the top from the journal (paper, books, the table, bookshelves). Under the main line, obsidian
-# opens the workshop: the Deep Learner's evoker model, and ender pearls for the Simulation Chamber and its matrices,
-# Iron Vault's wireless gear, a Dimensional Chest and Item Collectors. Mekanism's powered smelting runs along the bottom.
+# Under the main line, obsidian opens the workshop (John's layout): enchanting first, as the table takes obsidian (paper,
+# books, the table, bookshelves), then the Deep Learner's evoker model, and ender pearls for the Simulation Chamber and
+# its matrices, Iron Vault's wireless gear, a Dimensional Chest and Item Collectors. Mekanism's powered smelting runs along the bottom.
 # Optional extras: a Towns and Towers village, a Market and a Breeder over the main line, the Mining Gadget off diamonds,
 # Building Gadgets under it, a Quarry off obsidian, a Training Dummy after the Bookshelves, and When Dungeons Arise after
 # the Evokers.
@@ -791,10 +791,10 @@ c.q("map", 14, 0, "The Woodland Explorer Map", [
     icon="minecraft:filled_map")
 
 # Ready for the fight: enchanting
-c.q("paper", 0, -5, "Paper", [
+c.q("paper", 5.25, 2, "Paper", [
     "Sugar cane grows on sand or dirt beside water. Three cane make three paper. Books take three each, and novice librarians and cartographers buy 24 for an emerald."],
-    [item("minecraft:paper", 24)], deps=["journal"], rewards=[levels(1)])
-c.q("books", 1.75, -5, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
+    [item("minecraft:paper", 24)], deps=["obsidian"], rewards=[levels(1)])
+c.q("books", 7, 2, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
     [item("minecraft:book", 4)], deps=["paper"], rewards=[levels(1)])
 c.q("diamonds", 1.75, 0, "Diamonds!", [
     "Diamonds are most common near the bottom of the world, around Y -58, and the Undergarden's depthrock and shiverstone hold diamond ore too. You need an iron pickaxe to mine them.",
@@ -804,15 +804,15 @@ c.q("diamonds", 1.75, 0, "Diamonds!", [
 c.q("obsidian", 3.5, 2, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
     [item("minecraft:obsidian", 8)], deps=["diamonds"], rewards=[levels(1)])
-c.q("table", 3.5, -5, "Enchanting Table", [
+c.q("table", 8.75, 2, "Enchanting Table", [
     "A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.",
     "",
     "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too."],
     [item("minecraft:enchanting_table"), tag("c:gems/lapis", 9, "Lapis lazuli")], deps=["books"], rewards=[levels(2)])
-c.q("shelves", 5.25, -5, "Bookshelves", [
+c.q("shelves", 10.5, 2, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
-c.q("dummy", 7, -5, "A Training Dummy", [
+c.q("dummy", 12.25, 2, "A Training Dummy", [
     "An armor stand on a hay bale makes a Training Dummy. Hit it and it shows the damage each blow does, so you can see what an enchantment or a new sword is worth before you meet an evoker. Right-click it with a stick to dress it in armor, and hit it with a stick to pick it back up."],
     [item("trainingdummy:dummy_spawner")], deps=["shelves"], optional=True, rewards=[levels(1)])
 c.q("armor", 3.5, -3, "Dressed for the Manor", [
@@ -823,13 +823,13 @@ c.q("armor", 3.5, -3, "Dressed for the Manor", [
     deps=["diamonds", "chapter_2_root_and_rot/utherium_armor"], rewards=[levels(3)])
 
 # Hostile Neural Networks
-c.q("learner", 5.25, 2, "Deep Learner", [
+c.q("learner", 5.25, 3.5, "Deep Learner", [
     "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
     [item("hostilenetworks:deep_learner")], deps=["obsidian"], optional=True, rewards=[levels(2)])
-c.q("framework", 7, 2, "Model Framework", [
+c.q("framework", 7, 3.5, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
     [item("hostilenetworks:blank_data_model")], deps=["learner"], optional=True, rewards=[levels(1)])
-c.q("evoker_model", 8.75, 2, "An Evoker Model", [
+c.q("evoker_model", 8.75, 3.5, "An Evoker Model", [
     "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
     "",
     "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
@@ -856,36 +856,36 @@ c.q("configurator", 0, 8.5, "Configurator", [
 
 # Ender pearls, from endermen at night: Hostile Neural Networks' Simulation Chamber (it runs the evoker model), Iron
 # Vault's wireless gear, a Dimensional Chest and Item Collectors. The pearls' line from the journal shows on hover.
-c.q("pearls", 5.25, 3.5, "Ender Pearls", [
+c.q("pearls", 5.25, 5, "Ender Pearls", [
     "Endermen drop ender pearls. They wander the overworld at night, tall and black, and they leave you alone unless you look one in the eye. Then it fights. Later, the Nether's blue warped forests are full of them, and piglins barter pearls too.",
     "",
     "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
     [item("minecraft:ender_pearl", 6)], deps=["obsidian"], rewards=[levels(1)])
-c.q("sim_chamber", 7, 3.5, "Simulation Chamber", [
+c.q("sim_chamber", 7, 5, "Simulation Chamber", [
     "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
     "",
     "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
     [item("hostilenetworks:sim_chamber")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("matrices", 8.75, 3.5, "Prediction Matrices", [
+c.q("matrices", 8.75, 5, "Prediction Matrices", [
     "Clay, four glass panes, an iron ingot and a gold ingot make a Prediction Matrix. Every simulation uses one, so keep the chamber's input slot stocked."],
     [item("hostilenetworks:prediction_matrix", 8)], deps=["sim_chamber"], optional=True, rewards=[levels(1)])
-c.q("antenna", 7, 5, "Wireless Antenna", [
+c.q("antenna", 7, 6.5, "Wireless Antenna", [
     "An ender pearl over a Vault Circuit, four iron ingots around it and a gold ingot below. Cable it to your network: Wireless Terminals work within 64 blocks of it.",
     "",
     "A Range Upgrade (an ender pearl, two gold ingots, a Vault Circuit and redstone) in the Antenna adds 64 blocks. It takes four."],
     [item("ironvault:wireless_antenna")], deps=["pearls", "chapter_1_salt_and_iron/vault_circuit"], rewards=[levels(2)])
-c.q("wireless", 8.75, 5, "Wireless Terminal", [
+c.q("wireless", 8.75, 6.5, "Wireless Terminal", [
     "A Terminal with an ender pearl above it and three gold ingots around it. Sneak-use it on any block of your network to link it; from then on it opens your storage from anywhere near an Antenna.",
     "",
     "Add a crafting table and a Vault Circuit for a Wireless Crafting Terminal."],
     [item("ironvault:wireless_terminal")], deps=["antenna", "chapter_1_salt_and_iron/terminal"], rewards=[levels(2)])
-c.q("magnet", 10.5, 5, "Magnet Card", [
+c.q("magnet", 10.5, 6.5, "Magnet Card", [
     "Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
     [item("ironvault:magnet_card")], deps=["wireless"], rewards=[levels(2)])
-c.q("dim_chest", 7, 6.5, "A Dimensional Chest", [
+c.q("dim_chest", 7, 8, "A Dimensional Chest", [
     "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a far-off outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
     [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("collector", 5.25, 5, "Item Collectors", [
+c.q("collector", 5.25, 6.5, "Item Collectors", [
     "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
     [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
 
