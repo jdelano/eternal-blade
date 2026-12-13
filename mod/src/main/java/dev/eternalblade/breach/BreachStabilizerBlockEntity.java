@@ -453,6 +453,10 @@ public class BreachStabilizerBlockEntity extends BlockEntity {
                     title(player, Component.translatable("message.eternalblade.breach.done.title").withStyle(ChatFormatting.AQUA),
                             Component.translatable("message.eternalblade.breach.done.subtitle"), 80);
                 }
+                // The reading unseals the hatch to Ada's bunker, beside her burnt-out prototype.
+                if (AdaWorkshop.unsealHatch(level)) {
+                    for (ServerPlayer player : near) player.sendSystemMessage(Component.translatable("message.eternalblade.breach.hatch"));
+                }
             }
             case FAILED -> {
                 level.playSound(null, getBlockPos(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.5F, 0.8F);

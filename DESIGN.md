@@ -1662,8 +1662,8 @@ from the same list of mods.
 - **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
 - **The mining dimension and its teleporter** (`world/MiningDimension`, `block/MiningTeleporterBlock`; the world itself
   is data from `tools/gen/gen_data.py`).
-- **The Meridian vaults** (`vault/`), for every chapter but 8. Every host structure gets one (chapter 7's, in Halcyon,
-  has no host): each ocean monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress,
+- **The Meridian vaults** (`vault/`), one for every chapter. Every host structure gets one (chapter 7's, in Halcyon,
+  and chapter 8's, under Ada's workshop on the Moon, have no host): each ocean monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress,
   dragon roost, Dungeon Crawl dungeon and ancient city. A host is noticed when the chunk holding its start loads (in
   old worlds too), and its vault is built once the chunks around it are loaded, like the dig site. Each is the same
   unbreakable room of Meridian stone (the chapter's door in front; a chest with the next journal, Marks and some of
@@ -1706,6 +1706,14 @@ from the same list of mods.
     [Halcyon](#halcyon)). Stairs between two Meridian pillars in the crater's floor go down to a hall of tuff and
     weathered copper, with copper columns and copper bulbs. The vault is walled in copper. The door stays shut until
     the engine's heart is set on the pedestal in the middle of the hall.
+  - **Ada Vane (her workshop, on the Moon; John's idea):** her bunker, built with the workshop (`vault/WorkshopVault`).
+    A Meridian Hatch (`block/MeridianHatchBlock`) in the hall's floor, beside the cage with her burnt-out Stabilizer,
+    stays sealed, redstone and all, until the Breach's reading completes (`AdaWorkshop.unsealHatch`) or someone
+    carrying the Fold Coordinates tries it; then it's an ordinary hatch, so a team can follow. A ladder in a shaft drops
+    to her shelter: plated walls, a runner in her blue, her cot, two lockers (`chests/ada_shelter`), a radio with its
+    aerial and her note. The vault at the end, under the hall toward the pad, is plated like the workshop. Everything
+    below the floor is cased in Meridian stone, so the hatch is the only way in. `/eternalblade workshop bunker` builds
+    it under a workshop built before it was part of one.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
@@ -1727,9 +1735,8 @@ from the same list of mods.
     map to it, start its storms again, get a Heart of the Engine, or show where it is. `here` and `storms` pin a new
     set of storms; the old set stays until `/storms unpin` or `/storms clear`.
 
-**Stopgap until the last vault exists:** chapter 8's vault quest asks players to reach the Fold Coordinates, and gives
-the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
-from the vault's chest.
+Every vault quest is done when players hold the journal (or the Forge's plans) from the vault's chest; chapter 8's also
+asks for the Fold Coordinates.
 
 **Later phases:** the Meridian lander (Ada's workshop and the Breach are built: see
 [The Breach](#the-breach)), the Eternal Armor, the Fold and Entropy. **The Eternium Generator and the Meridian Engine

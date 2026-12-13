@@ -2312,19 +2312,20 @@
 						count: 1
 					},
 					consume_items: false
+				},
+				{
+					id: "793CEE4E309F9B0A",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_9",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "55B6E6957EB6FB5B",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_9",
-						count: 1
-					}
-				},
-				{
-					id: "4C4CBFF4C2B78800",
 					type: "item",
 					item: {
 						id: "minecraft:netherite_ingot",
@@ -2333,7 +2334,7 @@
 					count: 2
 				},
 				{
-					id: "5DE40F2633375525",
+					id: "4C4CBFF4C2B78800",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -2342,7 +2343,7 @@
 					count: 25
 				},
 				{
-					id: "7BE6EF4C72B4187B",
+					id: "5DE40F2633375525",
 					type: "xp_levels",
 					xp_levels: 15
 				}

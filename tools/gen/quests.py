@@ -2286,8 +2286,8 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
     "",
     "The crack is narrow, and only a sliver of each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and nothing you carry now will break that. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds. Their hits are as hard as ever, so keep the MekaSuit charged. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
-    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
-    [item(EB + "fold_coordinates")], ["stabilizer"], built=False)
+    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates, and unseals the hatch in the workshop's floor beside her burnt-out Stabilizer. Her bunker is down the ladder, and her vault at the end of it."],
+    [item(EB + "fold_coordinates")], ["stabilizer"])
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive

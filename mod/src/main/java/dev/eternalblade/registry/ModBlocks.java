@@ -7,6 +7,7 @@ import dev.eternalblade.block.ArchiveLockBlock;
 import dev.eternalblade.block.HeartPedestalBlock;
 import dev.eternalblade.block.FoldPortalBlock;
 import dev.eternalblade.block.MaelstromHeartBlock;
+import dev.eternalblade.block.MeridianHatchBlock;
 import dev.eternalblade.block.MiningTeleporterBlock;
 import dev.eternalblade.block.ReactorCoreBlock;
 import dev.eternalblade.block.StarDoorBlock;
@@ -105,6 +106,9 @@ public final class ModBlocks {
     public static final DeferredBlock<ArchiveLockBlock> ARCHIVE_LOCK = BLOCKS.registerBlock("archive_lock", ArchiveLockBlock::new,
             () -> unbreakable().mapColor(MapColor.DEEPSLATE).noOcclusion().sound(SoundType.DEEPSLATE_BRICKS)
                     .lightLevel(state -> state.getValue(ArchiveLockBlock.TENDRIL) ? 6 : 0));
+    /** The hatch in Ada Vane's workshop floor, over the ladder to her bunker: sealed until the Fold Coordinates come. */
+    public static final DeferredBlock<MeridianHatchBlock> MERIDIAN_HATCH = BLOCKS.registerBlock("meridian_hatch", MeridianHatchBlock::new,
+            () -> unbreakable().mapColor(MapColor.COLOR_GRAY).noOcclusion());
 
     // The Fold (see dev.eternalblade.fold.Fold): Entropy's stone, which nothing can break, and Ada's lock and cell.
     /** The Fold's ground: dark stone, split with violet light. */
