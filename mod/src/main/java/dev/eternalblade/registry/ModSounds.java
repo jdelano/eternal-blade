@@ -40,5 +40,26 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MINING = SOUNDS.register("music.mining",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.mining")));
 
+    /** The stings when a Relic is made and when the Eternal Forge finishes the Eternal Blade. See story.Stings. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> RELIC_MADE = SOUNDS.register("music.relic_made",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.relic_made")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> BLADE_FORGED = SOUNDS.register("music.blade_forged",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.blade_forged")));
+    /** The fight's second half, "Cracked Violet Stone, Part 2"; the Fold outside the fight; Ada's theme. See client.ThemeMusic. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTROPY2 = SOUNDS.register("music.entropy2",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.entropy2")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> FOLD = SOUNDS.register("music.fold",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.fold")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ADA = SOUNDS.register("music.ada",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.ada")));
+
+    /** The Breach while its crack is held open, the Maelstrom while its heart beats, Dov Arkell's Archive. See story.MusicPlaces. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> BREACH = SOUNDS.register("music.breach",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.breach")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAELSTROM = SOUNDS.register("music.maelstrom",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.maelstrom")));
+    public static final DeferredHolder<SoundEvent, SoundEvent> ARCHIVE = SOUNDS.register("music.archive",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.archive")));
+
     private ModSounds() {}
 }

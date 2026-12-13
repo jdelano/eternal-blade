@@ -72,8 +72,12 @@ public final class ScreenSong {
 
     /** True while a screen's song has the screen, and for a minute after it stops: other music waits. */
     static boolean holdsMusic() {
-        if (current != null && Minecraft.getInstance().screen == current.screen) return true;
-        return Util.getMillis() < quietUntil;
+        return onScreen() || Util.getMillis() < quietUntil;
+    }
+
+    /** True while a screen with its own song (the telling, the ending) is up. */
+    static boolean onScreen() {
+        return current != null && Minecraft.getInstance().screen == current.screen;
     }
 
     /** An Ogg Vorbis file's length: the last page's sample count over the sample rate in its first. */

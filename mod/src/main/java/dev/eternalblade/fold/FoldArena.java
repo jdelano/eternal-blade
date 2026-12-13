@@ -547,7 +547,7 @@ public final class FoldArena extends SavedData {
     /** Sends every player in the Fold the crystals and the window, for its bar. */
     void sendState(ServerLevel level) {
         int remaining = windowEnd == 0 ? 0 : (int) Math.max(0, windowEnd - level.getGameTime());
-        FoldNet.State state = new FoldNet.State(defeated ? 0 : lit, remaining, windowLength);
+        FoldNet.State state = new FoldNet.State(defeated ? 0 : lit, remaining, windowLength, !defeated, recharged && !defeated);
         for (ServerPlayer player : level.players()) PacketDistributor.sendToPlayer(player, state);
     }
 

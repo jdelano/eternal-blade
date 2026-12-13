@@ -79,9 +79,9 @@ come back later to see what the Eternal Armor makes of it.
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
 | 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (four iron capacitors, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar, the first resource seeds, and the pack's own cloggrum seeds for the Censer); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
 | 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model and the Simulation Chamber for totems; ender pearls for Iron Vault's Wireless Terminal and Magnet Card | Last Breath Locket |
-| 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | One line through the Nether (John's call): bartering for fire resistance before the debris, quartz, deltas and ruined portal; netherite, a bastion's smithing template and netherite armor, which the Ember Core waits for; one workshop chain under it (the Electrolytic Separator's oxygen, Advanced Control Circuits, the Purification Chamber, the Crusher, ore tripling); Hostile Neural Networks' Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
-| 5 | The Wyrm's Hoard | The End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells; trial chambers for a breeze rod. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah from its first generator (a starter Furnator and Energy Cell) to energizing (energized steel, then the hardened tier and a Hardened Furnator), a Diamond Jetpack (Iron Jetpacks) and Free Runners, Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
-| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid and fissile fuel, the line run by a Super Factory Manager from a programmed disk the quest gives (John's call); a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
+| 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | One line through the Nether, every step in a row (John's call): bartering for fire resistance, then the ruined portal and its Schematic, quartz, the basalt deltas, ancient debris, netherite, a bastion's smithing template and netherite armor, which the Ember Core waits for; one workshop chain under it (the Electrolytic Separator's oxygen, Advanced Control Circuits, the Purification Chamber, the Crusher, ore tripling); Hostile Neural Networks' Loot Fabricator for totems; after the fortress, blazes, brewing and wither skull fragments | Ember Core |
+| 5 | The Wyrm's Hoard | One line, every step in a row (John's call): Inferium armor and a diamond jetpack first, then trial chambers for a breeze rod, and the End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah from its first generator (a starter Furnator and Energy Cell) to energizing (energized steel, then the hardened tier and a Hardened Furnator), Mystical Agriculture's Inferium armor and a bigger essence farm (with AE2's Growth Accelerators), a Diamond Jetpack (Iron Jetpacks), Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
+| 6 | Half-Life | A Meridian bunker at the bottom of a Dungeon Crawl dungeon, explored in a Hazmat suit. Schematic: in the bunker's upper rooms | The bunker's sealed reactor hall: radiation, and a door that takes a Nether Star, so players summon the Wither for it | Mekanism tin and chemical tanks, plastics; refined obsidian, Ultimate Control Circuits and the Osmium Compressor, which the fuel line's Isotopic Centrifuge and Chemical Dissolution Chamber need; sulfuric and hydrofluoric acid and fissile fuel, the line run by a Super Factory Manager from a programmed disk the quest gives (John's call); a fission reactor and turbine in the mining dimension, which opens here, with a Quantum Entangloporter to send the power home (see [Half-Life notes](#half-life-notes)); waste reprocessing; MFFS force fields to cage the Wither | Leadheart Filter |
 | 7 | Halcyon | Through a Meridian Waygate, rebuilt and powered by chapter 6's reactor, to the Meridian's own world, where the storms never stop. Players gather storm remnants and build a Weather Controller (see [Halcyon](#halcyon)). Schematic: in a storm cellar under a ruined Meridian town | The Maelstrom, a storm that never ends over the ruins of the engine that became Entropy: EF5 tornadoes, a hurricane's eyewall and earthquakes that open the ground to the void | Storms' Weather Radar, Tornado Siren and Weather Controller | Stormeye Anchor |
 | 8 | Beyond the Sky | A Stellaris rocket and space suit, and the Moon. Schematic: at a Meridian lander on the Moon | Ada Vane's workshop on the far side of the Moon, and [the Breach](#the-breach): Entropy drains the power from everything nearby | Dragonsteel armor; a fusion reactor, antimatter (SPS) and the MekaSuit; the Uplink, Flux Network Recreated, and an off-world base joined to home with an Iron Vault Advanced Wireless Hub | Dynamo Heart |
 | 9 | The Deep Archive | The edge of the Deep Dark, where sculk sensors can be taken with silk touch. Schematic: at a Meridian survey camp on the Deep Dark's edge, outside the city | Dov Arkell's Archive inside an Ancient City: darkness, sculk shriekers and the Warden, whose sonic boom gets through even a MekaSuit | Refined glowstone, Iron Vault's Advanced Autocrafter | Lumen Lens |
@@ -505,6 +505,13 @@ and wear, so a sword enchanted early keeps its enchantments all the way up, into
 | Atomic Disassembler (Mekanism) | Mekanism's recipe with a dragonsteel sword in the middle, its atomic alloy moved beside the handle | 32 charged (21) |
 | Meka-Tool (Mekanism) | Mekanism's own recipe round the Atomic Disassembler, keeping its enchantments | 32 charged, 64 with Attack Amplification (5, 37) |
 | Eternal Blade | The Meka-Tool and two Eternium Ingots, in the Eternal Forge | 10,000 |
+
+**In the quests,** every sword has its own quest, in the chapter where its material turns up, each depending on the
+sword before it (John's call): copper in the prologue, iron, cloggrum and utherium, diamond (in chapter 3 the illagers
+wait for it, after the diamond armor), netherite, the five Mystical Agriculture swords, dragonsteel, then the Atomic
+Disassembler, which the Meka-Tool quest waits for. Tools and bows sit beside them: a bow in the prologue, cloggrum tools
+(the ones the Forgotten Guardian's ingots upgrade), the diamond pickaxe before the obsidian, and Mystical Agriculture's
+Inferium tools and bow before the End, the tools made from netherite ones (John's call; the sickle and scythe, which have no netherite tier, from diamond ones and a netherite ingot) and the bow from a bow.
 
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
 mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
@@ -1218,6 +1225,7 @@ and its return at half all work as described. Until the Gate is built, commands 
   fallen.
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
+- `/eternalblade fold wake`: opens Ada's cell, as a Block of Eternium would (only once Entropy is down).
 - `/eternalblade fold ending [players]`: plays the ending for them now, to see it again or test it.
 - `/eternalblade fold finish`: in the Fold, fells its Entropy at once, whatever its body, as if the Blade of whoever
   runs it had struck the last blow, and plays the finishing move with them as the hero (see [The finishing
@@ -1554,14 +1562,22 @@ from the same list of mods.
   most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9;
   the prompts they were made from are in `PROMPTS.md` there), and the last is the pack's key art.
   A card with no painting falls back to a pixel-art drawing.
-- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eight tracks and two stings made on Suno with
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), fourteen tracks and four stings made on Suno with
   John's Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
   vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
   telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
   Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
   ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
-  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
-  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
+  the Fold from the moment the player arrives while Entropy stands (the Fold's state says so twice a second, before
+  its bar comes up; the bar asks for boss music too, as the Ender Dragon's does), and **"Part 2"**, harder, once the
+  crystals have lit again at half its body, stopping once Entropy falls or the player leaves the Fold, with
+  twenty seconds' quiet after; the Fold's own, quieter, the rest of the time there; Ada's theme from the moment her
+  cell opens until the player leaves the Fold, when the ending takes over (a change of dimension stops the game's
+  sounds); and three for places only the server knows about, told to each player's game once a second
+  (`story/MusicPlaces`), over and over while they're there and stopping, with twenty seconds' quiet, when they leave or
+  it's done: **"Breach"** while a Breach Stabilizer within 48 blocks holds its crack open, **"Maelstrom"** within 320
+  blocks of the Maelstrom's eye while the engine's heart still beats, and **"Archive"** within 40 blocks of Dov
+  Arkell's door; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
   at the pace that brings "The End" up 25 seconds before the song ends and stays until it has (the credits list every
   mod in the pack, two to a row, from `mods/*.pw.toml`: run `gen_data.py` again when the mods change). The telling and
   the ending play their songs themselves (`client/ScreenSong`), from the top, with nothing else under them and a
@@ -1571,9 +1587,11 @@ from the same list of mods.
   Underground; after dark: Night; otherwise Day), as far apart as vanilla's and never cutting a song off. Elsewhere,
   vanilla's game music plays as before. The vault's sting, six seconds, plays the first time each vault door is
   opened in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks; the journal's, seven seconds,
-  the first time each player gets each Meridian journal or the Forge's plans (their hidden Codex advancements). Both
-  play on the Music slider over whatever else is playing, and never over each other: one that comes due while the
-  other plays waits for it to end (`story/Stings`). `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
+  the first time each player gets each Meridian journal or the Forge's plans (their hidden Codex advancements); a
+  Relic's, five seconds, whenever one is crafted; and the Blade's, nine seconds, when the Eternal Forge finishes the
+  Eternal Blade, for everyone within 24 blocks. They play on the Music slider over whatever else is playing, and
+  never over each other: one that comes due while another plays waits for it to end, and the same one twice in a
+  row (a stack shift-clicked out of the grid) plays once (`story/Stings`). `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
   `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at
   -15 to -17) and writes it as Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one
@@ -1662,7 +1680,8 @@ from the same list of mods.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
-  lava cistern under their feet).
+  lava cistern under their feet). It counts as one of the world's vaults from then on (in the list, and for the
+  Archive's music).
 
 - **Halcyon** (`halcyon/`; the world itself is data from `tools/gen/halcyon.py`): the dimension with its ground,
   floating islands and their ruins, and endless dusk. Also:

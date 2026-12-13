@@ -88,9 +88,9 @@ artifact is finished. A bright piano plays the first few notes of the main theme
 and a quick, warm swell of strings that resolves on a full major chord and rings out. Magical and rewarding, but brief.
 No vocals, no drums.
 
-## Still to make
+## The rest
 
-Thirteen more, for fifteen downloads (five are made: the mining, day, night and underground tracks and the journal's sting): keep two for retakes (a sting that runs long, a loop with a jump in it). Make the
+Thirteen more, all made, for fifteen downloads, keeping two for retakes (a sting that runs long, a loop with a jump in it). Make the
 variations from the main theme with Suno's cover or extend feature, as before, so the melody carries over; the second
 phase of the fight is made from "Cracked Violet Stone" instead. A track that repeats (marked "loops") should end as it
 began, with no big finale, so it can start again without a jump. Each needs wiring up once it's here; where it plays
@@ -99,6 +99,8 @@ is the plan.
 ### Story moments
 
 #### ada.mp3: Ada's theme, from her cell opening until the ending
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** intimate instrumental, music box and solo piano, soft cello, warm pads, tender, hopeful, 66 bpm, video game
 soundtrack
@@ -112,6 +114,8 @@ never grand. No vocals, no drums. About two minutes, ending softly on a held cho
 
 #### fold.mp3: the Fold, outside the fight (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** dark ambient, deep drones, distant metallic resonances, sparse detuned piano, eerie, still, 50 bpm, video
 game soundtrack
 
@@ -123,6 +127,8 @@ Uneasy and lonely, never loud, with no beat. No vocals, no drums. About three mi
 start.
 
 #### entropy2.mp3: the fight's second half, once the crystals light again (loops)
+
+Made on Suno with a Pro plan, from this prompt.
 
 Make this one from entropy.mp3 with Suno's cover or extend feature.
 
@@ -137,6 +143,8 @@ desperate but heroic. No lyrics; wordless choir only. About three minutes, at fu
 
 #### blade.mp3: the sting, when the Eternal Forge finishes the Eternal Blade
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** short orchestral fanfare, full brass, soaring strings, choir, bells, timpani roll, triumphant, legendary,
 video game reward sound
 
@@ -146,6 +154,8 @@ by full brass and choir, with bright bells ringing over it, resolving on a huge,
 fades. The biggest reward in the game: awe and triumph. No lyrics; wordless choir only.
 
 #### relic.mp3: the sting, when a Relic is made
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** short magical cue, bright celesta, plucked harp, soft string swell, wonder, video game item reward sound
 
@@ -158,6 +168,8 @@ drums.
 
 #### breach.mp3: the Breach, while a Breach Stabilizer holds its crack open (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** tense electronic orchestral, ticking pulse, low strings ostinato, metallic percussion, rising synths,
 suspense, defend the machine, 110 bpm, video game soundtrack
 
@@ -169,6 +181,8 @@ battle: this is a first glimpse of the enemy. No vocals. About three minutes, st
 
 #### maelstrom.mp3: the Maelstrom in Halcyon, near the engine's ruins (loops)
 
+Made on Suno with a Pro plan, from this prompt.
+
 **Style:** stormy orchestral, roaring low brass, churning strings, mechanical rhythmic percussion, wind and thunder
 textures, urgent, epic, 100 bpm, video game soundtrack
 
@@ -179,6 +193,8 @@ breaks through on horns now and then, defiant, before being swept away. Thunder 
 and huge. No vocals. About three minutes, the same intensity at the end as at the start.
 
 #### archive.mp3: Dov Arkell's Archive, deep in an Ancient City (loops)
+
+Made on Suno with a Pro plan, from this prompt.
 
 **Style:** dark ambient, very quiet, low sustained cello, soft choir pad, distant chimes, deep reverb, reverent,
 hushed, 55 bpm, video game soundtrack

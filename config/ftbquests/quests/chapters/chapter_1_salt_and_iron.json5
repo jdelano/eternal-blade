@@ -380,6 +380,48 @@
 			]
 		},
 		{
+			id: "2E4B5C8BC88F68A0",
+			x: 5,
+			y: -5,
+			dependencies: ["5CE5E252D8C085D4", "5A31BB368CAD2B84"],
+			tasks: [
+				{
+					id: "6651FDF986D3992B",
+					type: "item",
+					item: {
+						id: "minecraft:iron_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "05048108EFB2CCB7",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "0FD6328F70AC528C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "66CEF2980A985162",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "71460EA22700ED05",
 			x: 6.25,
 			y: 0,

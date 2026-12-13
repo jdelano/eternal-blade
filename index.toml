@@ -78,35 +78,35 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_salt_and_iron.json5"
-hash = "28ae4959f14d90f2dc5cc1c8c4aedaafa9a9938ca5d67e8db633e455642a3fa8"
+hash = "17627bbc5c5b15f663edb08e9021cd9ab718c40f0ec20fd2164a3a4539f35aa8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "bb7f30097e6d05d88ed8cbdf90c781ac2664f9b6f2c1ece67ada9ce8fdd37a9a"
+hash = "ae1b50ffdadb4eda288355121c4b3b5a26c9feb2bad8c18cbca88d909dd55242"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
-hash = "4e9d116d2b96d1f7b7964975008b46ca340322e47dc662fa836a99beff58955d"
+hash = "f7ef2dd8e8015ebcbc3b3b76bb10747c6fd7ebf6b48174ed772ca37afc0fc8b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "3e56b2f6dabcd25c1088fd2a7be9b11038be78357310b667cd540413f8f9289c"
+hash = "2af8f1a8ceb32341ca8ac8e9617b8a6140c11730122f0031b531ea8fc7c177b1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
-hash = "821da75c8a35fe2fa4d32bbdd5e06b7315a2e35ce030f5cd7b1b65263de8c2ad"
+hash = "a5ac6a0a5b8a2c2589e0ddfa0451fbfcc70b6b20b9184d62f813ff8b00f21ccb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "1905e5c9396cb367b3cf47671b4f03dc384d174b4b58d5670654ff9f6b432839"
+hash = "b0e77e4e0c9f58612dcd68164f51b479bdef2933691db8e0402e2430e2d959f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "f215be5d09891c212d6fd95da873fc862b6449eba324b2d40b2576c03a3731a4"
+hash = "90391ae5e7b29be76b37cd80dd4b4e87f36a9a7938322142e29be5fa856289a4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "aad163ea0dc4661f980565f60ee034db992050843f8dbb17b1e534b0b6ff66fd"
+hash = "03c217d41f8f2ff3127bce257950f2970c98e0619f24b1073a17d5e10e123048"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
@@ -126,7 +126,7 @@ hash = "94e7403dd5d2a62e15f9309f93f88d57acbecb2abaf6dd6f840f53fa4ab2d64e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "7433a45f3eeb003cac17e39fcabaabd62e21a06f83666ed0ae815cce16a65c5e"
+hash = "7212721d80df0174a8412d340ae697a6df11a43bd0391ec3285c57affcc317bf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/the_exchange.json5"
@@ -142,35 +142,35 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "94f172724c6c33d804d4bacd2977c28318042fb702616dbaf6ddd8f816ee9e3d"
+hash = "e3f915f389c07139b233dd2a307b737ca737271edc41caa38f4b8de5d1173f0d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "7d92d4fdcfc8f895f0b110fc01344f31289771fd8ca36d5bff7991115fd3d1a3"
+hash = "c18a4e3614ea522e866af20c68909a38c3c2a225a99c28c2eab938314efd0f36"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "079234f657e89a48b27294f0e7d7f5e0c85e34b512ea35fdc2393ff90d6926c9"
+hash = "f0db9fd6cd4ea936627b2885518de6bd37e23ba0f59e1f7a313292e1b2406aec"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "03fca2262cb0e4572310c21c868a7ce6e3e33028159bc9e1ab9580cf154b0de7"
+hash = "05068721adea7cfce388eceec73a39df42c8d1ff8aab3980e4258d2d70124c63"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "691f5e0ce8164c5ff313a68a18b189d1968347bb04e4ae9a96bd3faff05f1974"
+hash = "c08b3f9bed91da9bda64f3131cdb7f16636367be1263063e478e1013c0fe4f0b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "975622aa70008ca814c781c2014521b0e701ff2fb8d9ed1bb4904bd7be9b3182"
+hash = "6c82a691acef6da8f376b311e3ce37de4d11e9e6d275dcd91bc364747c95ec1e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "bd520670753e00462534893c3af9a05e8d1a640a39bbf73ce4c5d2f01525138d"
+hash = "8b88b75b941f456d32f85c719becb1194b01756c566006d00d85be80f8238cd7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "c3176f0ec7bd2d9e480f044e1337f88a7e6452f8edd7d8c192aa7891a03d5d96"
+hash = "6c90ef4f5b7171314aa5095bc2c6c2e21b14a1f2b823bfd5e5b4c65710930ab0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
@@ -190,7 +190,7 @@ hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"
-hash = "d4dd497efe64a9bb25dda7869362489c8e0069dbd100cb2a51f8bb46484eacb0"
+hash = "1cc1e85e8f8cc2008eaabd23f90ecd0fef5eb8a7609eb6352f00236ba1541b9c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/the_exchange.json5"
@@ -497,6 +497,10 @@ file = "kubegroovy/data/mysticalagriculture/recipe/augment/flight.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_axe.json"
+hash = "989a8896a9b1cefe525f94b88756114a7e9d9286c0df0325ad5b30a04ec54404"
+
+[[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_boots.json"
 hash = "a1e02ca6c73c1044a9756dbed3b5eb36fa53069e0818577cd43797b6c674319a"
 
@@ -509,8 +513,32 @@ file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_helmet.json"
 hash = "c6d228056d182599ad07609e0df454248cc84047e03d48cbba22e44888eb7a1e"
 
 [[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_hoe.json"
+hash = "7d87d1bd33c44a554e28307d9803503fc1b467907ad09b421fff8716f0c9250a"
+
+[[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_leggings.json"
 hash = "9621c2765bdc6cd1d0006dc0324bcf2a3eec3a6ceb31e38be0bb5216110bc2bc"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_pickaxe.json"
+hash = "9562f9a7c36009e56c110bef21404639e3ce837a3c6eaec99f3825cf429e0c1b"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_scythe.json"
+hash = "d877b7928aa71a4fa90b65e37b7940381af3a2bd2cf1de7dea4fd521c43b8972"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_shovel.json"
+hash = "26bdea995b62ffe5c98e69c8ebad56fc02085768209b8a52a4d172011713e531"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sickle.json"
+hash = "87926d9b54fb3300fef03cedf53e2becd7169f91ef068059d8dfe3dd8cabdbcc"
+
+[[files]]
+file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_spear.json"
+hash = "2838b65d2276eea6d5f468c74ff8effd99eb73a5faeb2bf1b991eb808c10d888"
 
 [[files]]
 file = "kubegroovy/data/mysticalagriculture/recipe/gear/inferium_sword.json"

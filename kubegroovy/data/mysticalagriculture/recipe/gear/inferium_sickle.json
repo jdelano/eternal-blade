@@ -1,0 +1,19 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "ISI",
+    "NG "
+  ],
+  "key": {
+    "G": "mysticalagriculture:inferium_gemstone",
+    "I": "mysticalagriculture:inferium_ingot",
+    "S": "mysticalagriculture:diamond_sickle",
+    "N": "#c:ingots/netherite"
+  },
+  "result": {
+    "id": "mysticalagriculture:inferium_sickle"
+  }
+}

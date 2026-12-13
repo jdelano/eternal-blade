@@ -281,6 +281,7 @@ public final class Fold {
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))
                         .then(Commands.literal("finish").executes(context -> finish(context.getSource())))
+                        .then(Commands.literal("wake").executes(context -> wake(context.getSource())))
                         .then(Commands.literal("ending")
                                 .executes(context -> ending(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
@@ -298,6 +299,17 @@ public final class Fold {
             if (enter(player)) count++;
         }
         return count;
+    }
+
+    /** Opens Ada's cell, as a Block of Eternium would: only once Entropy is down, and only while it's sealed. */
+    private static int wake(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        ServerLevel fold = level(source.getServer());
+        if (fold == null) {
+            source.sendFailure(Component.translatable("message.eternalblade.fold.missing"));
+            return 0;
+        }
+        return FoldArena.get(fold).offerKey(fold, player) ? 1 : 0;
     }
 
     /** Plays the ending for them now, as if they had just brought Ada home, to see it again. */

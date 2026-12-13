@@ -1319,6 +1319,90 @@
 			]
 		},
 		{
+			id: "608242929AEACA9A",
+			x: 0,
+			y: 7.5,
+			dependencies: ["208FFF63D07C5BCE", "1D364DDBA743A75C"],
+			tasks: [
+				{
+					id: "5A5FB2E32536A3CD",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:imperium_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "11FB80C6063ECB44",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:imperium_essence",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1EA8DC4B21A2A8C8",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "050C049D6D707907",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "731447A10210CBF2",
+			x: 1.75,
+			y: 9,
+			dependencies: ["4B3ECA4FAA07DFE6", "608242929AEACA9A"],
+			tasks: [
+				{
+					id: "43E5E6BED25B3E8A",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:supremium_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "400D5D6B4CBE9637",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:supremium_essence",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0F4CE9707497A006",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "5A25C469074F1C0E",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "5E5414A90A345998",
 			x: 3.5,
 			y: 7.5,
@@ -1363,7 +1447,7 @@
 		},
 		{
 			id: "08231979C484B2F5",
-			x: 2.25,
+			x: 3.5,
 			y: 9,
 			dependencies: ["4B3ECA4FAA07DFE6"],
 			optional: true,

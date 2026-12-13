@@ -261,6 +261,100 @@
 			]
 		},
 		{
+			id: "62686ECF415BBF7D",
+			x: 18.5,
+			y: -4.5,
+			dependencies: ["0B011876F431567F", "2E4B5C8BC88F68A0"],
+			tasks: [
+				{
+					id: "4B5828E09A0329D3",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "453CCD14E4A2CB7A",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_ingot",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "306A2E329A03A59D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "4B8732F745910144",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0106BA3386300210",
+			x: 16.75,
+			y: -4.5,
+			dependencies: ["0B011876F431567F"],
+			optional: true,
+			tasks: [
+				{
+					id: "0E6ACD52BBCA6220",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "182FB27628A155CC",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_axe",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "66FB951A5BFB35BF",
+					type: "item",
+					item: {
+						id: "undergarden:cloggrum_ingot",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "2B350A16FFF1D8CE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1DFB88D359E033F3",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "31F5589E489426EA",
 			x: 26.25,
 			y: -3,
@@ -329,6 +423,51 @@
 					id: "71F4415FF3B6146F",
 					type: "xp_levels",
 					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "150C65D3D7CCBEF4",
+			x: 26.25,
+			y: -4.5,
+			dependencies: ["31F5589E489426EA", "62686ECF415BBF7D"],
+			dep_control_pts: {
+				"62686ECF415BBF7D": [21.5119, -4.0714, 24.0952, -4.0714]
+			},
+			tasks: [
+				{
+					id: "05DCE88DE5B8F4D9",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "701DD599E6CFAE2F",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_crystal",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "2EF05482FA98D348",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "7C48DA043F98D302",
+					type: "xp_levels",
+					xp_levels: 2
 				}
 			]
 		},

@@ -5,7 +5,9 @@ import dev.eternalblade.recipe.ForgingRecipe;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModRecipes;
+import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.relic.Relic;
+import dev.eternalblade.story.Stings;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -226,6 +228,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
         } else {
             level.playSound(null, pos, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0f, 1.0f);
+            if (made.is(ModItems.ETERNAL_BLADE.get())) Stings.playNear(level, pos, ModSounds.BLADE_FORGED, Stings.BLADE_TICKS);
             level.playSound(null, pos, made.is(ModItems.ETERNAL_BLADE.get()) ? SoundEvents.TRIDENT_RETURN
                     : made.is(ModItems.ETERNIUM_PAXEL.get()) ? SoundEvents.ANVIL_USE
                     : made.getItem() instanceof EternalArmorItem ? SoundEvents.ARMOR_EQUIP_NETHERITE.value() : SoundEvents.TOTEM_USE,
