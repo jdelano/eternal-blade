@@ -462,11 +462,6 @@
 			tasks: [
 				{
 					id: "5A89C9C94D88DB4B",
-					type: "structure",
-					structure: "minecraft:ancient_city"
-				},
-				{
-					id: "2BFDC701884822EB",
 					type: "item",
 					item: {
 						id: "eternalblade:forge_plans",

@@ -268,7 +268,11 @@ def relic_quest(c, rid, name, x, y, desc, deps, rewards=()):
 def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
     """The chapter's vault. Its chest holds the next journal, or in the last chapter the Forge's plans, each of which
     reveals a square of the Codex; the quest is done when you have it. Vaults the mod doesn't build yet (built=False)
-    give it as the quest's reward instead."""
+    give it as the quest's reward instead.
+
+    No task asks players to be at the vault's place: FTB Quests checks a place only while the quest is open, so a
+    player who took the journal before finishing the quests before it would have to go back (it held chapter 3 shut
+    for John's family). The journal comes only from the vault's chest, so holding it is enough."""
     paper = EB + (f"journal_{n + 1}" if n < 9 else "forge_plans")
     if n < 9:
         inside = "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."
@@ -489,7 +493,7 @@ vault_quest(c, 1, 32.25, 0, "Beneath the Monument", [
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor.",
     "",
     "Take a shield in your off hand. When a guardian's beam locks on and starts to brighten, face it and raise the shield: it stops most of the hit."],
-    [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
+    [], ["relic"])
 c.q("guardian_farm", 32.25, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -694,7 +698,7 @@ relic_quest(c, "purity_censer", "Purity Censer", 28, 4.5, [
     ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
 vault_quest(c, 2, 31, 0, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
-    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor", "forgotten_seeds"])
+    [], ["relic", "utherium_armor", "forgotten_seeds"])
 # Growing the Guardian's nuggets, as there's only one Forgotten Guardian to a catacomb. It comes before the vault, on the
 # seeds' row (John's call, so they don't get forgotten), though the vault's journal is what reveals the Blend's Forgotten
 # Nugget square. It gives its own reason and never names the Codex or the Blend. The crop is the companion mod's, in
@@ -948,7 +952,7 @@ relic_quest(c, "last_breath_locket", "Last Breath Locket", 19.25, -3, [
     ["golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 3, 21, 0, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
-    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
+    [], ["relic", "map"])
 c.q("evokers", 23.5, 0, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
@@ -1127,7 +1131,7 @@ relic_quest(c, "ember_core", "Ember Core", 23.25, -3, [
     ["netherite_armor", "circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 4, 26, -3, "The Lava Sea", [
     "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],
-    [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
+    [], ["relic"])
 
 # The fortress
 c.q("blazes", 28.25, -4.5, "Blazes", [
@@ -1336,7 +1340,7 @@ c.q("farm", 3.5, 1.75, "A Bigger Essence Farm", [
     "Time to grow the essence farm you started in the Undergarden chapter. The armor takes 32 essence, and every tier after it takes four times as much of the tier below.",
     "",
     "The machines below make it bigger and faster: a Harvester Pylon to harvest it, Growth Accelerators to speed it up, and planters to grow a crop in a box."],
-    [item("mysticalagriculture:inferium_essence", 256)], deps=["chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
+    [item("mysticalagriculture:inferium_essence", 256)], deps=["prosperity", "chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
 c.q("harvester", 5.25, 1.75, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
@@ -1381,7 +1385,7 @@ relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 28.5, 0.5, [
     ["elytra", "circuit", "energized"])
 vault_quest(c, 5, 31.25, 0, "The Roost", [
     "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
-    [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
+    [], ["relic"])
 
 # Ice and Fire's dragons
 c.q("slayer", 33.5, 0, "Dragon Slayer", [
@@ -1836,7 +1840,7 @@ relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     ["schematic", "plastics", C5 + "reinforced", C5 + "circuit"])
 vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
-    [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["wither"])
+    [], ["wither"])
 # Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
 c.q("tiered_crystals", 1.75, 1.5, "Tiered Crystals", [
     "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
@@ -2379,7 +2383,7 @@ relic_quest(c, "lumen_lens", "Lumen Lens", *P["relic"], [
     ["sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
 vault_quest(c, 9, *P["vault"], "The Archive", [
     "Find an ancient city. In its middle, near the great portal, deepslate stairs lead down into the Archive's reading room. The sculk has got into it: its shriekers can still call the Warden. Set the Warden's tendril in the sculk lock before the vault door, and the door opens for the Lumen Lens."],
-    [structure("minecraft:ancient_city", "Enter an ancient city")], ["warden"])
+    [], ["warden"])
 
 # The city
 c.q("warden", *P["warden"], "The Warden", [
@@ -3044,6 +3048,36 @@ def pay_out():
             q["rewards"] = [r for r in q["rewards"] if r[0]["type"] != "xp_levels"] + extra + xp
             total += marks
     return total
+
+# Every quest in a chapter comes after the chapter's first quest (its journal; the finale's, Where the Fold Is), so
+# nothing in a chapter shows before the chapter opens. A quest whose only dependencies are in earlier chapters would
+# (chapter 5's essence farm once showed up as soon as chapter 2's was done), so this stops the build.
+def check_openings(chapters):
+    quests = {f"{c.key}/{q['key']}": q for c in chapters for q in c.quests}
+    def deps_of(chapter, q):
+        return [d if "/" in d else f"{chapter}/{d}" for d in q["deps"]]
+    owner = {f"{c.key}/{q['key']}": c.key for c in chapters for q in c.quests}
+    memo = {}
+    def behind(qid, opening):
+        key = (qid, opening)
+        if key not in memo:
+            memo[key] = False
+            if qid == opening:
+                memo[key] = True
+            elif qid in quests and quests[qid]["deps"]:
+                ds = deps_of(owner[qid], quests[qid])
+                memo[key] = (all if quests[qid]["any_dep"] else any)(behind(d, opening) for d in ds)
+        return memo[key]
+    for c in chapters:
+        if c.key.startswith("chapter_"):
+            opening = f"{c.key}/journal"
+        elif c.key == "finale_the_fold":
+            opening = f"{c.key}/coordinates"
+        else:
+            continue
+        early = [q["key"] for q in c.quests if not behind(f"{c.key}/{q['key']}", opening)]
+        assert not early, f"{c.key}: these can show before the chapter opens: {early}"
+check_openings(ch)
 
 # John's own wording, which wins over the text above (see the file's header).
 apply_text_overrides(ch, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quest_text.toml"))

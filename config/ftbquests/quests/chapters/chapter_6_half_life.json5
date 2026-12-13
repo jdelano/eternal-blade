@@ -3212,11 +3212,6 @@
 			tasks: [
 				{
 					id: "0E312692309F15ED",
-					type: "structure",
-					structure: "dungeoncrawl:dungeon"
-				},
-				{
-					id: "426BC99B932828F9",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_7",

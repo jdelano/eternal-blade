@@ -1169,11 +1169,6 @@
 			tasks: [
 				{
 					id: "3043DE0A1C08B995",
-					type: "structure",
-					structure: "minecraft:fortress"
-				},
-				{
-					id: "6DFB3D344A45A39F",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_5",

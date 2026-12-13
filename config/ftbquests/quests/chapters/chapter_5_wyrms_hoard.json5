@@ -1563,7 +1563,7 @@
 			id: "1DC36BBB80A26DA8",
 			x: 3.5,
 			y: 1.75,
-			dependencies: ["4F232FA0E73C4167"],
+			dependencies: ["10918563C427A1D2", "4F232FA0E73C4167"],
 			icon: {
 				id: "mysticalagriculture:inferium_farmland",
 				count: 1
@@ -2141,11 +2141,6 @@
 			tasks: [
 				{
 					id: "7C045BC9E44A4012",
-					type: "structure",
-					structure: "#eternalblade:dragon_roosts"
-				},
-				{
-					id: "7585BCC952132B25",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_6",

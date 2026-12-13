@@ -2259,11 +2259,6 @@
 			tasks: [
 				{
 					id: "74F4EC1B18C8269B",
-					type: "structure",
-					structure: "minecraft:monument"
-				},
-				{
-					id: "7E3B796200834E3E",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_2",

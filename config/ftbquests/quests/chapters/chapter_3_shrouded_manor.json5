@@ -1794,11 +1794,6 @@
 			tasks: [
 				{
 					id: "1E571CFE0DD01BB0",
-					type: "structure",
-					structure: "minecraft:mansion"
-				},
-				{
-					id: "0A13E1B72B02EA75",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_4",
