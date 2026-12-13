@@ -1218,6 +1218,7 @@ and its return at half all work as described. Until the Gate is built, commands 
   fallen.
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
+- `/eternalblade fold wake`: opens Ada's cell, as a Block of Eternium would (only once Entropy is down).
 - `/eternalblade fold ending [players]`: plays the ending for them now, to see it again or test it.
 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it (with
@@ -1549,14 +1550,17 @@ from the same list of mods.
   most). The cards are drawn by `tools/gen/intro_art.py` from paintings in `tools/gen/intro/` (cards 1 to 9;
   the prompts they were made from are in `PROMPTS.md` there), and the last is the pack's key art.
   A card with no painting falls back to a pixel-art drawing.
-- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eight tracks and two stings made on Suno with
+- **The pack's music** (`client/ThemeMusic`, `registry/ModSounds`), eleven tracks and four stings made on Suno with
   John's Pro plan, which gives a commercial licence for songs made while subscribed: the main theme, **"Blocks at Dusk"**, in place of
   vanilla's menu music (the title screen and every other screen shown with no world loaded) and under the legend's
   telling; Halcyon's, **"Islands at Dusk"**, the theme slower and lonelier, in place of vanilla's game music while in
   Halcyon (taking over within half a minute of arriving, as the End's does, and coming back a minute or few after it
   ends; underwater, vanilla's underwater music still plays); the fight's, **"Cracked Violet Stone"**, over and over in
-  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), stopping once the bar goes
-  or the player leaves the Fold; and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
+  the Fold while Entropy's bar is up (it asks for boss music, as the Ender Dragon's does), and **"Part 2"**, harder,
+  once the crystals have lit again at half its body, stopping once the bar goes or the player leaves the Fold, with
+  twenty seconds' quiet after; the Fold's own, quieter, the rest of the time there; Ada's theme from the moment her
+  cell opens until the player leaves the Fold, when the ending takes over (a change of dimension stops the game's
+  sounds); and the ending's, **"The Final Homecoming"**, under the closing text, which scrolls
   at the pace that brings "The End" up 25 seconds before the song ends and stays until it has (the credits list every
   mod in the pack, two to a row, from `mods/*.pw.toml`: run `gen_data.py` again when the mods change). The telling and
   the ending play their songs themselves (`client/ScreenSong`), from the top, with nothing else under them and a
@@ -1566,9 +1570,11 @@ from the same list of mods.
   Underground; after dark: Night; otherwise Day), as far apart as vanilla's and never cutting a song off. Elsewhere,
   vanilla's game music plays as before. The vault's sting, six seconds, plays the first time each vault door is
   opened in a world (`vault/VaultSeals` remembers which), for everyone within 24 blocks; the journal's, seven seconds,
-  the first time each player gets each Meridian journal or the Forge's plans (their hidden Codex advancements). Both
-  play on the Music slider over whatever else is playing, and never over each other: one that comes due while the
-  other plays waits for it to end (`story/Stings`). `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
+  the first time each player gets each Meridian journal or the Forge's plans (their hidden Codex advancements); a
+  Relic's, five seconds, whenever one is crafted; and the Blade's, nine seconds, when the Eternal Forge finishes the
+  Eternal Blade, for everyone within 24 blocks. They play on the Music slider over whatever else is playing, and
+  never over each other: one that comes due while another plays waits for it to end, and the same one twice in a
+  row (a stack shift-clicked out of the grid) plays once (`story/Stings`). `tools/gen/music/PROMPTS.md` has the prompt each was made from. The sources are in
   `tools/gen/music/`; `tools/gen/music.py` brings each to -20 LUFS (between vanilla's menu and game music; they came at
   -15 to -17) and writes it as Ogg Vorbis.
 - **The journals,** read in a book screen, and **the Codex** (Patchouli): picking up a vault's journal reveals one

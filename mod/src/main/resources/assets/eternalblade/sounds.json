@@ -78,5 +78,45 @@
         "stream": true
       }
     ]
+  },
+  "music.relic_made": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/relic",
+        "stream": false
+      }
+    ]
+  },
+  "music.blade_forged": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/blade",
+        "stream": false
+      }
+    ]
+  },
+  "music.entropy2": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/entropy2",
+        "stream": true
+      }
+    ]
+  },
+  "music.fold": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/fold",
+        "stream": true
+      }
+    ]
+  },
+  "music.ada": {
+    "sounds": [
+      {
+        "name": "eternalblade:music/ada",
+        "stream": true
+      }
+    ]
   }
 }

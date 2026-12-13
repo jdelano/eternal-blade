@@ -16,6 +16,10 @@ The tracks, and where they play (client/ThemeMusic):
 - journal: the sting, seven seconds, the first time a player gets each Meridian journal (story/Stings).
 - mining: the mining dimension's track.
 - day, night, underground: the overworld's own, mixed in with vanilla's game music by where the player is.
+- entropy2: the fight's second half, once the crystals have lit again at half Entropy's body.
+- fold: the Fold outside the fight.
+- ada: Ada's theme, from her cell opening until the player leaves the Fold.
+- relic, blade: the stings when a Relic is made and when the Eternal Forge finishes the Blade (story/Stings).
 
 usage: python3 -I tools/gen/music.py <pack dir> [--all]   (needs ffmpeg with libvorbis)
 """
