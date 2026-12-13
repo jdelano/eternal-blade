@@ -1686,7 +1686,10 @@ from the same list of mods.
     reactor hall's sealed door (`block/StarDoorBlock`), which a Nether Star opens for good. In the hall the reactor's
     core (`block/ReactorCoreBlock`) is still running: while Mekanism is loaded it keeps the radiation at 1,000 Sv/h at
     the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms), which a
-    Hazmat suit, the Radiation Shielding augment or the Filter keeps out. The vault is at the hall's far end.
+    Hazmat suit, the Radiation Shielding augment or the Filter keeps out. All three give Mekanism's full radiation
+    shielding, so no dose builds up: the Filter's from its Curios slot (`compat/mekanism/Radiation`), since blocking
+    only radiation's damage still let the dose drain hunger fast beside the core (John found this in game). The vault
+    is at the hall's far end.
   - **Dov Arkell (ancient city):** deepslate stairs from the city's floor, near the middle, down to a reading room of
     shelves the sculk has got into, with two shriekers that can still call the Warden, two sensors and candles. The
     vault is walled in books.
