@@ -1,8 +1,10 @@
 package dev.eternalblade.fold;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalArmor;
 import dev.eternalblade.breach.BreachStabilizerBlockEntity;
+import dev.eternalblade.entropy.Entropy;
 import dev.eternalblade.registry.ModAttachments;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -278,6 +280,7 @@ public final class Fold {
                         .then(Commands.literal("reset").executes(context -> reset(context.getSource(), false))
                                 .then(Commands.literal("story").executes(context -> reset(context.getSource(), true))))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))
+                        .then(Commands.literal("finish").executes(context -> finish(context.getSource())))
                         .then(Commands.literal("ending")
                                 .executes(context -> ending(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
@@ -372,6 +375,26 @@ public final class Fold {
         else source.sendSuccess(() -> Component.literal((finish ? "Finished the reading of " : "Charged ") + found + " Breach Stabilizer"
                 + (found == 1 ? "" : "s") + "."), true);
         return found;
+    }
+
+    /**
+     * Fells the arena's Entropy at once, whatever its body, as if the Blade of whoever runs it had struck the last blow:
+     * the finishing move plays with them as the hero. Its fall counts as any fall does.
+     */
+    private static int finish(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        if (!(player.level() instanceof ServerLevel fold) || !is(fold)) {
+            source.sendFailure(Component.literal("You have to be in the Fold, with Entropy standing there, to finish it."));
+            return 0;
+        }
+        Entropy entropy = FoldArena.get(fold).entropy(fold);
+        if (entropy == null || !entropy.isAlive()) {
+            source.sendFailure(Component.literal("There's no Entropy standing in the arena to finish: /eternalblade fold reset brings it back."));
+            return 0;
+        }
+        entropy.fellBy(player);
+        source.sendSuccess(() -> Component.literal("Entropy falls to " + player.getName().getString() + "'s Blade."), true);
+        return 1;
     }
 
     private static int info(CommandSourceStack source) {

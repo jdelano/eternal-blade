@@ -559,6 +559,13 @@ public class Entropy extends EntropyMonster {
 
     // --- The finishing move
 
+    /** Fells it at once, whatever its body, as if {@code player}'s Blade had struck the last blow (/eternalblade fold finish). */
+    public void fellBy(ServerPlayer player) {
+        if (!(level() instanceof ServerLevel level) || !isAlive()) return;
+        setHealth(0.0F);
+        die(level.damageSources().source(EternalBladeItem.DAMAGE_TYPE, player));
+    }
+
     /**
      * {@code player}'s Blade brought it down: it turns to face them, its constructs fall apart with it (and its thrown
      * stones and bolts), no one in the Fold comes to harm until the move is over, and every player there sees it.

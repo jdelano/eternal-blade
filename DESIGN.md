@@ -1219,6 +1219,10 @@ and its return at half all work as described. Until the Gate is built, commands 
 - `/eternalblade fold info`: the crystals, the window, whether the crystals have lit again at half, Entropy's body,
   whether it has ever fallen, and Ada's cell.
 - `/eternalblade fold ending [players]`: plays the ending for them now, to see it again or test it.
+- `/eternalblade fold finish`: in the Fold, fells its Entropy at once, whatever its body, as if the Blade of whoever
+  runs it had struck the last blow, and plays the finishing move with them as the hero (see [The finishing
+  move](#the-finishing-move)). Its fall counts as any fall does: the crystals go dark, Ada's cell can open, and whoever
+  hit it with the Blade gets a Core.
 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it (with
 no finishing move, since no player struck the blow).
@@ -1337,7 +1341,8 @@ the blow, wide for the fall, then circling slowly round it to end behind the her
 Entropy has more of the arena, and stays inside it. The HUD makes way for letterbox bars and the controls do nothing
 until it's over. Entropy's constructs fall apart the moment it falls (its thrown stones and bolts with them), and no
 player in the Fold can be hurt while it plays, so nothing ends it early. Entropy felled any other way (`/kill`) comes
-apart standing, as it always did.
+apart standing, as it always did. To see it without the fight, `/eternalblade fold finish` (game masters) fells Entropy at once by
+the Blade of whoever runs it.
 
 *Built* (`fold/Finisher.java` holds the timing and the hero's path, the same on the server and every player's game;
 `entropy/Entropy.java` plays it on the server; `client/fold/FinisherClient.java` the camera, HUD and the hero;
