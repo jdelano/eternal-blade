@@ -154,6 +154,11 @@ p.q("spiders", 7.5, 3, "Spiders of Every Kind", [
     "Spider Overhaul gives each part of the world its own spider: desert spiders, ice spiders that throw shards, jungle, swamp, taiga, birch and savanna spiders, mushroom spiders, ocean crabs, cavern spiders deep down and sculk spiders deeper still. They come out at night like any spider, and drop string: four string make a block of wool, if you'd rather not shear sheep for your bed."],
     [({"type": "kill", "entity": "minecraft:spider", "entityTypeTag": "spider_overhaul:spiders", "value": 3}, "Kill 3 of Spider Overhaul's spiders")],
     deps=["bed"], rewards=[levels(1)], optional=True, icon="minecraft:string")
+p.q("bow", 9, 3, "Bow and Arrows", [
+    "Three sticks and three string make a bow, and a flint, a stick and a feather make four arrows. Skeletons drop arrows too, and now and then their bow.",
+    "",
+    "A bow reaches what a sword can't: a creeper before it gets close, or something across a ravine."],
+    [item("minecraft:bow"), item("minecraft:arrow", 16)], deps=["spiders"], optional=True, rewards=[levels(1)])
 p.q("food", 10.75, -1.5, "A Hot Meal", [
     "Cook some meat in the furnace.",
     "",
@@ -185,6 +190,11 @@ p.q("copper_armor", 20.5, 1.5, "Copper Armor", [
     "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
     [item("minecraft:copper_helmet"), item("minecraft:copper_chestplate"), item("minecraft:copper_leggings"), item("minecraft:copper_boots")],
     deps=["copper_ingot"], rewards=[levels(2)], hide_lines=True)
+p.q("copper_sword", 20.5, 3, "Copper Sword", [
+    "Two copper ingots over a stick.",
+    "",
+    "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go, and its enchantments, name and wear come along. The line ends with the Eternal Blade, so start it here."],
+    [item("minecraft:copper_sword")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
 p.q("sand", 12.5, 4.5, "Sand", [
     "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],
     [tag("c:sands", 8, "Sand")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:sand")
@@ -298,6 +308,9 @@ c.q("iron_armor", 3.25, -6.5, "Iron Armor", [
     "Guardians' beams hurt, and so do the elder guardians' spikes. Each iron piece is its copper piece with iron ingots around it, filling the gap in the usual recipe; whatever was enchanted on the copper comes along."],
     [item("minecraft:iron_helmet"), item("minecraft:iron_chestplate"), item("minecraft:iron_leggings"), item("minecraft:iron_boots")],
     deps=["iron_ingot", "prologue/copper_armor"], rewards=[levels(3)])
+c.q("iron_sword", 5, -5, "Iron Sword", [
+    "Two iron ingots over your copper sword, where the stick would go. It hits a point harder, and whatever was enchanted on the copper comes along."],
+    [item("minecraft:iron_sword")], deps=["iron_ingot", "prologue/copper_sword"], rewards=[levels(2)])
 
 c.q("redstone", 6.25, 0, "Redstone", [
     "Redstone ore lies deep and needs an iron pickaxe. Each block drops several dust."],
@@ -513,12 +526,23 @@ c.q("cloggrum_armor", 18.5, -3, "Cloggrum Armor", [
     "Cloggrum boots also keep Scintling goo from slowing you down."],
     [item("undergarden:cloggrum_helmet"), item("undergarden:cloggrum_chestplate"), item("undergarden:cloggrum_leggings"), item("undergarden:cloggrum_boots")],
     deps=["cloggrum", "chapter_1_salt_and_iron/iron_armor"], rewards=[levels(3)])
+c.q("cloggrum_sword", 18.5, -4.5, "Cloggrum Sword", [
+    "Two cloggrum ingots over the iron sword. It hits harder than iron, and the enchantments come along."],
+    [item("undergarden:cloggrum_sword")], deps=["cloggrum", "chapter_1_salt_and_iron/iron_sword"], rewards=[levels(2)])
+c.q("cloggrum_tools", 16.75, -4.5, "Cloggrum Tools", [
+    "Cloggrum makes pickaxes, axes, shovels, hoes and spears in the usual shapes, with sticks.",
+    "",
+    "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in."],
+    [item("undergarden:cloggrum_pickaxe"), item("undergarden:cloggrum_axe")], deps=["cloggrum"], optional=True, rewards=[levels(1)])
 c.q("utherium_armor", 26.25, -3, "Utherium Armor", [
     "The cloggrum piece with Utherium Crystals around it. Utherium cuts deeper into rotspawn, and holds up better against them.",
     "",
     "The Censer burns away Brittleness, so wear the heaviest armor you can."],
     [item("undergarden:utherium_helmet"), item("undergarden:utherium_chestplate"), item("undergarden:utherium_leggings"), item("undergarden:utherium_boots")],
     deps=["cloggrum_armor", "utherium"], rewards=[levels(3)])
+c.q("utherium_sword", 26.25, -4.5, "Utherium Sword", [
+    "Two Utherium Crystals over the cloggrum sword, or over a forgotten one. Utherium cuts deepest into rotspawn, so carry it into the rot."],
+    [item("undergarden:utherium_sword")], deps=["utherium_armor", "cloggrum_sword"], rewards=[levels(2)])
 
 # Utherium: clusters, the Depths, the Infuser
 c.q("utheric", 17.5, -1.5, "Utherium Ore", [
@@ -748,7 +772,7 @@ c.q("outpost", 12.25, -3, "Pillager Outpost", [
     "Pillagers shoot crossbows: hold up a shield (right-click) to block the bolts. An axe hit knocks a shield down for a few seconds, though, and vindicators carry axes, so don't lean on one in the mansion.",
     "",
     "The captain carries a banner. Killing it drops an Ominous Bottle: drinking one brings a raid down on the next village you enter, and the later waves bring evokers."],
-    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["armor", "cartographer"], rewards=[levels(2)], icon="minecraft:crossbow")
+    [structure("minecraft:pillager_outpost", "Find a pillager outpost")], deps=["diamond_sword", "cartographer"], rewards=[levels(2)], icon="minecraft:crossbow")
 c.q("schematic", 14, -3, "The Locket's Schematic", ["Mirela's plans, in the chest at the top of the tower."],
     [item(EB + "schematic_locket")], deps=["outpost"], rewards=[levels(3)], shape="diamond")
 
@@ -794,28 +818,33 @@ c.q("map", 14, 0, "The Woodland Explorer Map", [
     icon="minecraft:filled_map")
 
 # Ready for the fight: enchanting
-c.q("paper", 5.25, 2, "Paper", [
+c.q("paper", 7, 2, "Paper", [
     "Sugar cane grows on sand or dirt beside water. Three cane make three paper. Books take three each, and novice librarians and cartographers buy 24 for an emerald."],
     [item("minecraft:paper", 24)], deps=["obsidian"], rewards=[levels(1)])
-c.q("books", 7, 2, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
+c.q("books", 8.75, 2, "Books", ["Three paper and a piece of leather (cows drop it) make a book. The enchanting table takes one, and every bookshelf three."],
     [item("minecraft:book", 4)], deps=["paper"], rewards=[levels(1)])
 c.q("diamonds", 1.75, 0, "Diamonds!", [
     "Diamonds are most common near the bottom of the world, around Y -58, and the Undergarden's depthrock and shiverstone hold diamond ore too. You need an iron pickaxe to mine them.",
     "",
     "This chapter takes about thirty: three for a diamond pickaxe, the only pickaxe that mines obsidian, two for the enchanting table, and 24 for a set of armor."],
     [item("minecraft:diamond", 3)], deps=["journal"], rewards=[levels(3)])
-c.q("obsidian", 3.5, 2, "Obsidian", [
+c.q("diamond_pickaxe", 3.5, 2, "Diamond Pickaxe", [
+    "Three diamonds across the top, two sticks down the middle. It mines obsidian, which nothing else does.",
+    "",
+    "Enchant it once the table is up, with Efficiency and Fortune: the better pickaxes later are made from a diamond one, and they keep its enchantments."],
+    [item("minecraft:diamond_pickaxe")], deps=["diamonds"], rewards=[levels(2)])
+c.q("obsidian", 5.25, 2, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
-    [item("minecraft:obsidian", 8)], deps=["diamonds"], rewards=[levels(1)])
-c.q("table", 8.75, 2, "Enchanting Table", [
+    [item("minecraft:obsidian", 8)], deps=["diamond_pickaxe"], rewards=[levels(1)])
+c.q("table", 10.5, 2, "Enchanting Table", [
     "A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.",
     "",
     "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too."],
     [item("minecraft:enchanting_table"), tag("c:gems/lapis", 9, "Lapis lazuli")], deps=["books"], rewards=[levels(2)])
-c.q("shelves", 10.5, 2, "Bookshelves", [
+c.q("shelves", 12.25, 2, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],
     [item("minecraft:bookshelf", 15)], deps=["table"], rewards=[levels(2)])
-c.q("dummy", 12.25, 2, "A Training Dummy", [
+c.q("dummy", 14, 2, "A Training Dummy", [
     "An armor stand on a hay bale makes a Training Dummy. Hit it and it shows the damage each blow does, so you can see what an enchantment or a new sword is worth before you meet an evoker. Right-click it with a stick to dress it in armor, and hit it with a stick to pick it back up."],
     [item("trainingdummy:dummy_spawner")], deps=["shelves"], optional=True, rewards=[levels(1)])
 c.q("armor", 3.5, -3, "Dressed for the Manor", [
@@ -824,15 +853,20 @@ c.q("armor", 3.5, -3, "Dressed for the Manor", [
     "Once the enchanting table is up, enchant it with Protection. Every set of armor from here to the end is crafted from this one, and the enchantments go all the way up."],
     [item("minecraft:diamond_helmet"), item("minecraft:diamond_chestplate"), item("minecraft:diamond_leggings"), item("minecraft:diamond_boots")],
     deps=["diamonds", "chapter_2_root_and_rot/utherium_armor"], rewards=[levels(3)])
+c.q("diamond_sword", 5.25, -3, "Diamond Sword", [
+    "Two diamonds over the utherium sword. Vindicators and evokers hit hard; hit back harder.",
+    "",
+    "Put Sharpness on it at the enchanting table. The enchantments go up the line with the sword, all the way."],
+    [item("minecraft:diamond_sword")], deps=["armor", "chapter_2_root_and_rot/utherium_sword"], rewards=[levels(2)])
 
 # Hostile Neural Networks
-c.q("learner", 5.25, 3.5, "Deep Learner", [
+c.q("learner", 7, 3.5, "Deep Learner", [
     "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
     [item("hostilenetworks:deep_learner")], deps=["obsidian"], optional=True, rewards=[levels(2)])
-c.q("framework", 7, 3.5, "Model Framework", [
+c.q("framework", 8.75, 3.5, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
     [item("hostilenetworks:blank_data_model")], deps=["learner"], optional=True, rewards=[levels(1)])
-c.q("evoker_model", 8.75, 3.5, "An Evoker Model", [
+c.q("evoker_model", 10.5, 3.5, "An Evoker Model", [
     "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
     "",
     "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
@@ -859,36 +893,36 @@ c.q("configurator", 0, 8.5, "Configurator", [
 
 # Ender pearls, from endermen at night: Hostile Neural Networks' Simulation Chamber (it runs the evoker model), Iron
 # Vault's wireless gear, a Dimensional Chest and Item Collectors. The pearls' line from the journal shows on hover.
-c.q("pearls", 5.25, 5, "Ender Pearls", [
+c.q("pearls", 7, 5, "Ender Pearls", [
     "Endermen drop ender pearls. They wander the overworld at night, tall and black, and they leave you alone unless you look one in the eye. Then it fights. Later, the Nether's blue warped forests are full of them, and piglins barter pearls too.",
     "",
     "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
     [item("minecraft:ender_pearl", 6)], deps=["obsidian"], rewards=[levels(1)])
-c.q("sim_chamber", 7, 5, "Simulation Chamber", [
+c.q("sim_chamber", 8.75, 5, "Simulation Chamber", [
     "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
     "",
     "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
     [item("hostilenetworks:sim_chamber")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("matrices", 8.75, 5, "Prediction Matrices", [
+c.q("matrices", 10.5, 5, "Prediction Matrices", [
     "Clay, four glass panes, an iron ingot and a gold ingot make a Prediction Matrix. Every simulation uses one, so keep the chamber's input slot stocked."],
     [item("hostilenetworks:prediction_matrix", 8)], deps=["sim_chamber"], optional=True, rewards=[levels(1)])
-c.q("antenna", 7, 6.5, "Wireless Antenna", [
+c.q("antenna", 8.75, 6.5, "Wireless Antenna", [
     "An ender pearl over a Vault Circuit, four iron ingots around it and a gold ingot below. Cable it to your network: Wireless Terminals work within 64 blocks of it.",
     "",
     "A Range Upgrade (an ender pearl, two gold ingots, a Vault Circuit and redstone) in the Antenna adds 64 blocks. It takes four."],
     [item("ironvault:wireless_antenna")], deps=["pearls", "chapter_1_salt_and_iron/vault_circuit"], rewards=[levels(2)])
-c.q("wireless", 8.75, 6.5, "Wireless Terminal", [
+c.q("wireless", 10.5, 6.5, "Wireless Terminal", [
     "A Terminal with an ender pearl above it and three gold ingots around it. Sneak-use it on any block of your network to link it; from then on it opens your storage from anywhere near an Antenna.",
     "",
     "Add a crafting table and a Vault Circuit for a Wireless Crafting Terminal."],
     [item("ironvault:wireless_terminal")], deps=["antenna", "chapter_1_salt_and_iron/terminal"], rewards=[levels(2)])
-c.q("magnet", 10.5, 6.5, "Magnet Card", [
+c.q("magnet", 12.25, 6.5, "Magnet Card", [
     "Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
     [item("ironvault:magnet_card")], deps=["wireless"], rewards=[levels(2)])
-c.q("dim_chest", 7, 8, "A Dimensional Chest", [
+c.q("dim_chest", 8.75, 8, "A Dimensional Chest", [
     "DimStorage's Dimensional Chests share what's in them with every other one on the same frequency, in any dimension: one at home and one at a far-off outpost. Iron, redstone and an ender pearl make four Dimensional Walls; a diamond in iron and redstone makes a Dimensional Core, and eight iron around it a Solid Dimensional Core; eight walls around a solid core make the chest. Set the frequency in its screen, and lock it to keep it yours. A Dimensional Tank shares fluids the same way, and a Dimensional Tablet opens a chest from wherever you are."],
     [item("dimstorage:dimensional_chest")], deps=["pearls"], optional=True, rewards=[levels(2)])
-c.q("collector", 5.25, 6.5, "Item Collectors", [
+c.q("collector", 7, 6.5, "Item Collectors", [
     "An Item Collector picks up dropped items within a few blocks and puts them into the chest or pipe it's placed against: fix one to a chest under a mob farm. An ender pearl over four obsidian makes a Basic Collector; an Eye of Ender over a Basic Collector, over three obsidian, makes an Advanced Collector, which reaches further and takes a filter. Right-click either to set its range."],
     [item("itemcollectors:basic_collector")], deps=["pearls"], optional=True, rewards=[levels(1)])
 
@@ -912,7 +946,7 @@ c.q("routers", 3.5, 8.5, "Modular Routers", [
 c.q("mining_gadget", 1.75, -1.75, "Mining Gadget", [
     "Mining Gadgets digs with a laser, a whole area at a time, on power. Craft an Empty Upgrade (redstone, lapis, diamonds and a glass pane) into the gadget with diamonds, iron, gold and redstone, and charge it in any charger. A Modification Table takes upgrades in and out: size, range, Fortune or Silk Touch, a magnet, and more."],
     [item("mininggadgets:mininggadget"), item("mininggadgets:modificationtable")], deps=["diamonds"], optional=True, rewards=[levels(2)])
-c.q("quarry", 3.5, 3.5, "A Quarry", [
+c.q("quarry", 5.25, 3.5, "A Quarry", [
     "Additional Enchanted Miner's Quarry digs out a whole area down to bedrock, on power. Set three Markers (glowstone, lapis and a redstone torch) at the corners of a rectangle and right-click one to join them, then put the Quarry beside it, with a chest and power. Enchant it like a pickaxe, with Efficiency, Fortune or Silk Touch."],
     [item("quarryplus:quarry"), item("quarryplus:marker", 3)], deps=["obsidian"], optional=True, rewards=[levels(3)])
 # Farming for Blockheads' Market: emeralds for seeds. Optional.
@@ -1008,6 +1042,11 @@ c.q("netherite_armor", 21, -3, "Netherite Armor", [
     "A full set takes four templates; the Exchange sells them too. Tobias's vault lies in a lava sea, so go down in it."],
     [item("minecraft:netherite_helmet"), item("minecraft:netherite_chestplate"), item("minecraft:netherite_leggings"), item("minecraft:netherite_boots")],
     deps=["bastion", "chapter_3_shrouded_manor/armor"], rewards=[levels(5)])
+c.q("netherite_sword", 21, -4.5, "Netherite Sword", [
+    "The same as the armor: a Netherite Upgrade template, the diamond sword and a netherite ingot, at a smithing table. That's a fifth template, so copy another.",
+    "",
+    "A diamond pickaxe goes to netherite the same way, but keep a diamond one too: Mystical Agriculture's pickaxe is made from a diamond pickaxe."],
+    [item("minecraft:netherite_sword")], deps=["bastion", "chapter_3_shrouded_manor/diamond_sword"], rewards=[levels(2)])
 
 # The Ember Core: quartz, magma cream and the Schematic
 c.q("quartz", 12.25, -3, "Nether Quartz", [
@@ -1298,6 +1337,17 @@ c.q("inferium_armor", 5.25, 0, "Inferium Armor", [
     "From here the armor climbs Mystical Agriculture's tiers, Prudentium, Tertium, Imperium and Supremium, each made from the one before and better essence."],
     [item("mysticalagriculture:inferium_helmet"), item("mysticalagriculture:inferium_chestplate"), item("mysticalagriculture:inferium_leggings"),
      item("mysticalagriculture:inferium_boots")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_armor"], rewards=[levels(5)])
+c.q("inferium_sword", 5.25, -1.75, "Inferium Sword", [
+    "An Inferium Ingot either side of the netherite sword, an Inferium Gemstone above and below it. Mystical Agriculture's swords climb its tiers from here, like the armor."],
+    [item("mysticalagriculture:inferium_sword")], deps=["inferium_metal", "chapter_4_ember_and_steam/netherite_sword"], rewards=[levels(2)])
+c.q("inferium_tools", 3.5, -1.75, "Inferium Tools", [
+    "The same recipe round a diamond pickaxe, axe, shovel or hoe makes its Inferium version, faster and tougher, and the enchantments come along. Mystical Agriculture's tools also take augments, and it has a sickle and a scythe, made from diamond ones, that harvest a whole patch of crops at once."],
+    [item("mysticalagriculture:inferium_pickaxe")], deps=["inferium_metal", "chapter_3_shrouded_manor/diamond_pickaxe"], optional=True, rewards=[levels(2)])
+c.q("inferium_bow", 5.25, -3.25, "Inferium Bow", [
+    "The same recipe round a bow: it draws faster, and its arrows hit harder. A crossbow goes up the same way.",
+    "",
+    "The End crystals sit on top of tall towers. A good bow saves the climb."],
+    [item("mysticalagriculture:inferium_bow")], deps=["inferium_metal"], optional=True, rewards=[levels(2)])
 
 relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 28.5, 0.5, [
     "The Schematic, an elytra, a diamond jetpack, two shulker shells, a breeze rod, two energized steel and an Elite Control Circuit.",
@@ -1499,9 +1549,9 @@ c.q("dungeon", *P["dungeon"], "Into the Deep", [
 c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep the suit on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
-# A chemical tank, which the reaction chamber and the machines after it are built around
-c.q("tank", 1.75, -4.75, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
-    [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)])
+# A chemical tank, which the reaction chamber and the machines after it are built around; its line from the journal shows on hover
+c.q("tank", 2.0, -5.0, "Basic Chemical Tank", ["Four redstone and four osmium ingots. It holds a gas, and Mekanism's chemical machines are built around one."],
+    [item("mekanism:basic_chemical_tank")], deps=["journal", "chapter_1_salt_and_iron/osmium"], rewards=[levels(1)], hide_lines=True)
 
 # Plastics
 c.q("dynamic_tank", *P["dynamic_tank"], "Dynamic Tank", [
@@ -1710,6 +1760,12 @@ c.q("tertium_armor", *P["tertium_armor"], "Tertium Armor", [
     "The Prudentium piece between two Tertium Ingots, with two Tertium Gemstones."],
     [item("mysticalagriculture:tertium_helmet"), item("mysticalagriculture:tertium_chestplate"), item("mysticalagriculture:tertium_leggings"),
      item("mysticalagriculture:tertium_boots")], deps=["tertium", "prudentium_armor"], rewards=[levels(5)])
+c.q("prudentium_sword", 5.25, -9.5, "Prudentium Sword", [
+    "A Prudentium Ingot either side of the Inferium sword, a Prudentium Gemstone above and below."],
+    [item("mysticalagriculture:prudentium_sword")], deps=["prudentium", C5 + "inferium_sword"], rewards=[levels(2)])
+c.q("tertium_sword", 7, -9.5, "Tertium Sword", [
+    "The Prudentium sword between two Tertium Ingots, with two Tertium Gemstones."],
+    [item("mysticalagriculture:tertium_sword")], deps=["tertium", "prudentium_sword"], rewards=[levels(3)])
 
 relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     "The Schematic, a hazmat mask, two lead ingots, two HDPE sheets, a milk bucket, a Reinforced Alloy and an Elite Control Circuit.",
@@ -1720,7 +1776,7 @@ vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
     [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["relic"])
 # Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
-c.q("tiered_crystals", 2.25, -5.25, "Tiered Crystals", [
+c.q("tiered_crystals", 1.75, -8, "Tiered Crystals", [
     "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
     [item("matc:inferium_crystal")], deps=["crystal"], optional=True, rewards=[levels(1)])
 c.q("ma_automation", 3.75, -9.75, "Mystical Automation", [
@@ -1903,11 +1959,17 @@ c.q("supremium_armor", *P["supremium_armor"], "Supremium Armor", [
     "The Imperium piece between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's tiers: dragonsteel comes next."],
     [item("mysticalagriculture:supremium_helmet"), item("mysticalagriculture:supremium_chestplate"), item("mysticalagriculture:supremium_leggings"),
      item("mysticalagriculture:supremium_boots")], deps=["supremium", "imperium_armor"], rewards=[levels(5)])
+c.q("imperium_sword", 0, 7.5, "Imperium Sword", [
+    "The Tertium sword between two Imperium Ingots, with two Imperium Gemstones."],
+    [item("mysticalagriculture:imperium_sword")], deps=["imperium", C6 + "tertium_sword"], rewards=[levels(3)])
+c.q("supremium_sword", 1.75, 9, "Supremium Sword", [
+    "The Imperium sword between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's swords, and a big step: 24 a hit."],
+    [item("mysticalagriculture:supremium_sword")], deps=["supremium", "imperium_sword"], rewards=[levels(3)])
 c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
     "Supremium Essence, Prosperity Shards and a Supremium Gemstone. Unlike the Infusion Crystal, it never wears out."],
     [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
 # Mystical Agradditions' sixth tier. Optional.
-c.q("insanium", 2.25, 9, "Insanium", [
+c.q("insanium", 3.5, 9, "Insanium", [
     "Mystical Agradditions adds a sixth tier. Four Supremium Essence round any infusion crystal make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
     [item("mysticalagradditions:insanium_essence", 16)], deps=["supremium"], optional=True, rewards=[levels(2)])
 ch.append(c)
@@ -1965,7 +2027,9 @@ P = {
     "modules": (9.25, 9.25),
     "space_modules": (11, 9.25),
     "advanced_space_modules": (12.75, 9.25),
-    "meka_tool": (3.0, 5.5),
+    "dragonsteel_sword": (0, 10.75),
+    "disassembler": (1.75, 10.75),
+    "meka_tool": (3.5, 10.75),
 }
 c = chapter(8, "chapter_8_beyond_the_sky", "Beyond the Sky", "Ada Vane's workshop, on the far side of the Moon, and the Breach.", EB + "dynamo_heart")
 opening(c, 8, "chapter_7_halcyon/vault", "Ada Vane", [
@@ -2117,6 +2181,15 @@ c.q("dragonsteel_armor", *P["dragonsteel_armor"], "Dragonsteel Armor", [
     [tag(EB + "dragonsteel_helmet", 1, "A dragonsteel helmet"), tag(EB + "dragonsteel_chestplate", 1, "A dragonsteel chestplate"),
      tag(EB + "dragonsteel_leggings", 1, "Dragonsteel leggings"), tag(EB + "dragonsteel_boots", 1, "Dragonsteel boots")],
     deps=["journal", C7 + "supremium_armor", C5 + "dragonsteel"], rewards=[levels(5)], icon="iceandfire:dragonsteel_fire_chestplate")
+c.q("dragonsteel_sword", *P["dragonsteel_sword"], "Dragonsteel Sword", [
+    "Two dragonsteel ingots over the Supremium sword, where the hilt goes. Each element adds its own: fire sets what it hits alight, ice freezes it, lightning shocks it."],
+    [tag(EB + "dragonsteel_sword", 1, "A dragonsteel sword")], deps=["dragonsteel_armor", C7 + "supremium_sword"], rewards=[levels(3)],
+    icon="iceandfire:dragonsteel_fire_sword")
+c.q("disassembler", *P["disassembler"], "Atomic Disassembler", [
+    "Mekanism's recipe, with your dragonsteel sword in the middle: four Infused Alloy, an Energy Tablet, two Atomic Alloy and a Refined Obsidian Ingot around it. It keeps the sword's enchantments and name.",
+    "",
+    "It runs on power. Empty, it hits for 4; charged, for 32. It digs too, and Mekanism won't let it take enchantments at a table, but an anvil puts sword enchantment books on it."],
+    [item("mekanism:atomic_disassembler")], deps=["dragonsteel_sword"], rewards=[levels(3)])
 c.q("mekasuit", *P["mekasuit"], "The MekaSuit", [
     "Each piece is the dragonsteel piece in the middle, HDPE sheets around it, an Ultimate Control Circuit, polonium pellets and an antimatter pellet. The enchantments come along.",
     "",
@@ -2127,7 +2200,7 @@ c.q("meka_tool", *P["meka_tool"], "The Meka-Tool", [
     "The next step of the sword chain: Mekanism's recipe, with your Atomic Disassembler in the middle (polonium pellets, Ultimate Control Circuits, HDPE sheets, a Configurator and a Basic Induction Cell around it). It keeps the Disassembler's enchantments and name, and an anvil puts sword enchantments on it as it does on the Disassembler.",
     "",
     "Charged, it hits as hard as the Disassembler, 32; Attack Amplification Units take it to 64. It digs anything, and takes modules at the Modification Station. At the end, the Eternal Forge makes the Eternal Blade from it."],
-    [item("mekanism:meka_tool")], deps=["polonium"], rewards=[levels(5)])
+    [item("mekanism:meka_tool")], deps=["disassembler"], rewards=[levels(5)])
 c.q("modules", *P["modules"], "MekaSuit Modules", [
     "The Modification Station (HDPE, a chest, two Ultimate Control Circuits, a Steel Casing and a polonium pellet) fits modules to the MekaSuit. Every module starts from a Module Base (HDPE, tin and bronze nuggets). The Gravitational Modulating Unit gives flight; the Hydraulic Propulsion Unit, big jumps; the Magnetic Attraction Unit pulls in what you drop."],
     [item("mekanism:modification_station"), item("mekanism:module_base", 4)], deps=["mekasuit"], rewards=[levels(3)])
@@ -2614,6 +2687,7 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
+        "copper_sword": (2, ("minecraft:copper_ingot", 4)), "bow": (1, ("minecraft:arrow", 16)),
         "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
         "spiders": (1, ("minecraft:string", 8)),
        
@@ -2634,6 +2708,7 @@ REWARDS = {
         "brush": (2,), "journal_1": (10,), "codex": (2, ("minecraft:experience_bottle", 4)),
     },
     "chapter_1_salt_and_iron": {
+        "iron_sword": (3, ("minecraft:iron_ingot", 4)),
         "underwater_village": (1, potion("water_breathing", 2)),
         "raw_iron": (1, ("minecraft:raw_iron", 2)), "iron_ingot": (1, ("minecraft:iron_ingot", 2)), "iron_pickaxe": (2, ("minecraft:torch", 16)),
         "iron_age": (2, ("minecraft:iron_ingot", 3)), "iron_furnace": (2, ("minecraft:coal_block", 2)),
@@ -2665,6 +2740,8 @@ REWARDS = {
         "iron_armor": (4, potion("water_breathing", 2)),
     },
     "chapter_2_root_and_rot": {
+        "cloggrum_sword": (3, ("undergarden:cloggrum_ingot", 2)), "cloggrum_tools": (2, ("undergarden:cloggrum_ingot", 3)),
+        "utherium_sword": (3, ("undergarden:utherium_crystal", 2)),
         "underground_village": (1, ("minecraft:lantern", 4)),
         "coil": (1, ("minecraft:copper_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:copper_ingot", 8)),
         "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),
@@ -2693,6 +2770,7 @@ REWARDS = {
         "forgotten_seeds": (5, ("mysticalagriculture:inferium_essence", 32)),
     },
     "chapter_3_shrouded_manor": {
+        "diamond_pickaxe": (3, ("minecraft:diamond", 2)), "diamond_sword": (3, ("minecraft:lapis_lazuli", 16)),
         "dummy": (1, ("minecraft:hay_block", 2)),
         "tt_village": (1, ("minecraft:emerald", 4)), "wda": (2, ("minecraft:golden_apple", 1)),
         "market": (1, ("minecraft:emerald", 4)),
@@ -2720,6 +2798,7 @@ REWARDS = {
         "matrices": (1, ("minecraft:clay_ball", 8)), "dim_chest": (2, ("minecraft:ender_pearl", 4)), "collector": (1, ("minecraft:obsidian", 4)),
     },
     "chapter_4_ember_and_steam": {
+        "netherite_sword": (4, ("minecraft:diamond", 4)),
         "lava_boat": (1, ("minecraft:crimson_planks", 8)),
         "witch_village": (2, ("minecraft:milk_bucket", 1)),
         "nether_trial": (2, ("minecraft:trial_key", 2)),
@@ -2753,6 +2832,8 @@ REWARDS = {
         "dyes": (1, ("minecraft:white_dye", 8)),
     },
     "chapter_5_wyrms_hoard": {
+        "inferium_sword": (4, ("mysticalagriculture:inferium_essence", 16)), "inferium_tools": (3, ("mysticalagriculture:inferium_essence", 16)),
+        "inferium_bow": (3, ("minecraft:arrow", 32)),
         "paste": (1, ("minecraft:clay_ball", 8)), "rods": (1, ("minecraft:iron_bars", 6)), "casing": (2, ("minecraft:iron_ingot", 4)),
         "capacitors": (2, "minecraft:redstone_block"), "generator": (3, ("minecraft:coal_block", 4)),
         "trophy": (1, ("minecraft:experience_bottle", 8)),
@@ -2780,6 +2861,7 @@ REWARDS = {
         "inferium_metal": (3, ("mysticalagriculture:prosperity_shard", 8)), "inferium_armor": (5, ("mysticalagriculture:inferium_essence", 16)),
     },
     "chapter_6_half_life": {
+        "prudentium_sword": (4, ("mysticalagriculture:prudentium_essence", 8)), "tertium_sword": (4, ("mysticalagriculture:tertium_essence", 4)),
         "tin": (2, ("mekanism:ingot_tin", 3)), "tank": (2, ("mekanism:ingot_osmium", 4)),
         "sfm": (3, ("sfm:cable", 16)), "id_menril": (1, ("integrateddynamics:menril_sapling", 4)), "id_logic": (2, ("minecraft:paper", 16)),
         "tiered_crystals": (1, ("mysticalagriculture:prosperity_shard", 16)), "ma_automation": (2, ("mysticalagriculture:inferium_essence", 32)),
@@ -2808,6 +2890,7 @@ REWARDS = {
         "tertium": (3, "mysticalagriculture:infusion_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
     },
     "chapter_7_halcyon": {
+        "imperium_sword": (5, ("mysticalagriculture:imperium_essence", 4)), "supremium_sword": (5, ("mysticalagriculture:supremium_essence", 2)),
         "insanium": (2, ("mysticalagriculture:supremium_essence", 8)),
         "journal": (5, ("minecraft:lightning_rod", 4)),
         "waygate": (5, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})),
@@ -2824,6 +2907,7 @@ REWARDS = {
         "master_crystal": (2, ("mysticalagriculture:supremium_essence", 8)),
     },
     "chapter_8_beyond_the_sky": {
+        "dragonsteel_sword": (5, ("mekanism:alloy_atomic", 2)), "disassembler": (5, ("mekanism:ultimate_control_circuit", 1)),
         "journal": (5, ("mekanism:ultimate_control_circuit", 2)), "titanium": (2, ("stellaris:titanium_ingot", 4)), "silicon": (2, ("minecraft:quartz", 8)),
         "tablet": (1, ("stellaris:titanium_nugget", 9)), "suit": (4, "stellaris:space_suit_night_vision_module"), "station": (3, ("stellaris:titanium_ingot", 8)),
         "suit_modules": (3, "stellaris:fluid_cell"), "rocket_parts": (2, ("stellaris:titanium_ingot", 8)), "rocket": (5, "stellaris:space_suit_oxygen_module_tier_1"),

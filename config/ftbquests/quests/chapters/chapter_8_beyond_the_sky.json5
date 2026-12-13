@@ -1659,6 +1659,96 @@
 			]
 		},
 		{
+			id: "2F2E68783693BFCC",
+			x: 0,
+			y: 10.75,
+			dependencies: ["3B7ED76361CDE256", "731447A10210CBF2"],
+			icon: {
+				id: "iceandfire:dragonsteel_fire_sword",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0B965810AC4EBC85",
+					type: "item",
+					item: {
+						id: "ftbfiltersystem:smart_filter",
+						count: 1,
+						components: {
+							"ftbfiltersystem:filter": "item_tag(eternalblade:dragonsteel_sword)"
+						}
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "594A9EB49DBEFADC",
+					type: "item",
+					item: {
+						id: "mekanism:alloy_atomic",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "340AB612ECD3D9B4",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "5EE186FD03F82095",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0418EEB58093BFB9",
+			x: 1.75,
+			y: 10.75,
+			dependencies: ["2F2E68783693BFCC"],
+			tasks: [
+				{
+					id: "38B988017C223884",
+					type: "item",
+					item: {
+						id: "mekanism:atomic_disassembler",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3B316B6C815BFABF",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_control_circuit",
+						count: 1
+					}
+				},
+				{
+					id: "64AB6B3542F96A5B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "141AEE7529D0F41F",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "5333C3D796F58884",
 			x: 7.5,
 			y: 9.25,
@@ -1733,9 +1823,9 @@
 		},
 		{
 			id: "3D2AEF32AA26D775",
-			x: 3.0,
-			y: 5.5,
-			dependencies: ["17937C8962776E56"],
+			x: 3.5,
+			y: 10.75,
+			dependencies: ["0418EEB58093BFB9"],
 			tasks: [
 				{
 					id: "7E8053AA3E38A733",

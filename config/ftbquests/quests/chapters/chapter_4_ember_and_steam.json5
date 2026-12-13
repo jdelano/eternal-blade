@@ -525,6 +525,48 @@
 			]
 		},
 		{
+			id: "47DD839BE6238EF9",
+			x: 21,
+			y: -4.5,
+			dependencies: ["72E16668995C9849", "32C18D6C7B3A25B3"],
+			tasks: [
+				{
+					id: "47082F35342F86BA",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1F1D3B996C1A14CC",
+					type: "item",
+					item: {
+						id: "minecraft:diamond",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "0F38D06B4BE046B7",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "005B292165A700A6",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "54AD66655472A71E",
 			x: 12.25,
 			y: -3,

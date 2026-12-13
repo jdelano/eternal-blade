@@ -955,6 +955,58 @@
 			]
 		},
 		{
+			id: "5896827EE31F8F4C",
+			x: 9,
+			y: 3,
+			dependencies: ["4B4A3DE486619A76"],
+			optional: true,
+			tasks: [
+				{
+					id: "3BEEBA8AD636C3E7",
+					type: "item",
+					item: {
+						id: "minecraft:bow",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "62162E8D8D3F21DF",
+					type: "item",
+					item: {
+						id: "minecraft:arrow",
+						count: 1
+					},
+					count: 16,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3917760918FFF104",
+					type: "item",
+					item: {
+						id: "minecraft:arrow",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "66234D197D718D0D",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "07DC14EACFBB3872",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "5611BD1529138170",
 			x: 10.75,
 			y: -1.5,
@@ -1346,6 +1398,49 @@
 					id: "56480341E118E410",
 					type: "xp_levels",
 					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5A31BB368CAD2B84",
+			x: 20.5,
+			y: 3,
+			dependencies: ["3B68FFF160B74111"],
+			hide_dependency_lines: true,
+			tasks: [
+				{
+					id: "18121C3E91758619",
+					type: "item",
+					item: {
+						id: "minecraft:copper_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "16571093564795F2",
+					type: "item",
+					item: {
+						id: "minecraft:copper_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "127C97219C6B85AE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0FF8F5B8C3667EC9",
+					type: "xp_levels",
+					xp_levels: 1
 				}
 			]
 		},

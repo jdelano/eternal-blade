@@ -506,6 +506,13 @@ and wear, so a sword enchanted early keeps its enchantments all the way up, into
 | Meka-Tool (Mekanism) | Mekanism's own recipe round the Atomic Disassembler, keeping its enchantments | 32 charged, 64 with Attack Amplification (5, 37) |
 | Eternal Blade | The Meka-Tool and two Eternium Ingots, in the Eternal Forge | 10,000 |
 
+**In the quests,** every sword has its own quest, in the chapter where its material turns up, each depending on the
+sword before it (John's call): copper in the prologue, iron, cloggrum and utherium, diamond (in chapter 3 the illagers
+wait for it, after the diamond armor), netherite, the five Mystical Agriculture swords, dragonsteel, then the Atomic
+Disassembler, which the Meka-Tool quest waits for. Tools and bows sit beside them: a bow in the prologue, cloggrum tools
+(the ones the Forgotten Guardian's ingots upgrade), the diamond pickaxe before the obsidian, and Mystical Agriculture's
+Inferium tools and bow before the End, made from a diamond pickaxe and a bow.
+
 *Built* (`tools/gen/armor_chain.py` writes the recipes into `kubegroovy/data`; the Forge's Blade job in the companion
 mod). **Damage** (`item/SwordStats.java`), as the tooltip shows it, the player's own 1 included: every sword hits harder
 than the one it's made from, a point a tier at first, then bigger jumps from imperium on (John's call: the late jumps

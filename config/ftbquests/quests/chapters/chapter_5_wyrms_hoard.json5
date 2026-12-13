@@ -1901,6 +1901,134 @@
 			]
 		},
 		{
+			id: "21EDBCF5430C1701",
+			x: 5.25,
+			y: -1.75,
+			dependencies: ["7A2B29556C883109", "47DD839BE6238EF9"],
+			tasks: [
+				{
+					id: "71F7E23F5786F9DD",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_sword",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "53E49396080C983A",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "3131B28281F2DCB0",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "4EE331610A1A78D0",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2E3F2F2C11C63E07",
+			x: 3.5,
+			y: -1.75,
+			dependencies: ["7A2B29556C883109", "0D01426E72DFBE8D"],
+			optional: true,
+			tasks: [
+				{
+					id: "3DBA7EDF5EAA23CF",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4494A9FA5A37A918",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "6279A2A1671162CC",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "543B9E395300F7C7",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5381FEE8AF8F6421",
+			x: 5.25,
+			y: -3.25,
+			dependencies: ["7A2B29556C883109"],
+			optional: true,
+			tasks: [
+				{
+					id: "0EB7AC0EBB9DBA54",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_bow",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1765DE834A8929F0",
+					type: "item",
+					item: {
+						id: "minecraft:arrow",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "1166B20CE54C857C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "6FC519D7EDC96C83",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "4165F0F8E0F9C8A8",
 			x: 28.5,
 			y: 0.5,
