@@ -16,6 +16,7 @@
   ],
   "client": [
     "client.ClientInputAccessor",
+    "client.ScreenPanoramaMixin",
     "compat.ftblibrary.EntityIconLoaderMixin",
     "compat.mekanism.RenderTickHandlerMixin",
     "compat.undergarden.UGJEIPluginMixin"
