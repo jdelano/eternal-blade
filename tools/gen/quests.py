@@ -1458,22 +1458,22 @@ FISSILE_PROGRAM = (
 
 # ---------------------------------------------------------------- 6. Half-Life
 # One story line across the middle (John's call): the Infusion Crystal, Prudentium and Tertium essence and armor, the
-# Radiation Shielding augment for it (the pack's own, from four Hazmat pieces), the dungeon, the Schematic, the Filter,
+# Hazmat suit and the Radiation Shielding augment made from it (the pack's own), the dungeon, the Schematic, the Filter,
 # the cage, the Wither (whose withering the Filter keeps off) and the reactor hall, whose door takes the Wither's Nether
 # Star. The swords sit above the armor, Mystical Agriculture's extras below it.
 # Above: the reaction chamber, substrate and the condensentrator's ethene make plastics for the Filter; over them,
 # sulfur turns into sulfuric acid through the oxidizer and infuser, run by Oren's Factory Manager disk, and fluorite
 # comes down right of the vault. Below: MFFS builds up to the Wither-proof field for the cage, and under it refined
 # obsidian makes Ultimate circuits and the compressor's ingots. Right of the vault, the fuel and the reactor: the
-# dissolution chamber and centrifuge, hydrofluoric acid and yellowcake into fissile fuel, then lead and the Hazmat suit
-# (John's call: the suit starts the reactor), the casing, the reactor and turbine in the mining dimension, the
-# entangloporter home, waste reprocessing, and Integrated Dynamics (optional) off the reactor.
+# dissolution chamber and centrifuge, hydrofluoric acid and yellowcake into fissile fuel, then the casing, the reactor
+# (which waits for the augment, its line hidden: John's call) and turbine in the mining dimension, the entangloporter
+# home, waste reprocessing, and Integrated Dynamics (optional) off the reactor. Lead sits under the suit.
 P = {
-    "lead": (26.75, -1.5),
-    "geiger": (28.5, -1.5),
-    "hazmat": (28.5, 1.75),
-    "dungeon": (12.25, 0),
-    "schematic": (14, 0),
+    "lead": (10.5, 1.5),
+    "geiger": (12.25, 1.5),
+    "hazmat": (10.5, 0),
+    "dungeon": (14, 0),
+    "schematic": (15.75, 0),
     "dynamic_tank": (1.75, -3),
     "prc": (3.5, -3),
     "bio_fuel": (1.75, -1.5),
@@ -1483,46 +1483,46 @@ P = {
     "sulfur": (5.25, -4.5),
     "oxidizer": (7, -4.5),
     "chem_infuser": (8.75, -4.5),
-    "acid": (12.25, -4.5),
+    "acid": (14, -4.5),
     "refined_obsidian": (1.75, 4.5),
     "atomic": (3.5, 4.5),
     "ultimate": (5.25, 4.5),
     "compressor": (3.5, 6),
     "ro_ingots": (5.25, 6),
-    "dissolution": (23.25, 3.25),
-    "fluorite": (25, -4.5),
-    "hf": (25, 1.75),
-    "uranium": (25, 6.25),
-    "yellowcake": (26.75, 4.75),
-    "centrifuge": (23.25, 4.75),
-    "fissile": (26.75, 3.25),
-    "reactor_casing": (28.5, 3.25),
-    "fission": (30.25, 3.25),
-    "turbine_shell": (30.25, 4.75),
-    "turbine": (32, 4.75),
-    "barrel": (32, 1.75),
-    "bronze": (32, -1.5),
-    "activator": (33.75, -1.5),
-    "waste": (33.75, 1.75),
+    "dissolution": (25, 3.25),
+    "fluorite": (26.75, -4.5),
+    "hf": (26.75, 1.75),
+    "uranium": (26.75, 6.25),
+    "yellowcake": (28.5, 4.75),
+    "centrifuge": (25, 4.75),
+    "fissile": (28.5, 3.25),
+    "reactor_casing": (30.25, 3.25),
+    "fission": (32, 3.25),
+    "turbine_shell": (32, 4.75),
+    "turbine": (33.75, 4.75),
+    "barrel": (33.75, 1.75),
+    "bronze": (33.75, -1.5),
+    "activator": (35.5, -1.5),
+    "waste": (35.5, 1.75),
     "focus_matrix": (1.75, 3),
     "deriver": (3.5, 3),
     "capacitor": (5.25, 3),
     "projector": (7, 3),
-    "reinforced_field": (15.75, 1.75),
-    "cage": (18.5, 0),
-    "wither": (20.25, 0),
-    "wither_model": (20.25, -1.75),
-    "green_canister": (20.25, 1.75),
-    "mining": (26.75, 1.75),
-    "entangloporter": (33.75, 4.75),
+    "reinforced_field": (17.5, 1.75),
+    "cage": (20.25, 0),
+    "wither": (22, 0),
+    "wither_model": (22, -1.75),
+    "green_canister": (22, 1.75),
+    "mining": (28.5, 1.75),
+    "entangloporter": (35.5, 4.75),
     "crystal": (1.75, 0),
     "altar": (3.5, 1.5),
     "prudentium": (3.5, 0),
     "prudentium_armor": (5.25, 0),
     "tertium": (7, 0),
     "tertium_armor": (8.75, 0),
-    "relic": (16.25, 0),
-    "vault": (22.75, 0),
+    "relic": (18, 0),
+    "vault": (24.5, 0),
 }
 c = chapter(6, "chapter_6_half_life", "Half-Life", "Oren Vask's bunker, at the bottom of a dungeon, and its sealed reactor hall.", EB + "leadheart_filter")
 opening(c, 6, "chapter_5_wyrms_hoard/vault", "Oren Vask", [
@@ -1544,18 +1544,18 @@ c.q("geiger", *P["geiger"], "Measuring Radiation", [
 c.q("hazmat", *P["hazmat"], "Hazmat Suit", [
     "Five lead and an orange dye make the mask, eight the gown, seven the pants; the boots take four lead and a black dye. Radiation goes straight through ordinary armor. A full hazmat suit keeps you safe around a reactor and its fuel. Its four pieces also make the Radiation Shielding augment, which does the same from one piece of your Tertium armor."],
     [item("mekanism:hazmat_mask"), item("mekanism:hazmat_gown"), item("mekanism:hazmat_pants"), item("mekanism:hazmat_boots")],
-    deps=["lead"], rewards=[levels(3)])
+    deps=["tertium_armor", "lead"], rewards=[levels(3)])
 # Radiation Shielding, the pack's own Mystical Agriculture augment (John's): Tertium armor that keeps out the bunker's radiation
-c.q("shielding", 10.5, 0, "Radiation Shielding", [
+c.q("shielding", 12.25, 0, "Radiation Shielding", [
     "Oren's reactor is still running, and its radiation reaches up into his bunker. Ordinary armor doesn't stop it, but Mystical Agriculture's can, with the pack's own augment.",
     "",
-    "In the Infusion Altar, put a Blank Augment (prosperity shards and iron ingots) in the middle, and the four Hazmat pieces and four Tertium Essence on the pedestals. The Hazmat pieces are lead and dye: the Hazmat Suit quest, by the reactor, has them. Fit the augment to any piece of your Tertium armor at a Tinkering Table, and that one piece keeps out as much as a whole Hazmat suit."],
-    [item("mysticalagriculture:radiation_shielding_augment")], deps=["tertium_armor"], rewards=[levels(3)])
+    "In the Infusion Altar, put a Blank Augment (prosperity shards and iron ingots) in the middle, and your four Hazmat pieces and four Tertium Essence on the pedestals. Fit the augment to any piece of your Tertium armor at a Tinkering Table, and that one piece keeps out as much as a whole Hazmat suit."],
+    [item("mysticalagriculture:radiation_shielding_augment")], deps=["hazmat"], rewards=[levels(3)], hide_dependents=True)
 c.q("dungeon", *P["dungeon"], "Into the Deep", [
     "Find a Dungeon Crawl dungeon: a stone stairway down from the surface. Each floor is harder than the last, and Oren's bunker is under the deepest one: a ladder down from somewhere on its lowest floor.",
     "",
     "His reactor is still running, and its radiation reaches the bunker's upper rooms: go down with the Radiation Shielding augment on your armor, or in a Hazmat suit."],
-    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["shielding"], rewards=[levels(3)], icon="minecraft:spawner")
+    [structure("dungeoncrawl:dungeon", "Find a Dungeon Crawl dungeon")], deps=["hazmat", "shielding"], rewards=[levels(3)], icon="minecraft:spawner")
 c.q("schematic", *P["schematic"], "The Filter's Schematic", ["Oren left it in his bunker's lab, off the corridor past the entry room. Keep your shielding on: the reactor is still running, and the radiation reaches every room."],
     [item(EB + "schematic_leadheart")], deps=["dungeon"], rewards=[levels(3)], shape="diamond")
 
@@ -1651,12 +1651,12 @@ c.q("fissile", *P["fissile"], "Fissile Fuel", [
 # The reactor and turbine
 c.q("reactor_casing", *P["reactor_casing"], "Reactor Casing", [
     "Four lead around a Steel Casing. The smallest reactor that forms is a box 3 wide, 3 deep and 4 tall: 31 casings for the shell, and 12 more for its three ports."],
-    [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", "hazmat", C1 + "steel_casing"], rewards=[levels(2)])
+    [item("mekanismgenerators:fission_reactor_casing", 31)], deps=["fissile", C1 + "steel_casing"], rewards=[levels(2)])
 # Integrated Dynamics, to watch the reactor. Optional.
-c.q("id_menril", 32, 3.25, "Menril", [
+c.q("id_menril", 33.75, 3.25, "Menril", [
     "A logic network keeps an eye on a reactor. Integrated Dynamics runs on Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
     [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["fission"], optional=True, rewards=[levels(1)])
-c.q("id_logic", 33.75, 3.25, "Logic Networks", [
+c.q("id_logic", 35.5, 3.25, "Logic Networks", [
     "Logic Cables join readers, writers and displays into a network. A reader turns what it sees (an inventory's contents, a block's state, a redstone level) into a value on a Variable Card; the Logic Programmer writes cards that work those values over; writers and displays act on them. Cards are menril chunks around paper.",
     "",
     "Integrated Tunnels adds importers, exporters and interfaces that move items, fluids and power along the same cables."],
@@ -1672,9 +1672,11 @@ c.q("mining", *P["mining"], "Somewhere Else", [
 c.q("fission", *P["fission"], "Fission", [
     "Inside the box goes a Fission Fuel Assembly (six lead, two steel and a Basic Chemical Tank) with a Control Rod Assembly (an Elite Control Circuit, four lead and four steel) on top. The edges must be casing; the three ports (an Elite Control Circuit in four casings) go in the faces. With a Configurator, set one port to input (fuel and water), one to output waste and one to output steam.",
     "",
+    "Keep your Radiation Shielding on while you work on it. A leak of fuel or waste, or a meltdown, leaves everything around it radioactive.",
+    "",
     "Start the burn rate low and watch the temperature. At a high burn rate the reactor boils water faster than pumps can keep up. A Cooking for Blockheads Sink, or Integrated Tunnels' World Fluid Importer, supplies water as fast as pipes can pull it."],
     [item("mekanismgenerators:fission_fuel_assembly"), item("mekanismgenerators:control_rod_assembly"), item("mekanismgenerators:fission_reactor_port", 3)],
-    deps=["reactor_casing", C5 + "circuit"], rewards=[levels(5)])
+    deps=["reactor_casing", "shielding", C5 + "circuit"], rewards=[levels(5)])
 c.q("turbine_shell", *P["turbine_shell"], "Turbine Casing", [
     "Turbine Casing is four steel around an osmium ingot. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars.",
     "",
@@ -1699,7 +1701,7 @@ c.q("barrel", *P["barrel"], "Radioactive Waste", [
     "Every mB of fuel burned leaves a mB of nuclear waste. A Radioactive Waste Barrel (four lead, four steel) holds it safely while it decays. Better still, reprocess it."],
     [item("mekanism:radioactive_waste_barrel", 2)], deps=["fission"], rewards=[levels(2)])
 # Tin, for the bronze; its line from the journal shows on hover
-c.q("tin", 30.25, -1.5, "Tin", [
+c.q("tin", 32, -1.5, "Tin", [
     "Tin ore is common underground, from the deepslate up into the hills. Smelt it, or double it in the Enrichment Chamber."],
     [tag("c:ingots/tin", 3, "Tin ingots")], deps=["journal"], rewards=[levels(1)], hide_lines=True, icon="mekanism:ingot_tin")
 c.q("bronze", *P["bronze"], "Bronze", ["Infuse copper with tin: three copper ingots and 10 tin make four bronze."],

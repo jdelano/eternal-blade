@@ -93,10 +93,10 @@ class Chapter:
         self.hidden = False
 
     def q(self, key, x, y, title, desc, tasks, deps=(), rewards=(), subtitle=None, shape=None, size=None,
-          optional=False, hide=False, icon=None, any_dep=False, repeat=False, hide_lines=False):
+          optional=False, hide=False, icon=None, any_dep=False, repeat=False, hide_lines=False, hide_dependents=False):
         self.quests.append(dict(key=key, x=x, y=y, title=title, desc=desc, tasks=tasks, deps=list(deps), rewards=list(rewards),
                                 subtitle=subtitle, shape=shape, size=size, optional=optional, hide=hide, icon=icon, any_dep=any_dep,
-                                repeat=repeat, hide_lines=hide_lines))
+                                repeat=repeat, hide_lines=hide_lines, hide_dependents=hide_dependents))
         return key
 
 def qid(chapter_key, key):
@@ -179,6 +179,10 @@ def build(chapters, out, tables=()):
             # Its own dependency lines show only while the pointer is on it: for a quest set beside what it leads to,
             # far from what it comes from, so the long line doesn't cross the chapter.
             if q["hide_lines"]: jq["hide_dependency_lines"] = True
+            # And the lines from it to the quests that depend on it: FTB Quests can't hide one line alone, so a quest
+            # a far one depends on unseen hides all of these, and whatever else depends on it gets a visible line
+            # from elsewhere.
+            if q.get("hide_dependents"): jq["hide_dependent_lines"] = True
             if q["icon"]: jq["icon"] = stack(q["icon"])
             tasks = []
             for n, (t, title) in enumerate(q["tasks"]):
