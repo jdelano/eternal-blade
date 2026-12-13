@@ -1028,7 +1028,7 @@ c.q("debris", 15.75, -3, "Ancient Debris", [
 c.q("netherite", 17.5, -3, "Netherite", [
     "Four netherite scrap and four gold ingots make an ingot.",
     "",
-    "Netherite goes into the Loot Fabricator, the Weather Controller, the Advanced Autocrafter, the Advanced Wireless Hub and the Forge's fuel, so it pays to start a stockpile. Netherite gear takes a smithing template from a bastion remnant; the Exchange sells one."],
+    "Netherite goes into the Loot Fabricator, the Weather Controller, the Advanced Autocrafter, the Advanced Wireless Hub and the Forge's fuel, so it pays to start a stockpile. Netherite gear takes a smithing template from a bastion remnant; once you've been to one, the Exchange sells them too."],
     [item("minecraft:netherite_ingot")], deps=["debris", "chapter_1_salt_and_iron/gold"], rewards=[levels(3)])
 c.q("bastion", 19.25, -3, "A Bastion Remnant", [
     "Bastion remnants are the piglins' ruined fortresses of blackstone, out in the wastes, the crimson and warped forests and the soul sand valleys (never the basalt deltas). Piglin brutes guard them with axes and attack even players in gold, and the gold blocks and chests set every piglin on you.",
@@ -2687,7 +2687,7 @@ offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undyi
       icon="minecraft:totem_of_undying")
 offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)], after="chapter_4_ember_and_steam/journal", icon="minecraft:blaze_rod")
 offer("netherite_template", 9.5, 1.5, "Netherite Upgrade", 40, [give("minecraft:netherite_upgrade_smithing_template")],
-      ["The smithing template that turns diamond gear into netherite."], after="chapter_4_ember_and_steam/journal",
+      ["The smithing template that turns diamond gear into netherite."], after="chapter_4_ember_and_steam/bastion",
       icon="minecraft:netherite_upgrade_smithing_template")
 offer("wither_skull", 11, 1.5, "Wither Skeleton Skull", 25, [give("minecraft:wither_skeleton_skull")], ["You'll need three for the Wither."],
       after="chapter_4_ember_and_steam/vault", icon="minecraft:wither_skeleton_skull")
