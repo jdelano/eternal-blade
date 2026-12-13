@@ -141,11 +141,10 @@ and the dungeon also depends on the suit, whose line runs straight on behind the
 
 **Water for the reactor.** At a high burn rate a fission reactor boils water faster than pumps keep up. Between the
 Reactor Casing and the Fission quest (John's call, so a player has the water running before the reactor can burn),
-the quests ask for a Kitchen Sink, then Menril, then Integrated Tunnels' Fluid Importer, Fluid Interface and Fluid
-Exporter with two empty Variable Cards: an empty card in an importer or exporter moves every fluid, so no Logic
-Programmer is needed. (Integrated Tunnels' importers only move into a Fluid Interface and its exporters only out of
-one, which is why the quest asks for an interface as well.) Two blocks in the pack supply water as fast as pipes can
-pull it:
+the quests ask for a Kitchen Sink, then Menril, then Integrated Tunnels' Fluid Importer (on the sink) and Fluid
+Interface (on the reactor's input port) with an empty Variable Card: an empty card in an importer moves every fluid, so
+no Logic Programmer is needed, and an importer moves what it takes into the network's interfaces. Two blocks in the
+pack supply water as fast as pipes can pull it:
 
 - **Cooking for Blockheads' Sink** provides infinite water (its `sinkRequiresWater` setting is off by default).
   Pull from it with Mekanism's fastest pipes.

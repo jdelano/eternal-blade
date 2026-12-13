@@ -105,7 +105,7 @@
 	"quest.5210FD4514DE306A.title": "Wither-Proof Field",
 	"quest.52BCB03A2C6C409D.quest_desc": ["A Dynamic Tank, four Infused Alloy, two Basic Control Circuits, a Basic Chemical Tank and a Personal Chest (five steel, glass, two chests and a Basic Control Circuit). It burns a solid into a gas: sulfur dust into sulfur dioxide, and later, yellowcake into uranium oxide."],
 	"quest.52BCB03A2C6C409D.title": "Chemical Oxidizer",
-	"quest.54CD69E90A585C75.quest_desc": ["Logic Cables join Integrated Tunnels' parts into one network. A Fluid Importer on the sink pulls its water into a Fluid Interface on a tank; a Fluid Exporter on the same network pushes it from there into the reactor's input port. An empty Variable Card (menril chunks around paper) in the importer and another in the exporter tells each to move every fluid it can, so nothing needs programming.", "", "Have the water flowing before the reactor's first burn: without it, a reactor heats up fast."],
+	"quest.54CD69E90A585C75.quest_desc": ["Logic Cables join Integrated Tunnels' parts into one network. Put a Fluid Importer on the sink and a Fluid Interface on the reactor's input port, cabled together: the importer pulls the sink's water into the network, and the interface lets it into the reactor. An empty Variable Card (menril chunks around paper) in the importer tells it to move every fluid it can, so nothing needs programming.", "", "Have the water flowing before the reactor's first burn: without it, a reactor heats up fast."],
 	"quest.54CD69E90A585C75.title": "Water to the Reactor",
 	"quest.56C1216DE2338919.quest_desc": ["The Crusher grinds seeds, saplings, crops, kelp, almost anything that grows, into Bio Fuel."],
 	"quest.56C1216DE2338919.title": "Bio Fuel",

@@ -1606,19 +1606,9 @@
 					id: "554B476C2FA875EB",
 					type: "item",
 					item: {
-						id: "integratedtunnels:part_exporter_fluid",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "69161337EAEF16E9",
-					type: "item",
-					item: {
 						id: "integrateddynamics:variable",
 						count: 1
 					},
-					count: 2,
 					consume_items: false
 				}
 			],

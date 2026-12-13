@@ -1670,11 +1670,11 @@ c.q("id_menril", 33.75, 3.25, "Menril", [
     "Integrated Tunnels' cables can carry the sink's water to the reactor, and they run on Integrated Dynamics' Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
     [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["sink"], rewards=[levels(1)])
 c.q("id_logic", 35.5, 3.25, "Water to the Reactor", [
-    "Logic Cables join Integrated Tunnels' parts into one network. A Fluid Importer on the sink pulls its water into a Fluid Interface on a tank; a Fluid Exporter on the same network pushes it from there into the reactor's input port. An empty Variable Card (menril chunks around paper) in the importer and another in the exporter tells each to move every fluid it can, so nothing needs programming.",
+    "Logic Cables join Integrated Tunnels' parts into one network. Put a Fluid Importer on the sink and a Fluid Interface on the reactor's input port, cabled together: the importer pulls the sink's water into the network, and the interface lets it into the reactor. An empty Variable Card (menril chunks around paper) in the importer tells it to move every fluid it can, so nothing needs programming.",
     "",
     "Have the water flowing before the reactor's first burn: without it, a reactor heats up fast."],
     [item("integrateddynamics:cable", 8), item("integratedtunnels:part_importer_fluid"), item("integratedtunnels:part_interface_fluid"),
-     item("integratedtunnels:part_exporter_fluid"), item("integrateddynamics:variable", 2)], deps=["id_menril"], rewards=[levels(2)])
+     item("integrateddynamics:variable")], deps=["id_menril"], rewards=[levels(2)])
 c.q("mining", *P["mining"], "Somewhere Else", [
     "A reactor that overheats melts down: it blows a crater and leaves the ground around it radioactive for a very long time. Build it where that can't touch your home.",
     "",
