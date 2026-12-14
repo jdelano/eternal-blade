@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "3EAAD7AA797044F7",
+					id: "6EB4DCE9C2437FAB",
+					type: "command",
+					command: "/eternalblade chapter reached 2",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "367B3B98533A248A",
 					type: "item",
 					item: {
 						id: "minecraft:ender_pearl",
@@ -41,7 +49,7 @@
 					count: 2
 				},
 				{
-					id: "367B3B98533A248A",
+					id: "502C910D05871481",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "502C910D05871481",
+					id: "720605EFA279939B",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -307,22 +315,12 @@
 			x: 16.75,
 			y: -4.5,
 			dependencies: ["0B011876F431567F"],
-			optional: true,
 			tasks: [
 				{
 					id: "0E6ACD52BBCA6220",
 					type: "item",
 					item: {
 						id: "undergarden:cloggrum_pickaxe",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "182FB27628A155CC",
-					type: "item",
-					item: {
-						id: "undergarden:cloggrum_axe",
 						count: 1
 					},
 					consume_items: false
@@ -423,6 +421,48 @@
 					id: "71F4415FF3B6146F",
 					type: "xp_levels",
 					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "3209268DDEA040AF",
+			x: 26.25,
+			y: -6,
+			dependencies: ["150C65D3D7CCBEF4"],
+			tasks: [
+				{
+					id: "2A74B41B65834B34",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5A5EE6F5971B770F",
+					type: "item",
+					item: {
+						id: "undergarden:utherium_crystal",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "102E38C6C2E2CF7F",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4819B58E80B9F56F",
+					type: "xp_levels",
+					xp_levels: 2
 				}
 			]
 		},
@@ -1781,11 +1821,6 @@
 			tasks: [
 				{
 					id: "334F1FD4830FBE3F",
-					type: "biome",
-					biome: "undergarden:infected_depths"
-				},
-				{
-					id: "0683551B1C65998D",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_3",

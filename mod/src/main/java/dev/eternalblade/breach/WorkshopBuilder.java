@@ -3,6 +3,7 @@ package dev.eternalblade.breach;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.vault.Canvas;
 import dev.eternalblade.vault.Rooms;
+import dev.eternalblade.vault.VaultKind;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,7 +27,8 @@ import net.minecraft.world.level.block.state.properties.BedPart;
  * Stellaris is loaded: a plated hall on a levelled foundation, entered through a short passage, with her bench (the
  * chest with her Stabilizer plans, a sign with her note), her books and bed, a burnt-out prototype in a cage, lights in
  * the ceiling, a skylight, solar panels and an antenna on the roof; and in front of it, open to the sky, her Breach pad,
- * a ring of stone where the Stabilizer goes, with a sign saying so.
+ * a ring of stone where the Stabilizer goes, with a sign saying so. Beside the prototype's cage is the sealed hatch to her
+ * bunker, chapter 8's vault, which runs under the hall toward the pad ({@code vault.WorkshopVault}).
  *
  * <p>On the canvas, x runs across (0 to 20), z back from the pad (0) to the hall's back wall (30), y up from the floor
  * (0). The pad's middle is (10, 0, 6).
@@ -36,6 +38,8 @@ final class WorkshopBuilder {
     /** The pad's middle, on the canvas, and its radius. */
     static final int PAD_X = 10, PAD_Z = 6, PAD_RADIUS = 5;
     private static final int HALL_X1 = 2, HALL_X2 = 18, HALL_Z1 = 16, HALL_Z2 = 30, HALL_TOP = 6;
+    /** The burnt-out prototype in its cage, and the hatch to the bunker beside it, on the aisle side. */
+    private static final int PROTOTYPE_X = HALL_X2 - 3, PROTOTYPE_Z = HALL_Z1 + 7, HATCH_X = PROTOTYPE_X - 2, HATCH_Z = PROTOTYPE_Z;
     /** How deep the foundation may reach down to meet the ground. */
     private static final int FOOTING = 16;
 
@@ -90,6 +94,18 @@ final class WorkshopBuilder {
         }
         hall(c, polished, pillar, plating, roof, trim, random);
         sign(c, PAD_X + 2, 1, PAD_Z + PAD_RADIUS + 2, c.front, "workshop.eternalblade.pad");
+        bunker(level, pad, back, random);
+    }
+
+    /** Ada's bunker, chapter 8's vault, under the hall: its hatch beside the prototype's cage, the rest toward the pad. */
+    static void bunker(ServerLevel level, BlockPos pad, Direction back, RandomSource random) {
+        Canvas c = canvas(level, pad, back);
+        VaultKind.WORKSHOP.buildAt(level, hatch(level, pad, back), c.front, random);
+    }
+
+    /** Where the hatch to the bunker is, in the hall's floor, for a workshop round {@code pad} facing {@code back}. */
+    static BlockPos hatch(ServerLevel level, BlockPos pad, Direction back) {
+        return canvas(level, pad, back).pos(HATCH_X, 0, HATCH_Z);
     }
 
     /** The pad: a disc of polished stone round a chiseled middle, a ring of Ada's blue, a rim of bricks, four lights. */
@@ -174,7 +190,7 @@ final class WorkshopBuilder {
         c.set(HALL_X1 + 1, 1, HALL_Z1 + 10, Blocks.POTTED_DEAD_BUSH.defaultBlockState());
         bed(c, HALL_X1 + 1, HALL_Z2 - 3);
         // Her first Stabilizer, burnt out, in a cage on the right.
-        int px = HALL_X2 - 3, pz = HALL_Z1 + 7;
+        int px = PROTOTYPE_X, pz = PROTOTYPE_Z;
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 if (dx == 0 && dz == 0) continue;

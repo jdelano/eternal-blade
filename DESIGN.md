@@ -77,7 +77,7 @@ come back later to see what the Eternal Armor makes of it.
 |---|---|---|---|---|---|
 | | Prologue: The First Page | A Meridian dig site in the nearest unexplored land, which the brush quest hands out a map to: the middle of its pit always holds the first journal. Trail ruins, desert temples and desert wells sometimes hold one too | None | Day one step by step (wood, stone, furnace, smelting), copper (a Copper Furnace, copper armor), and Iron Vault's first storage, a Vault Chest | |
 | 1 | Salt and Iron | Shipwrecks, their treasure maps and the buried treasure (a Heart of the Sea). Schematic: under suspicious sand in warm ocean ruins | A vault beneath an ocean monument: drowning, guardians and Mining Fatigue | Iron first (tools, armor, an Iron Furnace), then a powered Iron Vault network (Terminal, Disk Drive, a Power Cell and a choice of Coal Generator, Solar Panel or Potato Battery); first Mekanism power, steel, ore doubling fed by an Iron Vault Pattern Provider | Tidewalker's Astrolabe |
-| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (four iron capacitors, stone and an ender pearl; the Exchange sells the pearl), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar, the first resource seeds, and the pack's own cloggrum seeds for the Censer); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
+| 2 | Root and Rot | The Undergarden, through a portal lit with a Catalyst (four iron capacitors, stone and an ender pearl; once it's made, the Exchange sells pearls), where cloggrum and utherium make the next two tiers of armor. Schematic: in the Undergarden's catacombs, guarded by the Forgotten Guardian | Petra Quill's vault, deep among the Undergarden's rotspawn: Virulence, Utheric Infection and Brittleness (the more armor you wear, the more it hurts) | Iron Jetpacks to get about (copper, then iron); Mystical Agriculture's start (inferium seeds, an essence farm, the Infusion Altar, the first resource seeds, and the pack's own cloggrum seeds for the Censer); Mekanism power storage (Energy Tablets, an Energy Cube, a Wind Generator); cloggrum and utherium armor | Purity Censer |
 | 3 | The Shrouded Manor | Villages, where a cartographer raised to master sells the woodland explorer map; Easy Villagers carries one home into a Trader, which restocks in minutes. Schematic: in a pillager outpost, where the illagers carried it off | A Woodland Mansion's secret rooms, full of vindicators and evokers that hit hard | Powered smelting (Energized Smelter, Smelting Factory, upgrades); diamond armor, and an enchanting table for the fight; Hostile Neural Networks with an Evoker data model and the Simulation Chamber for totems; ender pearls for Iron Vault's Wireless Terminal and Magnet Card | Last Breath Locket |
 | 4 | Ember and Steam | The Nether's wastes and basalt deltas, in gold armor among the piglins, on fire resistance potions bartered from them. Schematic: in a ruined portal on the Nether side (about half of them) | A vault sunk in a lava sea below a Nether fortress: fire and lava | One line through the Nether, every step in a row (John's call): bartering for fire resistance, then the ruined portal and its Schematic, quartz, the basalt deltas, ancient debris, netherite, a bastion's smithing template and netherite armor, which the Ember Core waits for; one workshop chain under it (the Electrolytic Separator's oxygen, Advanced Control Circuits, the Purification Chamber, the Crusher, ore tripling); Hostile Neural Networks' Loot Fabricator for totems; after the fortress, blazes, brewing, ghast tears and wither skull fragments | Ember Core |
 | 5 | The Wyrm's Hoard | One line, every step in a row (John's call): Inferium armor and a diamond jetpack first, then trial chambers for a breeze rod, and the End: a stronghold, the Ender Dragon, then the outer islands' End cities for elytra and shulker shells, and End Crystals (from chapter 4's ghast tears) to call the dragon back. Schematic: in an End city's treasure chests (about one in four) | An Ice and Fire dragon's roost, fought in the air: wing buffets, knockback and long falls | Powah from its first generator (a starter Furnator and Energy Cell) to energizing (energized steel, then the hardened tier and a Hardened Furnator), Mystical Agriculture's Inferium armor and a bigger essence farm (with AE2's Growth Accelerators), a Diamond Jetpack (Iron Jetpacks), Elite Control Circuits; after the roost, Ice and Fire's dragons: a heart, a hatchling, a dragonforge and dragonsteel | Skyward Gyroscope |
@@ -482,9 +482,18 @@ its metal would cross the chapter, that line shows only while the quest is point
 | MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
 | Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set's shield takes every hit first, in every dimension | 0 while the shield holds (4.4 once it's empty) |
 
+- **Diamond armor comes only from the chain** (John's call): armorers no longer sell it (their level 4 and 5 trades were
+  only enchanted diamond armor, so those levels now add none), and the companion mod's `remove_items` loot modifier
+  takes it out of every loot table, chests and mobs' gear included (the `eternalblade:not_in_loot` tag; both written
+  by `tools/gen/armor_chain.py`). Weaponsmiths and toolsmiths still sell enchanted diamond swords, axes and tools.
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
+- **An upgrade comes out new** (John's call): the new piece, sword, pickaxe or tool keeps the old one's enchantments,
+  name, trim and augments, but none of its wear. The companion mod mends the result of every recipe that makes the
+  next tier from the one before (`recipe/FreshUpgrade`, through mixins): Cucumber's `shaped_transfer_damage` (the
+  pack's chains and all of Mystical Agriculture's own tiers, the only recipes in the pack that use it), vanilla's
+  smithing upgrades (diamond to netherite, and the Undergarden's forgotten one) and Mystical Agriculture's awakening.
 - **Stats:** the companion mod (`armor/ArmorStats`) sets each tier's armor and toughness to the table's numbers, so
   every tier is a clear step up. Armor is split across helmet, chestplate, leggings and boots in vanilla diamond's
   3:8:6:3, in whole points (the rule gives vanilla's own copper and iron splits); toughness is split evenly. Mystical
@@ -504,8 +513,8 @@ its metal would cross the chapter, that line shows only while the quest is point
 
 The swords climb the same tiers as the armor, each crafted from the one before, so the Eternal Blade is the top of a
 line that starts with the first copper sword. Each sword is two of its tier's material over the sword before it, in
-the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments, name
-and wear, so a sword enchanted early keeps its enchantments all the way up, into the Blade.
+the hilt where the stick goes; Cucumber's `shaped_transfer_damage` recipe copies the old sword's enchantments and
+name (the new sword comes out unworn), so a sword enchanted early keeps its enchantments all the way up, into the Blade.
 
 | Tier | Made from | Damage a hit (was) |
 |---|---|---|
@@ -554,6 +563,31 @@ ingredient's enchantments and name). The Eternal Blade is in the swords tag, so 
 too, and it keeps the Meka-Tool's when it's forged. Like any sword it sweeps, and a sweep
 carries its hit (with Sweeping Edge III, three quarters of it) to everything round the target: John wants it to feel
 all-powerful.
+
+### The pickaxe chain
+
+The pickaxes climb the same way (John's call: the iron pickaxe didn't need a copper one), each crafted from the one
+before, so enchantments put on an early pickaxe last all the way up. Each is three of its tier's material over the
+pickaxe before it, which takes the upper stick's place in the handle, with the lower stick under it (Cucumber's
+`shaped_transfer_damage`, as for the swords; `tools/gen/armor_chain.py`):
+
+| Tier | Made from |
+|---|---|
+| Copper | Copper ingots (vanilla); the prologue's Copper Pickaxe quest starts the line |
+| Iron | Three iron ingots over the copper pickaxe |
+| Cloggrum | Three cloggrum ingots over the iron pickaxe |
+| Utherium | Three utherium crystals over the cloggrum pickaxe, or over a forgotten pickaxe (the Forgotten Guardian's ingot upgrades a cloggrum one) |
+| Diamond | Three diamonds over the utherium pickaxe |
+| Netherite | The diamond pickaxe at a smithing table (vanilla) |
+| Inferium | Mystical Agriculture's recipe round the netherite pickaxe |
+| Prudentium to Supremium | Mystical Agriculture's own, each round the one before |
+| Dragonsteel (one element) | Three dragonsteel ingots over the supremium pickaxe, a wither bone under it |
+| Eternium | Forged from a dragonsteel pickaxe of any element (see [The Eternium tools](#the-eternium-tools)) |
+
+Chapter 2's Cloggrum Pickaxe and Utherium Pickaxe quests are on the main path now, since the diamond pickaxe (and so
+obsidian and the Nether) waits for them. Outside the line, and left as their mods have them: the golden pickaxe, Ice
+and Fire's silver and dragonbone pickaxes, Applied Energistics 2's quartz and fluix pickaxes, Stellaris's titanium one
+and Mystical Agriculture's Awakened Supremium.
 
 ### Breathing on the Moon
 
@@ -979,9 +1013,10 @@ model the wearer has.
 John asked for an Eternium pickaxe, shovel and axe, and a paxel like ATM 10's. *Built* (`item/EterniumTools.java`,
 `item/EterniumPaxelItem.java`, `item/EternalMekaTool.java`); all optional: nothing in the fight needs them.
 
-- **The Eternium Pickaxe, Axe and Shovel** are forged in the Eternal Forge, each from its netherite tool and Eternium
-  Ingots in the vanilla tool's shape, the netherite tool where the sticks would go (three ingots, three, one; 18
-  billion FE each; see [The Eternal Forge](#the-eternal-forge)). Each keeps its netherite tool's enchantments and name,
+- **The Eternium Pickaxe, Axe and Shovel** are forged in the Eternal Forge, each from the tool before it and Eternium
+  Ingots in the vanilla tool's shape, the old tool where the sticks would go (three ingots, three, one; 18 billion FE
+  each; see [The Eternal Forge](#the-eternal-forge)): the pickaxe from a dragonsteel pickaxe of any element, the top of
+  [the pickaxe chain](#the-pickaxe-chain), the axe and shovel from netherite ones. Each keeps the old tool's enchantments and name,
   but not its wear. They dig what netherite does at speed 20 (netherite's is 9), hit four points harder than netherite's,
   take enchantments as their kinds do, are fireproof, and never wear out, like the rest of the Eternal gear.
 - **The Eternium Paxel** is the three across the top of a crafting grid over two sticks, keeping all three's
@@ -1094,7 +1129,7 @@ copy items, which the Epilogue's last quest gives instead (see [The Epilogue](#t
 | Creative Fluid Tank | Mekanism | Ultimate Fluid Tank | Unlimited amount of one fluid, set from its slot |
 | Creative Chemical Tank | Mekanism | Ultimate Chemical Tank | Unlimited amount of one chemical, antimatter included |
 | Infinite Power Card | MFFS | Fortron Capacitor | Unlimited power for a force field's capacitor |
-| Creative Rocket | Stellaris | Rocket | A rocket that comes fueled (check in game whether it ever needs more) |
+| Creative Rocket | Stellaris | Rocket | A rocket that never needs fuel (John's call). Stellaris's own comes with three launches' fuel and lands as a plain Rocket; the companion mod keeps its tank full and gives it back as a Creative Rocket (`compat/stellaris/CreativeRocket`) |
 | Creative Space Suit Helmet | Stellaris | Space Suit Helmet | Oxygen and power that never run out |
 | Creative Jetpack | Iron Jetpacks | Emerald Jetpack | Flight on no power |
 | Creative Dragon Meal | Ice and Fire | Dragon Meal | Tames any dragon at once |
@@ -1571,9 +1606,10 @@ from the same list of mods.
   every quest optional: one lane per family of building mods (Macaw's, MrCrayfish's furniture, FramedBlocks and Camol,
   Chisel 3, Crystalix and Luminax, Construction Sticks, Utilitarian and AllTheCompressed, Dyenamics, and Transmog).
   Its quests take any item from a mod through FTB Filter System's `mod(...)` filter.
-- **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; offers tied to a
-  chapter (a Heart of the Sea, an Elytra, a Nether Star) stay hidden until that chapter opens, so the stock grows with
-  the story. Two caches sell one random find from an FTB Quests reward table.
+- **The Exchange:** the last chapter, a shop. Each offer is a repeatable quest whose task takes Marks; every offer but
+  potatoes stays hidden until the quest where the player first makes or finds that thing (torches after the prologue's
+  torches, an Elytra after the End city's, a Nether Star after the first Wither), so the stock grows with the story.
+  Two caches sell one random find from an FTB Quests reward table.
 - **The nine Relics,** worn in a nine-slot Curios slot, with their recipes. A Schematic stays in the crafting grid, so a
   team can share one.
 - **The Relic perks that need nothing from a later phase:** all of each Relic's perk, the Dynamo Heart's too now that the
@@ -1638,6 +1674,18 @@ from the same list of mods.
   Exchange sells through `/loot`. The Stormeye Anchor's Schematic is in Halcyon's storm cellars, and the Lumen Lens's
   is in the survey camp outside every ancient city (`vault/SurveyCamp`, built with the city's Archive, on cave floor clear
   of the city; `/eternalblade survey_camp` builds one by a player, for worlds whose Archives came before the camps).
+- **Chests suited to the chapter** (John's call: chests should feel rewarding, with a fair chance at the chapter's
+  own things, and never anything from a later chapter). The companion mod keeps each player's chapter (`story/Chapters`:
+  0 the prologue, 1 to 9, 10 the finale and after), which each chapter's journal quest and the finale's first quest
+  set with an invisible reward FTB Quests claims for every member of the team (`/eternalblade chapter reached <n>`).
+  Lootr rolls each player's own copy of a chest the first time they open it, with them in the roll, and
+  `loot/ChapterLootModifier` then takes out anything the quest book first asks for in a later chapter (the item tags
+  `eternalblade:chapter/1` to `/10`, which `tools/gen/quests.py` writes into `kubegroovy/data` from the book, leaving
+  out the mod's own items and a few everyday things such as apples, paper and buckets), makes up each stack it took out
+  with a roll from the player's chapter, and half the time adds one more (`loot_table/chapter_loot/chapter_<n>`, the
+  chapter's own materials, written by `tools/gen/gen_data.py` with the chance). Only what a player opens: not drops,
+  fishing, trial vaults, brushing or machines, and not the mod's own chests. `/eternalblade chapter` shows a player's
+  chapter and `/eternalblade chapter set <n>` sets it, for testing or for a world begun before the chapter was kept.
 - **The Space Modules** for the MekaSuit and the Eternal Armor, in two tiers (see
   [Breathing on the Moon](#breathing-on-the-moon)). Mekanism is a required mod of the companion mod.
 - **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
@@ -1667,8 +1715,8 @@ from the same list of mods.
 - **The armor numbers** (`armor/ArmorStats`): every tier of the chain has the table's armor and toughness.
 - **The mining dimension and its teleporter** (`world/MiningDimension`, `block/MiningTeleporterBlock`; the world itself
   is data from `tools/gen/gen_data.py`).
-- **The Meridian vaults** (`vault/`), for every chapter but 8. Every host structure gets one (chapter 7's, in Halcyon,
-  has no host): each ocean monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress,
+- **The Meridian vaults** (`vault/`), one for every chapter. Every host structure gets one (chapter 7's, in Halcyon,
+  and chapter 8's, under Ada's workshop on the Moon, have no host): each ocean monument, Undergarden region with Infected Depths in it, woodland mansion, Nether fortress,
   dragon roost, Dungeon Crawl dungeon and ancient city. A host is noticed when the chunk holding its start loads (in
   old worlds too), and its vault is built once the chunks around it are loaded, like the dig site. Each is the same
   unbreakable room of Meridian stone (the chapter's door in front; a chest with the next journal, Marks and some of
@@ -1697,8 +1745,12 @@ from the same list of mods.
     corridor runs past a lab (the Leadheart Filter's Schematic, in a chest) and a bunk room (supply barrels) to the
     reactor hall's sealed door (`block/StarDoorBlock`), which a Nether Star opens for good. In the hall the reactor's
     core (`block/ReactorCoreBlock`) is still running: while Mekanism is loaded it keeps the radiation at 1,000 Sv/h at
-    the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms), which a
-    Hazmat suit, the Radiation Shielding augment or the Filter keeps out. All three give Mekanism's full radiation
+    the core (falling off with the square of the distance: 40 Sv/h five blocks out, a few in the upper rooms). It stays
+    in the bunker (John's call): Mekanism would carry it through the rock to the dungeon and the surface (about 1 Sv/h
+    thirty blocks up), so the core's source gets a box that fits the bunker, 25 blocks across either way and from 4
+    below the core to the hall's ceiling, and nothing outside it feels the core, a Geiger counter included
+    (`compat/mekanism/ReactorCores`, kept in a list saved with the world). A Hazmat suit, the Radiation Shielding
+    augment or the Filter keeps it out. All three give Mekanism's full radiation
     shielding, so no dose builds up: the Filter's from its Curios slot (`compat/mekanism/Radiation`), since blocking
     only radiation's damage still let the dose drain hunger fast beside the core (John found this in game). The vault
     is at the hall's far end.
@@ -1711,6 +1763,14 @@ from the same list of mods.
     [Halcyon](#halcyon)). Stairs between two Meridian pillars in the crater's floor go down to a hall of tuff and
     weathered copper, with copper columns and copper bulbs. The vault is walled in copper. The door stays shut until
     the engine's heart is set on the pedestal in the middle of the hall.
+  - **Ada Vane (her workshop, on the Moon; John's idea):** her bunker, built with the workshop (`vault/WorkshopVault`).
+    A Meridian Hatch (`block/MeridianHatchBlock`) in the hall's floor, beside the cage with her burnt-out Stabilizer,
+    stays sealed, redstone and all, until the Breach's reading completes (`AdaWorkshop.unsealHatch`) or someone
+    carrying the Fold Coordinates tries it; then it's an ordinary hatch, so a team can follow. A ladder in a shaft drops
+    to her shelter: plated walls, a runner in her blue, her cot, two lockers (`chests/ada_shelter`), a radio with its
+    aerial and her note. The vault at the end, under the hall toward the pad, is plated like the workshop. Everything
+    below the floor is cased in Meridian stone, so the hatch is the only way in. `/eternalblade workshop bunker` builds
+    it under a workshop built before it was part of one.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds
   one where an operator stands, the way in facing the way they look, to see what it looks like (the fortress's opens a
@@ -1732,9 +1792,8 @@ from the same list of mods.
     map to it, start its storms again, get a Heart of the Engine, or show where it is. `here` and `storms` pin a new
     set of storms; the old set stays until `/storms unpin` or `/storms clear`.
 
-**Stopgap until the last vault exists:** chapter 8's vault quest asks players to reach the Fold Coordinates, and gives
-the next journal as its reward. The other vault quests are done when players hold the journal (or the Forge's plans)
-from the vault's chest.
+Every vault quest is done when players hold the journal (or the Forge's plans) from the vault's chest; chapter 8's also
+asks for the Fold Coordinates.
 
 **Later phases:** the Meridian lander (Ada's workshop and the Breach are built: see
 [The Breach](#the-breach)), the Eternal Armor, the Fold and Entropy. **The Eternium Generator and the Meridian Engine
@@ -1745,8 +1804,8 @@ Uplink are built** (see [The Eternal Armor](#the-eternal-armor)), and each piece
 15,000, each Arc Blade for 100M FE of the Blade's own charge (see [The Eternal Blade](#the-eternal-blade)). **The
 Eternal Forge is built** (see [The Eternal Forge](#the-eternal-forge)): it makes Eternium and forges the four armor
 pieces from their MekaSuit pieces, keeping their modules, and the Blade from the Meka-Tool at the top of
-[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Pickaxe, Axe
-and Shovel from netherite ones, which with two sticks make the Eternium Paxel (see [The Eternium tools](#the-eternium-tools)). **The Fold Gate is built** (see
+[the sword chain](#the-sword-chain), a Meka-Tool underneath with its Arc Blade Units; and the Eternium Pickaxe (from a
+dragonsteel one), Axe and Shovel (from netherite ones), which with two sticks make the Eternium Paxel (see [The Eternium tools](#the-eternium-tools)). **The Fold Gate is built** (see
 [The finale: the Fold](#the-finale-the-fold)): the frame and controller, the charge and upkeep, the collapse and the
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
@@ -1855,9 +1914,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 5. **Halcyon's storm settings:** how often each kind of storm forms there, and how strong they get.
 6. **What the Cores make:** decided and built: Creative Essence from a Core, then every creative item but the three
    copiers from Creative Essence and its best survival version, at a crafting table (see [What the Cores
-   make](#what-the-cores-make)). Still open: whether the Creative Rocket ever needs fuel.
-7. **Early diamond armor:** villagers sell it and chests hold it, which skips the chain. Leave it, or take it
-   out of trades and loot.
+   make](#what-the-cores-make)). The Creative Rocket never needs fuel (decided and built).
+7. **Chests that scale with the player:** decided and built: nothing from a later chapter, and a fair chance at the
+   player's own chapter's things (see *Chests suited to the chapter*). Still open: the chance (draft one in two) and
+   what each chapter's pool holds, in play testing.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:
    five Eternium Ingots round a Netherite Furnace in the Eternal Forge.
 9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their

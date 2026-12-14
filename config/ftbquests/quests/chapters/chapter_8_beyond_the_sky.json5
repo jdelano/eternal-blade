@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "317A7819203A624C",
+					id: "0B4926ED3E10C9D0",
+					type: "command",
+					command: "/eternalblade chapter reached 8",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "18CFF8B973BE8875",
 					type: "item",
 					item: {
 						id: "mekanism:ultimate_control_circuit",
@@ -41,7 +49,7 @@
 					count: 2
 				},
 				{
-					id: "18CFF8B973BE8875",
+					id: "21B734D4D80291EB",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "21B734D4D80291EB",
+					id: "3E4A784488E5B3FE",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -2312,19 +2320,20 @@
 						count: 1
 					},
 					consume_items: false
+				},
+				{
+					id: "793CEE4E309F9B0A",
+					type: "item",
+					item: {
+						id: "eternalblade:journal_9",
+						count: 1
+					},
+					consume_items: false
 				}
 			],
 			rewards: [
 				{
 					id: "55B6E6957EB6FB5B",
-					type: "item",
-					item: {
-						id: "eternalblade:journal_9",
-						count: 1
-					}
-				},
-				{
-					id: "4C4CBFF4C2B78800",
 					type: "item",
 					item: {
 						id: "minecraft:netherite_ingot",
@@ -2333,7 +2342,7 @@
 					count: 2
 				},
 				{
-					id: "5DE40F2633375525",
+					id: "4C4CBFF4C2B78800",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -2342,7 +2351,7 @@
 					count: 25
 				},
 				{
-					id: "7BE6EF4C72B4187B",
+					id: "5DE40F2633375525",
 					type: "xp_levels",
 					xp_levels: 15
 				}

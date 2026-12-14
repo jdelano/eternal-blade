@@ -1,8 +1,10 @@
-# The armor and sword chains' recipes and Froststeel's removal, written into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
+# The armor, sword and pickaxe chains' recipes, diamond armor's removal from trades and loot, and Froststeel's removal, written
+# into kubegroovy/data. Run: python3 -I armor_chain.py <pack repo root>
 #
 # Every tier is crafted from the tier before it: the old piece goes in the hole where it sits on a player (a sword's in
 # its hilt, where the stick goes), and Cucumber's shaped_transfer_damage recipe (the one Mystical Agriculture uses for
-# its own gear) copies its enchantments, name and wear onto the new piece. Netherite stays vanilla's smithing upgrade;
+# its own gear) copies its enchantments and name onto the new piece; the companion mod mends what it makes, so an
+# upgrade comes out unworn (recipe/FreshUpgrade, John's call). Netherite stays vanilla's smithing upgrade;
 # prudentium to supremium stay Mystical Agriculture's own; the MekaSuit's recipes are hand-written in
 # kubegroovy/data/mekanism. The sword chain goes on to Mekanism's Atomic Disassembler, made here from a dragonsteel sword,
 # and its Meka-Tool; the Eternal Forge forges the Eternal Blade from that (the companion mod's EternalForgeBlockEntity).
@@ -75,6 +77,23 @@ for tool in ["sickle", "scythe"]:
 for element in ["fire", "ice", "lightning"]:
     sword("iceandfire", f"dragonsteel_{element}_sword", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_sword",
           f"iceandfire:dragonsteel_{element}_sword")
+# The pickaxe chain (John's call), like the swords': copper, iron, cloggrum, utherium, diamond, netherite, the five
+# Mystical Agriculture tiers, dragonsteel, then the Eternium Pickaxe in the Eternal Forge (gen_data.py). Each pickaxe is
+# three of its material over the pickaxe before it, which takes the upper stick's place in the handle, with the lower
+# stick (dragonsteel's: a wither bone) under it. Netherite stays vanilla's smithing upgrade, Inferium is above, and
+# prudentium to supremium are Mystical Agriculture's own, each from the one before.
+PICKAXE = ["###", " S ", " / "]
+def pickaxe(file_ns, name, material, old, new, handle="#c:rods/wooden"):
+    upgrade(f"{file_ns}/recipe/{name}.json", PICKAXE, {"#": material, "S": old, "/": handle}, new)
+pickaxe("minecraft", "iron_pickaxe", "#c:ingots/iron", "minecraft:copper_pickaxe", "minecraft:iron_pickaxe")
+pickaxe("undergarden", "cloggrum_pickaxe", "undergarden:cloggrum_ingot", "minecraft:iron_pickaxe", "undergarden:cloggrum_pickaxe")
+# Like the utherium sword, from a forgotten pickaxe too (the Forgotten Guardian's ingot upgrades a cloggrum one).
+pickaxe("undergarden", "utherium_pickaxe", "undergarden:utherium_crystal", ["undergarden:cloggrum_pickaxe", "undergarden:forgotten_pickaxe"],
+        "undergarden:utherium_pickaxe")
+pickaxe("minecraft", "diamond_pickaxe", "#c:gems/diamond", "undergarden:utherium_pickaxe", "minecraft:diamond_pickaxe")
+for element in ["fire", "ice", "lightning"]:
+    pickaxe("iceandfire", f"dragonsteel_{element}_pickaxe", f"iceandfire:dragonsteel_{element}_ingot", "mysticalagriculture:supremium_pickaxe",
+            f"iceandfire:dragonsteel_{element}_pickaxe", handle="#c:bones/wither")
 # The Atomic Disassembler: Mekanism's recipe, with a dragonsteel sword of any element in the middle where the atomic alloy
 # was (the alloy moves to the corners beside the handle). Cucumber copies from the sword, the grid's one item that wears.
 upgrade("mekanism/recipe/atomic_disassembler.json", ["AEA", "ASA", "#I#"],
@@ -99,6 +118,17 @@ for r in ["blast_froststeel_item", "blast_raw_froststeel", "blast_shiverstone_fr
     write(f"undergarden/recipe/{r}.json", NEVER)
 write("undergarden/worldgen/placed_feature/froststeel_ore.json", {"feature": "undergarden:froststeel_ore",
       "placement": [{"type": "minecraft:count", "count": 0}, {"type": "minecraft:in_square"}, {"type": "minecraft:biome"}]})
+
+# Diamond armor comes only from the chain (John's call), never ready-made. Armorers' level 4 and 5 trades were nothing but
+# enchanted diamond armor, so those levels now add no trades; the tags keep #common_smith (empty in vanilla) for anything
+# a mod adds there. The companion mod's remove_items loot modifier takes it out of every loot table: chests (Lootr's
+# too), mobs' gear, fishing and archaeology.
+for level in [4, 5]:
+    write(f"minecraft/tags/villager_trade/armorer/level_{level}.json",
+          {"replace": True, "values": [f"#minecraft:common_smith/level_{level}"]})
+write("eternalblade/tags/item/not_in_loot.json", {"values": [f"minecraft:diamond_{slot}" for slot in SLOTS]})
+write("eternalblade/loot_modifiers/remove_not_in_loot.json",
+      {"type": "eternalblade:remove_items", "conditions": [], "tag": "eternalblade:not_in_loot"})
 
 # JEI hides what can't be had.
 FROSTSTEEL_ITEMS = [f"undergarden:{i}" for i in ["froststeel_ingot", "froststeel_nugget", "raw_froststeel", "froststeel_block",

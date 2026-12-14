@@ -172,7 +172,8 @@ changes `mod/`, and keeps it as a download on the workflow run.
 
 The quest book (`config/ftbquests/quests`) and the companion mod's text, recipes, loot, tags, models, Codex pages and
 placeholder textures were written by the scripts in `tools/gen/`. The story text (journals, Codex, item names) is in
-`text.py`; the quests are in `quests.py`. Near the end of `quests.py`, `REWARDS` lists what every quest pays (an
+`text.py`; the quests are in `quests.py`, which also writes the item tags that say which chapter each item belongs to
+(`kubegroovy/data/eternalblade/tags/item/chapter/`), so chests never give a player anything from a later chapter. Near the end of `quests.py`, `REWARDS` lists what every quest pays (an
 item, Meridian Marks and experience) and the Exchange's offers sit just above it, each with its price in Marks.
 `armor_chain.py` writes the armor chain's upgrade recipes and Froststeel's removal into `kubegroovy/data/`. `intro_art.py`
 draws the intro's title cards (the legend a player is shown the first time they join); a painting saved as

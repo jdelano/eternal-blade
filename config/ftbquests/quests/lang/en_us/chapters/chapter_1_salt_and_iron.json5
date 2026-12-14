@@ -49,7 +49,7 @@
 	"quest.4AFA3240372FD235.title": "Powering the Network",
 	"quest.5153E6DBCC831C64.quest_desc": ["Smelt the dust. Steel goes into casings, cables and the Astrolabe, and into most of what you'll build over the next few chapters, so make a stack."],
 	"quest.5153E6DBCC831C64.title": "Steel",
-	"quest.51A40E9A02232532.quest_desc": ["An iron pickaxe mines redstone, gold and diamonds."],
+	"quest.51A40E9A02232532.quest_desc": ["Three iron ingots over your copper pickaxe, where the upper stick would go, and a stick under it. An iron pickaxe mines redstone, gold and diamonds, and whatever was enchanted on the copper comes along."],
 	"quest.51A40E9A02232532.title": "Iron Pickaxe",
 	"quest.5620BA7B2801AFD6.quest_desc": ["A ferrite ingot between two iron ingots, with redstone above and below, makes two Vault Circuits. Iron Vault's machines need them, and so does the first Relic: keep a spare."],
 	"quest.5620BA7B2801AFD6.title": "Vault Circuit",
@@ -91,7 +91,7 @@
 	"quest.73FF6EC9B08CD53C.title": "Buried Treasure",
 	"quest.76A4F4CED619E341.quest_desc": ["Four gold ingots around a redstone dust. A clock tells the time of day anywhere, even deep underground."],
 	"quest.76A4F4CED619E341.title": "Keeping Time",
-	"quest.7A6500BE3921906C.quest_desc": ["Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.", "", "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
+	"quest.7A6500BE3921906C.quest_desc": ["Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. Once you've found a shipwreck, the Exchange sells treasure maps too.", "", "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
 	"quest.7A6500BE3921906C.title": "Shipwrecks",
 	"quest.7DA215EABF94EE53.quest_desc": ["Smelt the raw osmium. The Metallurgic Infuser, the Heat Generator, Steel Casings and every Basic Control Circuit take osmium ingots, so smelt plenty."],
 	"quest.7DA215EABF94EE53.title": "Osmium",
@@ -116,6 +116,5 @@
 	"task.6B6B7B6737E4E5E3.title": "My network has power",
 	"task.7093319962113E44.title": "My network enriches ore",
 	"task.7371A4F25364041B.title": "Iron ingot",
-	"task.74F4EC1B18C8269B.title": "Enter an ocean monument",
-	"task.7E3B796200834E3E.title": "The next journal, from the vault"
+	"task.74F4EC1B18C8269B.title": "The next journal, from the vault"
 }

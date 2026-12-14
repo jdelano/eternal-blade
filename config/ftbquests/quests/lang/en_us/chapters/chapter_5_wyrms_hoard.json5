@@ -21,7 +21,7 @@
 	"quest.1DC36BBB80A26DA8.title": "A Bigger Essence Farm",
 	"quest.1FF611296D045BAC.quest_desc": ["Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. Line your essence farm with them."],
 	"quest.1FF611296D045BAC.title": "Growth Accelerators",
-	"quest.2151A96FE1354436.quest_desc": ["A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.", "", "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
+	"quest.2151A96FE1354436.quest_desc": ["A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.", "", "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. Once you've made a mace, the Exchange sells cores too."],
 	"quest.2151A96FE1354436.title": "The Mace",
 	"quest.21EDBCF5430C1701.quest_desc": ["An Inferium Ingot either side of the netherite sword, an Inferium Gemstone above and below it. Mystical Agriculture's swords climb its tiers from here, like the armor."],
 	"quest.21EDBCF5430C1701.title": "Inferium Sword",
@@ -120,6 +120,5 @@
 	"task.4C920853F601DC8A.title": "A diamond jetpack",
 	"task.6DB6CFFE7AB8B93E.title": "Find trial chambers",
 	"task.72036F17816B1761.title": "A dragon heart",
-	"task.7585BCC952132B25.title": "The next journal, from the vault",
-	"task.7C045BC9E44A4012.title": "Find a dragon roost"
+	"task.7C045BC9E44A4012.title": "The next journal, from the vault"
 }

@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "4345606330FAC4BF",
+					id: "1CC742ADA8688095",
+					type: "command",
+					command: "/eternalblade chapter reached 1",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "32C0BA6BE5B6F9FB",
 					type: "item",
 					item: {
 						id: "minecraft:potion",
@@ -46,7 +54,7 @@
 					count: 2
 				},
 				{
-					id: "32C0BA6BE5B6F9FB",
+					id: "6FD234248FDD188E",
 					type: "item",
 					item: {
 						id: "minecraft:cooked_cod",
@@ -55,7 +63,7 @@
 					count: 8
 				},
 				{
-					id: "6FD234248FDD188E",
+					id: "7EED0B268D0E70B9",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -64,7 +72,7 @@
 					count: 5
 				},
 				{
-					id: "7EED0B268D0E70B9",
+					id: "6679068E3AB5C6F7",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -170,7 +178,7 @@
 			id: "51A40E9A02232532",
 			x: 4.75,
 			y: 0,
-			dependencies: ["5CE5E252D8C085D4"],
+			dependencies: ["5CE5E252D8C085D4", "70F93E538C426FCA"],
 			tasks: [
 				{
 					id: "20DA00C62AD1E4EF",
@@ -2251,11 +2259,6 @@
 			tasks: [
 				{
 					id: "74F4EC1B18C8269B",
-					type: "structure",
-					structure: "minecraft:monument"
-				},
-				{
-					id: "7E3B796200834E3E",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_2",

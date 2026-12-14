@@ -17,8 +17,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The Meridian vaults, one for each chapter whose vault is hidden in a structure of this world, and what each is
- * built under. Chapter 7's is in the Maelstrom on Halcyon and is built with it; chapter 8's is Ada's workshop on the
- * Moon, which comes with that place.
+ * built under. Chapter 7's is in the Maelstrom on Halcyon and is built with it; chapter 8's is Ada's bunker, under her
+ * workshop on the Moon, and is built with that.
  */
 public enum VaultKind {
     /** Corin Hale's, under an ocean monument's core room. */
@@ -37,7 +37,9 @@ public enum VaultKind {
     /** Dov Arkell's Archive, under an ancient city. */
     ARCHIVE(Relic.LUMEN_LENS, 48, ArchiveVault::build, "minecraft:ancient_city"),
     /** Ilse Marrow's, under the engine's wreck at the Maelstrom's eye; built with the Maelstrom, not by {@link VaultSites}. */
-    MAELSTROM(Relic.STORMEYE_ANCHOR, 40, MaelstromVault::build);
+    MAELSTROM(Relic.STORMEYE_ANCHOR, 40, MaelstromVault::build),
+    /** Ada Vane's bunker, under her workshop on the Moon; built with the workshop ({@code breach.WorkshopBuilder}). */
+    WORKSHOP(Relic.DYNAMO_HEART, 24, WorkshopVault::build);
 
     /** Where to build a vault, and what with. */
     record Host(ServerLevel level, @Nullable StructureStart start, @Nullable Identifier structure, BlockPos anchor,

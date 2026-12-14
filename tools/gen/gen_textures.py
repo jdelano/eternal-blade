@@ -357,4 +357,13 @@ fold_art.draw(ROOT)
 # Ada Vane's skin, awake and asleep: drawn in ada_art.py.
 import ada_art
 ada_art.draw(ROOT)
+# The hatch to Ada's bunker (block/MeridianHatchBlock): a Meridian steel plate in a frame, a ring of Ada's blue, and a
+# card-shaped slot in the middle for the Fold Coordinates. Drawn last, with no random draws, so nothing above changes.
+img = Image.new("RGBA", (16, 16)); d = ImageDraw.Draw(img)
+d.rectangle([0, 0, 15, 15], fill=(45, 48, 62, 255)); d.rectangle([0, 0, 15, 15], outline=(80, 85, 105, 255))
+d.rectangle([1, 1, 14, 14], outline=(30, 32, 42, 255))
+for x, y in [(2, 2), (13, 2), (2, 13), (13, 13)]: d.point((x, y), (110, 115, 135, 255))
+d.ellipse([3, 3, 12, 12], outline=(70, 200, 210, 255))
+d.rectangle([6, 6, 9, 9], fill=(20, 22, 30, 255)); d.line([(6, 7), (9, 7)], fill=(70, 200, 210, 255))
+save(img, "block/meridian_hatch")
 print("textures written")

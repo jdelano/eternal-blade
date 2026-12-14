@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "ae2:creative_energy_cell",
+      "required": false
+    },
+    {
+      "id": "iceandfire:creative_dragon_meal",
+      "required": false
+    },
+    {
+      "id": "integrateddynamics:energy_battery_creative",
+      "required": false
+    },
+    {
+      "id": "ironvault:creative_power_cell",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_chemical_tank",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_energy_cube",
+      "required": false
+    },
+    {
+      "id": "mekanism:creative_fluid_tank",
+      "required": false
+    },
+    {
+      "id": "mffs:infinite_power_card",
+      "required": false
+    },
+    {
+      "id": "mininggadgets:upgrade_battery_creative",
+      "required": false
+    },
+    {
+      "id": "mysticalagradditions:creative_essence",
+      "required": false
+    },
+    {
+      "id": "powah:energy_cell_creative",
+      "required": false
+    },
+    {
+      "id": "quarryplus:creative_generator",
+      "required": false
+    },
+    {
+      "id": "stellaris:creative_rocket",
+      "required": false
+    },
+    {
+      "id": "stellaris:creative_space_suit_helmet",
+      "required": false
+    }
+  ]
+}

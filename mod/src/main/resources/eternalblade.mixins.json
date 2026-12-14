@@ -5,16 +5,23 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "compat.mekanism.ItemMekaSuitArmorAccessor",
+    "compat.cucumber.ShapedTransferDamageRecipeMixin",
     "compat.mekanism.ModuleHelperMixin",
+    "compat.mekanism.RadiationLevelDataMixin",
+    "compat.mysticalagriculture.AwakeningRecipeMixin",
+    "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
     "map.ExplorationMapFunctionMixin",
+    "recipe.SmithingTransformRecipeMixin",
     "world.AttachmentHolderMixin",
     "world.ChunkGeneratorMixin",
-    "world.LevelMixin"
+    "world.LevelMixin",
+    "world.SavedDataStorageMixin"
   ],
   "client": [
     "client.ClientInputAccessor",
+    "client.ScreenPanoramaMixin",
     "compat.ftblibrary.EntityIconLoaderMixin",
     "compat.mekanism.RenderTickHandlerMixin",
     "compat.undergarden.UGJEIPluginMixin"

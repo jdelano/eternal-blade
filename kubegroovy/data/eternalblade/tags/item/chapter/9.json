@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "bhc:blue_heart_canister",
+      "required": false
+    },
+    {
+      "id": "bhc:soul_heart_canister",
+      "required": false
+    },
+    {
+      "id": "ironvault:advanced_autocrafter",
+      "required": false
+    },
+    {
+      "id": "ironvault:job_requester",
+      "required": false
+    },
+    {
+      "id": "ironvault:netherite_storage_disk",
+      "required": false
+    },
+    {
+      "id": "ironvault:speed_upgrade",
+      "required": false
+    },
+    {
+      "id": "ironvault:stack_upgrade",
+      "required": false
+    },
+    {
+      "id": "ironvault:stellar_storage_disk",
+      "required": false
+    },
+    {
+      "id": "mekanism:ingot_refined_glowstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:echo_shard",
+      "required": false
+    },
+    {
+      "id": "minecraft:glow_ink_sac",
+      "required": false
+    },
+    {
+      "id": "minecraft:recovery_compass",
+      "required": false
+    },
+    {
+      "id": "minecraft:sculk",
+      "required": false
+    },
+    {
+      "id": "minecraft:sculk_catalyst",
+      "required": false
+    },
+    {
+      "id": "minecraft:sculk_sensor",
+      "required": false
+    },
+    {
+      "id": "minecraft:tinted_glass",
+      "required": false
+    },
+    {
+      "id": "minecraft:ward_armor_trim_smithing_template",
+      "required": false
+    }
+  ]
+}

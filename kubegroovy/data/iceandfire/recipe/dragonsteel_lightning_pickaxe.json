@@ -1,0 +1,18 @@
+{
+  "type": "cucumber:shaped_transfer_damage",
+  "transfer_components": true,
+  "category": "equipment",
+  "pattern": [
+    "###",
+    " S ",
+    " / "
+  ],
+  "key": {
+    "#": "iceandfire:dragonsteel_lightning_ingot",
+    "S": "mysticalagriculture:supremium_pickaxe",
+    "/": "#c:bones/wither"
+  },
+  "result": {
+    "id": "iceandfire:dragonsteel_lightning_pickaxe"
+  }
+}

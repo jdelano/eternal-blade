@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "158D1C7A1FE5BE86",
+					id: "69F8360FA8736349",
+					type: "command",
+					command: "/eternalblade chapter reached 4",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "168482C256AAF997",
 					type: "item",
 					item: {
 						id: "minecraft:gold_ingot",
@@ -41,7 +49,7 @@
 					count: 8
 				},
 				{
-					id: "168482C256AAF997",
+					id: "3DCCD9EE73236CE4",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "3DCCD9EE73236CE4",
+					id: "7B13852054AF37AD",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -1161,11 +1169,6 @@
 			tasks: [
 				{
 					id: "3043DE0A1C08B995",
-					type: "structure",
-					structure: "minecraft:fortress"
-				},
-				{
-					id: "6DFB3D344A45A39F",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_5",

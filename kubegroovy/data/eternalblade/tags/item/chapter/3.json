@@ -1,0 +1,188 @@
+{
+  "values": [
+    {
+      "id": "#c:gems/lapis",
+      "required": false
+    },
+    {
+      "id": "buildinggadgets2:gadget_building",
+      "required": false
+    },
+    {
+      "id": "buildinggadgets2:gadget_copy_paste",
+      "required": false
+    },
+    {
+      "id": "buildinggadgets2:gadget_exchanging",
+      "required": false
+    },
+    {
+      "id": "buildinggadgets2:template_manager",
+      "required": false
+    },
+    {
+      "id": "dimstorage:dimensional_chest",
+      "required": false
+    },
+    {
+      "id": "easy_villagers:breeder",
+      "required": false
+    },
+    {
+      "id": "easy_villagers:trader",
+      "required": false
+    },
+    {
+      "id": "easy_villagers:villager",
+      "required": false
+    },
+    {
+      "id": "farmingforblockheads:market",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:blank_data_model",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:data_model",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:deep_learner",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:prediction_matrix",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:sim_chamber",
+      "required": false
+    },
+    {
+      "id": "ironvault:magnet_card",
+      "required": false
+    },
+    {
+      "id": "ironvault:wireless_antenna",
+      "required": false
+    },
+    {
+      "id": "ironvault:wireless_terminal",
+      "required": false
+    },
+    {
+      "id": "itemcollectors:basic_collector",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_smelting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:configurator",
+      "required": false
+    },
+    {
+      "id": "mekanism:energized_smelter",
+      "required": false
+    },
+    {
+      "id": "mekanism:upgrade_energy",
+      "required": false
+    },
+    {
+      "id": "mekanism:upgrade_speed",
+      "required": false
+    },
+    {
+      "id": "minecraft:bookshelf",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:emerald",
+      "required": false
+    },
+    {
+      "id": "minecraft:enchanting_table",
+      "required": false
+    },
+    {
+      "id": "minecraft:ender_pearl",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_apple",
+      "required": false
+    },
+    {
+      "id": "minecraft:obsidian",
+      "required": false
+    },
+    {
+      "id": "minecraft:totem_of_undying",
+      "required": false
+    },
+    {
+      "id": "mininggadgets:mininggadget",
+      "required": false
+    },
+    {
+      "id": "mininggadgets:modificationtable",
+      "required": false
+    },
+    {
+      "id": "modularrouters:modular_router",
+      "required": false
+    },
+    {
+      "id": "modularrouters:puller_module_1",
+      "required": false
+    },
+    {
+      "id": "modularrouters:sender_module_1",
+      "required": false
+    },
+    {
+      "id": "quarryplus:marker",
+      "required": false
+    },
+    {
+      "id": "quarryplus:quarry",
+      "required": false
+    },
+    {
+      "id": "trainingdummy:dummy_spawner",
+      "required": false
+    }
+  ]
+}

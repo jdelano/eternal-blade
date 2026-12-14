@@ -1,7 +1,7 @@
 # The Eternal Blade's quest book. Run: python3 quests.py <pack repo root>
 # Every chapter reads left to right: a quest is never left of another quest in its chapter that it depends on (build()
 # checks this), so the order on screen is the order of play.
-import math, os, sys
+import json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quests_lib import *
 
@@ -50,6 +50,13 @@ def maelstrom_map():
     return ({"_key": "maelstrom_map", "type": "command", "command": "/eternalblade maelstrom map", "permission_level": 2, "silent": True,
              "feedback_message": title, "icon": stack("minecraft:filled_map")}, title)
 
+def chapter_reached(n):
+    """An invisible reward, claimed for every member of the team, that runs /eternalblade chapter reached <n> as the
+    player: the companion mod's record of how far each player has got, which the chests they open roll for (Chapters and
+    ChapterLootModifier in the mod)."""
+    return ({"_key": "chapter", "type": "command", "command": f"/eternalblade chapter reached {n}", "permission_level": 2,
+             "silent": True, "auto": "invisible"}, None)
+
 def potion(p, n=1):
     """A potion as a reward stack: (id, count, components)."""
     return ("minecraft:potion", n, {"minecraft:potion_contents": {"potion": "minecraft:" + p}})
@@ -95,7 +102,7 @@ p.q("ultimine", 1.5, 3.5, "Vein Mining", [
 p.q("exchange", 0, 2.5, "Spend Your Marks", [
     f"The Exchange, the last chapter in this book, sells supplies, travel aids and hard-to-find treasures for {MARKS}.",
     "",
-    "Click an offer's task to pay, then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults."],
+    "Click an offer's task to pay, then claim what you bought. Every offer can be bought again. Most appear only once you've made or found that thing yourself, so the stock grows as you go."],
     [check("Got it")], deps=["welcome"], optional=True, icon=COIN)
 p.q("grave", 0, -2.5, "Death Isn't the End", [
     "Corail Tombstone keeps what you were carrying when you die in a grave where you fell. You come back as a ghost for two minutes: mobs leave you alone and nothing hurts you, until you attack, open a chest or break a block. You also get a Grave's Key that points the way back; crafted with an ender pearl, it takes you straight there, in any dimension. Right-click the grave, or sneak over it, to take everything back.",
@@ -187,14 +194,19 @@ p.q("copper_furnace", 17, 1.5, "Faster Fires", [
 p.q("copper_armor", 20.5, 1.5, "Copper Armor", [
     "Copper makes armor in the usual shapes: five ingots for a helmet, eight for a chestplate, seven for leggings, four for boots.",
     "",
-    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
+    "It's the first of a long line. Every set of armor in this book is crafted from the one before it, with the old piece in the recipe, and its enchantments carry over, so nothing you put into a piece is ever wasted. Each new piece comes out good as new, however worn the old one was. Each chapter's goal waits for its set: put this one on before you go looking for the journal."],
     [item("minecraft:copper_helmet"), item("minecraft:copper_chestplate"), item("minecraft:copper_leggings"), item("minecraft:copper_boots")],
     deps=["copper_ingot"], rewards=[levels(2)], hide_lines=True)
 p.q("copper_sword", 20.5, 3, "Copper Sword", [
     "Two copper ingots over a stick.",
     "",
-    "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go, and its enchantments, name and wear come along. The line ends with the Eternal Blade, so start it here."],
+    "Swords make a line of their own, like the armor: every sword in this book is two of the new material over the sword before it, where the stick would go. Its enchantments and name come along, and the new sword comes out good as new. The line ends with the Eternal Blade, so start it here."],
     [item("minecraft:copper_sword")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
+p.q("copper_pickaxe", 20.5, 4.5, "Copper Pickaxe", [
+    "Three copper ingots over two sticks.",
+    "",
+    "Pickaxes make a line of their own too, like the swords: every pickaxe after this one is three of the new material over the pickaxe before it, where the upper stick would go. Its enchantments and name come along, and the new pickaxe comes out good as new. Start it here."],
+    [item("minecraft:copper_pickaxe")], deps=["copper_ingot"], rewards=[levels(1)], hide_lines=True)
 p.q("sand", 12.5, 4.5, "Sand", [
     "Dig sand on beaches, riverbanks and in deserts. A shovel is quicker. Red sand works too."],
     [tag("c:sands", 8, "Sand")], deps=["furnace"], rewards=[levels(1)], icon="minecraft:sand")
@@ -247,7 +259,7 @@ def chapter(n, key, title, subtitle, icon):
 def opening(c, n, prev, engineer, desc, x=0, y=0, rewards=()):
     """The chapter's first quest: the journal that leads into it. Hidden until the previous vault is done."""
     return c.q("journal", x, y, f"{engineer}'s Journal", desc, [item(EB + f"journal_{n}")], deps=[prev],
-               rewards=[levels(2), *rewards], shape="rsquare", size=1.5, hide=True)
+               rewards=[levels(2), chapter_reached(n), *rewards], shape="rsquare", size=1.5, hide=True)
 
 def relic_quest(c, rid, name, x, y, desc, deps, rewards=()):
     return c.q("relic", x, y, name, desc + ["", "Wear it in one of your Relic slots (open your inventory and use the Curios button). Relics keep working in every chapter after this one."],
@@ -256,7 +268,11 @@ def relic_quest(c, rid, name, x, y, desc, deps, rewards=()):
 def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
     """The chapter's vault. Its chest holds the next journal, or in the last chapter the Forge's plans, each of which
     reveals a square of the Codex; the quest is done when you have it. Vaults the mod doesn't build yet (built=False)
-    give it as the quest's reward instead."""
+    give it as the quest's reward instead.
+
+    No task asks players to be at the vault's place: FTB Quests checks a place only while the quest is open, so a
+    player who took the journal before finishing the quests before it would have to go back (it held chapter 3 shut
+    for John's family). The journal comes only from the vault's chest, so holding it is enough."""
     paper = EB + (f"journal_{n + 1}" if n < 9 else "forge_plans")
     if n < 9:
         inside = "Inside, take the next journal from the chest and check the Codex: one more square of the Eternium Blend is revealed."
@@ -296,8 +312,8 @@ c.q("iron_ingot", 3.25, 0, "Iron", [
     "Smelt the raw iron. You'll go through a lot of it."],
     [tag("c:ingots/iron", 1, "Iron ingot")], deps=["raw_iron"], rewards=[levels(1)], icon="minecraft:iron_ingot")
 c.q("iron_pickaxe", 4.75, 0, "Iron Pickaxe", [
-    "An iron pickaxe mines redstone, gold and diamonds."],
-    [item("minecraft:iron_pickaxe")], deps=["iron_ingot"], rewards=[levels(2)])
+    "Three iron ingots over your copper pickaxe, where the upper stick would go, and a stick under it. An iron pickaxe mines redstone, gold and diamonds, and whatever was enchanted on the copper comes along."],
+    [item("minecraft:iron_pickaxe")], deps=["iron_ingot", "prologue/copper_pickaxe"], rewards=[levels(2)])
 c.q("iron_age", 3.25, 2, "Iron Age", [
     "A bucket carries water and lava. A shield (six planks and an iron ingot) blocks arrows and most melee hits while you hold right-click."],
     [item("minecraft:bucket"), item("minecraft:shield")], deps=["iron_ingot"], rewards=[levels(2)])
@@ -354,7 +370,7 @@ c.q("boat", 1.5, -9.5, "Set Sail", [
     "Keep the water breathing potions from his journal for diving."],
     [tag("minecraft:boats", 1, "Any boat")], deps=["journal"], rewards=[levels(1)], icon="minecraft:oak_boat")
 c.q("shipwreck", 4, -9.5, "Shipwrecks", [
-    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. The Exchange sells treasure maps too.",
+    "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. Once you've found a shipwreck, the Exchange sells treasure maps too.",
     "",
     "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)], icon="minecraft:filled_map")
@@ -477,7 +493,7 @@ vault_quest(c, 1, 32.25, 0, "Beneath the Monument", [
     "Monuments sit in deep ocean. An Explorer's Compass points the way, and so does an ocean explorer map from a village cartographer. Go down in your iron armor.",
     "",
     "Take a shield in your off hand. When a guardian's beam locks on and starts to brighten, face it and raise the shield: it stops most of the hit."],
-    [structure("minecraft:monument", "Enter an ocean monument")], ["relic"])
+    [], ["relic"])
 c.q("guardian_farm", 32.25, 2.5, "Prismarine", [
     "Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
     [item("minecraft:prismarine_crystals", 64)], deps=["vault"], optional=True, rewards=[levels(5)])
@@ -507,7 +523,7 @@ opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
 c.q("catalyst", 14, 0, "The Catalyst", [
     "Four iron Capacitors in the corners, stone between them, an ender pearl in the middle. It lights the way down.",
     "",
-    "Endermen drop pearls. They wander the overworld at night and fight back if you look them in the eye. The Exchange sells pearls too."],
+    "Endermen drop pearls. They wander the overworld at night and fight back if you look them in the eye. Once you've made the Catalyst, the Exchange sells pearls too."],
     [item("undergarden:catalyst")], deps=["iron_jetpack"], rewards=[levels(2)])
 c.q("undergarden", 15.75, 0, "The Undergarden", [
     "Build a frame the shape of a Nether portal (four wide, five tall; the corners can be left out) from stone bricks, and use the Catalyst on it. Deepslate bricks and tiles, and most other brick, work too.",
@@ -529,17 +545,20 @@ c.q("cloggrum_armor", 18.5, -3, "Cloggrum Armor", [
 c.q("cloggrum_sword", 18.5, -4.5, "Cloggrum Sword", [
     "Two cloggrum ingots over the iron sword. It hits harder than iron, and the enchantments come along."],
     [item("undergarden:cloggrum_sword")], deps=["cloggrum", "chapter_1_salt_and_iron/iron_sword"], rewards=[levels(2)])
-c.q("cloggrum_tools", 16.75, -4.5, "Cloggrum Tools", [
-    "Cloggrum makes pickaxes, axes, shovels, hoes and spears in the usual shapes, with sticks.",
+c.q("cloggrum_tools", 16.75, -4.5, "Cloggrum Pickaxe", [
+    "Three cloggrum ingots over your iron pickaxe, a stick under it. Cloggrum's axe, shovel, hoe and spear are the usual shapes, with sticks.",
     "",
-    "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in."],
-    [item("undergarden:cloggrum_pickaxe"), item("undergarden:cloggrum_axe")], deps=["cloggrum"], optional=True, rewards=[levels(1)])
+    "The Forgotten Guardian's ingots upgrade cloggrum tools at a smithing table, and nothing else, so cloggrum is worth making them in. A forgotten pickaxe still goes on to utherium."],
+    [item("undergarden:cloggrum_pickaxe")], deps=["cloggrum"], rewards=[levels(1)])
 c.q("utherium_armor", 26.25, -3, "Utherium Armor", [
     "The cloggrum piece with Utherium Crystals around it. Utherium cuts deeper into rotspawn, and holds up better against them.",
     "",
     "The Censer burns away Brittleness, so wear the heaviest armor you can."],
     [item("undergarden:utherium_helmet"), item("undergarden:utherium_chestplate"), item("undergarden:utherium_leggings"), item("undergarden:utherium_boots")],
     deps=["cloggrum_armor", "utherium"], rewards=[levels(3)])
+c.q("utherium_pickaxe", 26.25, -6, "Utherium Pickaxe", [
+    "Three Utherium Crystals over your cloggrum pickaxe, or over a forgotten one, a stick under it. The diamond pickaxe is made from this one."],
+    [item("undergarden:utherium_pickaxe")], deps=["utherium_sword"], rewards=[levels(2)])
 c.q("utherium_sword", 26.25, -4.5, "Utherium Sword", [
     "Two Utherium Crystals over the cloggrum sword, or over a forgotten one. Utherium cuts deepest into rotspawn, so carry it into the rot."],
     [item("undergarden:utherium_sword")], deps=["utherium_armor", "cloggrum_sword"], rewards=[levels(2)])
@@ -679,7 +698,7 @@ relic_quest(c, "purity_censer", "Purity Censer", 28, 4.5, [
     ["schematic", "regalium", "paste", "utherium", "cloggrum_seeds"], rewards=[rot_compass()])
 vault_quest(c, 2, 31, 0, "Into the Rot", [
     "Petra's vault lies in the Infected Depths, where the rot runs thickest: every stretch of them has one, and Petra's Compass points to the nearest. Follow it, and look for four dreadrock pillars topped with lanterns around a stairway in the cave floor, in a patch of rot and utherium. Wear the Censer and go down."],
-    [biome("undergarden:infected_depths", "Reach the Infected Depths")], ["relic", "utherium_armor", "forgotten_seeds"])
+    [], ["relic", "utherium_armor", "forgotten_seeds"])
 # Growing the Guardian's nuggets, as there's only one Forgotten Guardian to a catacomb. It comes before the vault, on the
 # seeds' row (John's call, so they don't get forgotten), though the vault's journal is what reveals the Blend's Forgotten
 # Nugget square. It gives its own reason and never names the Codex or the Blend. The crop is the companion mod's, in
@@ -829,10 +848,10 @@ c.q("diamonds", 1.75, 0, "Diamonds!", [
     "This chapter takes about thirty: three for a diamond pickaxe, the only pickaxe that mines obsidian, two for the enchanting table, and 24 for a set of armor."],
     [item("minecraft:diamond", 3)], deps=["journal"], rewards=[levels(3)])
 c.q("diamond_pickaxe", 3.5, 2, "Diamond Pickaxe", [
-    "Three diamonds across the top, two sticks down the middle. It mines obsidian, which nothing else does.",
+    "Three diamonds over your utherium pickaxe, a stick under it. It mines obsidian, which nothing else does.",
     "",
     "Enchant it once the table is up, with Efficiency and Fortune: the better pickaxes later are made from a diamond one, and they keep its enchantments."],
-    [item("minecraft:diamond_pickaxe")], deps=["diamonds"], rewards=[levels(2)])
+    [item("minecraft:diamond_pickaxe")], deps=["diamonds", "chapter_2_root_and_rot/utherium_pickaxe"], rewards=[levels(2)])
 c.q("obsidian", 5.25, 2, "Obsidian", [
     "Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
     [item("minecraft:obsidian", 8)], deps=["diamond_pickaxe"], rewards=[levels(1)])
@@ -933,7 +952,7 @@ relic_quest(c, "last_breath_locket", "Last Breath Locket", 19.25, -3, [
     ["golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 3, 21, 0, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
-    [structure("minecraft:mansion", "Enter a woodland mansion")], ["relic", "map"])
+    [], ["relic", "map"])
 c.q("evokers", 23.5, 0, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
     [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
@@ -1112,7 +1131,7 @@ relic_quest(c, "ember_core", "Ember Core", 23.25, -3, [
     ["netherite_armor", "circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 4, 26, -3, "The Lava Sea", [
     "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],
-    [structure("minecraft:fortress", "Enter a Nether fortress")], ["relic"])
+    [], ["relic"])
 
 # The fortress
 c.q("blazes", 28.25, -4.5, "Blazes", [
@@ -1263,7 +1282,7 @@ c.q("keys", 8.75, -1.75, "Trial Keys", [
 c.q("mace", 10.5, -1.75, "The Mace", [
     "A Heavy Core and a breeze rod. The farther you fall before you hit, the harder it lands, and the hit cancels the fall.",
     "",
-    "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. The Exchange sells a core too."],
+    "Heavy Cores come from ominous vaults. Drink an Ominous Bottle before you go into the chambers and the spawners turn ominous and drop ominous keys. Once you've made a mace, the Exchange sells cores too."],
     [item("minecraft:mace")], deps=["breeze"], optional=True, rewards=[levels(3)])
 
 c.q("enriched", 1.75, 6.25, "Enriched Diamond", [
@@ -1321,7 +1340,7 @@ c.q("farm", 3.5, 1.75, "A Bigger Essence Farm", [
     "Time to grow the essence farm you started in the Undergarden chapter. The armor takes 32 essence, and every tier after it takes four times as much of the tier below.",
     "",
     "The machines below make it bigger and faster: a Harvester Pylon to harvest it, Growth Accelerators to speed it up, and planters to grow a crop in a box."],
-    [item("mysticalagriculture:inferium_essence", 256)], deps=["chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
+    [item("mysticalagriculture:inferium_essence", 256)], deps=["prosperity", "chapter_2_root_and_rot/farm"], rewards=[levels(2)], icon="mysticalagriculture:inferium_farmland")
 c.q("harvester", 5.25, 1.75, "Harvester Pylon", [
     "Three quartz slabs, iron bars either side of a hay bale, and three polished blackstone. Set it in the farm's water block, or level with the crops: it harvests ripe crops from 3 by 3 up to 9 by 9 around it into a chest above it, for 5 FE a crop."],
     [item("pylons:harvester_pylon")], deps=["farm"], optional=True, rewards=[levels(2)])
@@ -1366,7 +1385,7 @@ relic_quest(c, "skyward_gyroscope", "Skyward Gyroscope", 28.5, 0.5, [
     ["elytra", "circuit", "energized"])
 vault_quest(c, 5, 31.25, 0, "The Roost", [
     "Find a dragon's roost (fire, ice or lightning). Sefa's vault is on an island floating high above it, scorched, frozen or crackled like the land below, and the only way up is through the dragon's air."],
-    [structure("#eternalblade:dragon_roosts", "Find a dragon roost")], ["relic"])
+    [], ["relic"])
 
 # Ice and Fire's dragons
 c.q("slayer", 33.5, 0, "Dragon Slayer", [
@@ -1821,7 +1840,7 @@ relic_quest(c, "leadheart_filter", "Leadheart Filter", *P["relic"], [
     ["schematic", "plastics", C5 + "reinforced", C5 + "circuit"])
 vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
-    [structure("dungeoncrawl:dungeon", "Return to the dungeon")], ["wither"])
+    [], ["wither"])
 # Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
 c.q("tiered_crystals", 1.75, 1.5, "Tiered Crystals", [
     "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
@@ -2286,8 +2305,8 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
     "",
     "The crack is narrow, and only a sliver of each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and nothing you carry now will break that. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds. Their hits are as hard as ever, so keep the MekaSuit charged. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
-    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates."],
-    [item(EB + "fold_coordinates")], ["stabilizer"], built=False)
+    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates, and unseals the hatch in the workshop's floor beside her burnt-out Stabilizer. Her bunker is down the ladder, and her vault at the end of it."],
+    [item(EB + "fold_coordinates")], ["stabilizer"])
 ch.append(c)
 
 # ---------------------------------------------------------------- 9. The Deep Archive
@@ -2364,7 +2383,7 @@ relic_quest(c, "lumen_lens", "Lumen Lens", *P["relic"], [
     ["sensor", "glowstone", "tinted", "carrot", "glow_ink", C6 + "ultimate"])
 vault_quest(c, 9, *P["vault"], "The Archive", [
     "Find an ancient city. In its middle, near the great portal, deepslate stairs lead down into the Archive's reading room. The sculk has got into it: its shriekers can still call the Warden. Set the Warden's tendril in the sculk lock before the vault door, and the door opens for the Lumen Lens."],
-    [structure("minecraft:ancient_city", "Enter an ancient city")], ["warden"])
+    [], ["warden"])
 
 # The city
 c.q("warden", *P["warden"], "The Warden", [
@@ -2414,7 +2433,8 @@ c = Chapter("finale_the_fold", "finale_the_fold", "The Fold", "Forge the Eternal
 c.hidden = True
 c.q("coordinates", 0, 0, "Where the Fold Is", [
     "You have the Fold's coordinates from the Breach and the Forge's plans from the Archive, and the Codex is complete. Everything from here is a production goal: Eternium, the armor, the Blade and the Gate."],
-    [item(EB + "fold_coordinates"), item(EB + "forge_plans")], deps=["chapter_9_deep_archive/vault"], shape="rsquare", size=1.5, hide=True)
+    [item(EB + "fold_coordinates"), item(EB + "forge_plans")], deps=["chapter_9_deep_archive/vault"], rewards=[chapter_reached(10)],
+    shape="rsquare", size=1.5, hide=True)
 c.q("second_set", 2.5, -2.5, "The Forge's Key", [
     "The Eternal Forge only works with a full set of Relics mounted in it, and they stay there for good. Keep wearing your first set; make a second one for the Forge. The Schematics came back, so nobody replays a chapter."],
     [item(EB + r) for r in ("tidewalkers_astrolabe", "purity_censer", "last_breath_locket", "ember_core", "skyward_gyroscope",
@@ -2464,7 +2484,7 @@ c.q("eternium_furnace", 7.5, -3, "The Eternium Furnace", [
     "Like every Iron Furnaces furnace, it keeps the experience from what it smelts and pays it out when you take from the output. Nothing caps that or waits on it: the only thing that stops a furnace is a full output slot, so pipe the output away, or set a side to push it out."],
     [item(EB + "eternium_furnace")], deps=["eternium"], optional=True, rewards=[levels(5)])
 c.q("eternium_tools", 9, -3.75, "Eternium Tools", [
-    "Forge each from its netherite tool, in the Forge's grid in the vanilla tool's shape with the netherite tool where the sticks would go: three Eternium Ingots over a netherite pickaxe, three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the netherite tool's enchantments.",
+    "Forge each in the Forge's grid in the vanilla tool's shape, with the tool before it where the sticks would go: three Eternium Ingots over a dragonsteel pickaxe of any element (three dragonsteel ingots over your Supremium pickaxe, a wither bone under it), three round a netherite axe, one over a netherite shovel. Each takes 18 billion FE and keeps the old tool's enchantments.",
     "",
     "They dig what netherite does, over twice as fast, and they never wear out."],
     [item(EB + "eternium_pickaxe"), item(EB + "eternium_axe"), item(EB + "eternium_shovel")], deps=["eternium"], optional=True, rewards=[levels(5)])
@@ -2540,7 +2560,7 @@ EPILOGUE_OUTER = [
      "mffs:infinite_power_card", None),
     ("gadget_battery", "Upgrade: Creative Battery", "Mining Gadgets', from an Upgrade: Battery, Tier 3. Fitted to a Mining Gadget, it never needs charging.",
      "mininggadgets:upgrade_battery_creative", None),
-    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It comes fueled.",
+    ("rocket", "Creative Rocket", "Stellaris's, from a Rocket. It never needs fuel, and it comes back a Creative Rocket wherever it lands.",
      "stellaris:creative_rocket", None),
     ("helmet", "Creative Space Suit Helmet", "Stellaris's, from a Space Suit Helmet. Its oxygen and power never run out.",
      "stellaris:creative_space_suit_helmet", None),
@@ -2640,7 +2660,7 @@ x = Chapter("the_exchange", "the_exchange", "The Exchange", f"Spend your {MARKS}
 x.q("intro", 0, 0, "The Exchange", [
     f"The Meridian paid their crews in {MARKS}, and the supply caches they left behind still honor them. Every quest in this book pays a few.",
     "",
-    "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again, and more stock arrives as you open the Meridian's vaults.",
+    "Click an offer's task to pay (you can pay a little at a time), then claim what you bought. Every offer can be bought again. Most appear only once you've made or found that thing yourself, so the stock grows as you go.",
     "",
     "The caches are a gamble: each gives one thing from the list in its tooltip."],
     [check("Got it")], shape="gear", size=1.5, icon=COIN)
@@ -2650,58 +2670,71 @@ def offer(key, x_, y_, title, price, rewards, desc=(), after=None, icon=None):
         deps=[after] if after else [], hide=bool(after), rewards=rewards, optional=True, repeat=True,
         subtitle=f"{price} {MARK if price == 1 else MARKS}", icon=icon)
 # Supplies
-offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], icon="minecraft:torch")
-offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], icon="minecraft:bread")
+offer("torches", 2, -3, "Torches", 3, [give("minecraft:torch", 32)], after="prologue/torches", icon="minecraft:torch")
+offer("bread", 3.5, -3, "Bread", 3, [give("minecraft:bread", 16)], after="prologue/farming", icon="minecraft:bread")
 offer("potatoes", 5, -3, "Potatoes", 1, [give("minecraft:potato", 4)],
       ["One, a copper nugget and an iron nugget make a Potato Battery. Plant the rest."], icon="minecraft:potato")
-offer("iron", 6.5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)], icon="minecraft:iron_ingot")
-offer("emeralds", 8, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."], icon="minecraft:emerald")
-offer("pearls", 9.5, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)], icon="minecraft:ender_pearl")
-offer("name_tag", 11, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."], icon="minecraft:name_tag")
-offer("saddle", 12.5, -3, "Saddle", 6, [give("minecraft:saddle")], icon="minecraft:saddle")
-offer("xp", 14, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)], icon="minecraft:experience_bottle")
+offer("iron", 6.5, -3, "Iron", 8, [give("minecraft:iron_ingot", 16)],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:iron_ingot")
+offer("emeralds", 8, -3, "Emeralds", 10, [give("minecraft:emerald", 16)], ["For trading with villagers."],
+      after="chapter_3_shrouded_manor/emeralds", icon="minecraft:emerald")
+offer("pearls", 9.5, -3, "Ender Pearls", 8, [give("minecraft:ender_pearl", 4)],
+      after="chapter_2_root_and_rot/catalyst", icon="minecraft:ender_pearl")
+offer("name_tag", 11, -3, "Name Tag", 5, [give("minecraft:name_tag")], ["A named mob never despawns."],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:name_tag")
+offer("saddle", 12.5, -3, "Saddle", 6, [give("minecraft:saddle")],
+      after="chapter_1_salt_and_iron/iron_ingot", icon="minecraft:saddle")
+offer("xp", 14, -3, "Bottled Experience", 10, [give("minecraft:experience_bottle", 16)],
+      after="chapter_3_shrouded_manor/village", icon="minecraft:experience_bottle")
 # Getting around
 offer("nature_compass", 2, -1.5, "Nature's Compass", 15, [give("naturescompass:naturescompass")],
-      ["Points the way to any biome you pick."], icon="naturescompass:naturescompass")
+      ["Points the way to any biome you pick."], after="chapter_1_salt_and_iron/north", icon="naturescompass:naturescompass")
 offer("explorer_compass", 3.5, -1.5, "Explorer's Compass", 30, [give("explorerscompass:explorerscompass")],
-      ["Points the way to any structure you pick, except the Meridian's vaults."], after="prologue/journal_1",
+      ["Points the way to any structure you pick, except the Meridian's vaults."], after="chapter_1_salt_and_iron/north",
       icon="explorerscompass:explorerscompass")
 offer("warp_scrolls", 5, -1.5, "Warp Scrolls", 10, [give("waystones:warp_scroll", 3)],
-      ["Each one takes you once to any waystone you've activated."], icon="waystones:warp_scroll")
+      ["Each one takes you once to any waystone you've activated."],
+      after="chapter_1_salt_and_iron/north", icon="waystones:warp_scroll")
 offer("treasure_map", 8, -1.5, "Buried Treasure Map", 8, [explorer_map("buried_treasure", "A map to the nearest buried treasure")],
       ["Drawn from wherever you stand when you claim it, so stand on a beach: buried treasure is only ever under a beach."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:filled_map")
+      after="chapter_1_salt_and_iron/shipwreck", icon="minecraft:filled_map")
 offer("warp_stone", 6.5, -1.5, "Warp Stone", 40, [give("waystones:warp_stone")],
-      ["A Warp Scroll that never runs out; it needs a short rest between uses."], icon="waystones:warp_stone")
+      ["A Warp Scroll that never runs out; it needs a short rest between uses."],
+      after="chapter_2_root_and_rot/catalyst", icon="waystones:warp_stone")
 # Caches
-offer("miners_cache", 2, 0, "Miner's Cache", 6, [random_from("miners_cache")], ["One stack of ore, ingots or gems."], icon="minecraft:raw_iron")
+offer("miners_cache", 2, 0, "Miner's Cache", 6, [random_from("miners_cache")], ["One stack of ore, ingots or gems."],
+      after="chapter_3_shrouded_manor/diamonds", icon="minecraft:raw_iron")
 offer("explorers_cache", 3.5, 0, "Explorer's Cache", 20, [random_from("explorers_cache")],
-      ["One find from the kind of chests explorers dream about."], after="prologue/journal_1", icon="minecraft:chest")
-# Rare finds, each in stock from the chapter that first needs it
-offer("heart", 2, 1.5, "Heart of the Sea", 30, [give("minecraft:heart_of_the_sea")], ["For when buried treasure won't turn up."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:heart_of_the_sea")
+      ["One find from the kind of chests explorers dream about."], after="chapter_5_wyrms_hoard/trial", icon="minecraft:chest")
+# Rare finds. Every offer but potatoes stays hidden until you've made or found the thing yourself.
+offer("heart", 2, 1.5, "Heart of the Sea", 30, [give("minecraft:heart_of_the_sea")],
+      ["The heart of a Conduit, with eight Nautilus Shells around it."],
+      after="chapter_1_salt_and_iron/heart", icon="minecraft:heart_of_the_sea")
 offer("nautilus", 3.5, 1.5, "Nautilus Shells", 12, [give("minecraft:nautilus_shell", 4)], ["Eight and a Heart of the Sea make a Conduit."],
-      after="chapter_1_salt_and_iron/journal", icon="minecraft:nautilus_shell")
-offer("trident", 5, 1.5, "Trident", 40, [give("minecraft:trident")], after="chapter_1_salt_and_iron/vault", icon="minecraft:trident")
-offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undying")], after="chapter_3_shrouded_manor/vault",
+      after="chapter_1_salt_and_iron/heart", icon="minecraft:nautilus_shell")
+offer("trident", 5, 1.5, "Trident", 40, [give("minecraft:trident")],
+      after="chapter_1_salt_and_iron/vault", icon="minecraft:trident")
+offer("totem", 6.5, 1.5, "Totem of Undying", 40, [give("minecraft:totem_of_undying")], after="chapter_3_shrouded_manor/evokers",
       icon="minecraft:totem_of_undying")
-offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)], after="chapter_4_ember_and_steam/journal", icon="minecraft:blaze_rod")
+offer("blaze_rods", 8, 1.5, "Blaze Rods", 10, [give("minecraft:blaze_rod", 8)],
+      after="chapter_4_ember_and_steam/blazes", icon="minecraft:blaze_rod")
 offer("netherite_template", 9.5, 1.5, "Netherite Upgrade", 40, [give("minecraft:netherite_upgrade_smithing_template")],
       ["The smithing template that turns diamond gear into netherite."], after="chapter_4_ember_and_steam/bastion",
       icon="minecraft:netherite_upgrade_smithing_template")
 offer("wither_skull", 11, 1.5, "Wither Skeleton Skull", 25, [give("minecraft:wither_skeleton_skull")], ["You'll need three for the Wither."],
-      after="chapter_4_ember_and_steam/vault", icon="minecraft:wither_skeleton_skull")
+      after="chapter_4_ember_and_steam/skulls", icon="minecraft:wither_skeleton_skull")
 offer("elytra", 2, 3, "Elytra", 120, [give("minecraft:elytra")], ["A spare pair, or a pair for a friend."],
-      after="chapter_5_wyrms_hoard/journal", icon="minecraft:elytra")
-offer("shulker_shells", 3.5, 3, "Shulker Shells", 30, [give("minecraft:shulker_shell", 4)], after="chapter_5_wyrms_hoard/vault",
-      icon="minecraft:shulker_shell")
-offer("heavy_core", 5, 3, "Heavy Core", 60, [give("minecraft:heavy_core")], ["The heart of a mace."], after="chapter_5_wyrms_hoard/journal",
-      icon="minecraft:heavy_core")
-offer("notch_apple", 6.5, 3, "Enchanted Golden Apple", 60, [give("minecraft:enchanted_golden_apple")], after="chapter_5_wyrms_hoard/journal",
-      icon="minecraft:enchanted_golden_apple")
-offer("nether_star", 8, 3, "Nether Star", 150, [give("minecraft:nether_star")], after="chapter_6_half_life/vault", icon="minecraft:nether_star")
+      after="chapter_5_wyrms_hoard/elytra", icon="minecraft:elytra")
+offer("shulker_shells", 3.5, 3, "Shulker Shells", 30, [give("minecraft:shulker_shell", 4)],
+      after="chapter_5_wyrms_hoard/shulkers", icon="minecraft:shulker_shell")
+offer("heavy_core", 5, 3, "Heavy Core", 60, [give("minecraft:heavy_core")], ["The heart of a mace."],
+      after="chapter_5_wyrms_hoard/mace", icon="minecraft:heavy_core")
+offer("notch_apple", 6.5, 3, "Enchanted Golden Apple", 60, [give("minecraft:enchanted_golden_apple")],
+      after="chapter_5_wyrms_hoard/journal", icon="minecraft:enchanted_golden_apple")
+offer("nether_star", 8, 3, "Nether Star", 150, [give("minecraft:nether_star")],
+      after="chapter_6_half_life/wither", icon="minecraft:nether_star")
 offer("echo_shards", 9.5, 3, "Echo Shards", 25, [give("minecraft:echo_shard", 4)], ["Eight and a compass make a Recovery Compass."],
-      after="chapter_9_deep_archive/journal", icon="minecraft:echo_shard")
+      after="chapter_9_deep_archive/echo", icon="minecraft:echo_shard")
 ch.append(x)
 
 TABLES = [
@@ -2713,7 +2746,7 @@ TABLES = [
         (give("minecraft:emerald", 12), 10), (give("minecraft:ender_pearl", 8), 10), (give("minecraft:experience_bottle", 16), 10),
         (give("minecraft:golden_apple", 3), 8), (give("minecraft:diamond", 4), 8), (give("minecraft:name_tag"), 8),
         (give("minecraft:saddle"), 8), (give("minecraft:nautilus_shell", 2), 6), (give("minecraft:trial_key", 2), 6),
-        (give("minecraft:totem_of_undying"), 3), (give("minecraft:echo_shard", 2), 3), (give("minecraft:heart_of_the_sea"), 2),
+        (give("minecraft:totem_of_undying"), 3), (give("minecraft:heart_of_the_sea"), 2),
         (give("minecraft:netherite_scrap"), 2), (give("minecraft:sniffer_egg"), 2), (give("minecraft:trident"), 1),
         (give("minecraft:enchanted_golden_apple"), 1)]),
 ]
@@ -2724,7 +2757,7 @@ TABLES = [
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
 REWARDS = {
     "prologue": {
-        "copper_sword": (2, ("minecraft:copper_ingot", 4)), "bow": (1, ("minecraft:arrow", 16)),
+        "copper_sword": (2, ("minecraft:copper_ingot", 4)), "copper_pickaxe": (1, ("minecraft:torch", 8)), "bow": (1, ("minecraft:arrow", 16)),
         "grave": (1, ("minecraft:ender_pearl", 1)), "tool_belt": (1, ("minecraft:leather", 4)),
         "spiders": (1, ("minecraft:string", 8)),
        
@@ -2778,7 +2811,7 @@ REWARDS = {
     },
     "chapter_2_root_and_rot": {
         "cloggrum_sword": (3, ("undergarden:cloggrum_ingot", 2)), "cloggrum_tools": (2, ("undergarden:cloggrum_ingot", 3)),
-        "utherium_sword": (3, ("undergarden:utherium_crystal", 2)),
+        "utherium_sword": (3, ("undergarden:utherium_crystal", 2)), "utherium_pickaxe": (2, ("undergarden:utherium_crystal", 2)),
         "underground_village": (1, ("minecraft:lantern", 4)),
         "coil": (1, ("minecraft:copper_ingot", 8)), "cell": (1, ("minecraft:redstone", 8)), "thruster": (2, ("minecraft:copper_ingot", 8)),
         "capacitor": (1, ("minecraft:redstone", 8)), "strap": (1, ("minecraft:leather", 3)),
@@ -3016,6 +3049,36 @@ def pay_out():
             total += marks
     return total
 
+# Every quest in a chapter comes after the chapter's first quest (its journal; the finale's, Where the Fold Is), so
+# nothing in a chapter shows before the chapter opens. A quest whose only dependencies are in earlier chapters would
+# (chapter 5's essence farm once showed up as soon as chapter 2's was done), so this stops the build.
+def check_openings(chapters):
+    quests = {f"{c.key}/{q['key']}": q for c in chapters for q in c.quests}
+    def deps_of(chapter, q):
+        return [d if "/" in d else f"{chapter}/{d}" for d in q["deps"]]
+    owner = {f"{c.key}/{q['key']}": c.key for c in chapters for q in c.quests}
+    memo = {}
+    def behind(qid, opening):
+        key = (qid, opening)
+        if key not in memo:
+            memo[key] = False
+            if qid == opening:
+                memo[key] = True
+            elif qid in quests and quests[qid]["deps"]:
+                ds = deps_of(owner[qid], quests[qid])
+                memo[key] = (all if quests[qid]["any_dep"] else any)(behind(d, opening) for d in ds)
+        return memo[key]
+    for c in chapters:
+        if c.key.startswith("chapter_"):
+            opening = f"{c.key}/journal"
+        elif c.key == "finale_the_fold":
+            opening = f"{c.key}/coordinates"
+        else:
+            continue
+        early = [q["key"] for q in c.quests if not behind(f"{c.key}/{q['key']}", opening)]
+        assert not early, f"{c.key}: these can show before the chapter opens: {early}"
+check_openings(ch)
+
 # John's own wording, which wins over the text above (see the file's header).
 apply_text_overrides(ch, os.path.join(os.path.dirname(os.path.abspath(__file__)), "quest_text.toml"))
 marks_total = pay_out()
@@ -3034,4 +3097,42 @@ with open(os.path.join(qdir, "chapter_groups.json5"), "w") as f:
     f.write(j5({"chapter_groups": []}) + "\n")
 with open(os.path.join(qdir, "lang/en_us/file.json5"), "w") as f:
     f.write(j5({"file.0000000000000001.title": "The Eternal Blade"}) + "\n")
+
+# The chapter each item belongs to, for the chests (loot/ChapterLootModifier in the mod: a chest never gives a player
+# anything from a chapter after theirs, John's call): an item tag per chapter, eternalblade:chapter/1 to /10, of what
+# its quests are the first to ask for, written into the pack's own data. The finale and the epilogue are 10. Left out:
+# the mod's own items (a journal or Schematic in a chest is always meant to be there), and everyday things a later quest
+# happens to ask for, which chests may give any time.
+EVERYDAY = {"minecraft:apple", "minecraft:paper", "minecraft:book", "minecraft:bucket", "#minecraft:boats", "minecraft:melon_slice",
+            "minecraft:glistering_melon_slice", "minecraft:golden_carrot", "minecraft:potion", "minecraft:flint_and_steel"}
+# Things no quest asks for that the Exchange also keeps back (see its offers).
+LATER_FINDS = {5: ["minecraft:enchanted_golden_apple"]}
+def story_chapter(c):
+    if c.key == "prologue": return 0
+    if c.key.startswith("chapter_"): return int(c.key.split("_")[1])
+    if c.key in ("finale_the_fold", "epilogue"): return 10
+    return None
+def asked_for(task):
+    """The items and #tags an item task asks for (through FTB Filter System's smart filter too)."""
+    if task.get("type") != "item": return []
+    it = task["item"]
+    if it["id"] != "ftbfiltersystem:smart_filter": return [it["id"]]
+    f = it.get("components", {}).get("ftbfiltersystem:filter", "")
+    return ["#" + t for t in re.findall(r"item_tag\(([^)]*)\)", f)] + re.findall(r"(?<![_a-z])item\(([^)]*)\)", f)
+first = {}
+for c in sorted((c for c in ch if story_chapter(c) is not None), key=story_chapter):
+    for q in c.quests:
+        for task, _ in q["tasks"]:
+            for entry in asked_for(task):
+                first.setdefault(entry, story_chapter(c))
+for n, extra in LATER_FINDS.items():
+    for entry in extra: first.setdefault(entry, n)
+tag_dir = os.path.join(out, "kubegroovy/data/eternalblade/tags/item/chapter")
+shutil.rmtree(tag_dir, ignore_errors=True)
+os.makedirs(tag_dir)
+for n in range(1, 11):
+    entries = sorted(e for e, at in first.items() if at == n and e not in EVERYDAY and not e.startswith(EB))
+    with open(os.path.join(tag_dir, f"{n}.json"), "w") as f:
+        json.dump({"values": [{"id": e, "required": False} for e in entries]}, f, indent=2)
+        f.write("\n")
 print(sum(len(c.quests) for c in ch), "quests in", len(ch), "chapters;", marks_total, "Marks from the story quests")

@@ -201,6 +201,17 @@ lang.update({
     f"workshop.{NS}.prototype.2": "Burnt out.",
     f"workshop.{NS}.prototype.3": "Use the pad",
     f"workshop.{NS}.prototype.4": "out front. -A",
+    # Ada's bunker, chapter 8's vault, under the workshop (vault/WorkshopVault): its sealed hatch, and her note.
+    f"block.{NS}.meridian_hatch": "Meridian Hatch",
+    f"block.{NS}.meridian_hatch.lore.1": "Over the ladder to Ada Vane's bunker. Sealed until the Fold's coordinates are read.",
+    f"block.{NS}.meridian_hatch.lore.2": chapter_line(8),
+    f"message.{NS}.hatch_sealed": "Sealed. The hatch's lock is keyed to the Fold's coordinates: bring the card the Stabilizer prints.",
+    f"message.{NS}.hatch_unsealed": "With the Fold Coordinates in your pack, the lock gives, and the hatch swings open.",
+    f"message.{NS}.breach.hatch": "Back in the workshop, beside Ada's burnt-out Stabilizer, the seal on a hatch in the floor gives.",
+    f"sign.{NS}.ada_bunker.0": "Supplies for",
+    f"sign.{NS}.ada_bunker.1": "whoever reads",
+    f"sign.{NS}.ada_bunker.2": "the Fold after",
+    f"sign.{NS}.ada_bunker.3": "me. -A.V.",
 })
 # The Breach (breach/): Ada's Stabilizer opens a crack into the Fold on the Moon, and the players hold it off until the
 # reading is done.
@@ -849,11 +860,12 @@ for piece, pattern, meka in [("eternal_crown", ["III", "IMI", " R "], "helmet"),
     forging(piece, pattern, key, f"{NS}:{piece}", MINUTE, from_=f"mekanism:mekasuit_{meka}", mods=("mekanism",))
 forging("eternal_blade", ["I", "I", "M"], {"I": INGOT, "M": "mekanism:meka_tool"}, f"{NS}:eternal_blade", MINUTE,
         from_="mekanism:meka_tool", mods=("mekanism",))
-# The Eternium Pickaxe, Axe and Shovel: vanilla's tool shapes in Eternium, with the netherite tool in place of the
-# sticks, keeping its enchantments.
-for tool, pattern in [("pickaxe", ["III", " N "]), ("axe", ["II", "IN"]), ("shovel", ["I", "N"])]:
-    forging(f"eternium_{tool}", pattern, {"I": INGOT, "N": f"minecraft:netherite_{tool}"}, f"{NS}:eternium_{tool}", MINUTE,
-            from_=f"minecraft:netherite_{tool}")
+# The Eternium Pickaxe, Axe and Shovel: vanilla's tool shapes in Eternium, with the tool before it in place of the
+# sticks, keeping its enchantments. The pickaxe tops the pickaxe chain (armor_chain.py), so it's forged from a
+# dragonsteel pickaxe of any element; the axe and shovel from netherite ones.
+for tool, pattern, before in [("pickaxe", ["III", " N "], f"#{NS}:dragonsteel_pickaxe"), ("axe", ["II", "IN"], "minecraft:netherite_axe"),
+                              ("shovel", ["I", "N"], "minecraft:netherite_shovel")]:
+    forging(f"eternium_{tool}", pattern, {"I": INGOT, "N": before}, f"{NS}:eternium_{tool}", MINUTE, from_=before)
 # The Eternium Paxel: the three over two sticks, at a crafting table, keeping all three's enchantments.
 write(f"data/{NS}/recipe/eternium_paxel.json", {"neoforge:conditions": cond("mekanism"), "type": f"{NS}:keep_shaped",
       "category": "equipment", "pattern": ["APS", " T ", " T "],
@@ -991,7 +1003,7 @@ for name, (item, replace, conds) in MODIFIERS.items():
 
 
 # --- The vaults' chests (vault/ in the mod): the next journal (the Archive's: the Forge's plans), Marks, and two
-# handfuls of what the place is rich in. Lootr gives each player their own. Chapters 7 and 8's vaults come later.
+# handfuls of what the place is rich in. Lootr gives each player their own.
 def counted(item, weight, lo, hi):
     return {"type": "minecraft:item", "name": item, "weight": weight,
             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
@@ -1010,12 +1022,61 @@ VAULT_LOOT = {
     5: ("journal_6", [("iceandfire:dragonbone", 4, 8), ("minecraft:gold_ingot", 8, 16), ("iceandfire:silver_ingot", 4, 8)]),
     6: ("journal_7", [("mekanism:ingot_lead", 8, 16), ("mekanism:alloy_reinforced", 4, 8), ("mekanism:alloy_atomic", 1, 2)]),
     7: ("journal_8", [("storms:charged_ender_pearl", 2, 4), ("storms:lightning_in_a_bottle", 1, 2), ("minecraft:diamond", 3, 6)]),
+    8: ("journal_9", [("stellaris:desh_ingot", 4, 8), ("mekanism:pellet_polonium", 2, 4), ("mekanism:alloy_atomic", 2, 4)]),
     9: ("forge_plans", [("minecraft:echo_shard", 4, 8), ("minecraft:experience_bottle", 8, 16), ("minecraft:amethyst_shard", 8, 16)]),
 }
 for n, (first, extras) in VAULT_LOOT.items():
     chest_table(f"vault_{n}", [one(f"{NS}:{first}"),
                                {"rolls": 1, "entries": [counted(f"{NS}:coin", 1, 10, 20)]},
                                {"rolls": 2, "entries": [counted(i, 1, lo, hi) for i, lo, hi in extras]}])
+# What a chest adds for a player in each chapter (loot/ChapterLootModifier, John's call): the chapter's own materials,
+# one stack a roll. Every chest a player opens rolls one with CHAPTER_CHANCE, and once more for each stack it held back
+# for belonging to a later chapter (the tags quests.py writes). 0 is the prologue, 10 the finale and after.
+# (item, weight, min, max)
+CHAPTER_LOOT = {
+    0: [("minecraft:raw_copper", 3, 6, 12), ("minecraft:copper_ingot", 3, 4, 8), ("ironvault:raw_ferrite", 2, 4, 8),
+        ("ironvault:ferrite_ingot", 2, 2, 6), ("minecraft:coal", 3, 8, 16), ("minecraft:torch", 2, 8, 16),
+        ("minecraft:bread", 2, 3, 6), ("minecraft:cooked_beef", 1, 3, 6), ("minecraft:leather", 1, 2, 5),
+        ("minecraft:glass", 1, 8, 16)],
+    1: [("minecraft:raw_iron", 3, 6, 12), ("minecraft:iron_ingot", 3, 4, 8), ("minecraft:raw_gold", 2, 3, 6),
+        ("minecraft:gold_ingot", 2, 2, 5), ("minecraft:redstone", 3, 8, 16), ("minecraft:amethyst_shard", 1, 4, 8),
+        ("mekanism:raw_osmium", 2, 6, 12), ("mekanism:ingot_osmium", 2, 3, 6), ("mekanism:ingot_steel", 2, 2, 4),
+        ("minecraft:prismarine_crystals", 1, 4, 8), ("mekanism:basic_control_circuit", 1, 1, 2)],
+    2: [("undergarden:cloggrum_ingot", 3, 3, 6), ("undergarden:utherium_crystal", 3, 3, 6), ("undergarden:regalium_crystal", 1, 1, 2),
+        ("mysticalagriculture:inferium_essence", 3, 8, 16), ("mysticalagriculture:prosperity_shard", 2, 2, 4),
+        ("mekanism:alloy_infused", 2, 2, 4), ("undergarden:rogdorium", 1, 1, 3)],
+    3: [("minecraft:diamond", 3, 1, 3), ("minecraft:emerald", 3, 4, 8), ("minecraft:ender_pearl", 3, 2, 4),
+        ("minecraft:lapis_lazuli", 2, 6, 12), ("minecraft:obsidian", 2, 2, 4), ("minecraft:experience_bottle", 2, 4, 8),
+        ("minecraft:golden_apple", 1, 1, 2), ("minecraft:totem_of_undying", 1, 1, 1)],
+    4: [("minecraft:blaze_rod", 3, 2, 4), ("minecraft:quartz", 3, 8, 16), ("minecraft:glowstone_dust", 2, 6, 12),
+        ("minecraft:magma_cream", 2, 2, 4), ("minecraft:nether_wart", 2, 4, 8), ("minecraft:ghast_tear", 1, 1, 2),
+        ("mekanism:advanced_control_circuit", 2, 1, 2), ("minecraft:netherite_scrap", 1, 1, 1),
+        ("minecraft:wither_skeleton_skull", 1, 1, 1)],
+    5: [("ae2:certus_quartz_crystal", 3, 4, 8), ("ae2:fluix_crystal", 2, 2, 4), ("mysticalagriculture:inferium_ingot", 2, 2, 4),
+        ("mysticalagriculture:prosperity_ingot", 2, 2, 4), ("mekanism:alloy_reinforced", 2, 2, 4), ("powah:dielectric_paste", 2, 4, 8),
+        ("minecraft:breeze_rod", 2, 2, 4), ("minecraft:ender_eye", 2, 2, 4), ("minecraft:firework_rocket", 2, 8, 16),
+        ("minecraft:shulker_shell", 1, 1, 2), ("minecraft:trial_key", 1, 1, 2), ("mekanism:elite_control_circuit", 1, 1, 1)],
+    6: [("mekanism:ingot_lead", 3, 4, 8), ("mekanism:ingot_tin", 3, 4, 8), ("mekanism:ingot_bronze", 2, 2, 4),
+        ("mekanism:raw_uranium", 2, 2, 6), ("mekanism:dust_sulfur", 2, 4, 8), ("mekanism:fluorite_gem", 2, 4, 8),
+        ("mysticalagriculture:prudentium_essence", 3, 8, 16), ("mysticalagriculture:tertium_essence", 2, 4, 8),
+        ("fluxnetworks:flux_dust", 2, 4, 8), ("mekanism:hdpe_sheet", 1, 2, 4), ("mekanism:ingot_refined_obsidian", 1, 1, 2),
+        ("mekanism:alloy_atomic", 1, 1, 2)],
+    7: [("mysticalagriculture:imperium_essence", 3, 6, 12), ("mysticalagriculture:supremium_essence", 1, 2, 4),
+        ("storms:hailstone", 2, 4, 8), ("storms:bottled_rain", 2, 2, 4), ("storms:charged_ender_pearl", 1, 1, 2),
+        ("storms:lightning_in_a_bottle", 1, 1, 1), ("mysticalagradditions:insanium_essence", 1, 1, 2)],
+    8: [("stellaris:desh_ingot", 3, 2, 4), ("stellaris:titanium_ingot", 3, 3, 6), ("stellaris:silicon", 2, 4, 8),
+        ("mekanism:pellet_polonium", 2, 1, 3), ("mekanism:teleportation_core", 1, 1, 1), ("mekanism:supercharged_coil", 1, 1, 1),
+        ("stellaris:fuel_bucket", 1, 1, 1)],
+    9: [("minecraft:echo_shard", 3, 2, 4), ("minecraft:sculk", 2, 16, 32), ("minecraft:golden_carrot", 2, 4, 8),
+        ("minecraft:glow_ink_sac", 2, 2, 4), ("minecraft:tinted_glass", 1, 2, 4), ("mekanism:ingot_refined_glowstone", 2, 2, 4)],
+    10: [("minecraft:echo_shard", 2, 4, 8), ("stellaris:desh_ingot", 2, 4, 8), ("mekanism:pellet_polonium", 2, 2, 4),
+         ("mekanism:alloy_atomic", 2, 4, 8), ("minecraft:experience_bottle", 2, 16, 32), ("minecraft:nether_star", 1, 1, 1)],
+}
+CHAPTER_CHANCE = 0.5
+for n, entries in CHAPTER_LOOT.items():
+    write(f"data/{NS}/loot_table/chapter_loot/chapter_{n}.json", {"type": "minecraft:chest", "pools": [
+        {"rolls": 1, "entries": [counted(i, w, lo, hi) for i, w, lo, hi in entries]}], "random_sequence": f"{NS}:chapter_loot/chapter_{n}"})
+write(f"data/{NS}/loot_modifiers/chapter_loot.json", {"type": f"{NS}:chapter_loot", "conditions": [], "chance": CHAPTER_CHANCE})
 # The chests some of Halcyon's island ruins keep (halcyon/IslandFeature).
 chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
     counted(f"{NS}:coin", 4, 3, 8), counted("minecraft:iron_ingot", 3, 2, 6), counted("minecraft:gold_ingot", 2, 1, 4),
@@ -1042,6 +1103,11 @@ chest_table("ada_workshop", [one(f"{NS}:stabilizer_plans"), {"rolls": {"type": "
     counted(f"{NS}:coin", 3, 5, 10), counted("stellaris:desh_ingot", 3, 2, 4), counted("mekanism:teleportation_core", 1, 1, 1),
     counted("mekanism:ultimate_control_circuit", 1, 1, 1), counted("mekanism:alloy_atomic", 2, 1, 2),
     counted("minecraft:experience_bottle", 2, 2, 4), counted("minecraft:golden_carrot", 2, 4, 8)]}])
+# The lockers in Ada's bunker, below the workshop (vault/WorkshopVault): what she laid by for whoever came after her.
+chest_table("ada_shelter", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
+    counted(f"{NS}:coin", 3, 2, 5), counted("minecraft:golden_carrot", 2, 3, 6), counted("minecraft:bread", 2, 2, 4),
+    counted("minecraft:experience_bottle", 2, 2, 4), counted("minecraft:glowstone_dust", 1, 4, 8),
+    counted("stellaris:desh_ingot", 1, 1, 2)]}])
 # Oren Vask's lab holds the Leadheart Filter's Schematic; the bunk room's barrels, a crew's supplies.
 chest_table("bunker_lab", [one(f"{NS}:schematic_leadheart"), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
     counted("mekanism:alloy_infused", 3, 2, 6), counted("mekanism:ingot_lead", 3, 4, 8), counted("mekanism:basic_control_circuit", 2, 1, 3),
@@ -1054,7 +1120,7 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
 
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
-    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal", f"{NS}:archive_lock"] \
+    + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal", f"{NS}:archive_lock", f"{NS}:meridian_hatch"] \
     + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_interface")]
@@ -1076,7 +1142,10 @@ for kind, tools_of in [("pickaxes", ["eternium_pickaxe", "eternium_paxel"]), ("a
                        ("shovels", ["eternium_shovel", "eternium_paxel"])]:
     write(f"data/minecraft/tags/item/{kind}.json", {"values": [f"{NS}:{t}" for t in tools_of]})
 write(f"data/{NS}/tags/item/eternium_tool_materials.json", {"values": [f"{NS}:eternium_ingot"]})
-# The quest for a dragonsteel sword (quests.py) takes any of Ice and Fire's three.
+# The quest for a dragonsteel sword (quests.py) takes any of Ice and Fire's three, and the Eternium Pickaxe any of the
+# three pickaxes.
+write(f"data/{NS}/tags/item/dragonsteel_pickaxe.json", {"values": [{"id": f"iceandfire:dragonsteel_{kind}_pickaxe", "required": False}
+                                                                   for kind in ("fire", "ice", "lightning")]})
 write(f"data/{NS}/tags/item/dragonsteel_sword.json", {"values": [{"id": f"iceandfire:dragonsteel_{kind}_sword", "required": False}
                                                                  for kind in ("fire", "ice", "lightning")]})
 # Entropy's constructs need no air and take no infection on the Moon, where the Breach brings them (Stellaris's tags).
@@ -1331,6 +1400,16 @@ for part in ["bottom_left", "bottom_left_open", "bottom_right", "bottom_right_op
 star = json.loads(json.dumps(vanilla).replace(f"{NS}:block/vault_door_", f"{NS}:block/star_door_"))
 write(f"assets/{NS}/blockstates/star_door.json", star)
 flat_item("star_door")
+# Ada's bunker hatch: a trapdoor (vanilla's iron trapdoor's shapes), sealed or not alike.
+for part in ["bottom", "top", "open"]:
+    write(f"assets/{NS}/models/block/meridian_hatch_{part}.json", {"parent": f"minecraft:block/template_trapdoor_{part}",
+          "textures": {"texture": f"{NS}:block/meridian_hatch"}})
+HATCH_TURN = {"north": 0, "east": 90, "south": 180, "west": 270}
+write(f"assets/{NS}/blockstates/meridian_hatch.json", {"variants": {
+    f"facing={f},half={h},open={o}": ({"model": f"{NS}:block/meridian_hatch_open", "y": turn} if o == "true" and turn
+                                      else {"model": f"{NS}:block/meridian_hatch_{'open' if o == 'true' else h}"})
+    for f, turn in HATCH_TURN.items() for h in ("bottom", "top") for o in ("false", "true")}})
+item_def("meridian_hatch", f"{NS}:block/meridian_hatch_bottom")
 write(f"assets/{NS}/blockstates/reactor_core.json", {"variants": {"": {"model": f"{NS}:block/reactor_core"}}})
 write(f"assets/{NS}/models/block/reactor_core.json", {"parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reactor_core"}})
 item_def("reactor_core", f"{NS}:block/reactor_core")

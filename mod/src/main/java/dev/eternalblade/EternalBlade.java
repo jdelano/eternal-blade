@@ -8,6 +8,7 @@ import dev.eternalblade.item.Durability;
 import dev.eternalblade.item.SwordStats;
 import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.Radiation;
+import dev.eternalblade.compat.mekanism.ReactorCores;
 import dev.eternalblade.compat.mekanism.RadiationShielding;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.compat.undergarden.InfectionCures;
@@ -17,6 +18,7 @@ import dev.eternalblade.fold.FoldGateBlockEntity;
 import dev.eternalblade.power.GearPower;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.story.Intro;
+import dev.eternalblade.story.Chapters;
 import dev.eternalblade.map.MapCharting;
 import dev.eternalblade.map.MapPreviews;
 import dev.eternalblade.halcyon.Maelstrom;
@@ -83,7 +85,11 @@ public final class EternalBlade {
         // Mekanism's radiation; Mystical Agriculture is only compiled against, so only when it's there.
         if (ModList.get().isLoaded("mysticalagriculture")) RadiationShielding.register(modBus);
         // The Leadheart Filter's radiation shielding (compat/mekanism/Radiation).
-        if (ModList.get().isLoaded("mekanism")) Radiation.register(modBus);
+        if (ModList.get().isLoaded("mekanism")) {
+            Radiation.register(modBus);
+            // The reactor cores' radiation stays in their bunkers.
+            ReactorCores.register(NeoForge.EVENT_BUS);
+        }
         // The Utheric Infection's cures (compat/undergarden/InfectionCures): the Rogdorium Infused Underbean clears it.
         if (ModList.get().isLoaded("undergarden")) InfectionCures.register(modBus, NeoForge.EVENT_BUS);
         EternalMekaTool.register(modBus);
@@ -101,6 +107,7 @@ public final class EternalBlade {
         WorldDefaults.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         AdaWorkshop.register(NeoForge.EVENT_BUS);
+        Chapters.register(NeoForge.EVENT_BUS);
         FoldNet.register(modBus);
         Intro.register(modBus, NeoForge.EVENT_BUS);
         FoldGateBlockEntity.registerTickets(modBus);

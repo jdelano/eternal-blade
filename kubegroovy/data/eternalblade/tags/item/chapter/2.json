@@ -1,0 +1,188 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/cloggrum",
+      "required": false
+    },
+    {
+      "id": "charginggadgets:charging_station",
+      "required": false
+    },
+    {
+      "id": "energymeter:meter",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:basic_coil",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:capacitor",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:cell",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:jetpack",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:strap",
+      "required": false
+    },
+    {
+      "id": "ironjetpacks:thruster",
+      "required": false
+    },
+    {
+      "id": "mekanism:alloy_infused",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_energy_cube",
+      "required": false
+    },
+    {
+      "id": "mekanism:energy_tablet",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:wind_generator",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:cloggrum_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:forgotten_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_essence",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:inferium_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:infusion_altar",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:infusion_pedestal",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_seed_base",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:prosperity_shard",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:stone_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:wood_seeds",
+      "required": false
+    },
+    {
+      "id": "pipez:item_pipe",
+      "required": false
+    },
+    {
+      "id": "undergarden:catalyst",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_sword",
+      "required": false
+    },
+    {
+      "id": "undergarden:ditchbulb_paste",
+      "required": false
+    },
+    {
+      "id": "undergarden:dreadrock",
+      "required": false
+    },
+    {
+      "id": "undergarden:gloomgourd",
+      "required": false
+    },
+    {
+      "id": "undergarden:infuser",
+      "required": false
+    },
+    {
+      "id": "undergarden:regalium_crystal",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium_infused_underbeans",
+      "required": false
+    },
+    {
+      "id": "undergarden:utheric_cluster",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_boots",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_chestplate",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_crystal",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_helmet",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_leggings",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_sword",
+      "required": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package dev.eternalblade.breach;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.block.MeridianHatchBlock;
 import dev.eternalblade.site.DigSites;
 import java.util.Collection;
 import java.util.List;
@@ -32,7 +33,8 @@ import org.jspecify.annotations.Nullable;
  * first time (on the Moon, in land nobody has explored, {@link #MIN} to {@link #MAX} blocks from where that player is:
  * the far side from where they came down) and gives a map to it. It's built once its land is loaded, by
  * {@link WorkshopBuilder}. {@code /eternalblade workshop here} builds it where a game master stands, for testing, and
- * {@code info} says where it is.
+ * {@code info} says where it is; {@code bunker} builds Ada's bunker (chapter 8's vault) under a workshop built before
+ * the bunker was part of it.
  */
 public final class AdaWorkshop extends SavedData {
     public static final int MIN = 1500, MAX = 2500;
@@ -85,6 +87,17 @@ public final class AdaWorkshop extends SavedData {
         BlockPos pad = site.pad();
         double dx = pos.getX() - pad.getX(), dz = pos.getZ() - pad.getZ();
         return dx * dx + dz * dz <= PAD_REACH * PAD_REACH && Math.abs(pos.getY() - pad.getY()) <= PAD_HEIGHT;
+    }
+
+    /**
+     * Unseals the hatch to Ada's bunker, once the Breach's reading completes; returns whether there was a sealed one.
+     * (A player carrying the Fold Coordinates can unseal it too: see {@link MeridianHatchBlock}.)
+     */
+    public static boolean unsealHatch(ServerLevel level) {
+        Site site = get(level.getServer()).site;
+        if (site == null || !site.built()) return false;
+        BlockPos hatch = WorkshopBuilder.hatch(level, site.pad(), site.back());
+        return level.isLoaded(hatch) && MeridianHatchBlock.unseal(level, hatch, false);
     }
 
     /** Where the pad's middle is, once the workshop is built; null before. */
@@ -153,6 +166,7 @@ public final class AdaWorkshop extends SavedData {
                         .executes(context -> give(List.of(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("here").executes(context -> here(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("info").executes(context -> info(context.getSource())))
+                        .then(Commands.literal("bunker").executes(context -> bunker(context.getSource())))
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .executes(context -> give(EntityArgument.getPlayers(context, "targets"))))));
     }
@@ -194,6 +208,20 @@ public final class AdaWorkshop extends SavedData {
         data.site = build(level, player.blockPosition(), player.getDirection());
         data.setDirty();
         player.sendSystemMessage(Component.literal("Built Ada's workshop, its pad at " + data.site.pad().toShortString()));
+        return 1;
+    }
+
+    /** Builds Ada's bunker under a workshop built before the bunker was part of it. */
+    private static int bunker(CommandSourceStack source) {
+        Site site = get(source.getServer()).site;
+        ServerLevel level = source.getServer().getLevel(BreachStabilizerBlockEntity.MOON);
+        if (site == null || !site.built() || level == null) {
+            source.sendFailure(Component.literal("Ada's workshop isn't built yet."));
+            return 0;
+        }
+        WorkshopBuilder.bunker(level, site.pad(), site.back(), level.getRandom());
+        BlockPos hatch = WorkshopBuilder.hatch(level, site.pad(), site.back());
+        source.sendSuccess(() -> Component.literal("Built Ada's bunker, its hatch at " + hatch.toShortString()), false);
         return 1;
     }
 

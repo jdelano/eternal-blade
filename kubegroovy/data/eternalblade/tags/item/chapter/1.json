@@ -1,0 +1,176 @@
+{
+  "values": [
+    {
+      "id": "#c:dusts/iron",
+      "required": false
+    },
+    {
+      "id": "#c:gems/amethyst",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/gold",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/iron",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/osmium",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/iron",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials/osmium",
+      "required": false
+    },
+    {
+      "id": "explorerscompass:explorerscompass",
+      "required": false
+    },
+    {
+      "id": "ironfurnaces:iron_furnace",
+      "required": false
+    },
+    {
+      "id": "ironvault:autocrafter",
+      "required": false
+    },
+    {
+      "id": "ironvault:blank_pattern",
+      "required": false
+    },
+    {
+      "id": "ironvault:coal_generator",
+      "required": false
+    },
+    {
+      "id": "ironvault:disk_drive",
+      "required": false
+    },
+    {
+      "id": "ironvault:pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ironvault:pattern_terminal",
+      "required": false
+    },
+    {
+      "id": "ironvault:potato_battery",
+      "required": false
+    },
+    {
+      "id": "ironvault:power_cell",
+      "required": false
+    },
+    {
+      "id": "ironvault:solar_panel",
+      "required": false
+    },
+    {
+      "id": "ironvault:terminal",
+      "required": false
+    },
+    {
+      "id": "ironvault:vault_circuit",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_control_circuit",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_universal_cable",
+      "required": false
+    },
+    {
+      "id": "mekanism:dust_steel",
+      "required": false
+    },
+    {
+      "id": "mekanism:enriched_carbon",
+      "required": false
+    },
+    {
+      "id": "mekanism:enriched_iron",
+      "required": false
+    },
+    {
+      "id": "mekanism:enrichment_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "required": false
+    },
+    {
+      "id": "mekanism:steel_casing",
+      "required": false
+    },
+    {
+      "id": "mekanismgenerators:heat_generator",
+      "required": false
+    },
+    {
+      "id": "minecraft:clock",
+      "required": false
+    },
+    {
+      "id": "minecraft:compass",
+      "required": false
+    },
+    {
+      "id": "minecraft:heart_of_the_sea",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:prismarine_crystals",
+      "required": false
+    },
+    {
+      "id": "minecraft:redstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:shield",
+      "required": false
+    },
+    {
+      "id": "minecraft:spyglass",
+      "required": false
+    }
+  ]
+}

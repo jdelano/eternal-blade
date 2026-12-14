@@ -45,5 +45,13 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<Boolean>> INTRO_SEEN = ATTACHMENTS.register("intro_seen",
             () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("seen")).copyOnDeath().build());
 
+    /**
+     * On a player: the furthest story chapter they've reached (0 the prologue, 1 to 9, 10 the finale and after), which the
+     * quest book sets as each chapter opens. Chests roll for it: see {@link dev.eternalblade.story.Chapters}. Kept
+     * through death.
+     */
+    public static final Supplier<AttachmentType<Integer>> CHAPTER = ATTACHMENTS.register("chapter",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("chapter")).copyOnDeath().build());
+
     private ModAttachments() {}
 }

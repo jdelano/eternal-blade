@@ -1,0 +1,140 @@
+{
+  "values": [
+    {
+      "id": "#mekanism:clumps",
+      "required": false
+    },
+    {
+      "id": "#mekanism:dirty_dusts",
+      "required": false
+    },
+    {
+      "id": "bhc:heart_amulet",
+      "required": false
+    },
+    {
+      "id": "bhc:red_heart_canister",
+      "required": false
+    },
+    {
+      "id": "easy_piglins:barterer",
+      "required": false
+    },
+    {
+      "id": "easy_piglins:piglin",
+      "required": false
+    },
+    {
+      "id": "fireproofboats:crimson_boat",
+      "required": false
+    },
+    {
+      "id": "fireproofboats:crimson_chest_boat",
+      "required": false
+    },
+    {
+      "id": "fireproofboats:warped_boat",
+      "required": false
+    },
+    {
+      "id": "fireproofboats:warped_chest_boat",
+      "required": false
+    },
+    {
+      "id": "hostilenetworks:loot_fabricator",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_control_circuit",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_pressurized_tube",
+      "required": false
+    },
+    {
+      "id": "mekanism:crusher",
+      "required": false
+    },
+    {
+      "id": "mekanism:electrolytic_core",
+      "required": false
+    },
+    {
+      "id": "mekanism:electrolytic_separator",
+      "required": false
+    },
+    {
+      "id": "mekanism:purification_chamber",
+      "required": false
+    },
+    {
+      "id": "minecraft:blaze_rod",
+      "required": false
+    },
+    {
+      "id": "minecraft:brewing_stand",
+      "required": false
+    },
+    {
+      "id": "minecraft:ghast_tear",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_cream",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_boots",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_chestplate",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_helmet",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_ingot",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_leggings",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_scrap",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_upgrade_smithing_template",
+      "required": false
+    },
+    {
+      "id": "minecraft:quartz",
+      "required": false
+    },
+    {
+      "id": "minecraft:wither_skeleton_skull",
+      "required": false
+    },
+    {
+      "id": "rangedpumps:pump",
+      "required": false
+    }
+  ]
+}

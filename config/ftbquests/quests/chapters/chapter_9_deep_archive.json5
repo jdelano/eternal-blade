@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "3EF0320657C9A6EB",
+					id: "2272AF244AE899CF",
+					type: "command",
+					command: "/eternalblade chapter reached 9",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "53A4976ECA8CCF5E",
 					type: "item",
 					item: {
 						id: "minecraft:potion",
@@ -46,7 +54,7 @@
 					count: 2
 				},
 				{
-					id: "53A4976ECA8CCF5E",
+					id: "120B676FEA5F3396",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -55,7 +63,7 @@
 					count: 5
 				},
 				{
-					id: "120B676FEA5F3396",
+					id: "6879AE43CF4AC610",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -454,11 +462,6 @@
 			tasks: [
 				{
 					id: "5A89C9C94D88DB4B",
-					type: "structure",
-					structure: "minecraft:ancient_city"
-				},
-				{
-					id: "2BFDC701884822EB",
 					type: "item",
 					item: {
 						id: "eternalblade:forge_plans",

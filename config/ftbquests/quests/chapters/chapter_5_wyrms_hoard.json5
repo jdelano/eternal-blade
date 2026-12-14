@@ -32,7 +32,15 @@
 			],
 			rewards: [
 				{
-					id: "3766DF896D96CF23",
+					id: "14094C20AB240357",
+					type: "command",
+					command: "/eternalblade chapter reached 5",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
+					id: "4FAA0B6929074C83",
 					type: "item",
 					item: {
 						id: "minecraft:ender_eye",
@@ -41,7 +49,7 @@
 					count: 4
 				},
 				{
-					id: "4FAA0B6929074C83",
+					id: "376BF6C6C13CF1CE",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -50,7 +58,7 @@
 					count: 5
 				},
 				{
-					id: "376BF6C6C13CF1CE",
+					id: "60FB03F6A8E97522",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -1555,7 +1563,7 @@
 			id: "1DC36BBB80A26DA8",
 			x: 3.5,
 			y: 1.75,
-			dependencies: ["4F232FA0E73C4167"],
+			dependencies: ["10918563C427A1D2", "4F232FA0E73C4167"],
 			icon: {
 				id: "mysticalagriculture:inferium_farmland",
 				count: 1
@@ -2133,11 +2141,6 @@
 			tasks: [
 				{
 					id: "7C045BC9E44A4012",
-					type: "structure",
-					structure: "#eternalblade:dragon_roosts"
-				},
-				{
-					id: "7585BCC952132B25",
 					type: "item",
 					item: {
 						id: "eternalblade:journal_6",

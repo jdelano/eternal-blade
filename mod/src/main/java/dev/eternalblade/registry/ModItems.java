@@ -140,6 +140,8 @@ public final class ModItems {
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         ITEMS.registerItem("archive_lock", props -> new BlockItem(ModBlocks.ARCHIVE_LOCK.get(), props),
                 () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+        ITEMS.registerItem("meridian_hatch", props -> new BlockItem(ModBlocks.MERIDIAN_HATCH.get(), props),
+                () -> new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
         for (var block : List.of(ModBlocks.FOLD_STONE, ModBlocks.FOLD_BRICKS, ModBlocks.FOLD_RIFT, ModBlocks.SEALED_ETERNIUM_FRAME,
                 ModBlocks.STASIS_FIELD)) {
             ITEMS.registerItem(block.getId().getPath(), props -> new BlockItem(block.get(), props),

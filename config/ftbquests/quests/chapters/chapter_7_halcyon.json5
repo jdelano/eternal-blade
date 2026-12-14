@@ -32,6 +32,14 @@
 			],
 			rewards: [
 				{
+					id: "22F08664C29AEB5A",
+					type: "command",
+					command: "/eternalblade chapter reached 7",
+					permission_level: 2,
+					silent: true,
+					auto: "invisible"
+				},
+				{
 					id: "5EBEEBB70409DECE",
 					type: "command",
 					command: "/eternalblade waygate",
@@ -44,7 +52,7 @@
 					}
 				},
 				{
-					id: "2FBA75B7BD4C7E4B",
+					id: "1969BAC19CA4C9C0",
 					type: "item",
 					item: {
 						id: "minecraft:lightning_rod",
@@ -53,7 +61,7 @@
 					count: 4
 				},
 				{
-					id: "1969BAC19CA4C9C0",
+					id: "4EB6F0FB62953279",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
@@ -62,7 +70,7 @@
 					count: 5
 				},
 				{
-					id: "4EB6F0FB62953279",
+					id: "3DA841F22728C949",
 					type: "xp_levels",
 					xp_levels: 2
 				}

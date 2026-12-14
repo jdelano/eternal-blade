@@ -13,6 +13,7 @@ import net.neoforged.fml.ModList;
  * The core of the reactor in Oren Vask's bunker, still running. It can't be broken, and while Mekanism is loaded it
  * keeps the air around it radioactive: {@link #SIEVERTS} at the core, falling off with the square of the distance (40
  * Sv/h five blocks away, 10 at the vault's door), which a Hazmat suit, the Radiation Shielding augment or the Leadheart Filter keeps out.
+ * The radiation stays in the bunker: the dungeon above it and the surface never feel it ({@code compat.mekanism.ReactorCores}).
  */
 public class ReactorCoreBlock extends Block {
     /** Sv/h at the core. */
