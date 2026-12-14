@@ -210,10 +210,28 @@ description in `quests.py`. The picture fills the quest panel's width. Hide the 
 
 ## Releasing
 
-1. Set `version` in `pack.toml`.
-2. Commit, then tag the commit (`git tag v0.1.0`) and push the tag.
-3. The **Release** workflow builds the CurseForge zip and attaches it to a GitHub release.
-4. Upload that zip to the pack's CurseForge project.
+A version of the pack names the exact file of each mod it uses, its own companion mod included, so when the companion
+mod has changed it goes up to CurseForge first and the pack follows once CurseForge has approved it.
+
+**Eternal Blade Core**, if `mod/` has changed since its last upload:
+
+1. Raise `mod_version` in `mod/gradle.properties` (the last number for fixes only, the middle one for anything new) and
+   add the version's notes at the top of `mod/CHANGELOG.md`.
+2. Commit, build (`cd mod && ./gradlew build`), then tag the commit (`git tag core-v0.2.0`) and push the tag.
+3. Upload `mod/build/libs/eternalblade-<version>.jar` to the mod's CurseForge project, with the version's notes from
+   `CHANGELOG.md` as its changelog, and wait for CurseForge to approve the file.
+
+**The pack:**
+
+1. Point it at the approved file: `packwiz update` with the name of the mod's file in `mods/` (the first time,
+   `packwiz cf add` with the project's address).
+2. Set `version` in `pack.toml`.
+3. Commit, then tag the commit (`git tag v0.1.0`) and push the tag.
+4. The **Release** workflow builds the CurseForge zip and attaches it to a GitHub release.
+5. Upload that zip to the pack's CurseForge project, saying in its changelog which Eternal Blade Core it uses.
+
+`update-profile.sh` keeps putting your own build of the mod in place of the one the pack names, so you can go on
+trying changes before they're released.
 
 CurseForge only accepts packs whose mods are hosted on CurseForge, so add mods with `packwiz cf add`, not from
 Modrinth or a URL.

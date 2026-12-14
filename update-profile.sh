@@ -105,11 +105,9 @@ if [ "$build" = 1 ]; then
     echo "Building the companion mod..."
     (cd mod && ./gradlew build --quiet) || die "the companion mod didn't build (see above), or run with --no-build."
 fi
-companion=
-for f in mod/build/libs/eternalblade-*.jar; do
-    case "$f" in *-sources.jar|*-javadoc.jar) continue ;; esac
-    [ -f "$f" ] && companion=$repo/$f
-done
+# The newest version built: a jar from before the last version bump stays in mod/build/libs.
+companion=$(newest_jar mod/build/libs eternalblade-)
+[ -z "$companion" ] || companion=$repo/mod/build/libs/$companion
 [ -n "$companion" ] || echo "Warning: no companion mod jar in mod/build/libs, so it wasn't copied."
 printf 'eternalblade-\t%s\n' "$companion" > "$tmp/own"
 

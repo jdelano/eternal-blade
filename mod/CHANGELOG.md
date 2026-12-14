@@ -1,0 +1,50 @@
+# Eternal Blade Core changelog
+
+What changed in each version, newest first. Each entry is written to paste into the changelog box when the jar goes up
+to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets.
+
+## 0.2.0 (Alpha)
+
+**New**
+
+- **Enchantments off onto books.** Put an enchanted piece of gear in a grindstone's top slot and a plain book in the
+  bottom one: the book takes the enchantments, ready for an anvil, and the gear keeps any curses.
+- **A pickaxe chain, copper to Eternium,** like the armor and sword chains. The Eternium Pickaxe is now forged from a
+  dragonsteel pickaxe instead of a netherite one.
+- **Utheric Seeds,** a tier 2 Mystical Agriculture crop that grows utheric clusters.
+- **The pack's art behind every menu** that used to show Minecraft's panorama: the options screens, the mod list and
+  the accessibility screen on the first launch.
+
+**Changes**
+
+- Gear that goes up a tier comes out fully repaired. That covers the pack's armor, sword and pickaxe chains, smithing
+  upgrades, and Mystical Agriculture's own tiers and awakening.
+- Ice and Fire's dragon scale armor now has copper armor's numbers, and it still cuts dragon breath. Dragonbone swords
+  now hit below diamond: 7, or 8.5 for the fire, ice and lightning ones, and they keep their bonus against dragons.
+- A Rogdorium Infused Underbean now clears the Utheric Infection, even on a full stomach. Rogdorium itself is no longer
+  food.
+
+**Fixes**
+
+- The radiation in the pack's reactor bunkers stays inside them and no longer reaches the surface.
+- The world keeps saving when one data file can't be written, for example while a backup has it open. That file is
+  tried again at the next save. Before, Utilitarian's error stopped the world's data files (not its chunks or players)
+  from saving again until the game restarted, so things put away afterwards, such as items in Iron Vault, were lost.
+
+## 0.1.0 (Alpha)
+
+First release: the companion mod for The Eternal Blade modpack, released for the pack's alpha test. It's made for the
+pack and tested only inside it.
+
+- The nine Meridian Relics, with their Schematics, the engineers' journals and the Meridian Codex
+- The Meridian vaults, built into the places the story sends you
+- Eternium, the Eternal Forge and the Eternium Furnace, the Eternal Blade and the Eternal Armor
+- One crafting chain for armor and swords, copper to Eternium, keeping your enchantments at every step
+- Chests suited to each player's progress: a good chance at things from their current chapter, and nothing from later
+  ones
+- Mystical Agriculture extras: cloggrum, Forgotten Nugget and desh crops, and a Radiation Shielding augment
+- An original soundtrack
+- Fixes for other mods, such as explorer maps that no longer freeze the game
+
+This is an alpha: boss health, power costs and loot chances are first drafts and will change. Please report bugs on
+[GitHub](https://github.com/jdelano/eternal-blade/issues).
