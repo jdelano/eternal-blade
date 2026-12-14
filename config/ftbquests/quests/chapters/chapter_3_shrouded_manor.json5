@@ -1821,9 +1821,12 @@
 		},
 		{
 			id: "01E6DBA2695D1A28",
-			x: 23.5,
-			y: 0,
-			dependencies: ["03D5B1429642420B"],
+			x: 21,
+			y: 2.5,
+			dependencies: ["70C34DBB14400F02"],
+			dep_control_pts: {
+				"70C34DBB14400F02": [16.7619, 1.2619, 19.0952, 2.0952]
+			},
 			icon: {
 				id: "minecraft:totem_of_undying",
 				count: 1
@@ -2122,8 +2125,8 @@
 		},
 		{
 			id: "556DCA89AF31BE4C",
-			x: 25.25,
-			y: 0,
+			x: 22.75,
+			y: 2.5,
 			dependencies: ["01E6DBA2695D1A28"],
 			optional: true,
 			icon: {

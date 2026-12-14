@@ -957,9 +957,12 @@ relic_quest(c, "last_breath_locket", "Last Breath Locket", 19.25, -3, [
 vault_quest(c, 3, 21, 0, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
     [], ["relic", "map"])
-c.q("evokers", 23.5, 0, "Evokers", [
+# Evokers opens with the map, not the vault (John's catch): FTB Quests counts a kill only while the quest is open, and
+# the mansion's evokers, the vault's own included, are dead by the time its journal is in hand. Below the vault, so the
+# line from the map doesn't run through it.
+c.q("evokers", 21, 2.5, "Evokers", [
     "Evokers summon rows of fangs from the ground and vexes that fly through walls. Close in fast: an evoker keeps its distance and casts. Every evoker drops a Totem of Undying, which saves you from one death while you hold it. Keep a few."],
-    [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["vault"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
+    [kill("minecraft:evoker"), item("minecraft:totem_of_undying")], deps=["map"], rewards=[levels(5)], icon="minecraft:totem_of_undying")
 # Modular Routers, to feed machines. Optional.
 c.q("routers", 3.5, 8.5, "Modular Routers", [
     "A Modular Router does whatever its modules say. A Puller Module takes items out of the inventory in front of it, a Sender Module pushes them into one, and others break and place blocks, vacuum up drops or move fluids. Blank Modules are paper, redstone and gold nuggets; iron, iron bars and a Blank Module make four routers. One puller and one sender keep a factory fed."],
@@ -980,7 +983,7 @@ c.q("tt_village", 3.5, -1.5, "A Village Somewhere New", [
     "Towns and Towers builds villages where vanilla never puts them, each in its own style: forests, birch woods, beaches, jungles, swamps, badlands, mountain slopes, snowy taigas, even out on the ocean. Rarer still are its towns: Tudor, Swedish, Iberian, Mediterranean, Nilotic, rustic and classic."],
     [structure("#eternalblade:towns_and_towers_villages", "Find a Towns and Towers village")], deps=["village"], optional=True, rewards=[levels(1)],
     icon="minecraft:bell")
-c.q("wda", 25.25, 0, "When Dungeons Arise", [
+c.q("wda", 22.75, 2.5, "When Dungeons Arise", [
     "The mansion was only the start. When Dungeons Arise raises more places like it across the world: illager forts, camps, windmills and galleys, bandit towers and villages, monasteries, mines, a coliseum, a plague asylum, lighthouses, pirate ships at sea and airships in the sky. Each is a dungeon of its own, with loot to match. Find any one of them."],
     [structure("#eternalblade:dungeons_arise", "Find a When Dungeons Arise structure")], deps=["evokers"], optional=True, rewards=[levels(2)],
     icon="minecraft:mossy_stone_bricks")
