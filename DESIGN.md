@@ -604,6 +604,16 @@ together:
 | Blue | The green canister, a blue heart (the Warden drops it), a block of netherite and an amethyst shard | The Deep Archive |
 | Soul | The blue canister and a totem of undying, at a smithing table | Any time after |
 
+### The Utheric Infection
+
+The Undergarden's infection fills a bar of 20 in the Depths (about six minutes, two and a half in the Infected Depths,
+and rotspawn hits add to it) and falls by one every 20 seconds elsewhere. As The Undergarden ships its cures, eating a
+plain Rogdorium crystal clears the bar, while a Rogdorium Infused Underbean, which costs an underbean and a rogdorium's
+worth of the Infuser's fuel, takes off 0.7. John's call: the bean is the cure. The companion mod
+(`compat/undergarden/InfectionCures`) makes one bean clear the bar, edible even on a full stomach, and takes the
+Rogdorium crystal and nugget off the menu (and their "Soothes Utheric Infection" line with it). A Rogdoric Gronglet
+still clears it, and rogdorium-infused armor still slows it. The Purity Censer ends it.
+
 ### The mining dimension
 
 A world for mining and solar power, built by the companion mod (not copied from ATM's):

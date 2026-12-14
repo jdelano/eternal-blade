@@ -10,6 +10,7 @@ import dev.eternalblade.armor.EternalMekaSuit;
 import dev.eternalblade.compat.mekanism.Radiation;
 import dev.eternalblade.compat.mekanism.RadiationShielding;
 import dev.eternalblade.compat.mekanism.SpaceModule;
+import dev.eternalblade.compat.undergarden.InfectionCures;
 import dev.eternalblade.breach.AdaWorkshop;
 import dev.eternalblade.fold.Fold;
 import dev.eternalblade.fold.FoldGateBlockEntity;
@@ -83,6 +84,8 @@ public final class EternalBlade {
         if (ModList.get().isLoaded("mysticalagriculture")) RadiationShielding.register(modBus);
         // The Leadheart Filter's radiation shielding (compat/mekanism/Radiation).
         if (ModList.get().isLoaded("mekanism")) Radiation.register(modBus);
+        // The Utheric Infection's cures (compat/undergarden/InfectionCures): the Rogdorium Infused Underbean clears it.
+        if (ModList.get().isLoaded("undergarden")) InfectionCures.register(modBus, NeoForge.EVENT_BUS);
         EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);

@@ -146,7 +146,7 @@ hash = "e3f915f389c07139b233dd2a307b737ca737271edc41caa38f4b8de5d1173f0d"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "c18a4e3614ea522e866af20c68909a38c3c2a225a99c28c2eab938314efd0f36"
+hash = "fb11cb8a6757c8d2fa4a2b23caa4d9accd832496f2bdbe84c268829bb1d356b8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"

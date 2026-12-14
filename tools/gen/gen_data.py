@@ -293,6 +293,8 @@ lang.update({
     f"gui.{NS}.gate.note.failing": "Short: collapses in about %s!",
 })
 lang[f"tooltip.{NS}.shield"] = "Shield: %s / %s"
+# compat/undergarden/InfectionCures: the Rogdorium Infused Underbean clears the Utheric Infection.
+lang[f"tooltip.{NS}.clears_infection"] = "Clears the Utheric Infection when eaten"
 lang[f"entity.{NS}.arc_blade"] = "Arc Blade"
 # Entropy's creatures (entropy/): stone-split constructs, the flying Resonator and Entropy's own body. Nothing spawns
 # them yet but their spawn eggs. Their models and textures are drawn in entropy_art.py.

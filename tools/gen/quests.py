@@ -562,7 +562,7 @@ c.q("utherium", 24.5, -1.5, "Utherium Crystals", [
     "With rogdorium in its fuel slot, the Infuser purifies each Utheric Cluster into a Utherium Crystal. A full set of armor takes 24, and the Censer two."],
     [item("undergarden:utherium_crystal", 4)], deps=["infuser"], rewards=[levels(2)])
 c.q("underbeans", 24.5, 0, "Purified Beans", [
-    "Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating them soothes the Utheric Infection. Carry some until the Censer is done."],
+    "Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating one clears the Utheric Infection, even on a full stomach. Carry some until the Censer is done."],
     [item("undergarden:rogdorium_infused_underbeans", 4)], deps=["infuser"], optional=True, rewards=[levels(1)])
 
 # The Censer's parts
