@@ -600,6 +600,13 @@ c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
     "",
     "The Purity Censer takes two of the seeds."],
     [item("mysticalagriculture:cloggrum_seeds", 2)], deps=["first_seeds"], rewards=[levels(2)])
+# Utheric Seeds, the pack's own tier 2 crop (compat/mysticalagriculture/), on the side below Cloggrum Seeds. It grows
+# the clusters, not crystals, so the Infuser and its rogdorium still come into it.
+c.q("utheric_seeds", 24.5, 8.5, "Utheric Seeds", [
+    "Utherium grows too, a tier above cloggrum. Its seeds take Prudentium Essence: an Infusion Crystal is a diamond with Prosperity Shards on its sides and Inferium Essence in its corners, and four Inferium Essence around the crystal make a Prudentium Essence. The crystal lasts a long while.",
+    "",
+    "A Prosperity Seed Base on the Infusion Altar, with four Prudentium Essence and four Utheric Clusters on the pedestals, makes Utheric Seeds. Eight Utheric Essence in a ring make six Utheric Clusters, still to be purified in the Infuser."],
+    [item("mysticalagriculture:utheric_seeds")], deps=["cloggrum_seeds"], optional=True, rewards=[levels(2)])
 
 # The catacombs
 c.q("catacombs", 16.5, 4.5, "The Catacombs", [
@@ -2828,6 +2835,7 @@ REWARDS = {
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
         "cloggrum": (2, ("undergarden:raw_cloggrum", 4)), "cloggrum_armor": (4, ("undergarden:cloggrum_ingot", 4)),
         "cloggrum_seeds": (2, ("mysticalagriculture:inferium_essence", 16)),
+        "utheric_seeds": (2, ("undergarden:rogdorium", 4)),
         "utherium_armor": (5, ("minecraft:diamond", 2)),
         "utheric": (2, ("minecraft:cooked_beef", 8)), "depths": (3, potion("healing", 2)), "rogdorium": (3, ("undergarden:rogdorium", 2)),
         "infuser": (3, ("undergarden:utheric_cluster", 4)), "utherium": (3, ("undergarden:rogdorium", 4)),

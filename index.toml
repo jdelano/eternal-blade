@@ -82,7 +82,7 @@ hash = "a5c06cdb10a21761bd5dcc92a53908a34d4c63f825e3d192c2ad339b6ec6ebe0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "3cf06d020d916a76b71f8667663372d00c3a5bdcf6b3ed4d485e9ceb87ba8132"
+hash = "0a382cfb96f43c2029570d93ba17f82a44a760ff6622eab1c7f5a6975f758449"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -146,7 +146,7 @@ hash = "b0a81b9e47a9891b954743ad0bad6b57258f5f610c12dcec0da150783bc548b7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "da458d56d917986130bdb2adda46af2a902961c5d2d41535604d572c719f32d6"
+hash = "bcd78c4ddd15b8968dae7544f6e49fd637b219451c297dd6836c981bd193ee2c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -354,7 +354,7 @@ hash = "f89419c12f2b6ecb2c2a81ce4a909684439642f0f053ca9e703dbe3ae085e53a"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/2.json"
-hash = "8134c8b968bf637093922dfd54703c4f6162095664838cebfdf16905c60d9c39"
+hash = "248d60ceaabe638fd4c18b065642d7d99866d23062491404df316e395c21c1b9"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/3.json"

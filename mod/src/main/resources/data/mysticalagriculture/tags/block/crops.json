@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:utheric_crop",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:desh_crop",
       "required": false
     }

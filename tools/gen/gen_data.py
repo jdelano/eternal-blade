@@ -27,6 +27,7 @@ lang = {"itemGroup.eternalblade": "The Eternal Blade",
         # essence and crop from this.
         "crop.eternalblade.cloggrum": "Cloggrum",
         "crop.eternalblade.forgotten": "Forgotten",
+        "crop.eternalblade.utheric": "Utheric",
         "crop.eternalblade.desh": "Desh",
         # Its Radiation Shielding augment: Mystical Agriculture names the augment (and its item, "... Augment") from this.
         "augment.eternalblade.radiation_shielding": "Radiation Shielding",
@@ -762,8 +763,9 @@ shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "
 # means to do this itself for a crop with no models of its own, through Cucumber, but in game the seeds came out as the
 # missing texture, so they're spelled out here, as Mystical Agradditions does for its crops. The crop's flower takes its
 # tint from Mystical Agriculture's block tint, which it gives every crop.
-# Each with its colour and tier: desh, Stellaris's Moon metal, is tier 4 like gold (its seeds take desh blocks: John's call).
-MA_CROPS = {"cloggrum": (0x8F7A63, 1), "forgotten": (0x50C8A0, 1), "desh": (0xC07849, 4)}
+# Each with its colour and tier: utheric clusters are tier 2, a step above cloggrum (John's call), and desh, Stellaris's
+# Moon metal, is tier 4 like gold (its seeds take desh blocks: John's call).
+MA_CROPS = {"cloggrum": (0x8F7A63, 1), "forgotten": (0x50C8A0, 1), "utheric": (0xB8443C, 2), "desh": (0xC07849, 4)}
 for crop, (colour, tier) in MA_CROPS.items():
     for kind, model in (("seeds", "mysticalagriculture:item/mystical_seeds"), ("essence", "mysticalagriculture:item/essence_ingot")):
         write(f"assets/mysticalagriculture/items/{crop}_{kind}.json", {"model": {"type": "minecraft:model", "model": model,
@@ -806,6 +808,10 @@ shaped("desh_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagricult
        mods=("mysticalagriculture", "stellaris"))
 shaped("cloggrum_ingot_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:cloggrum_essence"},
        "undergarden:cloggrum_ingot", count=6, mods=("mysticalagriculture", "undergarden"))
+# Utheric Essence back into Utheric Clusters, eight make six as cloggrum's do. Clusters, not crystals: they still go
+# through the Infuser with rogdorium.
+shaped("utheric_cluster_from_essence", ["EEE", "E E", "EEE"], {"E": "mysticalagriculture:utheric_essence"},
+       "undergarden:utheric_cluster", count=6, mods=("mysticalagriculture", "undergarden"))
 
 letters = "ABCDEFGHI"
 shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i in range(9)}, f"{NS}:eternium_blend",

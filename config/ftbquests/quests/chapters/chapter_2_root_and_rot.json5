@@ -910,6 +910,49 @@
 			]
 		},
 		{
+			id: "21CB3F3ADE3DD6D3",
+			x: 24.5,
+			y: 8.5,
+			dependencies: ["5B8BA1F49F668EEC"],
+			optional: true,
+			tasks: [
+				{
+					id: "1F31403F7A4F1F26",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:utheric_seeds",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "58F5E2C27AAA32BB",
+					type: "item",
+					item: {
+						id: "undergarden:rogdorium",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5BF13DF79231E260",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1AA97EE54B6BE91A",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "4E0E8AC7296A27C5",
 			x: 16.5,
 			y: 4.5,

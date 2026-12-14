@@ -89,6 +89,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:utheric_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:wood_seeds",
       "required": false
     },

@@ -15,7 +15,7 @@ import java.util.EnumSet;
 import net.minecraft.resources.Identifier;
 
 /**
- * The pack's own Mystical Agriculture crops, cloggrum, Forgotten Nuggets and desh, and its one augment, Radiation Shielding. Mystical Agriculture finds this class by its annotation and calls it while
+ * The pack's own Mystical Agriculture crops, cloggrum, Forgotten Nuggets, utheric clusters and desh, and its one augment, Radiation Shielding. Mystical Agriculture finds this class by its annotation and calls it while
  * it registers its crops, then makes each crop's block, seeds and essence (as mysticalagriculture:&lt;name&gt;_seeds and
  * _essence), their tinted models and the seeds' Infusion Altar recipe itself. Only the crop's name (lang, as
  * crop.eternalblade.&lt;name&gt;) and the essence's crafting recipe come from this mod.
@@ -33,6 +33,13 @@ public final class EternalBladeCrops implements IMysticalAgriculturePlugin {
      * Seed Base with Inferium Essence and four Forgotten Nuggets. Tinted the nuggets' teal, a little lighter.
      */
     public static final Identifier FORGOTTEN = EternalBlade.id("forgotten");
+    /**
+     * The Utheric Cluster, utherium's raw ore, as a tier 2 crop (John's call), one tier above cloggrum as utherium armor
+     * is above cloggrum's. Its essence makes clusters, not crystals, so they still go through the Infuser with rogdorium:
+     * the crop saves the mining, not the purifying. Its seeds are a Prosperity Seed Base with four Prudentium Essence and
+     * four Utheric Clusters (the clusters have no tag). Tinted a little lighter than a Utherium Crystal's red.
+     */
+    public static final Identifier UTHERIC = EternalBlade.id("utheric");
     /**
      * Desh, Stellaris's Moon metal, as a tier 4 crop (John's call), so the Advanced Space Modules, the Dynamo Heart and the
      * Stabilizer don't each need another trip to the Moon. Its seeds take desh blocks, not ingots (John's call too), so
@@ -67,6 +74,7 @@ public final class EternalBladeCrops implements IMysticalAgriculturePlugin {
     public void onRegisterCrops(ICropRegistry registry) {
         registry.register(new Crop(CLOGGRUM, CropTier.ONE, CropType.RESOURCE, 0x8F7A63, LazyIngredient.tag("c:ingots/cloggrum")));
         registry.register(new Crop(FORGOTTEN, CropTier.ONE, CropType.RESOURCE, 0x50C8A0, LazyIngredient.tag("c:nuggets/forgotten_metal")));
+        registry.register(new Crop(UTHERIC, CropTier.TWO, CropType.RESOURCE, 0xB8443C, LazyIngredient.item("undergarden:utheric_cluster")));
         registry.register(new Crop(DESH, CropTier.FOUR, CropType.RESOURCE, 0xC07849, LazyIngredient.tag("c:storage_blocks/desh")));
     }
 }

@@ -10,6 +10,10 @@
       "required": false
     },
     {
+      "id": "mysticalagriculture:utheric_seeds",
+      "required": false
+    },
+    {
       "id": "mysticalagriculture:desh_seeds",
       "required": false
     }

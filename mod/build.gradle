@@ -87,7 +87,7 @@ dependencies {
     // for an older Jade. Compiled against only; neither runs in this mod's test runs.
     compileOnly packModJar('jade.pw.toml')
     compileOnly packModJar('the-undergarden.pw.toml')
-    // Mystical Agriculture: compat/mysticalagriculture/ registers the pack's own crops (cloggrum and Forgotten Nuggets) through its plugin API.
+    // Mystical Agriculture: compat/mysticalagriculture/ registers the pack's own crops (cloggrum, Forgotten Nuggets, utheric clusters and desh) through its plugin API.
     // Compiled against only; the crops appear in the pack, not in this mod's test runs.
     compileOnly packModJar('mystical-agriculture.pw.toml')
     compileOnly packModJar('cucumber.pw.toml')
