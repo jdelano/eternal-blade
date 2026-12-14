@@ -73,6 +73,8 @@
 	"quest.754E68AC46E74674.title": "Ore Tripling",
 	"quest.75AFF739F41AC28B.quest_desc": ["A comparator, two diamonds, a netherite ingot, two gold ingots and an obsidian block. It turns Predictions into the mob's drops, whichever you pick from its list, for 256 FE/t."],
 	"quest.75AFF739F41AC28B.title": "Loot Fabricator",
+	"quest.76505F5576DA3E41.quest_desc": ["Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one; the comparator and the observer both take nether quartz. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
+	"quest.76505F5576DA3E41.title": "Energy Meter",
 	"quest.7A3DA3BA025A8E8D.quest_desc": ["Ghasts drift over the Nether's open wastes and soul sand valleys and spit fireballs; hit one back and it bursts on them. Each drops a ghast tear. Kill them over solid ground, or the tear falls into the lava.", "", "A ghast tear in a brewing stand makes Regeneration, and every End Crystal takes one."],
 	"quest.7A3DA3BA025A8E8D.title": "Ghast Tears",
 	"quest.7F453596EB38F54D.quest_desc": ["Gravel sometimes drops flint instead of itself. An iron ingot and a flint make flint and steel, which lights a Nether portal."],

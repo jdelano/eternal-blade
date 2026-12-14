@@ -618,6 +618,47 @@
 			]
 		},
 		{
+			id: "76505F5576DA3E41",
+			x: 12.25,
+			y: -1.5,
+			dependencies: ["54AD66655472A71E"],
+			optional: true,
+			tasks: [
+				{
+					id: "48201DF58FF1ECA4",
+					type: "item",
+					item: {
+						id: "energymeter:meter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "24C57AFEFB36449E",
+					type: "item",
+					item: {
+						id: "minecraft:comparator",
+						count: 1
+					}
+				},
+				{
+					id: "6A0A5DAE344F2BF9",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					}
+				},
+				{
+					id: "51A87A8F07974AB9",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
 			id: "6F7F4A0AF27348D5",
 			x: 14,
 			y: -3,

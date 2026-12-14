@@ -2351,47 +2351,6 @@
 					xp_levels: 1
 				}
 			]
-		},
-		{
-			id: "79DE650D2AA3DE29",
-			x: 8.75,
-			y: 4.5,
-			dependencies: ["1599CF1217275106"],
-			optional: true,
-			tasks: [
-				{
-					id: "747CECA013879D1C",
-					type: "item",
-					item: {
-						id: "energymeter:meter",
-						count: 1
-					},
-					consume_items: false
-				}
-			],
-			rewards: [
-				{
-					id: "5B6B75D63C49F197",
-					type: "item",
-					item: {
-						id: "minecraft:comparator",
-						count: 1
-					}
-				},
-				{
-					id: "26E2D19F3A88719A",
-					type: "item",
-					item: {
-						id: "eternalblade:coin",
-						count: 1
-					}
-				},
-				{
-					id: "5E0E217EE7DA6A9C",
-					type: "xp_levels",
-					xp_levels: 1
-				}
-			]
 		}
 	],
 	quest_links: [ ],

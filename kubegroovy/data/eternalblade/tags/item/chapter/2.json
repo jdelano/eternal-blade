@@ -9,10 +9,6 @@
       "required": false
     },
     {
-      "id": "energymeter:meter",
-      "required": false
-    },
-    {
       "id": "ironjetpacks:basic_coil",
       "required": false
     },

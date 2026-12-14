@@ -82,7 +82,7 @@ hash = "a5c06cdb10a21761bd5dcc92a53908a34d4c63f825e3d192c2ad339b6ec6ebe0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "0a382cfb96f43c2029570d93ba17f82a44a760ff6622eab1c7f5a6975f758449"
+hash = "ff430cd1675401cd5df92de69c3fecd7436a16b5b916da2f60be2597731f4605"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -90,7 +90,7 @@ hash = "bebfcbe5d698182be8bfb75584f376836bb89f6f2e2da321e0416117daebce09"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_ember_and_steam.json5"
-hash = "425e897d4b2924ec93be15513fd29fddeca5bc4fffdb291d13b929f779f5ee0d"
+hash = "a24335bb41725829646e2b4ab7257bc6f127f5d0498c41e4ab831cf2b0896233"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_wyrms_hoard.json5"
@@ -146,7 +146,7 @@ hash = "b0a81b9e47a9891b954743ad0bad6b57258f5f610c12dcec0da150783bc548b7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "bcd78c4ddd15b8968dae7544f6e49fd637b219451c297dd6836c981bd193ee2c"
+hash = "f75a5ba0d615b933bffffcb2e454de3a9c24e4f0f1ab10d54cbb2c444aa7dfe5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -154,7 +154,7 @@ hash = "1a01b45c895e7a33543e6ffaac6b74f7dfa096a04db28a5ac08c90e11bf2d7c0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "ff784d41eec7a6a22cc3c8133e56900a915d9f4b62fb6cd02cee027903982770"
+hash = "268051226e6cd90d89617745aab072cf404545a4d429072700c75b88f53da3e5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
@@ -354,7 +354,7 @@ hash = "f89419c12f2b6ecb2c2a81ce4a909684439642f0f053ca9e703dbe3ae085e53a"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/2.json"
-hash = "248d60ceaabe638fd4c18b065642d7d99866d23062491404df316e395c21c1b9"
+hash = "8dedb7bc24093118f2d20c266b800bfac65f7d39b527991fff148478f6a0426e"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/3.json"
@@ -362,7 +362,7 @@ hash = "fd043a1efa319c0ade328c325289c3a1598a0d5757635c971c882805a4f52619"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/4.json"
-hash = "2293b2be7be00aeca55021bfdfd3620b28932ef8f92c833a087ec428f2fb5414"
+hash = "0365f3f8a894b814a1e2078cf0c70a1334647d836985b35622b0bebced1f9e25"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/5.json"

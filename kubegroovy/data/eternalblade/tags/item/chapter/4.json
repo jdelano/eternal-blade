@@ -25,6 +25,10 @@
       "required": false
     },
     {
+      "id": "energymeter:meter",
+      "required": false
+    },
+    {
       "id": "fireproofboats:crimson_boat",
       "required": false
     },

@@ -1868,8 +1868,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   and the MekaSuit's Jetpack Unit takes a diamond jetpack in their place. The Astrolabe takes a Blank Pattern in place of
   one of its ferrite ingots and waits for chapter 1's last network quest, so the patterns lane is part of the story
   (John's call).
-- [x] Item Collectors, Ranged Pumps, Energy Meter: small utilities. *Built,* optional: Energy Meter (chapter 2, after
-  Pipes), Item Collectors (chapter 4, off Ender Pearls), A Ranged
+- [x] Item Collectors, Ranged Pumps, Energy Meter: small utilities. *Built,* optional: Energy Meter (chapter 4, after
+  Nether Quartz, as its comparator and observer take quartz), Item Collectors (chapter 4, off Ender Pearls), A Ranged
   Pump (chapter 4, after the vault). Utilitarian's Angel Block and Trowel are building tools, so it moves to the
   building lane. Cobblegen Galore was removed instead: no recipe needs much stone.
 

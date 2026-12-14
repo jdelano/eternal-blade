@@ -99,8 +99,6 @@
 	"quest.77B12DAEBF04F225.title": "The Censer's Schematic",
 	"quest.7859F3E6707F4222.quest_desc": ["Mystical Agriculture grows resources as crops, and it starts with two ores, about as common as iron: inferium ore drops Inferium Essence, and prosperity ore drops Prosperity Shards. Mobs drop essence now and then too."],
 	"quest.7859F3E6707F4222.title": "Mystical Ores",
-	"quest.79DE650D2AA3DE29.quest_desc": ["Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
-	"quest.79DE650D2AA3DE29.title": "Energy Meter",
 	"quest.7D93404DE919A53F.quest_desc": ["Three cells down the middle, with three copper ingots on either side."],
 	"quest.7D93404DE919A53F.title": "Capacitor",
 	"task.000348748B259445.title": "A copper Energy Cell",

@@ -503,7 +503,7 @@ ch.append(c)
 # The jetpack comes first: the Undergarden is cliffs and chasms, and the Catalyst waits for a copper jetpack. Its parts
 # run along the middle from the journal (coil, cell, thrusters and capacitor), with the strap above; Mekanism's power
 # storage runs below (Infused Alloy, Energy Tablets, an Energy Cube or a Wind Generator), either of which opens the
-# charging step the jetpack also waits for. Pipez and the Energy Meter hang off the cube. The iron jetpack follows on the
+# charging step the jetpack also waits for. Pipez hangs off the cube. The iron jetpack follows on the
 # middle row, its parts a step at a time, and the Catalyst waits for it (four iron capacitors make its corners). A Village Below hangs just above the journal, and above that,
 # Mystical Agriculture's start: the ores to inferium seeds and an essence farm, and the seed base to the Infusion Altar,
 # meeting in the first resource seeds.
@@ -749,14 +749,11 @@ c.q("gloomgourds", 19, 2.75, "Gloomgourds", [
 c.q("pipez", 7, 4.5, "Pipes", [
     "Pipez moves items, fluids and power. Eight iron ingots and two droppers round a redstone dust make 16 Item Pipes; fluid and energy pipes are made the same way. Right-click where a pipe meets an inventory to choose whether it pulls from it; a Wrench (sticks and flint) cuts a connection, and upgrades (iron and redstone) make a pipe faster and give it filters."],
     [item("pipez:item_pipe", 16)], deps=["energy_cube"], optional=True, rewards=[levels(1)])
-# Small utilities: the Energy Meter, an underground village. Optional.
+# A small extra: an underground village. Optional.
 c.q("underground_village", 1.75, -1.75, "A Village Below", [
     "Not every village is out in the sun. Underground Villages builds whole villages in caverns deep under plains, deserts, savannas, meadows, taigas and snowy plains, with villagers who trade like any others."],
     [structure("underground_villages:underground_village", "Find an underground village")], deps=["journal"], optional=True, rewards=[levels(1)],
     icon="minecraft:lantern")
-c.q("energy_meter", 8.75, 4.5, "Energy Meter", [
-    "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
-    [item("energymeter:meter")], deps=["pipez"], optional=True, rewards=[levels(1)])
 ch.append(c)
 
 # ---------------------------------------------------------------- 3. The Shrouded Manor
@@ -1078,6 +1075,10 @@ c.q("netherite_sword", 21, -4.5, "Netherite Sword", [
 c.q("quartz", 12.25, -3, "Nether Quartz", [
     "Nether quartz ore is everywhere in the wastes, and pays out experience too. The Ember Core takes two, and plenty of machines take more, so mine extra."],
     [item("minecraft:quartz", 8)], deps=["schematic"], rewards=[levels(1)])
+# The Energy Meter, optional, below the quartz: its comparator and observer both take nether quartz.
+c.q("energy_meter", 12.25, -1.5, "Energy Meter", [
+    "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one; the comparator and the observer both take nether quartz. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
+    [item("energymeter:meter")], deps=["quartz"], optional=True, rewards=[levels(1)])
 c.q("deltas", 14, -3, "Basalt Deltas", [
     "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
     [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["quartz"], rewards=[levels(2)],
@@ -2829,7 +2830,6 @@ REWARDS = {
         "farm": (3, "mysticalagriculture:inferium_seeds"), "seed_base": (1, ("mysticalagriculture:prosperity_shard", 4)),
         "altar": (2, ("mysticalagriculture:prosperity_seed_base", 2)), "first_seeds": (3, ("mysticalagriculture:inferium_essence", 32)),
         "charging": (1, ("minecraft:redstone", 8)), "charging_station": (1, ("minecraft:coal_block", 4)),
-        "energy_meter": (1, ("minecraft:comparator", 1)),
         "pipez": (1, ("minecraft:dropper", 2)),
         "alloy": (2, ("minecraft:redstone", 16)),
         "journal": (5, ("minecraft:ender_pearl", 2)), "catalyst": (2, ("minecraft:stone_bricks", 16)), "undergarden": (4, ("minecraft:torch", 32)),
@@ -2888,7 +2888,7 @@ REWARDS = {
         "fabricator": (3, ("minecraft:redstone", 16)),
         "totems": (5, ("minecraft:experience_bottle", 8)),
         "debris": (3, ("minecraft:golden_carrot", 8)), "netherite": (4, ("minecraft:gold_ingot", 4)),
-        "quartz": (2, ("minecraft:quartz", 8)), "deltas": (3, ("minecraft:magma_cream", 2)), "portal": (3, ("minecraft:obsidian", 4)),
+        "quartz": (2, ("minecraft:quartz", 8)), "energy_meter": (1, ("minecraft:comparator", 1)), "deltas": (3, ("minecraft:magma_cream", 2)), "portal": (3, ("minecraft:obsidian", 4)),
         "schematic": (5, ("mekanism:ingot_steel", 2)),
         "circuit": (3, "mekanism:advanced_control_circuit"), "purification": (4, ("minecraft:flint", 16)),
         "clumps": (2, ("minecraft:raw_iron", 9)), "crusher": (3, ("minecraft:redstone", 8)), "tripling": (4, "mekanism:upgrade_speed"),
