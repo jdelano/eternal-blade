@@ -554,6 +554,10 @@ Amplification Units' 4 to 32 as its power allows; the companion mod raises the 5
 charges, so a charged one hits as hard as the Disassembler it's made from, and its units take it to 64, a bigger jump
 before the Blade (Mekanism's own tops out at 37). The Eternium Paxel, a Meka-Tool underneath, hits as one.
 
+**Off the chain,** Ice and Fire's dragonbone sword (two dragon bones and a wither bone; dragon skeletons lie about
+the Overworld) hits for 7, below diamond (it was 8; John's call), and its fire, ice and lightning dragon-blood versions
+for 8.5 (they were 9.5), still with their bonus against dragons (`item/SwordStats.java`).
+
 **Enchanting:** every sword in the chain takes Sharpness V (and the other sword enchantments) at a table or an anvil,
 on top of its damage, and keeps them up the chain. Mekanism keeps the Disassembler and the Meka-Tool from taking any
 enchantment, so the companion mod lets an anvil put sword-enchantment books on either (not Unbreaking or Mending: they

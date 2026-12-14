@@ -31,8 +31,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * The sword chain's numbers (DESIGN.md, "The sword chain"): each tier's attack damage, so every sword hits harder than
  * the one it's crafted from, as {@link dev.eternalblade.armor.ArmorStats} does for armor. The damage is what a hit does,
- * the player's own 1 included, as the tooltip shows it. Copper, iron, the Undergarden's, imperium, supremium and
- * dragonsteel keep their mods' own, which already climb; each sword keeps its own speed.
+ * the player's own 1 included, as the tooltip shows it. Copper, iron, supremium and dragonsteel keep their mods' own,
+ * which already climb; each sword keeps its own speed. Ice and Fire's dragonbone swords, off the chain, are set below
+ * diamond.
  *
  * <p>The swords' default components are changed, so it reaches every sword, old ones included, except one whose
  * attribute modifiers were changed by hand. The Atomic Disassembler and the Meka-Tool set their damage themselves as
@@ -51,7 +52,15 @@ public final class SwordStats {
             new Tier("mysticalagriculture:inferium_sword", 11),
             new Tier("mysticalagriculture:prudentium_sword", 13),
             new Tier("mysticalagriculture:tertium_sword", 15),
-            new Tier("mysticalagriculture:imperium_sword", 17));
+            new Tier("mysticalagriculture:imperium_sword", 17),
+            // Off the chain: Ice and Fire's dragonbone sword is two dragon bones and a wither bone, and dragon skeletons
+            // lie about the Overworld, so it comes easily. It goes below diamond (it was 8; John's call), and its
+            // dragon-blood versions (fire, ice and lightning, 9.5) stay over it but under diamond too, with their bonus
+            // against dragons.
+            new Tier("iceandfire:dragonbone_sword", 7),
+            new Tier("iceandfire:dragonbone_sword_fire", 8.5),
+            new Tier("iceandfire:dragonbone_sword_ice", 8.5),
+            new Tier("iceandfire:dragonbone_sword_lightning", 8.5));
     /** A charged Atomic Disassembler's hit (Mekanism's own is 21): over dragonsteel's 28, as each tier is over the last. */
     public static final double DISASSEMBLER = 32;
     /**
