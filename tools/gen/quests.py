@@ -862,7 +862,9 @@ c.q("obsidian", 5.25, 2, "Obsidian", [
 c.q("table", 10.5, 2, "Enchanting Table", [
     "A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.",
     "",
-    "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too."],
+    "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too.",
+    "",
+    "Found enchanted gear you won't wear? Put it in a grindstone's top slot and a plain book in the bottom one: the book takes its enchantments, and an anvil puts them on your own."],
     [item("minecraft:enchanting_table"), tag("c:gems/lapis", 9, "Lapis lazuli")], deps=["books"], rewards=[levels(2)])
 c.q("shelves", 12.25, 2, "Bookshelves", [
     "Six planks and three books. Fifteen bookshelves around the table, one block away with nothing in between, unlock level 30 enchantments, the best the table gives."],

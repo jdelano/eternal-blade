@@ -12,6 +12,7 @@
     "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
+    "inventory.GrindstoneBookSlotMixin",
     "map.ExplorationMapFunctionMixin",
     "recipe.SmithingTransformRecipeMixin",
     "world.AttachmentHolderMixin",

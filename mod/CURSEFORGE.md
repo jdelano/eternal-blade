@@ -33,6 +33,8 @@ but it's tuned and tested only inside it, so the best way to play it is to insta
   a MekaSuit.
 - **One chain for armor and swords.** Every tier, from copper up, is crafted from the tier before it and keeps its
   enchantments, and the mod sets each tier's numbers so every step is a real step up.
+- **Enchantments off onto books.** An enchanted piece of gear on a grindstone, with a plain book below it, gives its
+  enchantments to the book and keeps its curses.
 - **Mystical Agriculture extras:** cloggrum and Forgotten Nugget crops, and a Radiation Shielding augment.
 - **An original soundtrack** for the title screen, the story's places and its last fight.
 - **Fixes and speed-ups for other mods,** such as explorer maps that no longer freeze the game while they chart.

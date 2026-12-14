@@ -91,7 +91,7 @@
 	"quest.73960B7E4E794A0F.title": "Simulation Chamber",
 	"quest.7760921E19463F72.quest_desc": ["Endermen drop ender pearls. They wander the overworld at night, tall and black, and they leave you alone unless you look one in the eye. Then it fights. Later, the Nether's blue warped forests are full of them, and piglins barter pearls too.", "", "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
 	"quest.7760921E19463F72.title": "Ender Pearls",
-	"quest.7B62F393D50E03C7.quest_desc": ["A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.", "", "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too."],
+	"quest.7B62F393D50E03C7.quest_desc": ["A book on top, a diamond on either side of an obsidian block, and three obsidian along the bottom.", "", "Enchanting costs experience levels and lapis lazuli. Lapis ore lies below about Y 64 and drops a handful per block; an apprentice cleric sells it too.", "", "Found enchanted gear you won't wear? Put it in a grindstone's top slot and a plain book in the bottom one: the book takes its enchantments, and an anvil puts them on your own."],
 	"quest.7B62F393D50E03C7.title": "Enchanting Table",
 	"quest.7BE283DE5BAD77FD.quest_desc": ["Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.", "", "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
 	"quest.7BE283DE5BAD77FD.title": "An Evoker Model",

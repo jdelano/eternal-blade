@@ -493,6 +493,12 @@ its metal would cross the chapter, that line shows only while the quest is point
 - **Enchantments carry all the way up,** to the Eternal Armor. Every upgrade recipe copies the old piece's
   enchantments (Cucumber's `cucumber:shaped_transfer_damage`, which Mystical Agriculture already uses), and so must
   the Eternal Forge's armor recipes. A player enchants once and keeps it.
+- **A grindstone takes enchantments off onto a book** (John's call), so ones found on gear a player won't wear can go
+  onto their chain pieces at an anvil. An enchanted piece in the top slot and a plain book in the bottom one make an
+  enchanted book of its enchantments; taking it leaves the piece in the top slot without them, curses and anything it
+  was made with kept. One book from a stack, no experience (`recipe/GrindstoneBooks`; the bottom slot takes a book
+  through `mixin/inventory/GrindstoneBookSlotMixin`). Corail Tombstone's Book of Disenchantment would do the same, but
+  it went with the rest of Tombstone's magic. The chapter 3 enchanting table quest tells players.
 - **An upgrade comes out new** (John's call): the new piece, sword, pickaxe or tool keeps the old one's enchantments,
   name, trim and augments, but none of its wear. The companion mod mends the result of every recipe that makes the
   next tier from the one before (`recipe/FreshUpgrade`, through mixins): Cucumber's `shaped_transfer_damage` (the
@@ -1694,6 +1700,8 @@ from the same list of mods.
   chapter's own materials, written by `tools/gen/gen_data.py` with the chance). Only what a player opens: not drops,
   fishing, trial vaults, brushing or machines, and not the mod's own chests. `/eternalblade chapter` shows a player's
   chapter and `/eternalblade chapter set <n>` sets it, for testing or for a world begun before the chapter was kept.
+- **Grindstone books:** an enchanted piece over a plain book gives the book its enchantments (`recipe/GrindstoneBooks`;
+  see [the armor chain](#the-armor-chain)).
 - **The Space Modules** for the MekaSuit and the Eternal Armor, in two tiers (see
   [Breathing on the Moon](#breathing-on-the-moon)). Mekanism is a required mod of the companion mod.
 - **No wandering traders** (`world/WorldDefaults`): the companion mod turns off the `spawn_wandering_traders` game
