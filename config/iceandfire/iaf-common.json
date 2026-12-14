@@ -211,10 +211,10 @@
     "tideGuardianEffects": true,
     "cosmeticArmorUnbreakable": false,
     "dragonScaleProtection": [
-      5,
-      7,
+      3,
+      6,
       9,
-      5
+      3
     ],
     "trollProtection": [
       2,
@@ -240,7 +240,7 @@
       8,
       4
     ],
-    "dragonScaleToughness": 2.0,
+    "dragonScaleToughness": 0.75,
     "trollToughness": 1.0,
     "deathwormToughness": 1.5,
     "tideGuardianToughness": 2.5

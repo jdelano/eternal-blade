@@ -482,6 +482,10 @@ its metal would cross the chapter, that line shows only while the quest is point
 | MekaSuit | Beyond the Sky, after the SPS | The dragonsteel piece of any element, and an antimatter pellet per piece (built: see MODS.md) | Mekanism's own; a powered suit blocks the damage itself | 0 while powered |
 | Eternal Armor | The finale | The MekaSuit piece and Eternium | 40 / 24; a full set's shield takes every hit first, in every dimension | 0 while the shield holds (4.4 once it's empty) |
 
+- **Dragon scale armor is off the chain, below diamond** (John's call): Ice and Fire's scale sets take 24 scales, a
+  slain dragon gives plenty, and a sleeping cave dragon can be killed long before the story's dragons, so its 26 armor and 8
+  toughness (Prudentium's) came far too early. It's 21 and 3 now, utherium's, and still cuts dragon breath
+  (`armor/ArmorStats`, with Ice and Fire's config to match).
 - **Diamond armor comes only from the chain** (John's call): armorers no longer sell it (their level 4 and 5 trades were
   only enchanted diamond armor, so those levels now add none), and the companion mod's `remove_items` loot modifier
   takes it out of every loot table, chests and mobs' gear included (the `eternalblade:not_in_loot` tag; both written

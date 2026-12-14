@@ -1,6 +1,7 @@
 package dev.eternalblade.armor;
 
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -16,7 +17,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * The armor chain's numbers (DESIGN.md, "The armor chain"): each tier's full-set armor and toughness, so every tier is a
  * clear step up from the one it's crafted from. Copper and iron already have the table's numbers. Ice and Fire's config
- * (config/iceandfire/iaf-common.json) holds the same numbers for dragonsteel as this does. AttributeFix lifts vanilla's
+ * (config/iceandfire/iaf-common.json) holds the same numbers for dragonsteel and dragon scale armor as this does. AttributeFix lifts vanilla's
  * caps on armor (30) and toughness (20).
  *
  * <p>This changes the pieces' default components, so it reaches every piece, old ones included, except one whose
@@ -25,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 public final class ArmorStats {
     private record Tier(String prefix, int armor, double toughness) {}
 
-    private static final List<Tier> TIERS = List.of(
+    private static final List<Tier> CHAIN = List.of(
             new Tier("undergarden:cloggrum_", 20, 2),
             new Tier("undergarden:utherium_", 21, 3),
             new Tier("minecraft:diamond_", 22, 4),
@@ -38,6 +39,16 @@ public final class ArmorStats {
             new Tier("iceandfire:dragonsteel_fire_", 36, 20),
             new Tier("iceandfire:dragonsteel_ice_", 36, 20),
             new Tier("iceandfire:dragonsteel_lightning_", 36, 20));
+    /**
+     * Ice and Fire's dragon scale armor, a set for each dragon colour (iceandfire:armor_&lt;colour&gt;_helmet and so on), is
+     * off the chain: a set takes 24 scales, a slain dragon gives plenty, and a sleeping cave dragon can be killed long
+     * before the story's dragons. It was 26 armor and 8 toughness, Prudentium's; it's utherium's here, below diamond (John's call), and keeps
+     * its cut to dragon breath. Ice and Fire's config holds the same numbers.
+     */
+    private static final List<String> SCALE_COLOURS = List.of("red", "green", "bronze", "gray", "blue", "white", "sapphire",
+            "silver", "electric", "amythest", "copper", "black");
+    private static final List<Tier> TIERS = Stream.concat(CHAIN.stream(),
+            SCALE_COLOURS.stream().map(colour -> new Tier("iceandfire:armor_" + colour + "_", 21, 3))).toList();
 
     /** The pieces, in the order of {@link #split}'s result. */
     private static final ArmorType[] PIECES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
