@@ -41,14 +41,14 @@ public final class ArmorStats {
             new Tier("iceandfire:dragonsteel_lightning_", 36, 20));
     /**
      * Ice and Fire's dragon scale armor, a set for each dragon colour (iceandfire:armor_&lt;colour&gt;_helmet and so on), is
-     * off the chain: a set takes 24 scales, a slain dragon gives plenty, and a sleeping cave dragon can be killed long
-     * before the story's dragons. It was 26 armor and 8 toughness, Prudentium's; it's utherium's here, below diamond (John's call), and keeps
-     * its cut to dragon breath. Ice and Fire's config holds the same numbers.
+     * off the chain: scales turn up in chests early on, and a sleeping cave dragon can be killed long before the story's
+     * dragons. It was 26 armor and 8 toughness, Prudentium's; it's copper's here, 10 and none (John's call), and keeps its
+     * cut to dragon breath. Ice and Fire's config holds the same numbers.
      */
     private static final List<String> SCALE_COLOURS = List.of("red", "green", "bronze", "gray", "blue", "white", "sapphire",
             "silver", "electric", "amythest", "copper", "black");
     private static final List<Tier> TIERS = Stream.concat(CHAIN.stream(),
-            SCALE_COLOURS.stream().map(colour -> new Tier("iceandfire:armor_" + colour + "_", 21, 3))).toList();
+            SCALE_COLOURS.stream().map(colour -> new Tier("iceandfire:armor_" + colour + "_", 10, 0))).toList();
 
     /** The pieces, in the order of {@link #split}'s result. */
     private static final ArmorType[] PIECES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
