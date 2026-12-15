@@ -164,8 +164,9 @@ cd mod && ./gradlew runClient
 ```
 
 To try it in the pack before it's published, run `./update-profile.sh`, which builds it and copies the jar into the
-CurseForge profile you imported. For a release, the jar goes up to the mod's own CurseForge project (CurseForge only accepts packs whose mods
-it hosts), then `packwiz cf add` adds it like any other mod. The **Mod** workflow builds the jar on every push that
+CurseForge profile you imported, in place of the release the pack lists. That release is on the mod's own CurseForge
+project (CurseForge only accepts packs whose mods it hosts), which the pack lists like any other mod
+(`mods/eternal-blade-core.pw.toml`, project 1871464); [Releasing](#releasing) says how a new one gets there. The **Mod** workflow builds the jar on every push that
 changes `mod/`, and keeps it as a download on the workflow run.
 
 ### Generated files
@@ -227,8 +228,10 @@ mod has changed it goes up to CurseForge first and the pack follows once CurseFo
 
 **The pack:**
 
-1. Point it at the approved file: `packwiz update` with the name of the mod's file in `mods/` (the first time,
-   `packwiz cf add` with the project's address).
+1. Point it at the approved file with `packwiz update eternal-blade-core`, and check that
+   `mods/eternal-blade-core.pw.toml` names the new jar. (To pick a file by hand, `packwiz cf add --addon-id 1871464
+   --file-id <id>`, the number at the end of the file's page address: CurseForge's search doesn't find the project by
+   name.) Then run the dependency check.
 2. Set `version` in `pack.toml`.
 3. Commit, then tag the commit (`git tag v0.1.0`) and push the tag.
 4. The **Release** workflow builds the CurseForge zip and attaches it to a GitHub release.
