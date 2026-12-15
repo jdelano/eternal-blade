@@ -1,0 +1,18 @@
+# Eternal Blade Core downloads
+
+Ready-to-use jars of Eternal Blade Core, the companion mod of [The Eternal Blade](https://github.com/jdelano/eternal-blade) modpack. This branch holds
+only the jars: the source is on `main`, and each version's full notes are in
+[mod/CHANGELOG.md](https://github.com/jdelano/eternal-blade/blob/main/mod/CHANGELOG.md).
+
+## Installing
+
+1. Click the jar you want in the table below. The newest version is at the top, and the link downloads it.
+2. Put it in the `mods` folder of your copy of the pack (in the CurseForge app: the pack's **...** menu, then
+   **Open Folder**), and delete any older `eternalblade-*.jar` there. With two copies the game won't start.
+3. Everyone who plays together, the host included, needs the same version.
+
+## Versions
+
+| Version | Minecraft | NeoForge | What's new | Jar |
+|---|---|---|---|---|
+| 0.2.0 | 26.1.2 | 26.1.2.130 | Grindstone books, the pickaxe chain, Utheric Seeds, gear repaired on upgrade, and save and radiation fixes | [eternalblade-0.2.0.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.0.jar) |
