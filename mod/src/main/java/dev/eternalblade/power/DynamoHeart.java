@@ -27,7 +27,8 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 /**
  * The Dynamo Heart's perk (worn as a Relic, or in the Eternal Crown): wireless power from the wearer's Uplinks, in any
  * dimension. Every tick it draws on their reserve ({@link UplinkReserves}): first to fill the Eternal Armor's shield,
- * if they wear the chestplate, then to charge whatever powered gear they wear or hold (armor, the off hand and the
+ * if they wear the chestplate, up to {@link EternalShield#RECHARGE_PER_TICK}, then to charge whatever powered gear they
+ * wear or hold (armor, the off hand and the
  * selected slot: a MekaSuit, say, or the rest of the Eternal gear and the Blade, which keep their own charge:
  * {@link GearPower}).
  *
@@ -53,7 +54,7 @@ public final class DynamoHeart {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (EternalShield.isChestplate(chest)) {
             long fe = EternalShield.charge(chest);
-            long put = Math.min(spare, EternalShield.CAPACITY - fe);
+            long put = Math.min(Math.min(spare, EternalShield.RECHARGE_PER_TICK), EternalShield.CAPACITY - fe);
             if (put > 0) {
                 EternalShield.setCharge(chest, fe + put);
                 reserves.take(id, put);

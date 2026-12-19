@@ -26,8 +26,11 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * Blade's pays for its Arc Blades, the Paxel's for its digging; the armor's runs the MekaSuit modules fitted to it, as a MekaSuit's power does
  * ({@link dev.eternalblade.armor.EternalMekaSuit}), so the chestplate's modules draw on the shield.
  *
- * <p>Each takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge slot) as well as from
- * the Dynamo Heart, and nothing takes it back out but the armor's own modules: it's for the gear's own powers.
+ * <p>Each but the chestplate takes FE from anything that charges items (a Mekanism chargepad, an energy cube's charge
+ * slot) as well as from the Dynamo Heart, and nothing takes it back out but the armor's own modules: it's for the gear's
+ * own powers. The chestplate's shield takes FE only from the Heart, which fills it at most
+ * {@link EternalShield#RECHARGE_POINTS} points a second: a charger, or a mod that charges items wirelessly, fed by
+ * creative power would refill it as fast as Entropy could empty it.
  */
 public final class GearPower {
     /** What each piece but the chestplate holds: a billion FE, ten Arc Blades in the Blade. */
@@ -44,13 +47,13 @@ public final class GearPower {
             Item item = entry.getValue().get();
             if (entry.getKey() == EquipmentSlot.CHEST) {
                 event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, item, ModComponents.SHIELD.get(),
-                        EternalShield.CAPACITY), item);
+                        EternalShield.CAPACITY, false), item);
             } else {
-                event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, item, ModComponents.ENERGY.get(), CAPACITY), item);
+                event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, item, ModComponents.ENERGY.get(), CAPACITY, true), item);
             }
         }
         for (Item tool : List.of(ModItems.ETERNAL_BLADE.get(), ModItems.ETERNIUM_PAXEL.get())) {
-            event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, tool, ModComponents.ENERGY.get(), CAPACITY), tool);
+            event.registerItem(Capabilities.Energy.ITEM, (stack, access) -> new Handler(access, tool, ModComponents.ENERGY.get(), CAPACITY, true), tool);
         }
     }
 
@@ -75,18 +78,23 @@ public final class GearPower {
                 .withColor(EternalShield.COLOR));
     }
 
-    /** A piece's power, as anything that charges items sees it: it takes FE up to its capacity, and gives none back. */
+    /**
+     * A piece's power, as anything that charges items sees it: it takes FE up to its capacity, unless it's the shield
+     * ({@code charges} false), and gives none back.
+     */
     private static final class Handler implements EnergyHandler {
         private final ItemAccess access;
         private final Item item;
         private final DataComponentType<Long> component;
         private final long capacity;
+        private final boolean charges;
 
-        Handler(ItemAccess access, Item item, DataComponentType<Long> component, long capacity) {
+        Handler(ItemAccess access, Item item, DataComponentType<Long> component, long capacity, boolean charges) {
             this.access = access;
             this.item = item;
             this.component = component;
             this.capacity = capacity;
+            this.charges = charges;
         }
 
         private long storedIn(ItemResource resource) {
@@ -108,7 +116,7 @@ public final class GearPower {
             TransferPreconditions.checkNonNegative(amount);
             int count = access.getAmount();
             ItemResource resource = access.getResource();
-            if (count == 0 || !resource.is(item)) return 0;
+            if (!charges || count == 0 || !resource.is(item)) return 0;
             long stored = storedIn(resource);
             int each = (int) Math.min(amount / count, capacity - stored);
             if (each <= 0) return 0;

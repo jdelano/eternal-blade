@@ -928,9 +928,11 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
   that picks up the pieces wears them as armor.
 - **An energy shield** that absorbs Entropy's attacks. It is charged wirelessly: the **Uplink**, a block from the
   companion mod, takes any FE fed into it and sends it to the bound player's Eternal gear in any dimension (the Dynamo
-  Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, so
-  surviving the fight takes a huge amount of FE per tick flowing into the Uplink. Powering it is the last build
-  challenge: fusion, fission turbines, Powah reactors, or all of them.
+  Heart in the Crown is the receiver). Entropy hits hard enough to drain a full shield in a handful of hits, and the
+  shield recharges at most 25 points a second, which takes 6.25M FE a tick flowing into the Uplink: so surviving the
+  fight takes the power for that, alongside the Gate's, and staying out of the worst of Entropy's attacks, since no
+  amount of power keeps up with a player who stands in them. Powering it is the last build challenge: fusion,
+  fission turbines, Powah reactors, or all of them.
   *Built* (`armor/EternalShield.java`, `power/`; all the numbers are drafts):
   - **The shield** is FE kept on the Eternal Chestplate: **1,000 points of damage, 5,000,000 FE a point**, so five
     billion FE full. A player in the full set takes every hit on it first, in every dimension: each point of damage a
@@ -955,16 +957,21 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     four Ultimate Control Circuits and an Energy Tablet.
   - **The Dynamo Heart** (worn, or in the Crown; `power/DynamoHeart.java`) draws on the reserve every tick, in any
     dimension: first to fill the shield, if the chestplate is on, then to charge powered gear worn or held (the armor
-    slots, the off hand and the selected slot: a MekaSuit, say, and the rest of the Eternal gear and the Blade). So
-    the shield refills as fast as power arrives: at 15M FE/t, 60 points a second, about one construct's
-    hits every two seconds; at 100M FE/t, 400 a second, enough for Entropy and a couple of constructs at once.
+    slots, the off hand and the selected slot: a MekaSuit, say, and the rest of the Eternal gear and the Blade). The
+    shield refills at most **25 points a second** (6.25M FE/t), however much power there is (John's call, after his
+    son fought Entropy on a creative energy cell and took nothing but the Verdict): it used to refill as fast as power
+    arrived, and with no limit from the reserve, so a creative power source, a full reserve (three more shields) or
+    the Eternium Generator's 100M FE/t (400 points a second) outran anything Entropy could do. Now the shield runs
+    down while its wearer trades blows (Entropy's slam alone is 200 every few seconds) and builds back once they get
+    clear; power beyond the limit stays in the reserve for later.
   - **Every piece shows its power** (`power/GearPower.java`): a pale blue bar under its icon, as a powered item's,
     and a line in its tooltip. The chestplate's is the shield's charge (5B FE); the Crown, leggings, boots, Blade and
     Eternium Paxel each keep **a billion FE** of their own. The Blade's pays for its Arc Blades (ten when full) and its
     modules, the Paxel's for its digging; the armor's runs its MekaSuit modules (the chestplate's run on the shield's
-    charge). Each takes FE from anything that charges items (a
+    charge). Each but the chestplate takes FE from anything that charges items (a
     Mekanism chargepad, an energy cube's charge slot) as well as from the Heart, and gives none back (only the armor's
-    own modules draw on it), so the Breach's drain and discharge slots can't take it.
+    own modules draw on it), so the Breach's drain and discharge slots can't take it. The shield takes FE only from
+    the Heart, so a charger fed by creative power can't get round its limit.
   - Testing commands (game masters): `/eternalblade shield fill|empty [players]` and
     `/eternalblade uplink fill|empty|info [players]`.
 

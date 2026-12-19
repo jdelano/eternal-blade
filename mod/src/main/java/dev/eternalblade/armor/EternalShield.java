@@ -20,9 +20,10 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * The Eternal Armor's energy shield (DESIGN.md, "The Eternal Armor"). Its charge is FE kept on the chestplate
- * ({@link ModComponents#SHIELD}); the Dynamo Heart fills it from the wearer's Uplink reserve
- * ({@link dev.eternalblade.power.DynamoHeart}). A full shield is {@link #POINTS} points of damage, {@link #FE_PER_POINT}
- * FE a point (drafts, to be tuned in play).
+ * ({@link ModComponents#SHIELD}); only the Dynamo Heart fills it, from the wearer's Uplink reserve
+ * ({@link dev.eternalblade.power.DynamoHeart}), and at most {@link #RECHARGE_POINTS} points a second, however much power
+ * there is. A full shield is {@link #POINTS} points of damage, {@link #FE_PER_POINT} FE a point (drafts, to be tuned in
+ * play).
  *
  * <p>A player in the full set takes every hit on the shield first, in every dimension: each point of damage a hit
  * does, before armor, costs a point of shield, and only what the shield can't cover reaches the armor. Nothing gets
@@ -42,6 +43,15 @@ public final class EternalShield {
     public static final long FE_PER_POINT = 5_000_000L;
     /** A full shield: five billion FE. */
     public static final long CAPACITY = POINTS * FE_PER_POINT;
+    /**
+     * The most the shield recharges a second, in points, whatever feeds the Uplink (John's call): 25, so it runs down
+     * while its wearer trades blows with Entropy (whose slam alone is 200 every few seconds) and builds back once they
+     * get clear. Without it a creative power source, the Uplink's reserve or the Eternium Generator refilled it faster
+     * than anything could empty it.
+     */
+    public static final int RECHARGE_POINTS = 25;
+    /** {@link #RECHARGE_POINTS} a second, in FE a tick: 6.25 million. */
+    public static final long RECHARGE_PER_TICK = RECHARGE_POINTS * FE_PER_POINT / 20;
     /** The pale blue of the shield, its bar and its sparks: Ada's color. */
     public static final int COLOR = 0x8FD8FF;
     private static final DustParticleOptions SPARK = new DustParticleOptions(COLOR, 1.2F);

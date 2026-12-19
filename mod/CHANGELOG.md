@@ -9,6 +9,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 **Changes**
 
 - The last fight's great attacks now catch animals, villagers, pets and other mobs nearby as well as players.
+- The endgame armor's shield recharges at most 25 points a second, however much power feeds it, and only through its
+  own wireless link, not chargers. Unlimited power no longer makes the last fight effortless.
 
 **Fixes**
 
