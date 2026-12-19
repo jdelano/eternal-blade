@@ -217,7 +217,8 @@ mod has changed it goes up to CurseForge first and the pack follows once CurseFo
 **Eternal Blade Core**, if `mod/` has changed since its last upload:
 
 1. Raise `mod_version` in `mod/gradle.properties` (the last number for fixes only, the middle one for anything new) and
-   add the version's notes at the top of `mod/CHANGELOG.md`.
+   turn the "Unreleased" heading at the top of `mod/CHANGELOG.md`, where changes collect as they're made, into the
+   version's own (`## 0.2.1 (Alpha)`).
 2. Commit, then tag the commit (`git tag core-v0.2.0`) and push the tag.
 3. Run `tools/publish_downloads.sh "one line on what's new"`. It builds the jar and adds it to the
    [`downloads` branch](https://github.com/jdelano/eternal-blade/tree/downloads), with a row in that branch's README

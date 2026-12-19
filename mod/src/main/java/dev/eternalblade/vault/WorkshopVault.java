@@ -25,7 +25,9 @@ import org.jspecify.annotations.Nullable;
  * Stabilizer stays sealed until someone carrying the Fold Coordinates opens it, or the Breach's reading completes. Below
  * it a ladder in a shaft drops to her shelter: plated walls, her cot, a locker, a radio with its aerial and a note from
  * her; the vault at its end is plated to match her workshop. Everything below the floor is cased in Meridian stone, which
- * nothing breaks, so the hatch is the only way in.
+ * nothing breaks, and the floor round the hatch is a frame of Meridian bricks, so the hatch is the only way in. (The
+ * hatch lies in the top of its block, so beside an ordinary floor a player could break the block next to it and crawl
+ * in underneath.)
  */
 final class WorkshopVault {
     private static final int DEPTH = 7;
@@ -77,6 +79,12 @@ final class WorkshopVault {
         Rooms.shaft(c, -DEPTH, top, bricks, Blocks.LADDER.defaultBlockState());
         c.set(5, top, -DEPTH, ModBlocks.MERIDIAN_HATCH.get().defaultBlockState().setValue(TrapDoorBlock.FACING, c.back)
                 .setValue(TrapDoorBlock.HALF, Half.TOP).setValue(TrapDoorBlock.OPEN, false).setValue(MeridianHatchBlock.SEALED, true));
+        // Its frame, flush with the floor, so nobody can break the floor beside it and crawl in under it.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx != 0 || dz != 0) c.set(5 + dx, top, -DEPTH + dz, bricks);
+            }
+        }
 
         Palette palette = new Palette(plating, polished, Rooms.block("stellaris:iron_plating_block", Blocks.IRON_BLOCK),
                 Rooms.block("stellaris:moon_stone_pillar", Blocks.QUARTZ_PILLAR), Blocks.SEA_LANTERN.defaultBlockState(), false, trim,

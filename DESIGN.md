@@ -1785,7 +1785,9 @@ from the same list of mods.
     carrying the Fold Coordinates tries it; then it's an ordinary hatch, so a team can follow. A ladder in a shaft drops
     to her shelter: plated walls, a runner in her blue, her cot, two lockers (`chests/ada_shelter`), a radio with its
     aerial and her note. The vault at the end, under the hall toward the pad, is plated like the workshop. Everything
-    below the floor is cased in Meridian stone, so the hatch is the only way in. `/eternalblade workshop bunker` builds
+    below the floor is cased in Meridian stone, and the hatch sits in a frame of Meridian bricks (the hatch lies in the
+    top of its block, so beside an ordinary floor a player could break the block next to it and crawl in under it), so
+    the hatch is the only way in. `/eternalblade workshop bunker` builds
     it under a workshop built before it was part of one.
 
   `/eternalblade vault list` lists the vaults found so far, nearest first, and `/eternalblade vault here <kind>` builds

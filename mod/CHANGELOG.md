@@ -1,7 +1,15 @@
 # Eternal Blade Core changelog
 
 What changed in each version, newest first. Each entry is written to paste into the changelog box when the jar goes up
-to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets.
+to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
+since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
+
+## Unreleased
+
+**Fixes**
+
+- A sealed hatch later in the story sits in a frame of unbreakable bricks, so nobody can get round it by breaking the
+  floor beside it and crawling in underneath.
 
 ## 0.2.0 (Alpha)
 
