@@ -1,11 +1,13 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.fold.Ada;
 import dev.eternalblade.fold.Finisher;
 import dev.eternalblade.fold.FoldArena;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModEntities;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -34,6 +36,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -138,6 +141,8 @@ public class Entropy extends EntropyMonster {
     public static final int MAJOR_WARNING = 60, MAJOR_TIME = 80;
     /** How far its weapons reach (everyone in the fight), and how far off its warnings show. */
     public static final double FIGHT_RANGE = 64.0, WATCH_RANGE = 96.0;
+    /** The most mobs one weapon strikes besides the players, the nearest first, so a farm nearby can't fill the sky with the Tempest's lightning. */
+    public static final int MOBS_STRUCK = 32;
 
     /**
      * Points on its model, in the model's own pixels (y down, its front toward -z), from entropy_art.py: where the
@@ -887,7 +892,11 @@ public class Entropy extends EntropyMonster {
         level.playSound(null, getX(), getY() + 4.0, getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 4.0F, 0.5F);
     }
 
-    /** Turns {@code weapon} on every player in the fight. */
+    /**
+     * Turns {@code weapon} on every player in the fight, and on the mobs near it (John's call: sheep drown in the Flood,
+     * cows burn in the Inferno, pets and villagers too), the nearest {@link #MOBS_STRUCK}; never on its own creatures,
+     * nor on Ada.
+     */
     private void unleash(ServerLevel level, EntropyWeapon weapon) {
         majorsDone++;
         Vec3 chest = inWorld(CHEST);
@@ -900,6 +909,10 @@ public class Entropy extends EntropyMonster {
                 && p.distanceToSqr(this) < FIGHT_RANGE * FIGHT_RANGE)) {
             weapon.strike(level, this, player);
         }
+        List<Mob> mobs = level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(FIGHT_RANGE), mob -> mob.isAlive()
+                && !(mob instanceof EntropyMonster) && !(mob instanceof Ada) && mob.distanceToSqr(this) < FIGHT_RANGE * FIGHT_RANGE);
+        mobs.sort(Comparator.comparingDouble(mob -> mob.distanceToSqr(this)));
+        for (Mob mob : mobs.subList(0, Math.min(MOBS_STRUCK, mobs.size()))) weapon.strike(level, this, mob);
         // Its cloud hangs over the fight while what it does lasts: each player's game draws it round them.
         FoldNet.Cloud cloud = new FoldNet.Cloud(weapon.ordinal(), weapon.cloudTime());
         for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < WATCH_RANGE * WATCH_RANGE)) {

@@ -21,14 +21,16 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * Entropy's nine weapons, the big attacks of its fight: one each time it loses another {@link Entropy#MAJOR_EVERY}
  * of its body, in the order of the chapters whose Relics counter them, the Verdict last. Each is first named on every
- * fighter's screen ({@link #warn}), then strikes every player in the fight ({@link #strike}). A player wearing the
- * Relic that counters it, or the Eternal Crown (which holds every Relic's perk), is spared and told so; anyone else
- * takes it. The Verdict spares no one: it kills, and the Last Breath Locket brings its wearer back (RelicEvents).
+ * fighter's screen ({@link #warn}), then strikes every player in the fight and the mobs near it ({@link #strike}). A
+ * player wearing the Relic that counters it, or the Eternal Crown (which holds every Relic's perk), is spared and told
+ * so; anyone else takes it. The Verdict spares no one: it kills, and the Last Breath Locket brings its wearer back (RelicEvents).
  */
 public enum EntropyWeapon {
     FLOOD(Relic.TIDEWALKERS_ASTROLABE, 0x3F76E4),
@@ -103,11 +105,13 @@ public enum EntropyWeapon {
         player.connection.send(new ClientboundSetTitleTextPacket(title()));
     }
 
-    /** Strikes one player in the fight. */
-    public void strike(ServerLevel level, Entropy entropy, ServerPlayer player) {
-        Vec3 at = player.getBoundingBox().getCenter();
-        if (this != VERDICT && Relics.isWearing(player, relic)) {
-            player.sendOverlayMessage(Component.translatable("weapon." + EternalBlade.MODID + "." + id() + ".spared"));
+    /** Strikes one creature in the fight: a player, or a mob near it ({@link Entropy}'s {@code unleash} picks them). */
+    public void strike(ServerLevel level, Entropy entropy, LivingEntity victim) {
+        Vec3 at = victim.getBoundingBox().getCenter();
+        if (this != VERDICT && Relics.isWearing(victim, relic)) {
+            if (victim instanceof ServerPlayer player) {
+                player.sendOverlayMessage(Component.translatable("weapon." + EternalBlade.MODID + "." + id() + ".spared"));
+            }
             level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 20, 0.5, 0.8, 0.5, 0.05);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5F, 1.4F);
             return;
@@ -115,41 +119,41 @@ public enum EntropyWeapon {
         level.sendParticles(dust(), at.x, at.y, at.z, 30, 0.5, 0.8, 0.5, 0.0);
         switch (this) {
             case FLOOD -> {
-                afflict(player, entropy, ModEffects.FLOOD, FLOOD_TIME);
-                player.setAirSupply(0);
+                afflict(victim, entropy, ModEffects.FLOOD, FLOOD_TIME);
+                victim.setAirSupply(0);
                 level.sendParticles(ParticleTypes.SPLASH, at.x, at.y, at.z, 60, 0.6, 1.0, 0.6, 0.2);
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, SoundSource.HOSTILE, 1.5F, 0.7F);
             }
-            case BLIGHT -> afflict(player, entropy, ModEffects.BLIGHT, BLIGHT_TIME);
+            case BLIGHT -> afflict(victim, entropy, ModEffects.BLIGHT, BLIGHT_TIME);
             case INFERNO -> {
-                afflict(player, entropy, ModEffects.INFERNO, INFERNO_TIME);
-                player.igniteForTicks(INFERNO_TIME);
+                afflict(victim, entropy, ModEffects.INFERNO, INFERNO_TIME);
+                victim.igniteForTicks(INFERNO_TIME);
                 level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 40, 0.5, 1.0, 0.5, 0.1);
             }
-            case SHOCKWAVE -> throwUp(level, entropy, player);
-            case FALLOUT -> afflict(player, entropy, ModEffects.FALLOUT, FALLOUT_TIME);
-            case TEMPEST -> afflict(player, entropy, ModEffects.TEMPEST, TEMPEST_TIME);
-            case SIPHON -> afflict(player, entropy, ModEffects.SIPHON, SIPHON_TIME);
-            case BLACKOUT -> afflict(player, entropy, ModEffects.BLACKOUT, BLACKOUT_TIME);
-            case VERDICT -> player.hurtServer(level, level.damageSources().source(VERDICT_DAMAGE, entropy), VERDICT_HIT);
+            case SHOCKWAVE -> throwUp(level, entropy, victim);
+            case FALLOUT -> afflict(victim, entropy, ModEffects.FALLOUT, FALLOUT_TIME);
+            case TEMPEST -> afflict(victim, entropy, ModEffects.TEMPEST, TEMPEST_TIME);
+            case SIPHON -> afflict(victim, entropy, ModEffects.SIPHON, SIPHON_TIME);
+            case BLACKOUT -> afflict(victim, entropy, ModEffects.BLACKOUT, BLACKOUT_TIME);
+            case VERDICT -> victim.hurtServer(level, level.damageSources().source(VERDICT_DAMAGE, entropy), VERDICT_HIT);
         }
     }
 
-    private static void afflict(ServerPlayer player, Entropy entropy, Holder<MobEffect> effect, int ticks) {
-        player.addEffect(new MobEffectInstance(effect, ticks), entropy);
+    private static void afflict(LivingEntity victim, Entropy entropy, Holder<MobEffect> effect, int ticks) {
+        victim.addEffect(new MobEffectInstance(effect, ticks), entropy);
     }
 
     /** The Shockwave: a blow that throws its victim high and away, out of flight. The fall does the rest. */
-    private static void throwUp(ServerLevel level, Entropy entropy, ServerPlayer player) {
-        if (!player.hurtServer(level, level.damageSources().source(SHOCKWAVE_DAMAGE, entropy), SHOCKWAVE_HIT)) return;
-        Vec3 away = player.position().subtract(entropy.position()).multiply(1.0, 0.0, 1.0);
+    private static void throwUp(ServerLevel level, Entropy entropy, LivingEntity victim) {
+        if (!victim.hurtServer(level, level.damageSources().source(SHOCKWAVE_DAMAGE, entropy), SHOCKWAVE_HIT)) return;
+        Vec3 away = victim.position().subtract(entropy.position()).multiply(1.0, 0.0, 1.0);
         away = away.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : away.normalize();
-        if (player.getAbilities().flying) {
+        if (victim instanceof Player player && player.getAbilities().flying) {
             player.getAbilities().flying = false;
             player.onUpdateAbilities();
         }
-        player.setDeltaMovement(away.scale(1.5).add(0.0, 2.0, 0.0));
-        player.hurtMarked = true;
+        victim.setDeltaMovement(away.scale(1.5).add(0.0, 2.0, 0.0));
+        victim.hurtMarked = true;
     }
 
     private static ResourceKey<DamageType> damage(String id) {

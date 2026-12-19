@@ -6,6 +6,10 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 ## Unreleased
 
+**Changes**
+
+- The last fight's great attacks now catch animals, villagers, pets and other mobs nearby as well as players.
+
 **Fixes**
 
 - A sealed hatch later in the story sits in a frame of unbreakable bricks, so nobody can get round it by breaking the

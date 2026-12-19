@@ -1380,8 +1380,11 @@ comes later.
 
 Each 100,000 of its body it loses, one weapon (`entropy/EntropyWeapon.java`). The warning is a title in the
 weapon's color with a line under it, on the screen of everyone within 96 blocks, for three seconds while it rises,
-shaking, its arms and head lifting; then it lunges forward and the weapon strikes every player within 64 blocks.
-Whoever wears the countering Relic (or the Crown) is spared and told so. The rest take it. The lasting ones can't be
+shaking, its arms and head lifting; then it lunges forward and the weapon strikes every player within 64 blocks, and
+the mobs within 64 blocks too (John's call: sheep drown in the Flood, cows burn in the Inferno, pets and villagers as
+well), the nearest 32 so a farm can't fill the sky with the Tempest's lightning, but never Entropy's own creatures or
+Ada. Players in creative or spectator mode are passed over. Whoever wears the countering Relic (or the Crown) is spared
+and told so. The rest take it. The lasting ones can't be
 drunk off with milk or cleared by anything else; putting on the right Relic clears one.
 
 Each weapon also leaves a **cloud** of its color hanging over the fight while what it does lasts (five seconds for
