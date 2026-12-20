@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "stellaris:desh_ingot",
+      "required": false
+    },
+    {
+      "id": "stellaris:raw_desh",
+      "required": false
+    },
+    {
+      "id": "stellaris:raw_desh_block",
+      "required": false
+    },
+    {
+      "id": "stellaris:desh_block",
+      "required": false
+    },
+    {
+      "id": "stellaris:moon_berries",
+      "required": false
+    }
+  ]
+}

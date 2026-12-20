@@ -1,0 +1,38 @@
+{
+  "values": [
+    "minecraft:breeze_rod",
+    "minecraft:trial_key",
+    "minecraft:ominous_trial_key",
+    "minecraft:heavy_core",
+    "minecraft:echo_shard",
+    "minecraft:sculk",
+    "minecraft:sculk_catalyst",
+    "minecraft:sculk_sensor",
+    "minecraft:sculk_shrieker",
+    "minecraft:disc_fragment_5",
+    "minecraft:prismarine_crystals",
+    "minecraft:prismarine_shard",
+    "minecraft:heart_of_the_sea",
+    "minecraft:amethyst_shard",
+    {
+      "id": "mekanism:raw_osmium",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_tin",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_lead",
+      "required": false
+    },
+    {
+      "id": "mekanism:raw_uranium",
+      "required": false
+    },
+    {
+      "id": "mekanism:fluorite_gem",
+      "required": false
+    }
+  ]
+}

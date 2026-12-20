@@ -107,6 +107,25 @@
                 "max": 4
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "dimension": "minecraft:overworld"
+                  }
+                },
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "dimension": "eternalblade:mining"
+                  }
+                }
+              ]
+            }
           ]
         },
         {
@@ -152,6 +171,14 @@
                 "max": 2
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_end"
+              }
+            }
           ]
         },
         {
@@ -166,6 +193,25 @@
                 "min": 1,
                 "max": 2
               }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "dimension": "minecraft:overworld"
+                  }
+                },
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "dimension": "eternalblade:mining"
+                  }
+                }
+              ]
             }
           ]
         },

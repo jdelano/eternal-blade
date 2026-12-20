@@ -17,6 +17,14 @@
                 "max": 4
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "stellaris:moon"
+              }
+            }
           ]
         },
         {

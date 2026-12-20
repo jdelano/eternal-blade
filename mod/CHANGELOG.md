@@ -9,6 +9,9 @@ since the last release collect under "Unreleased", which becomes the next versio
 **Changes**
 
 - The last fight's great attacks now catch animals, villagers, pets and other mobs nearby as well as players.
+- Chests no longer give things from another world: no Nether, End, Undergarden or Moon materials in a chest anywhere
+  else, and no ancient city, trial chamber or ocean monument finds off the Overworld. What's taken out is made up with
+  something from your chapter that belongs where the chest is.
 - The endgame armor's shield recharges at most 25 points a second, however much power feeds it, and only through its
   own wireless link, not chargers. Unlimited power no longer makes the last fight effortless.
 

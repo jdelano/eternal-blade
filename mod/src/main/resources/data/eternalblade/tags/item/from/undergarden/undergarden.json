@@ -1,0 +1,88 @@
+{
+  "values": [
+    {
+      "id": "undergarden:cloggrum_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:cloggrum_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_cloggrum",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_cloggrum_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:froststeel_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_froststeel",
+      "required": false
+    },
+    {
+      "id": "undergarden:raw_froststeel_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:utherium_crystal",
+      "required": false
+    },
+    {
+      "id": "undergarden:utheric_shard",
+      "required": false
+    },
+    {
+      "id": "undergarden:utheric_cluster",
+      "required": false
+    },
+    {
+      "id": "undergarden:regalium_crystal",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:rogdorium_block",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_ingot",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_nugget",
+      "required": false
+    },
+    {
+      "id": "undergarden:underbeans",
+      "required": false
+    },
+    {
+      "id": "undergarden:roasted_underbeans",
+      "required": false
+    },
+    {
+      "id": "undergarden:blisterberry",
+      "required": false
+    },
+    {
+      "id": "undergarden:brute_tusk",
+      "required": false
+    }
+  ]
+}

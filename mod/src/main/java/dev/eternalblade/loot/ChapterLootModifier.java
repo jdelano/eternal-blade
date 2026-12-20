@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -33,6 +34,10 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  * <li><b>Nothing from later chapters:</b> anything the quest book first asks for in a later chapter is taken out (the
  * item tags {@code eternalblade:chapter/1} to {@code /10}, which {@code tools/gen/quests.py} writes from the book), and
  * each stack taken out is made up with a roll from the player's own chapter.</li>
+ * <li><b>Nothing from another world:</b> anything found in only one dimension (the item tags
+ * {@code eternalblade:from/<namespace>/<path>}, all of them in {@code eternalblade:dimension_bound}, written by
+ * {@code tools/gen/gen_data.py}) is taken out of a chest in any other, and made up the same way (John's call). The
+ * chapter pools roll such things only where they're at home, and anything that slips through is dropped.</li>
  * <li><b>Something from this chapter:</b> with {@code chance}, one more roll from the player's chapter
  * ({@code eternalblade:chapter_loot/chapter_<n>}, written by {@code tools/gen/gen_data.py}).</li>
  * </ul>
@@ -48,6 +53,8 @@ public class ChapterLootModifier extends LootModifier {
 
     private static final List<TagKey<Item>> FROM = IntStream.rangeClosed(0, Chapters.FINALE)
             .mapToObj(n -> TagKey.create(Registries.ITEM, EternalBlade.id("chapter/" + n))).toList();
+    /** Everything found in only one dimension (or a few). */
+    private static final TagKey<Item> BOUND = TagKey.create(Registries.ITEM, EternalBlade.id("dimension_bound"));
 
     private final float chance;
 
@@ -65,11 +72,12 @@ public class ChapterLootModifier extends LootModifier {
         if (table.getNamespace().equals(EternalBlade.MODID) || table.getPath().startsWith("archaeology/")) return loot;
 
         int chapter = Chapters.of(player);
+        TagKey<Item> home = home(context.getLevel().dimension());
         LootTable pool = context.getLevel().getServer().reloadableRegistries()
                 .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, EternalBlade.id("chapter_loot/chapter_" + chapter)));
         int heldBack = 0;
         for (int i = loot.size() - 1; i >= 0; i--) {
-            if (from(loot.get(i)) > chapter) {
+            if (from(loot.get(i)) > chapter || elsewhere(loot.get(i), home)) {
                 loot.remove(i);
                 heldBack++;
             }
@@ -79,8 +87,20 @@ public class ChapterLootModifier extends LootModifier {
         if (context.getRandom().nextFloat() < chance) {
             pool.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), added::add));
         }
+        added.removeIf(stack -> elsewhere(stack, home));
         loot.addAll(added);
         return loot;
+    }
+
+    /** The tag of what's at home in {@code world}: {@code eternalblade:from/<namespace>/<path>}. */
+    static TagKey<Item> home(ResourceKey<Level> world) {
+        Identifier id = world.identifier();
+        return TagKey.create(Registries.ITEM, EternalBlade.id("from/" + id.getNamespace() + "/" + id.getPath()));
+    }
+
+    /** Whether this stack is found only in other worlds than the one whose tag is {@code home}. */
+    static boolean elsewhere(ItemStack stack, TagKey<Item> home) {
+        return stack.is(BOUND) && !stack.is(home);
     }
 
     /** The chapter whose quests first ask for this stack's item: 0 if none does, or if it's one of the mod's own. */

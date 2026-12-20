@@ -1710,6 +1710,15 @@ from the same list of mods.
   chapter's own materials, written by `tools/gen/gen_data.py` with the chance). Only what a player opens: not drops,
   fishing, trial vaults, brushing or machines, and not the mod's own chests. `/eternalblade chapter` shows a player's
   chapter and `/eternalblade chapter set <n>` sets it, for testing or for a world begun before the chapter was kept.
+  **Nothing from another world** (John's call): something found in only one dimension is taken out of a chest in any
+  other and made up the same way, and the chapter pools roll it only where it's at home (a `location_check` on its
+  entry), so an Overworld chest never gives chapter 2's cloggrum, chapter 4's blaze rods or chapter 8's desh. The lists
+  are `DIMENSION_BOUND` in `tools/gen/gen_data.py`, written as item tags (`eternalblade:from/<namespace>/<path>`, all
+  in `eternalblade:dimension_bound`): the Nether's (quartz, blaze rods, glowstone, netherite and more), the End's
+  (shulker shells, chorus, elytra), the Undergarden's metals and crystals, the Moon's desh, and the Overworld's own
+  (trial chamber, ancient city and ocean monument finds, amethyst, Mekanism's raw ores), which the mining dimension
+  shares. Only what's found nowhere else is tied: not raw iron (the Undergarden and the Moon have iron ore) or titanium
+  (in the Overworld and on the Moon), nor anything crafted.
 - **Grindstone books:** an enchanted piece over a plain book gives the book its enchantments (`recipe/GrindstoneBooks`;
   see [the armor chain](#the-armor-chain)).
 - **The Space Modules** for the MekaSuit and the Eternal Armor, in two tiers (see

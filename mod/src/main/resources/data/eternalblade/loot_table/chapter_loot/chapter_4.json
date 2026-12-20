@@ -17,6 +17,14 @@
                 "max": 4
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
           ]
         },
         {
@@ -30,6 +38,14 @@
                 "type": "minecraft:uniform",
                 "min": 8,
                 "max": 16
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
               }
             }
           ]
@@ -47,6 +63,14 @@
                 "max": 12
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
           ]
         },
         {
@@ -60,6 +84,14 @@
                 "type": "minecraft:uniform",
                 "min": 2,
                 "max": 4
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
               }
             }
           ]
@@ -77,6 +109,14 @@
                 "max": 8
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
           ]
         },
         {
@@ -90,6 +130,14 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
               }
             }
           ]
@@ -122,6 +170,14 @@
                 "max": 1
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
           ]
         },
         {
@@ -135,6 +191,14 @@
                 "type": "minecraft:uniform",
                 "min": 1,
                 "max": 1
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
               }
             }
           ]

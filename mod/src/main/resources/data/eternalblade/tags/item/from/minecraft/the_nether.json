@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:blaze_rod",
+    "minecraft:quartz",
+    "minecraft:glowstone_dust",
+    "minecraft:glowstone",
+    "minecraft:magma_cream",
+    "minecraft:nether_wart",
+    "minecraft:ghast_tear",
+    "minecraft:netherite_scrap",
+    "minecraft:ancient_debris",
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_upgrade_smithing_template",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:shroomlight",
+    "minecraft:gilded_blackstone",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil"
+  ]
+}

@@ -559,12 +559,12 @@ lang.update({
 
 def mod_names():
     """Every mod in the pack by name, from mods/*.pw.toml, without the loaders some put in theirs or emoji (Jade's): the
-    ending credits them all, so run this again when the mods change."""
+    ending credits them all, so run this again when the mods change. Not the pack's own mod, which is this one."""
     import re, tomllib
     folder = os.path.join(os.path.dirname(__file__), "..", "..", "mods")
     names = []
     for file in os.listdir(folder):
-        if file.endswith(".pw.toml"):
+        if file.endswith(".pw.toml") and file != "eternal-blade-core.pw.toml":
             with open(os.path.join(folder, file), "rb") as f:
                 name = tomllib.load(f)["name"]
             name = re.sub(r"\s*\(\(Neo\)Forge\)$", "", name)
@@ -1079,9 +1079,51 @@ CHAPTER_LOOT = {
          ("mekanism:alloy_atomic", 2, 4, 8), ("minecraft:experience_bottle", 2, 16, 32), ("minecraft:nether_star", 1, 1, 1)],
 }
 CHAPTER_CHANCE = 0.5
+# Things found in only one world, which no chest in any other gives (John's call). The chest modifier takes any it finds
+# in a chest in another dimension out, like a later chapter's things, and makes each up with a roll from the player's
+# chapter; in the chapter pools above, each has a condition that it's rolled only in a dimension it's at home in. An item
+# is tied only if it's found nowhere else: Nether quartz, the Undergarden's metals, desh. Raw iron isn't (the Undergarden
+# and the Moon have iron ore too), nor titanium (it's in the Overworld as well as on the Moon). The Overworld's are at
+# home in the mining dimension too, which is its crust. Each list goes in the item tag eternalblade:from/<namespace>/<path>
+# of every dimension it's at home in, and all of them in eternalblade:dimension_bound.
+DIMENSION_BOUND = {
+    ("minecraft:the_nether",): ["minecraft:" + i for i in (
+        "blaze_rod", "quartz", "glowstone_dust", "glowstone", "magma_cream", "nether_wart", "ghast_tear", "netherite_scrap",
+        "ancient_debris", "netherite_ingot", "netherite_upgrade_smithing_template", "wither_skeleton_skull",
+        "crimson_fungus", "warped_fungus", "shroomlight", "gilded_blackstone", "soul_sand", "soul_soil")],
+    ("minecraft:the_end",): ["minecraft:" + i for i in (
+        "shulker_shell", "chorus_fruit", "popped_chorus_fruit", "chorus_flower", "elytra", "dragon_breath", "dragon_head")],
+    ("undergarden:undergarden",): ["undergarden:" + i for i in (
+        "cloggrum_ingot", "cloggrum_nugget", "raw_cloggrum", "raw_cloggrum_block", "froststeel_ingot", "froststeel_nugget",
+        "raw_froststeel", "raw_froststeel_block", "utherium_crystal", "utheric_shard", "utheric_cluster", "regalium_crystal",
+        "rogdorium", "rogdorium_nugget", "rogdorium_block", "forgotten_ingot", "forgotten_nugget", "underbeans",
+        "roasted_underbeans", "blisterberry", "brute_tusk")],
+    ("stellaris:moon",): ["stellaris:" + i for i in ("desh_ingot", "raw_desh", "raw_desh_block", "desh_block", "moon_berries")],
+    ("minecraft:overworld", f"{NS}:mining"): ["minecraft:" + i for i in (
+        "breeze_rod", "trial_key", "ominous_trial_key", "heavy_core", "echo_shard", "sculk", "sculk_catalyst", "sculk_sensor",
+        "sculk_shrieker", "disc_fragment_5", "prismarine_crystals", "prismarine_shard", "heart_of_the_sea", "amethyst_shard")]
+        + ["mekanism:" + i for i in ("raw_osmium", "raw_tin", "raw_lead", "raw_uranium", "fluorite_gem")],
+}
+HOMES = {item: homes for homes, items in DIMENSION_BOUND.items() for item in items}
+assert len(HOMES) == sum(len(items) for items in DIMENSION_BOUND.values()), "an item is in two lists"
+FROM_TAGS = {}
+for homes, items in DIMENSION_BOUND.items():
+    for home in homes:
+        ns, path = home.split(":")
+        FROM_TAGS.setdefault(f"from/{ns}/{path}", []).extend(items)
+for tag, items in FROM_TAGS.items():
+    write(f"data/{NS}/tags/item/{tag}.json", {"values": [i if i.startswith("minecraft:") else opt(i) for i in items]})
+write(f"data/{NS}/tags/item/dimension_bound.json", {"values": [f"#{NS}:{tag}" for tag in FROM_TAGS]})
+def at_home(entry):
+    """A chapter pool's entry, rolled only in a dimension its item is at home in, if it's tied to one."""
+    homes = HOMES.get(entry["name"])
+    if homes:
+        checks = [{"condition": "minecraft:location_check", "predicate": {"dimension": home}} for home in homes]
+        entry["conditions"] = checks if len(checks) == 1 else [{"condition": "minecraft:any_of", "terms": checks}]
+    return entry
 for n, entries in CHAPTER_LOOT.items():
     write(f"data/{NS}/loot_table/chapter_loot/chapter_{n}.json", {"type": "minecraft:chest", "pools": [
-        {"rolls": 1, "entries": [counted(i, w, lo, hi) for i, w, lo, hi in entries]}], "random_sequence": f"{NS}:chapter_loot/chapter_{n}"})
+        {"rolls": 1, "entries": [at_home(counted(i, w, lo, hi)) for i, w, lo, hi in entries]}], "random_sequence": f"{NS}:chapter_loot/chapter_{n}"})
 write(f"data/{NS}/loot_modifiers/chapter_loot.json", {"type": f"{NS}:chapter_loot", "conditions": [], "chance": CHAPTER_CHANCE})
 # The chests some of Halcyon's island ruins keep (halcyon/IslandFeature).
 chest_table("halcyon_ruin", [{"rolls": {"type": "minecraft:uniform", "min": 2, "max": 4}, "entries": [
