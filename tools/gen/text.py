@@ -13,7 +13,7 @@ RELICS = [
       "Then, as a Totem does: Regeneration, Fire Resistance, ailments cleared",
       "And for 5 seconds: a full row of Absorption hearts and Resistance IV"]),
     (4, "ember_core", "schematic_ember_core", "Ember Core",
-     ["Immune to fire and lava", "See clearly in lava"]),
+     ["Immune to fire and lava", "See clearly in lava", "Swim fast in lava"]),
     (5, "skyward_gyroscope", "schematic_gyroscope", "Skyward Gyroscope",
      ["Creative flight", "Mine as fast in the air as on the ground", "No fall damage", "Immune to knockback"]),
     (6, "leadheart_filter", "schematic_leadheart", "Leadheart Filter",
@@ -22,7 +22,7 @@ RELICS = [
      ["The wind can't move you, nor earthquakes throw you", "Hail, storm lightning and tornadoes can't touch you",
       "See clearly through blizzards, sand storms and eyewalls", "Pulls you back up if you fall into the void"]),
     (8, "dynamo_heart", "schematic_dynamo_heart", "Dynamo Heart",
-     ["Wireless power from an Uplink, in any dimension", "(Waits on the Uplink, in a later version)"]),
+     ["Wireless power from an Uplink, in any dimension"]),
     (9, "lumen_lens", "schematic_lumen_lens", "Lumen Lens",
      ["Night vision", "Immune to Darkness and Blindness", "Sculk can't hear you"]),
 ]

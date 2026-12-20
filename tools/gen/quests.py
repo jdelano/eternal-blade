@@ -1140,7 +1140,7 @@ c.q("oxygen", 5.25, 2.5, "Oxygen on Tap", [
 relic_quest(c, "ember_core", "Ember Core", 23.25, -3, [
     "The Schematic, two magma cream, two nether quartz, two steel ingots, a lava bucket and an Advanced Control Circuit.",
     "",
-    "Fire and lava can't hurt you, and lava is as clear as water."],
+    "Fire and lava can't hurt you, lava is as clear as water, and you swim through it as fast as through water."],
     ["netherite_armor", "circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 4, 26, -3, "The Lava Sea", [
     "Find a Nether fortress: dark brick bridges and halls over the lava. In the middle of its first crossing, a ring of red nether brick marks a hole in the floor. Tobias's vault is at the bottom of the lava below it: with the Ember Core on, dive in."],

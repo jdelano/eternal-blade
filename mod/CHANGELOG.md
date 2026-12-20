@@ -8,6 +8,7 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 **Changes**
 
+- The fourth Relic now lets its wearer swim through lava as fast as through water.
 - The last fight's great attacks now catch animals, villagers, pets and other mobs nearby as well as players.
 - Chests no longer give things from another world: no Nether, End, Undergarden or Moon materials in a chest anywhere
   else, and no ancient city, trial chamber or ocean monument finds off the Overworld. What's taken out is made up with

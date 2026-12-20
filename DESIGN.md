@@ -98,7 +98,7 @@ Relics end up fused into the Eternal Crown.
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
 | Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (rot that halves armor and toughness, so the heaviest armor suffers most) |
 | Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart, brought back as a Totem of Undying brings you back (harmful effects cleared, Regeneration II for 45 seconds, Fire Resistance for 40), with a full row of Absorption hearts (Absorption V) and Resistance IV for the first 5 seconds; the Locket flashes up on screen as a Totem does | **The Verdict** (a telegraphed execute; against it the Locket works whatever its cooldown) |
-| Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above | **Inferno** |
+| Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above; you swim lava as fast as water with Depth Strider III (John's call; `relic/LavaSwimming`, where lava otherwise halves a player's speed every tick) | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, mining in the air as fast as on the ground, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
 | Stormeye Anchor | The wind can't move you; hail and storm lightning can't hit you; earthquakes can't throw you; you see clearly through blizzards, sand storms and eyewalls; you're pulled back up if you fall into the void | **Tempest** (tornadoes, an eyewall and earthquakes called up in the arena) |
