@@ -91,6 +91,8 @@ dependencies {
     // Compiled against only; the crops appear in the pack, not in this mod's test runs.
     compileOnly packModJar('mystical-agriculture.pw.toml')
     compileOnly packModJar('cucumber.pw.toml')
+    // Pylons: mixin/compat/pylons/ lets the Harvester Pylon draw its own power. Compiled against only.
+    compileOnly packModJar('pylons.pw.toml')
     // Iron Furnaces: the Eternium Furnace (furnace/) is its furnace underneath, augments, settings and screen included.
     var ironFurnaces = packModJar('iron-furnaces.pw.toml')
     compileOnly ironFurnaces

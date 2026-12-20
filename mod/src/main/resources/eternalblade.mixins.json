@@ -9,6 +9,8 @@
     "compat.mekanism.ModuleHelperMixin",
     "compat.mekanism.RadiationLevelDataMixin",
     "compat.mysticalagriculture.AwakeningRecipeMixin",
+    "compat.neoforge.SimpleEnergyHandlerAccessor",
+    "compat.pylons.HarvesterPylonTileMixin",
     "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
