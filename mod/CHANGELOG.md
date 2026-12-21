@@ -18,6 +18,7 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 **Fixes**
 
+- Super Factory Manager programs that move Mekanism chemicals no longer crash the game.
 - The Harvester Pylon works on power: with Pylons set to use power, it always said "Not enough power." however full it
   was.
 - A sealed hatch later in the story sits in a frame of unbreakable bricks, so nobody can get round it by breaking the

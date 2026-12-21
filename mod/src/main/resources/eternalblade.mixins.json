@@ -11,6 +11,7 @@
     "compat.mysticalagriculture.AwakeningRecipeMixin",
     "compat.neoforge.SimpleEnergyHandlerAccessor",
     "compat.pylons.HarvesterPylonTileMixin",
+    "compat.sfm.ChemicalResourceTypeMixin",
     "compat.stellaris.RocketEntityMixin",
     "display.BlockDisplayInvoker",
     "display.DisplayInvoker",
