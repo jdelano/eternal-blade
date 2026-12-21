@@ -1439,19 +1439,27 @@ FISSILE_PROGRAM = (
     "-- Oren Vask's fuel line. Hold the Label Gun's pull key and click this\n"
     '-- Factory Manager to load these names, then click each block with its own.\n'
     "--   water         Water Tanks (Super Factory Manager's), each beside two water sources\n"
-    '--   supplies      a chest of sulfur dust, fluorite and yellowcake\n'
+    '--   power         an Energy Cube or Energy Cell: the program shares its power out to every machine\n'
+    '--   supplies      a chest of sulfur dust, fluorite and uranium ingots\n'
     '--   separator     Electrolytic Separator\n'
     '--   vapor         Rotary Condensentrator, set to decondense\n'
     '--   sulfur        Chemical Oxidizer: sulfur dust into sulfur dioxide\n'
     '--   trioxide      Chemical Infuser: sulfur dioxide and oxygen\n'
     '--   acid          Chemical Infuser: sulfur trioxide and water vapor\n'
     '--   dissolver     Chemical Dissolution Chamber\n'
+    '--   enrichment    Enrichment Chamber: uranium ingots into yellowcake\n'
     '--   uranium       Chemical Oxidizer: yellowcake into uranium oxide\n'
     '--   hexafluoride  Chemical Infuser: uranium oxide and hydrofluoric acid\n'
     '--   centrifuge    Isotopic Centrifuge\n'
     '--   fuel          a chemical tank for the fissile fuel\n'
     "--   hydrogen      a chemical tank for the separator's spare hydrogen\n"
     "-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n"
+    '\n'
+    '-- power, every tick, from the power block to every machine\n'
+    'EVERY TICK DO\n'
+    '    INPUT fe:: FROM power EACH SIDE\n'
+    '    OUTPUT fe:: TO separator, vapor, sulfur, trioxide, acid, dissolver, enrichment, uranium, hexafluoride, centrifuge EACH SIDE\n'
+    'END\n'
     '\n'
     'EVERY 20 TICKS DO\n'
     '    -- water, for the separator and the condensentrator\n'
@@ -1482,9 +1490,13 @@ FISSILE_PROGRAM = (
     '    INPUT fluorite_gem FROM supplies EACH SIDE\n'
     '    OUTPUT fluorite_gem TO dissolver EACH SIDE\n'
     '\n'
-    '    -- yellowcake into uranium oxide, and with the hydrofluoric acid, uranium hexafluoride\n'
-    '    INPUT yellow_cake_uranium FROM supplies EACH SIDE\n'
+    '    -- uranium ingots enriched into yellowcake (any yellowcake left in the chest goes too)\n'
+    '    INPUT ingot_uranium FROM supplies EACH SIDE\n'
+    '    OUTPUT ingot_uranium TO enrichment EACH SIDE\n'
+    '    INPUT yellow_cake_uranium FROM enrichment, supplies EACH SIDE\n'
     '    OUTPUT yellow_cake_uranium TO uranium EACH SIDE\n'
+    '\n'
+    '    -- yellowcake into uranium oxide, and with the hydrofluoric acid, uranium hexafluoride\n'
     '    INPUT chemical:mekanism:uranium_oxide FROM uranium EACH SIDE\n'
     '    OUTPUT chemical:mekanism:uranium_oxide TO hexafluoride EACH SIDE\n'
     '    INPUT chemical:mekanism:hydrofluoric_acid FROM dissolver EACH SIDE\n'
@@ -1643,9 +1655,9 @@ c.q("chem_infuser", *P["chem_infuser"], "Chemical Infuser", [
 c.q("sfm", 8.75, -3, "A Factory Manager", [
     "Oren ran his fuel line from one Factory Manager, and left its program behind: this quest's disk. A manager (chests and Inventory Cables around a repeater) moves items, fluids and Mekanism's gases between every block its Inventory Cables touch, as its disk says. The Label Gun (signs, dyes and sticks) names the blocks.",
     "",
-    "The line: an Electrolytic Separator; a Rotary Condensentrator set to decondense; two Chemical Oxidizers, one for sulfur and one for yellowcake; three Chemical Infusers, for sulfur trioxide, sulfuric acid and uranium hexafluoride; the Dissolution Chamber and the Isotopic Centrifuge. Add Water Tanks (Super Factory Manager's: iron bars, water buckets and a pressure plate), each beside two water sources, a chest for sulfur dust, fluorite and yellowcake, and two chemical tanks, for the fuel and the spare hydrogen.",
+    "The line: an Electrolytic Separator; a Rotary Condensentrator set to decondense; two Chemical Oxidizers, one for sulfur and one for yellowcake; three Chemical Infusers, for sulfur trioxide, sulfuric acid and uranium hexafluoride; the Dissolution Chamber, an Enrichment Chamber for the uranium and the Isotopic Centrifuge. Add Water Tanks (Super Factory Manager's: iron bars, water buckets and a pressure plate), each beside two water sources, a chest for sulfur dust, fluorite and uranium ingots, two chemical tanks, for the fuel and the spare hydrogen, and an Energy Cube or Energy Cell to power it all.",
     "",
-    "Run Inventory Cables so every block touches them, power the machines, and put the disk in the manager. Hold the Label Gun's pull key and click the manager to load the disk's names, then click each block with its own: the disk's program, open in the manager, says which is which. The program reaches every machine on every side, so their side settings can stay as they are."],
+    "Run Inventory Cables so every block touches them, feed power into the Energy Cube or Cell (the program shares it out to every machine each tick), and put the disk in the manager. Hold the Label Gun's pull key and click the manager to load the disk's names, then click each block with its own: the disk's program, open in the manager, says which is which. The program reaches every machine on every side, so their side settings can stay as they are."],
     [item("sfm:manager"), item("sfm:cable", 32), item("sfm:labelgun")], deps=["condensentrator"],
     rewards=[give("sfm:disk", components={"sfm:program": FISSILE_PROGRAM}, title="Oren's fuel program"), levels(3)])
 c.q("acid", *P["acid"], "Sulfuric Acid", [
