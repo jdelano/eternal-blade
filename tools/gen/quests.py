@@ -1740,15 +1740,27 @@ c.q("fission", *P["fission"], "Fission", [
     [item("mekanismgenerators:fission_fuel_assembly"), item("mekanismgenerators:control_rod_assembly"), item("mekanismgenerators:fission_reactor_port", 3)],
     deps=["id_logic", "shielding", C5 + "circuit"], rewards=[levels(5)])
 c.q("turbine_shell", *P["turbine_shell"], "Turbine Casing", [
-    "Turbine Casing is four steel around an osmium ingot. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars.",
+    "Turbine Casing is four steel around an osmium ingot, and makes four. A valve is four casings around an Advanced Control Circuit; a vent, four casings around iron bars. Each makes two.",
     "",
-    "The smallest turbine that forms is 5 by 5 by 5. Its shell takes 87 casings, 2 valves low in the walls, and 9 vents across the top."],
+    "The smallest turbine that forms is 5 by 5 by 5. Its shell takes 87 casings, 2 valves low in the walls, and 9 vents across the top.",
+    "",
+    "Glass lets you watch the rotor spin. The box's edges, where two sides meet, must be casing, but anywhere else in the walls, floor and roof can be glass: Structural Glass (four steel around a glass block) or Reactor Glass (lead and enriched iron around a glass block), four to a craft. Plain glass won't do. Each glass block takes a casing's place."],
     [item("mekanismgenerators:turbine_casing", 87), item("mekanismgenerators:turbine_valve", 2), item("mekanismgenerators:turbine_vent", 9)],
     deps=["fission", C4 + "circuit"], rewards=[levels(3)])
 c.q("turbine", *P["turbine"], "Turbine", [
-    "Inside, a Turbine Rotor rises from the middle of the floor with two Turbine Blades on it (use the blades on the rotor). On top of the rotor sits the Rotational Complex, ringed by eight Pressure Dispersers that fill the rest of that layer, and an Electromagnetic Coil sits on the complex.",
+    "Build it a layer at a time from the floor up, each layer 5 by 5. In every layer the four corners are casing, and the rest of the outer ring is casing or glass.",
     "",
-    "Blade: an Infused Alloy in four steel. Rotor: three Infused Alloy and six steel. Complex: three Infused Alloy, two Advanced Control Circuits and four steel. Disperser: an Infused Alloy, four steel and four iron bars. Coil: an Energy Tablet, four gold and four steel. Pipe the reactor's steam into a valve, and run cable from a valve for the power."],
+    "Layer 1, the floor: casing.",
+    "Layer 2: the ring, with the two valves in its sides. In the middle, a Turbine Rotor standing on the floor, with air around it. Right-click the rotor with two Turbine Blades.",
+    "Layer 3: the ring. The Rotational Complex sits on the rotor, and eight Pressure Dispersers fill the rest of the layer around it.",
+    "Layer 4: the ring. An Electromagnetic Coil sits on the complex, with air around it.",
+    "Layer 5, the roof: casing around the edge, and the nine vents filling the middle.",
+    "",
+    "If it won't form, right-click a casing with an empty hand: it says what's wrong, and where. Pipe the reactor's steam into one valve, and run cable from the other for the power.",
+    "",
+    "Blade: an Infused Alloy in four steel. Rotor: three Infused Alloy and six steel. Complex: three Infused Alloy, two Advanced Control Circuits and four steel. Disperser: an Infused Alloy, four steel and four iron bars. Coil: an Energy Tablet, four gold and four steel.",
+    "",
+    "The power comes from the blades, so a taller turbine makes more from the same steam. A turbine 5 wide holds up to five rotors (ten blades), 7 wide nine, 9 wide thirteen, and 11 wide or more fourteen, the most. Stack them in one column from the floor, blades on each, with the complex on top. The dispersers fill the complex's whole layer, whatever its size. Each coil drives four blades: set more next to the first, each touching another coil. Vents can go in the walls too, at the dispersers' layer or higher."],
     [item("mekanismgenerators:turbine_rotor"), item("mekanismgenerators:turbine_blade", 2), item("mekanismgenerators:rotational_complex"),
      item("mekanism:pressure_disperser", 8), item("mekanismgenerators:electromagnetic_coil")],
     deps=["turbine_shell", C2 + "energy_tablet"], rewards=[levels(5)])
