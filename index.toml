@@ -98,11 +98,11 @@ hash = "b4f6588fe37c51aeaf6d78667af34d312e2b0a14f2dddb31633722e291b01934"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "140bb77d1b45030770e4a8623f3625f26db6319f35304fa2b50e452faf68b065"
+hash = "10e6fd34cb1f00269fffa675a3ebe395e6d60436b0c25fa5dfcd7160c9e7a865"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
-hash = "7229db3321080a7e4c203c8ba94232c619992206114e5daa7e516f753d0f2021"
+hash = "f88365554b85a2bf5dd19a589e6480baa53536bc67e829bba1a65a303394935f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
@@ -146,7 +146,7 @@ hash = "b0a81b9e47a9891b954743ad0bad6b57258f5f610c12dcec0da150783bc548b7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "f75a5ba0d615b933bffffcb2e454de3a9c24e4f0f1ab10d54cbb2c444aa7dfe5"
+hash = "63e8a328abed583d0c887dc663207c44f49d66a85281b1cb34e26e4eaf97def0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -162,11 +162,11 @@ hash = "2ad2a91fb1d458272ab49de0b41c6b5195c0bddb394b110cf0a31f0878d0c852"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "bd214b1336ec05630f2ccb4e57afd2afe183b64a997aa4a3b815561b18395341"
+hash = "d80b82f471b9605248cb444f073bde5eed60af6ae99a64eb7707be9dd88fe15f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "8ec44d899cfee63c8efbc9ced129bfe04f4c071da30f0a67d99157682e28fe8f"
+hash = "b5e09a1fdb94fe000e288048047b494469f20a1b532b4f4af26d7117e21805d5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
@@ -370,7 +370,7 @@ hash = "3c559bebc99858127ef0092119a2ad4b1bed224b4b51808c7b1aac9c836832d8"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/6.json"
-hash = "8bc8ad2211f7f2f7dd62b190d14c38086be65e8fefaad03086dff24c5ede56fc"
+hash = "06972c566a510a92920654dc926f41320241ac41bc4d4b2f2d9661c882b85679"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/7.json"

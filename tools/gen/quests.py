@@ -603,7 +603,7 @@ c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
 # Utheric Seeds, the pack's own tier 2 crop (compat/mysticalagriculture/), on the side below Cloggrum Seeds. It grows
 # the clusters, not crystals, so the Infuser and its rogdorium still come into it.
 c.q("utheric_seeds", 24.5, 8.5, "Utheric Seeds", [
-    "Utherium grows too, a tier above cloggrum. Its seeds take Prudentium Essence: an Infusion Crystal is a diamond with Prosperity Shards on its sides and Inferium Essence in its corners, and four Inferium Essence around the crystal make a Prudentium Essence. The crystal lasts a long while.",
+    "Utherium grows too, a tier above cloggrum. Its seeds take Prudentium Essence, made with an Inferium Crystal: an Inferium Gemstone (a Prosperity Gemstone and two Inferium Essence) with Prosperity Shards on its sides and Inferium Essence in its corners. Four Inferium Essence around the crystal make a Prudentium Essence, and it lasts for 256 of them.",
     "",
     "A Prosperity Seed Base on the Infusion Altar, with four Prudentium Essence and four Utheric Clusters on the pedestals, makes Utheric Seeds. Eight Utheric Essence in a ring make six Utheric Clusters, still to be purified in the Infuser."],
     [item("mysticalagriculture:utheric_seeds")], deps=["cloggrum_seeds"], optional=True, rewards=[levels(2)])
@@ -1499,7 +1499,7 @@ FISSILE_PROGRAM = (
 )
 
 # ---------------------------------------------------------------- 6. Half-Life
-# One story line across the middle (John's call): the Infusion Crystal, Prudentium and Tertium essence and armor, the
+# One story line across the middle (John's call): the Inferium Crystal, Prudentium and Tertium essence and armor, the
 # Hazmat suit and the Radiation Shielding augment made from it (the pack's own), the dungeon, the Schematic, the Filter,
 # the cage, the Wither (whose withering the Filter keeps off) and the reactor hall, whose door takes the Wither's Nether
 # Star. The swords sit above the armor, Mystical Agriculture's extras below it.
@@ -1819,21 +1819,24 @@ c.q("green_canister", *P["green_canister"], "Green Heart Canister", [
     [item("bhc:green_heart_canister")], deps=["wither", C5 + "yellow_canister"], optional=True, rewards=[levels(3)])
 
 # Mystical Agriculture: Prudentium and Tertium
-c.q("crystal", *P["crystal"], "Infusion Crystal", [
-    "Inferium Essence in the corners, Prosperity Shards on the sides, a diamond in the middle. Four essence of one tier around the crystal make one of the next; the crystal wears down as it works."],
-    [item("mysticalagriculture:infusion_crystal")], deps=["journal", C5 + "inferium_metal"], rewards=[levels(2)])
+# Mystical Agriculture Tiered Crystals turns off Mystical Agriculture's own Infusion Crystal and gives each tier a
+# crystal of its own: a tier's essence takes the crystal of the tier below, and each crystal is the next tier's essence
+# and Prosperity Shards round the one before (the Inferium Crystal round an Inferium Gemstone).
+c.q("crystal", *P["crystal"], "Inferium Crystal", [
+    "An Inferium Gemstone in the middle (a Prosperity Gemstone and two Inferium Essence), Prosperity Shards on its sides, Inferium Essence in its corners. Four Inferium Essence around it make a Prudentium Essence; it wears down as it works, 256 crafts in all. Every tier has a crystal of its own, and a tier's essence is made with the crystal of the tier below it."],
+    [item("matc:inferium_crystal")], deps=["journal", C5 + "inferium_metal"], rewards=[levels(2)])
 c.q("altar", *P["altar"], "Better Resource Seeds", [
     "With better essence, the Infusion Altar you built in the Undergarden makes seeds for real resources. The rarer the resource, the better the essence its seed takes: Prudentium for coal, Tertium for iron, copper and redstone, Imperium for gold and lapis, and on up. Look them up in JEI."],
     [item("mysticalagriculture:coal_seeds")], deps=["crystal"], optional=True, rewards=[levels(2)])
 c.q("prudentium", *P["prudentium"], "Prudentium", [
-    "Four Inferium Essence around the crystal make a Prudentium Essence. A Prosperity Ingot or Gemstone and two Prudentium Essence make a Prudentium Ingot or Gemstone. Prudentium Farmland grows more."],
+    "Four Inferium Essence around the Inferium Crystal make a Prudentium Essence. A Prosperity Ingot or Gemstone and two Prudentium Essence make a Prudentium Ingot or Gemstone. Prudentium Farmland grows more."],
     [item("mysticalagriculture:prudentium_essence", 32)], deps=["crystal"], rewards=[levels(2)])
 c.q("prudentium_armor", *P["prudentium_armor"], "Prudentium Armor", [
     "An ingot either side of the Inferium piece, a gemstone above and below. A set takes eight Prudentium Ingots and eight Gemstones."],
     [item("mysticalagriculture:prudentium_helmet"), item("mysticalagriculture:prudentium_chestplate"), item("mysticalagriculture:prudentium_leggings"),
      item("mysticalagriculture:prudentium_boots")], deps=["prudentium", C5 + "inferium_armor"], rewards=[levels(3)])
 c.q("tertium", *P["tertium"], "Tertium", [
-    "Four Prudentium Essence around the crystal make a Tertium Essence, and Tertium Ingots and Gemstones come the same way. A Harvester Pylon on the farm saves a lot of walking."],
+    "Four Prudentium Essence around a Prudentium Crystal make a Tertium Essence, and Tertium Ingots and Gemstones come the same way. A Harvester Pylon on the farm saves a lot of walking."],
     [item("mysticalagriculture:tertium_essence", 32)], deps=["prudentium_armor"], rewards=[levels(3)])
 c.q("tertium_armor", *P["tertium_armor"], "Tertium Armor", [
     "The Prudentium piece between two Tertium Ingots, with two Tertium Gemstones."],
@@ -1855,9 +1858,9 @@ vault_quest(c, 6, *P["vault"], "The Reactor Hall", [
     "Go back down to Oren's bunker. At the end of its corridor, the reactor hall's sealed door takes a Nether Star (right-click it with one), and it stays open after. The reactor is still running: the hall is hot enough to need the Filter, and the vault is at its far end."],
     [], ["wither"])
 # Mystical Agriculture's add-ons: crystals that last, and machines that run it. Optional.
-c.q("tiered_crystals", 1.75, 1.5, "Tiered Crystals", [
-    "Mystical Agriculture Tiered Crystals adds an infusion crystal for each tier. Inferium Essence and Prosperity Shards round an Inferium Gemstone make the Inferium Crystal, good for 256 crafts; each next one is the last in that tier's essence, and lasts twice as long, up to 4,096 for Supremium."],
-    [item("matc:inferium_crystal")], deps=["crystal"], optional=True, rewards=[levels(1)])
+c.q("tiered_crystals", 1.75, 1.5, "Prudentium Crystal", [
+    "Prudentium Essence in the corners and Prosperity Shards on the sides, round the Inferium Crystal: the Prudentium Crystal, which Tertium Essence takes. Each crystal after it is made the same way, the next tier's essence round the one before, and lasts twice as long, up to 4,096 crafts for the Supremium Crystal."],
+    [item("matc:prudentium_crystal")], deps=["crystal"], optional=True, rewards=[levels(1)])
 c.q("ma_automation", 5.25, 1.5, "Mystical Automation", [
     "Mystical Automation's machines run Mystical Agriculture for you. The Farmer grows a seed on its own soil, more on better farmland, and the Altarnators do the infusion and awakening altars' crafts. They take Soulium Ingots. Its section in Mystical Agriculture's guide book covers the rest: the Fertilizer, Infuser, Crafter and Enchanternator."],
     [item("mysticalautomation:farmer")], deps=["altar"], optional=True, rewards=[levels(2)])
@@ -2021,13 +2024,13 @@ c.q("charged_farm", *P["charged_farm"], "Charged Pearls", [
 
 # Mystical Agriculture's last tiers
 c.q("imperium", *P["imperium"], "Imperium", [
-    "Four Tertium Essence around an Infusion Crystal make an Imperium Essence, and a Prosperity Ingot or Gemstone with two of them makes an Imperium Ingot or Gemstone."],
+    "Four Tertium Essence around a Tertium Crystal (Tertium Essence and Prosperity Shards round the Prudentium Crystal) make an Imperium Essence, and a Prosperity Ingot or Gemstone with two Imperium Essence makes an Imperium Ingot or Gemstone."],
     [item("mysticalagriculture:imperium_essence", 32)], deps=["journal", C6 + "tertium"], rewards=[levels(3)])
 c.q("imperium_armor", *P["imperium_armor"], "Imperium Armor", ["The Tertium piece between two Imperium Ingots, with two Imperium Gemstones."],
     [item("mysticalagriculture:imperium_helmet"), item("mysticalagriculture:imperium_chestplate"), item("mysticalagriculture:imperium_leggings"),
      item("mysticalagriculture:imperium_boots")], deps=["imperium", C6 + "tertium_armor"], rewards=[levels(5)])
 c.q("supremium", *P["supremium"], "Supremium", [
-    "Four Imperium Essence around the crystal make a Supremium Essence, the best there is."],
+    "Four Imperium Essence around an Imperium Crystal (Imperium Essence and Prosperity Shards round the Tertium Crystal) make a Supremium Essence, the best there is."],
     [item("mysticalagriculture:supremium_essence", 32)], deps=["imperium_armor"], rewards=[levels(3)])
 c.q("supremium_armor", *P["supremium_armor"], "Supremium Armor", [
     "The Imperium piece between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's tiers: dragonsteel comes next."],
@@ -2040,11 +2043,11 @@ c.q("supremium_sword", 7, -1.5, "Supremium Sword", [
     "The Imperium sword between two Supremium Ingots, with two Supremium Gemstones. The last of Mystical Agriculture's swords, and a big step: 24 a hit."],
     [item("mysticalagriculture:supremium_sword")], deps=["supremium", "imperium_sword"], rewards=[levels(3)])
 c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
-    "Supremium Essence, Prosperity Shards and a Supremium Gemstone. Unlike the Infusion Crystal, it never wears out."],
+    "Insanium Essence (see Insanium) and Prosperity Shards round a Supremium Crystal, which is Supremium Essence and Prosperity Shards round the Imperium Crystal. Unlike the tiered crystals it never wears out, and it works for every tier."],
     [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
 # Mystical Agradditions' sixth tier. Optional.
 c.q("insanium", 7, 1.5, "Insanium", [
-    "Mystical Agradditions adds a sixth tier. Four Supremium Essence round any infusion crystal make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
+    "Mystical Agradditions adds a sixth tier. Four Supremium Essence round a Supremium Crystal (Supremium Essence and Prosperity Shards round the Imperium Crystal) make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all, and its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
     [item("mysticalagradditions:insanium_essence", 16)], deps=["supremium"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
@@ -2977,7 +2980,7 @@ REWARDS = {
         "flux_storage": (2, ("minecraft:glass_pane", 16)),
         "crystal": (2, ("mysticalagriculture:inferium_essence", 16)), "altar": (2, ("minecraft:red_wool", 4)),
         "prudentium": (3, ("mysticalagriculture:prosperity_shard", 16)), "prudentium_armor": (4, ("mysticalagriculture:prudentium_essence", 8)),
-        "tertium": (3, "mysticalagriculture:infusion_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
+        "tertium": (3, "matc:tertium_crystal"), "tertium_armor": (5, ("mysticalagriculture:tertium_essence", 8)),
     },
     "chapter_7_halcyon": {
         "imperium_sword": (5, ("mysticalagriculture:imperium_essence", 4)), "supremium_sword": (5, ("mysticalagriculture:supremium_essence", 2)),
@@ -2992,7 +2995,7 @@ REWARDS = {
         "controller": (6, "storms:lightning_in_a_bottle"), "harbor": (2, ("minecraft:lightning_rod", 4)),
         "cellar": (5, ("storms:charged_ender_pearl", 2)), "relic": (20, ("mekanism:ultimate_control_circuit", 2)),
         "heart": (10, ("minecraft:golden_apple", 2)), "vault": (25,), "charged_farm": (5, "minecraft:ender_chest"),
-        "imperium": (3, "mysticalagriculture:infusion_crystal"), "imperium_armor": (5, ("mysticalagriculture:imperium_essence", 4)),
+        "imperium": (3, "matc:imperium_crystal"), "imperium_armor": (5, ("mysticalagriculture:imperium_essence", 4)),
         "supremium": (4, ("mysticalagriculture:imperium_essence", 8)), "supremium_armor": (5, ("iceandfire:dragonsteel_fire_ingot", 2)),
         "master_crystal": (2, ("mysticalagriculture:supremium_essence", 8)),
     },

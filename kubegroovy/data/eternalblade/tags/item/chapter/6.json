@@ -81,6 +81,10 @@
       "required": false
     },
     {
+      "id": "matc:prudentium_crystal",
+      "required": false
+    },
+    {
       "id": "mekanism:alloy_atomic",
       "required": false
     },
@@ -266,10 +270,6 @@
     },
     {
       "id": "mysticalagriculture:coal_seeds",
-      "required": false
-    },
-    {
-      "id": "mysticalagriculture:infusion_crystal",
       "required": false
     },
     {

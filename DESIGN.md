@@ -1872,9 +1872,13 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 - [x] Mining Gadgets, Additional Enchanted Miner: mining. *Built,* optional, in chapter 3 (they need only diamonds,
   obsidian and power): Mining Gadget off Diamonds!, A Quarry off Obsidian.
 - [x] Agritech: Evolved; Mystical Agradditions, Mystical Automation, Mystical Agriculture Tiered Crystals: farming
-  automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), Tiered
-  Crystals and Mystical Automation (chapter 6, off the Infusion Crystal and altar), Insanium (chapter 7, off
-  Supremium).
+  automation, beside Mystical Agriculture. *Built,* optional: A Planter (chapter 5, off the essence farm), the
+  Prudentium Crystal and Mystical Automation (chapter 6, off the Inferium Crystal and altar), Insanium (chapter 7, off
+  Supremium). Tiered Crystals turns off Mystical Agriculture's own Infusion Crystal (its recipe, and its place in the
+  essence recipes) and gives each tier a crystal of its own: a tier's essence takes the crystal of the tier below,
+  and each crystal is the next tier's essence and Prosperity Shards round the one before, from the Inferium Crystal
+  (round an Inferium Gemstone) to the Supremium Crystal, and the Master Infusion Crystal round that with Insanium
+  Essence. So the quest book's crystal step is the Inferium Crystal, and each essence quest says which crystal it takes.
 - [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
   Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
   jetpack's charging step (John's call).

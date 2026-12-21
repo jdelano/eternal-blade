@@ -2772,7 +2772,7 @@
 					id: "667366980D737430",
 					type: "item",
 					item: {
-						id: "mysticalagriculture:infusion_crystal",
+						id: "matc:inferium_crystal",
 						count: 1
 					},
 					consume_items: false
@@ -2981,7 +2981,7 @@
 					id: "14AA64410174FC1E",
 					type: "item",
 					item: {
-						id: "mysticalagriculture:infusion_crystal",
+						id: "matc:tertium_crystal",
 						count: 1
 					}
 				},
@@ -3248,7 +3248,7 @@
 					id: "331F426850E13F07",
 					type: "item",
 					item: {
-						id: "matc:inferium_crystal",
+						id: "matc:prudentium_crystal",
 						count: 1
 					},
 					consume_items: false

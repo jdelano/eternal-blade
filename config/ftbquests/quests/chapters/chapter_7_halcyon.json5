@@ -1083,7 +1083,7 @@
 					id: "095233BD7100850D",
 					type: "item",
 					item: {
-						id: "mysticalagriculture:infusion_crystal",
+						id: "matc:imperium_crystal",
 						count: 1
 					}
 				},
