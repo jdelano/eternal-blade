@@ -337,6 +337,10 @@ file = "kubegroovy/data/dungeons_arise/tags/entity_type/ignores_ensnaring.json"
 hash = "57eef2fd5e5cf74fa175961efaae4a92d44e6b1204cbe53164b1e522c5cf8980"
 
 [[files]]
+file = "kubegroovy/data/eternalblade/curios/entities/curio.json"
+hash = "ebd7595400b465d19a85ab30193039bfcfd8402349c57e65558b5389d34a9286"
+
+[[files]]
 file = "kubegroovy/data/eternalblade/loot_modifiers/remove_not_in_loot.json"
 hash = "ae188a3aed9f0d55356529801911e14a0e26b8020404195d4903929ec91ffd47"
 
