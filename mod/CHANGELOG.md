@@ -4,6 +4,12 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## Unreleased
+
+**Changes**
+
+- Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
+
 ## 0.2.1 (Alpha)
 
 **Changes**

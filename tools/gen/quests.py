@@ -2312,10 +2312,16 @@ c.q("laser", *P["laser"], "Lasers", [
 c.q("dt_fuel", *P["dt_fuel"], "D-T Fuel", [
     "The Chemical Infuser combines deuterium and tritium into D-T fuel. A Hohlraum (four gold dust infused with carbon), filled with D-T fuel and set in the reactor controller, lights the reactor when the laser fires into it. Once it's burning, keep the fuel coming."],
     [item("mekanismgenerators:hohlraum")], deps=["deuterium", "lithium"], rewards=[levels(2)])
+# Pictures: John's screenshot of his reactor and its fuel plant in one chunk, then fusion_art.py's layers.
 c.q("fusion", *P["fusion"], "Fusion", [
+    picture("fusion_built"),
+    "A finished reactor, and the plant that fuels it, all in a single chunk.",
+    "",
     "A fusion reactor, ignited by a laser. This is the power plant the rest of the story runs on.",
     "",
-    "It fills a 5 by 5 by 5 space, but it isn't a box: every side is a diamond. On each side, the middle five blocks, in a plus shape, take the parts below; the eight blocks in a ring round them must be Fusion Reactor Frames; the corners stay empty. So does the inside, 3 by 3 by 3.",
+    "It fills a 5 by 5 by 5 space, but it isn't a box: every side is a diamond. On each side, the middle five blocks, in a plus shape, take the parts below; the eight blocks in a ring round them must be Fusion Reactor Frames; the corners stay empty. So does the inside, 3 by 3 by 3. Built a layer at a time:",
+    "",
+    picture("fusion_layers"),
     "",
     "- The Reactor Controller (frames, two Ultimate Control Circuits, glass panes and a chemical tank) goes in the very middle of the top.",
     "- Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out, go in any of the plus-shaped spots, and so does the Laser Focus Matrix your laser fires through.",
