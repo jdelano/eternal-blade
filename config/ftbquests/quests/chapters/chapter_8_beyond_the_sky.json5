@@ -1505,7 +1505,7 @@
 						id: "mekanismgenerators:fusion_reactor_frame",
 						count: 1
 					},
-					count: 36,
+					count: 28,
 					consume_items: false
 				},
 				{

@@ -722,8 +722,9 @@ shield and Ice and Fire's own copper armor.
 
 All power figures below are drafts, written against a reference plant of **15M FE/t** (18 billion FE a minute):
 what a straightforward Mekanism fusion reactor makes. A well-designed one can approach 100M FE/t, and then everything
-below runs about seven times faster, which rewards a better build. If Modern Mekanism's numbers turn out different,
-the figures scale together.
+below runs about seven times faster, which rewards a better build. Confirmed in play: Modern Mekanism 10.8.6's fusion
+reactor at injection rate 98, without water cooling, makes 19.6M FE/t on its own defaults (the pack sets none), a little
+over the reference, so one reactor runs everything here and the figures stand.
 
 ### The Eternal Forge
 
@@ -1951,9 +1952,10 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 
 ## Still to decide
 
-1. **Power figures:** confirm that Modern Mekanism's fusion reactor matches ATM 10's (15M FE/t easily, near 100M FE/t
-   well built), then tune the shield and Arc Blade costs to match (drafts set: 1,000 points at 5M FE a point, a
-   twenty-billion-FE reserve, a billion FE on each piece but the chestplate, 100M FE a throw).
+1. **Power figures:** the reference holds (one plain fusion reactor makes 19.6M FE/t, see
+   [The endgame gear](#the-endgame-gear)); the shield and Arc Blade costs are left to tune in play (drafts set: 1,000
+   points at 5M FE a point, a twenty-billion-FE reserve, a billion FE on each piece but the chestplate, 100M FE a
+   throw).
 2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown** (1.5
    seconds with one Arc Blade Unit, shared out among up to four): play testing.

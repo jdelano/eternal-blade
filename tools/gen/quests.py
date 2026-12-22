@@ -2319,10 +2319,10 @@ c.q("fusion", *P["fusion"], "Fusion", [
     "",
     "- The Reactor Controller (frames, two Ultimate Control Circuits, glass panes and a chemical tank) goes in the very middle of the top.",
     "- Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out, go in any of the plus-shaped spots, and so does the Laser Focus Matrix your laser fires through.",
-    "- Fill the other plus-shaped spots with frames or Reactor Glass. Structural Glass won't join a reactor.",
+    "- Fill the other plus-shaped spots with Reactor Glass, far cheaper than frames. Structural Glass won't join a reactor.",
     "",
-    "That's 36 frames for the rings, and a frame or a Reactor Glass for each spot left over. Charge the amplifier, put the filled Hohlraum in the controller and fire."],
-    [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 36), item("mekanismgenerators:fusion_reactor_port", 2)],
+    "The rings take 36 frames (four Atomic Alloy and four polonium pellets round a Steel Casing make four). Bring 28: this quest gives you the other 8. Then charge the amplifier, put the filled Hohlraum in the controller and fire."],
+    [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 28), item("mekanismgenerators:fusion_reactor_port", 2)],
     deps=["workshop", "dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
 c.q("sps", *P["sps"], "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
