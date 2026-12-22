@@ -1558,7 +1558,7 @@
 						id: "mekanism:sps_casing",
 						count: 1
 					},
-					count: 32,
+					count: 60,
 					consume_items: false
 				},
 				{

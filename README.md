@@ -177,7 +177,8 @@ placeholder textures were written by the scripts in `tools/gen/`. The story text
 (`kubegroovy/data/eternalblade/tags/item/chapter/`), so chests never give a player anything from a later chapter. Near the end of `quests.py`, `REWARDS` lists what every quest pays (an
 item, Meridian Marks and experience) and the Exchange's offers sit just above it, each with its price in Marks.
 `armor_chain.py` writes the armor chain's upgrade recipes and Froststeel's removal into `kubegroovy/data/`. `farm_art.py` draws
-the accelerated farm quest's picture, and `fusion_art.py` the fusion reactor's layers. `intro_art.py`
+the accelerated farm quest's picture, `fusion_art.py` the fusion reactor's layers, and `sps_art.py`
+the Supercritical Phase Shifter's. `intro_art.py`
 draws the intro's title cards (the legend a player is shown the first time they join); a painting saved as
 `tools/gen/intro/<n>.png` takes a card's place, and `tools/gen/intro/PROMPTS.md` has the prompts for them. `music.py` turns
 the tracks in `tools/gen/music/` into the companion mod's Ogg Vorbis music, all at the same loudness (it needs ffmpeg).
@@ -193,6 +194,7 @@ python3 -I tools/gen/quests.py .
 python3 -I tools/gen/intro_art.py .
 python3 -I tools/gen/farm_art.py .
 python3 -I tools/gen/fusion_art.py .
+python3 -I tools/gen/sps_art.py .
 python3 -I tools/gen/music.py .
 ```
 

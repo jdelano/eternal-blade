@@ -2407,8 +2407,12 @@ c.q("fusion", *P["fusion"], "Fusion", [
 c.q("sps", *P["sps"], "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
     "",
+    "It fills a 7 by 7 by 7 space, and every side is a rounded square: a ring of SPS Casing round a 5 by 5 of open spots, with the corners cut off. The open spots take glass (Structural or Reactor Glass, far cheaper than casing) and the two SPS Ports. Inside it's empty but for the Supercharged Coil, right behind one port: that port is where the power goes in. Sneak and right-click the other port with a Configurator to set it to output, for the antimatter.",
+    "",
+    picture("sps_layers"),
+    "",
     "Each MekaSuit piece takes an antimatter pellet. Make one and this quest gives you three more: enough for a whole suit."],
-    [item("mekanism:sps_casing", 32), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil"), item("mekanism:pellet_antimatter")],
+    [item("mekanism:sps_casing", 60), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil"), item("mekanism:pellet_antimatter")],
     deps=["fusion", C6 + "plastics"], rewards=[levels(10)])
 c.q("nucleosynthesizer", *P["nucleosynthesizer"], "Antiprotonic Nucleosynthesizer", [
     "Four Atomic Alloy, two antimatter pellets, two Ultimate Control Circuits and a Steel Casing. Fed antimatter and a great deal of power, it turns common things into rare ones: diamonds, echo shards, Hearts of the Sea, Wither skeleton skulls, even a dragon egg."],

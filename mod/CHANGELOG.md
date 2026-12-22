@@ -9,6 +9,7 @@ since the last release collect under "Unreleased", which becomes the next versio
 **Changes**
 
 - Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
+- A drawing of the Supercritical Phase Shifter, a layer at a time, for the antimatter quest.
 
 ## 0.2.1 (Alpha)
 
