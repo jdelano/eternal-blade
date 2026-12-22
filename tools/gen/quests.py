@@ -1427,10 +1427,23 @@ c.q("slayer", 33.5, 0, "Dragon Slayer", [
 c.q("hatch", 35.25, 0, "A Dragon of Your Own", [
     "Set the egg in an open flame if it's a fire dragon's, underwater if it's an ice dragon's, or out in the rain if it's a lightning dragon's, and wait a long time. The hatchling bonds with the nearest player. Feed it meat and it grows."],
     [check("My dragon has hatched")], deps=["slayer"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonegg_red")
+# The forge's shape and its firing are Ice and Fire CE's (DragonForgeBlockEntity.assembled, DragonForgeInputBlockEntity).
 c.q("forge", 37, 0, "Dragonforge", [
-    "Nine dragon scales make a scale block. Scale blocks and stone bricks make Dragonforge Bricks, and eight bricks around the heart of a dragon make a Dragonforge Core. Build the Core into the middle of a 3×3×3 of bricks, with an Aperture (bricks and iron) where your dragon can see it.",
+    "A dragonforge is a 3 by 3 by 3 block: Dragonforge Bricks, with a Dragon Bone Block at each corner of its top and bottom, a Dragonforge Core in the middle, and an Aperture in one side. All but the bone blocks are made from your dragon's element, fire, ice or lightning, and must all match.",
     "",
-    "A dragon of the same kind breathing into the Aperture fires the forge."],
+    "The parts:",
+    "- Scale blocks: nine of your dragon's scales each.",
+    "- Dragonforge Bricks: five scale blocks and four stone bricks make four. The forge takes 29 in all (17 to build it, 8 for the Core and 4 for the Aperture): eight crafts, which is forty scale blocks, or 360 scales.",
+    "- Dragon Bone Blocks: nine dragon bones each, and eight of them.",
+    "- The Dragonforge Core: eight bricks around the dragon's heart.",
+    "- The Aperture: four bricks in the corners and four iron ingots between them, with the middle empty.",
+    "",
+    "Build it a layer at a time:",
+    "- Bottom: a bone block in each corner, bricks on the four sides and in the middle.",
+    "- Middle: bricks in the corners, the Core in the middle, bricks on three sides and the Aperture on the fourth.",
+    "- Top: the same as the bottom.",
+    "",
+    "Firing it: a dragon breathes into the Aperture by itself once it's out of the hatchling stage (25 days old), tame, awake, of the forge's element, within 50 blocks, and able to see the Aperture with nothing in the way. Keep it sitting nearby facing that side, right-click the Core and put in what you want made."],
     [check("My dragonforge is built")], deps=["hatch"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonforge_fire_brick")
 c.q("dragonsteel", 38.75, 0, "Dragonsteel", [
     "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has."],
