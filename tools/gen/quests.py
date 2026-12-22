@@ -2267,10 +2267,14 @@ c.q("space_farm", *P["space_farm"], "Space Farm", [
 c.q("infection", *P["infection"], "The Infection", [
     "Most of what lives on the Moon carries an infection. Lunar Parasites latch on and pass it to you, and so do the Parasite Villagers. It takes a point of health at random every few seconds for as long as it lasts, and milk won't clear it. Treat it as a reason to turn back.",
     "",
-    "Parasites are far more common underground. Kill one yourself and it drops a Parasite: keep them."],
+    "Parasites are far more common underground. Kill one yourself and it drops a Parasite, which the Laboratory needs. Don't carry them long: after five minutes in your inventory a Parasite starts infecting you, and keeps at it until you put it away. Load them into a Pathogen Storage Cell or keep them in a chest."],
     [kill("stellaris:lunar_parasite"), item("stellaris:parasite")], deps=["moon"], rewards=[levels(2)], icon="stellaris:parasite")
 c.q("laboratory", *P["laboratory"], "The Laboratory", [
-    "Titanium, glass bottles, glass and a crafting table. A Pathogen Storage Cell (titanium and amethyst) loads every Parasite you carry, up to 500. Research the cell in the Laboratory: a run takes 30 seconds and empties the cell whether it works or not, so the more you load, the better your odds. Each stage reached gives an SD Card; stage 4, about 400 parasites in one run, names the vaccine's last ingredient."],
+    "Titanium, glass bottles, glass and a crafting table. A Pathogen Storage Cell is four titanium and four amethyst: right-click with it to load every Parasite you carry, up to 500, and they're safe in it. Put the cell in the Laboratory and research it: a run takes 30 seconds and empties the cell whether it works or not.",
+    "",
+    "Your first run always works. After that, each stage takes 100 parasites more than the last to be sure of (100, then 200, 300 and 400), and fewer give that share of a chance: 150 parasites at the 200 stage is three in four. Each stage reached gives an SD Card and shows one more of the vaccine's four ingredients in the Laboratory's Vaccine tab.",
+    "",
+    "The research only shows the recipe. The vaccine works without it, if you already know what goes in."],
     [item("stellaris:laboratory"), item("stellaris:pathogen_storage_cell")], deps=["infection"], optional=True, rewards=[levels(2)])
 c.q("crawler", *P["crawler"], "Star Crawler Mother", [
     "A plated beast circles the old sphere on the Moon, where Aliens trade. It has 400 health and heavy armor, so a slow weapon swung hard beats a fast one. Close in it smashes the ground, at range it charges, and sooner or later it leaps and comes down on top of you. It drops the Lunar Crawler Spike Clusters the vaccine needs."],
@@ -2279,7 +2283,7 @@ c.q("heart_of_luna", *P["heart_of_luna"], "Heart of Luna", [
     "Something feeds at the bottom of the Moon's deep lab, and the parasites answer to it. It has 550 health, a ray a shield barely slows, and a roar that leaves an infecting cloud behind: don't stand in it. It turns aside blows aimed at its face, so strike from behind, and twice in the fight it refuses all damage until it has answered."],
     [kill("stellaris:heart_of_luna")], deps=["infection"], optional=True, rewards=[levels(5)], icon="stellaris:heart_of_luna_trophy")
 c.q("vaccine", *P["vaccine"], "Vaccine", [
-    "In the Laboratory's Vaccine tab: a honey bottle, a Blue Plasma (from the Blue Fish in the Moon's blue lakes), a Lunar Parasite Tooth and a Lunar Crawler Spike Cluster. Use it: it clears the infection and makes you immune for good."],
+    "In the Laboratory's Vaccine tab: a honey bottle, a Blue Plasma (from the Blue Fish in the Moon's blue lakes), a Lunar Parasite Tooth and a Lunar Crawler Spike Cluster. The tab hides the ingredients you haven't researched yet, but it makes the vaccine from the right four whatever your research. Use it: it clears the infection and makes you immune for good."],
     [item("stellaris:vaccine")], deps=["laboratory", "crawler"], optional=True, rewards=[levels(3)])
 
 # Fusion, antimatter and the MekaSuit

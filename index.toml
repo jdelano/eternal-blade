@@ -170,7 +170,7 @@ hash = "b5e09a1fdb94fe000e288048047b494469f20a1b532b4f4af26d7117e21805d5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "4b0ba744f9523c7f221862344dc9bdc4a11f9ef6c2092868f83eb0f88ec1e47c"
+hash = "d16e17e6758b39e5836b799183ca4f20042255d1a7bb41a2a0da5efdce4b4bb7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
