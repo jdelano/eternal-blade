@@ -2194,9 +2194,9 @@ c.q("station", *P["station"], "Engineering Station", [
     "Two diamonds, four titanium ingots, a crafting table and two silicon. It builds rockets, fits modules to rockets and space suits (the only way to fit them), and plans space stations."],
     [item("stellaris:engineering_station")], deps=["silicon"], rewards=[levels(2)])
 c.q("suit_modules", *P["suit_modules"], "Suit Modules", [
-    "Fit them in the Engineering Station's Upgrade tab: the suit piece on the left, the module in the middle.",
+    "Fit them in the Engineering Station's Engine Upgrader tab: the suit piece in the left slot and the module in the middle, then take the upgraded piece from the right-hand slot. A piece takes one module of each kind: to add another kind, put the upgraded piece back in the left slot.",
     "",
-    "An Oxygen Module (iron and titanium nuggets around glass) goes in the helmet and gives it a 1,200 mB air tank, empty to start: the next quest fills it. You breathe 1 mB a second, twice that sprinting or swimming. A Damage Protection Module (titanium around iron) makes the suit armor. Better tiers take desh."],
+    "An Oxygen Module (iron and titanium nuggets around glass) goes in the helmet and gives it a 1,200 mB air tank, empty to start: the next quest fills it. You breathe 1 mB a second, twice that sprinting or swimming. A Damage Protection Module (titanium around iron) fits any piece and armors that piece only: one in each of the four makes the whole suit armor. Better tiers take desh."],
     [item("stellaris:space_suit_oxygen_module_tier_1"), item("stellaris:space_suit_damage_protection_module_tier_1")], deps=["suit"], rewards=[levels(2)])
 # Filling the helmet, before the first flight: nothing fills it by itself, and only the Electrolyzer makes oxygen
 # (Stellaris's ElectrolyzerBlockEntity: water in slot 1, hydrogen out to slot 2 on the left, oxygen to slot 3 on the right).
