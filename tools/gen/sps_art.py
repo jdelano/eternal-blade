@@ -3,8 +3,9 @@
 The shape is Mekanism's own (SPSValidator): in a 7 by 7 by 7 space every face is a rounded square, a 5 by 5 of open spots
 (glass, SPS Ports or casing) in a ring of SPS Casing with its corners cut off. The inside is empty, but for Supercharged
 Coils, and each coil must sit right behind a port: that port is where the power goes in. Glass is either kind: the SPS
-isn't a reactor, so Structural Glass joins it as well as Reactor Glass. The drawing puts both ports in the middle layer's
-front, the coil behind one of them, and glass everywhere else that's open: 60 casings, 124 glass.
+isn't a reactor, so Structural Glass joins it as well as Reactor Glass. The drawing puts the power port in the middle of
+the front face with the coil behind it, the output port beside it, and glass everywhere else that's open: 60 casings,
+124 glass.
 
 Every block is drawn here at 16 by 16 and scaled up, in plain colours (nothing is copied from the game or the mods).
 Writes mod/src/main/resources/assets/eternalblade/textures/quests/sps_layers.png:
@@ -51,8 +52,9 @@ def layer(y):
     return rows
 
 
-# The middle layer's front row: the power port (the coil behind it, inside) and the output port.
-PARTS = {(3, 2, 6): "P", (3, 4, 6): "O", (3, 2, 5): "C"}
+# The middle layer's front row: the power port in the very middle of the face (the coil behind it, inside, as John
+# builds it) and the output port beside it.
+PARTS = {(3, 3, 6): "P", (3, 5, 6): "O", (3, 3, 5): "C"}
 
 
 def small(paint):

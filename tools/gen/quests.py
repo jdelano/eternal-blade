@@ -2407,7 +2407,7 @@ c.q("fusion", *P["fusion"], "Fusion", [
 c.q("sps", *P["sps"], "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
     "",
-    "It fills a 7 by 7 by 7 space, and every side is a rounded square: a ring of SPS Casing round a 5 by 5 of open spots, with the corners cut off. The open spots take glass (Structural or Reactor Glass, far cheaper than casing) and the two SPS Ports. Inside it's empty but for the Supercharged Coil, right behind one port: that port is where the power goes in. Sneak and right-click the other port with a Configurator to set it to output, for the antimatter.",
+    "It fills a 7 by 7 by 7 space, and every side is a rounded square: a ring of SPS Casing round a 5 by 5 of open spots, with the corners cut off. The open spots take glass (Structural or Reactor Glass, far cheaper than casing) and the two SPS Ports. Inside it's empty but for the Supercharged Coil, right behind one port, best the one in the middle of a side: that port is where the power goes in. Sneak and right-click the other port with a Configurator to set it to output, for the antimatter.",
     "",
     picture("sps_layers"),
     "",
