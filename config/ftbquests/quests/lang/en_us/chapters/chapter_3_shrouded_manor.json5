@@ -63,7 +63,7 @@
 	"quest.4FF0991C39536C0B.title": "Mirela Ost's Journal",
 	"quest.533B95D91F2F08D9.quest_desc": ["Pour water over still lava and it sets into obsidian. Only a diamond pickaxe mines it, and slowly. The enchanting table takes four, and a Deep Learner four more."],
 	"quest.533B95D91F2F08D9.title": "Obsidian",
-	"quest.53B5D47023CAA990.quest_desc": ["Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
+	"quest.53B5D47023CAA990.quest_desc": ["Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory.", "", "It shows its models' progress in the top left corner of the screen, where Ultimine's readout goes too. If they overlap, type /hnn_client set_hud_pos top_left 0 70 in chat to move it down. That only changes your own screen, and it's remembered."],
 	"quest.53B5D47023CAA990.title": "Deep Learner",
 	"quest.54C245CE47D8B439.quest_desc": ["Four iron ingots, two redstone, two ender pearls and a Vault Circuit. In one of the Wireless Terminal's card slots it pulls dropped items within 8 blocks to you, while the terminal is anywhere in your inventory. The button below the slots sends them straight into storage instead, while you're in range."],
 	"quest.54C245CE47D8B439.title": "Magnet Card",

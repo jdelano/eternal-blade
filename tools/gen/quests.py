@@ -886,7 +886,9 @@ c.q("diamond_sword", 5.25, -3, "Diamond Sword", [
 
 # Hostile Neural Networks
 c.q("learner", 7, 3.5, "Deep Learner", [
-    "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory."],
+    "Hostile Neural Networks learns from what you kill. A Deep Learner (four obsidian, three repeaters, a glass pane and redstone) holds data models and trains them while it's anywhere in your inventory.",
+    "",
+    "It shows its models' progress in the top left corner of the screen, where Ultimine's readout goes too. If they overlap, type /hnn_client set_hud_pos top_left 0 70 in chat to move it down. That only changes your own screen, and it's remembered."],
     [item("hostilenetworks:deep_learner")], deps=["obsidian"], optional=True, rewards=[levels(2)])
 c.q("framework", 8.75, 3.5, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
