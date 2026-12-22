@@ -4,12 +4,12 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
-## Unreleased
+## 0.2.2 (Alpha)
 
 **Changes**
 
 - Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
-- A drawing of the Supercritical Phase Shifter, a layer at a time, for the antimatter quest.
+- A drawing of the Supercritical Phase Shifter for its quest, a layer at a time, with where its ports and coil go.
 
 ## 0.2.1 (Alpha)
 
