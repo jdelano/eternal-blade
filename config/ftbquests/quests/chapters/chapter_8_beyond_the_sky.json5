@@ -367,6 +367,47 @@
 			]
 		},
 		{
+			id: "2B2733BE51F79BDD",
+			x: 8.75,
+			y: 1.75,
+			dependencies: ["75E6018105B83280"],
+			tasks: [
+				{
+					id: "151BA6B0C6E0812A",
+					type: "item",
+					item: {
+						id: "stellaris:electrolyzer",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1BCF5BA6DFAF047A",
+					type: "item",
+					item: {
+						id: "stellaris:fluid_cell",
+						count: 1
+					}
+				},
+				{
+					id: "68362813BB62B9AE",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "00EBA5413118A961",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "6B51C2CF879ECA89",
 			x: 8.75,
 			y: 0,
@@ -431,7 +472,7 @@
 			id: "5E41B96453B68AF1",
 			x: 10.5,
 			y: 0,
-			dependencies: ["6B51C2CF879ECA89", "0F6228F94D49F4FC"],
+			dependencies: ["6B51C2CF879ECA89", "0F6228F94D49F4FC", "2B2733BE51F79BDD"],
 			tasks: [
 				{
 					id: "5FDD637F623BBBC4",
@@ -865,15 +906,6 @@
 					type: "item",
 					item: {
 						id: "stellaris:oxygen_distributor",
-						count: 1
-					},
-					consume_items: false
-				},
-				{
-					id: "4EC0D09425D8B7B6",
-					type: "item",
-					item: {
-						id: "stellaris:electrolyzer",
 						count: 1
 					},
 					consume_items: false

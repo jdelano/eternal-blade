@@ -606,7 +606,10 @@ and Mystical Agriculture's Awakened Supremium.
 ### Breathing on the Moon
 
 Stellaris lets players breathe off Earth only in its own Space Suit (all four pieces, with air in the helmet's Oxygen
-Module) or in a sealed room an Oxygen Distributor fills. Anyone else takes a quarter of a heart of damage a second. The
+Module) or in a sealed room an Oxygen Distributor fills. Anyone else takes a quarter of a heart of damage a second.
+Nothing fills the helmet by itself, not even on Earth: the Electrolyzer's oxygen slot or a Distributor's bottom slot
+fills it, or a Fluid Cell of oxygen right-clicked while it's worn. Chapter 8's Air for the Suit quest teaches it before
+the Rocket, which depends on it. The
 companion mod gives the MekaSuit two tiers of **Space Module** (`compat/mekanism/SpaceModule`), MekaSuit modules that
 fit every piece, the Eternal Armor's too, since it's a MekaSuit underneath. The suit breathes only with a module in all
 four pieces, and as well as its worst piece; an Advanced Space Module counts as either tier. A suit can mix MekaSuit and

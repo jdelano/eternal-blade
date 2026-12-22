@@ -2126,6 +2126,7 @@ P = {
     "station": (7, -1.75),
     "oil": (7, -3.25),
     "suit_modules": (7, 0),
+    "suit_air": (8.75, 1.75),
     "rocket": (10.5, 0),
     "fuel": (8.75, -3.25),
     "moon": (12.5, 0),
@@ -2195,8 +2196,19 @@ c.q("station", *P["station"], "Engineering Station", [
 c.q("suit_modules", *P["suit_modules"], "Suit Modules", [
     "Fit them in the Engineering Station's Upgrade tab: the suit piece on the left, the module in the middle.",
     "",
-    "An Oxygen Module (iron and titanium nuggets around glass) holds 1,200 mB of air in the helmet. You breathe 1 mB a second, twice that sprinting or swimming; refill it at an Oxygen Distributor or from a Fluid Cell of oxygen. A Damage Protection Module (titanium around iron) makes the suit armor. Better tiers take desh."],
+    "An Oxygen Module (iron and titanium nuggets around glass) goes in the helmet and gives it a 1,200 mB air tank, empty to start: the next quest fills it. You breathe 1 mB a second, twice that sprinting or swimming. A Damage Protection Module (titanium around iron) makes the suit armor. Better tiers take desh."],
     [item("stellaris:space_suit_oxygen_module_tier_1"), item("stellaris:space_suit_damage_protection_module_tier_1")], deps=["suit"], rewards=[levels(2)])
+# Filling the helmet, before the first flight: nothing fills it by itself, and only the Electrolyzer makes oxygen
+# (Stellaris's ElectrolyzerBlockEntity: water in slot 1, hydrogen out to slot 2 on the left, oxygen to slot 3 on the right).
+c.q("suit_air", *P["suit_air"], "Air for the Suit", [
+    "Nothing fills the helmet by itself, not even on Earth: you fill it with oxygen, and only an Electrolyzer makes oxygen. Two Cables, two iron ingots, two buckets and three titanium make one. It splits water into hydrogen and oxygen on power.",
+    "",
+    "1. Power it, and give it water: a bucket or Fluid Cell of water in the second slot from the left along the bottom of its screen, or a Water Pump (a pipe over a bucket over titanium) on a water source next to it.",
+    "2. Put the helmet, with its Oxygen Module, in the right-hand slot, and it fills with oxygen (the left-hand slot fills with hydrogen). Every 10 mB of water makes 5 mB of oxygen, so a full helmet takes 2,400 mB.",
+    "3. Wear all four pieces. The oxygen bar on your screen shows how much is left.",
+    "",
+    "Carry more for the trip: a Fluid Cell (titanium and three buckets) fills in the same slot. Holding a full one, right-click the air, and it empties into the helmet you're wearing."],
+    [item("stellaris:electrolyzer")], deps=["suit_modules"], rewards=[levels(2)])
 c.q("rocket_parts", *P["rocket_parts"], "Rocket Parts", [
     "A Rocket Nose Cone (titanium under redstone), four Rocket Fins (five titanium each) and a Rocket Engine (two iron blocks, redstone and titanium)."],
     [item("stellaris:rocket_nose_cone"), item("stellaris:rocket_fin", 4), item("stellaris:rocket_engine")], deps=["suit_modules"], rewards=[levels(2)])
@@ -2204,7 +2216,7 @@ c.q("rocket", *P["rocket"], "Rocket", [
     "Lay the parts out in the station's Rocket Station tab: the nose cone on top, eight titanium ingots for the hull, the fins at the sides and the engine at the bottom.",
     "",
     "Eight Titanium Plating Blocks in a ring make a launch pad, and placing it builds the whole 3 by 3 platform. Use the rocket on its center. An Antenna (titanium, silicon, redstone and a lightning rod) set into a pad makes it a landing point you can fly back to."],
-    [item("stellaris:rocket"), item("stellaris:rocket_launch_pad")], deps=["rocket_parts", "station"], rewards=[levels(5)])
+    [item("stellaris:rocket"), item("stellaris:rocket_launch_pad")], deps=["rocket_parts", "station", "suit_air"], rewards=[levels(5)])
 c.q("oil", *P["oil"], "Striking Oil", [
     "Oil isn't a block you dig: it's a reserve hidden in the chunk itself, in about one chunk in 32, anywhere from 10 to 50,000 mB, and it runs dry. The Oil Finder (silicon and titanium nuggets under a redstone torch) shows what's under the chunk you stand in: green is rich, orange small, red nothing.",
     "",
@@ -2247,8 +2259,8 @@ c.q("lander", *P["lander"], "The Meridian Lander", [
 c.q("air", *P["air"], "Air to Breathe", [
     "An Oxygen Distributor (titanium and silicon around an Engine Fan) fills a sealed room with air, so you can take the helmet off. The room must be closed to the sky (a glass roof counts), fit within 3 by 3 chunks, and hold no more than 50,000 blocks of air. Oxygen Propagators carry it further.",
     "",
-    "It needs power and oxygen. An Electrolyzer (titanium, iron, buckets and cable) splits water into oxygen and hydrogen; feed it a bucket, a Fluid Cell or a Water Pump on a water source."],
-    [item("stellaris:oxygen_distributor"), item("stellaris:electrolyzer")], deps=["moon"], rewards=[levels(3)])
+    "It needs power and oxygen. Set it beside your Electrolyzer, which pushes its oxygen into machines next to it, or pipe the oxygen over, or empty a Fluid Cell of oxygen into its top slot. Its bottom slot fills a helmet or Fluid Cell from its tank, so it's a refilling station too."],
+    [item("stellaris:oxygen_distributor")], deps=["moon"], rewards=[levels(3)])
 c.q("space_farm", *P["space_farm"], "Space Farm", [
     "Titanium, silicon and a flower pot. Use dirt on one Space Farm and water on another beside it, and the dirt turns to farmland that grows crops in vacuum. Plant, then harvest with a hoe: they replant themselves, no air needed."],
     [item("stellaris:space_farm", 2)], deps=["air"], optional=True, rewards=[levels(1)])
@@ -3061,7 +3073,7 @@ REWARDS = {
     "chapter_8_beyond_the_sky": {
         "dragonsteel_sword": (5, ("mekanism:alloy_atomic", 2)), "disassembler": (5, ("mekanism:ultimate_control_circuit", 1)),
         "journal": (5, ("mekanism:ultimate_control_circuit", 2)), "titanium": (2, ("stellaris:titanium_ingot", 4)), "silicon": (2, ("minecraft:quartz", 8)),
-        "tablet": (1, ("stellaris:titanium_nugget", 9)), "suit": (4, "stellaris:space_suit_night_vision_module"), "station": (3, ("stellaris:titanium_ingot", 8)),
+        "tablet": (1, ("stellaris:titanium_nugget", 9)), "suit": (4, "stellaris:space_suit_night_vision_module"), "suit_air": (2, "stellaris:fluid_cell"), "station": (3, ("stellaris:titanium_ingot", 8)),
         "suit_modules": (3, "stellaris:fluid_cell"), "rocket_parts": (2, ("stellaris:titanium_ingot", 8)), "rocket": (5, "stellaris:space_suit_oxygen_module_tier_1"),
         "oil": (3, ("stellaris:titanium_ingot", 4)), "fuel": (4, "stellaris:fuel_bucket"), "moon": (5, ("stellaris:coal_torch", 16)),
         "desh": (5, ("stellaris:desh_ingot", 4)), "autopilot": (2, "stellaris:cargo_module"), "desh_seeds": (3, ("mysticalagriculture:imperium_essence", 4)), "wireless": (5, "ironvault:dimensional_upgrade"),
