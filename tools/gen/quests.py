@@ -1368,8 +1368,23 @@ c.q("ae_fluix", 8.75, 3.25, "Fluix", [
     "The Charger charges Certus Quartz too. Drop a Charged Certus Quartz Crystal, a redstone dust and a nether quartz into water together, and they make two Fluix Crystals."],
     [item("ae2:fluix_crystal", 16)], deps=["ae_certus"], rewards=[levels(2)])
 c.q("ae_accelerator", 10.5, 3.25, "Growth Accelerators", [
-    "Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. Line your essence farm with them."],
+    "Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. The next quest lays out a whole farm around them."],
     [item("ae2:growth_accelerator", 4)], deps=["ae_fluix"], rewards=[levels(3)])
+# John's farm: a 9 by 9 square, the Harvester Pylon in water in the middle, forty accelerators on cables in a checkerboard
+# between forty crops, and a cave under it for the cabling. The picture comes from farm_art.py.
+c.q("accelerated_farm", 12.25, 1.75, "An Accelerated Farm", [
+    picture("accelerated_farm"),
+    "",
+    "The fastest essence farm fits in a 9 by 9 square of dirt, with a Harvester Pylon in the middle and forty Growth Accelerators around it. Build it like this:",
+    "",
+    "1. Dig a hole in the middle, fill it with water, and set the Harvester Pylon in the water. A pylon standing in water harvests the layer above it: put a chest on top for the crops, and set its range to 9 by 9 in its screen.",
+    "2. Dig out the four blocks at the pylon's corners, then every other block across the square, like a checkerboard: forty holes, with dirt between them.",
+    "3. Lay a Mekanism cable in each hole. Then till the dirt and plant your seeds: the pylon's water keeps the whole square wet.",
+    "4. Set a Growth Accelerator on every cable, clicking the top of the cable. An accelerator only takes power through its top and bottom, so one set on from the side gets none.",
+    "5. From outside the square, dig down and open a cave three blocks tall under it. Along its ceiling, join every cable together and to the pylon (a whole 9 by 9 layer of cable is simplest), and run power into it.",
+    "",
+    "Every crop then grows beside up to four accelerators, and the pylon gathers them all, for 5 FE a crop."],
+    [item("ae2:growth_accelerator", 40)], deps=["harvester", "ae_accelerator"], optional=True, rewards=[levels(3)], icon="ae2:growth_accelerator")
 c.q("inferium_metal", 3.5, 0, "Inferium Metal", [
     "A Prosperity Ingot and two Inferium Essence make an Inferium Ingot; a Prosperity Gemstone and two essence, an Inferium Gemstone."],
     [item("mysticalagriculture:inferium_ingot", 8), item("mysticalagriculture:inferium_gemstone", 8)], deps=["prosperity", "farm"], rewards=[levels(2)])
@@ -2952,7 +2967,7 @@ REWARDS = {
         "diamond_jetpack": (2, ("minecraft:diamond", 4)),
         "planter": (1, ("minecraft:hopper", 1)),
         "ae_charger": (2, ("minecraft:copper_ingot", 6)), "ae_certus": (2, ("minecraft:quartz", 16)), "ae_fluix": (2, ("minecraft:glass", 8)),
-        "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)),
+        "ae_accelerator": (3, ("mysticalagriculture:inferium_essence", 32)), "accelerated_farm": (3, ("mekanism:basic_universal_cable", 32)),
         "journal": (5, ("minecraft:ender_eye", 4)), "eyes": (3, ("minecraft:ender_pearl", 4)), "stronghold": (3, ("minecraft:arrow", 32)),
         "end": (5, "minecraft:carved_pumpkin"), "dragon": (15, ("minecraft:ender_pearl", 8)), "breath": (2, ("minecraft:glass_bottle", 6)),
         "end_egg": (3, ("minecraft:experience_bottle", 8)), "outer": (3, ("minecraft:ender_pearl", 4)), "city": (5, potion("slow_falling", 2)),

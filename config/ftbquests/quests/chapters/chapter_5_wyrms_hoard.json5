@@ -1830,6 +1830,57 @@
 			]
 		},
 		{
+			id: "5B9BA9312304AABD",
+			x: 12.25,
+			y: 1.75,
+			dependencies: ["762C2BD508589E55", "1FF611296D045BAC"],
+			dep_control_pts: {
+				"762C2BD508589E55": [8.0119, 2.1786, 10.3452, 2.1786]
+			},
+			optional: true,
+			icon: {
+				id: "ae2:growth_accelerator",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "56F888EE28D70022",
+					type: "item",
+					item: {
+						id: "ae2:growth_accelerator",
+						count: 1
+					},
+					count: 40,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "70812891AC2D1F06",
+					type: "item",
+					item: {
+						id: "mekanism:basic_universal_cable",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "732E3F72A5A3BB4A",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "2927AD1F08A0D091",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
 			id: "7A2B29556C883109",
 			x: 3.5,
 			y: 0,
