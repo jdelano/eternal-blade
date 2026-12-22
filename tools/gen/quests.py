@@ -1558,7 +1558,7 @@ HDPE_PROGRAM = (
     '--   crusher            Crusher: plants into Bio Fuel\n'
     '--   separator          Electrolytic Separator: water into hydrogen and oxygen\n'
     '--   substrate_chamber  Pressurized Reaction Chamber: Bio Fuel, water and hydrogen into Substrate and ethene\n'
-    '--   condenser          Rotary Condensentrator, set to condense: ethene into liquid ethene\n'
+    '--   condenser          Rotary Condensentrator, its screen set to Condensing: ethene into liquid ethene\n'
     '--   pellet_chamber     Pressurized Reaction Chamber: Substrate, liquid ethene and oxygen into HDPE pellets\n'
     '--   enricher           Enrichment Chamber: three pellets into a sheet\n'
     '--   sheets             a chest for the HDPE sheets\n'
@@ -1738,7 +1738,7 @@ c.q("substrate", *P["substrate"], "Substrate", [
     "In the reaction chamber, two Bio Fuel, a little water and hydrogen from the Electrolytic Separator make Substrate, with ethene gas besides. Keep the ethene: the plastic needs it."],
     [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", C4 + "separator"], rewards=[levels(2)])
 c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
-    "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again: set it to condense your ethene.",
+    "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again, and the button in its screen switches which. For your ethene the screen must say Condensing: set to Decondensing, it won't take the gas at all.",
     "",
     "This quest's disk is Oren's program for the whole plastics line, from Bio Fuel to HDPE sheets, power included, for a Factory Manager: A Factory Manager, next, shows how a disk runs a line. Open it in the manager to see which blocks to label."],
     [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet"],
@@ -1746,7 +1746,7 @@ c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
 c.q("plastics", *P["plastics"], "Plastics", [
     "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich three pellets into a sheet. The Filter takes two, and so does the Solar Neutron Activator.",
     "",
-    "Oren's plastics program, the Rotary Condensentrator quest's disk, runs it all from one Factory Manager. Set the Electrolytic Separator's oxygen to Dumping Excess in its screen (the pellets use little, and a full oxygen tank stops the hydrogen too), and the spare ethene tank the same way."],
+    "Oren's plastics program, the Rotary Condensentrator quest's disk, runs it all from one Factory Manager. The Rotary Condensentrator's screen must say Condensing, not Decondensing, or no ethene reaches the pellets. Set the Electrolytic Separator's oxygen to Dumping Excess in its screen (the pellets use little, and a full oxygen tank stops the hydrogen too), and the spare ethene tank the same way."],
     [item("mekanism:hdpe_sheet", 2)], deps=["condensentrator", C4 + "oxygen"], rewards=[levels(3)])
 
 # Sulfuric acid
