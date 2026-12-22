@@ -1543,6 +1543,72 @@ FISSILE_PROGRAM = (
     'END\n'
 )
 
+# Oren's plastics program: the disk the Rotary Condensentrator quest (chapter 6) gives, for the Plastics quest after it.
+# Mekanism's recipes: Bio Fuel, water and hydrogen make Substrate and twice the ethene the pellets need (the rest goes to a
+# tank, or the substrate chamber fills up and stops); Substrate, liquid ethene and oxygen make pellets; three pellets
+# enrich into a sheet. The pellets use little oxygen, so the separator dumps its excess.
+HDPE_PROGRAM = (
+    'NAME "HDPE Sheets"\n'
+    '\n'
+    "-- Oren Vask's plastics line. Hold the Label Gun's pull key and click this\n"
+    '-- Factory Manager to load these names, then click each block with its own.\n'
+    '--   power              an Energy Cube or Energy Cell: the program shares its power out to every machine\n'
+    "--   water              Water Tanks (Super Factory Manager's), each beside two water sources\n"
+    '--   plants             a chest of seeds, saplings, crops or kelp for the Crusher (Bio Fuel works too)\n'
+    '--   crusher            Crusher: plants into Bio Fuel\n'
+    '--   separator          Electrolytic Separator: water into hydrogen and oxygen\n'
+    '--   substrate_chamber  Pressurized Reaction Chamber: Bio Fuel, water and hydrogen into Substrate and ethene\n'
+    '--   condenser          Rotary Condensentrator, set to condense: ethene into liquid ethene\n'
+    '--   pellet_chamber     Pressurized Reaction Chamber: Substrate, liquid ethene and oxygen into HDPE pellets\n'
+    '--   enricher           Enrichment Chamber: three pellets into a sheet\n'
+    '--   sheets             a chest for the HDPE sheets\n'
+    '--   ethene             a chemical tank for the spare ethene\n'
+    '-- The substrate comes with twice the ethene the pellets use: the rest goes to its tank.\n'
+    "-- The pellets use little oxygen: in the separator's screen, set its oxygen to Dumping Excess,\n"
+    '-- or it fills up and stops making hydrogen.\n'
+    "-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n"
+    '\n'
+    '-- power, every tick, from the power block to every machine\n'
+    'EVERY TICK DO\n'
+    '    INPUT fe:: FROM power EACH SIDE\n'
+    '    OUTPUT fe:: TO crusher, separator, substrate_chamber, condenser, pellet_chamber, enricher EACH SIDE\n'
+    'END\n'
+    '\n'
+    'EVERY 20 TICKS DO\n'
+    '    -- water, for the separator and the substrate\n'
+    '    INPUT fluid::water FROM water EACH SIDE\n'
+    '    OUTPUT fluid::water TO separator, substrate_chamber EACH SIDE\n'
+    '\n'
+    '    -- hydrogen for the substrate, oxygen for the pellets\n'
+    '    INPUT chemical:mekanism:hydrogen FROM separator EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:hydrogen TO substrate_chamber EACH SIDE\n'
+    '    INPUT chemical:mekanism:oxygen FROM separator EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:oxygen TO pellet_chamber EACH SIDE\n'
+    '\n'
+    '    -- plants crushed into Bio Fuel, and the Bio Fuel into the substrate chamber\n'
+    '    INPUT FROM plants EACH SIDE\n'
+    '    OUTPUT TO crusher EACH SIDE\n'
+    '    INPUT bio_fuel FROM crusher, plants EACH SIDE\n'
+    '    OUTPUT bio_fuel TO substrate_chamber EACH SIDE\n'
+    '\n'
+    "    -- Substrate on to the pellets; its ethene through the condenser, and what's spare to its tank\n"
+    '    INPUT substrate FROM substrate_chamber EACH SIDE\n'
+    '    OUTPUT substrate TO pellet_chamber EACH SIDE\n'
+    '    INPUT chemical:mekanism:ethene FROM substrate_chamber EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:ethene TO condenser EACH SIDE\n'
+    '    INPUT chemical:mekanism:ethene FROM substrate_chamber EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:ethene TO ethene EACH SIDE\n'
+    '    INPUT fluid::ethene FROM condenser EACH SIDE\n'
+    '    OUTPUT fluid::ethene TO pellet_chamber EACH SIDE\n'
+    '\n'
+    '    -- the pellets, three at a time, into sheets\n'
+    '    INPUT hdpe_pellet FROM pellet_chamber EACH SIDE\n'
+    '    OUTPUT hdpe_pellet TO enricher EACH SIDE\n'
+    '    INPUT hdpe_sheet FROM enricher EACH SIDE\n'
+    '    OUTPUT hdpe_sheet TO sheets EACH SIDE\n'
+    'END\n'
+)
+
 # ---------------------------------------------------------------- 6. Half-Life
 # One story line across the middle (John's call): the Inferium Crystal, Prudentium and Tertium essence and armor, the
 # Hazmat suit and the Radiation Shielding augment made from it (the pack's own), the dungeon, the Schematic, the Filter,
@@ -1669,10 +1735,15 @@ c.q("substrate", *P["substrate"], "Substrate", [
     "In the reaction chamber, two Bio Fuel, a little water and hydrogen from the Electrolytic Separator make Substrate, with ethene gas besides. Keep the ethene: the plastic needs it."],
     [item("mekanism:substrate", 4)], deps=["bio_fuel", "prc", C4 + "separator"], rewards=[levels(2)])
 c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
-    "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again: set it to condense your ethene."],
-    [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet"], rewards=[levels(2)])
+    "A Basic Fluid Tank (redstone and iron), two Basic Control Circuits, an Energy Tablet, four glass and a Basic Chemical Tank. It turns a gas into a liquid and back again: set it to condense your ethene.",
+    "",
+    "This quest's disk is Oren's program for the whole plastics line, from Bio Fuel to HDPE sheets, power included, for a Factory Manager: A Factory Manager, next, shows how a disk runs a line. Open it in the manager to see which blocks to label."],
+    [item("mekanism:rotary_condensentrator")], deps=["substrate", C2 + "energy_tablet"],
+    rewards=[give("sfm:disk", components={"sfm:program": HDPE_PROGRAM}, title="Oren's plastics program"), levels(2)])
 c.q("plastics", *P["plastics"], "Plastics", [
-    "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich the pellets into sheets. The Filter takes two, and so does the Solar Neutron Activator."],
+    "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich three pellets into a sheet. The Filter takes two, and so does the Solar Neutron Activator.",
+    "",
+    "Oren's plastics program, the Rotary Condensentrator quest's disk, runs it all from one Factory Manager. In the Electrolytic Separator's screen, set its oxygen to Dumping Excess: the pellets use little, and a full oxygen tank stops the hydrogen too."],
     [item("mekanism:hdpe_sheet", 2)], deps=["condensentrator", C4 + "oxygen"], rewards=[levels(3)])
 
 # Sulfuric acid

@@ -98,7 +98,7 @@ hash = "04cf13bce623090245592510f5185cbe6a2019fa0baebcfc694f5e3673ec229d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "a2a8c3e2da3dca0116c0eed1b7ad94e0b1047b7a24df2db86eb49a16182d8652"
+hash = "ea17953350a681b9fd4fae89924f7909c3715d572841c80f34a463daf7cfcf98"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"
@@ -162,7 +162,7 @@ hash = "212bd537a3c8a9953a0fec332bee3b5eab37b929030d662696584731e6d2d12a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "8ad3b486a3374e44212d31a09dd839f4f374b6714e97c5f4e8c38eb906afacf6"
+hash = "a0ed29c705548cfa120bd2c1ea0707e8a683aa349eb9c1fbd83b6c6febfee1a3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
@@ -202,7 +202,7 @@ hash = "c42bce67b55015a05ad4f4ea5844e84bcee17b3133f1a7dbbfabb7beaa7aa35b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward.json5"
-hash = "f88a92757a5bef4780259b933a4872f285b83952e61526503e2d119a81443d92"
+hash = "4c4e0fb96bd85f75e030716a1671c948e42b7b14dbe9232bc24745d2fb9c3cb0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/reward_table.json5"

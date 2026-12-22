@@ -127,6 +127,14 @@ come from output faces. Not yet tried in game. If a machine turns out to need ot
 Configuration Card (it copies one machine type's sides, ejection and redstone settings) could be handed out
 pre-filled.
 
+**So do the plastics** (John's call). The Rotary Condensentrator quest, just before Plastics, gives a second disk
+(`HDPE_PROGRAM`): every tick it shares power from an Energy Cube to the six machines, and every second it moves water to
+the Electrolytic Separator and a reaction chamber, plants from a chest through a Crusher into Bio Fuel, the separator's
+hydrogen into Substrate (with ethene), the ethene through a condensing Rotary Condensentrator, Substrate, liquid ethene
+and oxygen into pellets in a second reaction chamber, and the pellets through an Enrichment Chamber into sheets. Substrate
+comes with twice the ethene the pellets use, so the rest goes to a tank; and the separator's oxygen is set to Dumping
+Excess, since the pellets use little and a full oxygen tank would stop the hydrogen.
+
 **The Radiation Shielding augment** (John's idea) is the pack's own Mystical Agriculture augment, tier 3, for armor: it
 lets Tertium armor go down into Oren's bunker, whose reactor core keeps the radiation up (see the vaults, below). The
 Infusion Altar makes it from a Blank Augment, with the four Hazmat pieces and four Tertium Essence on the pedestals, and
