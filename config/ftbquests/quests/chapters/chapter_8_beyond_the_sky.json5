@@ -804,7 +804,7 @@
 		},
 		{
 			id: "3D5A300A45ED25E3",
-			x: 31.25,
+			x: 33,
 			y: 0,
 			dependencies: ["6D21B1305D6F5B21", "0BE2AC2FA86F0A37"],
 			tasks: [
@@ -1550,6 +1550,10 @@
 			x: 22,
 			y: 0,
 			dependencies: ["24EF437AB2186689", "368053104139E97D"],
+			icon: {
+				id: "mekanism:sps_casing",
+				count: 1
+			},
 			tasks: [
 				{
 					id: "347DFDF12C5E3B80",
@@ -1558,7 +1562,7 @@
 						id: "mekanism:sps_casing",
 						count: 1
 					},
-					count: 60,
+					count: 40,
 					consume_items: false
 				},
 				{
@@ -1579,9 +1583,50 @@
 						count: 1
 					},
 					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "7E384AA38DE6B3D3",
+					type: "item",
+					item: {
+						id: "mekanism:sps_casing",
+						count: 1
+					},
+					count: 20
 				},
 				{
-					id: "1BE008EE754578E0",
+					id: "0C6E1FF2117CDE6F",
+					type: "item",
+					item: {
+						id: "mekanism:sps_port",
+						count: 1
+					}
+				},
+				{
+					id: "44EF5CF65D6325DF",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "0051CF81D4C3A04B",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "3E7875F7C267404F",
+			x: 24,
+			y: 0,
+			dependencies: ["4FCA60B20A990D78"],
+			tasks: [
+				{
+					id: "184B397260B8203D",
 					type: "item",
 					item: {
 						id: "mekanism:pellet_antimatter",
@@ -1592,7 +1637,7 @@
 			],
 			rewards: [
 				{
-					id: "7E384AA38DE6B3D3",
+					id: "6D3227762E4B783D",
 					type: "item",
 					item: {
 						id: "mekanism:pellet_antimatter",
@@ -1601,26 +1646,26 @@
 					count: 3
 				},
 				{
-					id: "0C6E1FF2117CDE6F",
+					id: "530AE5B291DDAFE1",
 					type: "item",
 					item: {
 						id: "eternalblade:coin",
 						count: 1
 					},
-					count: 10
+					count: 5
 				},
 				{
-					id: "44EF5CF65D6325DF",
+					id: "52FF32421C0C91B8",
 					type: "xp_levels",
-					xp_levels: 10
+					xp_levels: 5
 				}
 			]
 		},
 		{
 			id: "26B901570FB17D89",
-			x: 22,
+			x: 24,
 			y: 1.75,
-			dependencies: ["4FCA60B20A990D78"],
+			dependencies: ["3E7875F7C267404F"],
 			optional: true,
 			tasks: [
 				{
@@ -1835,10 +1880,10 @@
 		},
 		{
 			id: "5333C3D796F58884",
-			x: 24,
+			x: 25.75,
 			y: 0,
 			size: 1.25,
-			dependencies: ["4FCA60B20A990D78"],
+			dependencies: ["3E7875F7C267404F"],
 			tasks: [
 				{
 					id: "14DB75254862F3E6",
@@ -1946,7 +1991,7 @@
 		},
 		{
 			id: "3A8C93BA4D8A6A1D",
-			x: 26,
+			x: 27.75,
 			y: 0,
 			dependencies: ["5333C3D796F58884"],
 			tasks: [
@@ -1998,7 +2043,7 @@
 		},
 		{
 			id: "066890DCFAA78F90",
-			x: 27.75,
+			x: 29.5,
 			y: 0,
 			dependencies: ["3A8C93BA4D8A6A1D"],
 			tasks: [
@@ -2041,7 +2086,7 @@
 		},
 		{
 			id: "6D21B1305D6F5B21",
-			x: 29.5,
+			x: 31.25,
 			y: 0,
 			dependencies: ["066890DCFAA78F90"],
 			tasks: [
@@ -2083,7 +2128,7 @@
 		},
 		{
 			id: "12436DD182C4BFEF",
-			x: 35.25,
+			x: 37,
 			y: 2,
 			dependencies: ["3D5A300A45ED25E3", "2E98EEF29969AEE8"],
 			tasks: [
@@ -2168,7 +2213,7 @@
 		},
 		{
 			id: "5C2FE9FB85320961",
-			x: 37.5,
+			x: 39.25,
 			y: 0,
 			dependencies: ["21A12B547D6A9B01"],
 			tasks: [
@@ -2209,7 +2254,7 @@
 		},
 		{
 			id: "28F0E929F5D1AD13",
-			x: 33,
+			x: 34.75,
 			y: 0,
 			dependencies: ["3D5A300A45ED25E3"],
 			tasks: [
@@ -2290,7 +2335,7 @@
 		},
 		{
 			id: "21A12B547D6A9B01",
-			x: 35.25,
+			x: 37,
 			y: 0,
 			shape: "gear",
 			size: 2,
@@ -2334,7 +2379,7 @@
 		},
 		{
 			id: "02C9E124B9CA168E",
-			x: 40.25,
+			x: 42,
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,

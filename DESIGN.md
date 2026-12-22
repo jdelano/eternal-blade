@@ -524,7 +524,10 @@ its metal would cross the chapter, that line shows only while the quest is point
   against a hit that size they protect a little better than vanilla's.
 - **Protection enchantments and heart canisters** stack on top of these numbers.
 - **Froststeel is out.** The Undergarden has no setting for it, so data overrides turn off its recipes and its ore.
-- **The antimatter quest gives three antimatter pellets,** so the pellet a player makes plus the gift build a whole
+- **The SPS takes 60 casings and three ports, but the quest asks for 40 and two** (John's call: no grind) and gives the
+  other 20 casings and the third port. The drawing follows John's build: power in at the middle of the front, the coil
+  behind it; polonium in low in the front's corner, and the output on the same bottom row with a block between.
+- **The Antimatter quest, after it, gives three antimatter pellets,** so the pellet a player makes plus the gift build a whole
   MekaSuit. The MekaSuit modules that take antimatter aren't part of the story.
 
 ### The sword chain

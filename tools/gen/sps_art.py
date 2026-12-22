@@ -3,9 +3,10 @@
 The shape is Mekanism's own (SPSValidator): in a 7 by 7 by 7 space every face is a rounded square, a 5 by 5 of open spots
 (glass, SPS Ports or casing) in a ring of SPS Casing with its corners cut off. The inside is empty, but for Supercharged
 Coils, and each coil must sit right behind a port: that port is where the power goes in. Glass is either kind: the SPS
-isn't a reactor, so Structural Glass joins it as well as Reactor Glass. The drawing puts the power port in the middle of
-the front face with the coil behind it, the output port beside it, and glass everywhere else that's open: 60 casings,
-124 glass.
+isn't a reactor, so Structural Glass joins it as well as Reactor Glass. The drawing follows John's build: the power port
+in the middle of the front face with the coil behind it, the polonium port low in the front's corner, the output port on
+the same bottom row with a block between them (so their tubes don't join), and glass everywhere else that's open:
+60 casings, 123 glass, 3 ports.
 
 Every block is drawn here at 16 by 16 and scaled up, in plain colours (nothing is copied from the game or the mods).
 Writes mod/src/main/resources/assets/eternalblade/textures/quests/sps_layers.png:
@@ -52,9 +53,9 @@ def layer(y):
     return rows
 
 
-# The middle layer's front row: the power port in the very middle of the face (the coil behind it, inside, as John
-# builds it) and the output port beside it.
-PARTS = {(3, 3, 6): "P", (3, 5, 6): "O", (3, 3, 5): "C"}
+# (layer, x, z), z 6 being the front. The power port in the very middle of the front face, the coil behind it inside;
+# the polonium port at the front's lowest open spot on the left, and the output port two along, both near the ground.
+PARTS = {(3, 3, 6): "P", (3, 3, 5): "C", (1, 2, 6): "I", (1, 4, 6): "O"}
 
 
 def small(paint):
@@ -93,6 +94,7 @@ def coil(d):
 
 def main(root):
     tiles = {"F": small(casing), "G": small(glass), "P": small(port((90, 200, 240))), "O": small(port((240, 150, 60))),
+             "I": small(port((130, 220, 110))),
              "C": small(coil), "_": small(inside), ".": small(outside)}
     title, label, text = font(32, True), font(26), font(24)
     W, H = 1320, 740
@@ -115,9 +117,10 @@ def main(root):
         d.rectangle((ox - 2, oy - 2, ox + N * T + 1, oy + N * T + 1), outline=DIM, width=2)
         d.text((ox, oy + N * T + 8), names[y], font=label, fill=INK)
 
-    key = [("F", "SPS Casing (60)"), ("G", "Structural or Reactor Glass (124)"), ("P", "SPS Port, power in"),
-           ("O", "SPS Port, set to output"), ("C", "Supercharged Coil, inside"), ("_", "Empty inside"),
-           (".", "Not part of it")]
+    assert (counts["F"], counts["G"], counts["P"] + counts["I"] + counts["O"]) == (60, 123, 3), counts
+    key = [("F", "SPS Casing (60)"), ("G", "Structural or Reactor Glass (123)"), ("P", "SPS Port, power in"),
+           ("C", "Supercharged Coil, inside, behind it"), ("I", "SPS Port, polonium in"),
+           ("O", "SPS Port, set to output"), ("_", "Empty inside"), (".", "Not part of it")]
     kx, ky = places[3][0] - 30, places[4][1] - 4
     for i, (k, words) in enumerate(key):
         tile = tiles[k].resize((30, 30), Image.NEAREST)
