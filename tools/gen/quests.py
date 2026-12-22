@@ -2208,7 +2208,9 @@ c.q("rocket", *P["rocket"], "Rocket", [
 c.q("oil", *P["oil"], "Striking Oil", [
     "Oil isn't a block you dig: it's a reserve hidden in the chunk itself, in about one chunk in 32, anywhere from 10 to 50,000 mB, and it runs dry. The Oil Finder (silicon and titanium nuggets under a redstone torch) shows what's under the chunk you stand in: green is rich, orange small, red nothing.",
     "",
-    "A Pumpjack (titanium, iron, a piston and silicon) anywhere in a good chunk pumps it up on power. Place it with care: breaking it gives back everything but the drill."],
+    "A Pumpjack (titanium, iron, a piston and silicon) anywhere in a good chunk pumps it up on power. Place it with care: breaking it gives back everything but the drill.",
+    "",
+    "It stands three blocks long and two tall, but only the middle block of its bottom row takes power and gives up its oil. Run your cable, Flux Point or pipe to one of that block's two long sides, or up into it from underneath: nothing connects at its ends or on top."],
     [item("stellaris:oil_finder"), item("stellaris:pumpjack")], deps=["silicon"], rewards=[levels(2)])
 c.q("fuel", *P["fuel"], "Rocket Fuel", [
     "The Fuel Refinery (titanium, iron, two buckets and a furnace) splits oil into fuel and diesel, half each: fuel comes out of its right side, diesel its left. Diesel runs Stellaris's generators and rover.",
