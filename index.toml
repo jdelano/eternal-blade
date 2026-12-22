@@ -222,7 +222,7 @@ hash = "0f338c822ebc6cad040079c0959987c141e8847b73cb6f75b4c2e8044c8e7be0"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
-hash = "bac72e22a187a58fccf951e13e18b94501e1ac59d1267462b15a4e707bf24e38"
+hash = "d37451254b60aeb9bf20f6006c9f1e1e944dec4baec89158dac526e7ce1d0607"
 
 [[files]]
 file = "config/ironjetpacks/jetpacks/bronze.json"
