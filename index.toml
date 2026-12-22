@@ -158,7 +158,7 @@ hash = "4d4805c004183c2283c3b873ff9e827207c0402cafd127e43d91af069fd056fc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "61cb0ace9c897e668b54dc5453448df200f7bd369473a808d005705e30e191f7"
+hash = "66f02f8f8254252a79331d9ed27cadccc28390c8a938b6784ab64e2faf0046b8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"

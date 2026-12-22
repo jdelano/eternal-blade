@@ -15,7 +15,8 @@ since the last release collect under "Unreleased", which becomes the next versio
   something from your chapter that belongs where the chest is.
 - The endgame armor's shield recharges at most 25 points a second, however much power feeds it, and only through its
   own wireless link, not chargers. Unlimited power no longer makes the last fight effortless.
-- A picture of an accelerated essence farm (a Harvester Pylon and forty Growth Accelerators) for its new quest.
+- Pictures of an accelerated essence farm (a Harvester Pylon and forty Growth Accelerators) for its new quest: a
+  finished one, and a drawing of how it's built.
 
 **Fixes**
 

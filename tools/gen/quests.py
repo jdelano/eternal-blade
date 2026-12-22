@@ -1371,8 +1371,11 @@ c.q("ae_accelerator", 10.5, 3.25, "Growth Accelerators", [
     "Iron ingots, Quartz Glass, Fluix Glass Cable and a Fluix Block. Powered, a Growth Accelerator makes the crops and saplings beside it grow much faster, Mystical Agriculture's crops included, and certus quartz too. The next quest lays out a whole farm around them."],
     [item("ae2:growth_accelerator", 4)], deps=["ae_fluix"], rewards=[levels(3)])
 # John's farm: a 9 by 9 square, the Harvester Pylon in water in the middle, forty accelerators on cables in a checkerboard
-# between forty crops, and a cave under it for the cabling. The picture comes from farm_art.py.
+# between forty crops, and a cave under it for the cabling. First John's screenshot of the one he built, then
+# farm_art.py's drawing from above and from the side.
 c.q("accelerated_farm", 12.25, 1.75, "An Accelerated Farm", [
+    picture("accelerated_farm_built"),
+    "",
     picture("accelerated_farm"),
     "",
     "The fastest essence farm fits in a 9 by 9 square of dirt, with a Harvester Pylon in the middle and forty Growth Accelerators around it. Build it like this:",
