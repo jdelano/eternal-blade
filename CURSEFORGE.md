@@ -101,7 +101,8 @@ Follow the trail. Build the Relics. Forge the **Eternal Blade**, and finish what
 ## Requirements
 
 - Minecraft **26.1.2**, NeoForge **26.1.2.130**.
-- 195 mods. Give the game at least **8 GB** of memory.
+- 195 mods. Give the game at least **8 GB** of memory, and **10 to 12 GB** to whoever hosts a LAN world: the host's
+  game runs the server too.
 - **Early access** (version 0.1.0): expect changes between versions.
 
 ## Bugs and feedback
