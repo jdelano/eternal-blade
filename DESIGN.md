@@ -677,7 +677,8 @@ A world for mining and solar power, built by the companion mod (not copied from 
   which would otherwise darken the sky. (Freezing the clock instead, as the Nether does, would make the game treat the
   sky as never bright.)
 - The **Mining Teleporter** takes players there and back: a diamond pickaxe in four ender pearls, with five Refined
-  Obsidian Ingots. Right-clicked anywhere else, it sends a player to the same X and Z in the mining dimension, onto a
+  Obsidian Ingots. It's a thin pad on the ground, two pixels tall (a bronze-rimmed slate deck with a glowing teal ring
+  and lens, drawn in `teleporter_art.py`), and players arrive standing on it. Right-clicked anywhere else, it sends a player to the same X and Z in the mining dimension, onto a
   teleporter already near there or a new one it builds on the surface (one it builds drops nothing when broken, so
   trips can't make more). Right-clicking one in the mining dimension sends the player back onto the teleporter they
   left by, or to world spawn if that one's gone.

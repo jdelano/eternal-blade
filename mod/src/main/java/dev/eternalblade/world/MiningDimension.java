@@ -6,6 +6,7 @@ import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlocks;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -81,8 +83,9 @@ public final class MiningDimension {
         for (int dx = -SEARCH_RADIUS; dx <= SEARCH_RADIUS; dx++) {
             for (int dz = -SEARCH_RADIUS; dz <= SEARCH_RADIUS; dz++) {
                 mining.getChunk(new BlockPos(x + dx, 0, z + dz));
+                // From the heightmap's own level down: a pad is too thin to count for it, so the top can be the pad.
                 int top = mining.getHeight(Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz);
-                for (int y = top - 1; y >= mining.getMinY(); y--) {
+                for (int y = top; y >= mining.getMinY(); y--) {
                     p.set(x + dx, y, z + dz);
                     if (!(mining.getBlockState(p).getBlock() instanceof MiningTeleporterBlock) || !roomAbove(mining, p)) continue;
                     // Nearest across first, then highest.
@@ -111,12 +114,14 @@ public final class MiningDimension {
         return state.getCollisionShape(level, pos).isEmpty() && state.getFluidState().isEmpty();
     }
 
-    /** Puts the player on top of {@code pad}. */
+    /** Puts the player on top of {@code pad}: on a teleporter's deck, or on top of any other block. */
     private static void arrive(ServerPlayer player, @Nullable ServerLevel level, BlockPos pad) {
         if (level == null) return;
+        VoxelShape shape = level.getBlockState(pad).getCollisionShape(level, pad);
+        double y = pad.getY() + (shape.isEmpty() ? 1 : shape.max(Direction.Axis.Y));
         player.setDeltaMovement(Vec3.ZERO);
         player.resetFallDistance();
-        player.teleportTo(level, pad.getX() + 0.5, pad.getY() + 1, pad.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
+        player.teleportTo(level, pad.getX() + 0.5, y, pad.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
         player.setPortalCooldown(20);
         level.playSound(null, pad.above(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.0f);
     }

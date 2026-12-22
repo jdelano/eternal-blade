@@ -1423,8 +1423,17 @@ write(f"assets/{NS}/equipment/eternium.json", {"layers": {"humanoid": [{"texture
                                                           "humanoid_leggings": [{"texture": f"{NS}:eternium"}]}})
 write(f"assets/{NS}/blockstates/mining_teleporter.json", {"variants": {f"natural={v}": {"model": f"{NS}:block/mining_teleporter"}
                                                                         for v in ("false", "true")}})
-write(f"assets/{NS}/models/block/mining_teleporter.json", {"parent": "minecraft:block/cube_bottom_top", "textures": {
-      "top": f"{NS}:block/mining_teleporter_top", "side": f"{NS}:block/mining_teleporter_side", "bottom": f"{NS}:block/mining_teleporter_bottom"}})
+# A pad two pixels tall (teleporter_art.py): a base plate, the deck one pixel in from its edge, and the deck's glow.
+TP_SIDE = lambda uv: {d: {"texture": "#side", "uv": uv} for d in ("north", "south", "west", "east")}
+write(f"assets/{NS}/models/block/mining_teleporter.json", {"parent": "minecraft:block/thin_block", "textures": {
+      "particle": f"{NS}:block/mining_teleporter_top", "top": f"{NS}:block/mining_teleporter_top",
+      "side": f"{NS}:block/mining_teleporter_side", "bottom": f"{NS}:block/mining_teleporter_bottom",
+      "glow": f"{NS}:block/mining_teleporter_glow"}, "elements": [
+    {"from": [0, 0, 0], "to": [16, 1, 16], "faces": {"down": {"texture": "#bottom", "cullface": "down"},
+                                                     "up": {"texture": "#top"}, **TP_SIDE([0, 15, 16, 16])}},
+    {"from": [1, 1, 1], "to": [15, 2, 15], "faces": {"up": {"texture": "#top", "uv": [1, 1, 15, 15]}, **TP_SIDE([1, 14, 15, 15])}},
+    {"from": [1, 1, 1], "to": [15, 2, 15], "light_emission": 15, "shade": False,
+     "faces": {"up": {"texture": "#glow", "uv": [1, 1, 15, 15]}}}]})
 item_def("mining_teleporter", f"{NS}:block/mining_teleporter")
 for b in ["meridian_stone", "meridian_bricks", "eternium_block", "compressed_eternium_block", "nether_star_block", "compressed_nether_star_block"]:
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": {"model": f"{NS}:block/{b}"}}})

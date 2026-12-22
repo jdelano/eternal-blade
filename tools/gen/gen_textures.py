@@ -225,22 +225,12 @@ for half in ("top", "bottom"):
     if half == "top": d.ellipse([4, 4, 11, 11], outline=(70, 200, 210, 255))
     else: d.rectangle([3, 3, 12, 6], outline=(80, 85, 105, 255))
     save(img, "block/vault_door_" + half)
-# The Mining Teleporter: a dark steel block, a green ring on top, a pickaxe on its sides.
-TP, TPG = (78, 80, 88), (110, 220, 120)
-for face in ("top", "side", "bottom"):
-    img = Image.new("RGBA", (16, 16)); px = img.load()
-    for x in range(16):
-        for y in range(16):
-            px[x, y] = shade(TP, 1 + random.uniform(-0.06, 0.06))
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 15, 15], outline=shade(TP, 1.35)); d.rectangle([1, 1, 14, 14], outline=shade(TP, 0.7))
-    if face == "top":
-        ring(d, 8, 8, 6, 1.6, TPG); disc(d, 8, 8, 2.5, (200, 255, 210))
-    elif face == "side":
-        d.line([(4, 12), (11, 5)], fill=(120, 80, 45, 255), width=1)
-        d.line([(7, 3), (13, 9)], fill=(110, 225, 225, 255), width=1)
-        d.line([(2, 14), (13, 14)], fill=TPG + (255,))
-    save(img, "block/mining_teleporter_" + face)
+# The Mining Teleporter: a thin pad, drawn in teleporter_art.py. The block it replaced took 768 random draws here;
+# they're kept, so every texture after it comes out as it did.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import teleporter_art
+teleporter_art.draw(save)
+for _ in range(768): random.random()
 img = new(); d = ImageDraw.Draw(img)
 d.rectangle([4, 1, 11, 14], fill=(45, 48, 62, 255)); d.line([(7, 1), (7, 14)], fill=(70, 200, 210, 255)); d.ellipse([5, 3, 10, 8], outline=(70, 200, 210, 255))
 save(outline(img), "item/vault_door")

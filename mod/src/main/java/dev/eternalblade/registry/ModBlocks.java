@@ -62,6 +62,7 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(5.0f, 6.0f)
                     .lightLevel(state -> 7)
+                    .noOcclusion()
                     .sound(SoundType.METAL));
 
     /** The sealed door of the bunker's reactor hall, which a Nether Star opens (see {@link dev.eternalblade.vault.BunkerVault}). */
