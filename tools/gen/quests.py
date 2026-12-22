@@ -1563,7 +1563,8 @@ HDPE_PROGRAM = (
     '--   enricher           Enrichment Chamber: three pellets into a sheet\n'
     '--   sheets             a chest for the HDPE sheets\n'
     '--   ethene             a chemical tank for the spare ethene\n'
-    '-- The substrate comes with twice the ethene the pellets use: the rest goes to its tank.\n'
+    '-- The substrate comes with twice the ethene the pellets use: the rest waits in its tank, which tops\n'
+    '-- the condenser back up whenever it has room.\n'
     "-- The pellets use little oxygen: in the separator's screen, set its oxygen to Dumping Excess,\n"
     '-- or it fills up and stops making hydrogen.\n'
     "-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n"
@@ -1591,10 +1592,12 @@ HDPE_PROGRAM = (
     '    INPUT bio_fuel FROM crusher, plants EACH SIDE\n'
     '    OUTPUT bio_fuel TO substrate_chamber EACH SIDE\n'
     '\n'
-    "    -- Substrate on to the pellets; its ethene through the condenser, and what's spare to its tank\n"
+    "    -- Substrate on to the pellets; its ethene through the condenser (topped up from the tank), and what's spare to the tank\n"
     '    INPUT substrate FROM substrate_chamber EACH SIDE\n'
     '    OUTPUT substrate TO pellet_chamber EACH SIDE\n'
     '    INPUT chemical:mekanism:ethene FROM substrate_chamber EACH SIDE\n'
+    '    OUTPUT chemical:mekanism:ethene TO condenser EACH SIDE\n'
+    '    INPUT chemical:mekanism:ethene FROM ethene EACH SIDE\n'
     '    OUTPUT chemical:mekanism:ethene TO condenser EACH SIDE\n'
     '    INPUT chemical:mekanism:ethene FROM substrate_chamber EACH SIDE\n'
     '    OUTPUT chemical:mekanism:ethene TO ethene EACH SIDE\n'

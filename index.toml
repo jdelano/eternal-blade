@@ -98,7 +98,7 @@ hash = "04cf13bce623090245592510f5185cbe6a2019fa0baebcfc694f5e3673ec229d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_half_life.json5"
-hash = "ea17953350a681b9fd4fae89924f7909c3715d572841c80f34a463daf7cfcf98"
+hash = "fb1b40e04af8b3eb621f22bb8801590a1c8bc8744f246013ca25515b07b7054c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_halcyon.json5"

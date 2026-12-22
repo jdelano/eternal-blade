@@ -132,7 +132,7 @@ pre-filled.
 the Electrolytic Separator and a reaction chamber, plants from a chest through a Crusher into Bio Fuel, the separator's
 hydrogen into Substrate (with ethene), the ethene through a condensing Rotary Condensentrator, Substrate, liquid ethene
 and oxygen into pellets in a second reaction chamber, and the pellets through an Enrichment Chamber into sheets. Substrate
-comes with twice the ethene the pellets use, so the rest goes to a tank; and the separator's oxygen is set to Dumping
+comes with twice the ethene the pellets use, so the rest waits in a tank that tops the condensentrator back up; and the separator's oxygen is set to Dumping
 Excess, since the pellets use little and a full oxygen tank would stop the hydrogen.
 
 **The Radiation Shielding augment** (John's idea) is the pack's own Mystical Agriculture augment, tier 3, for armor: it
