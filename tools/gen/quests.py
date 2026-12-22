@@ -2315,8 +2315,14 @@ c.q("dt_fuel", *P["dt_fuel"], "D-T Fuel", [
 c.q("fusion", *P["fusion"], "Fusion", [
     "A fusion reactor, ignited by a laser. This is the power plant the rest of the story runs on.",
     "",
-    "Build it from the frames, a Reactor Controller (frames, two Ultimate Control Circuits, glass panes and a chemical tank) and Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out. Charge the amplifier, put the filled Hohlraum in the controller and fire."],
-    [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 32), item("mekanismgenerators:fusion_reactor_port", 2)],
+    "It fills a 5 by 5 by 5 space, but it isn't a box: every side is a diamond. On each side, the middle five blocks, in a plus shape, take the parts below; the eight blocks in a ring round them must be Fusion Reactor Frames; the corners stay empty. So does the inside, 3 by 3 by 3.",
+    "",
+    "- The Reactor Controller (frames, two Ultimate Control Circuits, glass panes and a chemical tank) goes in the very middle of the top.",
+    "- Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out, go in any of the plus-shaped spots, and so does the Laser Focus Matrix your laser fires through.",
+    "- Fill the other plus-shaped spots with frames or Reactor Glass. Structural Glass won't join a reactor.",
+    "",
+    "That's 36 frames for the rings, and a frame or a Reactor Glass for each spot left over. Charge the amplifier, put the filled Hohlraum in the controller and fire."],
+    [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 36), item("mekanismgenerators:fusion_reactor_port", 2)],
     deps=["workshop", "dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
 c.q("sps", *P["sps"], "Antimatter", [
     "The Supercritical Phase Shifter turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
