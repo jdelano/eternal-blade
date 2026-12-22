@@ -15,4 +15,5 @@ only the jars: the source is on `main`, and each version's full notes are in
 
 | Version | Minecraft | NeoForge | What's new | Jar |
 |---|---|---|---|---|
+| 0.2.1 | 26.1.2 | 26.1.2.130 | Lava swimming, the last fight's attacks catch mobs, chests keep to their own world, a shield recharge cap and a thin teleporter pad; fixes for Super Factory Manager chemicals and the Harvester Pylon | [eternalblade-0.2.1.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.1.jar) |
 | 0.2.0 | 26.1.2 | 26.1.2.130 | Grindstone books, the pickaxe chain, Utheric Seeds, gear repaired on upgrade, and save and radiation fixes | [eternalblade-0.2.0.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.0.jar) |
