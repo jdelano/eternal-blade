@@ -1564,7 +1564,7 @@ HDPE_PROGRAM = (
     '--   sheets             a chest for the HDPE sheets\n'
     '--   ethene             a chemical tank for the spare ethene\n'
     '-- The substrate comes with twice the ethene the pellets use: the rest waits in its tank, which tops\n'
-    '-- the condenser back up whenever it has room.\n'
+    '-- the condenser back up whenever it has room. Set the tank to Dumping Excess, so it never fills up.\n'
     "-- The pellets use little oxygen: in the separator's screen, set its oxygen to Dumping Excess,\n"
     '-- or it fills up and stops making hydrogen.\n'
     "-- Every block is reached on every side, so the machines' own side settings can stay as they are.\n"
@@ -1746,7 +1746,7 @@ c.q("condensentrator", *P["condensentrator"], "Rotary Condensentrator", [
 c.q("plastics", *P["plastics"], "Plastics", [
     "Substrate, liquid ethene and oxygen make HDPE pellets in the reaction chamber; enrich three pellets into a sheet. The Filter takes two, and so does the Solar Neutron Activator.",
     "",
-    "Oren's plastics program, the Rotary Condensentrator quest's disk, runs it all from one Factory Manager. In the Electrolytic Separator's screen, set its oxygen to Dumping Excess: the pellets use little, and a full oxygen tank stops the hydrogen too."],
+    "Oren's plastics program, the Rotary Condensentrator quest's disk, runs it all from one Factory Manager. Set the Electrolytic Separator's oxygen to Dumping Excess in its screen (the pellets use little, and a full oxygen tank stops the hydrogen too), and the spare ethene tank the same way."],
     [item("mekanism:hdpe_sheet", 2)], deps=["condensentrator", C4 + "oxygen"], rewards=[levels(3)])
 
 # Sulfuric acid
