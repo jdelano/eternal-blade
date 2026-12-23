@@ -108,6 +108,7 @@ lang.update({
     f"block.{NS}.mining_teleporter": "Mining Teleporter",
     f"block.{NS}.mining_teleporter.lore.1": "Right-click it to go to the mining dimension,",
     f"block.{NS}.mining_teleporter.lore.2": "and the one you land on to come back.",
+    f"message.{NS}.mining_halcyon": "The Mining Teleporter can't get through Halcyon's storms.",
     f"message.{NS}.mining_missing": "The mining dimension isn't there: is the companion mod's data loaded?",
     f"dimension.{NS}.mining": "Mining Dimension",
     f"dimension.{NS}.halcyon": "Halcyon",
@@ -526,7 +527,8 @@ lang.update({
     f"message.{NS}.waygate_open": "Waygate Core: open, %1$s / %2$s FE, drawing %3$s FE a tick.",
     f"message.{NS}.waygate_no_socket": "A Waygate Core works only on a Waygate's socket: the pedestal beside its ring, with violet sparks rising from it.",
     f"message.{NS}.waygate_repaired": "The ring shakes, and starts pulling itself back together. Fill the core with %s FE to open it.",
-    f"message.{NS}.waygate_halcyon": "Halcyon's Waygate is always open, from the Meridian's side.",
+    f"message.{NS}.waygate_halcyon": "This Waygate only lets people in. The Meridian burned out its socket behind them, so nothing could follow.",
+    f"message.{NS}.halcyon_no_warp": "The warp can't get out through Halcyon's storms. Your Portable Teleporter can.",
     f"message.{NS}.halcyon_missing": "Halcyon isn't there: is the companion mod's data loaded?",
 })
 # The Fold (fold/Fold, FoldArena and FoldBuilder): its blocks, its crystals, and the fight's messages and bar.

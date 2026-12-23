@@ -15,6 +15,14 @@ since the last release collect under "Unreleased", which becomes the next versio
 - Those chests can hold Entropy Core Shards. Eight round an Eternium Ingot make one of the boss's Cores.
 - Three optional quests for it in the last chapter.
 
+**Changes**
+
+- Halcyon's Waygate goes one way: it lets you in, and a Mekanism Teleporter at home and a Portable Teleporter on you get
+  you out. Make those first, keep an Anchor Upgrade in the one at home, and check you have a Portable before you update
+  if you're in Halcyon. Warp stones, waystones and the Mining Teleporter don't lead out of Halcyon either.
+- Take the Waygate Core off its socket and the Waygate falls back into the ruin you found. Set it back and the ring pulls
+  itself together again.
+
 **Fixes**
 
 - Ender pearls, and anything else that moves you a short way, work inside the last fight's dimension again. Only moves

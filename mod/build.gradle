@@ -91,6 +91,22 @@ dependencies {
     // Compiled against only; the crops appear in the pack, not in this mod's test runs.
     compileOnly packModJar('mystical-agriculture.pw.toml')
     compileOnly packModJar('cucumber.pw.toml')
+    // Waystones, with Balm and Shogi, which its API is written in: compat/waystones/ keeps its warps from leaving Halcyon.
+    // Compiled against only.
+    compileOnly packModJar('waystones.pw.toml')
+    compileOnly packModJar('balm.pw.toml')
+    // Shogi keeps its API in a jar inside its own.
+    var shogi = packModJar('shogi.pw.toml')
+    var shogiApi = tasks.register('shogiApi', Copy) {
+        dependsOn shogi
+        from({ zipTree(shogi.singleFile) }) {
+            include 'META-INF/jarjar/*.jar'
+            eachFile { path = name }
+            includeEmptyDirs = false
+        }
+        into layout.buildDirectory.dir('packMods/shogi-api')
+    }
+    compileOnly fileTree(layout.buildDirectory.dir('packMods/shogi-api')) { builtBy shogiApi }
     // Pylons: mixin/compat/pylons/ lets the Harvester Pylon draw its own power. Compiled against only.
     compileOnly packModJar('pylons.pw.toml')
     // Iron Furnaces: the Eternium Furnace (furnace/) is its furnace underneath, augments, settings and screen included.

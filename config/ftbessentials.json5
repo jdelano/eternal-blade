@@ -1,0 +1,14 @@
+{
+	// FTB Essentials' settings that the pack changes; everything left out keeps its default.
+	"teleportation": {
+		// Off, so the host of a world is held to the lists below like everyone else.
+		"admins_exempt_dimension_blacklists": false,
+		"blacklists": {
+			// None of its teleport commands (/home, /back, /spawn, /tpa and the rest) work from here. Halcyon: the
+			// Waygate goes one way, and a Mekanism Teleporter is the way home. The Fold and the Outer Fold are sealed.
+			"from": ["eternalblade:halcyon", "eternalblade:fold", "eternalblade:outer_fold"],
+			// Nor do they lead into these.
+			"to": ["eternalblade:fold", "eternalblade:outer_fold"]
+		}
+	}
+}

@@ -23,7 +23,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * in front of the ring and looking away from it.
  *
  * <p>The one at home is a ruin until a Waygate Core is set on its socket: a third of its ring lies scattered over the
- * platform. Halcyon's is whole and always open.
+ * platform. Take the core off and it's a ruin again ({@link WaygateCollapse}). Halcyon's is whole but dark: it lets
+ * people in and never out, and lights up only for a moment as someone arrives (see {@link Waygates}).
  */
 public final class WaygateRing {
     private static final int RADIUS = 4, CENTER_Y = 4, PLANE_Z = 2, PLATFORM = 7;
@@ -92,6 +93,17 @@ public final class WaygateRing {
         return gaps;
     }
 
+    /** The pieces of the ring that can come loose: those standing two blocks up and higher, as the ruin's missing ones were. */
+    public List<BlockPos> loose() {
+        List<BlockPos> loose = new ArrayList<>();
+        for (int y = 2; y <= 2 * RADIUS; y++) {
+            for (int x = -RADIUS; x <= RADIUS; x++) {
+                if (ring(x, y) && c.get(x, y, PLANE_Z).is(ModBlocks.WAYGATE_FRAME.get())) loose.add(c.pos(x, y, PLANE_Z));
+            }
+        }
+        return loose;
+    }
+
     /** The pieces of the ring lying on the platform. */
     public List<BlockPos> fallen() {
         List<BlockPos> fallen = new ArrayList<>();
@@ -145,6 +157,11 @@ public final class WaygateRing {
         }
     }
 
+    /** Whether the ring is full of light. */
+    public boolean lit() {
+        return c.get(0, CENTER_Y, PLANE_Z).is(ModBlocks.WAYGATE_PORTAL.get());
+    }
+
     public void close() {
         for (int x = -RADIUS; x <= RADIUS; x++) {
             for (int y = 1; y < 2 * RADIUS; y++) {
@@ -153,7 +170,7 @@ public final class WaygateRing {
         }
     }
 
-    /** Builds the Waygate on the ground at the canvas's origin: ruined, or whole and open. */
+    /** Builds the Waygate on the ground at the canvas's origin: ruined, or whole and dark. */
     public void build(boolean ruined, RandomSource random) {
         BlockState stone = ModBlocks.MERIDIAN_STONE.get().defaultBlockState();
         BlockState bricks = ModBlocks.MERIDIAN_BRICKS.get().defaultBlockState();
@@ -206,8 +223,6 @@ public final class WaygateRing {
                 int x = random.nextInt(2 * PLATFORM + 1) - PLATFORM, z = random.nextInt(2 * PLATFORM + 1) - PLATFORM;
                 if (x * x + z * z <= PLATFORM * PLATFORM && c.get(x, 1, z).isAir()) c.set(x, 1, z, Blocks.MOSS_CARPET.defaultBlockState());
             }
-        } else {
-            open();
         }
     }
 

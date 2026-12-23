@@ -6,6 +6,7 @@ import dev.eternalblade.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,8 +29,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * The pedestal beside a Waygate's ring that its Waygate Core sits on. It faces the way through the ring, which is how
  * the core finds the ring it drives (see {@link dev.eternalblade.halcyon.WaygateRing}).
  *
- * <p>While it's empty, violet sparks rise from its seat to show where the core goes (except at Halcyon's gate, which
- * needs none), and a core used on any face of it is set on top.
+ * <p>While it's empty, violet sparks rise from its seat to show where the core goes, and a core used on any face of it is
+ * set on top. The one at Halcyon's gate is burned out: it has no sparks, takes no core, and says so when it's used.
  */
 public class WaygateSocketBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<WaygateSocketBlock> CODEC = simpleCodec(WaygateSocketBlock::new);
@@ -64,6 +65,8 @@ public class WaygateSocketBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                           BlockHitResult hit) {
+        // Halcyon's is burned out: useWithoutItem says so.
+        if (Halcyon.is(level)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         // Used on the socket's top the core goes there anyway; on a side it would land beside the socket, so put it on top.
         if (hit.getDirection() == Direction.UP || !(stack.getItem() instanceof BlockItem item) || item.getBlock() != ModBlocks.WAYGATE_CORE.get()) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -72,8 +75,15 @@ public class WaygateSocketBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!Halcyon.is(level)) return super.useWithoutItem(state, level, pos, player, hit);
+        if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.eternalblade.waygate_halcyon"));
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        // Halcyon's gate is always open and needs no core.
+        // Halcyon's is burned out.
         if (random.nextInt(3) != 0 || Halcyon.is(level) || level.getBlockState(pos.above()).is(ModBlocks.WAYGATE_CORE.get())) return;
         double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.5, z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.5;
         level.addParticle(ParticleTypes.REVERSE_PORTAL, x, pos.getY() + 1.05, z, 0.0, 0.04 + random.nextDouble() * 0.03, 0.0);

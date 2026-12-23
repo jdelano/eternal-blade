@@ -2001,32 +2001,35 @@ c.q("ma_automation", 5.25, 1.5, "Mystical Automation", [
 ch.append(c)
 
 # ---------------------------------------------------------------- 7. Halcyon
-# One line, every step in a row (John's call): Mystical Agriculture's last two tiers of essence and armor, the
+# One line, every step in a row (John's call): Mystical Agriculture's last two tiers of essence and armor, a
+# Teleporter at home and the Portable Teleporter that comes back to it (the Waygate goes one way: also his call), the
 # Waygate, Halcyon, the radar, the ruined towns and the cellar's Schematic, then a column of what the storms leave behind
 # (hail, rain, lightning, twisted wood and shaken sand) into the Storm Core, charged endermen for their pearls, the
 # Weather Controller (its End Crystal comes from chapter 5), the Anchor, the engine's heart and Ilse's vault. The swords
 # sit above the armor; the siren and a primer on the storms below the radar.
 P = {
-    "waygate": (8.75, 0),
-    "halcyon": (10.5, 0),
-    "radar": (12.25, 0),
-    "siren": (12.25, 1.5),
-    "weathering": (14, 1.5),
-    "endermen": (21, 0),
-    "hail": (17.5, -3),
-    "rain": (17.5, -1.5),
-    "lightning": (17.5, 0),
-    "twisted": (17.5, 1.5),
-    "shaken": (17.5, 3),
-    "towns": (14, 0),
-    "storm_core": (19.25, 0),
-    "controller": (22.75, 0),
-    "harbor": (22.75, -1.75),
-    "cellar": (15.75, 0),
-    "relic": (25, 0),
-    "heart": (27.25, 0),
-    "vault": (29.75, 0),
-    "charged_farm": (24.5, -2.25),
+    "teleporter": (8.75, 0),
+    "portable": (10.5, 0),
+    "waygate": (12.25, 0),
+    "halcyon": (14, 0),
+    "radar": (15.75, 0),
+    "siren": (15.75, 1.5),
+    "weathering": (17.5, 1.5),
+    "endermen": (24.5, 0),
+    "hail": (21, -3),
+    "rain": (21, -1.5),
+    "lightning": (21, 0),
+    "twisted": (21, 1.5),
+    "shaken": (21, 3),
+    "towns": (17.5, 0),
+    "storm_core": (22.75, 0),
+    "controller": (26.25, 0),
+    "harbor": (26.25, -1.75),
+    "cellar": (19.25, 0),
+    "relic": (28.5, 0),
+    "heart": (30.75, 0),
+    "vault": (33.25, 0),
+    "charged_farm": (28, -2.25),
     "imperium": (1.75, 0),
     "imperium_armor": (3.5, 0),
     "supremium": (5.25, 0),
@@ -2041,14 +2044,31 @@ opening(c, 7, "chapter_6_half_life/vault", "Ilse Marrow", [
     rewards=[waygate_map()])
 C1, C4, C5, C6 = "chapter_1_salt_and_iron/", "chapter_4_ember_and_steam/", "chapter_5_wyrms_hoard/", "chapter_6_half_life/"
 
+# The way back, before the way in
+c.q("teleporter", *P["teleporter"], "A Way Back", [
+    "The Waygate lets you into Halcyon, but it won't let you out: when the Meridian fled, they took their side's core with them and burned out its socket, so nothing could follow. Build your way home before you go.",
+    "",
+    "Eight Refined Obsidian Ingots around a Refined Glowstone Ingot make nine Teleporter Frames. The Teleporter is a Teleportation Core (ender pearls, Atomic Alloy, gold and a diamond) in steel casings and Basic Control Circuits. At home, stand the frames and the Teleporter up as a doorway around a gap one block wide and two tall.",
+    "",
+    "Open the Teleporter, choose Public so everyone can use it, name a frequency and set it. Then give it an Anchor Upgrade (a Diamond Dust, two Infused Alloys and two blocks of glass), which keeps it running while nobody's near. Without one, you can't get back to it once everyone's in Halcyon."],
+    [item("mekanism:teleporter"), item("mekanism:teleporter_frame", 9), item("mekanism:upgrade_anchor")],
+    deps=["supremium_armor", C6 + "atomic", C6 + "ro_ingots"], rewards=[levels(3)], icon="mekanism:teleporter")
+c.q("portable", *P["portable"], "Portable Teleporter", [
+    "A Teleportation Core between two Basic Control Circuits, with an Energy Tablet above and below. Use it, choose your Teleporter's frequency, and it takes you there from wherever you are, Halcyon included.",
+    "",
+    "Everyone who goes to Halcyon needs one of their own. The rewards of this quest and the last make another, with two Basic Control Circuits.",
+    "",
+    "Charge it in an Energy Cube before you go. A full charge lasts many trips, and it pays for the whole trip: the Teleporter at home needs no power."],
+    [item("mekanism:portable_teleporter")], deps=["teleporter"], rewards=[levels(2)])
+
 # The way in
 c.q("waygate", *P["waygate"], "The Waygate", [
     "The Meridian crossed into this world through a Waygate, and its ruins are still where Ilse's map shows: a round platform of Meridian stone, its ring half fallen, and an empty socket beside it.",
     "",
-    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Flux Network that brings the turbine's power home can bring it to the gate too: set a Flux Point beside the core. Right-click the core to see its charge.",
+    "The Waygate Core is Atomic Alloy and a Teleportation Core over Ultimate Control Circuits and a Nether Star, on Refined Obsidian. Set it on the socket, the pedestal beside the ring with violet sparks rising from it, and the ring pulls itself back together. Then fill the core with 5,000,000 FE and the ring opens. It draws 50,000 FE a tick while it's open, so feed it from your reactor: the Flux Network that brings the turbine's power home can bring it to the gate too: set a Flux Point beside the core. Right-click the core to see its charge. Take it off the socket and the ring falls apart again.",
     "",
-    "Take a trident with Channeling: you'll want it in Halcyon's thunderstorms."],
-    [item(EB + "waygate_core")], deps=["supremium_armor", C6 + "power_home"], rewards=[levels(5)])
+    "It only goes one way, so have your Portable Teleporter on you, charged. Take a trident with Channeling too: you'll want it in Halcyon's thunderstorms."],
+    [item(EB + "waygate_core")], deps=["portable", C6 + "power_home"], rewards=[levels(5)])
 c.q("halcyon", *P["halcyon"], "Halcyon", [
     "Step through. Halcyon is a second overworld, every climate in it, with ruined Meridian towns and islands of rock floating overhead, and it storms without end: tornadoes, hail, hurricanes, blizzards, sand storms, and earthquakes that open the ground to the void.",
     "",
@@ -2056,7 +2076,7 @@ c.q("halcyon", *P["halcyon"], "Halcyon", [
     "",
     "Home stays calm. Only here do the storms leave things behind.",
     "",
-    "Getting home is easy: this side of the Waygate never closes, so walk back into it, or use /home or /back."],
+    "The ring goes dark behind you. Your Portable Teleporter is the way home: /home, /back, Warp Stones and the Mining Teleporter don't work here. If you sleep in a bed here, this is where you'll wake up if you die."],
     [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25, icon="storms:storm_core")
 
 # Seeing it coming
@@ -2141,7 +2161,7 @@ c.q("heart", *P["heart"], "The Heart of the Engine", [
     "",
     "The engine's heart is still turning inside that hull, nearly sixty blocks over the crater. Get up to it (fly, or build your way up) and climb in through one of its broken corners. Wearing the Stormeye Anchor you can take the heart bare-handed; anyone else, its storm throws back.",
     "",
-    "Once it's out, nothing holds the ring up, so don't be standing under it. And Halcyon's storms die with the heart: the Maelstrom's, and every other one. The sky clears for a day, long enough to get back to the Waygate and home."],
+    "Once it's out, nothing holds the ring up, so don't be standing under it. And Halcyon's storms die with the heart: the Maelstrom's, and every other one. The sky clears for a day, long enough to open Ilse's vault and get home."],
     [item(EB + "engine_heart")], deps=["relic"], rewards=[levels(5)], shape="diamond", size=1.5)
 vault_quest(c, 7, *P["vault"], "The Maelstrom", [
     "Ilse's vault is under the wreck. In the scorched crater beneath the hull, stairs between two Meridian pillars lead down to a hall with a pedestal in the middle. Set the Heart of the Engine on it, and the vault's door opens for the Stormeye Anchor."],
@@ -3210,6 +3230,7 @@ REWARDS = {
         "insanium": (2, ("mysticalagriculture:supremium_essence", 8)),
         "journal": (5, ("minecraft:lightning_rod", 4)),
         "waygate": (5, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})),
+        "teleporter": (4, "mekanism:teleportation_core"), "portable": (2, ("mekanism:energy_tablet", 2)),
         "halcyon": (5, "minecraft:totem_of_undying"),
         "radar": (3, ("minecraft:redstone", 16)), "siren": (2, ("minecraft:iron_ingot", 8)), "weathering": (2, ("minecraft:glass_bottle", 8)),
         "endermen": (4, ("minecraft:ender_pearl", 8)), "hail": (3, ("storms:hailstone", 2)), "rain": (2, "storms:bottled_rain"),

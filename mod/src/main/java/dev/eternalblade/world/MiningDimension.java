@@ -2,6 +2,7 @@ package dev.eternalblade.world;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.MiningTeleporterBlock;
+import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlocks;
 import java.util.Set;
@@ -28,7 +29,8 @@ import org.jspecify.annotations.Nullable;
  * tools/gen/gen_data.py); this class is the Mining Teleporter's trip there and back.
  *
  * <p>Going in, a player lands on a teleporter at the same X and Z: one already near that spot, or a new one on the
- * surface. Coming back, they land on the teleporter they left by, or at world spawn if it's gone.
+ * surface. Coming back, they land on the teleporter they left by, or at world spawn if it's gone. It doesn't work from
+ * Halcyon.
  */
 public final class MiningDimension {
     public static final ResourceKey<Level> MINING = ResourceKey.create(Registries.DIMENSION, EternalBlade.id("mining"));
@@ -42,6 +44,9 @@ public final class MiningDimension {
         if (player.isOnPortalCooldown()) return;
         if (level.dimension() == MINING) {
             goBack(player);
+        } else if (Halcyon.is(level)) {
+            // The Waygate goes one way, and this would be a way round it: /home works from the mining dimension.
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.mining_halcyon"));
         } else {
             ServerLevel mining = level.getServer().getLevel(MINING);
             if (mining == null) {

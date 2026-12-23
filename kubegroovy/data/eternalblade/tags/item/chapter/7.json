@@ -5,6 +5,22 @@
       "required": false
     },
     {
+      "id": "mekanism:portable_teleporter",
+      "required": false
+    },
+    {
+      "id": "mekanism:teleporter",
+      "required": false
+    },
+    {
+      "id": "mekanism:teleporter_frame",
+      "required": false
+    },
+    {
+      "id": "mekanism:upgrade_anchor",
+      "required": false
+    },
+    {
       "id": "mysticalagradditions:insanium_essence",
       "required": false
     },

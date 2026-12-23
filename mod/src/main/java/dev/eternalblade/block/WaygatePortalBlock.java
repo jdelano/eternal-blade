@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The light that fills an open Waygate's ring. Walking into it crosses between home and Halcyon (see {@link Waygates}).
+ * The light that fills an open Waygate's ring. Walking into it at home crosses to Halcyon (see {@link Waygates}).
  * It runs along {@link #AXIS}, like a Nether portal.
  */
 public class WaygatePortalBlock extends Block {

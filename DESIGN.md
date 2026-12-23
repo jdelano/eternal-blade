@@ -234,8 +234,19 @@ often as Storms' defaults and never to the Fold, where Entropy calls up its own.
 Halcyon can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 6's
-reactor. Halcyon's side of the Waygate is always open, and Halcyon isn't sealed, so `/home` and `/back` work there too; no
-quest asks for a Mekanism Teleporter (John's call).
+reactor. It goes one way (John's call, so that the Mekanism Teleporter quests have a point): when the Meridian fled they
+took Halcyon's core with them and burned out its socket, so nothing could follow.
+
+- **The way home** is a Mekanism Teleporter at home, on a public frequency, and a Portable Teleporter on each player. Both
+  are quests before the Waygate. The one at home needs an **Anchor Upgrade**: a Teleporter leaves its frequency when its
+  chunk unloads, so without one nobody could get back once everyone is in Halcyon. The two quests' rewards (a
+  Teleportation Core, two Energy Tablets) and two Basic Control Circuits make a second Portable for each player.
+- **What doesn't lead out of Halcyon:** FTB Essentials' teleport commands (`config/ftbessentials.json5`, which also keeps
+  them out of the Fold and the Outer Fold, and exempts nobody), Waystones' warps
+  (`compat/waystones/HalcyonWarps`; warping within Halcyon still works), and the Mining Teleporter, which would be a way
+  round the rest. Players in creative can warp. Dying still sends a player home, unless they've slept in Halcyon.
+- **Halcyon's ring** stands dark. It lights up for three seconds as someone arrives, and goes dark behind them
+  (`Waygates.darken`, which also puts out the light in worlds from before 0.3.0). Its socket takes no core.
 
 - **Finding the ruin.** Claiming chapter 7's first quest gives a map to the ruined gate. It stands in unexplored land
   500 to 2,500 blocks from spawn: a platform with a broken ring of Waygate Frame and, beside it, an empty socket: a
@@ -247,6 +258,9 @@ quest asks for a Mekanism Teleporter (John's call).
   platform. Then one by one, lowest place first, they lift, tumble through the air and settle into the ring with a
   chime. It takes about six seconds. The moving pieces are block displays that are never saved: if the game stops
   partway, the ring is finished at once.
+- **Falling apart again** (John's ask). Take the core off its socket and the ring goes dark, shudders, and loses about two
+  pieces in five from two blocks up, as the ruin has it (`halcyon/WaygateCollapse`). Half of them come to rest on the
+  platform and the rest shatter. Set the core back and it all pulls itself together again.
 - **Opening the ring.** Once the ring is whole and the core is full, the ring opens. It burns 50,000 FE a tick while
   open, and closes when the core runs dry.
 - **The other side.** Halcyon's gate is always open, and leads back to the home gate, open or not (or to world spawn,
@@ -293,8 +307,8 @@ The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, 
   - Lightning (for show only) strikes the hull as the heart comes out, and a few of the pieces as they land.
   - The falling pieces are block displays, never saved. The ring's shape is shared with the client's renderer in
     `halcyon/MaelstromRing`, so the pieces fall from exactly where they were drawn.
-- **The storms die.** Halcyon's storms die with the heart (`Maelstrom.heartTaken`), so the long way back to the
-  Waygate and home is safe:
+- **The storms die.** Halcyon's storms die with the heart (`Maelstrom.heartTaken`), so the vault and the way
+  home are safe:
   - At once, every tornado ropes out (`/storms dissipate`) and the sky starts to clear. It stays clear for a day
     (24,000 ticks). Weather is shared by every dimension, so it's clear at home too.
   - Seven seconds later, once the ring is down, every storm, earthquake and tsunami still in Halcyon is gone
@@ -1949,12 +1963,12 @@ from the same list of mods.
 
 - **Halcyon** (`halcyon/`; the world itself is data from `tools/gen/halcyon.py`): the dimension with its ground,
   floating islands and their ruins, and endless dusk. Also:
-  - the Waygate (the ruin at home, its Core, and Halcyon's open gate);
+  - the Waygate (the ruin at home, its Core, and Halcyon's one-way gate);
   - the ruined capital and towns with their storm cellars;
   - the Maelstrom's wreck, its storms and Ilse's vault.
 
   Chapter 7's quests give a map to each in turn. Operators can look at and test them with these commands:
-  - `/eternalblade waygate here|travel|info`: build the ruined gate where they stand, cross as if through the gate,
+  - `/eternalblade waygate here|travel|info`: build the ruined gate where they stand, cross either way as if through a gate,
     or show where both gates are.
   - `/eternalblade town here|list|map|signs`: build a town where they stand, list the towns, get a map to the nearest
     one, or point the capital's signposts with arrows.

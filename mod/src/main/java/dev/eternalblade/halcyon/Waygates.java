@@ -32,7 +32,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The two Waygates: the ruined one at home, which a Waygate Core rebuilds, and Halcyon's, which is always open.
+ * The two Waygates: the ruined one at home, which a Waygate Core rebuilds, and Halcyon's, which only lets people in
+ * (John's call: a Mekanism Teleporter is the way home). When the Meridian fled they took its core and burned out its
+ * socket behind them, so its ring stands dark, but for a moment as someone arrives.
  *
  * <p>Claiming chapter 7's Waygate quest runs {@code /eternalblade waygate}, which picks the home gate's place the first
  * time (in unexplored land 500 to 2500 blocks from world spawn, like a dig site) and gives a map to it. The ruin is
@@ -49,6 +51,8 @@ public final class Waygates extends SavedData {
     /** The chunks within this many blocks of the chosen spot have to be loaded before the ruin is built. */
     private static final int REACH = SHIFT + RADIUS;
     private static final int COOLDOWN = 60;
+    /** How long Halcyon's ring stays lit behind someone arriving, in ticks. */
+    private static final int GLOW = 60;
 
     /** A gate: where its platform's middle is, and which way is through its ring. */
     private record Gate(ResourceKey<Level> dimension, BlockPos origin, Direction back, boolean built) {
@@ -72,6 +76,8 @@ public final class Waygates extends SavedData {
 
     private @Nullable Gate home;
     private @Nullable Gate halcyon;
+    /** The server tick Halcyon's ring goes dark again after the last arrival. Not saved: a ring left lit goes dark at once. */
+    private int darkAt;
 
     private Waygates() {
         this(null, null);
@@ -100,13 +106,18 @@ public final class Waygates extends SavedData {
 
     // --- Crossing
 
-    /** A player stepped into an open Waygate in level. */
+    /** A player stepped into the light of a Waygate in level. Halcyon's goes nowhere. */
     public static void travel(ServerPlayer player, ServerLevel level) {
         if (player.isOnPortalCooldown() || player.isPassenger()) return;
         player.setPortalCooldown(COOLDOWN);
+        if (Halcyon.is(level)) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.waygate_halcyon"));
+            return;
+        }
         cross(player, level);
     }
 
+    /** To Halcyon's gate, or (for {@code /eternalblade waygate travel} only) from Halcyon to the one at home. */
     private static void cross(ServerPlayer player, ServerLevel from) {
         MinecraftServer server = from.getServer();
         Waygates data = get(server);
@@ -127,7 +138,10 @@ public final class Waygates extends SavedData {
             player.sendOverlayMessage(Component.translatable("message.eternalblade.halcyon_missing"));
             return;
         }
-        arrive(player, level, data.halcyonGate(level));
+        WaygateRing ring = data.halcyonGate(level);
+        ring.open();
+        data.darkAt = server.getTickCount() + GLOW;
+        arrive(player, level, ring);
     }
 
     private static void arrive(ServerPlayer player, ServerLevel level, WaygateRing ring) {
@@ -156,12 +170,25 @@ public final class Waygates extends SavedData {
         return ring;
     }
 
+    /** Puts out the light in Halcyon's ring once nobody is arriving: in worlds from before 0.3.0, too, where it was always lit. */
+    private void darken(MinecraftServer server) {
+        ServerLevel level = halcyon == null ? null : server.getLevel(halcyon.dimension());
+        if (level == null || server.getTickCount() < darkAt) return;
+        BlockPos pos = halcyon.origin();
+        if (!level.hasChunksAt(pos.getX() - RADIUS, pos.getZ() - RADIUS, pos.getX() + RADIUS, pos.getZ() + RADIUS)) return;
+        WaygateRing ring = halcyon.ring(level);
+        if (!ring.lit()) return;
+        ring.close();
+        level.playSound(null, ring.center(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 2.0f, 0.7f);
+    }
+
     // --- The ruin at home
 
     private static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % 20 != 0) return;
         Waygates data = get(server);
+        data.darken(server);
         Gate home = data.home;
         if (home == null || home.built()) return;
         ServerLevel level = server.getLevel(home.dimension());

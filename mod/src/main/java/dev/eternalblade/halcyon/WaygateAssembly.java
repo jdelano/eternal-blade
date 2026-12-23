@@ -99,7 +99,7 @@ public final class WaygateAssembly {
 
     /** Starts putting the ring back together, unless it's whole or already at it. */
     public static void start(ServerLevel level, WaygateRing ring) {
-        if (busy(level, ring)) return;
+        if (busy(level, ring) || WaygateCollapse.busy(level, ring)) return;
         List<BlockPos> gaps = ring.gaps();
         if (gaps.isEmpty()) {
             ring.repair();
@@ -108,7 +108,6 @@ public final class WaygateAssembly {
         WaygateAssembly assembly = new WaygateAssembly(level, ring);
         RandomSource random = assembly.random;
         List<BlockPos> fallen = new ArrayList<>(ring.fallen());
-        BlockState frame = ModBlocks.WAYGATE_FRAME.get().defaultBlockState();
         // Lowest places first, so the ring climbs back up both sides and closes at the top.
         gaps.sort(Comparator.comparingInt(BlockPos::getY));
         for (int i = 0; i < gaps.size(); i++) {
@@ -124,11 +123,7 @@ public final class WaygateAssembly {
                 for (int tries = 0; tries < 8 && assembly.startsAt(from); tries++) from = ring.rubbleSpot(random);
                 sunk = 0.9f;
             }
-            Display.BlockDisplay display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
-            display.setPos(from.getX(), from.getY(), from.getZ());
-            ((BlockDisplayInvoker) display).eternalblade$setBlockState(frame);
-            ((DisplayInvoker) display).eternalblade$setTransformationInterpolationDuration(2);
-            display.addTag(TAG);
+            Display.BlockDisplay display = display(level, from, TAG);
             Piece piece = new Piece(display, from, gaps.get(i), sunk, SHAKE + i * STAGGER, random);
             assembly.place(piece, assembly.center(piece, sunk), new Quaternionf(), false);
             level.addFreshEntity(display);
@@ -140,6 +135,22 @@ public final class WaygateAssembly {
         level.playSound(null, core.x, core.y, core.z, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 2.0f, 0.5f);
         level.playSound(null, core.x, core.y, core.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 2.0f, 0.5f);
         ACTIVE.add(assembly);
+    }
+
+    /** Stops a ring putting itself together, if it is: pieces not yet in place drop back where they lay. */
+    static void stop(ServerLevel level, WaygateRing ring) {
+        for (Iterator<WaygateAssembly> it = ACTIVE.iterator(); it.hasNext(); ) {
+            WaygateAssembly assembly = it.next();
+            if (assembly.level != level || !assembly.ring.origin().equals(ring.origin())) continue;
+            for (Piece piece : assembly.pieces) {
+                if (piece.landed) continue;
+                piece.display.discard();
+                if (piece.sunk == 0.0f && level.getBlockState(piece.from).isAir()) {
+                    level.setBlock(piece.from, ModBlocks.WAYGATE_FRAME.get().defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
+            it.remove();
+        }
     }
 
     // --- Running
@@ -264,13 +275,27 @@ public final class WaygateAssembly {
         return new Vector3f(piece.from.getX() + 0.5f, piece.from.getY() + 0.5f - sunk, piece.from.getZ() + 0.5f);
     }
 
-    /** Draws a piece with its middle at a point in the world, turned by rotation round its middle. */
     private void place(Piece piece, Vector3f middle, Quaternionf rotation, boolean glide) {
+        place(piece.display, piece.from, middle, rotation, glide);
+    }
+
+    /** A display of a piece of the ring, standing at corner and marked with tag; it still has to be placed and added. */
+    static Display.BlockDisplay display(ServerLevel level, BlockPos corner, String tag) {
+        Display.BlockDisplay display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, level);
+        display.setPos(corner.getX(), corner.getY(), corner.getZ());
+        ((BlockDisplayInvoker) display).eternalblade$setBlockState(ModBlocks.WAYGATE_FRAME.get().defaultBlockState());
+        ((DisplayInvoker) display).eternalblade$setTransformationInterpolationDuration(2);
+        display.addTag(tag);
+        return display;
+    }
+
+    /** Draws a display standing at corner with its middle at a point in the world, turned by rotation round its middle. */
+    static void place(Display.BlockDisplay drawn, BlockPos corner, Vector3f middle, Quaternionf rotation, boolean glide) {
         // The display draws its block from its own corner, turned and then moved: so move it by where the middle should
         // be, less where the turn puts the middle.
-        Vector3f translation = new Vector3f(middle).sub(piece.from.getX(), piece.from.getY(), piece.from.getZ())
+        Vector3f translation = new Vector3f(middle).sub(corner.getX(), corner.getY(), corner.getZ())
                 .sub(rotation.transform(new Vector3f(HALF)));
-        DisplayInvoker display = (DisplayInvoker) piece.display;
+        DisplayInvoker display = (DisplayInvoker) drawn;
         display.eternalblade$setTransformation(new Transformation(translation, rotation, null, null));
         if (glide) display.eternalblade$setTransformationInterpolationDelay(0);
     }

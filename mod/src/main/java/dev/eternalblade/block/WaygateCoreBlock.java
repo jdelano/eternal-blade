@@ -26,7 +26,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The heart of a Waygate. Set on the socket beside the ruined Waygate, it pulls the ring back together, and fed enough
- * power (from chapter 6's reactor) it opens the ring onto Halcyon. Use it to see its charge.
+ * power (from chapter 6's reactor) it opens the ring onto Halcyon. Taken off again, it leaves the ring to fall apart. Use
+ * it to see its charge.
  *
  * <p>It's a violet crystal in a cradle, smaller than a block, so it sits on the socket's seat. Whoever sets it down
  * is told at once whether it's on a socket.
@@ -83,7 +84,7 @@ public class WaygateCoreBlock extends BaseEntityBlock {
 
     @Override
     protected void affectNeighborsAfterRemoval(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        WaygateCoreBlockEntity.closeRingAt(level, pos);
+        WaygateCoreBlockEntity.collapseRingAt(level, pos);
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 }

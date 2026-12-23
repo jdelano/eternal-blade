@@ -12,6 +12,7 @@ import dev.eternalblade.compat.mekanism.ReactorCores;
 import dev.eternalblade.compat.mekanism.RadiationShielding;
 import dev.eternalblade.compat.mekanism.SpaceModule;
 import dev.eternalblade.compat.undergarden.InfectionCures;
+import dev.eternalblade.compat.waystones.HalcyonWarps;
 import dev.eternalblade.breach.AdaWorkshop;
 import dev.eternalblade.fold.Fold;
 import dev.eternalblade.fold.FoldGateBlockEntity;
@@ -27,6 +28,7 @@ import dev.eternalblade.halcyon.Maelstrom;
 import dev.eternalblade.halcyon.MaelstromCollapse;
 import dev.eternalblade.halcyon.Towns;
 import dev.eternalblade.halcyon.WaygateAssembly;
+import dev.eternalblade.halcyon.WaygateCollapse;
 import dev.eternalblade.halcyon.Waygates;
 import dev.eternalblade.registry.ModAttachments;
 import dev.eternalblade.registry.ModBlockEntities;
@@ -105,6 +107,9 @@ public final class EternalBlade {
         VaultSites.register(NeoForge.EVENT_BUS);
         Waygates.register(NeoForge.EVENT_BUS);
         WaygateAssembly.register(NeoForge.EVENT_BUS);
+        WaygateCollapse.register(NeoForge.EVENT_BUS);
+        // Waystones is only compiled against, so only when it's there.
+        if (ModList.get().isLoaded("waystones")) HalcyonWarps.register(modBus);
         Towns.register(NeoForge.EVENT_BUS);
         Maelstrom.register(NeoForge.EVENT_BUS);
         MaelstromCollapse.register(NeoForge.EVENT_BUS);

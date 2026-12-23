@@ -77,10 +77,116 @@
 			]
 		},
 		{
-			id: "7648005F9C791634",
+			id: "2917F5610905CA7C",
 			x: 8.75,
 			y: 0,
-			dependencies: ["4676EA75E46A1660", "1562043D7FA13A90"],
+			dependencies: ["4676EA75E46A1660", "24569AAB8C6DDD3F", "18616B7EF3FB460C"],
+			icon: {
+				id: "mekanism:teleporter",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "07AF175C03FCB0B0",
+					type: "item",
+					item: {
+						id: "mekanism:teleporter",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "2F9063768B292262",
+					type: "item",
+					item: {
+						id: "mekanism:teleporter_frame",
+						count: 1
+					},
+					count: 9,
+					consume_items: false
+				},
+				{
+					id: "7942355C0BC1E4F6",
+					type: "item",
+					item: {
+						id: "mekanism:upgrade_anchor",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "445D74B6C9B365B4",
+					type: "item",
+					item: {
+						id: "mekanism:teleportation_core",
+						count: 1
+					}
+				},
+				{
+					id: "664EFEBBC082E92B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "702DB1582C4253F7",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "2A936E629D1BFC9F",
+			x: 10.5,
+			y: 0,
+			dependencies: ["2917F5610905CA7C"],
+			tasks: [
+				{
+					id: "00B29AD9D85F986D",
+					type: "item",
+					item: {
+						id: "mekanism:portable_teleporter",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "52B5BAC3A925F161",
+					type: "item",
+					item: {
+						id: "mekanism:energy_tablet",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "72B719D4891B6127",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "40A9EF9E95F3D4FB",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "7648005F9C791634",
+			x: 12.25,
+			y: 0,
+			dependencies: ["2A936E629D1BFC9F", "1562043D7FA13A90"],
 			tasks: [
 				{
 					id: "4E5E98B654AE3E43",
@@ -124,7 +230,7 @@
 		},
 		{
 			id: "2B979AF508BE6855",
-			x: 10.5,
+			x: 14,
 			y: 0,
 			size: 1.25,
 			dependencies: ["7648005F9C791634"],
@@ -166,7 +272,7 @@
 		},
 		{
 			id: "1367806E66AE29C9",
-			x: 12.25,
+			x: 15.75,
 			y: 0,
 			dependencies: ["2B979AF508BE6855"],
 			tasks: [
@@ -208,7 +314,7 @@
 		},
 		{
 			id: "5BE45B7FD75E102C",
-			x: 12.25,
+			x: 15.75,
 			y: 1.5,
 			dependencies: ["1367806E66AE29C9"],
 			tasks: [
@@ -250,7 +356,7 @@
 		},
 		{
 			id: "0F14C3B973F2B5C7",
-			x: 14,
+			x: 17.5,
 			y: 1.5,
 			dependencies: ["5BE45B7FD75E102C"],
 			icon: {
@@ -291,7 +397,7 @@
 		},
 		{
 			id: "182156CE436DDDB2",
-			x: 21,
+			x: 24.5,
 			y: 0,
 			dependencies: ["5C120DFA2A693499"],
 			icon: {
@@ -344,7 +450,7 @@
 		},
 		{
 			id: "190A90C39AE79C7D",
-			x: 17.5,
+			x: 21,
 			y: -3,
 			dependencies: ["5E824F4321C5C451"],
 			tasks: [
@@ -387,7 +493,7 @@
 		},
 		{
 			id: "5F2D02CF675FB89C",
-			x: 17.5,
+			x: 21,
 			y: -1.5,
 			dependencies: ["5E824F4321C5C451"],
 			tasks: [
@@ -429,7 +535,7 @@
 		},
 		{
 			id: "2AECF417F719B07D",
-			x: 17.5,
+			x: 21,
 			y: 0,
 			dependencies: ["5E824F4321C5C451"],
 			tasks: [
@@ -471,7 +577,7 @@
 		},
 		{
 			id: "2599DF57625FA344",
-			x: 17.5,
+			x: 21,
 			y: 1.5,
 			dependencies: ["5E824F4321C5C451"],
 			tasks: [
@@ -514,7 +620,7 @@
 		},
 		{
 			id: "0C396C6C9E04B15F",
-			x: 17.5,
+			x: 21,
 			y: 3,
 			dependencies: ["5E824F4321C5C451"],
 			icon: {
@@ -564,7 +670,7 @@
 		},
 		{
 			id: "777984D8F35F2F27",
-			x: 14,
+			x: 17.5,
 			y: 0,
 			dependencies: ["1367806E66AE29C9"],
 			icon: {
@@ -617,7 +723,7 @@
 		},
 		{
 			id: "5C120DFA2A693499",
-			x: 19.25,
+			x: 22.75,
 			y: 0,
 			dependencies: ["190A90C39AE79C7D", "5F2D02CF675FB89C", "2AECF417F719B07D", "2599DF57625FA344", "0C396C6C9E04B15F", "3E7F61C4F19811F1"],
 			tasks: [
@@ -660,7 +766,7 @@
 		},
 		{
 			id: "070476C941A48577",
-			x: 22.75,
+			x: 26.25,
 			y: 0,
 			size: 1.25,
 			dependencies: ["182156CE436DDDB2", "11D717A2248E3538", "0BE2AC2FA86F0A37", "73FF6EC9B08CD53C"],
@@ -702,7 +808,7 @@
 		},
 		{
 			id: "0CD30283D3FACB0B",
-			x: 22.75,
+			x: 26.25,
 			y: -1.75,
 			dependencies: ["070476C941A48577"],
 			optional: true,
@@ -744,7 +850,7 @@
 		},
 		{
 			id: "5E824F4321C5C451",
-			x: 15.75,
+			x: 19.25,
 			y: 0,
 			shape: "diamond",
 			dependencies: ["777984D8F35F2F27"],
@@ -787,7 +893,7 @@
 		},
 		{
 			id: "5A610DCF250D2B86",
-			x: 25,
+			x: 28.5,
 			y: 0,
 			shape: "gear",
 			size: 2,
@@ -843,7 +949,7 @@
 		},
 		{
 			id: "5608A335D3E9C4C6",
-			x: 27.25,
+			x: 30.75,
 			y: 0,
 			shape: "diamond",
 			size: 1.5,
@@ -887,7 +993,7 @@
 		},
 		{
 			id: "0CD68AB99B8D5F6D",
-			x: 29.75,
+			x: 33.25,
 			y: 0,
 			shape: "hexagon",
 			size: 2.5,
@@ -926,7 +1032,7 @@
 		},
 		{
 			id: "18D8B41B84112169",
-			x: 24.5,
+			x: 28,
 			y: -2.25,
 			dependencies: ["070476C941A48577"],
 			optional: true,

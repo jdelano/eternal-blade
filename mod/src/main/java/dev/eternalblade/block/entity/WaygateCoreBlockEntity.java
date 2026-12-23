@@ -3,6 +3,7 @@ package dev.eternalblade.block.entity;
 import dev.eternalblade.block.WaygateSocketBlock;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.halcyon.WaygateAssembly;
+import dev.eternalblade.halcyon.WaygateCollapse;
 import dev.eternalblade.halcyon.WaygateRing;
 import dev.eternalblade.registry.ModBlockEntities;
 import dev.eternalblade.registry.ModBlocks;
@@ -28,7 +29,9 @@ import org.jspecify.annotations.Nullable;
  * together ({@link WaygateAssembly}). It takes power on any side, as fast as it comes. Once full it opens the ring; the
  * open ring draws {@link #UPKEEP} FE a tick, and closes when the charge runs out.
  *
- * <p>Halcyon's own Waygate is always open, from the Meridian's side, so a core there does nothing.
+ * <p>Take it off its socket and the ring falls back into ruin ({@link WaygateCollapse}).
+ *
+ * <p>Halcyon's own Waygate only lets people in, and its socket is burned out, so a core there does nothing.
  */
 public class WaygateCoreBlockEntity extends BlockEntity {
     public static final int CAPACITY = 5_000_000;
@@ -58,7 +61,7 @@ public class WaygateCoreBlockEntity extends BlockEntity {
             return;
         }
         // A ring with pieces missing pulls itself together first (checked once a second), and opens only once whole.
-        if (WaygateAssembly.busy(server, ring)) return;
+        if (WaygateAssembly.busy(server, ring) || WaygateCollapse.busy(server, ring)) return;
         if (level.getGameTime() % 20 == 0 && !ring.gaps().isEmpty()) {
             WaygateAssembly.start(server, ring);
             return;
@@ -73,7 +76,7 @@ public class WaygateCoreBlockEntity extends BlockEntity {
                 core.energy.set(0);
                 core.setOpen(server, ring, false);
             }
-        } else if (stored >= CAPACITY) {
+        } else if (stored >= CAPACITY && ring.gaps().isEmpty()) {
             core.setOpen(server, ring, true);
         }
     }
@@ -106,11 +109,13 @@ public class WaygateCoreBlockEntity extends BlockEntity {
         return WaygateRing.forSocket(level, core.below(), socket.getValue(WaygateSocketBlock.FACING));
     }
 
-    /** Closes the ring a core at pos drove, once the core is gone. */
-    public static void closeRingAt(ServerLevel level, BlockPos core) {
+    /** Closes the ring a core at pos drove, once the core is gone, and brings it down. */
+    public static void collapseRingAt(ServerLevel level, BlockPos core) {
         if (Halcyon.is(level)) return;
         WaygateRing ring = ring(level, core);
-        if (ring != null) ring.close();
+        if (ring == null) return;
+        ring.close();
+        WaygateCollapse.start(level, ring);
     }
 
     public Component status() {
