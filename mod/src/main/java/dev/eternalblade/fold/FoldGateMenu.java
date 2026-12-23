@@ -1,7 +1,6 @@
 package dev.eternalblade.fold;
 
 import dev.eternalblade.registry.ModBlocks;
-import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.registry.ModMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,7 +33,7 @@ public class FoldGateMenu extends AbstractContainerMenu {
         this(id, inventory, new ItemStacksResourceHandler(1) {
             @Override
             public boolean isValid(int index, ItemResource resource) {
-                return resource.is(ModItems.FOLD_COORDINATES.get());
+                return FoldGateBlockEntity.isCard(resource);
             }
 
             @Override

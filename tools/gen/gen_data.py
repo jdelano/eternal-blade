@@ -92,6 +92,12 @@ lang.update({
     f"item.{NS}.coin.lore.2": "Spend them at the Exchange, the last chapter of your quest book.",
     f"item.{NS}.entropys_core": "Entropy's Core",
     f"item.{NS}.entropys_core.lore.1": "A piece of Entropy, broken off.",
+    f"item.{NS}.outer_fold_coordinates": "Outer Fold Coordinates",
+    f"item.{NS}.outer_fold_coordinates.lore.1": "Where the arena's sealed wall ends, and what lies past it.",
+    f"item.{NS}.outer_fold_coordinates.lore.2": "Put them in the Fold Gate in place of the Fold Coordinates.",
+    f"item.{NS}.entropy_core_shard": "Entropy Core Shard",
+    f"item.{NS}.entropy_core_shard.lore.1": "From the ruins of the Outer Fold.",
+    f"item.{NS}.entropy_core_shard.lore.2": "Eight round an Eternium Ingot make one of Entropy's Cores.",
     f"block.{NS}.meridian_stone": "Meridian Stone",
     f"block.{NS}.meridian_bricks": "Meridian Bricks",
     f"block.{NS}.eternium_block": "Block of Eternium",
@@ -262,12 +268,12 @@ for n, line in enumerate(["Sixteen make the Fold Gate: a ring 5 by 5, corners", 
                           "Controller is the middle of the bottom row."], 1):
     lang[f"block.{NS}.eternium_frame.lore.{n}"] = line
 lang[f"block.{NS}.fold_gate_controller"] = "Fold Gate Controller"
-for n, line in enumerate(["The middle of the bottom row of the Fold Gate's frame.", "Use the Fold Coordinates on it; it takes FE on any side.",
+for n, line in enumerate(["The middle of the bottom row of the Fold Gate's frame.", "Use Fold Coordinates on it; it takes FE on any side.",
                           "It opens at 90B FE, and takes 4M FE a tick to stay open."], 1):
     lang[f"block.{NS}.fold_gate_controller.lore.{n}"] = line
 lang.update({
-    f"message.{NS}.gate.card_in": "The Fold Coordinates click into the controller's slot.",
-    f"message.{NS}.gate.card_full": "The controller already holds the Fold Coordinates.",
+    f"message.{NS}.gate.card_in": "The %s click into the controller's slot.",
+    f"message.{NS}.gate.card_full": "The controller already holds a set of coordinates. Take them out first.",
     f"message.{NS}.gate.status.no_frame": "The Fold Gate's frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s. The controller is the middle of its bottom row.",
     f"message.{NS}.gate.status.no_frame.unknown": "The Fold Gate's frame isn't whole. The controller is the middle of its bottom row.",
     f"message.{NS}.gate.part.frame": "an Eternium Frame is missing",
@@ -277,20 +283,22 @@ lang.update({
     f"message.{NS}.gate.status.time": "About %s to go.",
     f"message.{NS}.gate.status.open": "The Fold Gate is open. It takes %1$s a tick; %2$s a tick is coming in, and it holds %3$s of a %4$s reserve.",
     f"message.{NS}.gate.opened": "The Fold Gate opens.",
+    f"message.{NS}.gate.opened_out": "The Fold Gate opens, on the far side of the arena's wall.",
     f"message.{NS}.gate.failing": "The Fold Gate is losing power: it collapses in about %s seconds!",
     f"message.{NS}.gate.closed.power": "The Fold Gate collapses: its power ran short!",
     f"message.{NS}.gate.closed.frame": "The Fold Gate collapses: its frame is broken!",
-    f"message.{NS}.gate.closed.card": "The Fold Gate closes: the Fold Coordinates were taken out.",
+    f"message.{NS}.gate.closed.card": "The Fold Gate closes: its coordinates were taken out.",
     f"message.{NS}.gate.closed.broken": "The Fold Gate collapses: its controller is broken!",
     f"message.{NS}.gate.thrown_out": "The Fold throws you out through the Gate.",
     f"message.{NS}.gate.entropy_recovers": "With no one left in the Fold, Entropy recovers its strength.",
     f"message.{NS}.gate.entropy_falls_apart": "With no one left in the Fold to fight it, Entropy falls apart again.",
     f"message.{NS}.gate.entropy_reforms": "The Fold Gate opens, and on the other side the surge pulls Entropy back together.",
     f"message.{NS}.fold.core": "A piece of Entropy breaks off into your hands: Entropy's Core (%s).",
+    f"message.{NS}.fold.outer_coordinates": "Something else comes away with it: coordinates, for a place just outside the arena's wall. The Fold Gate can take them.",
+    f"message.{NS}.outer_fold.caught": "The Outer Fold folds back on itself, and you're at the landing again.",
     f"message.{NS}.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",
     f"message.{NS}.fold.no_power": "The Fold is sealed: no power from outside reaches this here. Only an Uplink gets through.",
     # The controller's screen (client/FoldGateScreen).
-    f"gui.{NS}.gate.card": "Fold Coordinates",
     f"gui.{NS}.gate.card.empty": "Put the Fold Coordinates here",
     f"gui.{NS}.gate.status.open": "The Gate is open. Keep the power coming, or it collapses and throws everyone out.",
     f"gui.{NS}.gate.status.frame": "The frame isn't whole (%1$s to fix): %2$s at %3$s, %4$s, %5$s.",
@@ -524,6 +532,7 @@ lang.update({
 # The Fold (fold/Fold, FoldArena and FoldBuilder): its blocks, its crystals, and the fight's messages and bar.
 lang.update({
     f"dimension.{NS}.fold": "The Fold",
+    f"dimension.{NS}.outer_fold": "The Outer Fold",
     f"block.{NS}.fold_stone": "Fold Stone",
     f"block.{NS}.fold_bricks": "Fold Stone Bricks",
     f"block.{NS}.fold_rift": "Fold Rift",
@@ -972,6 +981,8 @@ def creative(name, ingredients, result, mods):
     write(f"data/{NS}/recipe/creative/{name}.json", {"neoforge:conditions": cond("mysticalagradditions", *mods),
           "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients,
           "result": result if isinstance(result, dict) else {"id": result}})
+# Entropy's Core the other way: from the shards the Outer Fold's ruins keep (tools/gen/outer_fold.py).
+shaped("entropys_core", ["SSS", "SIS", "SSS"], {"S": f"{NS}:entropy_core_shard", "I": f"{NS}:eternium_ingot"}, CORE)
 creative("creative_essence", [CORE, "mysticalagradditions:insanium_block"], ESSENCE, ())
 for name, result, made_from, mods in CREATIVE_RECIPES:
     creative(name, [ESSENCE, made_from], result, mods)
@@ -1174,6 +1185,24 @@ chest_table("bunker_supplies", [{"rolls": {"type": "minecraft:uniform", "min": 3
     counted("minecraft:redstone", 2, 4, 12), counted(f"{NS}:coin", 2, 2, 5), counted("minecraft:torch", 1, 8, 16),
     counted("minecraft:paper", 1, 2, 6)]}])
 
+# The Outer Fold's ruins (tools/gen/outer_fold.py): core shards in the one chest at the heart of each, more in the bigger
+# ruins; the larger ones have a second chest or two of supplies besides. Eight shards and an Eternium Ingot make a Core,
+# so with the ruins as common as they are, a Core takes a player five or six of them.
+def chance(p, *entries):
+    return {"rolls": 1, "conditions": [{"condition": "minecraft:random_chance", "chance": p}], "entries": list(entries)}
+def some(item, lo, hi):
+    return {"rolls": 1, "entries": [counted(item, 1, lo, hi)]}
+SHARD, INGOT, PEARL = f"{NS}:entropy_core_shard", f"{NS}:eternium_ingot", "storms:charged_ender_pearl"
+PELLET, INSANIUM = "mekanism:pellet_antimatter", "mysticalagradditions:insanium_essence"
+chest_table("outer_ruin_small", [chance(0.5, counted(SHARD, 1, 1, 1)), some(INGOT, 1, 2), some(PEARL, 2, 4)])
+chest_table("outer_ruin_mid", [some(SHARD, 1, 2), some(INGOT, 2, 4), some(PELLET, 1, 3), some(INSANIUM, 2, 4)])
+chest_table("outer_ruin_large", [some(SHARD, 3, 4), some(INGOT, 4, 8), some(PELLET, 3, 6), some(INSANIUM, 6, 12), some(PEARL, 4, 8),
+                                 chance(0.25, counted(f"{NS}:arc_blade_unit", 1, 1, 1)), chance(0.1, counted(CORE, 1, 1, 1))])
+chest_table("outer_ruin_stores", [some(INGOT, 1, 2), {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 3}, "entries": [
+    counted(PEARL, 3, 2, 4), counted("minecraft:nether_star", 1, 1, 1), counted("minecraft:netherite_ingot", 2, 1, 3),
+    counted("minecraft:enchanted_golden_apple", 1, 1, 1), counted("minecraft:totem_of_undying", 2, 1, 1),
+    counted("minecraft:experience_bottle", 3, 16, 32), counted("mekanism:pellet_polonium", 2, 4, 8)]}])
+
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
     + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal", f"{NS}:archive_lock", f"{NS}:meridian_hatch"] \
@@ -1349,6 +1378,10 @@ halcyon.write_world(write, NS)
 import fold
 fold.write_world(write, NS)
 
+# --- The Outer Fold, past the arena's wall: islands, ruins and the ruins' blocks (tools/gen/outer_fold.py)
+import outer_fold
+outer_fold.write_world(write, NS, ROOT)
+
 # --- Codex: one hidden advancement per square, and the Patchouli book they unlock
 def adv(path, parent, item, criteria_item, hidden, title_key, desc_key, background=None):
     display = {"icon": {"id": item}, "title": {"translate": title_key}, "description": {"translate": desc_key},
@@ -1428,7 +1461,8 @@ flat_item("final_journal", "journal_ada")
 flat_item("legend", "legend")
 for eid in ENTROPY_MOBS:
     flat_item(f"{eid}_spawn_egg")
-for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core", "coin",
+for iid in ["eternium_blend", "eternium_ingot", "relic_core", "fold_coordinates", "forge_plans", "stabilizer_plans", "entropys_core",
+            "outer_fold_coordinates", "entropy_core_shard", "coin",
             "space_module", "advanced_space_module", "arc_blade_unit", "warden_tendril"] + list(LATER) + TOOLS:
     flat_item(iid, parent="minecraft:item/handheld" if iid in ["eternal_blade"] + TOOLS else "minecraft:item/generated")
 # The Eternal Armor as worn: its textures are drawn in eternium_art.py (textures/entity/equipment/).

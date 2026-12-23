@@ -1,0 +1,23 @@
+{
+  "type": "eternalblade:outer_ruin",
+  "biomes": "eternalblade:outer_fold",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "ruins": [
+    {
+      "template": "eternalblade:outer_fold/small_ring",
+      "depth": 12
+    },
+    {
+      "template": "eternalblade:outer_fold/small_tower",
+      "depth": 12
+    },
+    {
+      "template": "eternalblade:outer_fold/small_arch",
+      "depth": 13
+    }
+  ],
+  "clear_x": 40,
+  "clear_z": 56,
+  "clear": 130
+}

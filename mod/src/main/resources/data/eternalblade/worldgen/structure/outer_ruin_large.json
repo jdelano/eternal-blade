@@ -1,0 +1,19 @@
+{
+  "type": "eternalblade:outer_ruin",
+  "biomes": "eternalblade:outer_fold",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "ruins": [
+    {
+      "template": "eternalblade:outer_fold/large_citadel",
+      "depth": 37
+    },
+    {
+      "template": "eternalblade:outer_fold/large_spire",
+      "depth": 31
+    }
+  ],
+  "clear_x": 40,
+  "clear_z": 56,
+  "clear": 130
+}

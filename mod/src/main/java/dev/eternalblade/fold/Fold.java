@@ -53,17 +53,20 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>The Fold is sealed: every other move into it or out of it that goes through NeoForge's travel event (Mekanism
  * teleporters, Waystones, {@code /home}, a Nether portal built inside) is cancelled. Players in creative or spectator
- * mode pass, for testing. Nor does power get in: blocks that share theirs across dimensions can't be set down inside
+ * mode pass, for testing. Moves that stay inside (an ender pearl's) are no business of the seal's. The {@link OuterFold},
+ * outside the arena's wall, is behind the same seal, and the Gate goes there with the Outer Fold Coordinates in it.
+ * Nor does power get in: blocks that share theirs across dimensions can't be set down inside
  * ({@link #NO_POWER_THROUGH}), and Flux Networks' and Powah's wireless charging pass over anyone in there
- * ({@code mixin.compat.fluxnetworks}, {@code mixin.compat.powah}). Only the Uplink reaches through, to the Dynamo Heart. For game masters, commands also take players in and out ({@code /eternalblade fold enter},
- * {@code leave}, {@code reset [story]} and {@code info}), {@code /eternalblade gate charge} fills the Gates nearby, and
+ * ({@code mixin.compat.fluxnetworks}, {@code mixin.compat.powah}). Only the Uplink reaches through, to the Dynamo Heart.
+ * For game masters, commands also take players in and out ({@code /eternalblade fold enter}, {@code outer}, {@code leave},
+ * {@code reset [story]} and {@code info}), {@code /eternalblade gate charge} fills the Gates nearby, and
  * {@code /eternalblade breach charge|finish} fills the Breach Stabilizers nearby or finishes their readings.
  */
 public final class Fold {
     public static final ResourceKey<Level> FOLD = EternalArmor.FOLD;
     /** Blocks that would bring power through the seal, from networks that share it across dimensions (a data tag). */
     private static final TagKey<Block> NO_POWER_THROUGH = TagKey.create(Registries.BLOCK, EternalBlade.id("no_power_through_the_seal"));
-    private static final int COOLDOWN = 60;
+    static final int COOLDOWN = 60;
     /** Set while the Fold moves a player itself, so the seal lets it through. */
     private static boolean passing;
 
@@ -71,6 +74,15 @@ public final class Fold {
 
     public static boolean is(Level level) {
         return level.dimension().equals(FOLD);
+    }
+
+    /** Whether {@code level} is behind the seal: the Fold itself, or the {@link OuterFold} round it. */
+    public static boolean sealed(Level level) {
+        return sealed(level.dimension());
+    }
+
+    private static boolean sealed(ResourceKey<Level> dimension) {
+        return dimension.equals(FOLD) || dimension.equals(OuterFold.OUTER_FOLD);
     }
 
     public static void register(IEventBus bus) {
@@ -90,14 +102,15 @@ public final class Fold {
 
     /** Takes a player into the Fold (a game master's command), through Ada's lock, building the arena first if it isn't. */
     public static boolean enter(ServerPlayer player) {
-        if (!is(player.level())) player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(player.level().dimension(), player.blockPosition()));
+        if (!sealed(player.level())) player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(player.level().dimension(), player.blockPosition()));
         player.removeData(ModAttachments.FOLD_GATE);
         return arrive(player);
     }
 
     /**
-     * A player walked into an open Fold Gate's field at {@code field}: they go in, and will come back out in front of
-     * the Gate, on the side they came from. A field no open Gate holds is a stray, and goes.
+     * A player walked into an open Fold Gate's field at {@code field}: they go in, to the Fold or the Outer Fold,
+     * whichever the coordinates in the Gate lead to, and will come back out in front of the Gate, on the side they came
+     * from. A field no open Gate holds is a stray, and goes.
      */
     public static void enterThrough(ServerPlayer player, ServerLevel level, BlockPos field) {
         if (player.isOnPortalCooldown() || player.isPassenger()) return;
@@ -117,7 +130,8 @@ public final class Fold {
         BlockPos out = low.relative(back);
         player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(level.dimension(), out));
         player.setData(ModAttachments.FOLD_GATE, GlobalPos.of(level.dimension(), gate.getBlockPos()));
-        arrive(player);
+        if (gate.leadsOut()) OuterFold.arrive(player);
+        else arrive(player);
     }
 
     /** The open Gate whose field takes in {@code field}, if any: its controller is on the frame round it. */
@@ -153,15 +167,15 @@ public final class Fold {
         leave(player);
     }
 
-    /** Takes a player out of the Fold to where they came in from, or to their spawn if that's gone. */
+    /** Takes a player out of the Fold, or the Outer Fold, to where they came in from, or to their spawn if that's gone. */
     public static void leave(ServerPlayer player) {
-        if (!is(player.level())) return;
+        if (!sealed(player.level())) return;
         MinecraftServer server = player.level().getServer();
         player.removeData(ModAttachments.FOLD_GATE);
         if (player.hasData(ModAttachments.FOLD_RETURN)) {
             GlobalPos back = player.getData(ModAttachments.FOLD_RETURN);
             ServerLevel level = server.getLevel(back.dimension());
-            if (level != null && !is(level)) {
+            if (level != null && !sealed(level)) {
                 pass(() -> player.teleportTo(level, back.pos().getX() + 0.5, back.pos().getY(), back.pos().getZ() + 0.5, Set.of(),
                         player.getYRot(), player.getXRot(), false));
                 player.setPortalCooldown(COOLDOWN);
@@ -173,7 +187,7 @@ public final class Fold {
         player.setPortalCooldown(COOLDOWN);
     }
 
-    private static void pass(Runnable move) {
+    static void pass(Runnable move) {
         passing = true;
         try {
             move.run();
@@ -184,30 +198,28 @@ public final class Fold {
 
     // --- The Gate
 
-    /** The players in the Fold who came through the Gate at {@code gate}. */
+    /** The players in the Fold and the Outer Fold who came through the Gate at {@code gate}. */
     public static List<ServerPlayer> travelers(MinecraftServer server, GlobalPos gate) {
-        ServerLevel fold = level(server);
-        if (fold == null) return List.of();
         List<ServerPlayer> list = new ArrayList<>();
-        for (ServerPlayer player : fold.players()) {
-            if (gate.equals(player.getExistingDataOrNull(ModAttachments.FOLD_GATE))) list.add(player);
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (sealed(player.level()) && gate.equals(player.getExistingDataOrNull(ModAttachments.FOLD_GATE))) list.add(player);
         }
         return list;
     }
 
     /**
-     * The Gate at {@code gate} closed: the Fold throws out everyone who came through it. If no one is left fighting in
-     * there, Entropy recovers.
+     * The Gate at {@code gate} closed: the Fold throws out everyone who came through it. If it led to Entropy (it
+     * didn't {@code leadOut} to the Outer Fold) and no one is left fighting in there, Entropy recovers.
      */
-    static void gateClosed(MinecraftServer server, GlobalPos gate, FoldGateBlockEntity.Reason reason) {
-        ServerLevel fold = level(server);
-        if (fold == null) return;
+    static void gateClosed(MinecraftServer server, GlobalPos gate, FoldGateBlockEntity.Reason reason, boolean leadOut) {
         List<ServerPlayer> out = travelers(server, gate);
         for (ServerPlayer player : out) {
             player.sendSystemMessage(reason.message());
             player.sendSystemMessage(Component.translatable("message.eternalblade.gate.thrown_out"));
             leave(player);
         }
+        ServerLevel fold = level(server);
+        if (leadOut || fold == null) return;
         boolean anyone = fold.players().stream().anyMatch(p -> !p.isSpectator() && !p.isCreative());
         if (anyone) return;
         FoldArena arena = FoldArena.get(fold);
@@ -218,8 +230,8 @@ public final class Fold {
     }
 
     /**
-     * A Fold Gate opened: once Ada is out and Entropy has fallen, the surge pulls Entropy back together for a rematch.
-     * Returns whether it did.
+     * A Fold Gate opened to the Fold: once Ada is out and Entropy has fallen, the surge pulls Entropy back together for
+     * a rematch. Returns whether it did.
      */
     static boolean gateOpened(MinecraftServer server) {
         ServerLevel fold = level(server);
@@ -228,10 +240,9 @@ public final class Fold {
 
     // --- The seal
 
-    /** Every move into or out of the Fold but its own is cancelled, except a player's in creative or spectator mode. */
-    /** Nothing that shares its power across dimensions can be set down in the Fold, but in creative mode, for testing. */
+    /** Nothing that shares its power across dimensions can be set down behind the seal, but in creative mode, for testing. */
     private static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (!(event.getLevel() instanceof Level level) || !is(level) || !event.getPlacedBlock().is(NO_POWER_THROUGH)) return;
+        if (!(event.getLevel() instanceof Level level) || !sealed(level) || !event.getPlacedBlock().is(NO_POWER_THROUGH)) return;
         if (event.getEntity() instanceof Player player) {
             if (player.hasInfiniteMaterials()) return;
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.no_power"));
@@ -239,10 +250,13 @@ public final class Fold {
         event.setCanceled(true);
     }
 
+    /** Every move in or out through the seal but its own is cancelled, except a player's in creative or spectator mode. */
     private static void onTravel(EntityTravelToDimensionEvent event) {
         if (passing) return;
         Entity entity = event.getEntity();
-        if (!is(entity.level()) && !event.getDimension().equals(FOLD)) return;
+        ResourceKey<Level> from = entity.level().dimension(), to = event.getDimension();
+        // The game asks about a teleport inside one dimension too (an ender pearl's, say): that goes through no seal.
+        if (from.equals(to) || !sealed(from) && !sealed(to)) return;
         if (entity instanceof Player player && (player.isCreative() || player.isSpectator())) return;
         event.setCanceled(true);
         if (entity instanceof ServerPlayer player) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.sealed"));
@@ -257,7 +271,9 @@ public final class Fold {
     }
 
     private static void onLevelTick(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level && is(level)) FoldArena.get(level).tick(level);
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        if (is(level)) FoldArena.get(level).tick(level);
+        else if (OuterFold.is(level)) OuterFold.tick(level);
     }
 
     // --- The ending, for whoever was there when Ada walked out, once they're out too
@@ -295,6 +311,10 @@ public final class Fold {
                                 .executes(context -> enter(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
                                         .executes(context -> enter(EntityArgument.getPlayers(context, "targets")))))
+                        .then(Commands.literal("outer")
+                                .executes(context -> enterOuter(List.of(context.getSource().getPlayerOrException())))
+                                .then(Commands.argument("targets", EntityArgument.players())
+                                        .executes(context -> enterOuter(EntityArgument.getPlayers(context, "targets")))))
                         .then(Commands.literal("leave")
                                 .executes(context -> leave(List.of(context.getSource().getPlayerOrException())))
                                 .then(Commands.argument("targets", EntityArgument.players())
@@ -319,6 +339,14 @@ public final class Fold {
         int count = 0;
         for (ServerPlayer player : players) {
             if (enter(player)) count++;
+        }
+        return count;
+    }
+
+    private static int enterOuter(Collection<ServerPlayer> players) {
+        int count = 0;
+        for (ServerPlayer player : players) {
+            if (OuterFold.enter(player)) count++;
         }
         return count;
     }

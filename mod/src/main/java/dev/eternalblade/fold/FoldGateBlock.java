@@ -2,7 +2,6 @@ package dev.eternalblade.fold;
 
 import com.mojang.serialization.MapCodec;
 import dev.eternalblade.registry.ModBlockEntities;
-import dev.eternalblade.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -26,6 +25,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -72,14 +72,15 @@ public class FoldGateBlock extends BaseEntityBlock {
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
-        if (!stack.is(ModItems.FOLD_COORDINATES.get())) return InteractionResult.PASS;
+        if (!FoldGateBlockEntity.isCard(ItemResource.of(stack))) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof FoldGateBlockEntity gate)) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {
+            Component name = stack.getHoverName();
             if (gate.insertCard(stack)) {
                 stack.consume(1, player);
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 0.6F);
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 0.5F);
-                player.sendSystemMessage(Component.translatable("message.eternalblade.gate.card_in"));
+                player.sendSystemMessage(Component.translatable("message.eternalblade.gate.card_in", name));
                 player.sendSystemMessage(gate.status(server));
             } else {
                 player.sendOverlayMessage(Component.translatable("message.eternalblade.gate.card_full"));

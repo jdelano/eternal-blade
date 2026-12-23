@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 709114823,
+    "separation": 5,
+    "spacing": 9
+  },
+  "structures": [
+    {
+      "structure": "eternalblade:outer_ruin_small",
+      "weight": 50
+    },
+    {
+      "structure": "eternalblade:outer_ruin_mid",
+      "weight": 35
+    },
+    {
+      "structure": "eternalblade:outer_ruin_large",
+      "weight": 15
+    }
+  ]
+}

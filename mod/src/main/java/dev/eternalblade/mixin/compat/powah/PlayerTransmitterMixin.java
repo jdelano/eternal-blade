@@ -23,6 +23,6 @@ public abstract class PlayerTransmitterMixin {
             at = @At(value = "INVOKE", target = "Ljava/util/Optional;isPresent()Z"),
             require = 0)
     private boolean eternalblade$notThroughTheSeal(Optional<?> bound, Level level) {
-        return bound.isPresent() && !(bound.get() instanceof ServerPlayer player && Fold.is(player.level()) && player.level() != level);
+        return bound.isPresent() && !(bound.get() instanceof ServerPlayer player && Fold.sealed(player.level()) && player.level() != level);
     }
 }

@@ -1,7 +1,7 @@
 #The dimensions with storms, earthquakes, tsunamis and floods, by their IDs, like "minecraft:overworld".
 #"somemod:*" takes in every dimension a mod adds, and "*" every dimension, but these two only take in
 #dimensions with an open sky: not the Nether or the End. A dimension named in full always counts.
-dimensions = ["eternalblade:halcyon", "eternalblade:fold"]
+dimensions = ["eternalblade:halcyon", "eternalblade:fold", "eternalblade:outer_fold"]
 
 #How often natural weather comes to particular dimensions, as "pattern multiplier" entries, like
 #["somemod:skylands 0", "othermod:* 3"]. The patterns take the same forms as in dimensions (and the
@@ -10,7 +10,7 @@ dimensions = ["eternalblade:halcyon", "eternalblade:fold"]
 #supercells, blizzards, sand storms, rain storms, hurricanes and earthquakes there. 0 means no natural weather
 #at all, though commands and weather controllers still work. A dimension must also be on the dimensions list
 #above to have any weather.
-dimensionFrequencies = ["eternalblade:fold 0", "eternalblade:halcyon 3"]
+dimensionFrequencies = ["eternalblade:fold 0", "eternalblade:outer_fold 0", "eternalblade:halcyon 3"]
 
 #Storm spawning and behaviour
 [storms]

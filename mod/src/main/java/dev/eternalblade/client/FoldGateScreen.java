@@ -83,7 +83,7 @@ public class FoldGateScreen extends AbstractContainerScreen<FoldGateMenu> {
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.text(font, title, titleLabelX, titleLabelY, TEXT, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
-        graphics.text(font, Component.translatable(menu.hasCard() ? "gui.eternalblade.gate.card" : "gui.eternalblade.gate.card.empty"),
+        graphics.text(font, menu.hasCard() ? menu.getSlot(0).getItem().getHoverName() : Component.translatable("gui.eternalblade.gate.card.empty"),
                 30, FoldGateMenu.CARD_Y + 4, menu.hasCard() ? MUTED : WARN, false);
         boolean trouble = !menu.open() && (!menu.frameWhole() || !menu.hasCard());
         List<FormattedCharSequence> lines = font.split(status(), imageWidth - 16);

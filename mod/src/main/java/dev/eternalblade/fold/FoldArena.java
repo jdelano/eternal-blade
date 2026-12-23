@@ -58,7 +58,8 @@ import org.jspecify.annotations.Nullable;
  * page comes with it, once they're out of the Fold after her. All that happens once; the cell stays open and empty.
  *
  * <p>Every time Entropy falls, each player who hit it with the Blade in that fight gets one of its Cores (a player who
- * isn't on, or is dead, gets theirs when they next come on or respawn). Once Ada is out, it can be fought again: the surge that opens a Fold
+ * isn't on, or is dead, gets theirs when they next come on or respawn). With the first of them comes the way out past
+ * the arena's wall, the Outer Fold Coordinates ({@link OuterFold}). Once Ada is out, it can be fought again: the surge that opens a Fold
  * Gate pulls its pieces back together ({@link #reform}). If that Gate collapses with no one left fighting, it falls
  * apart again, with no Cores ({@link #fallApart}).
  */
@@ -93,6 +94,8 @@ public final class FoldArena extends SavedData {
     private final Set<UUID> strikers = new LinkedHashSet<>();
     /** Cores owed to players who weren't on, or were dead, when Entropy fell, for when they come on or respawn. */
     private final Map<UUID, Integer> coresOwed = new LinkedHashMap<>();
+    /** The players Entropy has left the Outer Fold Coordinates: it does once for each, with their first Core. */
+    private final Set<UUID> charted = new LinkedHashSet<>();
     /** Game time until which the finishing move plays ({@link Finisher}): no one in the Fold comes to harm. Not saved. */
     private long finisherUntil;
 
@@ -111,7 +114,8 @@ public final class FoldArena extends SavedData {
             Codec.INT.optionalFieldOf("ada_generation", 0).forGetter(a -> a.adaGeneration),
             UUIDUtil.CODEC.listOf().optionalFieldOf("owed", List.of()).forGetter(a -> List.copyOf(a.owed)),
             UUIDUtil.CODEC.listOf().optionalFieldOf("strikers", List.of()).forGetter(a -> List.copyOf(a.strikers)),
-            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("cores_owed", Map.of()).forGetter(a -> Map.copyOf(a.coresOwed))
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("cores_owed", Map.of()).forGetter(a -> Map.copyOf(a.coresOwed)),
+            UUIDUtil.CODEC.listOf().optionalFieldOf("charted", List.of()).forGetter(a -> List.copyOf(a.charted))
     ).apply(instance, FoldArena::new));
     private static final SavedDataType<FoldArena> TYPE = new SavedDataType<>(EternalBlade.id("fold_arena"), FoldArena::new, CODEC);
 
@@ -120,7 +124,7 @@ public final class FoldArena extends SavedData {
 
     private FoldArena(int built, int generation, Optional<UUID> entropy, int lit, long windowEnd, int windowLength, boolean recharged,
                       boolean defeated, boolean won, int cell, Optional<UUID> ada, int adaGeneration, List<UUID> owed,
-                      List<UUID> strikers, Map<UUID, Integer> coresOwed) {
+                      List<UUID> strikers, Map<UUID, Integer> coresOwed, List<UUID> charted) {
         this.built = built;
         this.generation = generation;
         this.entropy = entropy.orElse(null);
@@ -136,6 +140,7 @@ public final class FoldArena extends SavedData {
         this.owed.addAll(owed);
         this.strikers.addAll(strikers);
         this.coresOwed.putAll(coresOwed);
+        this.charted.addAll(charted);
     }
 
     /** The Fold's arena; {@code level} must be the Fold. */
@@ -259,6 +264,7 @@ public final class FoldArena extends SavedData {
         cell = SEALED;
         won = false;
         owed.clear();
+        charted.clear();
         reset(level);
         putAdaInHerCell(level);
     }
@@ -498,10 +504,15 @@ public final class FoldArena extends SavedData {
         giveCores(player, cores);
     }
 
-    private static void giveCores(ServerPlayer player, int count) {
+    /** Gives a player their Cores and, with the first they're ever given, the way to the Outer Fold. */
+    private void giveCores(ServerPlayer player, int count) {
         for (int left = count; left > 0; left -= 64) give(player, new ItemStack(ModItems.ENTROPYS_CORE.get(), Math.min(64, left)));
         player.sendSystemMessage(Component.translatable("message.eternalblade.fold.core", count));
         player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 0.6F);
+        if (!charted.add(player.getUUID())) return;
+        setDirty();
+        give(player, new ItemStack(ModItems.OUTER_FOLD_COORDINATES.get()));
+        player.sendSystemMessage(Component.translatable("message.eternalblade.fold.outer_coordinates"));
     }
 
     /** Puts Ada back if she's gone missing while the cell is sealed; and if she has while she's out, she's gone. */

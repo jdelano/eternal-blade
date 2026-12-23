@@ -1,0 +1,11 @@
+{
+  "type": "eternalblade:outer_fold",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "eternalblade:outer_fold",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "eternalblade:outer_fold"
+    }
+  }
+}

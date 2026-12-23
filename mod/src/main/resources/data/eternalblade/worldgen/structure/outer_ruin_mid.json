@@ -1,0 +1,23 @@
+{
+  "type": "eternalblade:outer_ruin",
+  "biomes": "eternalblade:outer_fold",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "ruins": [
+    {
+      "template": "eternalblade:outer_fold/mid_chapel",
+      "depth": 22
+    },
+    {
+      "template": "eternalblade:outer_fold/mid_well",
+      "depth": 21
+    },
+    {
+      "template": "eternalblade:outer_fold/mid_gatehouse",
+      "depth": 22
+    }
+  ],
+  "clear_x": 40,
+  "clear_z": 56,
+  "clear": 130
+}

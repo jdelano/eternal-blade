@@ -4,6 +4,7 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.client.fold.FoldHud;
 import dev.eternalblade.fold.Ada;
 import dev.eternalblade.fold.Fold;
+import dev.eternalblade.fold.OuterFold;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.story.MusicPlaces;
@@ -62,7 +63,7 @@ public final class ThemeMusic {
 
     /** The fight's second half, once the crystals have lit again: straight in, cutting off the first. */
     public static final Music ENTROPY2 = new Music(ModSounds.ENTROPY2, 0, 0, true);
-    /** The Fold outside the fight: half a minute to two between plays. */
+    /** The Fold outside the fight, and the Outer Fold: half a minute to two between plays. */
     public static final Music FOLD = new Music(ModSounds.FOLD, 600, 2400, true);
     /** Ada's, from the moment her cell opens. */
     public static final Music ADA = new Music(ModSounds.ADA, 0, 0, true);
@@ -140,7 +141,7 @@ public final class ThemeMusic {
             event.setMusic(ADA);
             return;
         }
-        if (inFold) {
+        if (inFold || OuterFold.is(minecraft.level)) {
             event.setMusic(FOLD);
             return;
         }

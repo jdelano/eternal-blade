@@ -1,0 +1,98 @@
+package dev.eternalblade.fold;
+
+import dev.eternalblade.EternalBlade;
+import dev.eternalblade.registry.ModAttachments;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * The Outer Fold: what's outside the arena's sealed wall (data/eternalblade/dimension/outer_fold.json). Islands hang in
+ * the void in every direction, with ruins on some of them ({@link OuterRuin}) and chests in those, richer the bigger
+ * the ruin. It's a dimension of its own: the Fold itself is walled in, and worlds have saved the empty space round it.
+ *
+ * <p>The way in is a Fold Gate with the Outer Fold Coordinates in it, which Entropy leaves each player the first time
+ * they have a hand in its fall ({@link FoldArena}). It opens in front of Ada's lock, on the lock's far side
+ * ({@link OuterLanding}), and walking into the lock goes home. The large ruins each have a doorway back to there.
+ * Everything else about it is the Fold's: the seal, the Gate's power, and being thrown out if the Gate closes
+ * ({@link Fold}). Entropy has no part in it: a Gate opened to it doesn't bring Entropy back.
+ *
+ * <p>Whoever falls out of the bottom lands back at the landing, unhurt.
+ */
+public final class OuterFold {
+    public static final ResourceKey<Level> OUTER_FOLD = ResourceKey.create(Registries.DIMENSION, EternalBlade.id("outer_fold"));
+    /** How far under the world's floor a falling player is caught: well before the void starts to hurt. */
+    private static final int CATCH = 16;
+
+    private OuterFold() {}
+
+    public static boolean is(Level level) {
+        return level.dimension().equals(OUTER_FOLD);
+    }
+
+    static @Nullable ServerLevel level(MinecraftServer server) {
+        return server.getLevel(OUTER_FOLD);
+    }
+
+    /** Takes a player to the landing (a game master's command). */
+    static boolean enter(ServerPlayer player) {
+        if (!Fold.sealed(player.level())) {
+            player.setData(ModAttachments.FOLD_RETURN, GlobalPos.of(player.level().dimension(), player.blockPosition()));
+        }
+        player.removeData(ModAttachments.FOLD_GATE);
+        return arrive(player);
+    }
+
+    /** Takes a player to the landing, building it first if it isn't there. */
+    static boolean arrive(ServerPlayer player) {
+        ServerLevel level = level(player.level().getServer());
+        if (level == null) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.missing"));
+            return false;
+        }
+        OuterLanding.ensureBuilt(level);
+        toLanding(player, level, 0.6F);
+        return true;
+    }
+
+    /** A player walked into a field in the Outer Fold: the lock's goes home, a ruin's doorway back to the landing. */
+    public static void walkInto(ServerPlayer player, ServerLevel level, BlockPos field) {
+        if (player.isOnPortalCooldown() || player.isPassenger()) return;
+        if (OuterLanding.isLock(field)) Fold.leave(player);
+        else toLanding(player, level, 0.9F);
+    }
+
+    private static void toLanding(ServerPlayer player, ServerLevel level, float pitch) {
+        Vec3 at = OuterLanding.ARRIVAL;
+        player.resetFallDistance();
+        Fold.pass(() -> player.teleportTo(level, at.x, at.y, at.z, Set.of(), OuterLanding.ARRIVAL_YAW, 0.0F, false));
+        player.setPortalCooldown(Fold.COOLDOWN);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.0F, pitch);
+    }
+
+    /** Catches whoever has fallen out of the bottom, and puts them back on the landing. */
+    static void tick(ServerLevel level) {
+        int floor = level.getMinY() - CATCH;
+        for (ServerPlayer player : List.copyOf(level.players())) {
+            if (player.getY() >= floor || player.isSpectator() || !player.isAlive()) continue;
+            player.stopRiding();
+            OuterLanding.ensureBuilt(level);
+            player.setDeltaMovement(Vec3.ZERO);
+            toLanding(player, level, 0.9F);
+            player.resetFallDistance();
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.outer_fold.caught"));
+        }
+    }
+}

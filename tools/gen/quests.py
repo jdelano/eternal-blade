@@ -2755,7 +2755,7 @@ e.hidden = True
 e.q("hub", 0, 0, "Pieces of Entropy", [
     "Entropy can't be destroyed, only broken apart, and its Cores are the pieces that break off. Every time it falls, each player who hit it with the Blade in that fight gets one; anyone who isn't on then gets theirs when they next come on.",
     "",
-    "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.",
+    "Once Ada is out, Entropy can be fought again. It still feeds on power: the surge that opens a Fold Gate pulls its pieces back together, so every time you open the Gate with the Fold Coordinates in it (a full 90 billion FE charge, then 4 million FE a tick) Entropy is waiting in the arena, whole. If the Gate collapses with no one left fighting it, it falls apart again, with no Cores.",
     "",
     "Each Core becomes one creative item, at a crafting table."],
     [check("Show me")], deps=["finale_the_fold/entropy"], hide=True, shape="hexagon", size=2, icon=EB + "entropys_core")
@@ -2764,6 +2764,23 @@ e.q("essence", 2.5, 0, "Creative Essence", [
     "",
     "Each creative item is Creative Essence and the best survival version of the same thing, at a crafting table. JEI shows them all."],
     [item("mysticalagradditions:creative_essence")], deps=["hub"], shape="diamond", size=1.5, rewards=[levels(10)])
+# The Outer Fold (fold/OuterFold in the mod): another way to come by Cores, off to one side.
+e.q("outer_coordinates", 0, 2.5, "The Other Side of the Wall", [
+    "Once, Entropy leaves each player who hit it with the Blade something more than a Core: the Outer Fold Coordinates. If you don't have yours yet, they come the next time you have a hand in its fall.",
+    "",
+    "They go in the Fold Gate in place of the Fold Coordinates, at the same cost in power, and open it just outside the arena's sealed wall. Entropy stays in pieces while you're there."],
+    [item(EB + "outer_fold_coordinates")], deps=["hub"], optional=True, rewards=[levels(5)])
+e.q("outer_fold", 1.25, 3.5, "The Outer Fold", [
+    "Islands hang in the void in every direction, with ruins on some of them. The bigger a ruin is, the better its chests, and the more of Entropy's creatures stand guard. Each player finds their own things in every chest.",
+    "",
+    "- Bring a jetpack or the Eternal Crown, and keep your armor's shield charged. Nothing out there can be mined, so carry blocks if you want to build.",
+    "- If you fall, you land back where you came in, with everything you carry.",
+    "- The way home is the lock in the wall behind you as you arrive. The largest ruins have a doorway back to it.",
+    "- The Gate has to stay powered. If it fails, it throws everyone out in front of it, unhurt."],
+    [dimension(EB + "outer_fold", "Enter the Outer Fold")], deps=["outer_coordinates"], optional=True, rewards=[levels(5)], icon=EB + "fold_rift")
+e.q("core_shards", 2.5, 4.5, "Splinters", [
+    "The chest at the heart of a ruin can hold Entropy Core Shards: one about half the time in a small ruin, one or two in a mid-sized one, three or four in a large one. Eight of them round an Eternium Ingot, at a crafting table, make a Core like any other."],
+    [item(EB + "entropy_core_shard", 8)], deps=["outer_fold"], optional=True, rewards=[levels(10)])
 EPILOGUE_INNER = [  # (key, title, what it's made from and what it does, task item, task components)
     ("energy_cube", "Creative Energy Cube", "Mekanism's, from an Ultimate Energy Cube. It comes full, never runs down, and pushes power out of every side.",
      "mekanism:creative_energy_cube", None),
@@ -3260,6 +3277,8 @@ REWARDS = {
                               "gadget_battery", "fluid_tank", "chemical_tank", "power_card", "rocket", "helmet",
                               "jetpack", "dragon_meal")},
         "engine": (50, ("minecraft:firework_rocket", 64)),
+        "outer_coordinates": (10, ("storms:charged_ender_pearl", 4)), "outer_fold": (25, ("minecraft:golden_apple", 8)),
+        "core_shards": (25, EB + "eternium_ingot"),
         "everything": (100, "mekanism:creative_bin", "ae2:creative_storage_cell", "modularrouters:creative_module"),
     },
 }

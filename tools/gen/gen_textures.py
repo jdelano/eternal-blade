@@ -157,6 +157,22 @@ d.point((5, 13), shade(SCULK_GLOW, 0.7)); d.point((10, 13), shade(SCULK_GLOW, 0.
 save(outline(img), "item/warden_tendril")
 img = new(); d = ImageDraw.Draw(img); disc(d, 8, 8, 6.5, (40, 20, 50)); disc(d, 8, 8, 3, (200, 30, 60), False)
 d.point((6, 6), WHITE + (255,)); save(outline(img), "item/entropys_core")
+# The Outer Fold Coordinates: the Fold Coordinates' card the other way out, violet, its chip silver, and in place of the
+# lines a small eight-sided wall with the way leading off from it.
+img = new(); d = ImageDraw.Draw(img)
+d.rectangle([2, 3, 13, 12], fill=(74, 38, 120, 255)); d.line([(2, 12), (13, 12)], fill=(52, 26, 88, 255))
+d.rectangle([3, 4, 5, 5], fill=(214, 222, 236, 255))
+d.polygon([(7, 5), (9, 5), (10, 6), (10, 8), (9, 9), (7, 9), (6, 8), (6, 6)], outline=(196, 150, 255, 255))
+d.point((8, 7), (255, 90, 140, 255))
+for p in ((8, 10), (10, 10), (12, 9), (12, 7)): d.point(p, WHITE + (255,))
+save(outline(img), "item/outer_fold_coordinates")
+# Entropy Core Shard: a splinter of the Core, its dark shell on one side and the red of its heart showing on the other.
+img = new(); d = ImageDraw.Draw(img)
+d.polygon([(11, 2), (13, 5), (8, 13), (4, 13), (3, 10)], fill=(64, 32, 82, 255))
+d.polygon([(11, 2), (13, 5), (8, 13), (7, 9)], fill=(196, 34, 66, 255))
+d.line([(11, 3), (7, 9)], fill=(255, 122, 140, 255)); d.line([(7, 9), (4, 12)], fill=(118, 66, 150, 255))
+d.point((11, 4), WHITE + (255,)); d.point((5, 9), (118, 66, 150, 255))
+save(outline(img), "item/entropy_core_shard")
 # The Relic Core: the nine Relics fused in the Forge, a violet core in a bronze ring set with each Relic's colour.
 img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 7.2, 1.8, BRASS); disc(d, 8, 8, 4.3, PURPLE)
 assert len(COLORS) == 9, COLORS

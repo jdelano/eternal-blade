@@ -21,6 +21,6 @@ public abstract class FluxControllerHandlerMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isAlive()Z"),
             require = 0)
     private boolean eternalblade$notThroughTheSeal(ServerPlayer player) {
-        return player.isAlive() && !Fold.is(player.level());
+        return player.isAlive() && !Fold.sealed(player.level());
     }
 }

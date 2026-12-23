@@ -41,6 +41,7 @@ import dev.eternalblade.registry.ModMenus;
 import dev.eternalblade.registry.ModRecipes;
 import dev.eternalblade.registry.ModSounds;
 import dev.eternalblade.registry.ModTabs;
+import dev.eternalblade.registry.ModWorldgen;
 import dev.eternalblade.relic.RelicEvents;
 import dev.eternalblade.relic.RelicNet;
 import dev.eternalblade.site.DigSites;
@@ -78,6 +79,7 @@ public final class EternalBlade {
         ModRecipes.register(modBus);
         ModLoot.MODIFIERS.register(modBus);
         ModFeatures.FEATURES.register(modBus);
+        ModWorldgen.register(modBus);
         ModTabs.TABS.register(modBus);
         ArmorStats.register(modBus);
         SwordStats.register(modBus, NeoForge.EVENT_BUS);

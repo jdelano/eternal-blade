@@ -43,7 +43,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The Fold Gate Controller (DESIGN.md, "The finale: the Fold"): one block of the Gate's frame ({@link FoldGateFrame}),
- * with a slot for the Fold Coordinates and power going in on every side.
+ * with a slot for the Fold Coordinates, or the Outer Fold's, and power going in on every side. The card decides where it
+ * opens to: the arena, or the landing outside the arena's wall ({@link OuterFold}).
  *
  * <ul>
  * <li><b>Charging:</b> with the frame whole and the card in, it takes FE up to {@link #CHARGE}, and five seconds of
@@ -52,7 +53,8 @@ import org.jspecify.annotations.Nullable;
  * player into the Fold ({@link Fold#enterThrough}).</li>
  * <li><b>Keeping it open:</b> {@link #UPKEEP} FE every tick, from what it holds, which the power coming in tops up to
  * the five seconds' reserve. While the reserve runs down, it warns the players it let in, and anyone near it.</li>
- * <li><b>Collapse:</b> when the reserve can't pay a tick, the frame breaks, the card comes out or the controller is
+ * <li><b>Collapse:</b> when the reserve can't pay a tick, the frame breaks, the card comes out (or is changed for the
+ * other) or the controller is
  * broken, the field goes, the charge is gone, and the Fold throws out everyone who came through it
  * ({@link Fold#gateClosed}); with no one left in there, Entropy recovers. Opening it again takes a full charge.</li>
  * </ul>
@@ -88,11 +90,11 @@ public class FoldGateBlockEntity extends BlockEntity {
     }
 
     private final Energy energy = new Energy();
-    /** The card's slot: the Fold Coordinates, one at most. Taking it out of an open Gate closes it (see tick). */
+    /** The card's slot: either set of coordinates, one at most. Taking it out of an open Gate closes it (see tick). */
     private final ItemStacksResourceHandler cardSlot = new ItemStacksResourceHandler(1) {
         @Override
         public boolean isValid(int index, ItemResource resource) {
-            return resource.is(ModItems.FOLD_COORDINATES.get());
+            return isCard(resource);
         }
 
         @Override
@@ -111,6 +113,8 @@ public class FoldGateBlockEntity extends BlockEntity {
     /** FE held: the charge while it's closed, the reserve while it's open. */
     private long stored;
     private boolean open;
+    /** Whether it opened to the Outer Fold, by the card it had then. */
+    private boolean leadsOut;
     /** The frame it opened in, to clear the field from even after the frame breaks. */
     private @Nullable FoldGateFrame openFrame;
     /** The frame as of the last check, once a second; null if it isn't whole. */
@@ -133,6 +137,20 @@ public class FoldGateBlockEntity extends BlockEntity {
 
     public boolean isOpen() {
         return open;
+    }
+
+    /** Whether it's a card the Gate takes: the Fold Coordinates, or the Outer Fold's. */
+    static boolean isCard(ItemResource resource) {
+        return resource.is(ModItems.FOLD_COORDINATES.get()) || resource.is(ModItems.OUTER_FOLD_COORDINATES.get());
+    }
+
+    /** Whether the open Gate leads to the Outer Fold, and not to the arena. */
+    public boolean leadsOut() {
+        return open && leadsOut;
+    }
+
+    private boolean cardLeadsOut() {
+        return cardSlot.getResource(0).is(ModItems.OUTER_FOLD_COORDINATES.get());
     }
 
     public ItemStacksResourceHandler cardSlot() {
@@ -180,7 +198,7 @@ public class FoldGateBlockEntity extends BlockEntity {
             }
             if (open) warn(level);
         }
-        if (open && !hasCard()) {
+        if (open && (!hasCard() || cardLeadsOut() != leadsOut)) {
             collapse(level, Reason.CARD);
             return;
         }
@@ -199,6 +217,7 @@ public class FoldGateBlockEntity extends BlockEntity {
     private void open(ServerLevel level, FoldGateFrame frame) {
         stored -= CHARGE;
         open = true;
+        leadsOut = cardLeadsOut();
         openFrame = frame;
         setChanged();
         level.setBlock(getBlockPos(), getBlockState().setValue(FoldGateBlock.OPEN, true), Block.UPDATE_ALL);
@@ -209,10 +228,11 @@ public class FoldGateBlockEntity extends BlockEntity {
         level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0F, 0.8F);
         level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.5F, 0.6F);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, middle.x, middle.y, middle.z, 120, 0.8, 1.2, 0.8, 0.3);
-        // Once Entropy has fallen and Ada is out, the surge pulls Entropy back together for a rematch.
-        boolean reformed = Fold.gateOpened(level.getServer());
+        // Once Entropy has fallen and Ada is out, the surge pulls Entropy back together for a rematch: only if it leads there.
+        boolean reformed = !leadsOut && Fold.gateOpened(level.getServer());
         if (reformed) level.playSound(null, middle.x, middle.y, middle.z, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.5F, 0.5F);
-        tellNear(level, getBlockPos(), Component.translatable(reformed ? "message.eternalblade.gate.entropy_reforms" : "message.eternalblade.gate.opened"));
+        tellNear(level, getBlockPos(), Component.translatable(leadsOut ? "message.eternalblade.gate.opened_out"
+                : reformed ? "message.eternalblade.gate.entropy_reforms" : "message.eternalblade.gate.opened"));
     }
 
     /**
@@ -228,11 +248,12 @@ public class FoldGateBlockEntity extends BlockEntity {
         FoldGateFrame frame = openFrame;
         openFrame = null;
         BlockPos pos = getBlockPos();
+        boolean out = leadsOut;
         if (removing) {
-            level.getServer().schedule(new TickTask(level.getServer().getTickCount(), () -> aftermath(level, pos, frame, reason)));
+            level.getServer().schedule(new TickTask(level.getServer().getTickCount(), () -> aftermath(level, pos, frame, reason, out)));
         } else {
             level.setBlock(pos, getBlockState().setValue(FoldGateBlock.OPEN, false), Block.UPDATE_ALL);
-            aftermath(level, pos, frame, reason);
+            aftermath(level, pos, frame, reason, out);
         }
     }
 
@@ -241,7 +262,8 @@ public class FoldGateBlockEntity extends BlockEntity {
     }
 
     /** What a Gate's closing leaves to do: its field goes, its chunk is let go, and the Fold throws out its players. */
-    private static void aftermath(ServerLevel level, BlockPos pos, @Nullable FoldGateFrame frame, Reason reason) {
+    private static void aftermath(ServerLevel level, BlockPos pos, @Nullable FoldGateFrame frame, Reason reason,
+                                  boolean leadsOut) {
         if (frame != null) {
             for (BlockPos at : frame.opening()) {
                 if (level.getBlockState(at).is(ModBlocks.FOLD_PORTAL.get())) level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -253,7 +275,7 @@ public class FoldGateBlockEntity extends BlockEntity {
         }
         TICKETS.forceChunk(level, pos, pos.getX() >> 4, pos.getZ() >> 4, false, false);
         tellNear(level, pos, reason.message());
-        Fold.gateClosed(level.getServer(), GlobalPos.of(level.dimension(), pos), reason);
+        Fold.gateClosed(level.getServer(), GlobalPos.of(level.dimension(), pos), reason, leadsOut);
     }
 
     /** While the reserve is running down, how long it has, to the players it let in and anyone near it. */
@@ -285,9 +307,9 @@ public class FoldGateBlockEntity extends BlockEntity {
 
     // --- The card
 
-    /** Puts the Fold Coordinates in its slot, if it's empty: a player used the card on the controller. */
+    /** Puts a set of coordinates in its slot, if it's empty: a player used the card on the controller. */
     public boolean insertCard(ItemStack stack) {
-        if (hasCard() || !stack.is(ModItems.FOLD_COORDINATES.get())) return false;
+        if (hasCard() || !isCard(ItemResource.of(stack))) return false;
         cardSlot.set(0, ItemResource.of(stack), 1);
         return true;
     }
@@ -429,6 +451,7 @@ public class FoldGateBlockEntity extends BlockEntity {
         cardSlot.serialize(output);
         output.putLong("stored", stored);
         output.putBoolean("open", open);
+        output.putBoolean("leads_out", leadsOut);
         if (openFrame != null) {
             output.store("frame_origin", BlockPos.CODEC, openFrame.origin());
             output.store("frame_right", Direction.CODEC, openFrame.right());
@@ -444,6 +467,7 @@ public class FoldGateBlockEntity extends BlockEntity {
                 .ifPresent(card -> cardSlot.set(0, ItemResource.of(card), 1));
         stored = Math.max(0, input.getLongOr("stored", 0));
         open = input.getBooleanOr("open", false);
+        leadsOut = input.getBooleanOr("leads_out", false);
         BlockPos origin = input.read("frame_origin", BlockPos.CODEC).orElse(null);
         Direction right = input.read("frame_right", Direction.CODEC).orElse(null);
         openFrame = origin != null && right != null ? new FoldGateFrame(origin, right) : null;

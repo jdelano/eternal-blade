@@ -1255,7 +1255,8 @@ and players who die respawn at home as usual. Each teleport mod needs a test, to
 the companion mod cancels. *Built* (`Fold.onTravel`): every move into or out of the Fold through NeoForge's
 cancelable `EntityTravelToDimensionEvent` is cancelled, with a message, except the Fold's own (the Gate, Ada's lock
 and the game masters' `/eternalblade fold enter` and `leave`) and a player's in creative or spectator mode, so game
-masters can still `/tp` in to look. Moves that skip the event (the Grave's Key, below) aren't handled yet.
+masters can still `/tp` in to look. The game asks about teleports inside one dimension with the same event; those are let
+through (before 0.3.0 they weren't). Moves that skip the event (the Grave's Key, below) aren't handled yet.
 
 **Nor does power get in** (John's call: the Fold is sealed, and the Dynamo Heart is the one thing that hears an Uplink
 through it). Flux Networks' wireless charging, which reaches players in any dimension, passes over anyone in the Fold
@@ -1550,6 +1551,39 @@ constructs away, with no Cores. While Ada is still in her cell, Entropy stays fa
 stand-in players: Cores counted per player and delivered when they came on, and the rematch reformed, fell apart and
 reformed again as above.
 
+### The Outer Fold
+
+A place to explore after the story, and another way to come by Cores (asked for by John's sons): the void outside the
+arena's sealed wall, with islands in every direction and ruins on some of them. It's a dimension of its own,
+`eternalblade:outer_fold`, under the same violet sky: the Fold itself is walled in, and worlds have already saved the
+empty space round it. *Built, not yet seen in game* (`fold/OuterFold.java`, `OuterLanding.java`, `LandingShape.java`,
+`OuterRuin.java`, `Clearing.java`; the terrain, the ruins and their data in `tools/gen/outer_fold.py`):
+
+- **Getting in:** the first time each player is given a Core, the **Outer Fold Coordinates** come with it (so a world
+  that has already won gets them from its next rematch). They go in the Fold Gate in place of the Fold Coordinates and
+  cost the same power, 90 billion FE to open and 4 million a tick. A Gate opened with them doesn't bring Entropy back.
+  Swapping the cards closes an open Gate.
+- **The landing:** an island against the arena's wall, seen from outside: an eight-sided hull sealed with a band of
+  Eternium, with Ada's lock in it. Walking into the lock goes home. It's built the first time anyone comes.
+- **The seal holds here too:** no other way in or out, no power from outside but the Uplink's, and if the Gate closes,
+  everyone who came through it is thrown out in front of it.
+- **Falling:** whoever falls out of the bottom is put back on the landing, unhurt, with everything they carry.
+- **The ground:** islands and ruins are Fold Stone and its bricks, which can't be broken, so the ruins can't be mined for
+  their frames. Players bring their own blocks, or fly.
+- **The ruins,** eight of them in three kinds, about one every nine chunks each way; one with no island near it hangs in the
+  void on ground of its own. Lootr gives each player their own chests:
+
+  | Ruin | Share | Guards | Core shards | Also |
+  |---|---|---|---|---|
+  | Small (ring, tower, arch) | 50% | none | 1, half the time | Eternium, Charged Ender Pearls |
+  | Mid-size (chapel, well, gatehouse) | 35% | 3 | 1–2 | Eternium, antimatter pellets, Insanium Essence, a chest of supplies |
+  | Large (citadel, spire) | 15% | 7 | 3–4 | More of all that, an Arc Blade Unit 25% of the time, a Core 10% of the time; a doorway back to the landing |
+
+- **Shards:** eight **Entropy Core Shards** round an Eternium Ingot make a Core. A ruin gives about 1.4 shards on
+  average, so a Core takes each player five or six ruins; the Epilogue asks for 15 Cores in all. First guesses, tuned in play.
+- **For testing:** `/eternalblade fold outer [players]` goes there without a Gate, and
+  `/locate structure eternalblade:outer_ruin_large` (or `_mid`, `_small`) finds a ruin.
+
 ### Entropy's creatures
 
 Entropy builds its constructs out of what it has unmade: stone split with its violet light, and copper. Five are built
@@ -1596,6 +1630,8 @@ It's what the story leaves behind: Entropy, fought again for its Cores, and the 
   Creative Essence, so players spend their Cores in any order: eight power sources on an inner ring round Creative
   Essence (the Meridian Engine among them: the finale's old optional quest for it moved here), the other eight on an
   outer ring.
+- **Three optional quests for [the Outer Fold](#the-outer-fold)** (its coordinates, going there, eight shards), in a lane
+  under the hub.
 - **The last quest, Everything, Without End,** needs all 16 and gives the three creative items that copy items, which
   nothing makes: Mekanism's Creative Bin, AE2's Creative ME Storage Cell and Modular Routers' Creative Module. Its lines
   to the 16 are hidden, since they'd cross the whole chapter.

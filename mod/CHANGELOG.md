@@ -4,6 +4,21 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 0.3.0 (Alpha)
+
+**New**
+
+- Somewhere new to explore once the story is over: floating islands in every direction, with ruins on them, large and
+  small. Beat the last boss again and it leaves each player who fought it the way there, once. The chests are each
+  player's own, and the bigger the ruin, the better they are and the better they're guarded.
+- Those chests can hold Entropy Core Shards. Eight round an Eternium Ingot make one of the boss's Cores.
+- Three optional quests for it in the last chapter.
+
+**Fixes**
+
+- Ender pearls, and anything else that moves you a short way, work inside the last fight's dimension again. Only moves
+  in or out of it are stopped.
+
 ## 0.2.2 (Alpha)
 
 **Changes**

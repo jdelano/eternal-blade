@@ -95,6 +95,135 @@
 			]
 		},
 		{
+			id: "43684FB23838738F",
+			x: 0,
+			y: 2.5,
+			dependencies: ["1FB2654DA8721B85"],
+			optional: true,
+			tasks: [
+				{
+					id: "40A9C3289F8797B5",
+					type: "item",
+					item: {
+						id: "eternalblade:outer_fold_coordinates",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "75E3645454A8CA96",
+					type: "item",
+					item: {
+						id: "storms:charged_ender_pearl",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "0794A428FA62D809",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 10
+				},
+				{
+					id: "0481DA5993D247BB",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "1EECAD820248EB9E",
+			x: 1.25,
+			y: 3.5,
+			dependencies: ["43684FB23838738F"],
+			optional: true,
+			icon: {
+				id: "eternalblade:fold_rift",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4ABD12691010EB0D",
+					type: "dimension",
+					dimension: "eternalblade:outer_fold"
+				}
+			],
+			rewards: [
+				{
+					id: "55086BF99A7D8265",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "2BE5CB972CFC5881",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "22E30CA43E5D64C3",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "664BD63802B135D1",
+			x: 2.5,
+			y: 4.5,
+			dependencies: ["1EECAD820248EB9E"],
+			optional: true,
+			tasks: [
+				{
+					id: "78A61F37AA554F73",
+					type: "item",
+					item: {
+						id: "eternalblade:entropy_core_shard",
+						count: 1
+					},
+					count: 8,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "60919DA875C57295",
+					type: "item",
+					item: {
+						id: "eternalblade:eternium_ingot",
+						count: 1
+					}
+				},
+				{
+					id: "335C11443D714EE1",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 25
+				},
+				{
+					id: "238C51B58591FDFD",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
 			id: "66969EBBDA1F4EFB",
 			x: 5.0,
 			y: -4.33,

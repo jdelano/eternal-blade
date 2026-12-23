@@ -60,7 +60,11 @@ public final class ModItems {
     /** Ada's plans for the Breach Stabilizer, on her bench in her workshop on the Moon; like a Schematic, they come back after crafting. */
     public static final DeferredItem<SchematicItem> STABILIZER_PLANS = ITEMS.registerItem("stabilizer_plans", SchematicItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** The other card the Fold Gate takes: it opens to the Outer Fold. Entropy leaves each player one, once. */
+    public static final DeferredItem<LoreItem> OUTER_FOLD_COORDINATES = lore("outer_fold_coordinates", Rarity.EPIC, 1);
     public static final DeferredItem<LoreItem> ENTROPYS_CORE = lore("entropys_core", Rarity.EPIC, 64);
+    /** From the Outer Fold's chests: eight round an Eternium Ingot make a Core. */
+    public static final DeferredItem<LoreItem> ENTROPY_CORE_SHARD = lore("entropy_core_shard", Rarity.EPIC, 64);
     /** Torn out of the Maelstrom's wreck: Ilse Marrow's vault opens once it's set on the pedestal outside her door. */
     public static final DeferredItem<EngineHeartItem> ENGINE_HEART = ITEMS.registerItem("engine_heart", EngineHeartItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
