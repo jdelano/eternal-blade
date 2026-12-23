@@ -154,11 +154,11 @@ hash = "63e8a328abed583d0c887dc663207c44f49d66a85281b1cb34e26e4eaf97def0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "61ad2abc6c11f329013194d7e9241bcfc02a9fdfa86d313b27f50be7943b303b"
+hash = "d1d9fe14da93f236205e9faf20ba13ef45a39d0886b6e0e608a6b979244c01c5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "6248d89f94da9f7e8a6a8d63b077ad62ea42ea48cceacff9c96964e91378d448"
+hash = "7f87f4620f8e5e977956ae965b467336c6354ee81576e15a3bbd4fbdeb07287b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
@@ -403,6 +403,10 @@ hash = "ec87adf134b18eb8d513d4debdc572d81f394d045883d9cf4f79a6168a65d946"
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/removed.json"
 hash = "3e270af49cb4f900229490692e38518cd4e3a50ae62909afc4fc73adf278edb0"
+
+[[files]]
+file = "kubegroovy/data/hostilenetworks/hostilenetworks/model_tiers/basic.json"
+hash = "89728437c27aef502b6776e5763c7acbae998216e217e4dda370f934764b74c3"
 
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonforge/dragonsteel_fire_ingot.json"

@@ -894,7 +894,7 @@ c.q("framework", 8.75, 3.5, "Model Framework", [
     "Four clay balls, two redstone, a gold ingot, a repeater and smooth stone make a Model Framework: a blank data model, waiting to be shown what to learn."],
     [item("hostilenetworks:blank_data_model")], deps=["learner"], optional=True, rewards=[levels(1)])
 c.q("evoker_model", 10.5, 3.5, "An Evoker Model", [
-    "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it.",
+    "Right-click an evoker with the Model Framework and it becomes an evoker data model. Evokers live in the mansion, and ride in with raids. Put the model in the Deep Learner and every evoker you kill trains it: two kills and it's ready to run.",
     "",
     "A trained model runs in a Simulation Chamber, which ender pearls make, and simulates the fight for you."],
     [item("hostilenetworks:data_model", title="An evoker data model")], deps=["framework"], optional=True, rewards=[levels(3)])
@@ -926,7 +926,7 @@ c.q("pearls", 7, 5, "Ender Pearls", [
     "Iron Vault's wireless gear takes a pearl or two in every recipe, and so does a Simulation Chamber."],
     [item("minecraft:ender_pearl", 6)], deps=["obsidian"], rewards=[levels(1)])
 c.q("sim_chamber", 8.75, 5, "Simulation Chamber", [
-    "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: six evoker kills with it in your Deep Learner.",
+    "A comparator, two ender pearls, a glass pane, two lapis and an obsidian block. Load it with your trained evoker model and Prediction Matrices and it simulates the fight. Each run uses a matrix and gives an Overworld Prediction, plus an evoker Prediction when it succeeds. A model has to be past Faulty to run: two evoker kills with it in your Deep Learner.",
     "",
     "It's hungry. An evoker simulation draws 1,024 FE every tick it runs. The chamber stores two million and waits whenever it runs short, so a small supply only slows it down."],
     [item("hostilenetworks:sim_chamber")], deps=["pearls"], optional=True, rewards=[levels(2)])
@@ -1048,7 +1048,7 @@ c.q("fabricator", 17.5, -4.5, "Loot Fabricator", [
 c.q("totems", 19.25, -4.5, "Totems on Demand", [
     "An evoker Prediction fabricates into two Totems of Undying, or sixteen emeralds. The better the model, the more simulations succeed: about one in twenty at Basic, one in five at Advanced, two in three at Superior, and every time at Self Aware.",
     "",
-    "Two ways to raise a model: keep killing evokers with it in your Deep Learner, or let the Simulation Chamber train it. Switch the chamber to Training Mode and each run adds to the model instead of making Predictions. Training only works once the model has reached Basic, the first tier past Faulty: six evoker kills."],
+    "Two ways to raise a model: keep killing evokers with it in your Deep Learner, or let the Simulation Chamber train it. Switch the chamber to Training Mode and each run adds to the model instead of making Predictions. Training only works once the model has reached Basic, the first tier past Faulty: two evoker kills."],
     [item("minecraft:totem_of_undying", 2)], deps=["fabricator", "chapter_3_shrouded_manor/sim_chamber"], optional=True, rewards=[levels(3)])
 
 # Netherite
