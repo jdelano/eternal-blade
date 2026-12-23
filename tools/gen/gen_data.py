@@ -334,7 +334,7 @@ for iid in ("eternal_crown", "eternal_chestplate", "eternal_leggings", "eternal_
 FORGE_PARTS = {
     "eternal_forge": ("Eternal Forge", ["The Forge's panel: at the back of its right side.",
                                         "The only machine that can work Eternium."]),
-    "relic_mount": ("Relic Mount", ["Nine make the Eternal Forge's face.", "Use one with a Relic to mount it."]),
+    "relic_mount": ("Relic Mount", ["Nine make the Eternal Forge's face.", "Use one with a Relic to mount it, and with an empty hand to take it back."]),
     "forge_casing": ("Forge Casing", ["Fourteen make the Eternal Forge's walls."]),
     "forge_power_port": ("Forge Power Port", ["The middle of the Eternal Forge's left side.", "Takes FE with no cap."]),
     "forge_interface": ("Forge Interface", ["The middle of the Eternal Forge's top.", "Pipes and Pattern Providers fill the grid",
@@ -348,7 +348,7 @@ lang[f"item.{NS}.forge_plans.lore.3"] = "Crafting the Eternal Forge gives them b
 lang.update({
     f"container.{NS}.eternal_forge": "Eternal Forge",
     f"message.{NS}.mount_empty": "Use a Relic on this mount to set it in place.",
-    f"message.{NS}.mount_full": "This mount holds the %s. Sneak and use it with an empty hand to take it back.",
+    f"message.{NS}.mount_full": "This mount holds the %s. Use it with an empty hand to take it back.",
     f"message.{NS}.forge_incomplete": "The Eternal Forge isn't whole yet (%s blocks wrong or missing): it needs a %s at %s, %s, %s.",
     f"message.{NS}.forge_part.mount": "Relic Mount", f"message.{NS}.forge_part.casing": "Forge Casing",
     f"message.{NS}.forge_part.power": "Forge Power Port", f"message.{NS}.forge_part.interface": "Forge Interface",

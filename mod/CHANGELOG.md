@@ -10,6 +10,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 - The Eternal Forge stores power ahead, up to 36 billion FE, whenever it's whole, like any other machine. A
   craft whose power is already stored is done the moment you press Craft.
+- Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while
+  you hold anything in your off-hand. The Forge stops until all nine Relics are back.
 
 **Fixes**
 

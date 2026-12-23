@@ -2640,7 +2640,7 @@ c.q("coordinates", 0, 0, "Where the Fold Is", [
     [item(EB + "fold_coordinates"), item(EB + "forge_plans")], deps=["chapter_9_deep_archive/vault"], rewards=[chapter_reached(10)],
     shape="rsquare", size=1.5, hide=True)
 c.q("second_set", 2.5, -2.5, "The Forge's Key", [
-    "The Eternal Forge only works with a full set of Relics mounted in it, and they stay there for good. Keep wearing your first set; make a second one for the Forge. The Schematics came back, so nobody replays a chapter."],
+    "The Eternal Forge only works with a full set of Relics mounted in it, and stops whenever one comes off. Keep wearing your first set; make a second one for the Forge. The Schematics came back, so nobody replays a chapter."],
     [item(EB + r) for r in ("tidewalkers_astrolabe", "purity_censer", "last_breath_locket", "ember_core", "skyward_gyroscope",
                             "leadheart_filter", "stormeye_anchor", "dynamo_heart", "lumen_lens")],
     deps=["coordinates"], rewards=[levels(10)])
@@ -2649,7 +2649,7 @@ c.q("blend", 2.5, 0, "Eternium Blend", ["Craft the Blend from the pattern in the
 c.q("forge", 5, -1, "The Eternal Forge", [
     "A 3 by 3 by 3 cube. Its front is nine Relic Mounts. Behind them, Forge Casing all round a Block of Nether Star, with a Power Port in the middle of the left side, the Forge Interface in the middle of the top, and the Eternal Forge itself at the back of the right side. Casing is netherite and refined obsidian round an Ultimate Control Circuit, four at a time; every other part is a casing and one thing more, and the plans come back.",
     "",
-    "Use the Forge to see what's missing. Once the cube is whole its seams light up. Set your second set of Relics on the mounts, one each.",
+    "Use the Forge to see what's missing. Once the cube is whole its seams light up. Set your second set of Relics on the mounts, one each. Use a mount with an empty hand to take its Relic back.",
     "",
     "Inside it's a 3 by 3 crafting grid that runs on FE. Power goes in through the Power Port on the left, with no cap, and the Forge stores up to 36 billion FE, enough for anything it makes, so keep it fed like any machine. Lay a recipe in the grid and press Craft: if the power is stored it's done at once, and if not, the arrow fills as the power comes in. Then take out what it made. Nothing is used up until you press Craft, so a misplaced ingot is safe. JEI shows every recipe, and its + button lays one in the grid.",
     "",

@@ -25,8 +25,9 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * One of the nine mounts on the Eternal Forge's face. Use it with a Relic to set the Relic in it, where it shows like an
- * item in a frame; sneak and use it with an empty hand to take the Relic back. The Forge works only with all nine
- * different Relics mounted, and never uses them up.
+ * item in a frame; use it with an empty hand to take the Relic back (John's call: it took sneaking, which vanilla skips
+ * whenever the off-hand holds anything). The Forge works only with all nine different Relics mounted, and never uses
+ * them up.
  */
 public class RelicMountBlock extends BaseEntityBlock {
     public static final MapCodec<RelicMountBlock> CODEC = simpleCodec(RelicMountBlock::new);
@@ -100,12 +101,10 @@ public class RelicMountBlock extends BaseEntityBlock {
         ItemStack relic = mount.relic();
         if (relic.isEmpty()) {
             player.sendOverlayMessage(Component.translatable("message.eternalblade.mount_empty"));
-        } else if (player.isSecondaryUseActive()) {
+        } else {
             mount.setRelic(ItemStack.EMPTY);
             player.getInventory().placeItemBackInInventory(relic);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1.0f, 0.8f);
-        } else {
-            player.sendOverlayMessage(Component.translatable("message.eternalblade.mount_full", relic.getHoverName()));
         }
         return InteractionResult.SUCCESS;
     }

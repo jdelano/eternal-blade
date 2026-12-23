@@ -842,7 +842,7 @@ each with a glow layer the models draw at full brightness once the Forge is whol
   beacon's sound; breaking any part puts it out again. Using the panel opens the Forge, or, until the cube is whole,
   says how many blocks are wrong and which block goes where.
 - **The mounts:** use one with a Relic to set it in place, where it shows like an item in a frame (glowing on a whole
-  Forge); sneak and use it with an empty hand to take it back, so the Forge can be moved. Any Relic goes on any mount;
+  Forge); use it with an empty hand to take it back, so the Forge can be moved. Any Relic goes on any mount;
   the Forge needs the nine different ones. Breaking a mount drops its Relic.
 - **The screen:** the 3×3 grid, an arrow filling with the craft's charge, and the output in a bronze frame, which shows
   faintly what the grid makes while it's empty; the **Craft** button, which works once the grid holds a recipe the
