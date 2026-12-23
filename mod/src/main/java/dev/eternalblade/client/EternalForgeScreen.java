@@ -50,7 +50,9 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     }
 
     private void updateButton() {
-        if (craft != null) craft.active = menu.formed() && menu.mounted() == 9 && menu.hasRecipe() && menu.room();
+        if (craft == null) return;
+        // Off once every batch in the grid has its press.
+        craft.active = menu.formed() && menu.mounted() == 9 && menu.hasRecipe() && menu.room() && menu.queued() < menu.batches();
     }
 
     @Override

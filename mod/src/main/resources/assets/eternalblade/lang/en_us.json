@@ -394,7 +394,7 @@
   "gui.eternalblade.forge.relics": "Relics: %s / 9",
   "gui.eternalblade.forge.status.broken": "The Forge isn't whole",
   "gui.eternalblade.forge.status.forging": "Forging: %s",
-  "gui.eternalblade.forge.status.forging_more": "Forging: %s (%s more)",
+  "gui.eternalblade.forge.status.forging_more": "Forging: %s (+%s)",
   "gui.eternalblade.forge.status.idle": "Lay a recipe in the grid",
   "gui.eternalblade.forge.status.ready": "Ready: %s",
   "gui.eternalblade.forge.status.relics": "Mount all nine Relics",

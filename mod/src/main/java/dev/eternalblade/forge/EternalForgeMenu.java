@@ -120,6 +120,15 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         return item == null ? ItemStack.EMPTY : new ItemStack(item, Math.max(1, data.get(16)));
     }
 
+    /** How many times over the grid's items make its recipe, counting the craft under way: the most presses that can wait. */
+    public int batches() {
+        int batches = Integer.MAX_VALUE;
+        for (int i = 0; i < EternalForgeBlockEntity.GRID; i++) {
+            if (slots.get(i).hasItem()) batches = Math.min(batches, slots.get(i).getItem().getCount());
+        }
+        return batches == Integer.MAX_VALUE ? 0 : batches;
+    }
+
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id != BUTTON_CRAFT || forge == null) return false;

@@ -768,7 +768,7 @@ power looked broken.)
 - **One Forge Interface on top,** for pipes and Iron Vault: it puts items into the grid and takes what the Forge made
   out of the output, and a redstone pulse on it presses Craft (see [Automating it](#automating-the-forge)).
 - **Nothing starts on its own.** A recipe in the grid waits for Craft or a pulse, so an ingot laid in the wrong place
-  is never used up by accident: it just isn't a recipe. Each press makes one; presses wait while the output has no
+  is never used up by accident: it just isn't a recipe. Each press makes one, up to what the grid holds the ingredients for; presses wait while the output has no
   room for what the grid makes, and are dropped as soon as the grid stops holding a recipe.
 
 It only works with a full set of Relics in its mounts. Mounted Relics are never used up (see

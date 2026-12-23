@@ -168,10 +168,12 @@ public class EternalForgeBlockEntity extends BlockEntity {
             changed = false;
             recipe = level.recipeAccess().getRecipeFor(ModRecipes.FORGING_TYPE.get(), input(), level).orElse(null);
             room = recipe != null && canCraft(level, recipe.value());
-        }
-        if (recipe == null && queued > 0) {
-            queued = 0;
-            setChanged();
+            // No more presses wait than the grid can make, so none is left over for whatever is laid in it next.
+            int most = recipe == null ? 0 : batches();
+            if (queued > most) {
+                queued = most;
+                setChanged();
+            }
         }
         job = working && queued > 0 && room ? recipe : null;
         if (job != null && stored >= job.value().energy()) finish(level, job.value());
@@ -187,6 +189,15 @@ public class EternalForgeBlockEntity extends BlockEntity {
     /** The grid as a crafting input, trimmed to the rows and columns that hold anything, as a crafting table's is. */
     private CraftingInput input() {
         return CraftingInput.ofPositioned(3, 3, grid()).input();
+    }
+
+    /** How many times over the grid's items make its recipe: each craft uses one from every slot that holds any. */
+    private int batches() {
+        int batches = Integer.MAX_VALUE;
+        for (int i = 0; i < GRID; i++) {
+            if (!items.getResource(i).isEmpty()) batches = Math.min(batches, items.getAmountAsInt(i));
+        }
+        return batches == Integer.MAX_VALUE ? 0 : batches;
     }
 
     private boolean canCraft(ServerLevel level, ForgingRecipe recipe) {
@@ -241,7 +252,10 @@ public class EternalForgeBlockEntity extends BlockEntity {
         }
     }
 
-    /** The Craft button, or a redstone pulse on the Interface: make what's in the grid, once more. */
+    /**
+     * The Craft button, or a redstone pulse on the Interface: make what's in the grid, once more. The next tick drops
+     * presses past what the grid can make.
+     */
     public void press() {
         if (queued >= MAX_QUEUED) return;
         queued++;

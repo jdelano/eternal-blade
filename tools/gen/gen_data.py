@@ -363,7 +363,7 @@ lang.update({
     f"gui.{NS}.forge.status.idle": "Lay a recipe in the grid",
     f"gui.{NS}.forge.status.ready": "Ready: %s",
     f"gui.{NS}.forge.status.forging": "Forging: %s",
-    f"gui.{NS}.forge.status.forging_more": "Forging: %s (%s more)",
+    f"gui.{NS}.forge.status.forging_more": "Forging: %s (+%s)",
     f"gui.{NS}.forge.status.waiting": "No room for: %s",
     f"gui.{NS}.jei.forging": "Eternal Forge",
     f"gui.{NS}.jei.energy": "%s billion FE",
