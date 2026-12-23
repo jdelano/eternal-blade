@@ -4,7 +4,7 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
-## Unreleased
+## 0.2.2 (Alpha)
 
 **Changes**
 
@@ -20,6 +20,8 @@ since the last release collect under "Unreleased", which becomes the next versio
   Blades. A Blade that already has one keeps it.
 - Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while
   you hold anything in your off-hand. The Forge stops until all nine Relics are back.
+- Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
+- A drawing of the Supercritical Phase Shifter for its quest, a layer at a time, with where its ports and coil go.
 
 **Fixes**
 
@@ -27,13 +29,6 @@ since the last release collect under "Unreleased", which becomes the next versio
   gives back all nine of what went in. It gave back one, and the other eight were lost.
 - The Loot Fabricator shows an evoker's Totems of Undying, which it had listed as "Air", and a snow golem's snowballs.
 - US spelling throughout the story's text.
-
-## 0.2.2 (Alpha)
-
-**Changes**
-
-- Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
-- A drawing of the Supercritical Phase Shifter for its quest, a layer at a time, with where its ports and coil go.
 
 ## 0.2.1 (Alpha)
 
