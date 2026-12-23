@@ -4,6 +4,12 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## Unreleased
+
+**Fixes**
+
+- US spelling throughout the story's text.
+
 ## 0.2.2 (Alpha)
 
 **Changes**

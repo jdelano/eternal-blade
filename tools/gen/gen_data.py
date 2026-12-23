@@ -199,7 +199,7 @@ lang.update({
     f"workshop.{NS}.bench.3": "My plans are",
     f"workshop.{NS}.bench.4": "in the chest.",
     f"workshop.{NS}.prototype.1": "Stabilizer I",
-    f"workshop.{NS}.prototype.2": "Burnt out.",
+    f"workshop.{NS}.prototype.2": "Burned out.",
     f"workshop.{NS}.prototype.3": "Use the pad",
     f"workshop.{NS}.prototype.4": "out front. -A",
     # Ada's bunker, chapter 8's vault, under the workshop (vault/WorkshopVault): its sealed hatch, and her note.
@@ -208,7 +208,7 @@ lang.update({
     f"block.{NS}.meridian_hatch.lore.2": chapter_line(8),
     f"message.{NS}.hatch_sealed": "Sealed. The hatch's lock is keyed to the Fold's coordinates: bring the card the Stabilizer prints.",
     f"message.{NS}.hatch_unsealed": "With the Fold Coordinates in your pack, the lock gives, and the hatch swings open.",
-    f"message.{NS}.breach.hatch": "Back in the workshop, beside Ada's burnt-out Stabilizer, the seal on a hatch in the floor gives.",
+    f"message.{NS}.breach.hatch": "Back in the workshop, beside Ada's burned-out Stabilizer, the seal on a hatch in the floor gives.",
     f"sign.{NS}.ada_bunker.0": "Supplies for",
     f"sign.{NS}.ada_bunker.1": "whoever reads",
     f"sign.{NS}.ada_bunker.2": "the Fold after",

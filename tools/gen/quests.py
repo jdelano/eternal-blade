@@ -410,8 +410,8 @@ c.q("spyglass", 9.25, 1.5, "Spyglass", [
     [item("minecraft:spyglass")], deps=["amethyst"], rewards=[levels(1)])
 
 # Mekanism: osmium, power, the infuser, steel
-c.q("raw_osmium", 4.75, 6.75, "A Blue-Grey Ore", [
-    "Mekanism's machines start with osmium. Its ore is about as common as iron: high in the mountains, and from about Y 64 down into the deepslate. It looks like stone flecked with pale blue-grey. A stone pickaxe will do."],
+c.q("raw_osmium", 4.75, 6.75, "A Blue-Gray Ore", [
+    "Mekanism's machines start with osmium. Its ore is about as common as iron: high in the mountains, and from about Y 64 down into the deepslate. It looks like stone flecked with pale blue-gray. A stone pickaxe will do."],
     [tag("c:raw_materials/osmium", 1, "Raw osmium")], deps=["iron_pickaxe"], rewards=[levels(1)], icon="mekanism:raw_osmium")
 c.q("osmium", 6.25, 6.75, "Osmium", [
     "Smelt the raw osmium. The Metallurgic Infuser, the Heat Generator, Steel Casings and every Basic Control Circuit take osmium ingots, so smelt plenty."],
@@ -1087,7 +1087,7 @@ c.q("energy_meter", 12.25, -1.5, "Energy Meter", [
     "Put an Energy Meter in a line of pipes or cables, between a generator and what it powers, and it shows how much power flows through. Iron, redstone, a glass pane, a comparator and an observer make one; the comparator and the observer both take nether quartz. Four meters around an ender pearl make four External Monitors, which show a meter's reading somewhere else."],
     [item("energymeter:meter")], deps=["quartz"], optional=True, rewards=[levels(1)])
 c.q("deltas", 14, -3, "Basalt Deltas", [
-    "Grey ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
+    "Gray ash, basalt columns, lava pools, and magma cubes that split when you hit them. Magma cubes drop magma cream, and the Ember Core takes two."],
     [biome("minecraft:basalt_deltas", "Visit the basalt deltas"), item("minecraft:magma_cream", 2)], deps=["quartz"], rewards=[levels(2)],
     icon="minecraft:basalt")
 c.q("portal", 8.75, -3, "A Ruined Portal", [
@@ -1184,7 +1184,7 @@ c.q("red_canister", 29.75, -1.5, "Heart Canisters", [
     "",
     "A Canister is four iron around a bone. A Red Heart Canister is a canister, a red heart, a Relic Apple (an apple, two diamonds and two emeralds) and a wither bone.",
     "",
-    "Wear a Heart Amulet (string, glass and a heart) in its own Curios slot, right-click it, and put the canisters inside. Each one adds health. Bosses, dragons and the Warden drop the hearts for the other colours, later on."],
+    "Wear a Heart Amulet (string, glass and a heart) in its own Curios slot, right-click it, and put the canisters inside. Each one adds health. Bosses, dragons and the Warden drop the hearts for the other colors, later on."],
     [item("bhc:heart_amulet"), item("bhc:red_heart_canister")], deps=["skulls"], optional=True, rewards=[levels(3)])
 # Integrated Dynamics: a logic network, which Integrated Tunnels' parts can also move things through. Optional.
 # Storage and bartering: Easy Piglins and DimStorage. Optional.
@@ -1197,7 +1197,7 @@ c.q("lava_boat", 3.5, -1.5, "A Boat for the Lava", [
     [from_items(["fireproofboats:crimson_boat", "fireproofboats:warped_boat", "fireproofboats:crimson_chest_boat", "fireproofboats:warped_chest_boat"],
                 title="A crimson or warped boat")], deps=["nether"], optional=True, rewards=[levels(1)], icon="fireproofboats:crimson_boat")
 c.q("nether_trial", 29.75, 0, "A Nether Trial", [
-    "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armoured skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
+    "Nether Trials & Chambers buries trial chambers in the Nether: halls of trial spawners that call up armored skeletons and wither skeletons, blazes, magma cubes, breezes and cave spiders in waves, and vaults that open with a trial key, or an ominous one for the ominous trials. Everything you learned in the overworld's chambers holds."],
     [structure("hellish_trials:nether_trial", "Find a Nether trial")], deps=["skulls"], optional=True, rewards=[levels(2)],
     icon="minecraft:trial_spawner")
 c.q("barterer", 5.25, -4.5, "A Barterer", [
@@ -1281,7 +1281,7 @@ c.q("shulkers", 24.5, 0, "Shulker Shells", [
 c.q("fireworks", 26.25, -1.75, "Firework Rockets", [
     "A paper and a gunpowder make three rockets. Use one while gliding for a burst of speed; up to three gunpowder makes each burst last longer."],
     [item("minecraft:firework_rocket", 16)], deps=["elytra"], rewards=[levels(1)])
-c.q("shulker_box", 24.5, -1.75, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any colour."],
+c.q("shulker_box", 24.5, -1.75, "Shulker Box", ["Two shells around a chest: a chest that keeps what's in it when you break it and carry it off. Dye it any color."],
     [item("minecraft:shulker_box")], deps=["shulkers"], optional=True, rewards=[levels(1)])
 
 # Trial chambers
@@ -1826,7 +1826,7 @@ c.q("sink", 32, 3.25, "A Kitchen Sink", [
     "A fission reactor boils water faster than a pump can draw it. Cooking for Blockheads' Sink never runs dry: three iron ingots over terracotta round a water bucket, with terracotta below. Set one beside the reactor and pull water from it as fast as you like."],
     [tag("cookingforblockheads:sinks", 1, "Any sink")], deps=["reactor_casing"], rewards=[levels(1)], icon="cookingforblockheads:sink")
 c.q("id_menril", 33.75, 3.25, "Menril", [
-    "Integrated Tunnels' cables can carry the sink's water to the reactor, and they run on Integrated Dynamics' Menril, from the blue-grey Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
+    "Integrated Tunnels' cables can carry the sink's water to the reactor, and they run on Integrated Dynamics' Menril, from the blue-gray Menril trees that grow all over the Overworld. Jump on Menril logs in a Squeezer (sticks, an iron block, an iron ingot and planks) to press out Menril Resin, and dry the resin in a Drying Basin into Crystallized Menril. The book On the Dynamics of Integration explains the mod as you go."],
     [item("integrateddynamics:crystalized_menril_chunk", 18)], deps=["sink"], rewards=[levels(1)])
 c.q("id_logic", 35.5, 3.25, "Water to the Reactor", [
     "Logic Cables join Integrated Tunnels' parts into one network. Put a Fluid Importer on the sink and a Fluid Interface on the reactor's input port, cabled together: the importer pulls the sink's water into the network, and the interface lets it into the reactor. An empty Variable Card (menril chunks around paper) in the importer tells it to move every fluid it can, so nothing needs programming.",
@@ -2507,7 +2507,7 @@ vault_quest(c, 8, *P["vault"], "The Breach", [
     "",
     "The crack is narrow, and only a sliver of each of Entropy's constructs squeezes through: a few good hits break one. What waits in the Fold is whole, and nothing you carry now will break that. They go for the Stabilizer, and any of them within four blocks of it wears it down. Hit one and it comes after you instead for ten seconds. Their hits are as hard as ever, so keep the MekaSuit charged. If the Stabilizer gives out, the crack snaps shut and the reading starts over. When the reading completes, the crack closes, they crumble, and the Stabilizer prints the card.",
     "",
-    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates, and unseals the hatch in the workshop's floor beside her burnt-out Stabilizer. Her bunker is down the ladder, and her vault at the end of it."],
+    "Through the crack you'll see Ada's stasis cell, whole and lit. The reading gives you the Fold's coordinates, and unseals the hatch in the workshop's floor beside her burned-out Stabilizer. Her bunker is down the ladder, and her vault at the end of it."],
     [item(EB + "fold_coordinates")], ["stabilizer"])
 ch.append(c)
 
@@ -2554,7 +2554,7 @@ c.q("deep_dark", *P["deep_dark"], "The Deep Dark", [
     [biome("minecraft:deep_dark", "Find the Deep Dark")], deps=["journal"], rewards=[levels(3)],
     icon="minecraft:sculk_shrieker")
 c.q("camp", *P["camp"], "The Survey Camp", [
-    "The Meridian surveyed every ancient city from a camp just outside it, on the cave floor where nothing of the city stands: a grey canvas tent, a cold campfire, supply barrels and a surveyor's tripod, with soul lanterns on posts. Dov left his Schematic in the chest at the back of the tent when they pulled out.",
+    "The Meridian surveyed every ancient city from a camp just outside it, on the cave floor where nothing of the city stands: a gray canvas tent, a cold campfire, supply barrels and a surveyor's tripod, with soul lanterns on posts. Dov left his Schematic in the chest at the back of the tent when they pulled out.",
     "",
     "Find an ancient city, and look around its edges for the lanterns."],
     [item(EB + "schematic_lumen_lens")], deps=["softly"], rewards=[levels(2)], shape="diamond")
@@ -2791,7 +2791,7 @@ ch.append(e)
 # family of building mods each: Macaw's (furniture, then doors and windows, then roofs, stairs, fences and bridges, then
 # paths and lights), MrCrayfish's furniture, FramedBlocks and Camol (blocks that copy others), Chisel 3, Crystalix and
 # Luminax (new looks), Construction Sticks, Utilitarian's building tools and AllTheCompressed (building in bulk), and
-# Dyenamics' colours.
+# Dyenamics' colors.
 h = Chapter("hearth_and_home", "hearth_and_home", "Hearth and Home", "Build a base worth coming back to.", "minecraft:campfire", 12)
 h.q("hub", 0, 0, "Hearth and Home", [
     "The Meridian left you a world to save, not a house to live in. This chapter is for the house: the furniture, doors, roofs, glass, lights and tools this pack carries for building, one family at a time.",
@@ -2830,10 +2830,10 @@ h.q("chisel", 2, 0.75, "A Chisel", [
     "Chisel 3 carves a block into other versions of itself: bricks into tiles, planks into panels, stone into a dozen patterns. Right-click with the Chisel to open it, put blocks in, and take out the look you want."],
     [item("chisel:chisel_iron")], deps=["hub"], optional=True, rewards=[levels(1)])
 h.q("crystalix", 3.75, 0.75, "Clear Glass", [
-    "Crystalix Glass (glass and nether quartz) joins up with its neighbours without frames, so a wall of it is one clear pane. The Crystalix Wand changes its colour, makes it give light, or lets you walk through it."],
+    "Crystalix Glass (glass and nether quartz) joins up with its neighbors without frames, so a wall of it is one clear pane. The Crystalix Wand changes its color, makes it give light, or lets you walk through it."],
     [item("crystalix:crystalix_glass", 4)], deps=["chisel"], optional=True, rewards=[levels(1)])
 h.q("luminax", 5.5, 0.75, "Blocks That Glow", [
-    "Luminax Blocks (stone, glowstone dust and white dye) come in any colour and glow, with slabs, stairs, walls, buttons and pressure plates to match. The Luminax Wand recolours them and turns the glow on and off."],
+    "Luminax Blocks (stone, glowstone dust and white dye) come in any color and glow, with slabs, stairs, walls, buttons and pressure plates to match. The Luminax Wand recolors them and turns the glow on and off."],
     [item("luminax:luminax_block", 4)], deps=["crystalix"], optional=True, rewards=[levels(1)])
 # Building in bulk
 h.q("construction_stick", 2, 2.25, "A Construction Stick", [
@@ -2846,8 +2846,8 @@ h.q("angel", 3.75, 2.25, "Building in Thin Air", [
 h.q("compressed", 5.5, 2.25, "Compressed Blocks", [
     "AllTheCompressed packs nine blocks into one, and nine of those into one again, up to nine times: cobblestone, dirt, sand, logs, ores and more. Craft one back into nine whenever you need them."],
     [item("allthecompressed:cobblestone_1x")], deps=["angel"], optional=True, rewards=[levels(1)])
-# Colours
-h.q("dyes", 2, 3.75, "More Colours", [
+# Colors
+h.q("dyes", 2, 3.75, "More Colors", [
     "Dyenamics adds eighteen new dyes, from peach and amber to navy, wine and the glowing cherenkov, each mixed from vanilla dyes, with wool, carpet, concrete, terracotta, glass, candles, beds and shulker boxes to match."],
     [from_mods(["dyenamics"], title="Anything from Dyenamics")], deps=["hub"], optional=True, rewards=[levels(1)], icon="dyenamics:peach_dye")
 h.q("transmog", 5.5, -0.75, "Transmogrification", [

@@ -142,7 +142,7 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "b0a81b9e47a9891b954743ad0bad6b57258f5f610c12dcec0da150783bc548b7"
+hash = "0f3feb4c49a764c4a2c41963f3c4e4bc4cda72268fee38c2d7b9a3e09f2bd8f1"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
@@ -154,15 +154,15 @@ hash = "61ad2abc6c11f329013194d7e9241bcfc02a9fdfa86d313b27f50be7943b303b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "33157d8375a679cee9c2d548b5767cc6f8524d88bdceb42491cfa3f8c39e9910"
+hash = "6248d89f94da9f7e8a6a8d63b077ad62ea42ea48cceacff9c96964e91378d448"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "212bd537a3c8a9953a0fec332bee3b5eab37b929030d662696584731e6d2d12a"
+hash = "0603542352bb6ab20c777c701f1b4dd5e18f46acf19af61102c86632f786ef78"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
-hash = "585c4e642c2c4f5974186d8c7eda4377b99f1e0abe6ff2ebe490556f5d5157da"
+hash = "71d880fe5235063f21c3b5aab4bd1edb0db88845fd5d8d0a555db3c9544f3708"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
@@ -170,11 +170,11 @@ hash = "b5e09a1fdb94fe000e288048047b494469f20a1b532b4f4af26d7117e21805d5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "747d278b03af440f796ddb229928944bcd5dc3ea045ebbbb0bede21d8583322a"
+hash = "eda539ba6fb48ee7af63470c1000021ce6281e0954cdb2fc447a29decaa46948"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
-hash = "4b07a53e22427bc41460ac7f1390e9e37d2179860ba90a1e713fddfdfd8dcdf6"
+hash = "c7b2c41ea1454579c53385396e4bd450d206687f8bdb7380273ed0dc1d22302a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/epilogue.json5"
@@ -186,7 +186,7 @@ hash = "557fa6091f0212a7046ff5f80b2b36d2b5322038388294b96573d8f36376efb2"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/hearth_and_home.json5"
-hash = "c097e207b0e4d3fb4d3a99cb05ed85f63bde4228a9f98f17805de1d863847e25"
+hash = "e6e85c92d0091f9cb1603ecf2505eb8cf14e1b2252ac5f02622c8619f4ed2e50"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/prologue.json5"

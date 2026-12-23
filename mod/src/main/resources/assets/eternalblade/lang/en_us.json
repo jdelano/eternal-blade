@@ -708,7 +708,7 @@
   "message.eternalblade.breach.done.title": "The reading is done",
   "message.eternalblade.breach.failed.subtitle": "The crack snaps shut. The reading starts over.",
   "message.eternalblade.breach.failed.title": "The Stabilizer fails",
-  "message.eternalblade.breach.hatch": "Back in the workshop, beside Ada's burnt-out Stabilizer, the seal on a hatch in the floor gives.",
+  "message.eternalblade.breach.hatch": "Back in the workshop, beside Ada's burned-out Stabilizer, the seal on a hatch in the floor gives.",
   "message.eternalblade.breach.lost": "The crack closes: no one was left to hold the Breach. The reading is lost.",
   "message.eternalblade.breach.not_moon": "The Fold is too far from here. Ada's notes say the Stabilizer can only reach it from her pad on the Moon.",
   "message.eternalblade.breach.not_pad": "The Fold is only near enough at Ada's pad, outside her workshop on the Moon's far side. Set the Stabilizer in the middle of it.",
@@ -878,7 +878,7 @@
   "workshop.eternalblade.pad.3": "Stabilizer in",
   "workshop.eternalblade.pad.4": "the middle.",
   "workshop.eternalblade.prototype.1": "Stabilizer I",
-  "workshop.eternalblade.prototype.2": "Burnt out.",
+  "workshop.eternalblade.prototype.2": "Burned out.",
   "workshop.eternalblade.prototype.3": "Use the pad",
   "workshop.eternalblade.prototype.4": "out front. -A"
 }
