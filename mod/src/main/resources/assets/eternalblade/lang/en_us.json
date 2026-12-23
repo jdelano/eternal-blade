@@ -731,6 +731,7 @@
   "message.eternalblade.fold.core": "A piece of Entropy breaks off into your hands: Entropy's Core (%s).",
   "message.eternalblade.fold.crystal_out": "Another crystal is out: %s still lit.",
   "message.eternalblade.fold.missing": "The Fold isn't there: is the companion mod's data loaded?",
+  "message.eternalblade.fold.no_power": "The Fold is sealed: no power from outside reaches this here. Only an Uplink gets through.",
   "message.eternalblade.fold.recharge": "Entropy draws on the crystals: they light again, and its shield is back!",
   "message.eternalblade.fold.relit": "Too slow: the crystals light again, and Entropy's shield is whole.",
   "message.eternalblade.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",

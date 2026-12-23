@@ -1248,6 +1248,14 @@ cancelable `EntityTravelToDimensionEvent` is cancelled, with a message, except t
 and the game masters' `/eternalblade fold enter` and `leave`) and a player's in creative or spectator mode, so game
 masters can still `/tp` in to look. Moves that skip the event (the Grave's Key, below) aren't handled yet.
 
+**Nor does power get in** (John's call: the Fold is sealed, and the Dynamo Heart is the one thing that hears an Uplink
+through it). Flux Networks' wireless charging, which reaches players in any dimension, passes over anyone in the Fold
+(`mixin/compat/fluxnetworks`), and so does Powah's Player Transmitter from outside it (`mixin/compat/powah`). Blocks that
+share their power across dimensions can't be set down inside, with a message (`Fold.onPlace`): Flux Plugs, Points,
+Controllers and storages, Mekanism's Quantum Entangloporter, and Powah's Ender Cells and Gates (the block tag
+`eternalblade:no_power_through_the_seal`). Power a team carries in works as ever, but it can't fill the shield: only the
+Heart does, and a Mekanism Chargepad, which used to, can't now.
+
 **Coming back by Grave's Key.** One way in skips the Gate on purpose. A player who dies in the Fold can teleport back
 to their grave with Corail Tombstone's Grave's Key (crafted with an ender pearl). Tombstone moves them itself, firing
 only `PlayerChangedDimensionEvent` after the move and never the cancelable `EntityTravelToDimensionEvent`, so the

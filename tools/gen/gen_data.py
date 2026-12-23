@@ -287,6 +287,7 @@ lang.update({
     f"message.{NS}.gate.entropy_reforms": "The Fold Gate opens, and on the other side the surge pulls Entropy back together.",
     f"message.{NS}.fold.core": "A piece of Entropy breaks off into your hands: Entropy's Core (%s).",
     f"message.{NS}.fold.sealed": "The Fold is sealed: only the Fold Gate goes in or out.",
+    f"message.{NS}.fold.no_power": "The Fold is sealed: no power from outside reaches this here. Only an Uplink gets through.",
     # The controller's screen (client/FoldGateScreen).
     f"gui.{NS}.gate.card": "Fold Coordinates",
     f"gui.{NS}.gate.card.empty": "Put the Fold Coordinates here",
@@ -1206,6 +1207,11 @@ for tag in ("no_oxygen_needed", "infection_immune"):
     write(f"data/stellaris/tags/entity_type/{tag}.json", {"replace": False, "values": CONSTRUCTS})
 for t in ["wither_immune", "dragon_immune", "features_cannot_replace"]:
     write(f"data/minecraft/tags/block/{t}.json", {"values": VAULT})
+# Blocks that share power across dimensions, which can't be set down in the Fold (fold/Fold): only the Uplink reaches in.
+POWAH_TIERS = ["starter", "basic", "hardened", "blazing", "niotic", "spirited", "nitro"]
+write(f"data/{NS}/tags/block/no_power_through_the_seal.json", {"values": [opt(b) for b in
+      ["fluxnetworks:" + f for f in ("flux_plug", "flux_point", "flux_controller", "basic_flux_storage", "herculean_flux_storage", "gargantuan_flux_storage")]
+      + ["mekanism:quantum_entangloporter"] + [f"powah:ender_{kind}_{t}" for kind in ("cell", "gate") for t in POWAH_TIERS]]})
 write(f"data/{NS}/tags/block/vault_doors.json", {"values": [f"{NS}:vault_door_{i}" for i in range(1, 10)]})
 for t in ["tornado_proof", "quake_proof"]:
     write(f"data/storms/tags/block/{t}.json", {"values": VAULT})

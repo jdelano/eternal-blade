@@ -1,0 +1,88 @@
+{
+  "values": [
+    {
+      "id": "fluxnetworks:flux_plug",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_point",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:flux_controller",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:basic_flux_storage",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:herculean_flux_storage",
+      "required": false
+    },
+    {
+      "id": "fluxnetworks:gargantuan_flux_storage",
+      "required": false
+    },
+    {
+      "id": "mekanism:quantum_entangloporter",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_starter",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_basic",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_hardened",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_blazing",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_niotic",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_spirited",
+      "required": false
+    },
+    {
+      "id": "powah:ender_cell_nitro",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_starter",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_basic",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_hardened",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_blazing",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_niotic",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_spirited",
+      "required": false
+    },
+    {
+      "id": "powah:ender_gate_nitro",
+      "required": false
+    }
+  ]
+}

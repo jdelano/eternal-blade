@@ -2707,7 +2707,9 @@ c.q("gate", 9, 3.25, "The Fold Gate", [
     "Opening it takes 90 billion FE. Keeping it open takes 4 million FE every tick. It holds five seconds of that and warns you when it runs low; if the power runs short, the Gate collapses, the Fold throws everyone out, and Entropy recovers. An open Gate keeps its own chunk loaded, but your power plant and your Uplink have to stay loaded too."],
     [item(EB + "eternium_frame", 15), item(EB + "fold_gate_controller")], deps=["eternium"], rewards=[levels(10)])
 c.q("fold", 15, 0, "The Fold", [
-    "Go through. The Fold is sealed: nothing but the Gate gets you in or out. Ada's lock, behind you when you arrive, takes you back out in front of the Gate."],
+    "Go through. The Fold is sealed: nothing but the Gate gets you in or out. Ada's lock, behind you when you arrive, takes you back out in front of the Gate.",
+    "",
+    "Power stops at the seal too, wireless charging included. Only your Uplink reaches through it, to the Dynamo Heart in your Crown, so keep it fed and its chunk loaded, and fill your reserve before you go: 20 billion FE, for your shield first and then the rest of your gear."],
     [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)], icon=EB + "fold_stone")
 c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more.",

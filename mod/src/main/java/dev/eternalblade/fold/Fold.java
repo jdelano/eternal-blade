@@ -16,6 +16,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -23,6 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -35,6 +37,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
@@ -50,12 +53,16 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>The Fold is sealed: every other move into it or out of it that goes through NeoForge's travel event (Mekanism
  * teleporters, Waystones, {@code /home}, a Nether portal built inside) is cancelled. Players in creative or spectator
- * mode pass, for testing. For game masters, commands also take players in and out ({@code /eternalblade fold enter},
+ * mode pass, for testing. Nor does power get in: blocks that share theirs across dimensions can't be set down inside
+ * ({@link #NO_POWER_THROUGH}), and Flux Networks' and Powah's wireless charging pass over anyone in there
+ * ({@code mixin.compat.fluxnetworks}, {@code mixin.compat.powah}). Only the Uplink reaches through, to the Dynamo Heart. For game masters, commands also take players in and out ({@code /eternalblade fold enter},
  * {@code leave}, {@code reset [story]} and {@code info}), {@code /eternalblade gate charge} fills the Gates nearby, and
  * {@code /eternalblade breach charge|finish} fills the Breach Stabilizers nearby or finishes their readings.
  */
 public final class Fold {
     public static final ResourceKey<Level> FOLD = EternalArmor.FOLD;
+    /** Blocks that would bring power through the seal, from networks that share it across dimensions (a data tag). */
+    private static final TagKey<Block> NO_POWER_THROUGH = TagKey.create(Registries.BLOCK, EternalBlade.id("no_power_through_the_seal"));
     private static final int COOLDOWN = 60;
     /** Set while the Fold moves a player itself, so the seal lets it through. */
     private static boolean passing;
@@ -73,6 +80,7 @@ public final class Fold {
         bus.addListener(Fold::onRespawn);
         bus.addListener(Fold::onLoggedIn);
         bus.addListener(Fold::onTravel);
+        bus.addListener(Fold::onPlace);
         bus.addListener(Fold::onIncomingDamage);
     }
 
@@ -221,6 +229,16 @@ public final class Fold {
     // --- The seal
 
     /** Every move into or out of the Fold but its own is cancelled, except a player's in creative or spectator mode. */
+    /** Nothing that shares its power across dimensions can be set down in the Fold, but in creative mode, for testing. */
+    private static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getLevel() instanceof Level level) || !is(level) || !event.getPlacedBlock().is(NO_POWER_THROUGH)) return;
+        if (event.getEntity() instanceof Player player) {
+            if (player.hasInfiniteMaterials()) return;
+            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.no_power"));
+        }
+        event.setCanceled(true);
+    }
+
     private static void onTravel(EntityTravelToDimensionEvent event) {
         if (passing) return;
         Entity entity = event.getEntity();

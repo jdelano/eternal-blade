@@ -189,8 +189,9 @@ public final class EternalMekaSuit {
 
     /**
      * A piece's power as Mekanism sees it, in joules: the shield's charge on the chestplate, the piece's own charge on
-     * the others, both kept in FE. It fills from anything that charges items, but only the piece's modules take any
-     * out (Mekanism's manual use), as a MekaSuit's power: no cable, discharge slot or Breach drains it.
+     * the others, both kept in FE. The others fill from anything that charges items; the shield takes nothing here, since
+     * only the Uplink fills it, through the Dynamo Heart (a Chargepad used to, with no limit). Only the piece's modules
+     * take any out (Mekanism's manual use), as a MekaSuit's power: no cable, discharge slot or Breach drains it.
      */
     private static final class Energy implements IMekanismStrictEnergyHandler {
         private final Container container;
@@ -235,6 +236,12 @@ public final class EternalMekaSuit {
         @Override
         public long getMaxEnergy() {
             return fe().convertFrom(capacity());
+        }
+
+        /** Returns what it didn't take: all of it, on the chestplate. */
+        @Override
+        public long insert(long amount, Action action, AutomationType automationType) {
+            return chest ? amount : IEnergyContainer.super.insert(amount, action, automationType);
         }
 
         @Override

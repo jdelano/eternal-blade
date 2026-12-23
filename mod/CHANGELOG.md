@@ -18,6 +18,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 - The Arc Blade Unit takes one antimatter pellet instead of four, with Charged Ender Pearls at its corners.
 - The Eternal Blade is forged without an Arc Blade Unit: make one and fit it at the Modification Station to throw Arc
   Blades. A Blade that already has one keeps it.
+- No power reaches the last fight from outside but through your own Uplink: other wireless charging stops there, and
+  blocks that share power between dimensions can't be placed. A Mekanism Chargepad no longer fills the endgame shield.
 - Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while
   you hold anything in your off-hand. The Forge stops until all nine Relics are back.
 - Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
