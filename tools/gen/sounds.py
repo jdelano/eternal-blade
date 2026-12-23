@@ -3,8 +3,9 @@ from another mod or from the game), as mono Ogg Vorbis files in the companion mo
 (assets/eternalblade/sounds/<name>.ogg). Mono, since Minecraft only fades and places a sound by distance if it is.
 
 - shield_hit1 to 4: a hit on the Eternal Armor's shield (armor/EternalShield): a thump, a tone that dives as the field
-  gives and takes it, a ripple of static running off it, and a faint glassy ring after. Four takes, so blows in a row
-  don't sound stamped out; the game adds a little pitch and loudness by how hard the hit was.
+  gives and takes it, a ripple of static running off it, and a faint glassy ring after. Four takes, one
+  picked at random for each hit, so blows in a row don't sound stamped out. They're all but the same pitch, since the
+  game plays them lower the less charge the shield has left.
 
 usage: python3 -I tools/gen/sounds.py <pack dir>   (needs numpy, and ffmpeg with libvorbis)
 """
@@ -57,7 +58,7 @@ def room(rng, dry, amount, decay):
 def shield_hit(take):
     rng = np.random.default_rng(1200 + take)
     t = seconds(0.75)
-    lean = [1.0, 1.07, 0.94, 1.02][take]  # each take sits a little higher or lower
+    lean = [1.0, 1.012, 0.988, 1.005][take]  # each take sits a hair higher or lower
     # The thump of the blow itself.
     thump = swept(52 + 95 * np.exp(-t / 0.028)) * np.exp(-t / 0.075)
     # The field: a tone diving from where it was struck to its hum, two voices a hair apart, driven until it buzzes.

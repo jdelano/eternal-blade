@@ -69,6 +69,8 @@ public final class EternalShield {
     public static final long RECHARGE_PER_TICK = RECHARGE_POINTS * FE_PER_POINT / 20;
     /** The pale blue of the shield, its bar and its sparks: Ada's color. */
     public static final int COLOR = 0x8FD8FF;
+    /** The pitch of a hit on a full shield, and on one about to go. */
+    private static final float FULL_PITCH = 1.2F, EMPTY_PITCH = 0.6F;
     private static final DustParticleOptions SPARK = new DustParticleOptions(COLOR, 1.2F);
     /** How each player hit this tick stands; forgotten when the tick ends. */
     private static final Map<ServerPlayer, Stance> STANCES = new HashMap<>();
@@ -127,7 +129,7 @@ public final class EternalShield {
             float absorbed = Math.min(incoming, fe / (float) FE_PER_POINT);
             long left = Math.max(0, fe - (long) Math.ceil(absorbed * (double) FE_PER_POINT));
             setCharge(chest, left);
-            soaked(player, absorbed, left == 0);
+            soaked(player, absorbed, left);
             float past = incoming - absorbed;
             Stance stance = STANCES.computeIfAbsent(player, p -> new Stance());
             stance.soaked = stance.steady = past <= 0;
@@ -175,17 +177,18 @@ public final class EternalShield {
     }
 
     /** Sparks and the shield's own sound where it took a hit; if that emptied it, it goes down with a crack. */
-    private static void soaked(ServerPlayer player, float absorbed, boolean down) {
+    private static void soaked(ServerPlayer player, float absorbed, long left) {
         ServerLevel level = player.level();
         double x = player.getX(), y = player.getY() + player.getBbHeight() / 2, z = player.getZ();
         int sparks = Math.min(40, 6 + (int) (absorbed / 10));
         level.sendParticles(SPARK, x, y, z, sparks, 0.45, 0.6, 0.45, 0.02);
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, sparks / 2, 0.4, 0.6, 0.4, 0.1);
-        // From a burn's tick (a point) to Entropy's slam (200): louder and deeper the harder it was.
-        float force = Math.min(1.0F, absorbed / 100.0F);
-        float pitch = 1.15F - 0.3F * force + (player.getRandom().nextFloat() - 0.5F) * 0.08F;
-        level.playSound(null, x, y, z, ModSounds.SHIELD_HIT.get(), SoundSource.PLAYERS, 0.4F + 0.6F * (float) Math.sqrt(force), pitch);
-        if (down) {
+        // Louder the harder the hit was, from a burn's tick (a point) to Entropy's slam (200). Its pitch is only ever the
+        // charge left, so it warns by ear: it falls an octave from a full shield to an empty one (John's call).
+        float volume = 0.4F + 0.6F * (float) Math.sqrt(Math.min(1.0F, absorbed / 100.0F));
+        float pitch = FULL_PITCH - (FULL_PITCH - EMPTY_PITCH) * (1.0F - left / (float) CAPACITY);
+        level.playSound(null, x, y, z, ModSounds.SHIELD_HIT.get(), SoundSource.PLAYERS, volume, pitch);
+        if (left == 0) {
             level.playSound(null, x, y, z, SoundEvents.SHIELD_BREAK.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
             level.playSound(null, x, y, z, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 1.0F, 1.6F);
             player.sendOverlayMessage(Component.translatable("message.eternalblade.shield.down"));

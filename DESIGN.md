@@ -987,7 +987,8 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     Entropy's grabs and throws and the arcs' paralysis still take hold; the hit that empties the shield is felt in
     full. It soaks hits at the armor step of the damage, which every hit passes through, so the moment's grace after a
     hit works as usual. A hit on it throws pale blue sparks and sounds the shield's own note, a thump and a diving
-    tone with static running off it, louder and deeper the harder the blow (`tools/gen/sounds.py`, made from scratch);
+    tone with static running off it (`tools/gen/sounds.py`, made from scratch). It's louder the harder the blow, and
+    its pitch falls with the charge, an octave from full to empty, so its wearer hears it wearing down (John's call);
     when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
     construct's hit (120 to 150) about a seventh. The chestplate shows the charge as a bar under its icon and a
     tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter.
