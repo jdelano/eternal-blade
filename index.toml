@@ -158,7 +158,7 @@ hash = "d1d9fe14da93f236205e9faf20ba13ef45a39d0886b6e0e608a6b979244c01c5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
-hash = "7f87f4620f8e5e977956ae965b467336c6354ee81576e15a3bbd4fbdeb07287b"
+hash = "440c8821be1d7a777967f844ee14aeafa1b14b911a0bd270b16e68178d06ece7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
@@ -403,6 +403,10 @@ hash = "ec87adf134b18eb8d513d4debdc572d81f394d045883d9cf4f79a6168a65d946"
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/removed.json"
 hash = "3e270af49cb4f900229490692e38518cd4e3a50ae62909afc4fc73adf278edb0"
+
+[[files]]
+file = "kubegroovy/data/hostilenetworks/hostilenetworks/data_models/evoker.json"
+hash = "a800bd0bcc004749ad502b5860fbaacf531695d876c09cd903338991e5be3799"
 
 [[files]]
 file = "kubegroovy/data/hostilenetworks/hostilenetworks/model_tiers/basic.json"

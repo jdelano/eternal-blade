@@ -877,7 +877,7 @@ scavenged. The companion mod's recipe:
 |---|---|---|
 | 1 | Salt and Iron | Prismarine Crystals (a guardian farm) |
 | 2 | Root and Rot | Forgotten Nugget (a Mystical Agriculture farm of Forgotten Seeds, below) |
-| 3 | The Shrouded Manor | Totem of Undying (the Evoker data model) |
+| 3 | The Shrouded Manor | Totem of Undying (the Evoker data model; eight to a Prediction) |
 | 4 | Ember and Steam | Blaze Powder |
 | 5 | The Wyrm's Hoard | Shulker Shell (a shulker farm) |
 | 6 | Half-Life | Polonium Pellet (fission waste) |
