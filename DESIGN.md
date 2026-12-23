@@ -234,7 +234,8 @@ often as Storms' defaults and never to the Fold, where Entropy calls up its own.
 Halcyon can be played.
 
 **The approach:** players arrive through a Meridian Waygate in the overworld, rebuilt and powered by chapter 6's
-reactor (Halcyon isn't sealed, so a Mekanism teleporter works once they've been).
+reactor. Halcyon's side of the Waygate is always open, and Halcyon isn't sealed, so `/home` and `/back` work there too; no
+quest asks for a Mekanism Teleporter (John's call).
 
 - **Finding the ruin.** Claiming chapter 7's first quest gives a map to the ruined gate. It stands in unexplored land
   500 to 2,500 blocks from spawn: a platform with a broken ring of Waygate Frame and, beside it, an empty socket: a

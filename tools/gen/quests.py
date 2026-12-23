@@ -2005,12 +2005,10 @@ ch.append(c)
 # Waygate, Halcyon, the radar, the ruined towns and the cellar's Schematic, then a column of what the storms leave behind
 # (hail, rain, lightning, twisted wood and shaken sand) into the Storm Core, charged endermen for their pearls, the
 # Weather Controller (its End Crystal comes from chapter 5), the Anchor, the engine's heart and Ilse's vault. The swords
-# sit above the armor; the teleporters above Halcyon; the siren and a primer on the storms below the radar.
+# sit above the armor; the siren and a primer on the storms below the radar.
 P = {
     "waygate": (8.75, 0),
     "halcyon": (10.5, 0),
-    "teleporter": (10.5, -1.5),
-    "portable": (10.5, -3),
     "radar": (12.25, 0),
     "siren": (12.25, 1.5),
     "weathering": (14, 1.5),
@@ -2056,16 +2054,10 @@ c.q("halcyon", *P["halcyon"], "Halcyon", [
     "",
     "The sun never rises here. It's always dusk, light enough to see by and dark enough to sleep, so solar panels make nothing; bring your power with you or make it here.",
     "",
-    "Home stays calm. Only here do the storms leave things behind."],
-    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25, icon="storms:storm_core")
-c.q("teleporter", *P["teleporter"], "A Way Back", [
-    "Halcyon isn't sealed, so once you've been there a Mekanism Teleporter can take you back.",
+    "Home stays calm. Only here do the storms leave things behind.",
     "",
-    "Eight Refined Obsidian Ingots around a Refined Glowstone Ingot make nine Teleporter Frames. The Teleporter is a Teleportation Core (ender pearls, Atomic Alloy, gold and a diamond) in steel casings and Basic Control Circuits. Nine frames and the Teleporter make a doorway around a gap one block wide and two tall. Build one at home and one in Halcyon, put both on the same frequency, power them, and walk through. Crossing between worlds takes a lot of power."],
-    [item("mekanism:teleporter"), item("mekanism:teleporter_frame", 9)], deps=["halcyon", C6 + "atomic", C6 + "ro_ingots"], rewards=[levels(3)])
-c.q("portable", *P["portable"], "Portable Teleporter", [
-    "A Teleportation Core between two Basic Control Circuits, with an Energy Tablet above and below. It takes you to a Teleporter on any of your frequencies, from wherever you are: a way out of a storm."],
-    [item("mekanism:portable_teleporter")], deps=["teleporter"], optional=True, rewards=[levels(2)])
+    "Getting home is easy: this side of the Waygate never closes, so walk back into it, or use /home or /back."],
+    [dimension(EB + "halcyon", "Enter Halcyon")], deps=["waygate"], rewards=[levels(5)], size=1.25, icon="storms:storm_core")
 
 # Seeing it coming
 c.q("radar", *P["radar"], "Weather Radar", [
@@ -3218,7 +3210,7 @@ REWARDS = {
         "insanium": (2, ("mysticalagriculture:supremium_essence", 8)),
         "journal": (5, ("minecraft:lightning_rod", 4)),
         "waygate": (5, ("minecraft:trident", 1, {"minecraft:enchantments": {"minecraft:channeling": 1}})),
-        "halcyon": (5, "minecraft:totem_of_undying"), "teleporter": (4, "mekanism:teleportation_core"), "portable": (2, ("mekanism:energy_tablet", 2)),
+        "halcyon": (5, "minecraft:totem_of_undying"),
         "radar": (3, ("minecraft:redstone", 16)), "siren": (2, ("minecraft:iron_ingot", 8)), "weathering": (2, ("minecraft:glass_bottle", 8)),
         "endermen": (4, ("minecraft:ender_pearl", 8)), "hail": (3, ("storms:hailstone", 2)), "rain": (2, "storms:bottled_rain"),
         "lightning": (4, "storms:lightning_in_a_bottle"), "twisted": (3, ("storms:twisted_planks", 4)), "shaken": (3, ("storms:shaken_sand", 4)),
