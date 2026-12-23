@@ -33,6 +33,9 @@ since the last release collect under "Unreleased", which becomes the next versio
   gives back all nine of what went in. It gave back one, and the other eight were lost.
 - A hit the endgame armor's shield takes whole no longer shakes your view or knocks you back, and the shield has a
   sound of its own, lower the less charge it has left.
+- Dying to the last fight's final great attack with a Totem of Undying in your off hand no longer loses everything you
+  carry: you leave a grave as you would anywhere else, or your Relic saves you.
+- What the last fight and the ending give you waits until you respawn if you're dead when they come.
 - The Eternal Forge's Craft button no longer queues more crafts than its grid has the ingredients for.
 - The Loot Fabricator shows an evoker's Totems of Undying, which it had listed as "Air", and a snow golem's snowballs.
 - US spelling throughout the story's text.

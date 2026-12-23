@@ -267,11 +267,15 @@ public final class Fold {
     }
 
     private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+        if (event.getEntity() instanceof ServerPlayer player) deliverOwed(player);
     }
 
     private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (event.getEntity() instanceof ServerPlayer player) deliverOwed(player);
+    }
+
+    /** The ending and the Cores a player missed while they weren't on, or were dead. */
+    private static void deliverOwed(ServerPlayer player) {
         deliverEnding(player);
         ServerLevel fold = level(player.level().getServer());
         if (fold != null) FoldArena.get(fold).deliverCores(player);

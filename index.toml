@@ -298,7 +298,7 @@ hash = "0828e070445a08984c38d219d14b0cfe4dfda5f10e6a95e8e343e91c70306d47"
 
 [[files]]
 file = "config/tombstone-common.toml"
-hash = "45982c465f34415d16493b42985de7d5016febfb31978d52d8bfa2439c7c132b"
+hash = "5c89c0341a9fc56b3d665f515e5dbb09fb86cdaa60fb71a14bb475dfb47f0862"
 
 [[files]]
 file = "config/tombstone-server.toml"

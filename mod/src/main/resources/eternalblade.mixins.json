@@ -19,6 +19,7 @@
     "display.DisplayInvoker",
     "entity.LivingEntityLavaMixin",
     "entity.LivingEntityShieldMixin",
+    "entity.LivingEntityTotemMixin",
     "inventory.GrindstoneBookSlotMixin",
     "map.ExplorationMapFunctionMixin",
     "recipe.SmithingTransformRecipeMixin",

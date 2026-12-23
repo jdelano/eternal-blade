@@ -35,7 +35,10 @@ public final class WeaponEvents {
         event.setCanceled(true);
     }
 
-    /** A Totem of Undying can't stand in for the Last Breath Locket against the Verdict. */
+    /**
+     * A Totem of Undying can't stand in for the Last Breath Locket against the Verdict: its holder dies as anyone would, which
+     * takes {@code mixin.entity.LivingEntityTotemMixin} too.
+     */
     @SubscribeEvent
     public static void onTotem(LivingUseTotemEvent event) {
         if (event.getSource().is(EntropyWeapon.VERDICT_DAMAGE)) event.setCanceled(true);

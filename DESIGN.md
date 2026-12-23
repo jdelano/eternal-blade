@@ -1471,7 +1471,7 @@ big the fight is, and the server sends only the start.
 | 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
 | 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (it never reaches the Eternal Armor's shield: the shield guards only the full set, whose Crown stops it) | Dynamo Heart |
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
-| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it. The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, as it always does (see the Relics table), and its cooldown isn't spent |
+| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it, and its holder dies as anyone would, grave and all (`mixin/entity/LivingEntityTotemMixin`). The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, as it always does (see the Relics table), and its cooldown isn't spent |
 
 All the numbers are first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
 body).
@@ -1521,7 +1521,7 @@ repeated as often as players like, and only when they choose:
 
 *Built* (`fold/FoldArena.java`, `Fold.java`, `FoldGateBlockEntity.java`, `entropy/Entropy.java`): a Blade hit (an Arc
 Blade's too) notes its player, and when Entropy falls each of them gets a Core, straight into their inventory; one who
-isn't on gets it when they next come on. Before the first win a collapsing Gate still makes Entropy recover. Once Ada is
+isn't on, or is dead, gets it when they next come on or respawn. Before the first win a collapsing Gate still makes Entropy recover. Once Ada is
 out, opening any Gate rebuilds the arena with a new Entropy and its crystals ("the surge pulls Entropy back together",
 in place of the Gate's usual message), and a Gate collapsing with no one left fighting the rematch takes Entropy and its
 constructs away, with no Cores. While Ada is still in her cell, Entropy stays fallen. Tested on a server, with two

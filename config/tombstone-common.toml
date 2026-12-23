@@ -17,6 +17,13 @@
 	#The Grave's Key still takes an ender pearl to teleport.
 	soul_chance = 0
 
+#For settings related to the command recovery and auto-save of players
+[recovery]
+	#Backup players on death [false/true|default:false]
+	#The pack: true. A copy of the player as they were just before dying, kept with the ones Tombstone takes every 40
+	#minutes (the last 15 in all). /tbrecovery load_player <player> <copy> puts one back.
+	backup_on_death = true
+
 #For settings related to special events
 [special_events]
 	#The pack: no holiday events (Halloween's lollipops, Christmas's gifts and hats, Spring Bloom).

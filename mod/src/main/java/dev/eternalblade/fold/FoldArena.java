@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * page comes with it, once they're out of the Fold after her. All that happens once; the cell stays open and empty.
  *
  * <p>Every time Entropy falls, each player who hit it with the Blade in that fight gets one of its Cores (a player who
- * isn't on gets theirs when they next come on). Once Ada is out, it can be fought again: the surge that opens a Fold
+ * isn't on, or is dead, gets theirs when they next come on or respawn). Once Ada is out, it can be fought again: the surge that opens a Fold
  * Gate pulls its pieces back together ({@link #reform}). If that Gate collapses with no one left fighting, it falls
  * apart again, with no Cores ({@link #fallApart}).
  */
@@ -91,7 +91,7 @@ public final class FoldArena extends SavedData {
     private final Set<UUID> owed = new LinkedHashSet<>();
     /** The players who have hit this Entropy with the Blade: each gets a Core when it falls. */
     private final Set<UUID> strikers = new LinkedHashSet<>();
-    /** Cores owed to players who weren't on when Entropy fell, for when they come on. */
+    /** Cores owed to players who weren't on, or were dead, when Entropy fell, for when they come on or respawn. */
     private final Map<UUID, Integer> coresOwed = new LinkedHashMap<>();
     /** Game time until which the finishing move plays ({@link Finisher}): no one in the Fold comes to harm. Not saved. */
     private long finisherUntil;
@@ -397,7 +397,8 @@ public final class FoldArena extends SavedData {
     public void reward(ServerLevel level) {
         for (UUID id : strikers) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
-            if (player != null) giveCores(player, 1);
+            // What a dead player is given goes with the body when they respawn.
+            if (player != null && player.isAlive()) giveCores(player, 1);
             else coresOwed.merge(id, 1, Integer::sum);
         }
         strikers.clear();
@@ -476,16 +477,20 @@ public final class FoldArena extends SavedData {
         for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) deliverEnding(player);
     }
 
-    /** If {@code player} is owed the ending and out of the Fold after Ada: it plays, and her last page is theirs. */
+    /**
+     * If {@code player} is owed the ending, alive, and out of the Fold after Ada: it plays, and her last page is theirs. A
+     * dead player's waits until they respawn.
+     */
     void deliverEnding(ServerPlayer player) {
-        if (cell != EMPTY || Fold.is(player.level()) || !owed.remove(player.getUUID())) return;
+        if (cell != EMPTY || !player.isAlive() || Fold.is(player.level()) || !owed.remove(player.getUUID())) return;
         setDirty();
         give(player, new ItemStack(ModItems.FINAL_JOURNAL.get()));
         PacketDistributor.sendToPlayer(player, FoldNet.Ending.INSTANCE);
     }
 
-    /** Gives {@code player} any Cores they're owed from a fall they weren't on for. */
+    /** Gives {@code player} any Cores they're owed from a fall they weren't on, or alive, for. */
     void deliverCores(ServerPlayer player) {
+        if (!player.isAlive()) return;
         Integer cores = coresOwed.remove(player.getUUID());
         if (cores == null) return;
         setDirty();
