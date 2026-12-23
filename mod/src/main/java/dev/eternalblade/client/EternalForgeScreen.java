@@ -86,13 +86,11 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
             int filled = (int) Math.min(aw - 6, (aw - 6) * (double) stored / cost);
             graphics.fill(ax, ay + 5, ax + filled, ay + 11, VIOLET);
         }
-        // The charge bar.
+        // The charge bar: the FE stored, out of what the Forge holds.
         graphics.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, SLOT_EDGE);
         graphics.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, VIOLET_DEEP);
-        if (cost > 0) {
-            int filled = (int) Math.min(BAR_W, BAR_W * (double) stored / cost);
-            graphics.fill(x + BAR_X, y + BAR_Y, x + BAR_X + filled, y + BAR_Y + BAR_H, VIOLET);
-        }
+        int filled = (int) Math.min(BAR_W, BAR_W * (double) stored / capacity());
+        graphics.fill(x + BAR_X, y + BAR_Y, x + BAR_X + filled, y + BAR_Y + BAR_H, VIOLET);
     }
 
     @Override
@@ -125,9 +123,12 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
     }
 
     private Component charge() {
-        long cost = menu.cost();
-        if (cost <= 0) return Component.translatable("gui.eternalblade.forge.charge.none", billions(menu.stored()));
-        return Component.translatable("gui.eternalblade.forge.charge", billions(menu.stored()), billions(cost));
+        return Component.translatable("gui.eternalblade.forge.charge", billions(menu.stored()), billions(capacity()));
+    }
+
+    /** What the Forge holds: its capacity, or the recipe's cost if that's more. */
+    private long capacity() {
+        return Math.max(EternalForgeBlockEntity.CAPACITY, menu.cost());
     }
 
     /** How long the craft will take at the power coming in now, or null if it isn't crafting or nothing is coming in. */

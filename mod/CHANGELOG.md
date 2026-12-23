@@ -6,6 +6,11 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 ## Unreleased
 
+**Changes**
+
+- The Eternal Forge stores power ahead, up to 36 billion FE, whenever it's whole, like any other machine. A
+  craft whose power is already stored is done the moment you press Craft.
+
 **Fixes**
 
 - US spelling throughout the story's text.

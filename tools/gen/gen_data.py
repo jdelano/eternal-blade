@@ -355,7 +355,7 @@ lang.update({
     f"message.{NS}.forge_part.panel": "Eternal Forge",
     f"message.{NS}.forge_part.heart": "Block of Nether Star",
     f"gui.{NS}.forge.button": "Craft",
-    f"gui.{NS}.forge.button.tooltip": "Forge what the grid holds, once. It takes the recipe's FE through the Power Port, and uses up the grid's items only when it's done. A redstone pulse on the Forge Interface does the same.",
+    f"gui.{NS}.forge.button.tooltip": "Forge what the grid holds, once: at once if the Forge has the recipe's FE stored, or as soon as it has. It uses up the grid's items only when it's done. A redstone pulse on the Forge Interface does the same.",
     f"gui.{NS}.forge.relics": "Relics: %s / 9",
     f"gui.{NS}.forge.status.broken": "The Forge isn't whole",
     f"gui.{NS}.forge.status.relics": "Mount all nine Relics",
@@ -366,8 +366,7 @@ lang.update({
     f"gui.{NS}.forge.status.waiting": "No room for: %s",
     f"gui.{NS}.jei.forging": "Eternal Forge",
     f"gui.{NS}.jei.energy": "%s billion FE",
-    f"gui.{NS}.forge.charge": "%s / %s billion FE",
-    f"gui.{NS}.forge.charge.none": "%s billion FE stored",
+    f"gui.{NS}.forge.charge": "%s / %s billion FE stored",
     f"gui.{NS}.forge.power": "Power in: %s FE/t",
     f"gui.{NS}.forge.time": "Done in about %s",
 })

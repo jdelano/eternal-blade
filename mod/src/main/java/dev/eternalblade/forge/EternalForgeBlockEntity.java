@@ -91,6 +91,11 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
     /** FE put toward the craft. */
     private long stored;
+    /**
+     * The most FE the Forge stores ahead of a craft: what the dearest recipe takes (the Eternal Blade's 36 billion), so a
+     * craft can start fully charged. A dearer recipe, should one be added, still fills to its own cost while it's forged.
+     */
+    public static final long CAPACITY = 36_000_000_000L;
     /** Presses of Craft (or pulses on the Interface) waiting. */
     private int queued;
     /** What a Forge saved before it had a grid held, put back on its first tick. */
@@ -311,8 +316,9 @@ public class EternalForgeBlockEntity extends BlockEntity {
     // --- Power
 
     /**
-     * The Forge's power: it takes FE only while it's crafting, and only as much as the craft still needs, in a 64-bit
-     * count. Nothing can be taken back out.
+     * The Forge's power, in a 64-bit count: whenever it's whole it takes FE up to {@link #CAPACITY} (or the craft's cost,
+     * if that's more), crafting or not, so it charges ahead like any machine and a craft whose power is stored finishes
+     * the moment Craft is pressed (John's call). Nothing can be taken back out.
      */
     private final class Energy extends SnapshotJournal<Long> implements EnergyHandler {
         @Override
@@ -322,19 +328,23 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
         @Override
         public long getCapacityAsLong() {
-            return Math.max(stored, job == null ? 0 : job.value().energy());
+            return Math.max(stored, limit());
         }
 
         @Override
         public int insert(int amount, TransactionContext transaction) {
             TransferPreconditions.checkNonNegative(amount);
-            if (job == null) return 0;
-            int accepted = (int) Math.min(amount, Math.max(0, job.value().energy() - stored));
+            int accepted = (int) Math.min(amount, Math.max(0, limit() - stored));
             if (accepted > 0) {
                 updateSnapshots(transaction);
                 stored += accepted;
             }
             return accepted;
+        }
+
+        /** How full the Forge fills: its capacity, or the craft's cost if that's more. */
+        private long limit() {
+            return Math.max(CAPACITY, job == null ? 0 : job.value().energy());
         }
 
         @Override

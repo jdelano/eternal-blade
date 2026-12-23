@@ -2651,7 +2651,7 @@ c.q("forge", 5, -1, "The Eternal Forge", [
     "",
     "Use the Forge to see what's missing. Once the cube is whole its seams light up. Set your second set of Relics on the mounts, one each.",
     "",
-    "Inside it's a 3 by 3 crafting grid that runs on FE. Lay a recipe in the grid and press Craft: the arrow fills as power comes in on the left (no cap: the more FE a tick, the sooner it's done), and then you take out what it made. Nothing starts until you press Craft, so a misplaced ingot is never used up. JEI shows every recipe, and its + button lays one in the grid.",
+    "Inside it's a 3 by 3 crafting grid that runs on FE. Power goes in through the Power Port on the left, with no cap, and the Forge stores up to 36 billion FE, enough for anything it makes, so keep it fed like any machine. Lay a recipe in the grid and press Craft: if the power is stored it's done at once, and if not, the arrow fills as the power comes in. Then take out what it made. Nothing is used up until you press Craft, so a misplaced ingot is safe. JEI shows every recipe, and its + button lays one in the grid.",
     "",
     "An Eternium Ingot is a Blend over a netherite ingot, for 18 billion FE. To automate it, put a Pattern Provider on the Forge Interface with Blocking and Redstone pulse ticked, and encode a pattern with the Blend over the netherite (JEI's + button keeps the layout): it lays each batch in the grid, presses Craft with the pulse, and takes the ingot back."],
     [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 14), item(EB + "forge_power_port"),

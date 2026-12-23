@@ -757,8 +757,11 @@ eight Energy Upgrades to keep up. The Solar Neutron Activator takes none and sto
 
 A 3×3 multiblock. Its front face is nine **Relic Mounts** in a 3×3 grid; a Relic placed on a mount shows on its face,
 the way an item frame shows an item. Inside, it's a **3×3 crafting grid that runs on FE**: lay a recipe in the grid,
-press **Craft**, and an arrow fills as the power comes in; when it's full, the Forge uses up one of each item in the
-grid and puts what it made in the output, to be taken out.
+press **Craft**, and when the Forge has the recipe's power it uses up one of each item in the grid and puts what it
+made in the output, to be taken out. It stores power ahead, up to 36 billion FE (the dearest recipe, the Eternal
+Blade), whenever it's whole, so a craft whose power is stored is done the moment Craft is pressed; otherwise the arrow
+fills as the power comes in. (John's call: at first it took power only while crafting, and an idle Forge that refused
+power looked broken.)
 
 - **Power in on the left,** through the Power Port. There is no cap on input: the more FE per tick, the sooner it's done.
 - **One Forge Interface on top,** for pipes and Iron Vault: it puts items into the grid and takes what the Forge made
