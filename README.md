@@ -125,6 +125,16 @@ until the pack changes that same file. Mods you disabled in CurseForge stay disa
 `./update-profile.sh --help` for the options. When `pack.toml` changes the Minecraft or NeoForge version, import
 again instead: the script warns you.
 
+## Finding a lost block
+
+`java tools/FindBlock.java` says where every Uplink is in the worlds of your CurseForge profile, in any dimension, with a
+command that takes you to each. Save and quit the world first. It only reads the save. For another block that keeps data
+(a machine, a chest), give its ID, and for a world somewhere else, its folder:
+
+```bash
+java tools/FindBlock.java eternalblade:eternal_forge "path/to/saves/My World"
+```
+
 ## The companion mod
 
 `mod/` holds the source of the pack's own mod, **Eternal Blade Core** (mod ID `eternalblade`): the Relics, the
