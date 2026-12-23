@@ -53,5 +53,13 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<Integer>> CHAPTER = ATTACHMENTS.register("chapter",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("chapter")).copyOnDeath().build());
 
+    /**
+     * On a player: what they've unlocked for chests, the items a chapter's quests ask for that they've held. See
+     * {@link dev.eternalblade.story.Unlocks}. Kept through death.
+     */
+    public static final Supplier<AttachmentType<dev.eternalblade.story.Unlocks.Held>> UNLOCKS = ATTACHMENTS.register("unlocks",
+            () -> AttachmentType.builder(() -> dev.eternalblade.story.Unlocks.Held.NONE)
+                    .serialize(dev.eternalblade.story.Unlocks.Held.CODEC).copyOnDeath().build());
+
     private ModAttachments() {}
 }

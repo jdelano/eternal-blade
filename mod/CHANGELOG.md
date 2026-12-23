@@ -10,6 +10,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 - The Eternal Forge stores power ahead, up to 36 billion FE, whenever it's whole, like any other machine. A
   craft whose power is already stored is done the moment you press Craft.
+- Chests keep pace with each player within a chapter, too: they never give something a quest asks for until you've
+  held one of your own, however you came by it. Anything else they'd have given is made up from what you have unlocked.
 - Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while
   you hold anything in your off-hand. The Forge stops until all nine Relics are back.
 

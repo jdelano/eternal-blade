@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.story.Chapters;
+import dev.eternalblade.story.Unlocks;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -34,6 +35,10 @@ import net.neoforged.neoforge.common.util.FakePlayer;
  * <li><b>Nothing from later chapters:</b> anything the quest book first asks for in a later chapter is taken out (the
  * item tags {@code eternalblade:chapter/1} to {@code /10}, which {@code tools/gen/quests.py} writes from the book), and
  * each stack taken out is made up with a roll from the player's own chapter.</li>
+ * <li><b>Nothing they haven't had:</b> anything those tags hold that the player has never held is taken out and made up
+ * the same way, so a chest never gives away a chapter's things before the player has one of their own
+ * ({@link Unlocks}; John's call). A make-up roll keeps only what they may have: three tries at their chapter's pool,
+ * then one at each chapter's before it, since early in a chapter little of its own is unlocked.</li>
  * <li><b>Nothing from another world:</b> anything found in only one dimension (the item tags
  * {@code eternalblade:from/<namespace>/<path>}, all of them in {@code eternalblade:dimension_bound}, written by
  * {@code tools/gen/gen_data.py}) is taken out of a chest in any other, and made up the same way (John's call). The
@@ -73,23 +78,38 @@ public class ChapterLootModifier extends LootModifier {
 
         int chapter = Chapters.of(player);
         TagKey<Item> home = home(context.getLevel().dimension());
-        LootTable pool = context.getLevel().getServer().reloadableRegistries()
-                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, EternalBlade.id("chapter_loot/chapter_" + chapter)));
         int heldBack = 0;
         for (int i = loot.size() - 1; i >= 0; i--) {
-            if (from(loot.get(i)) > chapter || elsewhere(loot.get(i), home)) {
+            ItemStack stack = loot.get(i);
+            if (from(stack) > chapter || elsewhere(stack, home) || !Unlocks.allows(player, stack)) {
                 loot.remove(i);
                 heldBack++;
             }
         }
         ObjectArrayList<ItemStack> added = new ObjectArrayList<>();
-        for (int i = 0; i < heldBack; i++) pool.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), added::add));
-        if (context.getRandom().nextFloat() < chance) {
-            pool.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), added::add));
-        }
-        added.removeIf(stack -> elsewhere(stack, home));
+        for (int i = 0; i < heldBack; i++) makeUp(context, player, chapter, home, added);
+        if (context.getRandom().nextFloat() < chance) makeUp(context, player, chapter, home, added);
         loot.addAll(added);
         return loot;
+    }
+
+    /**
+     * One roll's worth of what {@code player} may have: up to three tries at their chapter's pool, then one at each
+     * earlier chapter's, down to the prologue's; nothing if every try comes up empty.
+     */
+    private static void makeUp(LootContext context, ServerPlayer player, int chapter, TagKey<Item> home, List<ItemStack> into) {
+        for (int attempt = 0; attempt < 3 + chapter; attempt++) {
+            int n = attempt < 3 ? chapter : chapter - (attempt - 2);
+            LootTable pool = context.getLevel().getServer().reloadableRegistries()
+                    .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, EternalBlade.id("chapter_loot/chapter_" + n)));
+            ObjectArrayList<ItemStack> rolled = new ObjectArrayList<>();
+            pool.getRandomItemsRaw(context, LootTable.createStackSplitter(context.getLevel(), rolled::add));
+            rolled.removeIf(stack -> elsewhere(stack, home) || !Unlocks.allows(player, stack));
+            if (!rolled.isEmpty()) {
+                into.addAll(rolled);
+                return;
+            }
+        }
     }
 
     /** The tag of what's at home in {@code world}: {@code eternalblade:from/<namespace>/<path>}. */
@@ -104,7 +124,7 @@ public class ChapterLootModifier extends LootModifier {
     }
 
     /** The chapter whose quests first ask for this stack's item: 0 if none does, or if it's one of the mod's own. */
-    static int from(ItemStack stack) {
+    public static int from(ItemStack stack) {
         if (stack.isEmpty() || BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(EternalBlade.MODID)) return 0;
         for (int n = 1; n < FROM.size(); n++) {
             if (stack.is(FROM.get(n))) return n;

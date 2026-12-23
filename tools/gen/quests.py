@@ -372,7 +372,7 @@ c.q("boat", 1.5, -9.5, "Set Sail", [
 c.q("shipwreck", 4, -9.5, "Shipwrecks", [
     "Wrecked ships carry treasure maps. A few seconds after you pick one up it charts the way: you're the white arrow, the treasure is the red X. Walk until the arrow sits on the X, then dig: the chest is a few blocks down, usually under sand. Once you've found a shipwreck, the Exchange sells treasure maps too.",
     "",
-    "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it."],
+    "Loot chests here and in every other structure are Lootr's: each player who opens one gets their own loot, so a friend who got there first hasn't emptied it. Chests keep pace with you, too: they never give you something a quest asks for until you've had one of your own."],
     [structure("minecraft:shipwreck", "Find a shipwreck")], deps=["boat"], rewards=[levels(2)], icon="minecraft:filled_map")
 c.q("heart", 6.5, -9.5, "Buried Treasure", ["Every buried treasure chest holds a Heart of the Sea. Keep it for the Astrolabe."],
     [item("minecraft:heart_of_the_sea")], deps=["shipwreck"], rewards=[levels(3)])

@@ -1746,6 +1746,13 @@ from the same list of mods.
   chapter's own materials, written by `tools/gen/gen_data.py` with the chance). Only what a player opens: not drops,
   fishing, trial vaults, brushing or machines, and not the mod's own chests. `/eternalblade chapter` shows a player's
   chapter and `/eternalblade chapter set <n>` sets it, for testing or for a world begun before the chapter was kept.
+  **Nothing a player hasn't had** (John's call): within their chapter too, something those tags hold comes out of a
+  chest until the player has held one of their own, however they came by it (`story/Unlocks`: every two seconds the
+  mod looks over each player's inventory and remembers anything new; per player, since Lootr's copies are, so a
+  teammate handing one over unlocks it). Made up the same way, but each make-up roll keeps only what they may have:
+  three tries at their chapter's pool, then one at each earlier chapter's. A player who had got this far before the
+  mod kept count starts with everything from the chapters before theirs. `/eternalblade unlocks` shows how much a
+  player has unlocked and `unlocks reset` forgets it, for testing.
   **Nothing from another world** (John's call): something found in only one dimension is taken out of a chest in any
   other and made up the same way, and the chapter pools roll it only where it's at home (a `location_check` on its
   entry), so an Overworld chest never gives chapter 2's cloggrum, chapter 4's blaze rods or chapter 8's desh. The lists
