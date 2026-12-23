@@ -739,6 +739,12 @@ below runs about seven times faster, which rewards a better build. Confirmed in 
 reactor at injection rate 98, without water cooling, makes 19.6M FE/t on its own defaults (the pack sets none), a little
 over the reference, so one reactor runs everything here and the figures stand.
 
+At 98 the reactor burns 49 mB of deuterium and 49 mB of tritium a tick, which it takes separately through its ports.
+An Electric Pump with a Filter Upgrade makes 10 mB of heavy water a run (Mekanism's heavyWaterAmount), every 19 ticks
+bare and every tick with all eight Speed Upgrades (seven gives every other tick), so five full pumps feed it. John's
+finding, now in the Fusion quest: every machine in the fuel plant that takes upgrades needs all eight Speed and all
+eight Energy Upgrades to keep up. The Solar Neutron Activator takes none and stops at night, so tritium wants a tank.
+
 ### The Eternal Forge
 
 A 3×3 multiblock. Its front face is nine **Relic Mounts** in a 3×3 grid; a Relic placed on a mount shows on its face,

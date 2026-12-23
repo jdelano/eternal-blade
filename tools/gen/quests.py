@@ -2366,7 +2366,7 @@ c.q("vaccine", *P["vaccine"], "Vaccine", [
 
 # Fusion, antimatter and the MekaSuit
 c.q("deuterium", *P["deuterium"], "Heavy Water", [
-    "An Electric Pump (a bucket over Infused Alloy and a Steel Casing, on osmium) with a Filter Upgrade (Infused Alloy and tin dust between glass) pumps heavy water from any water. The Electrolytic Separator splits it into deuterium and oxygen."],
+    "An Electric Pump (a bucket over Infused Alloy and a Steel Casing, on osmium) with a Filter Upgrade (Infused Alloy and tin dust between glass) pumps heavy water from any water. The Electrolytic Separator splits it into deuterium and oxygen: in its screen, set the oxygen to Dumping, so the oxygen never fills it up and stops the deuterium."],
     [item("mekanism:electric_pump"), item("mekanism:upgrade_filter")], deps=["journal", C4 + "separator"], rewards=[levels(2)])
 c.q("lithium", *P["lithium"], "Lithium and Tritium", [
     "A Thermal Evaporation Plant: a hollow tower of Thermal Evaporation Blocks (steel and copper), four wide and three to eighteen tall, with a Controller and Valves in its walls. Water in, brine out; brine in, liquid lithium out. The hotter it runs, the faster: an Advanced Solar Generator on each of its four top corners heats it while the sun is up.",
@@ -2405,7 +2405,15 @@ c.q("fusion", *P["fusion"], "Fusion", [
     "- Reactor Ports (frames around an Ultimate Control Circuit), which take the fuel in and send the power out, go in any of the plus-shaped spots, and so does the Laser Focus Matrix your laser fires through.",
     "- Fill the other plus-shaped spots with Reactor Glass, far cheaper than frames. Structural Glass won't join a reactor.",
     "",
-    "The rings take 36 frames (four Atomic Alloy and four polonium pellets round a Steel Casing make four). Bring 28: this quest gives you the other 8. Then charge the amplifier, put the filled Hohlraum in the controller and fire."],
+    "The rings take 36 frames (four Atomic Alloy and four polonium pellets round a Steel Casing make four). Bring 28: this quest gives you the other 8. Then charge the amplifier, put the filled Hohlraum in the controller and fire.",
+    "",
+    "Keeping it fed. At its top injection rate, 98, the reactor burns 49 mB of deuterium and 49 mB of tritium every tick. Pipe each into a Reactor Port and it mixes them itself: D-T fuel is only for the Hohlraum.",
+    "",
+    "- Deuterium: Electric Pumps over water, each with a Filter Upgrade, without which it pumps plain water. A pump makes 10 mB of heavy water each time it runs; fully upgraded it runs every tick, so five pumps keep up. Pipe the heavy water into Electrolytic Separators: two heavy water make two deuterium and one oxygen.",
+    "- Set up each separator in its screen: the button beside the oxygen gauge to Dumping, so the oxygen is thrown away and never fills it up and stops it, and in its side configuration, the face your Pressurized Tube touches to put out deuterium, with Eject on.",
+    "- Tritium: the evaporation plants' liquid lithium, made a gas in a Rotary Condensentrator, then tritium in Solar Neutron Activators. They only work under open sky by day, so keep a tank of tritium to carry the reactor through the night.",
+    "",
+    "Every machine in the plant that takes upgrades, the pumps, separators and condensentrators, needs all eight Speed Upgrades and all eight Energy Upgrades: anything less can't keep up with 98. (With seven Speed Upgrades a pump runs only every other tick.)"],
     [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 28), item("mekanismgenerators:fusion_reactor_port", 2)],
     deps=["workshop", "dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
 c.q("sps", *P["sps"], "The Supercritical Phase Shifter", [
