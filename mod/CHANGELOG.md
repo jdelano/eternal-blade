@@ -10,7 +10,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 - Somewhere new to explore once the story is over: floating islands in every direction, with ruins on them, large and
   small. Beat the last boss again and it leaves each player who fought it the way there, once. The chests are each
-  player's own, and the bigger the ruin, the better they are and the better they're guarded.
+  player's own, and the bigger the ruin, the better they are and the better they're guarded. The largest have spawners
+  that keep sending more guards until you break them.
 - Those chests can hold Entropy Core Shards. Eight round an Eternium Ingot make one of the boss's Cores.
 - Three optional quests for it in the last chapter.
 
@@ -18,6 +19,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 - Ender pearls, and anything else that moves you a short way, work inside the last fight's dimension again. Only moves
   in or out of it are stopped.
+- Nothing but the way you came in, or dying, gets you out of the last fight's dimension: anyone who slips out another way
+  is brought back.
 
 ## 0.2.2 (Alpha)
 

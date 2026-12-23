@@ -20,6 +20,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -92,6 +93,7 @@ public final class Fold {
         bus.addListener(Fold::onRespawn);
         bus.addListener(Fold::onLoggedIn);
         bus.addListener(Fold::onTravel);
+        bus.addListener(OuterFold::onSpawnerMob);
         bus.addListener(Fold::onPlace);
         bus.addListener(Fold::onIncomingDamage);
     }
@@ -262,6 +264,26 @@ public final class Fold {
         if (entity instanceof ServerPlayer player) player.sendOverlayMessage(Component.translatable("message.eternalblade.fold.sealed"));
     }
 
+    /**
+     * The seal's second line. Whatever moved a player out of the Fold or the Outer Fold without asking first (or without
+     * minding the answer), the game still says so afterwards, and then they're put back where players arrive. Dying and
+     * respawning isn't such a move, so whoever dies goes home as ever. Returns whether it's bringing them back.
+     */
+    private static boolean bringBack(ServerPlayer player, ResourceKey<Level> from, ResourceKey<Level> to) {
+        if (passing || !sealed(from) || from.equals(to) || player.isCreative() || player.isSpectator()) return false;
+        EternalBlade.LOGGER.info("{} left {} for {} without the Fold Gate; bringing them back", player.getScoreboardName(), from.identifier(),
+                to.identifier());
+        MinecraftServer server = player.level().getServer();
+        // Once the move that took them out is over with.
+        server.schedule(new TickTask(server.getTickCount(), () -> {
+            if (player.isRemoved() || !player.isAlive() || sealed(player.level())) return;
+            if (from.equals(FOLD)) arrive(player);
+            else OuterFold.arrive(player);
+            player.sendSystemMessage(Component.translatable("message.eternalblade.fold.sealed"));
+        }));
+        return true;
+    }
+
     /** While the finishing move plays (Finisher), no player in the Fold comes to harm: nothing should end it early. */
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof Player player && player.level() instanceof ServerLevel level && is(level)
@@ -279,7 +301,8 @@ public final class Fold {
     // --- The ending, for whoever was there when Ada walked out, once they're out too
 
     private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getFrom().equals(FOLD) && event.getEntity() instanceof ServerPlayer player) deliverEnding(player);
+        if (!(event.getEntity() instanceof ServerPlayer player) || bringBack(player, event.getFrom(), event.getTo())) return;
+        if (event.getFrom().equals(FOLD)) deliverEnding(player);
     }
 
     private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {

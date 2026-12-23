@@ -2773,7 +2773,8 @@ e.q("outer_coordinates", 0, 2.5, "The Other Side of the Wall", [
 e.q("outer_fold", 1.25, 3.5, "The Outer Fold", [
     "Islands hang in the void in every direction, with ruins on some of them. The bigger a ruin is, the better its chests, and the more of Entropy's creatures stand guard. Each player finds their own things in every chest.",
     "",
-    "- Bring a jetpack or the Eternal Crown, and keep your armor's shield charged. Nothing out there can be mined, so carry blocks if you want to build.",
+    "- Bring a jetpack or the Eternal Crown, and keep your armor's shield charged. The ruins and islands can't be mined, so carry blocks if you want to build.",
+    "- The largest ruins have spawners, which keep sending more creatures, Resonators above all, until you break them. A pickaxe does it.",
     "- If you fall, you land back where you came in, with everything you carry.",
     "- The way home is the lock in the wall behind you as you arrive. The largest ruins have a doorway back to it.",
     "- The Gate has to stay powered. If it fails, it throws everyone out in front of it, unhurt."],

@@ -24,6 +24,7 @@
     "map.ExplorationMapFunctionMixin",
     "recipe.SmithingTransformRecipeMixin",
     "world.AttachmentHolderMixin",
+    "world.BaseSpawnerAccessor",
     "world.ChunkGeneratorMixin",
     "world.LevelMixin",
     "world.SavedDataStorageMixin"

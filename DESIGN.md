@@ -1256,7 +1256,10 @@ the companion mod cancels. *Built* (`Fold.onTravel`): every move into or out of 
 cancelable `EntityTravelToDimensionEvent` is cancelled, with a message, except the Fold's own (the Gate, Ada's lock
 and the game masters' `/eternalblade fold enter` and `leave`) and a player's in creative or spectator mode, so game
 masters can still `/tp` in to look. The game asks about teleports inside one dimension with the same event; those are let
-through (before 0.3.0 they weren't). Moves that skip the event (the Grave's Key, below) aren't handled yet.
+through (before 0.3.0 they weren't). There's a second line for the way out (`Fold.bringBack`), since one of John's sons
+got out with `/back` in a way the code doesn't explain: whoever leaves without the Gate or the lock, however they did it,
+is put back at the arrival spot, with a line in the log. Moves in that skip the event (the Grave's Key, below) aren't
+handled yet.
 
 **Nor does power get in** (John's call: the Fold is sealed, and the Dynamo Heart is the one thing that hears an Uplink
 through it). Flux Networks' wireless charging, which reaches players in any dimension, passes over anyone in the Fold
@@ -1579,6 +1582,10 @@ empty space round it. *Built, not yet seen in game* (`fold/OuterFold.java`, `Out
   | Mid-size (chapel, well, gatehouse) | 35% | 3 | 1–2 | Eternium, antimatter pellets, Insanium Essence, a chest of supplies |
   | Large (citadel, spire) | 15% | 7 | 3–4 | More of all that, an Arc Blade Unit 25% of the time, a Core 10% of the time; a doorway back to the landing |
 
+- **Spawners** (John's ask): each large ruin has two, one with Resonators mostly, by the best chest, and one with Entropy
+  Blazes and Skeletons, by the lesser ones. Each sends one creature every 15 to 30 seconds while a player is near. They're
+  Minecraft's own spawner, so a pickaxe breaks them, and that ends it. The mod caps what they've sent (`OuterFold.onSpawnerMob`):
+  three within 48 blocks, and one more for each player there; the ruin's guards don't count. First guesses.
 - **Shards:** eight **Entropy Core Shards** round an Eternium Ingot make a Core. A ruin gives about 1.4 shards on
   average, so a Core takes each player five or six ruins; the Epilogue asks for 15 Cores in all. First guesses, tuned in play.
 - **For testing:** `/eternalblade fold outer [players]` goes there without a Gate, and

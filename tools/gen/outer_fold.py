@@ -147,6 +147,18 @@ class Ruin:
         self.set(x, y, z, ("minecraft:chest", {"facing": facing, "type": "single", "waterlogged": "false"}))
         self.nbt[(x, y, z)] = {"id": "minecraft:chest", "LootTable": f"eternalblade:chests/{loot}"}
 
+    def spawner(self, x, y, z, reach, **kinds):
+        """A spawner that keeps sending {@code kinds} (each with its weight), one every 15 to 30 seconds, while a player is
+        within {@code reach}. It minds no light; how many can be about at once is the mod's business (fold/OuterFold)."""
+        def spawn(kind):
+            return {"entity": {"id": f"eternalblade:{kind}"}, "custom_spawn_rules": {}}
+        self.set(x, y, z, "minecraft:spawner")
+        self.nbt[(x, y, z)] = {
+            "id": "minecraft:mob_spawner", "Delay": Short(100), "MinSpawnDelay": Short(300), "MaxSpawnDelay": Short(600),
+            "SpawnCount": Short(1), "MaxNearbyEntities": Short(6), "RequiredPlayerRange": Short(reach), "SpawnRange": Short(4),
+            "SpawnData": spawn(next(iter(kinds))),
+            "SpawnPotentials": [{"data": spawn(kind), "weight": Int(weight)} for kind, weight in kinds.items()]}
+
     def guard(self, kind, x, y, z):
         self.guards.append((kind, x, y, z))
 
@@ -447,6 +459,9 @@ def large_citadel():
     c.guard("entropy_zombie", -9, 1, 10); c.guard("entropy_zombie", 6, 1, 9); c.guard("entropy_zombie", 2, 8, -2)
     c.guard("entropy_skeleton", 4, 1, 0); c.guard("entropy_skeleton", 0, 15, 2); c.guard("entropy_blaze", 0, 21, -2)
     c.guard("resonator", 0, 26, 10)
+    # What keeps coming until it's broken: Resonators from the keep's roof, Blazes from the court west of it.
+    c.set(2, 14, 1, R); c.spawner(2, 15, 1, 28, resonator=3, entropy_blaze=1)
+    c.set(-11, 0, -3, R); c.spawner(-11, 1, -3, 16, entropy_blaze=3, entropy_skeleton=2)
     c.rubble(26, 17, 24)
     return c
 
@@ -507,6 +522,9 @@ def large_spire():
     c.guard("entropy_zombie", 0, 1, 2); c.guard("entropy_zombie", 0, 1, 15); c.guard("entropy_skeleton", 2, 12, 2)
     c.guard("entropy_skeleton", -2, 23, -2); c.guard("entropy_blaze", 12, 20, 12); c.guard("entropy_blaze", -13, 30, 0)
     c.guard("resonator", 0, top + 8, 4)
+    # What keeps coming until it's broken: Resonators from the top, Blazes from the floor under it.
+    c.set(0, top, 3, R); c.spawner(0, top + 1, 3, 28, resonator=3, entropy_blaze=1)
+    c.set(3, 22, 3, R); c.spawner(3, 23, 3, 16, entropy_blaze=3, entropy_skeleton=2)
     c.rubble(22, 12, 20)
     return c
 
@@ -532,11 +550,12 @@ DATA_VERSION = 4790  # Minecraft 26.1.2's world version
 
 class Int(int): pass
 class Byte(int): pass
+class Short(int): pass
 class Double(float): pass
 
 
 def tag_id(value):
-    for kind, n in ((Byte, 1), (Int, 3), (Double, 6), (str, 8), (list, 9), (dict, 10)):
+    for kind, n in ((Byte, 1), (Short, 2), (Int, 3), (Double, 6), (str, 8), (list, 9), (dict, 10)):
         if isinstance(value, kind):
             return n
     raise TypeError(repr(value))
@@ -545,6 +564,7 @@ def tag_id(value):
 def payload(value):
     n = tag_id(value)
     if n == 1: return struct.pack(">b", value)
+    if n == 2: return struct.pack(">h", value)
     if n == 3: return struct.pack(">i", value)
     if n == 6: return struct.pack(">d", value)
     if n == 8:
@@ -593,4 +613,5 @@ def write_world(write, ns, root):
 if __name__ == "__main__":
     for size, kinds in ruins().items():
         for ruin in kinds:
-            print(f"{size}: {ruin.name}, {ruin.size()} blocks, {len(ruin.blocks)} set, {len(ruin.nbt)} chests, {len(ruin.guards)} guards")
+            print(f"{size}: {ruin.name}, {ruin.size()} blocks, {len(ruin.blocks)} set, {sum(n['id'] == 'minecraft:chest' for n in ruin.nbt.values())} chests, "
+                  f"{sum(n['id'] != 'minecraft:chest' for n in ruin.nbt.values())} spawners, {len(ruin.guards)} guards")

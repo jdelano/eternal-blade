@@ -1,6 +1,8 @@
 package dev.eternalblade.fold;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.entropy.EntropyMonster;
+import dev.eternalblade.mixin.world.BaseSpawnerAccessor;
 import dev.eternalblade.registry.ModAttachments;
 import java.util.List;
 import java.util.Set;
@@ -14,8 +16,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,12 +34,20 @@ import org.jspecify.annotations.Nullable;
  * Everything else about it is the Fold's: the seal, the Gate's power, and being thrown out if the Gate closes
  * ({@link Fold}). Entropy has no part in it: a Gate opened to it doesn't bring Entropy back.
  *
+ * <p>The large ruins have spawners besides their guards ({@link #onSpawnerMob}), until players break them.
+ *
  * <p>Whoever falls out of the bottom lands back at the landing, unhurt.
  */
 public final class OuterFold {
     public static final ResourceKey<Level> OUTER_FOLD = ResourceKey.create(Registries.DIMENSION, EternalBlade.id("outer_fold"));
     /** How far under the world's floor a falling player is caught: well before the void starts to hurt. */
     private static final int CATCH = 16;
+    /** How many of the creatures its spawners sent can be about at once, before the players there are counted. */
+    private static final int SENT = 3;
+    /** How far from a spawner's new creature counts as about, in blocks. */
+    private static final double ABOUT = 48.0;
+    /** How long a spawner waits before it tries again when there are enough about, in ticks. */
+    private static final int WAIT = 200;
 
     private OuterFold() {}
 
@@ -80,6 +93,20 @@ public final class OuterFold {
         Fold.pass(() -> player.teleportTo(level, at.x, at.y, at.z, Set.of(), OuterLanding.ARRIVAL_YAW, 0.0F, false));
         player.setPortalCooldown(Fold.COOLDOWN);
         level.playSound(null, at.x, at.y, at.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 1.0F, pitch);
+    }
+
+    /**
+     * The large ruins' spawners keep sending Entropy's creatures, but not without end: those they've sent count, and while
+     * there are {@link #SENT} of them about, and one more for each player there, no more come. Its guards don't count.
+     */
+    static void onSpawnerMob(MobSpawnEvent.PositionCheck event) {
+        if (event.getSpawnType() != EntitySpawnReason.SPAWNER || !(event.getEntity() instanceof EntropyMonster mob)
+                || !(event.getLevel() instanceof ServerLevel level) || !is(level)) return;
+        AABB about = mob.getBoundingBox().inflate(ABOUT);
+        int most = SENT + (int) level.players().stream().filter(p -> p.isAlive() && !p.isSpectator() && about.contains(p.position())).count();
+        if (level.getEntitiesOfClass(EntropyMonster.class, about, e -> e != mob && e.isAlive() && !e.isPersistenceRequired()).size() < most) return;
+        event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
+        if (event.getSpawner() != null) ((BaseSpawnerAccessor) event.getSpawner()).eternalblade$setSpawnDelay(WAIT);
     }
 
     /** Catches whoever has fallen out of the bottom, and puts them back on the landing. */
