@@ -2086,7 +2086,9 @@ c.q("weathering", *P["weathering"], "Weathering the Storm", [
 
 # What the storms leave behind
 c.q("endermen", *P["endermen"], "Charged Endermen", [
-    "Lightning that strikes an enderman charges it, and charged endermen wander out of thunderstorms on their own. Unlike ordinary endermen they don't mind the rain. They have 60 health, hit for 10, and drop a Charged Ender Pearl when a player kills them.",
+    "Lightning that strikes an enderman charges it, and charged endermen wander out of thunderstorms on their own. Unlike ordinary endermen they don't mind the rain. They have 60 health, hit for 10, and drop a Charged Ender Pearl when a player kills them, and one more for each level of Looting, at best.",
+    "",
+    "Powah's Energizing Orb charges ordinary ender pearls too, for 500,000 FE each, and takes them from pipes, so you can make the rest at home.",
     "",
     "The Weather Controller takes two pearls and the Anchor two more."],
     [kill("storms:charged_enderman"), item("storms:charged_ender_pearl", 4)], deps=["storm_core"], rewards=[levels(3)],

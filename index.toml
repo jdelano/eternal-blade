@@ -170,7 +170,7 @@ hash = "71d880fe5235063f21c3b5aab4bd1edb0db88845fd5d8d0a555db3c9544f3708"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "b5e09a1fdb94fe000e288048047b494469f20a1b532b4f4af26d7117e21805d5"
+hash = "7fa6c93eddc694ec1997d07dab5542a36898cb3b7ad79ed55474e1b1a2fd7947"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
@@ -351,6 +351,10 @@ hash = "ae188a3aed9f0d55356529801911e14a0e26b8020404195d4903929ec91ffd47"
 [[files]]
 file = "kubegroovy/data/eternalblade/loot_modifiers/remove_removed_items.json"
 hash = "16b75dc689474a347cd22e38f3fe243ffa16ce56c821b3b3e458b9b6cd9c6a30"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/recipe/energizing/charged_ender_pearl.json"
+hash = "16f763089eeabbbaed405365d0584aceaf13c9916b3a20c7969152cc2d49f230"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/1.json"
@@ -707,6 +711,10 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/sfm/loot_table/blocks/buffer.json"
 hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
+
+[[files]]
+file = "kubegroovy/data/storms/loot_table/entities/charged_enderman.json"
+hash = "1152fd919c17b52e03fcab108b7a674f46e3bdfc15200f5b8ddef7279c742c31"
 
 [[files]]
 file = "kubegroovy/data/tombstone/recipe/ankh_of_prayer.json"

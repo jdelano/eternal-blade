@@ -257,7 +257,8 @@ Halcyon's storms leave things behind that can't be found anywhere else, and play
 - **Hailstones** from a supercell's hail core.
 - **Bottled Rain** from a storm's rain.
 - **Lightning in a Bottle** from a charged creeper.
-- **Charged Ender Pearls** from charged endermen, which roam in thunderstorms.
+- **Charged Ender Pearls** from charged endermen, which roam in thunderstorms (Looting adds up to one a level), or from
+  an ordinary pearl and 500,000 FE in Powah's Energizing Orb (John's call: the endermen alone were a grind).
 - **Twisted Planks** from wood a tornado has twisted.
 - **Shaken Sand,** which an earthquake settles out of the sand around players who feel it.
 
