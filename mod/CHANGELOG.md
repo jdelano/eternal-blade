@@ -17,6 +17,8 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 **Fixes**
 
+- Unpacking a Block of Eternium, a Compressed Eternium Block, a Block of Nether Star or a Compressed Nether Star Block
+  gives back all nine of what went in. It gave back one, and the other eight were lost.
 - US spelling throughout the story's text.
 
 ## 0.2.2 (Alpha)

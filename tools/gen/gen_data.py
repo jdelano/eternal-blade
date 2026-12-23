@@ -698,8 +698,9 @@ for n, rid, *_ in RELICS:
 
 # --- Recipes
 def cond(*mods): return [{"type": "neoforge:mod_loaded", "modid": m} for m in mods]
-def shapeless(name, ingredients, result, mods=(), category="equipment"):
+def shapeless(name, ingredients, result, mods=(), category="equipment", count=1):
     r = {"type": "minecraft:crafting_shapeless", "category": category, "ingredients": ingredients, "result": {"id": result}}
+    if count != 1: r["result"]["count"] = count
     if mods: r = {"neoforge:conditions": cond(*mods), **r}
     write(f"data/{NS}/recipe/{name}.json", r)
 def shaped(name, pattern, key, result, count=1, category="misc", mods=(), type_="minecraft:crafting_shaped"):
@@ -817,7 +818,7 @@ shaped("eternium_blend", ["ABC", "DEF", "GHI"], {letters[i]: BLEND[i][0] for i i
        mods=("mekanism", "storms", "undergarden"), type_=f"{NS}:secret_shaped")
 def storage(small, big, prefix):
     shaped(f"{prefix}_from_{small.split(':')[1]}", ["###", "###", "###"], {"#": small}, big, category="building")
-    shapeless(f"{small.split(':')[1]}_from_{prefix}", [big], small, category="misc")
+    shapeless(f"{small.split(':')[1]}_from_{prefix}", [big], small, category="misc", count=9)
 storage(f"{NS}:eternium_ingot", f"{NS}:eternium_block", "eternium_block")
 storage(f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", "compressed_eternium_block")
 storage("minecraft:nether_star", f"{NS}:nether_star_block", "nether_star_block")

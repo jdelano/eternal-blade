@@ -5,6 +5,7 @@
     "eternalblade:compressed_nether_star_block"
   ],
   "result": {
-    "id": "eternalblade:nether_star_block"
+    "id": "eternalblade:nether_star_block",
+    "count": 9
   }
 }

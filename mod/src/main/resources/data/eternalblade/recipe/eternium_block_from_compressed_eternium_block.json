@@ -5,6 +5,7 @@
     "eternalblade:compressed_eternium_block"
   ],
   "result": {
-    "id": "eternalblade:eternium_block"
+    "id": "eternalblade:eternium_block",
+    "count": 9
   }
 }

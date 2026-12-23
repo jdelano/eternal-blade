@@ -5,6 +5,7 @@
     "eternalblade:eternium_block"
   ],
   "result": {
-    "id": "eternalblade:eternium_ingot"
+    "id": "eternalblade:eternium_ingot",
+    "count": 9
   }
 }
