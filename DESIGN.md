@@ -1319,9 +1319,9 @@ A multi-phase fight in the spirit of Draconic Evolution's Chaos Guardian:
   credited to the player who applied it, who may be holding the Blade by then.
 - **Unmaking damage:** its attacks ignore every armor but the Eternal Armor. The shield takes them first; once it's
   empty, the armor protects about as well as dragonsteel did, so a few hits in a row can kill.
-- **The nine weapons:** each time it loses another 100,000 of its body, it stops whatever it's doing and turns one
+- **The nine weapons:** each time it loses another tenth of its body, it stops whatever it's doing and turns one
   of its nine weapons on everyone in the fight, in the order of the chapters whose Relics counter them, so the
-  Verdict comes last, at 100,000 left. Each is named on every screen three seconds before it strikes, with a line
+  Verdict comes last, at a tenth left. Its body holds at each tenth until that weapon has struck. Each is named on every screen three seconds before it strikes, with a line
   saying what it does and which Relic stops it. Only that Relic, or the Crown, stops it: the weapons hurt with their
   own damage types and effects, so other mods' gear (fire resistance, water breathing, milk, a totem) can't stand
   in for it. See [The nine weapons](#the-nine-weapons) below.
@@ -1378,8 +1378,30 @@ and its return at half all work as described. Until the Gate is built, commands 
 To test the ending without the whole fight, `/kill` the arena's Entropy: it falls as if the Blade had felled it (with
 no finishing move, since no player struck the blow).
 
-Not yet: the scaling with the team. (The Gate, its power and the seal are built; see below. The Cores and the rematch
-are built; see [Fighting Entropy again](#fighting-entropy-again).)
+The Gate, its power and the seal are built; see below. So are the Cores and the rematch; see [Fighting Entropy
+again](#fighting-entropy-again).
+
+*Built: the scaling with the team* (`entropy/Entropy.java`), after John and his sons fought it four at once and found it easy.
+Whatever the team's size, it can only be hurt twice a second (the moment's grace after a hit), so its million was 40 to 60
+seconds of steady hitting; and each weapon stops it for four seconds, about as long as the next 100,000 took to cut, so it
+went from one weapon to the next and hardly made its own attacks. Now:
+
+| Players in the Fold | Its body | Its rests and cooldowns | More constructs, a call and at once |
+|---|---|---|---|
+| 1 | 1,000,000 | as below | 0 |
+| 2 | 1,500,000 | nine-tenths | 1 |
+| 3 | 2,000,000 | four-fifths | 2 |
+| 4 | 2,500,000 | seven-tenths | 3 |
+| Each one more, to 7 | 500,000 more, to 4,000,000 | seven-tenths | 3 |
+
+- Its body goes by the most players in the Fold at once during the fight: it grows as they come in, keeping the share
+  that's left, and doesn't shrink when one dies. Its rests and constructs go by who's alive near it now.
+- Its body holds at each tenth until the weapon due there has struck, so the Verdict always comes before its fall.
+- After an attack, one time in two, it turns on another player, and a call's constructs are shared out among them all.
+- Past 1,000,000, AttributeFix's cap, Jade shows its health as a share of a million; `/eternalblade fold info` shows its
+  real body.
+
+Its hits are no harder. If it's still too easy, raise those next; if it's too hard, start with the body each player adds.
 
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
 `client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
@@ -1440,12 +1462,12 @@ four-fifths as long, in the last three-fifths. And it calls more of its construc
 | Last (below 333,000) | 15 seconds | two Resonators and four others | 12 |
 
 When its target flies more than four blocks above the ground, a call brings one more Resonator and one fewer of
-the others, and those others are all Blazes: zombies and skeletons can't reach a flier. The scaling with the team
-comes later.
+the others, and those others are all Blazes: zombies and skeletons can't reach a flier. Against a
+team it rests less and calls more (see the table above).
 
 ### The nine weapons
 
-Each 100,000 of its body it loses, one weapon (`entropy/EntropyWeapon.java`). The warning is a title in the
+Each tenth of its body it loses (100,000, for a player alone), one weapon (`entropy/EntropyWeapon.java`). The warning is a title in the
 weapon's color with a line under it, on the screen of everyone within 96 blocks, for three seconds while it rises,
 shaking, its arms and head lifting; then it lunges forward and the weapon strikes every player within 64 blocks, and
 the mobs within 64 blocks too (John's call: sheep drown in the Flood, cows burn in the Inferno, pets and villagers as
@@ -1473,8 +1495,8 @@ big the fight is, and the server sends only the start.
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
 | 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it, and its holder dies as anyone would, grave and all (`mixin/entity/LivingEntityTotemMixin`). The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, as it always does (see the Relics table), and its cooldown isn't spent |
 
-All the numbers are first guesses. When Entropy's body grows with the team, the weapons should spread out with it (one each tenth of its
-body).
+All the numbers are first guesses. The table's bodies are for a player alone; a team's weapons spread out with its bigger
+body.
 
 ### The finishing move
 
@@ -1914,7 +1936,7 @@ dragonsteel one), Axe and Shovel (from netherite ones), which with two sticks ma
 seal; the Fold Coordinates come from the Breach. **Entropy's creatures and
 Entropy's body are built** (see [Entropy's creatures](#entropys-creatures)), with spawn eggs; nothing spawns them yet.
 The constructs take two to five Blade hits. Entropy has its own six attacks, calls more constructs as it breaks, and
-turns its nine weapons on the fight every 100,000 of its body, the Verdict last (see [Entropy](#entropy)).
+turns its nine weapons on the fight every tenth of its body, the Verdict last (see [Entropy](#entropy)).
 
 ## Every major mod in the quest line
 

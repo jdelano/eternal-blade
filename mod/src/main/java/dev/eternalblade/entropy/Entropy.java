@@ -8,9 +8,11 @@ import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.item.EternalBladeItem;
 import dev.eternalblade.registry.ModEntities;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -70,7 +72,10 @@ import org.jspecify.annotations.Nullable;
  * anything else rings off it. Its body takes {@link #BODY} damage (see {@link EntropyMonster}), shown on a purple boss
  * bar.
  *
- * <p>Its attacks, besides the nine weapons the Relics counter (not built yet), one at a time with a breath between:
+ * <p>Against a team in the Fold it's stronger ({@link #facing}): a bigger body, shorter rests, more constructs, and its
+ * attacks turn from one player to another.
+ *
+ * <p>Its attacks, besides the nine weapons the Relics counter ({@link EntropyWeapon}), one at a time with a breath between:
  * <ul>
  * <li><b>The slam:</b> when a target is in front of it and near the ground, it raises the great arm and brings it
  *     down, hurting and throwing everything near where it lands.</li>
@@ -87,7 +92,8 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>In the Fold, four crystals shield it (see {@link FoldArena}): while any is lit, nothing hurts it, not even the
  * Blade, and an arc of light crawls over its body, as over a charged creeper's. Its body stops at half until the
- * crystals have lit again there. Each of its weapons leaves a cloud of its colour hanging over the fight.
+ * crystals have lit again there, and at each tenth until the weapon due there has struck. Each of its weapons leaves a
+ * cloud of its color hanging over the fight.
  */
 public class Entropy extends EntropyMonster {
     public static final float BODY = 1_000_000.0F;
@@ -136,8 +142,16 @@ public class Entropy extends EntropyMonster {
     /** The shrug bursts from this high up its body, and reaches this far. */
     private static final double SHRUG_HEIGHT = 5.0, SHRUG_RADIUS = 8.0;
 
-    /** Each time it loses this much more of its body, it turns one of its nine weapons on the fight (EntropyWeapon). */
-    public static final float MAJOR_EVERY = 100_000.0F;
+    /**
+     * Against a team: each player past the first adds this much of {@link #BODY} to its body, up to {@link #MOST_BODY}
+     * times it in all.
+     */
+    private static final float BODY_PER_PLAYER = 0.5F, MOST_BODY = 4.0F;
+    /** Its cooldowns and breaths against 1, 2, 3, and 4 or more players, as a share of what they are against one. */
+    private static final float[] TEAM_TEMPO = {1.0F, 0.9F, 0.8F, 0.7F};
+    /** Against a team, each call brings one more construct for each player past the first, up to this many. */
+    private static final int MORE_CALLED = 3;
+
     /** Ticks: the warning on everyone's screen before the weapon strikes, and the whole attack. */
     public static final int MAJOR_WARNING = 60, MAJOR_TIME = 80;
     /** How far its weapons reach (everyone in the fight), and how far off its warnings show. */
@@ -186,7 +200,7 @@ public class Entropy extends EntropyMonster {
     private int handPhase;
     private @Nullable LivingEntity held;
     private float beamYaw, beamPitch, beamSweep;
-    /** How many of its nine weapons it has used: one more each {@link #MAJOR_EVERY} of its body lost. */
+    /** How many of its nine weapons it has used: one more each tenth of its body lost ({@link #weaponAt}). */
     private int majorsDone;
 
     // The finishing move (fold.Finisher), on the server: who struck the blow, where they were, where it fell and the way
@@ -297,18 +311,52 @@ public class Entropy extends EntropyMonster {
         return left > 2.0F / 3.0F ? 1 : left > 1.0F / 3.0F ? 2 : 3;
     }
 
-    /** It fights faster as it breaks: its cooldowns and breaths are this share of the first stage's. */
+    /**
+     * It fights faster as it breaks, and against a team: its cooldowns and breaths are this share of what they are against
+     * one player in the first stage.
+     */
     private float tempo() {
-        return switch (stage()) {
+        float team = TEAM_TEMPO[Mth.clamp(prey().size(), 1, TEAM_TEMPO.length) - 1];
+        return team * switch (stage()) {
             case 1 -> 1.0F;
             case 2 -> 0.8F;
             default -> 0.6F;
         };
     }
 
+    /** What's left of its body when weapon {@code i} (from 0) is due: one each tenth of its body, the last at a tenth. */
+    private float weaponAt(int i) {
+        int weapons = EntropyWeapon.values().length;
+        return getMaxBody() * (weapons - i) / (weapons + 1);
+    }
+
     /** How many of its weapons it should have used by now. */
     private int majorsDue() {
-        return Math.min(EntropyWeapon.values().length, (int) ((getMaxBody() - getBody()) / MAJOR_EVERY));
+        int due = 0;
+        while (due < EntropyWeapon.values().length && getBody() <= weaponAt(due)) due++;
+        return due;
+    }
+
+    /**
+     * {@code players} are in the Fold with it: its body grows for the most there have been at once, the same share of it
+     * left. It doesn't shrink when some of them fall.
+     */
+    public void facing(int players) {
+        growBody(BODY * Math.min(MOST_BODY, 1.0F + BODY_PER_PLAYER * (players - 1)));
+    }
+
+    /** The players it's fighting: those near it that it can hurt. */
+    private List<Player> prey() {
+        return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(FIGHT_RANGE),
+                p -> p.isAlive() && !p.isSpectator() && !p.isCreative());
+    }
+
+    /** After an attack, one time in two, it turns on another of the players fighting it, so no one is left alone to hit it. */
+    private void turnToAnother() {
+        if (random.nextBoolean()) return;
+        List<Player> others = prey();
+        others.removeIf(p -> p == getTarget() || !canAttack(p));
+        if (!others.isEmpty()) setTarget(others.get(random.nextInt(others.size())));
     }
 
     @Override
@@ -380,11 +428,15 @@ public class Entropy extends EntropyMonster {
         return super.hurtServer(level, source, damage);
     }
 
-    /** In the Fold, its body holds at half until the crystals have lit again there. */
+    /**
+     * Its body holds at each tenth until the weapon due there has struck, so a team that hits hard can't rush it through
+     * several at once, or fell it before the last. In the Fold it holds at half, too, until the crystals have lit again.
+     */
     @Override
     protected float bodyFloor() {
         FoldArena arena = level() instanceof ServerLevel level ? FoldArena.in(level) : null;
-        return arena == null ? 0.0F : arena.bodyFloor(this);
+        float weapon = majorsDone < EntropyWeapon.values().length ? weaponAt(majorsDone) : 0.0F;
+        return arena == null ? weapon : Math.max(weapon, arena.bodyFloor(this));
     }
 
     /**
@@ -1079,34 +1131,50 @@ public class Entropy extends EntropyMonster {
         yHeadRot = yaw;
     }
 
+    /** How many more constructs a call brings, and may be near it, against a team. */
+    private int moreCalled() {
+        return Mth.clamp(prey().size() - 1, 0, MORE_CALLED);
+    }
+
+    /** The most of its constructs near it at once. */
+    private int mostConstructs() {
+        return CONSTRUCTS[stage() - 1] + moreCalled();
+    }
+
     /** Its constructs near it, alive. */
     private int constructsNear(ServerLevel level) {
         return level.getEntitiesOfClass(EntropyMonster.class, getBoundingBox().inflate(64.0), e -> e != this && e.isAlive()).size();
     }
 
     /**
-     * Calls its constructs through rifts around its target, more as it breaks: Resonators in the air, the others on
-     * the ground. A target flying high gets one more Resonator, and Blazes for the rest: the others can't reach it.
+     * Calls its constructs through rifts, more as it breaks and against a team, shared out among the players fighting it,
+     * its target first: Resonators in the air, the others on the ground. For a player flying high they're Blazes, the
+     * others can't reach them, and the first is one more Resonator.
      */
     private void call(ServerLevel level, LivingEntity target) {
         int stage = stage() - 1;
-        int room = CONSTRUCTS[stage] - constructsNear(level);
-        boolean aloft = target.getY() - level.getHeight(Heightmap.Types.MOTION_BLOCKING, target.getBlockX(), target.getBlockZ()) > 4.0;
-        List<EntityType<? extends EntropyMonster>> called = new ArrayList<>();
-        for (int i = 0; i < CALL_RESONATORS[stage] + (aloft ? 1 : 0); i++) called.add(ModEntities.RESONATOR.get());
-        List<EntityType<? extends EntropyMonster>> walkers = aloft ? List.of(ModEntities.ENTROPY_BLAZE.get())
-                : List.of(ModEntities.ENTROPY_ZOMBIE.get(), ModEntities.ENTROPY_SKELETON.get(), ModEntities.ENTROPY_BLAZE.get());
-        for (int i = 0; i < CALL_OTHERS[stage] - (aloft ? 1 : 0); i++) called.add(walkers.get(random.nextInt(walkers.size())));
-        for (EntityType<? extends EntropyMonster> type : called) {
-            if (room-- <= 0) break;
-            boolean flier = type == ModEntities.RESONATOR.get() || aloft && type == ModEntities.ENTROPY_BLAZE.get();
-            BlockPos at = riftFor(level, target, flier);
+        int room = mostConstructs() - constructsNear(level);
+        List<LivingEntity> victims = new ArrayList<>(prey());
+        victims.remove(target);
+        Collections.shuffle(victims, new Random(random.nextLong()));
+        victims.addFirst(target);
+        List<EntityType<? extends EntropyMonster>> walkers = List.of(ModEntities.ENTROPY_ZOMBIE.get(), ModEntities.ENTROPY_SKELETON.get(),
+                ModEntities.ENTROPY_BLAZE.get());
+        int resonators = CALL_RESONATORS[stage];
+        int calls = resonators + CALL_OTHERS[stage] + moreCalled();
+        for (int i = 0; i < calls && room-- > 0; i++) {
+            LivingEntity victim = victims.get(i % victims.size());
+            boolean aloft = victim.getY() - level.getHeight(Heightmap.Types.MOTION_BLOCKING, victim.getBlockX(), victim.getBlockZ()) > 4.0;
+            EntityType<? extends EntropyMonster> type = i < resonators || aloft && i == resonators ? ModEntities.RESONATOR.get()
+                    : aloft ? ModEntities.ENTROPY_BLAZE.get() : walkers.get(random.nextInt(walkers.size()));
+            boolean flier = aloft || type == ModEntities.RESONATOR.get();
+            BlockPos at = riftFor(level, victim, flier);
             if (at == null) continue;
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 60, 0.4, 1.0, 0.4, 0.3);
             level.sendParticles(RIFT, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 30, 0.3, 1.0, 0.3, 0.0);
             level.playSound(null, at, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2.0F, 0.5F);
             EntropyMonster construct = type.spawn(level, at, EntitySpawnReason.MOB_SUMMONED);
-            if (construct != null) construct.setTarget(target);
+            if (construct != null) construct.setTarget(victim);
         }
     }
 
@@ -1160,6 +1228,8 @@ public class Entropy extends EntropyMonster {
             ServerLevel level = getServerLevel(Entropy.this);
             if (getAttack() != NONE) {
                 tickAttack(level);
+                // No breath left means it has just dragged someone in for the slam: they stay its target.
+                if (getAttack() == NONE && breath > 0) turnToAnother();
                 return;
             }
             LivingEntity target = getTarget();
@@ -1182,7 +1252,7 @@ public class Entropy extends EntropyMonster {
                     new AABB(position(), position()).inflate(SHRUG_RADIUS).move(0.0, SHRUG_HEIGHT, 0.0), Entropy.this::hugging).isEmpty()) {
                 return SHRUG;
             }
-            if (cooldowns[CALL] <= 0 && constructsNear(level) < CONSTRUCTS[stage() - 1]) return CALL;
+            if (cooldowns[CALL] <= 0 && constructsNear(level) < mostConstructs()) return CALL;
             double dx = target.getX() - getX(), dz = target.getZ() - getZ(), dy = target.getY() - getY();
             double reach = SLAM_AHEAD + SLAM_RADIUS - 0.5;
             if (cooldowns[SLAM] <= 0 && dx * dx + dz * dz < reach * reach && dy > -3.0 && dy < 6.0) {

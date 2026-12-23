@@ -349,6 +349,7 @@ public final class FoldArena extends SavedData {
         if (built == 0 || level.players().isEmpty()) return;
         long now = level.getGameTime();
         Entropy e = entropy(level);
+        if (!defeated && e != null && e.isAlive()) e.facing(level.getPlayers(p -> !p.isSpectator()).size());
         if (!defeated && !recharged && e != null && e.isAlive() && e.getBody() <= e.getMaxBody() / 2.0F) {
             recharged = true;
             relight(level, Component.translatable("message.eternalblade.fold.recharge"));

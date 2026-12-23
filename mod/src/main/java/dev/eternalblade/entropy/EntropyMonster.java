@@ -111,6 +111,14 @@ public abstract class EntropyMonster extends Monster {
         if (maxHealth != null) maxHealth.setBaseValue(maxBody);
     }
 
+    /** Gives it a bigger body, unhurt as much as it was: the same share of it is left. It never shrinks. */
+    protected void growBody(float whole) {
+        if (whole <= maxBody) return;
+        float share = body / maxBody;
+        setMaxBody(whole);
+        setBody(whole * share);
+    }
+
     public @Nullable BlockPos breach() {
         return breach;
     }
@@ -253,6 +261,7 @@ public abstract class EntropyMonster extends Monster {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putFloat("body", body);
+        if (breach == null && maxBody != fullBody) output.putFloat("whole_body", maxBody);
         if (breach != null) {
             output.store("breach", BlockPos.CODEC, breach);
             output.putLong("breach_id", breachId);
@@ -266,7 +275,7 @@ public abstract class EntropyMonster extends Monster {
         breach = input.read("breach", BlockPos.CODEC).orElse(null);
         breachId = input.getLongOr("breach_id", 0);
         // One saved before its max health was its body kept the old 1,024: it takes its body's again.
-        setMaxBody(breach != null ? breachBody() : fullBody);
+        setMaxBody(breach != null ? breachBody() : input.getFloatOr("whole_body", fullBody));
         setBody(input.getFloatOr("body", maxBody * share));
     }
 }

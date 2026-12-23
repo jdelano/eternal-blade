@@ -27,11 +27,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Entropy's nine weapons, the big attacks of its fight: one each time it loses another {@link Entropy#MAJOR_EVERY}
- * of its body, in the order of the chapters whose Relics counter them, the Verdict last. Each is first named on every
- * fighter's screen ({@link #warn}), then strikes every player in the fight and the mobs near it ({@link #strike}). A
- * player wearing the Relic that counters it, or the Eternal Crown (which holds every Relic's perk), is spared and told
- * so; anyone else takes it. The Verdict spares no one: it kills, and the Last Breath Locket brings its wearer back (RelicEvents).
+ * Entropy's nine weapons, the big attacks of its fight: one each time it loses another tenth of its body, in the order of
+ * the chapters whose Relics counter them, the Verdict last. Each is first named on every fighter's screen ({@link #warn}),
+ * then strikes every player in the fight and the mobs near it ({@link #strike}). A player wearing the Relic that counters
+ * it, or the Eternal Crown (which holds every Relic's perk), is spared and told so; anyone else takes it. The Verdict
+ * spares no one: it kills, and the Last Breath Locket brings its wearer back (RelicEvents).
  */
 public enum EntropyWeapon {
     FLOOD(Relic.TIDEWALKERS_ASTROLABE, 0x3F76E4),

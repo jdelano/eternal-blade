@@ -377,7 +377,7 @@ lang.update({f"death.attack.{NS}.eternal_blade": "%1$s met eternity with the hel
              f"death.attack.{NS}.eternal_blade.player": "%1$s met eternity with the help of %2$s's Eternal Blade"})
 write(f"data/{NS}/damage_type/eternal_blade.json", {"exhaustion": 0.1, "message_id": f"{NS}.eternal_blade", "scaling": "never"})
 
-# --- Entropy's nine weapons (entropy/EntropyWeapon): one each 100,000 of its body, named on screen first. Five hurt
+# --- Entropy's nine weapons (entropy/EntropyWeapon): one each tenth of its body, named on screen first. Five hurt
 # with their own damage types, which go through armor and Protection; only the countering Relic (its relic_immune
 # tag below) stops them. The Verdict also goes through Resistance and held shields. The Eternal Armor's shield takes it
 # as it takes every hit, and it's big enough to empty a full one (armor/EternalShield).

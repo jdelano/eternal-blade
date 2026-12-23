@@ -186,7 +186,7 @@ hash = "49d04bea1c458329ca99178bc299cabe4c8017514edbde3f6f12f9866f2f1124"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "40d8a4c42b806c2372a5a834f3bd0386c1a732301388e0ec7a1cb4018a9e57f4"
+hash = "1d75bf6c7dd8b5838151070318ebc9a01a6ab1b415cc58771c4f4bc0179fdcac"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/hearth_and_home.json5"

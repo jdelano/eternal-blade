@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
  * <li>the beam rears back as the light gathers, then stands square, arms wide, as it pours out;</li>
  * <li>the call throws its head and the great arm up;</li>
  * <li>the shrug hunches in, then flings its arms and head out with the burst;</li>
- * <li>a weapon (one of the nine, each 100,000 of its body) lifts its arms and head through the warning, rising,
+ * <li>a weapon (one of the nine, each tenth of its body) lifts its arms and head through the warning, rising,
  *     then lunges forward as it strikes.</li>
  * </ul>
  * In the finishing move (fold.Finisher), it looks up at the hero, falls with its arms thrown out, and comes apart.

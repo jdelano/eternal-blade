@@ -2731,7 +2731,7 @@ c.q("fold", 15, 0, "The Fold", [
     "Power stops at the seal too, wireless charging included. Only your Uplink reaches through it, to the Dynamo Heart in your Crown, so keep it fed and its chunk loaded, and fill your reserve before you go: 20 billion FE, for your shield first and then the rest of your gear."],
     [dimension(EB + "fold", "Enter the Fold")], deps=["crown", "armor", "blade", "gate"], rewards=[levels(5)], icon=EB + "fold_stone")
 c.q("entropy", 17.5, 0, "Entropy", [
-    "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more.",
+    "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more. The more of you there are, the stronger it is.",
     "",
     "When it falls, each player who hit it with the Blade gets one of its Cores."],
     [item(EB + "entropys_core")], deps=["fold"], rewards=[levels(30)], shape="hexagon", size=3)

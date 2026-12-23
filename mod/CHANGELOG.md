@@ -26,6 +26,10 @@ since the last release collect under "Unreleased", which becomes the next versio
 - A drawing of the Supercritical Phase Shifter for its quest, a layer at a time, with where its ports and coil go.
 - A drawing of a small Induction Matrix for its new quest, a layer at a time.
 - New art behind the menus and on the intro's last card.
+- The last fight is harder, above all for a team. Each player past the first gives the boss half again its health, up to
+  four times; it rests less between attacks, turns from one player to another, and calls more help, shared out among you.
+  And it can't be rushed: it holds at each tenth of its health until the great attack due there has struck, where a fast
+  team could keep it too busy with those to do anything else.
 
 **Fixes**
 
