@@ -12,6 +12,10 @@ since the last release collect under "Unreleased", which becomes the next versio
   craft whose power is already stored is done the moment you press Craft.
 - Chests keep pace with each player within a chapter, too: they never give something a quest asks for until you've
   held one of your own, however you came by it. Anything else they'd have given is made up from what you have unlocked.
+- Eternium is far less of a wait: one Eternium Blend, laid among eight netherite ingots in the Eternal Forge, makes eight
+  ingots for 36 billion FE. An automated Forge needs its pattern encoded again.
+- The Eternium Generator takes four Blocks of Eternium instead of four Compressed Eternium Blocks.
+- The Arc Blade Unit takes one antimatter pellet instead of four, with Charged Ender Pearls at its corners.
 - The Eternal Blade is forged without an Arc Blade Unit: make one and fit it at the Modification Station to throw Arc
   Blades. A Blade that already has one keeps it.
 - Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while

@@ -777,7 +777,7 @@ reference plant):
 
 | Makes | Grid | From | FE |
 |---|---|---|---|
-| **Eternium Ingot** | An Eternium Blend over a netherite ingot | | 18 billion (1 minute) |
+| **8 Eternium Ingots** | `N N N` / `N B N` / `N N N`: an Eternium Blend (B) among eight netherite ingots (N) | | 36 billion (2 minutes) |
 | **Relic Core** | The nine Relics, in chapter order, as the Blend's squares and the mounts read | | 36 billion (2 minutes) |
 | **Eternal Crown** | `I I I` / `I H I` / `. R .`: the MekaSuit helmet (H) under five ingots, the Relic Core (R) below | The helmet | 18 billion (1 minute) |
 | **Eternal Chestplate** | `I B I` / `I I I` / `I I I`: the MekaSuit bodyarmor (B) in the chestplate's gap | The bodyarmor | 18 billion (1 minute) |
@@ -790,8 +790,8 @@ reference plant):
 
 The armor's Eternium counts are vanilla armor's (5, 8, 7, 4), and each piece's MekaSuit piece fills the gap vanilla's
 shape leaves. A pattern smaller than the grid can go anywhere in it, as at a crafting table. The armor's cost is in its
-Eternium and the MekaSuit under it: forging the pieces is a step, not a wait. A full set and the Blade take 558 billion
-FE from Blends to Blade, 31 minutes of the reference plant (about 5 at 100M FE/t), most of it the 26 ingots.
+Eternium and the MekaSuit under it: forging the pieces is a step, not a wait. A full set and the Blade take 234 billion
+FE from Blends to Blade (four Blends, for 32 ingots), 13 minutes of the reference plant (about 2 at 100M FE/t).
 
 *Built* (`forge/EternalForgeBlockEntity.java`, `recipe/ForgingRecipe.java`, recipes in
 `data/eternalblade/recipe/forging/`, written by `gen_data.py`): each recipe is a data file (`eternalblade:forging`) with
@@ -816,8 +816,8 @@ For **Iron Vault**, the Forge asks for one thing, through the block tag `ironvau
 the Interface): put each of a pattern's items in the slot it has in the pattern, instead of the first slot that takes
 it. Iron Vault's patterns already keep their nine inputs in grid order; only its delivery merges them. With that, and
 a redstone pulse after each delivery (an option for Iron Vault's Pattern Provider), a Pattern Provider on the Interface
-lays the Blend over the netherite, pulses, and takes the ingot back out: it already collects the results it's waiting
-for. *Built in Iron Vault 0.6.2* (github.com/jdelano/ironvault, tag `v0.6.2`): tick **Blocking** and **Redstone pulse**
+lays the Blend among its eight netherite ingots, pulses, and takes the Eternium back out: it already collects the
+results it's waiting for. *Built in Iron Vault 0.6.2* (github.com/jdelano/ironvault, tag `v0.6.2`): tick **Blocking** and **Redstone pulse**
 in the Pattern Provider's window (one weak pulse, 2 ticks on and 2 off, toward the machine after each batch), and JEI
 encodes a Forge recipe into a pattern with its layout. Iron Vault's own end-to-end run filled a request for three
 Eternium Ingots this way. The pack lists 0.6.2 from CurseForge (`mods/iron-vault.pw.toml`), and test profiles get the
@@ -898,8 +898,12 @@ which grows wild all over the Undergarden.
 
 **Why not netherite alone:** by chapter 9, Mekanism ore processing makes netherite routine, so a netherite-only
 recipe puts the whole cost on power. The Blend adds a cost from every chapter, keeps the Codex reveal meaningful,
-and the antimatter in it makes each ingot genuinely expensive. If that proves too grindy, the Blend can make two
-ingots instead of one.
+and the antimatter in it makes it genuinely expensive.
+
+**A Blend makes eight ingots** (John's call, from play). At one apiece an ingot took an antimatter pellet and a polonium
+pellet, which come to 110,000 mB of nuclear waste, or about 110 uranium ingots, even with the pack's cheaper SPS: some
+3,600 uranium for one player's armor, Blade and Paxel (33 ingots), so the finale was a wait on fissile fuel. At eight, it
+takes five Blends: every chapter's component is still needed, five times over instead of 33.
 
 **How much Eternium (draft):**
 
@@ -911,7 +915,7 @@ ingots instead of one.
 | Eternal Boots | 4 |
 | Eternal Blade | 2 |
 | Fold Gate (16 frame blocks, the controller's included, 2 ingots each) | 32 |
-| **Total** | **58**, just under an hour of the reference plant (about 9 minutes at 100M FE/t) |
+| **Total** | **58**: eight Blends, 16 minutes of the reference plant (under 3 minutes at 100M FE/t) |
 
 Each Eternal piece also takes the matching **MekaSuit** piece, which fits the armor inheriting every MekaSuit perk,
 and keeps its enchantments. Each piece is a MekaSuit underneath (see [The Eternal Armor](#the-eternal-armor)), so it
@@ -1047,7 +1051,8 @@ model the wearer has.
   throws (John's call): 1.5 seconds with one, 0.75 with two, 0.5 with three, 0.4 with four. A Blade is
   forged without one, so the first unit is made and fitted like any other module (John's call; the Forge used to fit
   one, and a Blade given one then keeps it). A unit is finale-tier: a Module Base, two Eternium
-  Ingots, four antimatter pellets, a Teleportation Core and an Ultimate Control Circuit.
+  Ingots, four Charged Ender Pearls, a Teleportation Core and an antimatter pellet (it took four pellets before a Blend
+  made eight ingots).
   *Built:* the Arc Blade (`entity/ArcBlade.java`) is a crescent about a block and a half across, silver-edged and
   violet (drawn in `eternium_art.py`), that spins as it flies straight at 2 blocks a tick for 30 ticks (60 blocks),
   leaving violet motes. It cuts through every creature in its path, each one once, for 15,000 Blade damage (the same
@@ -1132,13 +1137,14 @@ Two generators from the companion mod, one before the fight and one after (all f
   shaped recipe:
 
   ```
-  E N E      E  Compressed Eternium Block (corners)
+  E N E      E  Block of Eternium (corners)
   A S A      S  Compressed Nether Star Block (center)
   E N E      N  Compressed Netherite Block      A  Antimatter Pellet
   ```
 
-  - **Four Compressed Eternium Blocks:** each is 9 Blocks of Eternium, so 324 ingots in all. At 18 billion FE an ingot
-    that is about 5.8 trillion FE: five and a half hours of the reference plant, or under an hour at 100M FE/t.
+  - **Four Blocks of Eternium:** 36 ingots, five Blends' worth, for 180 billion FE: ten minutes of the reference plant.
+    They were Compressed Eternium Blocks, 324 ingots in all, which was out of all proportion to the rest of the finale
+    (John's call). The compressed block is still there, for storage.
   - **One Compressed Nether Star Block:** 9 Blocks of Nether Star, so 81 nether stars. Hostile Neural Networks' Wither
     model (chapter 5) makes that many reachable. The companion mod adds both blocks: AllTheCompressed has a compressed
     nether star block only when All The Tweaks is installed, and All The Tweaks isn't in the pack.
@@ -1994,7 +2000,8 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
    [The endgame gear](#the-endgame-gear)); the shield and Arc Blade costs are left to tune in play (drafts set: 1,000
    points at 5M FE a point, a twenty-billion-FE reserve, a billion FE on each piece but the chestplate, 100M FE a
    throw).
-2. **The Blend's cost:** whether one Antimatter Pellet per Blend is too much.
+2. **The Blend's cost:** decided: a Blend makes eight ingots (see [Eternium](#eternium)). If the finale still drags, an
+   antimatter nugget (nine to a pellet) could take the pellet's square.
 3. **Entropy's exact health (about 1,000,000 to start), the shield's size and the Arc Blade's cooldown** (1.5
    seconds with one Arc Blade Unit, shared out among up to four): play testing.
 4. **The Breach's numbers:** slivers of the constructs come through, a few hits each (decided; see

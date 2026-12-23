@@ -75,7 +75,7 @@ lang[f"intro.{NS}.hint"] = "Space: next    Esc: skip"
 lang.update({
     f"item.{NS}.eternium_blend": "Eternium Blend",
     f"item.{NS}.eternium_blend.lore.1": "One component from every chapter.",
-    f"item.{NS}.eternium_blend.lore.2": "The Eternal Forge turns it into Eternium.",
+    f"item.{NS}.eternium_blend.lore.2": "In the Eternal Forge, one makes eight Eternium Ingots.",
     f"item.{NS}.eternium_ingot": "Eternium Ingot",
     f"item.{NS}.eternium_ingot.lore.1": "The only alloy Entropy can't unmake.",
     f"item.{NS}.relic_core": "Relic Core",
@@ -752,11 +752,11 @@ shaped("space_module", ["BHB", "CEL", "BSB"], {"B": "mekanism:module_base", "E":
 shaped("advanced_space_module", ["DHD", "MPM", "DHD"], {"D": "#c:ingots/desh", "H": "mekanism:hdpe_sheet",
        "P": "mekanism:pellet_polonium", "M": f"{NS}:space_module"}, f"{NS}:advanced_space_module", category="equipment",
        mods=("mekanism", "stellaris"))
-# The Arc Blade Unit: finale-tier, as the Blade is. Two Eternium Ingots either side of a Module Base, antimatter at the
-# corners, a Teleportation Core above (the throw) and an Ultimate Control Circuit below.
-shaped("arc_blade_unit", ["ATA", "EPE", "ACA"], {"A": "#c:pellets/antimatter", "T": "mekanism:teleportation_core",
-       "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "#c:circuits/ultimate"}, f"{NS}:arc_blade_unit",
-       category="equipment", mods=("mekanism",))
+# The Arc Blade Unit: finale-tier, as the Blade is. Two Eternium Ingots either side of a Module Base, Charged Ender Pearls
+# at the corners and a Teleportation Core above (the throw), and one antimatter pellet below (John's call: it was four).
+shaped("arc_blade_unit", ["CTC", "EPE", "CAC"], {"A": "#c:pellets/antimatter", "T": "mekanism:teleportation_core",
+       "E": f"{NS}:eternium_ingot", "P": "mekanism:module_base", "C": "storms:charged_ender_pearl"}, f"{NS}:arc_blade_unit",
+       category="equipment", mods=("mekanism", "storms"))
 
 # The pack's own Mystical Agriculture crops (compat/mysticalagriculture/EternalBladeCrops in the mod, with the same
 # colours): their seeds, essence and crop drawn with Mystical Agriculture's grey templates, tinted. Mystical Agriculture
@@ -848,14 +848,18 @@ shapeless("eternal_forge", [f"{NS}:forge_plans", FCASING, "mekanism:ultimate_con
 # another item ("from") keeps what that carried: an Eternal Armor piece its MekaSuit piece's modules, the Blade its
 # Meka-Tool's modules and enchantments, an Eternium tool its netherite tool's enchantments. The Eternium counts are
 # vanilla armor's, and each piece's MekaSuit piece fills the gap.
-def forging(name, pattern, key, result, energy, from_=None, mods=()):
-    r = {"type": f"{NS}:forging", "pattern": pattern, "key": key, "result": result, "energy": energy}
+def forging(name, pattern, key, result, energy, from_=None, mods=(), count=1):
+    r = {"type": f"{NS}:forging", "pattern": pattern, "key": key,
+         "result": result if count == 1 else {"id": result, "count": count}, "energy": energy}
     if from_: r["from"] = from_
     if mods: r = {"neoforge:conditions": cond(*mods), **r}
     write(f"data/{NS}/recipe/forging/{name}.json", r)
 MINUTE = 18_000_000_000  # a minute of the reference 15M FE/t plant
 INGOT = f"{NS}:eternium_ingot"
-forging("eternium_ingot", ["B", "N"], {"B": f"{NS}:eternium_blend", "N": "minecraft:netherite_ingot"}, INGOT, MINUTE)
+# One Blend among eight netherite ingots makes eight (John's call: at one apiece, with an antimatter pellet in every Blend,
+# the finale was a wait on fissile fuel; an ingot cost about 110 uranium ingots).
+forging("eternium_ingot", ["NNN", "NBN", "NNN"], {"B": f"{NS}:eternium_blend", "N": "minecraft:netherite_ingot"}, INGOT, 2 * MINUTE,
+        count=8)
 # The Relic Core: the nine Relics in chapter order, as the Blend's squares and the Forge's mounts read.
 forging("relic_core", ["ABC", "DEF", "GHI"], {"ABCDEFGHI"[n - 1]: f"{NS}:{rid}" for n, rid, *_ in RELICS}, f"{NS}:relic_core",
         2 * MINUTE)
@@ -920,9 +924,9 @@ write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:
 write(f"data/{NS}/recipe/forgotten_nuggets_from_essence.json", {"neoforge:conditions": cond("mysticalagriculture", "undergarden"),
       "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["EEE", "E E", "EEE"],
       "key": {"E": "mysticalagriculture:forgotten_essence"}, "result": {"id": "undergarden:forgotten_nugget", "count": 4}})
-# The Eternium Generator (the finale, optional): at a crafting table, Compressed Eternium Blocks at the corners round a
+# The Eternium Generator (the finale, optional): at a crafting table, Blocks of Eternium at the corners round a
 # Compressed Nether Star Block, AllTheCompressed's Compressed Netherite Blocks above and below it, antimatter either side.
-shaped("eternium_generator", ["ENE", "ASA", "ENE"], {"E": f"{NS}:compressed_eternium_block", "N": "allthecompressed:netherite_block_1x",
+shaped("eternium_generator", ["ENE", "ASA", "ENE"], {"E": f"{NS}:eternium_block", "N": "allthecompressed:netherite_block_1x",
        "A": "#c:pellets/antimatter", "S": f"{NS}:compressed_nether_star_block"}, f"{NS}:eternium_generator",
        mods=("mekanism", "allthecompressed"))
 # The Epilogue: every creative item in the pack but the three that copy items, at a crafting table. A Core and an

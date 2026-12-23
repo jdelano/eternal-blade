@@ -374,7 +374,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
 
     // --- What the screen shows
 
-    public static final int DATA_COUNT = 16;
+    public static final int DATA_COUNT = 17;
     public static final int FLAG_FORMED = 1, FLAG_RECIPE = 2, FLAG_ROOM = 4, FLAG_CRAFTING = 8;
     /** Where the flags value keeps the presses waiting. */
     public static final int QUEUED_SHIFT = 8;
@@ -382,7 +382,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
     /**
      * For the screen: the FE stored, what the recipe in the grid takes and the FE a tick coming in (16 bits a value),
      * flags (with the presses waiting), the Relics mounted, and what the recipe in the grid makes (its item's number, in
-     * two halves, or -1).
+     * two halves, or -1) and how many.
      */
     private final ContainerData data = new ContainerData() {
         @Override
@@ -396,6 +396,7 @@ public class EternalForgeBlockEntity extends BlockEntity {
                         | (job != null ? FLAG_CRAFTING : 0) | queued << QUEUED_SHIFT;
             }
             if (index == 13) return mounted;
+            if (index == 16) return recipe == null ? 0 : recipe.value().result().getCount();
             int item = recipe == null ? -1 : BuiltInRegistries.ITEM.getId(recipe.value().result().getItem());
             return index == 14 ? item & 0xFFFF : (item >> 16) & 0xFFFF;
         }

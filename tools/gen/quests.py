@@ -2655,14 +2655,14 @@ c.q("forge", 5, -1, "The Eternal Forge", [
     "",
     "Inside it's a 3 by 3 crafting grid that runs on FE. Power goes in through the Power Port on the left, with no cap, and the Forge stores up to 36 billion FE, enough for anything it makes, so keep it fed like any machine. Lay a recipe in the grid and press Craft: if the power is stored it's done at once, and if not, the arrow fills as the power comes in. Then take out what it made. Nothing is used up until you press Craft, so a misplaced ingot is safe. JEI shows every recipe, and its + button lays one in the grid.",
     "",
-    "An Eternium Ingot is a Blend over a netherite ingot, for 18 billion FE. To automate it, put a Pattern Provider on the Forge Interface with Blocking and Redstone pulse ticked, and encode a pattern with the Blend over the netherite (JEI's + button keeps the layout): it lays each batch in the grid, presses Craft with the pulse, and takes the ingot back."],
+    "Lay a Blend in the middle of the grid with eight netherite ingots round it, and it makes eight Eternium Ingots, for 36 billion FE. To automate it, put a Pattern Provider on the Forge Interface with Blocking and Redstone pulse ticked, and encode a pattern laid out the same way (JEI's + button keeps the layout): it lays each batch in the grid, presses Craft with the pulse, and takes the ingots back."],
     [item(EB + "eternal_forge"), item(EB + "relic_mount", 9), item(EB + "forge_casing", 14), item(EB + "forge_power_port"),
      item(EB + "forge_interface"), item(EB + "nether_star_block")],
     deps=["second_set", "blend"], rewards=[levels(10)])
-c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. You'll need about 54 ingots, and a Block of Eternium besides."],
+c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. Each Blend makes eight ingots. The armor and the Blade take 26 for every player, and the team will need 32 more later on, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
 c.q("generator", 7.5, 1.5, "The Eternium Generator", [
-    "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Compressed Eternium Blocks, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
+    "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Blocks of Eternium, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
 c.q("crown", 10, -3, "The Eternal Crown", ["Lay the Relics you've been wearing in the Forge's grid in chapter order, the way the Blend's squares read, and press Craft: they fuse into the Relic Core, for 36 billion FE (two minutes of a 15M FE/t plant). The set on its mounts stays where it is.",
     "",
@@ -2684,7 +2684,7 @@ c.q("arc_blade_units", 11.25, 1.5, "Arc Blade Units", [
     "",
     "The Blade takes up to four units, and each one more shortens the rest between throws: a second and a half with one, three quarters of a second with two, half a second with three, and two fifths with four. Each throw still takes 100M FE.",
     "",
-    "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
+    "A unit is a Module Base with two Eternium Ingots beside it, four Charged Ender Pearls at the corners, a Teleportation Core above and an antimatter pellet below."],
     [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])
 c.q("eternium_furnace", 7.5, -3, "The Eternium Furnace", [
     "Optional, and a luxury: a Netherite Furnace from Iron Furnaces under five Eternium Ingots, forged. It is an Iron Furnaces furnace in every way but these: each slot holds four stacks (256 of most things), and every tick it smelts all of them at once, in every slot, six slots with a Factory Augment; it needs no fuel, and as a factory no power; and as a generator it makes 10,000 FE a tick. It takes every augment the others do, though Speed and Fuel no longer change how fast it cooks.",

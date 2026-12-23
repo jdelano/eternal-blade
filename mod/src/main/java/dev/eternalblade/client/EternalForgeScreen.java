@@ -76,6 +76,7 @@ public class EternalForgeScreen extends AbstractContainerScreen<EternalForgeMenu
             int px = x + EternalForgeMenu.OUTPUT_X, py = y + EternalForgeMenu.OUTPUT_Y;
             graphics.item(preview, px, py);
             graphics.fill(px, py, px + 16, py + 16, 0xA00E0D14);
+            if (preview.getCount() > 1) graphics.itemDecorations(font, preview, px, py);
         }
         // The arrow from the grid to what it makes, filling with the craft's charge.
         int ax = x + 66, ay = y + 38, aw = 50;

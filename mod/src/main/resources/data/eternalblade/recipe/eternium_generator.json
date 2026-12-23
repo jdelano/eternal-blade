@@ -12,7 +12,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "E": "eternalblade:compressed_eternium_block",
+    "E": "eternalblade:eternium_block",
     "N": "allthecompressed:netherite_block_1x",
     "A": "#c:pellets/antimatter",
     "S": "eternalblade:compressed_nether_star_block"

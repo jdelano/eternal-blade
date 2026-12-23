@@ -3,6 +3,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "mekanism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "storms"
     }
   ],
   "type": "minecraft:crafting_shaped",
@@ -12,12 +16,12 @@
     "T": "mekanism:teleportation_core",
     "E": "eternalblade:eternium_ingot",
     "P": "mekanism:module_base",
-    "C": "#c:circuits/ultimate"
+    "C": "storms:charged_ender_pearl"
   },
   "pattern": [
-    "ATA",
+    "CTC",
     "EPE",
-    "ACA"
+    "CAC"
   ],
   "result": {
     "id": "eternalblade:arc_blade_unit"

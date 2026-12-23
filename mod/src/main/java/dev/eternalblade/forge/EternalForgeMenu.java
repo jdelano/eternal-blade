@@ -117,7 +117,7 @@ public class EternalForgeMenu extends AbstractContainerMenu {
         int id = (data.get(14) & 0xFFFF) | (data.get(15) & 0xFFFF) << 16;
         if (id < 0) return ItemStack.EMPTY;
         Item item = BuiltInRegistries.ITEM.byId(id);
-        return item == null ? ItemStack.EMPTY : new ItemStack(item);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item, Math.max(1, data.get(16)));
     }
 
     @Override
