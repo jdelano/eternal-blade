@@ -121,7 +121,9 @@ from Super Factory Manager's Water Tanks to the Electrolytic Separator and a dec
 separator's oxygen to the first Chemical Infuser (its hydrogen to a tank), sulfur dust through an oxidizer to sulfur
 dioxide, sulfur trioxide, then sulfuric acid with the water vapor; fluorite dissolved in it to hydrofluoric acid;
 yellowcake through the second oxidizer, uranium hexafluoride from the third infuser, and the centrifuge's fissile fuel
-to a tank. The player labels thirteen blocks with the Label Gun, pulling the names from the manager. Every block is
+to a tank. The sulfur dust, fluorite and uranium each have their own chest (John's fix: one shared chest filled up,
+with a farm's crops say, and kept the rest out). The player labels the blocks with the Label Gun, pulling the names
+from the manager. Every block is
 reached `EACH SIDE`, so Mekanism's default side settings should do: inserts only land on input faces and extracts only
 come from output faces. Not yet tried in game. If a machine turns out to need other settings, a Mekanism
 Configuration Card (it copies one machine type's sides, ejection and redstone settings) could be handed out
