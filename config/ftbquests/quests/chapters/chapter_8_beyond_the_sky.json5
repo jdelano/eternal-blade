@@ -1546,6 +1546,82 @@
 			]
 		},
 		{
+			id: "448A9E01CF10E06B",
+			x: 20,
+			y: 1.75,
+			dependencies: ["24EF437AB2186689"],
+			optional: true,
+			icon: {
+				id: "mekanism:induction_port",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "18CEEC6EF7765785",
+					type: "item",
+					item: {
+						id: "mekanism:induction_casing",
+						count: 1
+					},
+					count: 32,
+					consume_items: false
+				},
+				{
+					id: "1564F4ED1B4CCD59",
+					type: "item",
+					item: {
+						id: "mekanism:induction_port",
+						count: 1
+					},
+					count: 2,
+					consume_items: false
+				},
+				{
+					id: "2C2F18BE783820B2",
+					type: "item",
+					item: {
+						id: "mekanism:basic_induction_cell",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "29367F6688778C55",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_induction_provider",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6E1C1E2F26395C7B",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_induction_provider",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "167A36DF42726444",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 5
+				},
+				{
+					id: "5F963422E5BB6EF2",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
 			id: "4FCA60B20A990D78",
 			x: 22,
 			y: 0,

@@ -110,7 +110,7 @@ hash = "f88365554b85a2bf5dd19a589e6480baa53536bc67e829bba1a65a303394935f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_beyond_the_sky.json5"
-hash = "58b480e4982a1596affc6b8cabfe5a136b4cf27cf055d1d69149c384122cabad"
+hash = "3e901ab9b26b901223b7187cf54afbb02d30a0dc1dafc79bf3c8e7c77c19a69a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_deep_archive.json5"
@@ -174,7 +174,7 @@ hash = "7fa6c93eddc694ec1997d07dab5542a36898cb3b7ad79ed55474e1b1a2fd7947"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "d7c64c50df9b0ebd4c71aa5e61c769a7862546de41a501b3778ba91cbe1fa081"
+hash = "c2b904bc730285e4a9844e6b3324f8e67f96b133f624144abf62d959bd9b4e0a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
@@ -390,7 +390,7 @@ hash = "c844a2e9f187ac156b14f0037eac5be83745af340e0eb7bf60f3d7ce2c590b91"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/8.json"
-hash = "44e7c18a59a288c4c835fbfde0b88d0c7a0b19dbb782ff721f31e38218383953"
+hash = "262f16a398fc2c22d29fbdec52deca72e33d9a00994fcc464c1d52218ac6aeec"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/9.json"

@@ -45,7 +45,19 @@
       "required": false
     },
     {
+      "id": "mekanism:basic_induction_cell",
+      "required": false
+    },
+    {
       "id": "mekanism:electric_pump",
+      "required": false
+    },
+    {
+      "id": "mekanism:induction_casing",
+      "required": false
+    },
+    {
+      "id": "mekanism:induction_port",
       "required": false
     },
     {
@@ -114,6 +126,10 @@
     },
     {
       "id": "mekanism:thermal_evaporation_valve",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_induction_provider",
       "required": false
     },
     {

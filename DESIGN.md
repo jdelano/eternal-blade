@@ -527,6 +527,10 @@ its metal would cross the chapter, that line shows only while the quest is point
   against a hit that size they protect a little better than vanilla's.
 - **Protection enchantments and heart canisters** stack on top of these numbers.
 - **Froststeel is out.** The Undergarden has no setting for it, so data overrides turn off its recipes and its ore.
+- **The Induction Matrix has an optional quest under Fusion** (John's call), with a drawing of a 4 by 4 by 4 one
+  (`tools/gen/matrix_art.py`). It says what cells and providers do: one Ultimate Induction Provider moves 52.4M FE/t, so
+  one held back a fusion reactor and an Eternium Generator together. An Ultimate Provider is 64 Basic ones, so the quest
+  asks for one and gives two more (no grind): 157M FE/t, enough for both.
 - **The SPS takes 60 casings and three ports, but the quest asks for 40 and two** (John's call: no grind) and gives the
   other 20 casings and the third port. The drawing follows John's build: power in at the middle of the front, the coil
   behind it; polonium in low in the front's corner, and the output on the same bottom row with a block between.
