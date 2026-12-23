@@ -15,6 +15,6 @@ only the jars: the source is on `main`, and each version's full notes are in
 
 | Version | Minecraft | NeoForge | What's new | Jar |
 |---|---|---|---|---|
-| 0.2.2 | 26.1.2 | 26.1.2.130 | Pictures for the fusion reactor quest, and a drawing of the SPS with its ports and coil | [eternalblade-0.2.2.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.2.jar) |
+| 0.2.2 | 26.1.2 | 26.1.2.130 | Updated December 23: a Blend makes eight Eternium Ingots, the Eternal Forge stores power, Relics come off their mounts with a click, the Arc Blade Unit is fitted by hand, chests hold back what you haven't had yet; fixes for unpacking Eternium and Nether Star blocks and the Loot Fabricator's totems; fusion and SPS pictures | [eternalblade-0.2.2.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.2.jar) |
 | 0.2.1 | 26.1.2 | 26.1.2.130 | Lava swimming, the last fight's attacks catch mobs, chests keep to their own world, a shield recharge cap and a thin teleporter pad; fixes for Super Factory Manager chemicals and the Harvester Pylon | [eternalblade-0.2.1.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.1.jar) |
 | 0.2.0 | 26.1.2 | 26.1.2.130 | Grindstone books, the pickaxe chain, Utheric Seeds, gear repaired on upgrade, and save and radiation fixes | [eternalblade-0.2.0.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.2.0.jar) |
