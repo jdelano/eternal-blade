@@ -162,7 +162,7 @@ hash = "6248d89f94da9f7e8a6a8d63b077ad62ea42ea48cceacff9c96964e91378d448"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "0603542352bb6ab20c777c701f1b4dd5e18f46acf19af61102c86632f786ef78"
+hash = "e2bee8dd22c49cc5015d45206ba609d7f982434961cbff82df0b820b225db6d1"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -399,6 +399,30 @@ hash = "ec87adf134b18eb8d513d4debdc572d81f394d045883d9cf4f79a6168a65d946"
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/removed.json"
 hash = "3e270af49cb4f900229490692e38518cd4e3a50ae62909afc4fc73adf278edb0"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/dragonsteel_fire_ingot.json"
+hash = "f65b184a3201701211a7455f917614f2357d48f070c9e32556c757b1f666c4ae"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/dragonsteel_ice_ingot.json"
+hash = "47f2b0013c2f648942d72b74740d5535e11d25d9871a0b39463108b2b5656786"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/dragonsteel_lightning_ingot.json"
+hash = "391e1b3fdf6d0055f7aacc62356507b4ba2949bd50b35e0c31cc211cdd20512e"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/fire_dragon_blood.json"
+hash = "ab1fe80e1e116d56edaea46a79d96b0d37acff2a742640a5ea02b5e29e46a88c"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/ice_dragon_blood.json"
+hash = "aca5b7b1b9235418f0127df469a17eb77157b3e38d861884a5b707c25aa5cb1f"
+
+[[files]]
+file = "kubegroovy/data/iceandfire/recipe/dragonforge/lightning_dragon_blood.json"
+hash = "3ccc6b91715af84de39d047a3101a7b7013502f2b4a57c8d3f5a6533948a02c5"
 
 [[files]]
 file = "kubegroovy/data/iceandfire/recipe/dragonsteel_fire_boots.json"

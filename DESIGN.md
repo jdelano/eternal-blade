@@ -529,6 +529,10 @@ its metal would cross the chapter, that line shows only while the quest is point
 - **The SPS takes 60 casings and three ports, but the quest asks for 40 and two** (John's call: no grind) and gives the
   other 20 casings and the third port. The drawing follows John's build: power in at the middle of the front, the coil
   behind it; polonium in low in the front's corner, and the output on the same bottom row with a block between.
+- **The dragonforge works ten times faster** (John's call: it was a grind). Its recipes, overridden in
+  `kubegroovy/data/iceandfire/recipe/dragonforge/`, take 100 ticks of breath for an ingot (default 1,000) and 75 for a
+  bottle of blood (default 750), so a dragonsteel armor set's 24 ingots and their blood take about 3½ minutes of breath,
+  not 35, and pauses between a dragon's bursts barely set it back.
 - **Antimatter costs a hundredth of Mekanism's polonium** (John's call: the default was the one grind in the pack).
   `config/Mekanism/general.toml` sets the SPS to 10 mB of polonium per mB of antimatter (default 1,000) and 10M FE per
   mB of polonium (default 1M), so a pellet takes 10,000 mB of polonium, ten polonium pellets' worth, and 100 billion FE,

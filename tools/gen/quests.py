@@ -1446,7 +1446,7 @@ c.q("forge", 37, 0, "Dragonforge", [
     "Firing it: a dragon breathes into the Aperture by itself once it's out of the hatchling stage (25 days old), tame, awake, of the forge's element, within 50 blocks, and able to see the Aperture with nothing in the way. Keep it sitting nearby facing that side, right-click the Core and put in what you want made."],
     [check("My dragonforge is built")], deps=["hatch"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonforge_fire_brick")
 c.q("dragonsteel", 38.75, 0, "Dragonsteel", [
-    "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has."],
+    "In the forge, dragon scales and a glass bottle make dragon blood, and dragon blood and an iron ingot make dragonsteel, the best gear Ice and Fire has. A bottle of blood takes under four seconds of your dragon's breath and an ingot five; while the dragon pauses, the forge slowly loses what it had done."],
     [tag("iceandfire:dragon_steels", 1, "Any dragonsteel ingot")], deps=["forge"], optional=True, rewards=[levels(5)], icon="iceandfire:dragonsteel_fire_ingot")
 c.q("shulker_farm", 26.25, -3.25, "Shulker Farm", [
     "Every shulker box takes two shells, and an End city has only a few shulkers. A farm, or a Shulker data model in a Simulation Chamber, keeps them coming."],

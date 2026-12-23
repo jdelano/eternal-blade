@@ -120,6 +120,18 @@ write("undergarden/worldgen/placed_feature/froststeel_ore.json", {"feature": "un
       "placement": [{"type": "minecraft:count", "count": 0}, {"type": "minecraft:in_square"}, {"type": "minecraft:biome"}]})
 
 # Diamond armor comes only from the chain (John's call), never ready-made. Armorers' level 4 and 5 trades were nothing but
+# The dragonforge, ten times faster (John's call: it was a grind). Ice and Fire CE's forge gains a point a tick while its
+# dragon breathes into it and loses one a tick while it doesn't, and makes the item at the recipe's cookTime: 1,000 for
+# a dragonsteel ingot and 750 for a bottle of dragon blood, which a dragon's bursts of breath kept draining. These are
+# its own recipes (data/iceandfire/recipe/dragonforge/) with a tenth of the time.
+for element in ["fire", "ice", "lightning"]:
+    write(f"iceandfire/recipe/dragonforge/dragonsteel_{element}_ingot.json",
+          {"type": "iceandfire:dragonforge", "dragonType": element, "cookTime": 100, "input": "minecraft:iron_ingot",
+           "blood": f"iceandfire:{element}_dragon_blood", "result": {"id": f"iceandfire:dragonsteel_{element}_ingot"}})
+    write(f"iceandfire/recipe/dragonforge/{element}_dragon_blood.json",
+          {"type": "iceandfire:dragonforge", "dragonType": element, "cookTime": 75, "input": f"#iceandfire:scales/dragon/{element}",
+           "blood": "minecraft:glass_bottle", "result": {"id": f"iceandfire:{element}_dragon_blood"}})
+
 # enchanted diamond armor, so those levels now add no trades; the tags keep #common_smith (empty in vanilla) for anything
 # a mod adds there. The companion mod's remove_items loot modifier takes it out of every loot table: chests (Lootr's
 # too), mobs' gear, fishing and archaeology.

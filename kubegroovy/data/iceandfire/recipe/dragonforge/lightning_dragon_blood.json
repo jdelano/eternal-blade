@@ -1,0 +1,10 @@
+{
+  "type": "iceandfire:dragonforge",
+  "dragonType": "lightning",
+  "cookTime": 75,
+  "input": "#iceandfire:scales/dragon/lightning",
+  "blood": "minecraft:glass_bottle",
+  "result": {
+    "id": "iceandfire:lightning_dragon_blood"
+  }
+}
