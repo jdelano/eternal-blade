@@ -1,0 +1,15 @@
+# The Eternal Blade: only the settings below differ from Modern Mekanism's defaults. NeoForge fills in the rest when the
+# game starts, and a world reads this file unless its own serverconfig folder holds a copy.
+
+#Settings for configuring the Supercritical Phase Shifter
+[sps]
+	#How much polonium in mB must be processed to make 1 mB of antimatter. The input tank capacity is 2x this value.
+	#The pack's: 10, so an antimatter pellet (1,000 mB) takes 10,000 mB of polonium, not a million.
+	# Default: 1000
+	# Range: > 1
+	inputPerAntimatter = 10
+	#Energy needed to process 1 mB of input (inputPerAntimatter * energyPerInput = energy to produce 1 mB of antimatter).
+	#The pack's: 10,000,000, so a pellet takes 100 billion FE (about four minutes of a fusion reactor at full burn), not a trillion.
+	# Default: 1000000
+	# Range: 0 ~ 9223372036854775807
+	energyPerInput = 10000000

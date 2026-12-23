@@ -2417,7 +2417,7 @@ c.q("fusion", *P["fusion"], "Fusion", [
     [item("mekanismgenerators:fusion_reactor_controller"), item("mekanismgenerators:fusion_reactor_frame", 28), item("mekanismgenerators:fusion_reactor_port", 2)],
     deps=["workshop", "dt_fuel", "polonium", "laser", C6 + "ultimate"], rewards=[levels(10)], size=1.25)
 c.q("sps", *P["sps"], "The Supercritical Phase Shifter", [
-    "The SPS turns polonium into antimatter, at enormous cost. Its casings take plutonium, polonium and HDPE; its coil, a Laser.",
+    "The SPS turns polonium into antimatter. Its casings take plutonium, polonium and HDPE; its coil, a Laser.",
     "",
     "It fills a 7 by 7 by 7 space, and every side is a rounded square: a ring of SPS Casing round a 5 by 5 of open spots, with the corners cut off. The inside stays empty, but for the coil. Fill the open spots with glass (Structural or Reactor Glass, far cheaper than casing), but for three SPS Ports, all on the front:",
     "",
@@ -2431,7 +2431,9 @@ c.q("sps", *P["sps"], "The Supercritical Phase Shifter", [
     [item("mekanism:sps_casing", 40), item("mekanism:sps_port", 2), item("mekanism:supercharged_coil")],
     deps=["fusion", C6 + "plastics"], rewards=[levels(5)], icon="mekanism:sps_casing")
 c.q("antimatter", *P["antimatter"], "Antimatter", [
-    "Pipe polonium into the SPS's polonium port and power into the port with the coil, and antimatter slowly gathers inside, coming out of the output port. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
+    "Pipe polonium into the SPS's polonium port and power into the port with the coil, and antimatter gathers inside, coming out of the output port. A Chemical Crystallizer turns 1,000 mB of antimatter into a pellet.",
+    "",
+    "A pellet's worth takes 10,000 mB of polonium, as much as ten polonium pellets hold, and 100 billion FE: about four minutes of a fusion reactor's whole output.",
     "",
     "Each MekaSuit piece takes an antimatter pellet. Make one and this quest gives you three more: enough for a whole suit."],
     [item("mekanism:pellet_antimatter")], deps=["sps"], rewards=[levels(5)])

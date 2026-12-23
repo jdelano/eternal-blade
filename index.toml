@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/general.toml"
+hash = "33ae35e70f773961c2dc28ce3053ca4b1ef4183ff5c438d63a8a0fb265a75124"
+
+[[files]]
 file = "config/constructionstick-startup.toml"
 hash = "1c9c29ee6a39a9634e10a7996d8c60bcbb371178cc8037aa711aaa394e5937d4"
 
@@ -170,7 +174,7 @@ hash = "b5e09a1fdb94fe000e288048047b494469f20a1b532b4f4af26d7117e21805d5"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
-hash = "eda539ba6fb48ee7af63470c1000021ce6281e0954cdb2fc447a29decaa46948"
+hash = "d7c64c50df9b0ebd4c71aa5e61c769a7862546de41a501b3778ba91cbe1fa081"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_9_deep_archive.json5"
