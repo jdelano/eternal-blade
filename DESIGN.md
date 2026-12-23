@@ -981,10 +981,14 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     (falls, drowning, starving, poison, wither, the void; `/kill` empties it and kills anyway), all but suffocating
     off Earth, which it lets through (see [Breathing on the Moon](#breathing-on-the-moon)). Entropy's first eight
     weapons never reach it, since the Crown stops them first; the Verdict's billion damage does, and empties a full
-    shield before the Crown's Locket perk brings the player back. A hit it soaks still lands: it knocks back, and
-    Entropy's grabs and throws and the arcs' paralysis still take hold. It soaks hits at the armor step of the
-    damage, which every hit passes through, so the moment's grace after a hit works as usual. A hit on it throws pale
-    blue sparks with a chime; when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
+    shield before the Crown's Locket perk brings the player back. **A hit it takes whole doesn't shake its wearer**
+    (John's call, after the MekaSuit's): no red flash or tilt of the view, no cry, no knockback, no blast's push
+    (`mixin/entity/LivingEntityShieldMixin`). The hit still counts as landed, where a MekaSuit cancels it, so
+    Entropy's grabs and throws and the arcs' paralysis still take hold; the hit that empties the shield is felt in
+    full. It soaks hits at the armor step of the damage, which every hit passes through, so the moment's grace after a
+    hit works as usual. A hit on it throws pale blue sparks and sounds the shield's own note, a thump and a diving
+    tone with static running off it, louder and deeper the harder the blow (`tools/gen/sounds.py`, made from scratch);
+    when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
     construct's hit (120 to 150) about a seventh. The chestplate shows the charge as a bar under its icon and a
     tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter.
   - **The Uplink** is a block (`power/UplinkBlock.java`), bound to whoever places it (one a machine placed is bound to
@@ -1418,7 +1422,8 @@ It fights with one attack at a time, a second's breath between them, each on its
 
 The last column is for a full set with Protection IV on every piece, on Normal (Hard adds half again to every hit,
 before armor, so the slam's 200 becomes 73 there); without Protection, about three times as much. A hit the Eternal
-Armor's shield soaks still lands, so it still grabs, throws and knocks back.
+Armor's shield soaks still lands, so Entropy still grabs and throws its victim, though nothing else moves them or
+shakes their view.
 
 **It fights harder as it breaks.** Its three stages are its thirds: in the second its cooldowns and breaths are
 four-fifths as long, in the last three-fifths. And it calls more of its constructs:

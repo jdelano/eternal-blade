@@ -142,5 +142,14 @@
         "stream": true
       }
     ]
+  },
+  "shield.hit": {
+    "sounds": [
+      "eternalblade:shield_hit1",
+      "eternalblade:shield_hit2",
+      "eternalblade:shield_hit3",
+      "eternalblade:shield_hit4"
+    ],
+    "subtitle": "subtitles.eternalblade.shield.hit"
   }
 }

@@ -61,5 +61,9 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ARCHIVE = SOUNDS.register("music.archive",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("music.archive")));
 
+    /** A hit on the Eternal Armor's shield (sounds/shield_hit1 to 4.ogg, from tools/gen/sounds.py). See armor.EternalShield. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_HIT = SOUNDS.register("shield.hit",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade.id("shield.hit")));
+
     private ModSounds() {}
 }

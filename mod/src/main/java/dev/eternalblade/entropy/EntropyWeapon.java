@@ -1,6 +1,7 @@
 package dev.eternalblade.entropy;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.armor.EternalShield;
 import dev.eternalblade.registry.ModEffects;
 import dev.eternalblade.relic.Relic;
 import dev.eternalblade.relic.Relics;
@@ -152,6 +153,7 @@ public enum EntropyWeapon {
             player.getAbilities().flying = false;
             player.onUpdateAbilities();
         }
+        EternalShield.thrown(victim);
         victim.setDeltaMovement(away.scale(1.5).add(0.0, 2.0, 0.0));
         victim.hurtMarked = true;
     }

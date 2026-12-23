@@ -1,5 +1,6 @@
 package dev.eternalblade.entropy;
 
+import dev.eternalblade.armor.EternalShield;
 import dev.eternalblade.fold.Ada;
 import dev.eternalblade.fold.Finisher;
 import dev.eternalblade.fold.FoldArena;
@@ -840,6 +841,7 @@ public class Entropy extends EntropyMonster {
             double dx = victim.getX() - at.x, dz = victim.getZ() - at.z;
             if (dx * dx + dz * dz > SLAM_RADIUS * SLAM_RADIUS) continue;
             if (victim.hurtServer(level, damageSources().mobAttack(this), SLAM_DAMAGE)) {
+                EternalShield.thrown(victim);
                 victim.knockback(1.6, -dx, -dz);
                 victim.setDeltaMovement(victim.getDeltaMovement().add(0.0, 0.7, 0.0));
                 victim.hurtMarked = true;
@@ -863,6 +865,7 @@ public class Entropy extends EntropyMonster {
             if (away.length() > SHRUG_RADIUS) continue;
             if (victim.hurtServer(level, damageSources().mobAttack(this), SHRUG_DAMAGE)) {
                 Vec3 push = away.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 1.0, 0.0) : away.normalize();
+                EternalShield.thrown(victim);
                 victim.setDeltaMovement(push.scale(2.4).add(0.0, 0.5, 0.0));
                 victim.hurtMarked = true;
             }
@@ -970,6 +973,7 @@ public class Entropy extends EntropyMonster {
                 handAt = step(handAt, rest, HAND_DRAG_SPEED);
                 Vec3 pull = handAt.subtract(caught.getBoundingBox().getCenter()).scale(0.5);
                 if (pull.length() > 1.6) pull = pull.normalize().scale(1.6);
+                EternalShield.thrown(caught);
                 caught.setDeltaMovement(pull);
                 caught.hurtMarked = true;
                 caught.resetFallDistance();

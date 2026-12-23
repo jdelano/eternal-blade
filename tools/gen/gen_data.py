@@ -177,6 +177,7 @@ for n, line in enumerate(["Unlimited power, pushed into whatever takes it on any
 lang[f"message.{NS}.power_source.status"] = "Makes %1$s a tick; %2$s went out last tick."
 lang[f"message.{NS}.power_source.unlimited"] = "unlimited FE"
 lang[f"message.{NS}.shield.down"] = "Your shield is down!"
+lang[f"subtitles.{NS}.shield.hit"] = "Energy shield absorbs a hit"
 # Ada's workshop on the Moon (breach/AdaWorkshop): her plans on her bench, signs, and the map landing on the Moon gives.
 lang.update({
     f"item.{NS}.stabilizer_plans": "Ada's Stabilizer Plans",
@@ -912,7 +913,9 @@ write(f"assets/{NS}/sounds.json", {event: {"sounds": [{"name": f"{NS}:music/{fil
                                                                ("music.entropy2", "entropy2", True), ("music.fold", "fold", True),
                                                                ("music.ada", "ada", True), ("music.breach", "breach", True),
                                                                ("music.maelstrom", "maelstrom", True),
-                                                               ("music.archive", "archive", True))})
+                                                               ("music.archive", "archive", True))}
+      # The sound effects come from tools/gen/sounds.py.
+      | {"shield.hit": {"sounds": [f"{NS}:shield_hit{i}" for i in range(1, 5)], "subtitle": f"subtitles.{NS}.shield.hit"}})
 
 write(f"assets/{NS}/items/eternium_furnace.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/eternium_furnace"}})
 write(f"data/{NS}/loot_table/blocks/eternium_furnace.json", {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0,
