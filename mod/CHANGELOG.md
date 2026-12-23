@@ -24,6 +24,8 @@ since the last release collect under "Unreleased", which becomes the next versio
   you hold anything in your off-hand. The Forge stops until all nine Relics are back.
 - Pictures for the fusion reactor's quest: a finished one, and a drawing of how it's built, a layer at a time.
 - A drawing of the Supercritical Phase Shifter for its quest, a layer at a time, with where its ports and coil go.
+- A drawing of a small Induction Matrix for its new quest, a layer at a time.
+- New art behind the menus and on the intro's last card.
 
 **Fixes**
 
