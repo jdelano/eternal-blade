@@ -2662,7 +2662,9 @@ c.q("forge", 5, -1, "The Eternal Forge", [
 c.q("eternium", 7.5, -1, "Eternium", ["The only alloy Entropy can't unmake. Each Blend makes eight ingots. The armor and the Blade take 26 for every player, and the team will need 32 more later on, and a Block of Eternium besides."],
     [item(EB + "eternium_ingot", 9), item(EB + "eternium_block")], deps=["forge"], rewards=[levels(10)])
 c.q("generator", 7.5, 1.5, "The Eternium Generator", [
-    "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Blocks of Eternium, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets."],
+    "Optional, and steep: 100M FE/t with no fuel, for a team that wants spare power before the fight. It takes four Blocks of Eternium, a Compressed Nether Star Block, two Compressed Netherite Blocks and two antimatter pellets.",
+    "",
+    "Right-click it to see how much of that is getting out. If it's less, whatever it feeds can't take it any faster. Mekanism's Induction Matrix, the biggest battery there is, fills only as fast as the Induction Providers inside it allow, however empty it is: 52.4M FE/t for each Ultimate one. That's two for this generator, or three with a fusion reactor feeding it too. Through a Flux Network, give the generator a Flux Plug of its own: two sources on one plug can hold each other back."],
     [item(EB + "eternium_generator")], deps=["eternium"], optional=True, rewards=[levels(10)])
 c.q("crown", 10, -3, "The Eternal Crown", ["Lay the Relics you've been wearing in the Forge's grid in chapter order, the way the Blend's squares read, and press Craft: they fuse into the Relic Core, for 36 billion FE (two minutes of a 15M FE/t plant). The set on its mounts stays where it is.",
     "",
