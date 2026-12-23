@@ -57,22 +57,22 @@ def room(rng, dry, amount, decay):
 
 def shield_hit(take):
     rng = np.random.default_rng(1200 + take)
-    t = seconds(0.75)
+    t = seconds(0.6)
     lean = [1.0, 1.012, 0.988, 1.005][take]  # each take sits a hair higher or lower
     # The thump of the blow itself.
-    thump = swept(52 + 95 * np.exp(-t / 0.028)) * np.exp(-t / 0.075)
+    thump = swept(52 + 95 * np.exp(-t / 0.022)) * np.exp(-t / 0.06)
     # The field: a tone diving from where it was struck to its hum, two voices a hair apart, driven until it buzzes.
-    dive = lean * (185 + 620 * np.exp(-t / 0.045)) * (1 + 0.012 * np.sin(2 * np.pi * 23 * t))
-    field = np.tanh(2.6 * (swept(dive) + 0.8 * swept(dive * 1.011) + 0.35 * swept(dive * 2.02))) * np.exp(-t / 0.13)
-    field *= 0.72 + 0.28 * np.sin(2 * np.pi * np.cumsum(58 - 30 * np.minimum(1, t / 0.4)) / RATE)
+    dive = lean * (185 + 620 * np.exp(-t / 0.036)) * (1 + 0.012 * np.sin(2 * np.pi * 23 * t))
+    field = np.tanh(2.6 * (swept(dive) + 0.8 * swept(dive * 1.011) + 0.35 * swept(dive * 2.02))) * np.exp(-t / 0.104)
+    field *= 0.72 + 0.28 * np.sin(2 * np.pi * np.cumsum(58 - 30 * np.minimum(1, t / 0.32)) / RATE)
     # Static running off it, falling and stuttering slower as it goes.
-    flutter = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(46 * np.exp(-t / 0.35) + 9) / RATE + take)
-    static = band(rng.standard_normal(len(t)), lean * (900 + 3900 * np.exp(-t / 0.12)), 0.35) * flutter ** 2 * np.exp(-t / 0.15)
+    flutter = 0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(57 * np.exp(-t / 0.28) + 11) / RATE + take)
+    static = band(rng.standard_normal(len(t)), lean * (900 + 3900 * np.exp(-t / 0.096)), 0.35) * flutter ** 2 * np.exp(-t / 0.12)
     # The ring it leaves, high and quiet.
-    glass = ring(rng, t, [(lean * f, a) for f, a in ((1318, 1.0), (2093, 0.7), (3136, 0.45), (4310, 0.3))], 0.24) * np.minimum(1, t / 0.006)
+    glass = ring(rng, t, [(lean * f, a) for f, a in ((1318, 1.0), (2093, 0.7), (3136, 0.45), (4310, 0.3))], 0.19) * np.minimum(1, t / 0.006)
     crack = rng.standard_normal(len(t)) * np.exp(-t / 0.0035)
     mix = 0.50 * thump + 0.50 * field + 1.15 * static / np.abs(static).max() + 0.17 * glass + 0.35 * crack
-    return room(rng, mix, 0.16, 0.07)
+    return room(rng, mix, 0.16, 0.056)
 
 
 def write(path, sound):
