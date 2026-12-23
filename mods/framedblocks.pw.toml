@@ -1,13 +1,13 @@
 name = "FramedBlocks"
-filename = "FramedBlocks-11.4.0.jar"
+filename = "FramedBlocks-11.4.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "92402555bba5423cd96aaf23262e320c00d8b845"
+hash = "9bcc7ec2f4847c77ce050a2a0407f5d55b2aed43"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8750384
+file-id = 10398621
 project-id = 441647

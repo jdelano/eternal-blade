@@ -1,13 +1,13 @@
 name = "Simple Backups"
-filename = "SimpleBackups-26.1.6.jar"
+filename = "SimpleBackups-26.1.7.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "6f73b4831c7de5f6827767eb31c1ea6879691401"
+hash = "0fca82c94c7a06f3c38dedd030583752761856db"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 8872378
+file-id = 10254978
 project-id = 583228

@@ -922,12 +922,12 @@ metafile = true
 
 [[files]]
 file = "mods/applied-energistics-2.pw.toml"
-hash = "2f69dd99c4f7705db34cac1ad88d9d3db80889babbbe5d617473e79c86dc9df4"
+hash = "81ce494737b68068cea4b50697bb701c8538493457947da3d6aa79494788210a"
 metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
-hash = "b99049c4923ebcf3a74663f2ba7261a914259186d5f481948cddcfa0f55f18ba"
+hash = "4ea90fe8f8c5260f173c28e89473491b427cb063b8f9626b4e91e62ec6b0a08a"
 metafile = true
 
 [[files]]
@@ -982,7 +982,7 @@ metafile = true
 
 [[files]]
 file = "mods/chisel-3.pw.toml"
-hash = "ed5de8cb34b01e3504c78030b6b56445b220b357ea29967efe3a7dd939f6aa80"
+hash = "c723d6d47eb8be1eada52bfee88e2afbfe0bca49577402b6ebe031f9406d2d20"
 metafile = true
 
 [[files]]
@@ -997,7 +997,7 @@ metafile = true
 
 [[files]]
 file = "mods/cloth-config.pw.toml"
-hash = "d0fae735921d88b89506a481b8368899b0f694a31188d7447428e472e476184d"
+hash = "514f09f4808c9d601e84a7150f12ec7756c41c974b6cab818e6a57bc7e52c3ef"
 metafile = true
 
 [[files]]
@@ -1007,7 +1007,7 @@ metafile = true
 
 [[files]]
 file = "mods/collective.pw.toml"
-hash = "1d6e547b2bcacec309ecbb2c9a3600ada669fe4f050c5df0d496198e64233b68"
+hash = "b478fa7e97db698cb3014d7af541ef30d1af4f9d47bf5d977fd6ff1e6f7db5e5"
 metafile = true
 
 [[files]]
@@ -1017,7 +1017,7 @@ metafile = true
 
 [[files]]
 file = "mods/common-capabilities.pw.toml"
-hash = "45357efa04c2a25217fa57e25893d0bf73d82c5fc5f7a662b07abc0ab85ec044"
+hash = "d6e05feda79d471832906d2693ba597906e7759071c149eb2e3d6cc495b137df"
 metafile = true
 
 [[files]]
@@ -1097,12 +1097,12 @@ metafile = true
 
 [[files]]
 file = "mods/curios.pw.toml"
-hash = "ecd3bcb6ee3c1bc2b4b9f28ff0808eb7ef38207a6a9796f7f722d2b1993235d8"
+hash = "e538cf9b2a5198a109772d6482bab727f3528a6cb6793b2550ae08823c58886b"
 metafile = true
 
 [[files]]
 file = "mods/cyclops-core.pw.toml"
-hash = "5d68b375ffc78f7b27d17c6da2cd38d04caafb69ac7ab7990b7577e5c71f8243"
+hash = "a52d6f2392d40454e2e4b06bceada1a88085af529ba2145867c3442b3331420f"
 metafile = true
 
 [[files]]
@@ -1117,7 +1117,7 @@ metafile = true
 
 [[files]]
 file = "mods/drippy-loading-screen.pw.toml"
-hash = "ec496a6e85630336e586cf20f37a2d45163a89e62820ad286eb0441cf66fb5fe"
+hash = "f9af6e148c25fa487bb740ac939b47bc9106acf233bd030121bae3896830794c"
 metafile = true
 
 [[files]]
@@ -1132,7 +1132,7 @@ metafile = true
 
 [[files]]
 file = "mods/easy-piglins.pw.toml"
-hash = "c5d08464ecbb6d5ce92af43abffdec86455ae818fe35779a0464a2ef9b7f062b"
+hash = "e15eb72eaae91befe77bab775612cc8d46faaa7a06cbf62df6a2454c4a847614"
 metafile = true
 
 [[files]]
@@ -1167,7 +1167,7 @@ metafile = true
 
 [[files]]
 file = "mods/euphoria-patches.pw.toml"
-hash = "a2b11240a0e220e8e7d1ae96b93e1da01c4fc747e2c6ed90f847a880cc89fae2"
+hash = "802de742ddecbdf158ef3c31ee895fdbb044836757173638895cd543e29a4f0a"
 metafile = true
 
 [[files]]
@@ -1187,12 +1187,12 @@ metafile = true
 
 [[files]]
 file = "mods/fancy-tab-sections.pw.toml"
-hash = "5bc6aaf08910f37e8bdcb8982ba3811c66d2edf12735733b1a0484a58fa1919b"
+hash = "e86b7cd904ade00bb1536c4357d006027c0eb915d7268e6c2aba40f05cd92df8"
 metafile = true
 
 [[files]]
 file = "mods/fancymenu.pw.toml"
-hash = "9be41198abaa3913d42e6ad46232c5cc32fe8fc369f87faa65c1cd909db00ad4"
+hash = "d1697050e32997664a19bba5a416e2dd1b0275af0bc2cf3ee786ea74dfa4dcd6"
 metafile = true
 
 [[files]]
@@ -1237,7 +1237,7 @@ metafile = true
 
 [[files]]
 file = "mods/framedblocks.pw.toml"
-hash = "251363ba098c943081743958b9f8042b4ff10c3f74b07d7f40465c3bc37b6b68"
+hash = "71677a09d87978239a98f35772f9756579c78d85fd6fcf602faea284c8db268b"
 metafile = true
 
 [[files]]
@@ -1262,7 +1262,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
-hash = "4f15b4ccacfadd7db9027c233646473c898daf4cfc91b2fe134d25f4f7ffa646"
+hash = "296515a4c0cb555d0056179a7c81ce453ae4770073452dede589b8eac61d2bb2"
 metafile = true
 
 [[files]]
@@ -1282,7 +1282,7 @@ metafile = true
 
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
-hash = "5d705f537f485d24b5b76bcc07148f6ea4c062a4582a3c0b8f92fe26f2c6e348"
+hash = "febcda37a4fa2facd1047501c5a478d9b3d2f10ecc0028361362be23eb8d56bd"
 metafile = true
 
 [[files]]
@@ -1322,7 +1322,7 @@ metafile = true
 
 [[files]]
 file = "mods/iceandfire-ce.pw.toml"
-hash = "d1c88d4a3f8bf2e45ac22d91b626b35f365a9ed39275ee5802914398e26c3c5a"
+hash = "d74f275907e629a59852b62c4c5e105d049cfd3a9c7b63ceda4f1b22e4fdddcf"
 metafile = true
 
 [[files]]
@@ -1332,7 +1332,7 @@ metafile = true
 
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
-hash = "17c22e7e3915ff94dd3515654a68aa0545e8da6c97b371d10dfcaa22cd34a0a4"
+hash = "619dd96a9a063e21eeb70f802f870211c206e30a25227e926e220249b088399e"
 metafile = true
 
 [[files]]
@@ -1342,12 +1342,12 @@ metafile = true
 
 [[files]]
 file = "mods/integrated-dynamics.pw.toml"
-hash = "d92a910b544609e44b5a261c9175d974f935b8b962d9a723f89134a788021440"
+hash = "d5d064c61db06ce16e39169693aec6e18e18a1d15667b0881746f74712b16757"
 metafile = true
 
 [[files]]
 file = "mods/integrated-tunnels.pw.toml"
-hash = "202d45e5a301fe7575eab5612e7b805e6188e8c0f0522616c56f28f6646649ae"
+hash = "76cd245e88f83ca929ad97da7cc7d49c02718f2fabbb642109cea8cb8ceafd40"
 metafile = true
 
 [[files]]
@@ -1377,12 +1377,12 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "973361082106d33a79bc91dc816ca757923f4d7810ad0be55c509e7263fe5779"
+hash = "9139eab6caac5c6460f615a27886e73fbd4007295425c3c174c7aa8c2156a8d6"
 metafile = true
 
 [[files]]
 file = "mods/item-collectors.pw.toml"
-hash = "7496a3b68d5ff6ced6b71609f7219d385a32d8ce6698fd1b24a765130baf811a"
+hash = "2c59ee8a793f7203241daa67fa5955d5a1e2e76b4415b12ed5318a8e36519132"
 metafile = true
 
 [[files]]
@@ -1457,7 +1457,7 @@ metafile = true
 
 [[files]]
 file = "mods/kubegroovy.pw.toml"
-hash = "db77c47295cc245b67ad4c163896a64666660df3e837840720f570be0cf904f3"
+hash = "43786affac3311874c44c98877dda3bc17200dc7e208e628d35806fee0568209"
 metafile = true
 
 [[files]]
@@ -1542,7 +1542,7 @@ metafile = true
 
 [[files]]
 file = "mods/mezzconfig.pw.toml"
-hash = "b0bd22560e056cbab3d8ea98731e32cb5ef4e08f31d4764a9852933062ff8412"
+hash = "266b05a5313d20e3fd972e7aa0f9bcd6b0914717fb6813f759b499d5ab056ca4"
 metafile = true
 
 [[files]]
@@ -1557,22 +1557,22 @@ metafile = true
 
 [[files]]
 file = "mods/modern-mekanism-generators.pw.toml"
-hash = "2b0be59493777b1764163402ebe6a0938e11955f37d3598a29b80469e7f63e9c"
+hash = "a10020179c9fe45f8c85ade1ea14853e57cfbe5566132051ae8142bf5d7a43e5"
 metafile = true
 
 [[files]]
 file = "mods/modern-mekanism.pw.toml"
-hash = "e8394ccdc5dfd072b326ceec81f975a3621ea0c102baf9027bec9e90b63d312c"
+hash = "c9e44a7876bec13f707a3febd91b5d60a7aa72afc0a6f88db6b668d57359c35f"
 metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "58821295d8b0074253ace778ed76aa2d655f24b145075dde668da4248e0a6aa5"
+hash = "11b26b165648f5badfb2891c45e379a95ee2f1fb674c6df1c9badd42495d3564"
 metafile = true
 
 [[files]]
 file = "mods/modonomicon.pw.toml"
-hash = "81cac74831408b5d13e0460334d8ca882fcdd2219f49502434431259edef00d9"
+hash = "e12ee23a7e7bc2bed9730b553983b10f7107d05ce3aad4f485dcdae011c3602f"
 metafile = true
 
 [[files]]
@@ -1652,7 +1652,7 @@ metafile = true
 
 [[files]]
 file = "mods/pipe-connector.pw.toml"
-hash = "ae00513afac973eee8e9e0899c5c6ef95d53b29fdc7d78f1e59a965ed2adca0f"
+hash = "abd805d0066c3e9429c03bfd5a41d54d79edf708f7aed0a88e177fcacc2ad74f"
 metafile = true
 
 [[files]]
@@ -1662,7 +1662,7 @@ metafile = true
 
 [[files]]
 file = "mods/placebo.pw.toml"
-hash = "7f58f69079e947900d188726ed7c6b347d8b6c43082930e4aa2fea3f48102f97"
+hash = "964f381ec73eabf6843c7438807a4d2fe216c860561172ecb0cc75a3792651cb"
 metafile = true
 
 [[files]]
@@ -1717,7 +1717,7 @@ metafile = true
 
 [[files]]
 file = "mods/simple-backups.pw.toml"
-hash = "1f5213f6a9b2101e01b6127e123e4132c11321183c80768ca6401735c62eafc3"
+hash = "ec5e110659cf2896453492d63b370029b5c188fa5cd350c817ffa0b53b1719fe"
 metafile = true
 
 [[files]]
@@ -1737,12 +1737,12 @@ metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "eb1bb92277adb2195769d0e90dc09a2c32a61b2e67f94240a9afffe1c4838c80"
+hash = "a767a23f085cd2d4e45f2ed2a4b8f0e17798d6a1af81ee68c539c705687c4a65"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
-hash = "26e3bead786bd2094e4394d158bbd996aab20a4d272362727229baf55ed1afb5"
+hash = "8a28f72ef30d93ecff102f28f704466bc99499f89d1f231e48c86996476c8e6c"
 metafile = true
 
 [[files]]
@@ -1757,7 +1757,7 @@ metafile = true
 
 [[files]]
 file = "mods/spider-overhaul.pw.toml"
-hash = "6ee3d0a1acb71dd3da738aaea378c60fd849a4f97fbab953ffe512832c67d0e5"
+hash = "b8baf0fd4656a94b553dacf986c0a4f59d5c5929bb9ac1706b09f37cce6cf6cc"
 metafile = true
 
 [[files]]
@@ -1782,7 +1782,7 @@ metafile = true
 
 [[files]]
 file = "mods/supermartijn642s-core-lib.pw.toml"
-hash = "6883892001d369e0a17deebddb7d01376da5dbf1bceca2d1614f9f374ad4e3c7"
+hash = "2ab2a27a920e8b428e6973fb7fe7a2c6962a0009084a30554a72ec56a954de8b"
 metafile = true
 
 [[files]]
@@ -1797,7 +1797,7 @@ metafile = true
 
 [[files]]
 file = "mods/the-undergarden.pw.toml"
-hash = "57f6a3a785d007652e2ea7a8c38f3ded91d242a45eb9a5555420ac6cf7dd52da"
+hash = "c6f210640c67ddf2580ebe8a9759b288317cab642c3ce2517d64d6cb9613d175"
 metafile = true
 
 [[files]]
@@ -1817,7 +1817,7 @@ metafile = true
 
 [[files]]
 file = "mods/training-dummy.pw.toml"
-hash = "0e9733d4f6c26f4fe89969afe70e1872806eb0e661cd195a3e3d4ae469854645"
+hash = "be3bfca460aa24b3363d8a884c39314f393c95d4af4728bce14af87ce8f70244"
 metafile = true
 
 [[files]]
@@ -1827,7 +1827,7 @@ metafile = true
 
 [[files]]
 file = "mods/trash-cans.pw.toml"
-hash = "f276582bf05d1d4b16103fd47d04b1b30b2d3ad9012c31b515ba42f94bba082f"
+hash = "d13128dc4fcc35797cdd8f4926061b0f43522d9e147b637632f22149d6d97324"
 metafile = true
 
 [[files]]
@@ -1847,7 +1847,7 @@ metafile = true
 
 [[files]]
 file = "mods/uranus.pw.toml"
-hash = "351379b5e015733ad8b7326db1481bd017b48b79606ee13908fd9473633617f2"
+hash = "23fd0e321a0f8dc234d49f00c30451b5e9b798232e0b6384ac9bca770d37dd74"
 metafile = true
 
 [[files]]
@@ -1857,7 +1857,7 @@ metafile = true
 
 [[files]]
 file = "mods/villages-and-pillages.pw.toml"
-hash = "a72b1c54e51e37be1749ae002853e632c3c98cacfc9d2cfd3547aa61c2b6fecb"
+hash = "2f2ccff7e08818bea6c0c0d03aa6d87626e06ea3cfe934bbf4fdcd2f4c05b732"
 metafile = true
 
 [[files]]
