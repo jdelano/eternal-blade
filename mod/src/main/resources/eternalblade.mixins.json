@@ -28,6 +28,7 @@
     "client.ClientInputAccessor",
     "client.ScreenPanoramaMixin",
     "compat.ftblibrary.EntityIconLoaderMixin",
+    "compat.hostilenetworks.LootFabScreenMixin",
     "compat.mekanism.RenderTickHandlerMixin",
     "compat.undergarden.UGJEIPluginMixin"
   ],

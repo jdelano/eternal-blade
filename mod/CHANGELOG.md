@@ -19,6 +19,7 @@ since the last release collect under "Unreleased", which becomes the next versio
 
 - Unpacking a Block of Eternium, a Compressed Eternium Block, a Block of Nether Star or a Compressed Nether Star Block
   gives back all nine of what went in. It gave back one, and the other eight were lost.
+- The Loot Fabricator shows an evoker's Totems of Undying, which it had listed as "Air", and a snow golem's snowballs.
 - US spelling throughout the story's text.
 
 ## 0.2.2 (Alpha)
