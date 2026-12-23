@@ -30,8 +30,9 @@ NEO = pack["versions"]["neoforge"]
 
 
 def vkey(v):
-    # text qualifiers (alpha, beta, unexpanded ${...}) sort below numbers, as in Maven
-    return [(1, int(x), "") if x.isdigit() else (0, 0, x) for x in re.split(r"[.\-+]", v.strip()) if x]
+    # text qualifiers (alpha, beta, unexpanded ${...}) sort below numbers, as in Maven; the end of a version sorts between
+    # the two, so a release comes after its own pre-releases (3.0 > 3.0-alpha.1) and before what follows it (3.0 < 3.0.1)
+    return [(1, int(x), "") if x.isdigit() else (0, 0, x) for x in re.split(r"[.\-+]", v.strip()) if x] + [(0.5, 0, "")]
 
 
 def in_range(version, spec):
