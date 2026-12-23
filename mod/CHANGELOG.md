@@ -12,6 +12,8 @@ since the last release collect under "Unreleased", which becomes the next versio
   craft whose power is already stored is done the moment you press Craft.
 - Chests keep pace with each player within a chapter, too: they never give something a quest asks for until you've
   held one of your own, however you came by it. Anything else they'd have given is made up from what you have unlocked.
+- The Eternal Blade is forged without an Arc Blade Unit: make one and fit it at the Modification Station to throw Arc
+  Blades. A Blade that already has one keeps it.
 - Use a Relic Mount with an empty hand to take its Relic back. It used to take sneaking, which doesn't work while
   you hold anything in your off-hand. The Forge stops until all nine Relics are back.
 

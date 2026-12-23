@@ -109,7 +109,7 @@ public final class EternalMekaTool {
     /**
      * The Blade ({@code into}) forged from {@code mekaTool} (the Eternal Forge's recipe). It keeps what the
      * Meka-Tool carries (its modules and their settings, its enchantments and its name), its power goes into the new
-     * tool's own charge, and modules it doesn't take come back out as items. A Blade also gets its first Arc Blade Unit.
+     * tool's own charge, and modules it doesn't take come back out as items.
      */
     public static Forged forge(ItemStack mekaTool, Item into, HolderLookup.Provider registries) {
         ItemStack tool = new ItemStack(into);
@@ -131,7 +131,6 @@ public final class EternalMekaTool {
                 ModuleHelper.get().getModuleContainer(tool).removeModule(registries, tool, type, count);
             }
         }
-        if (into instanceof EternalBladeItem) ArcBladeUnit.fitFirst(tool, registries);
         return new Forged(tool, returned);
     }
 

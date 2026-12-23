@@ -134,13 +134,13 @@ for iid, name in LATER.items():
     lang[f"item.{NS}.{iid}.lore.1"] = "Not built yet: it arrives in a later"
     lang[f"item.{NS}.{iid}.lore.2"] = "version of the companion mod."
 # The Eternal Blade is built (EternalBladeItem): its hits do 10,000 damage, as their own damage type, through armor and
-# Protection. A right-click throws an Arc Blade (entity/ArcBlade.java), 15,000 to everything it cuts through.
+# Protection. With an Arc Blade Unit, a right-click throws an Arc Blade (entity/ArcBlade.java), 15,000 to everything it cuts through.
 lang[f"item.{NS}.eternal_blade.lore.1"] = "Each hit does 10,000 damage, through any armor."
-lang[f"item.{NS}.eternal_blade.lore.2"] = "Right-click to throw an Arc Blade: 15,000 to all it cuts through."
-lang[f"item.{NS}.eternal_blade.lore.3"] = "Each throw takes 100M FE of its charge."
-lang[f"item.{NS}.eternal_blade.lore.4"] = "More Arc Blade Units throw sooner."
+lang[f"item.{NS}.eternal_blade.lore.2"] = "With an Arc Blade Unit fitted, right-click throws an"
+lang[f"item.{NS}.eternal_blade.lore.3"] = "Arc Blade: 15,000 to all it cuts through."
+lang[f"item.{NS}.eternal_blade.lore.4"] = "Each throw takes 100M FE of its charge."
 lang[f"message.{NS}.arc_blade.no_power"] = "An Arc Blade takes 100M FE, and the Blade's charge is short."
-lang[f"message.{NS}.arc_blade.no_unit"] = "The Blade throws Arc Blades only with an Arc Blade Unit fitted and switched on."
+lang[f"message.{NS}.arc_blade.no_unit"] = "The Blade throws Arc Blades only with an Arc Blade Unit, fitted at the Modification Station and switched on."
 # The Arc Blade Unit (item/ArcBladeUnit): a Mekanism module, the Blade's alone. Mekanism names a module item after its module.
 lang.update({f"item.{NS}.arc_blade_unit": "Arc Blade Unit", f"module.{NS}.arc_blade_unit": "Arc Blade Unit",
              f"description.{NS}.arc_blade_unit": "Lets the Eternal Blade throw Arc Blades. Each unit more throws sooner."})

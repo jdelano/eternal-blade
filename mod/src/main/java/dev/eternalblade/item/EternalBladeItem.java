@@ -22,7 +22,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -128,13 +127,6 @@ public class EternalBladeItem extends ItemMekaTool {
         return InteractionResult.SUCCESS;
     }
 
-    /** Gives a Blade that has never had an Arc Blade Unit its first (one forged before there were units, say). */
-    @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
-        super.inventoryTick(stack, level, owner, slot);
-        if (owner instanceof Player) ArcBladeUnit.fitFirst(stack, level.registryAccess());
-    }
-
     // --- A sword, not a digger: Mekanism's Meka-Tool digs anything on its power.
 
     @Override
@@ -204,13 +196,15 @@ public class EternalBladeItem extends ItemMekaTool {
         return EternalShield.COLOR;
     }
 
-    /** The lore, the charge and the throws it holds, then its modules while the details key is held. */
+    /** The lore, the charge, the throws it holds (with an Arc Blade Unit on), then its modules while the details key is held. */
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
         LoreItem.addLore(getDescriptionId(), tooltip);
         long charge = GearPower.charge(stack);
         GearPower.tooltip(tooltip, charge, GearPower.CAPACITY);
-        tooltip.accept(Component.translatable("tooltip.eternalblade.arc_blades", charge / ARC_COST).withColor(EternalShield.COLOR));
+        if (ArcBladeUnit.units(stack) > 0) {
+            tooltip.accept(Component.translatable("tooltip.eternalblade.arc_blades", charge / ARC_COST).withColor(EternalShield.COLOR));
+        }
         EterniumPaxelItem.moduleLines(this, stack, tooltip);
     }
 

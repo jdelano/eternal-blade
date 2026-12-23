@@ -2677,10 +2677,12 @@ c.q("armor", 10, -1, "The Eternal Armor", [
     [item(EB + "eternal_chestplate"), item(EB + "eternal_leggings"), item(EB + "eternal_boots")], deps=["eternium"], rewards=[levels(10)])
 c.q("blade", 10, 1, "The Eternal Blade", ["The only weapon that can hurt Entropy, and the top of the sword chain: lay two Eternium Ingots on a Meka-Tool in the Forge's grid, like a sword, and press Craft. It keeps the enchantments your swords have carried up from the first, the Meka-Tool's power, and its modules but those for digging, Energy Units and Attack Amplification, which come back into the grid.",
     "",
-    "A right-click throws an Arc Blade; each throw takes 100M FE of the Blade's own charge, a billion when full. The Dynamo Heart refills it from your Uplink while it's in your hand. The throw comes from the Arc Blade Unit the Forge fits to it, a Mekanism module; with a Teleportation Unit, a sneaking right-click teleports."],
+    "It holds a billion FE of its own, which the Dynamo Heart refills from your Uplink while it's in your hand, and takes modules at the Modification Station. An Arc Blade Unit lets it strike from a distance: fit one before you face Entropy. With a Teleportation Unit, a sneaking right-click teleports."],
     [item(EB + "eternal_blade")], deps=["eternium"], rewards=[levels(10)], shape="gear", size=2)
 c.q("arc_blade_units", 11.25, 1.5, "Arc Blade Units", [
-    "The Blade takes up to four Arc Blade Units at the Modification Station, and each one more shortens the rest between throws: a second of rest and a half with one, three quarters with two, half a second with three, and two fifths with four. Each throw still takes 100M FE.",
+    "The Blade comes without one. Fit an Arc Blade Unit at the Modification Station, and a right-click throws an Arc Blade: 15,000 damage to everything it cuts through, for 100M FE of the Blade's own charge, so ten throws when it's full.",
+    "",
+    "The Blade takes up to four units, and each one more shortens the rest between throws: a second and a half with one, three quarters of a second with two, half a second with three, and two fifths with four. Each throw still takes 100M FE.",
     "",
     "A unit is a Module Base with two Eternium Ingots beside it, four antimatter pellets at the corners, a Teleportation Core above and an Ultimate Control Circuit below."],
     [item(EB + "arc_blade_unit")], deps=["blade"], optional=True, rewards=[levels(5)])

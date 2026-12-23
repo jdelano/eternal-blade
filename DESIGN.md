@@ -801,8 +801,8 @@ Eternal Armor piece keeps its MekaSuit piece's modules and their settings, its t
 chestplate (`armor/EternalMekaSuit.java`); the Blade is a Meka-Tool underneath, and keeps its Meka-Tool's
 modules and their settings, enchantments, name and power, in its own charge (`item/EternalMekaTool.java`); an Eternium
 tool keeps its netherite tool's enchantments and name, but not its wear. Modules what it makes doesn't take (Energy Units; and on the Blade the digging ones and Attack Amplification, see
-[The Eternal Blade](#the-eternal-blade)) come back into the grid, where the MekaSuit piece or Meka-Tool was. The Forge
-fits a Blade with its first Arc Blade Unit. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
+[The Eternal Blade](#the-eternal-blade)) come back into the grid, where the MekaSuit piece or Meka-Tool was. A Blade is
+forged without an Arc Blade Unit. JEI has a page for the Forge's recipes (`client/jei/`), with a button that lays a recipe in the grid.
 
 #### Automating the Forge
 
@@ -1044,9 +1044,9 @@ model the wearer has.
   has a cooldown between shots and each shot draws FE through the Uplink. Arc Blade hits count as Blade damage. It
   comes from the **Arc Blade Unit**, a Mekanism module only the Blade takes (`item/ArcBladeUnit.java`): with none
   fitted, or switched off, it throws nothing. Units stack, up to four, and each one more shortens the rest between
-  throws (John's call): 1.5 seconds with one, 0.75 with two, 0.5 with three, 0.4 with four. Every Blade comes with
-  one: the Forge fits it, and a Blade forged before units existed (or taken from the creative tab) is given one the
-  first time it's in a player's inventory; one taken out stays out. A unit is finale-tier: a Module Base, two Eternium
+  throws (John's call): 1.5 seconds with one, 0.75 with two, 0.5 with three, 0.4 with four. A Blade is
+  forged without one, so the first unit is made and fitted like any other module (John's call; the Forge used to fit
+  one, and a Blade given one then keeps it). A unit is finale-tier: a Module Base, two Eternium
   Ingots, four antimatter pellets, a Teleportation Core and an Ultimate Control Circuit.
   *Built:* the Arc Blade (`entity/ArcBlade.java`) is a crescent about a block and a half across, silver-edged and
   violet (drawn in `eternium_art.py`), that spins as it flies straight at 2 blocks a tick for 30 ticks (60 blocks),

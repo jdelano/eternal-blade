@@ -10,9 +10,6 @@ import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleContainer;
 import mekanism.api.gear.IModuleHelper;
 import mekanism.api.gear.ModuleData;
-import mekanism.common.content.gear.ModuleContainer;
-import mekanism.common.content.gear.ModuleHelper;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.Item;
@@ -28,9 +25,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Blades. The Blade throws one only with a unit installed and enabled, and they stack: each one more shortens the rest
  * between throws ({@link #cooldown}), {@value #MAX} at most. Only the Blade takes it ({@link EternalMekaTool}).
  *
- * <p>Every Blade comes with one: the Forge fits one to a Blade it forges, and a Blade that has never had one (one forged
- * before the unit existed, or taken from the creative tab) is given one the first time it's in a player's inventory.
- * One taken out stays out.
+ * <p>A Blade is forged without one: the unit is made and fitted like any other module (John's call; the Forge used to
+ * fit the first). A Blade that was given one then keeps it.
  */
 public final class ArcBladeUnit {
     /** The most units a Blade takes. */
@@ -42,7 +38,10 @@ public final class ArcBladeUnit {
             () -> new Item.Properties().rarity(Rarity.EPIC).fireResistant());
     public static final DeferredHolder<ModuleData<?>, ModuleData<?>> MODULE = MODULES.register("arc_blade_unit",
             () -> new ModuleData<>(ModuleData.ModuleDataBuilder.marker(ITEM).maxStackSize(MAX)));
-    /** On a Blade: whether it has been given its first unit, so one taken out isn't given back. */
+    /**
+     * Unused, and here only so older Blades still load: it marked a Blade that had been given its first unit, back when
+     * each one was, and a stack carrying a component the game doesn't know is lost.
+     */
     public static final Supplier<DataComponentType<Boolean>> FITTED = ModComponents.COMPONENTS.registerComponentType("arc_blade_fitted",
             builder -> builder.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
@@ -63,14 +62,5 @@ public final class ArcBladeUnit {
     /** Ticks between Arc Blades with {@code units} installed: {@link EternalBladeItem#ARC_COOLDOWN} shared out among them. */
     public static int cooldown(int units) {
         return Math.round((float) EternalBladeItem.ARC_COOLDOWN / Math.max(1, units));
-    }
-
-    /** Gives a Blade its first unit, once: none if it has had one, or already has one. */
-    public static void fitFirst(ItemStack blade, HolderLookup.Provider registries) {
-        if (blade.getOrDefault(FITTED, false)) return;
-        ModuleContainer container = ModuleHelper.get().getModuleContainer(blade);
-        if (container == null) return;
-        if (container.installedCount(MODULE.value()) == 0) container.addModule(registries, blade, MODULE, 1);
-        blade.set(FITTED, true);
     }
 }
