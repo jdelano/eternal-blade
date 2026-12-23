@@ -9,6 +9,15 @@ def code(*parts):
 def key(k):
     return k if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) else json.dumps(k)
 
+def ftb_text(obj):
+    """FTB Library reads & as the start of a formatting code (&l, &c, &#rrggbb), and a & followed by a space is an error
+    that replaces the whole text ("Invalid formatting! You must escape whitespace after & with \\&!"). The quests use no
+    codes, so every & in the text is meant as itself: write each as \\&."""
+    if isinstance(obj, str): return re.sub(r"(?<!\\)&", r"\\&", obj)
+    if isinstance(obj, list): return [ftb_text(v) for v in obj]
+    if isinstance(obj, dict): return {k: ftb_text(v) for k, v in obj.items()}
+    return obj
+
 def j5(obj, indent=0):
     """JSON5 the way FTB Quests writes it: unquoted keys, tabs."""
     pad, pad1 = "\t" * indent, "\t" * (indent + 1)
@@ -209,7 +218,7 @@ def build(chapters, out, tables=()):
         with open(os.path.join(qdir, "chapters", ch.filename + ".json5"), "w", encoding="utf-8") as f:
             f.write(j5(jc) + "\n")
         with open(os.path.join(qdir, "lang/en_us/chapters", ch.filename + ".json5"), "w", encoding="utf-8") as f:
-            f.write(j5(dict(sorted(qlang.items()))) + "\n")
+            f.write(j5(ftb_text(dict(sorted(qlang.items())))) + "\n")
         chapter_lang[f"chapter.{ch.id}.title"] = ch.title
         if ch.subtitle: chapter_lang[f"chapter.{ch.id}.chapter_subtitle"] = [ch.subtitle]
     table_lang = {}
@@ -226,4 +235,4 @@ def build(chapters, out, tables=()):
         table_lang[f"reward_table.{t_id}.title"] = t.title
     for name, table in (("chapter", chapter_lang), ("reward", reward_lang), ("reward_table", table_lang)):
         with open(os.path.join(qdir, "lang/en_us", name + ".json5"), "w", encoding="utf-8") as f:
-            f.write(j5(dict(sorted(table.items()))) + "\n")
+            f.write(j5(ftb_text(dict(sorted(table.items())))) + "\n")
