@@ -125,6 +125,20 @@ until the pack changes that same file. Mods you disabled in CurseForge stay disa
 `./update-profile.sh --help` for the options. When `pack.toml` changes the Minecraft or NeoForge version, import
 again instead: the script warns you.
 
+## Updating the other players' PCs
+
+On a Windows PC that only plays the pack, close Minecraft, open PowerShell from the Start menu and paste this once:
+
+```powershell
+irm https://raw.githubusercontent.com/jdelano/eternal-blade/main/tools/update-jars.ps1 | iex
+```
+
+It puts the newest Iron Vault, Storms and Eternal Blade Core jars from the three `downloads` branches into the pack, and an
+**Update Eternal Blade** icon on the desktop: double-click that from then on. It needs no git, Java or GitHub account. It
+finds the CurseForge profile that has Eternal Blade Core in it, or asks for its folder, and moves the jars it replaces to
+the profile's `mods-removed/` folder. Quests, recipes and server settings come from the host's PC, so nothing else is
+needed, unless the pack's other mods changed: those jars still have to be copied over.
+
 ## Finding a lost block
 
 `java tools/FindBlock.java` says where every Uplink is in the worlds of your CurseForge profile, in any dimension, with a
