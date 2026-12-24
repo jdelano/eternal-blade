@@ -842,7 +842,7 @@ lays the Blend among its eight netherite ingots, pulses, and takes the Eternium 
 results it's waiting for. *Built in Iron Vault 0.6.2* (github.com/jdelano/ironvault, tag `v0.6.2`): tick **Blocking** and **Redstone pulse**
 in the Pattern Provider's window (one weak pulse, 2 ticks on and 2 off, toward the machine after each batch), and JEI
 encodes a Forge recipe into a pattern with its layout. Iron Vault's own end-to-end run filled a request for three
-Eternium Ingots this way. The pack lists 0.6.2 from CurseForge (`mods/iron-vault.pw.toml`), and test profiles get the
+Eternium Ingots this way. The pack gets Iron Vault from CurseForge (`mods/iron-vault.pw.toml`), and test profiles get the
 newest build from Iron Vault's `downloads` branch (`update-profile.sh`).
 
 *Built* (`forge/`): a 3×3×3 cube of 27 blocks, seen from the front (the mounts' side):
