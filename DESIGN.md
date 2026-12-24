@@ -2119,18 +2119,22 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   and each crystal is the next tier's essence and Prosperity Shards round the one before, from the Inferium Crystal
   (round an Inferium Gemstone) to the Supremium Crystal, and the Master Infusion Crystal round that with Insanium
   Essence. So the quest book's crystal step is the Inferium Crystal, and each essence quest says which crystal it takes.
-  **Planters are quick, and quicker with every tier of farmland** (John's call: no grind, and a steady climb from
-  inferium to insanium). A basic planter harvests every 40 seconds on plain farmland (Agritech's own time is 120), 30 on
-  inferium, 20 on prudentium, 13 on tertium, 8.5 on imperium, 5.5 on supremium and 3.5 on insanium; an Advanced Planter
-  takes half that, before its modules. The top matches a crop with four Growth Accelerators around it: each gives it a
-  random tick every 10 ticks, and one random tick in four grows it a stage (3.4 seconds in all), or one in eight when a
-  crop at its corners is the same kind (7 seconds). Chapter 5's accelerated farm, all one crop, averages 9.4 a harvest,
-  with three accelerators at the edges and the pylon coming every 60 ticks. The time is a base over the soil's
-  `growth_modifier`: `config/agritechevolved-common.toml` sets the base to 400 ticks, and 200 for the Advanced Planter
-  (default 1,200 and 600), which speeds up every soil, and
-  `kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json` sets the essence farmlands' numbers. Other soils
-  keep Agritech's: Mulch comes to 20 seconds, Infused Farmland to 13, and the cruxes for nether star and dragon egg
-  seeds to 11.
+  **Planters are quick, and quicker with every tier of farmland, but Growth Accelerators stay faster** (John's call: no
+  grind, a steady climb from inferium to insanium, and the accelerators ahead because they take more to set up). A basic
+  planter harvests every 40 seconds on plain farmland (Agritech's own time is 120), 30 on inferium, 25 on prudentium, 21
+  on tertium, 17.5 on imperium, 14.5 on supremium and 12 on insanium. Chapter 5's accelerated farm averages 9.4 a harvest
+  for each crop when it's all one crop, and 5.5 with mixed crops: each of the three or four accelerators beside a crop
+  gives it a random tick every 10 ticks, one random tick in four grows it a stage (one in eight when a crop at its corners
+  is the same kind), and the pylon harvests every 60 ticks. The time is a base over the soil's `growth_modifier`:
+  `config/agritechevolved-common.toml` sets the base to 400 ticks, and 200 for the Advanced Planter (default 1,200 and
+  600), which speeds up every soil, and `kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json` sets the
+  farmlands' numbers. Infused Farmland, made from biomass and good for every tier's seeds, comes to 20 seconds, so it
+  doesn't skip the climb. Other soils keep Agritech's numbers: Mulch comes to 20 seconds, and the cruxes for nether star
+  and dragon egg seeds to 11.
+
+  *Open:* the Advanced Planter takes half those times before its modules (6 seconds on insanium, 1.5 with two MK3 speed
+  modules), so it outruns the accelerated farm, and it costs little more than iron. John is to say whether it should cost
+  more.
 - [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
   Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
   jetpack's charging step (John's call).
