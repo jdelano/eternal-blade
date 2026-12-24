@@ -207,6 +207,20 @@ img = new(); d = ImageDraw.Draw(img); ring(d, 8, 8, 6.5, 1.5, (170, 225, 255))
 d.point((5, 5), WHITE + (255,)); d.point((6, 4), WHITE + (255,)); d.point((4, 6), WHITE + (255,))
 hud = os.path.join(sys.argv[1], "assets/eternalblade/gui/hud/space_air.png"); os.makedirs(os.path.dirname(hud), exist_ok=True); img.save(hud)
 
+# The two little pictures beside our own bars on the HUD (client/ShieldHud, client/LocketHud), nine pixels square.
+HUD_ICONS = {
+    "shield": ({"#": (20, 34, 52), "a": (190, 236, 255), "b": (143, 216, 255), "c": (88, 160, 208)},
+               ["#########", "#aaabbbb#", "#aabbbbc#", "#aabbbbc#", "#abbbbcc#", "#abbbbcc#", ".#bbbcc#.", "..#bcc#..", "...###..."]),
+    "locket": ({"#": (44, 30, 8), "a": (255, 226, 120), "b": (232, 184, 56), "c": (176, 132, 34), "r": (220, 50, 50)},
+               [".##...##.", "#aa#.#bb#", "#aabbbbb#", "#abbbbbc#", "#abbrrbc#", ".#bbrrc#.", "..#bbc#..", "...#c#...", "....#...."]),
+}
+for name, (colors, rows) in HUD_ICONS.items():
+    img = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != ".": img.putpixel((x, y), colors[c] + (255,))
+    save(img, "gui/sprites/hud/" + name)
+
 # Blocks
 def noise_block(name, base, var, veins=None, border=None, bricks=False, sparkle=None):
     img = Image.new("RGBA", (16, 16)); px = img.load()

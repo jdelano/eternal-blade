@@ -158,7 +158,7 @@ hash = "63e8a328abed583d0c887dc663207c44f49d66a85281b1cb34e26e4eaf97def0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
-hash = "d1d9fe14da93f236205e9faf20ba13ef45a39d0886b6e0e608a6b979244c01c5"
+hash = "793060c43c02f51ce79b6ca6b87f7819484e1a6fc43d9388e4cd63dfe4112113"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_4_ember_and_steam.json5"
@@ -190,7 +190,7 @@ hash = "ba73696dc0361dd136e73d57ce7862e63cf34965abc0fe27dd671ceba49638b6"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/finale_the_fold.json5"
-hash = "d52621bd89c6a291e371612a53661cb48ccea04c9d02701a2d69888eeb1552ff"
+hash = "1880ce09c8f1856662e5ef09031bbf35c82a0676faa35a52e47328a6ee21fcde"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/hearth_and_home.json5"

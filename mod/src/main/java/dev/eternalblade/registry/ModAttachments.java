@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -60,6 +61,15 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<dev.eternalblade.story.Unlocks.Held>> UNLOCKS = ATTACHMENTS.register("unlocks",
             () -> AttachmentType.builder(() -> dev.eternalblade.story.Unlocks.Held.NONE)
                     .serialize(dev.eternalblade.story.Unlocks.Held.CODEC).copyOnDeath().build());
+
+    /**
+     * On a player: the game time their Last Breath Locket can save them again. Kept through death, so dying doesn't bring
+     * it back sooner (John's call), and sent to their own game for its timer ({@link dev.eternalblade.client.LocketHud}).
+     * See {@link dev.eternalblade.relic.RelicEvents#locketLeft}.
+     */
+    public static final Supplier<AttachmentType<Long>> LOCKET_READY = ATTACHMENTS.register("locket_ready",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("ready")).copyOnDeath()
+                    .sync((holder, to) -> holder == to, ByteBufCodecs.VAR_LONG).build());
 
     private ModAttachments() {}
 }

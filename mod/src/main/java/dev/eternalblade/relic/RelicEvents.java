@@ -1,6 +1,7 @@
 package dev.eternalblade.relic;
 
 import dev.eternalblade.entropy.EntropyWeapon;
+import dev.eternalblade.registry.ModAttachments;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class RelicEvents {
     /** The Last Breath Locket saves its wearer at most once in this many ticks (10 minutes). */
     public static final int LOCKET_COOLDOWN = 10 * 60 * 20;
-    private static final String LOCKET_READY = "eternalblade:locket_ready";
     /** How long the Locket's full row of Absorption hearts and its Resistance IV last after it saves someone (5 seconds). */
     public static final int LOCKET_GUARD = 5 * 20;
     /** The tag Storms puts on the lightning bolts its storms throw. */
@@ -44,6 +44,8 @@ public final class RelicEvents {
         bus.addListener(RelicEvents::onEffectApplicable);
         bus.addListener(RelicEvents::onBreathe);
         bus.addListener(RelicEvents::onDeath);
+        bus.addListener((PlayerEvent.PlayerLoggedInEvent event) -> showLocketCooldown(event.getEntity()));
+        bus.addListener((PlayerEvent.PlayerRespawnEvent event) -> showLocketCooldown(event.getEntity()));
         bus.addListener(RelicEvents::onGameEvent);
         bus.addListener(RelicEvents::onStruckByLightning);
         bus.addListener(RelicEvents::onBreakSpeed);
@@ -80,31 +82,40 @@ public final class RelicEvents {
     }
 
     /**
-     * The Last Breath Locket: once every 10 minutes, a killing blow leaves its wearer on one heart instead. Entropy's
-     * Verdict is the blow it was made for: that one it always answers, whatever its cooldown and without spending it.
-     * Either way it brings its wearer back as a Totem of Undying does, and more ({@link #revive}).
+     * The Last Breath Locket: once every 10 minutes, a killing blow leaves its wearer on one heart instead, brought back
+     * as a Totem of Undying does it, and more ({@link #revive}). Entropy's Verdict is the blow it was made for, but it
+     * counts like any other (John's call): if the Locket has just saved its wearer from something else, the Verdict
+     * kills them, so a team holds off the last tenth of Entropy's body until everyone's is ready.
      */
     private static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         // Like a Totem of Undying, it can't save anyone from /kill or the void.
         if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         if (!Relics.isWearing(player, Relic.LAST_BREATH_LOCKET)) return;
-        if (event.getSource().is(EntropyWeapon.VERDICT_DAMAGE)) {
-            event.setCanceled(true);
-            revive(player);
-            player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_verdict"));
-            return;
-        }
-
-        var data = player.getPersistentData();
-        long now = player.level().getGameTime();
-        if (now < data.getLongOr(LOCKET_READY, 0)) return;
+        if (locketLeft(player) > 0) return;
 
         event.setCanceled(true);
         revive(player);
-        data.putLong(LOCKET_READY, now + LOCKET_COOLDOWN);
-        player.getCooldowns().addCooldown(new ItemStack(Relic.LAST_BREATH_LOCKET.item()), LOCKET_COOLDOWN);
-        player.sendOverlayMessage(Component.translatable("message.eternalblade.locket_saved"));
+        player.setData(ModAttachments.LOCKET_READY, player.level().getGameTime() + LOCKET_COOLDOWN);
+        showLocketCooldown(player);
+        player.sendOverlayMessage(Component.translatable(event.getSource().is(EntropyWeapon.VERDICT_DAMAGE)
+                ? "message.eternalblade.locket_verdict" : "message.eternalblade.locket_saved"));
+    }
+
+    /**
+     * Ticks until {@code player}'s Locket (or Crown) can save them again; 0 if it can now. It runs on through death,
+     * logging out and other dimensions, and a player's own game knows it too, for the timer on their screen.
+     */
+    public static int locketLeft(Player player) {
+        long left = player.getExistingData(ModAttachments.LOCKET_READY).orElse(0L) - player.level().getGameTime();
+        // More than a whole cooldown can only come from a world whose clock was set back.
+        return left <= 0 || left > LOCKET_COOLDOWN ? 0 : (int) left;
+    }
+
+    /** The cooldown sweep over the Locket's icon, which the game forgets when a player dies or logs out. */
+    private static void showLocketCooldown(Player player) {
+        int left = locketLeft(player);
+        if (left > 0) player.getCooldowns().addCooldown(new ItemStack(Relic.LAST_BREATH_LOCKET.item()), left);
     }
 
     /**

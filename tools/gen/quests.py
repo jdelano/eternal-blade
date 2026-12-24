@@ -956,7 +956,9 @@ c.q("collector", 7, 6.5, "Item Collectors", [
 relic_quest(c, "last_breath_locket", "Last Breath Locket", 19.25, -3, [
     "The Schematic, a golden apple, a glistering melon slice, two emeralds, a gold ingot, two steel ingots and a Basic Control Circuit.",
     "",
-    "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you."],
+    "Once every 10 minutes, a blow that would kill you leaves you on one heart instead, and brings you back as a Totem of Undying does: your harmful effects are cleared, and you get Regeneration II and Fire Resistance. For the first 5 seconds you also get a full row of Absorption hearts and Resistance IV, so the next blow doesn't finish you.",
+    "",
+    "A gold bar over your food shows how long until it's ready again. Dying doesn't make it any sooner."],
     ["golden_apple", "glistering", "chapter_1_salt_and_iron/circuit", "chapter_1_salt_and_iron/steel"])
 vault_quest(c, 3, 21, 0, "The Secret Rooms", [
     "Find the woodland mansion and search its ground floor for Mirela's vault: a dark oak trapdoor in the floor of a room near the middle of the house. An evoker and its vindicators wait in the hidden gallery below, so go in wearing diamond."],
@@ -2746,6 +2748,8 @@ c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more. The more of you there are, the stronger it is.",
     "",
     "The Crown keeps you safe from what its weapons do to anyone else, but not from standing in their way. Each time one strikes, nobody can fly until it's over (the fall won't hurt), and the ground shows you where not to be: red is about to hurt, pale light is safe. Entropy goes on fighting meanwhile, and so do its Resonators, one for each of you. Break yours before you go back to swinging at the big one.",
+    "",
+    "The last weapon, the Verdict, strikes when it has a tenth of its health left. It kills everyone, however full their shield, and only the Crown's Last Breath Locket brings you back. If yours has already saved you, stop short of that last tenth and stay alive until the gold bar over your food says it's ready.",
     "",
     "When it falls, each player who hit it with the Blade gets one of its Cores."],
     [item(EB + "entropys_core")], deps=["fold"], rewards=[levels(30)], shape="hexagon", size=3)

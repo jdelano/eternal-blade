@@ -97,7 +97,7 @@ Relics end up fused into the Eternal Crown.
 |---|---|---|
 | Tidewalker's Astrolabe | Water breathing, fast swimming, immune to Mining Fatigue, full mining speed underwater | **Flood** |
 | Purity Censer | Immune to Virulence, Utheric Infection and Brittleness | **Blight** (rot that halves armor and toughness, so the heaviest armor suffers most) |
-| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart, brought back as a Totem of Undying brings you back (harmful effects cleared, Regeneration II for 45 seconds, Fire Resistance for 40), with a full row of Absorption hearts (Absorption V) and Resistance IV for the first 5 seconds; the Locket flashes up on screen as a Totem does | **The Verdict** (a telegraphed execute; against it the Locket works whatever its cooldown) |
+| Last Breath Locket | Once every 10 minutes, survive a killing blow on one heart, brought back as a Totem of Undying brings you back (harmful effects cleared, Regeneration II for 45 seconds, Fire Resistance for 40), with a full row of Absorption hearts (Absorption V) and Resistance IV for the first 5 seconds; the Locket flashes up on screen as a Totem does | **The Verdict** (a telegraphed execute; the Locket has to be ready for it, as for any other blow) |
 | Ember Core | Immune to fire and lava; under lava you see as far as under water, and lava still looks like lava from above; you swim lava as fast as water with Depth Strider III (John's call; `relic/LavaSwimming`, where lava otherwise halves a player's speed every tick) | **Inferno** |
 | Skyward Gyroscope | **Creative flight**, mining in the air as fast as on the ground, no fall damage, immune to knockback | **Shockwave** |
 | Leadheart Filter | Immune to radiation, poison and wither | **Fallout** |
@@ -1010,7 +1010,10 @@ The **Eternal Crown** is the helmet; Eternium makes the chestplate, leggings and
     its pitch falls with the charge, an octave from full to empty, so its wearer hears it wearing down (John's call);
     when it empties it breaks with a crack and says so. A slam (200) costs a fifth of it, a
     construct's hit (120 to 150) about a seventh. The chestplate shows the charge as a bar under its icon and a
-    tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter.
+    tooltip line, and while the full set is on, a pale blue bar just over the armor row shows it, pulsing below a quarter,
+    with a shield and its points left beside it (`client/ShieldHud.java`). Mekanism's own MekaSuit energy bar is hidden
+    then: each piece is a MekaSuit piece underneath, so it showed the power of all four added up, five-eighths of it the
+    shield's, and looked like a second shield (John asked which was which).
   - **The Uplink** is a block (`power/UplinkBlock.java`), bound to whoever places it (one a machine placed is bound to
     the first player who uses it). It takes FE on every side with no cap and puts it straight into its owner's
     **reserve** (`UplinkReserves`, saved with the world), which holds up to **twenty billion FE** (enough to fill the
@@ -1432,6 +1435,13 @@ order: its own hits half again as hard, with two of its attacks at once on diffe
 right, once he's felt the Resonators); the shield not refilling for five seconds after a hit; half again as much body.
 If it's too hard, start with `RESONATORS` and `MOST_OTHERS` in `entropy/Entropy.java`.
 
+*Built in 0.3.2: the Locket keeps to its 10 minutes* (`relic/RelicEvents.java`), John's call. The Verdict used to be let off:
+the Locket answered it whatever its cooldown, so one of his sons was saved twice in a fight and took it for a glitch. Now
+it counts like any other blow, and whoever's Locket has been spent before the last tenth has to stay alive until it's
+ready before the team brings the Verdict on. Dying doesn't reset the 10 minutes either; they run on in the world's time
+(`ModAttachments.LOCKET_READY`), through death, logging out and other dimensions. A gold bar over the food shows them
+running, with the time left beside it (`client/LocketHud.java`), and in the Fold it goes on saying when it's ready.
+
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
 `client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
 costume, so her model is the slim player model with shapes of its own that give her an outline no player has: copper-red
@@ -1521,7 +1531,7 @@ big the fight is, and the server sends only the start.
 | 400,000 | **The Tempest** | 20 seconds in a storm: a gust throws you every two seconds, and lightning strikes you every three (6 a strike) | Stormeye Anchor |
 | 300,000 | **The Siphon** | 15 seconds of draining, 3 a second through armor (it never reaches the Eternal Armor's shield: the shield guards only the full set, whose Crown stops it) | Dynamo Heart |
 | 200,000 | **The Blackout** | 30 seconds of Blindness and Darkness | Lumen Lens |
-| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it, and its holder dies as anyone would, grave and all (`mixin/entity/LivingEntityTotemMixin`). The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, whatever its cooldown, as it always does (see the Relics table), and its cooldown isn't spent |
+| 100,000 | **The Verdict** | Death, through armor, Resistance and shields; a Totem of Undying doesn't work against it, and its holder dies as anyone would, grave and all (`mixin/entity/LivingEntityTotemMixin`). The Eternal Armor's shield takes it like any hit, and it empties a full one | The Last Breath Locket brings its wearer back, as it always does (see the Relics table), if it's had its 10 minutes since it last did; if not, they die |
 
 All the numbers are first guesses. The table's bodies are for a player alone; a team's weapons spread out with its bigger
 body.
@@ -1530,7 +1540,10 @@ body.
 
 Each weapon is also a danger to everyone fighting, Crown or not (`entropy/GreatAttack.java`; where each one is comes from
 `entropy/Hazards.java`, which the server hits by and `client/fold/HazardClient.java` draws by). The hits are Entropy's
-own, so no Relic stops them, and the shield takes them.
+own, so no Relic stops them, and the shield takes them. They're about two-thirds harder since 0.3.2 (120 a hit became 200, and so
+on), as John's family still found the fight a little easy: a missed dodge costs a fifth of a full shield, as the slam does, and
+with the shield gone, about 14 hearts through a full set with Protection IV (the armor holds up to about 160 a hit, and
+worse past that).
 
 **No one flies** from the warning until it's over, eleven or twelve seconds in all (John's call: with creative flight
 there's nothing on the ground to dodge). The Grounded effect (`entropy/Grounding.java`) turns off creative flight
@@ -1544,15 +1557,15 @@ while it lasts, and a line over the hotbar says how to dodge it.
 
 | Weapon | The danger | Damage |
 |---|---|---|
-| **The Flood** | Two waves cross the arena, the second at right angles to the first, too tall to jump. Lanes seven blocks wide, one every twenty, lead through each, and show a second and a half before it sets off. | 150, and swept along |
-| **The Blight** | Five times, a patch of rot seven blocks across spreads where each player stands, bites after a second and stays till the end. | 25 twice a second in it |
-| **The Inferno** | The floor is a checkerboard of six-block squares. Four times, every other square is marked for a second and a half and then burns, turn about. | 120 |
-| **The Shockwave** | Four rings roll out along the ground from Entropy, a second and a half apart: jump them. | 120, and thrown a little |
-| **The Fallout** | Twice, the air turns to poison for two seconds everywhere but in pale circles eight blocks across, one a short run from each player, which show two and a half seconds before. | 40 twice a second outside them |
-| **The Tempest** | Six times, lightning strikes where each player stood a second before (and in at least three places). | 120 |
-| **The Siphon** | No shield refills (the Drained effect), and it drinks from anyone within 18 blocks that it can see: get away, or behind a tower. | 25 twice a second |
-| **The Blackout** | Four arms of dark, low along the ground, turn round where Entropy stood: jump them. | 120 |
-| **The Verdict** | Nothing to dodge: it empties the shield, which is enough. | as above |
+| **The Flood** | Two waves cross the arena, the second at right angles to the first, too tall to jump. Lanes seven blocks wide, one every twenty, lead through each, and show a second and a half before it sets off. | 250, and swept along |
+| **The Blight** | Five times, a patch of rot seven blocks across spreads where each player stands, bites after a second and stays till the end. | 40 twice a second in it |
+| **The Inferno** | The floor is a checkerboard of six-block squares. Four times, every other square is marked for a second and a half and then burns, turn about. | 200 |
+| **The Shockwave** | Four rings roll out along the ground from Entropy, a second and a half apart: jump them. | 200, and thrown a little |
+| **The Fallout** | Twice, the air turns to poison for two seconds everywhere but in pale circles eight blocks across, one a short run from each player, which show two and a half seconds before. | 65 twice a second outside them |
+| **The Tempest** | Six times, lightning strikes where each player stood a second before (and in at least three places). | 200 |
+| **The Siphon** | No shield refills (the Drained effect), and it drinks from anyone within 18 blocks that it can see: get away, or behind a tower. | 40 twice a second |
+| **The Blackout** | Four arms of dark, low along the ground, turn round where Entropy stood: jump them. | 200 |
+| **The Verdict** | Nothing to dodge: it empties the shield and takes the Locket, or kills whoever's isn't ready. | as above |
 
 Its body still holds at the next tenth until the next weapon has struck, and says so to whoever hits it then. The next
 one's warning waits two seconds after the last danger's end, and a second more for each player past the first, up to

@@ -4,6 +4,24 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 0.3.2 (Alpha)
+
+**New**
+
+- The Last Breath Locket's timer is on your screen: once it has saved you, a gold bar over your food fills back up over
+  its 10 minutes, with the time left beside it. It chimes when it's ready again.
+
+**Changes**
+
+- The last boss's great attacks hit about two-thirds harder if you don't dodge them.
+- The Last Breath Locket keeps to its 10 minutes whatever strikes you. The last boss's last weapon used to be let off:
+  the Locket saved you from it even if it had just saved you from something else. Now it has to be ready, so make sure
+  everyone's is before you bring that on.
+- Dying doesn't reset the Locket's 10 minutes any more. They run on where they were.
+- The Eternal Armor's shield bar has a shield and its points left beside it. The MekaSuit's energy bar, which looked like
+  a second shield, no longer shows with the full set on: it added up the power of all four pieces, the shield's
+  included. Each piece still shows its power under its icon.
+
 ## 0.3.1 (Alpha)
 
 **The last boss**

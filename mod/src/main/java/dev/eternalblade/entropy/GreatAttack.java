@@ -48,9 +48,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * during one, it's over.
  */
 final class GreatAttack {
-    private static final float RING_DAMAGE = 120.0F, WAVE_DAMAGE = 150.0F, BURN_DAMAGE = 120.0F, BOLT_DAMAGE = 120.0F, ARM_DAMAGE = 120.0F;
+    /**
+     * What each does to anyone who doesn't dodge it: as much as Entropy's slam, a fifth of a full shield, and the Flood's
+     * wave a quarter. They were 120 and 150, and John's family still found the fight a little easy.
+     */
+    private static final float RING_DAMAGE = 200.0F, WAVE_DAMAGE = 250.0F, BURN_DAMAGE = 200.0F, BOLT_DAMAGE = 200.0F, ARM_DAMAGE = 200.0F;
     /** What standing in the rot, in the poison or in the Siphon's reach does, twice a second. */
-    private static final float ROT_DAMAGE = 25.0F, POISON_DAMAGE = 40.0F, DRINK_DAMAGE = 25.0F;
+    private static final float ROT_DAMAGE = 40.0F, POISON_DAMAGE = 65.0F, DRINK_DAMAGE = 40.0F;
     /** Lightning strikes at least this many places at a time, even against one player. */
     private static final int LEAST_MARKS = 3;
     /** Ticks after it's over that a fall still doesn't hurt. */

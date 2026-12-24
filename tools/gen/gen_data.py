@@ -425,7 +425,7 @@ WEAPONS = [  # id, title, warning, what the Relic says when it spares you
      "Your Dynamo Heart keeps your life your own."),
     ("blackout", "The Blackout", "Every light dies. Only the Lumen Lens still sees.",
      "Your Lumen Lens sees through the dark."),
-    ("verdict", "The Verdict", "It passes judgment on you all. Only the Last Breath Locket brings you back.", None),
+    ("verdict", "The Verdict", "It passes judgment on you all. Only a Last Breath Locket that's ready brings you back.", None),
 ]
 # How to dodge what each does to everyone, Relics or not (entropy/GreatAttack), over the hotbar.
 DODGE = {
@@ -458,7 +458,7 @@ lang.update({
     f"death.attack.{NS}.verdict.player": "%1$s was judged by %2$s",
     f"message.{NS}.entropy.grounded": "You can't fly! %s",
     f"message.{NS}.entropy.holds": "Its body holds together until its next weapon strikes.",
-    f"message.{NS}.locket_verdict": "Your Last Breath Locket answers the Verdict. You live.",
+    f"message.{NS}.locket_verdict": "Your Last Breath Locket answers the Verdict. It needs 10 minutes to recover.",
 })
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
 for mid, name, desc in [("space_module", "Space Module",
@@ -568,6 +568,7 @@ lang.update({
     f"message.{NS}.fold.relit": "Too slow: the crystals light again, and Entropy's shield is whole.",
     f"message.{NS}.fold.recharge": "Entropy draws on the crystals: they light again, and its shield is back!",
     f"hud.{NS}.fold_window": "%1$s of 4 crystals lit: %2$s s",
+    f"hud.{NS}.locket_ready": "Ready",
 })
 # Ada (fold/Ada and FoldArena): her cell, what she says as she wakes and at her lock, and the ending
 # (client/fold/EndingScreen: a paragraph a line; "# " for a heading, "* " for a centered line under it, "+ " for a name
