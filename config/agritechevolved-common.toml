@@ -7,3 +7,22 @@
 		base_processing_time = 400
 		#Base processing time for the Advanced Planter (ticks). Default: 600
 		advanced_base_processing_time = 200
+
+	#Composter Configuration
+	[machines.composter]
+		#Base processing time for Composter (ticks). Default: 600
+		#The pack: it takes the speed modules below, so this keeps it from being slower than it was with any of them.
+		base_processing_time = 216
+
+[modules]
+
+	#Speed Module Configuration
+	#The pack: with two MK3 modules and a Cloche on Insanium Farmland, an Advanced Planter comes to 3.6 seconds a harvest,
+	#just behind a crop with four Growth Accelerators around it.
+	[modules.speed_modules]
+		#Speed multiplier for Speed Module-MK1. Default: 1.5
+		mk1_speed_multiplier = 1.1
+		#Speed multiplier for Speed Module-MK2. Default: 1.75
+		mk2_speed_multiplier = 1.15
+		#Speed multiplier for Speed Module-MK3. Default: 2.0
+		mk3_speed_multiplier = 1.2

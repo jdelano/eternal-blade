@@ -1466,7 +1466,7 @@ c.q("planter", 5.25, 4.75, "A Planter", [
     "",
     "Better soil grows it faster. Inferium Farmland (an essence and farmland) beats plain farmland, and every tier of essence farmland after it is faster again. An essence seed needs farmland of its own tier or better. Agritech's own Mulch and Infused Farmland are quick too, and a Cloche on top speeds up any soil.",
     "",
-    "An Advanced Planter (iron and redstone around a planter) runs on power, at twice the speed."],
+    "An Advanced Planter (four Growth Accelerators and three iron blocks around a planter) runs on power, at twice the speed, and takes two modules for more speed or a bigger harvest."],
     [tag("agritechevolved:basic_planter_items", 1, "Any planter")], deps=["farm"], optional=True, rewards=[levels(1)], icon="agritechevolved:basic_planter")
 ch.append(c)
 

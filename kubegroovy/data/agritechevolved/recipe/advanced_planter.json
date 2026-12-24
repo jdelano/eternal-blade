@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "#agritechevolved:basic_planter_items",
+    "G": "ae2:growth_accelerator",
+    "I": "minecraft:iron_block"
+  },
+  "pattern": [
+    "G G",
+    "IAI",
+    "GIG"
+  ],
+  "result": {
+    "id": "agritechevolved:advanced_planter"
+  }
+}

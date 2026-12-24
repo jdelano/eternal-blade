@@ -2132,9 +2132,13 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   doesn't skip the climb. Other soils keep Agritech's numbers: Mulch comes to 20 seconds, and the cruxes for nether star
   and dragon egg seeds to 11.
 
-  *Open:* the Advanced Planter takes half those times before its modules (6 seconds on insanium, 1.5 with two MK3 speed
-  modules), so it outruns the accelerated farm, and it costs little more than iron. John is to say whether it should cost
-  more.
+  **An Advanced Planter costs four Growth Accelerators** (John's call), in place of Agritech's iron ingots and redstone
+  (`kubegroovy/data/agritechevolved/recipe/advanced_planter.json`): it takes half a basic planter's time, 6 seconds on
+  insanium, so forty cost four times the accelerated farm's accelerators. Its speed modules are trimmed to 1.1, 1.15 and
+  1.2 (Agritech's are 1.5, 1.75 and 2), so two MK3s and a Cloche come to 3.6 seconds, just behind the 3.5 of a crop with
+  four accelerators around it; only fertilizer, which is used up, goes past that. The yield modules keep Agritech's
+  numbers. The Composter takes the same speed modules, so its base time drops from 600 ticks to 216, and it's never slower
+  than it was.
 - [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
   Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
   jetpack's charging step (John's call).
