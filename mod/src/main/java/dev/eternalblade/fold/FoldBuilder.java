@@ -48,6 +48,8 @@ final class FoldBuilder {
     /** The towers' middles (x, z) and how tall each stands. */
     private static final int[][] TOWERS = {{16, 16}, {63, 16}, {16, 63}, {63, 63}};
     private static final int[] TOWER_HEIGHT = {22, 26, 28, 24};
+    /** How far from a tower's middle, and how far over its top, still counts as on it ({@link TowerTops}). */
+    private static final double TOP_RADIUS = 4.5, TOP_OVER = 5.0;
     /** Ada's lock: its frame's plane, and its left edge; it's five wide, like the Gate, so its middle is LOCK_X + 2. */
     private static final int LOCK_Z = 77, LOCK_X = 38;
     /** Ada's cell: its frame from (CELL_X, CELL_Z), five by five. */
@@ -64,6 +66,20 @@ final class FoldBuilder {
     /** Where crystal {@code i} floats: half a block over its tower's top. */
     static Vec3 crystalAt(int i) {
         return new Vec3(TOWERS[i][0] + 0.5, GROUND + TOWER_HEIGHT[i] + 0.5, TOWERS[i][1] + 0.5);
+    }
+
+    /** The middle of tower {@code i}'s top, where someone on it stands. */
+    static Vec3 towerTop(int i) {
+        return new Vec3(TOWERS[i][0] + 0.5, GROUND + TOWER_HEIGHT[i], TOWERS[i][1] + 0.5);
+    }
+
+    /** The tower whose top {@code at} is on, or just over; -1 if none. */
+    static int towerUnder(Vec3 at) {
+        for (int i = 0; i < TOWERS.length; i++) {
+            Vec3 from = at.subtract(towerTop(i));
+            if (from.x * from.x + from.z * from.z <= TOP_RADIUS * TOP_RADIUS && from.y > -0.6 && from.y < TOP_OVER) return i;
+        }
+        return -1;
     }
 
     /** Builds the arena; Ada's cell open if {@code cellOpen}, its walls of light gone. */

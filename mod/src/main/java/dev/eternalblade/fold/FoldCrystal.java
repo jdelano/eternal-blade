@@ -1,6 +1,8 @@
 package dev.eternalblade.fold;
 
+import dev.eternalblade.registry.ModBlocks;
 import dev.eternalblade.registry.ModEntities;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -27,10 +29,16 @@ public class FoldCrystal extends Entity {
     /** The Entropy its beam reaches, by entity id: -1 for none. */
     private static final EntityDataAccessor<Integer> DATA_TARGET = SynchedEntityData.defineId(FoldCrystal.class, EntityDataSerializers.INT);
 
+    /** Tells clients its tower is shaking ({@link FoldArena#shakeTower}), and for how many ticks it does. */
+    static final byte SHAKE = 61;
+    public static final int SHAKE_TIME = 40;
+
     /** Which of the arena's four it is, and which of its resets put it here. */
     private int index, generation;
     /** On clients: how far it has turned, in ticks of a lit crystal's spin, this tick and the last. */
     public float spin, spinO;
+    /** On clients: ticks its tower goes on shaking. */
+    public int shake;
 
     public FoldCrystal(EntityType<? extends FoldCrystal> type, Level level) {
         super(type, level);
@@ -83,11 +91,31 @@ public class FoldCrystal extends Entity {
         } else {
             spinO = spin;
             spin += isLit() ? 1.0F : 0.15F;
+            if (shake > 0) {
+                shake--;
+                crumble();
+            }
             if (isLit() && random.nextInt(3) == 0) {
                 level().addParticle(ParticleTypes.REVERSE_PORTAL, getRandomX(0.8), getY() + 1.0 + random.nextDouble(), getRandomZ(0.8),
                         0.0, 0.05, 0.0);
             }
         }
+    }
+
+    /** Dust and chips off its tower's sides, all the way down, for everyone in the arena to see. */
+    private void crumble() {
+        BlockParticleOption chip = new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.FOLD_BRICKS.get().defaultBlockState());
+        for (int i = 0; i < 10; i++) {
+            double angle = random.nextDouble() * Math.PI * 2.0, out = 3.1 + random.nextDouble() * 0.8;
+            level().addAlwaysVisibleParticle(i < 8 ? chip : ParticleTypes.WHITE_ASH, true, getX() + Math.cos(angle) * out,
+                    getY() - random.nextDouble() * 22.0, getZ() + Math.sin(angle) * out, 0.0, 0.0, 0.0);
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == SHAKE) shake = SHAKE_TIME;
+        else super.handleEntityEvent(id);
     }
 
     @Override

@@ -4,6 +4,28 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 0.3.4 (Alpha)
+
+**The last boss**
+
+- The tops of the arena's towers aren't safe to camp on any more. Stay on one and it starts to glow, then burns you, harder
+  the longer you stay. There's still time to fly up and put out a crystal.
+- If you do camp up there, the boss punches the tower. The tower holds, but it shakes everyone off the top, and you can't
+  fly for a couple of seconds (the fall won't hurt you).
+- Its beam now reaches right across the arena, running on along the floor where it strikes it. It sweeps wider, then comes
+  back the other way, so it lasts twice as long, and it hits twice as hard. Get behind a tower.
+- Against two or more players it keeps one more Resonator in the air than before, and in its last third two more.
+
+**Changes**
+
+- The Last Breath Locket's bar shows all the time while you have the Locket or the Crown on: full and "Ready" when it will
+  save you, counting down when it won't.
+
+**Fixes**
+
+- The Locket's bar said "Ready" too early after you used a grave's key to go back to where you died. The Locket itself was
+  still recovering and wouldn't have saved you; now the bar tells the truth.
+
 ## 0.3.3 (Alpha)
 
 **Changes**

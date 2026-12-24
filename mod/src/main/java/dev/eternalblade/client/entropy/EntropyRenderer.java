@@ -47,7 +47,8 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
     @Override
     public void extractRenderState(Entropy entity, EntropyRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.attack = entity.getAttack();
+        // It punches a tower as it throws the hand at a player.
+        state.attack = entity.getAttack() == Entropy.PUNCH ? Entropy.HAND : entity.getAttack();
         state.attackTick = state.attack == Entropy.NONE ? 0.0F : entity.getAttackTick() + partialTicks;
         state.time = entity.level().getGameTime() + (double) partialTicks;
         state.thrownStones = entity.getThrownStones();
@@ -55,6 +56,7 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
         state.handOffset = entity.getHandOffset(partialTicks);
         state.beamDirection = entity.getBeamDirection(partialTicks);
         state.beamLength = entity.getBeamLength();
+        state.beamRun = entity.getBeamRun();
         state.shielded = entity.isShielded();
         state.finisher = FinisherClient.entropyTick(entity.getId(), partialTicks);
         if (state.finisher >= 0.0F) {
@@ -110,17 +112,27 @@ public class EntropyRenderer extends MobRenderer<Entropy, EntropyRenderState, En
             if (beam < Entropy.BEAM_WINDUP) {
                 // The line before it flickers.
                 int alpha = 120 + (int) (100 * Math.abs(Mth.sin(state.ageInTicks * 0.9F)));
-                ribbon(poseStack, submitNodeCollector, eye, chest, end, SIGHT_WIDTH, alpha);
+                beam(state, poseStack, submitNodeCollector, eye, chest, end, SIGHT_WIDTH, alpha);
             } else {
                 float swell = Math.min(1.0F, (beam - Entropy.BEAM_WINDUP) / 4.0F);
                 float width = BEAM_WIDTH * swell * (1.0F + 0.08F * Mth.sin(state.ageInTicks * 1.3F));
-                ribbon(poseStack, submitNodeCollector, eye, chest, end, width, 255);
+                beam(state, poseStack, submitNodeCollector, eye, chest, end, width, 255);
             }
         }
         if (state.handOut) {
             Vec3 forearm = Entropy.modelToOffset(Entropy.FOREARM, state.bodyRot);
             ribbon(poseStack, submitNodeCollector, eye, forearm, state.handOffset, TETHER_WIDTH, 220);
         }
+    }
+
+    /** The beam, or the line before it: from its chest to where a block stops it, and on along the floor if it's that. */
+    private static void beam(EntropyRenderState state, PoseStack poseStack, SubmitNodeCollector collector, Vec3 eye, Vec3 chest, Vec3 end,
+                             float width, int alpha) {
+        ribbon(poseStack, collector, eye, chest, end, width, alpha);
+        Vec3 on = state.beamDirection.multiply(1.0, 0.0, 1.0);
+        if (state.beamRun <= 0.0F || on.lengthSqr() < 1.0E-6) return;
+        Vec3 from = end.add(0.0, Entropy.BEAM_RUN_HEIGHT, 0.0);
+        ribbon(poseStack, collector, eye, from, from.add(on.normalize().scale(state.beamRun)), width, alpha);
     }
 
     /**

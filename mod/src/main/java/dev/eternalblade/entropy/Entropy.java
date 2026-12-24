@@ -6,6 +6,7 @@ import dev.eternalblade.fold.Finisher;
 import dev.eternalblade.fold.FoldArena;
 import dev.eternalblade.fold.FoldNet;
 import dev.eternalblade.item.EternalBladeItem;
+import dev.eternalblade.registry.ModEffects;
 import dev.eternalblade.registry.ModEntities;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -82,10 +83,13 @@ import org.jspecify.annotations.Nullable;
  *     targets ({@link EntropyStone}). They take a while to form again.</li>
  * <li><b>The hand:</b> the broken hand flies out on its beam and grabs a player, then drags them back for a slam. Any
  *     hit by a player on the hand ({@link EntropyHand}) breaks its grip.</li>
- * <li><b>The beam:</b> light gathers in the crack in its chest, then pours out in a beam that sweeps across the arena,
- *     stopped only by blocks.</li>
+ * <li><b>The tower punch:</b> when someone camps on top of one of the arena's towers, the broken hand flies out as a fist
+ *     and strikes the tower under them: it shakes, though nothing breaks it, and throws them off, too shaken to fly for a
+ *     moment. The fall doesn't hurt.</li>
+ * <li><b>The beam:</b> light gathers in the crack in its chest, then pours out in a beam that reaches across the whole
+ *     arena and sweeps over it and back, stopped only by blocks. Where it strikes the floor, it runs on along it.</li>
  * <li><b>The call:</b> it calls its constructs through rifts around the players fighting it: a Resonator for each of
- *     them, and others.</li>
+ *     them, one or two more against a team, and others.</li>
  * </ul>
  * A hit that doesn't land grabs and throws no one; one the Eternal Armor's shield soaks still lands.
  *
@@ -101,8 +105,8 @@ public class Entropy extends EntropyMonster {
     public static final float SCALE = 4.0F;
 
     /** Its attacks, as clients see them for its animations. */
-    public static final int NONE = 0, SLAM = 1, BARRAGE = 2, HAND = 3, BEAM = 4, CALL = 5, SHRUG = 6, MAJOR = 7;
-    private static final int ATTACKS = 8;
+    public static final int NONE = 0, SLAM = 1, BARRAGE = 2, HAND = 3, BEAM = 4, CALL = 5, SHRUG = 6, MAJOR = 7, PUNCH = 8;
+    private static final int ATTACKS = 9;
     /** Ticks between one attack's end and the next one's start. */
     private static final int BREATH = 20;
 
@@ -121,13 +125,25 @@ public class Entropy extends EntropyMonster {
     private static final double HAND_SPEED = 1.6, HAND_DRAG_SPEED = 0.9, HAND_RANGE = 28.0, HAND_GRAB = 1.8;
     private static final int REACHING = 0, DRAGGING = 1, RETURNING = 2;
 
-    public static final int BEAM_WINDUP = 30, BEAM_SWEEP = 50, BEAM_TIME = BEAM_WINDUP + BEAM_SWEEP, BEAM_COOLDOWN = 300;
+    /** The tower punch (John's son's idea): what being shaken off does, and ticks before they can fly again. */
+    public static final int PUNCH_COOLDOWN = 140, PUNCH_HOLD = 50;
+    public static final float PUNCH_DAMAGE = 150.0F;
+    /** Blocks a tick, out and back; how far from the tower's middle and how far under its top the fist lands. */
+    private static final double PUNCH_SPEED = 2.4, PUNCH_OUT = 3.6, PUNCH_UNDER = 1.2;
+
+    /** Ticks before it, each way across, and in all (over and back). */
+    public static final int BEAM_WINDUP = 30, BEAM_SWEEP = 50, BEAM_TIME = BEAM_WINDUP + 2 * BEAM_SWEEP, BEAM_COOLDOWN = 300;
     /** Ticks at the end of the windup when it turns to where the sweep starts, a thin line of light showing the way. */
     public static final int BEAM_SIGHT = 15;
-    public static final float BEAM_DAMAGE = 100.0F;
-    /** Degrees the beam sweeps, centered on its target; how fast it follows the target up and down. */
-    private static final float BEAM_ARC = 100.0F, BEAM_PITCH_RATE = 1.5F;
-    public static final double BEAM_RANGE = 48.0, BEAM_REACH = 1.2;
+    public static final float BEAM_DAMAGE = 200.0F;
+    /** Degrees the beam sweeps, centered on its target; how many a tick its middle follows them round, and up and down. */
+    private static final float BEAM_ARC = 120.0F, BEAM_YAW_RATE = 0.4F, BEAM_PITCH_RATE = 1.5F;
+    /** Longer than the arena is from corner to corner; and how near it is a hit. */
+    public static final double BEAM_RANGE = 128.0, BEAM_REACH = 1.2;
+    /** How far over the floor it runs on along it. */
+    public static final double BEAM_RUN_HEIGHT = 0.6;
+    /** Far off it moves several blocks a tick, so it's traced this many times between one tick and the next. */
+    private static final int BEAM_TRACES = 4;
 
     public static final int CALL_WINDUP = 30, CALL_TIME = 50;
     /**
@@ -137,9 +153,11 @@ public class Entropy extends EntropyMonster {
     private static final int[] CALL_COOLDOWN = {500, 400, 400}, RESONATORS = {1, 1, 2}, CALL_OTHERS = {2, 2, 3}, MOST_OTHERS = {3, 4, 6};
     /**
      * Against a team, a Resonator for each player, up to this many: one each to deal with, so no one can stand still and
-     * swing (John's call), but not a crowd on anyone.
+     * swing (John's call), but not a crowd on anyone. And by stage, a few more than that (his call too, once four of them
+     * had fought it).
      */
     private static final int TEAM_RESONATORS = 6;
+    private static final int[] TEAM_MORE = {1, 1, 2};
 
     public static final int SHRUG_WINDUP = 10, SHRUG_TIME = 22, SHRUG_COOLDOWN = 100;
     public static final float SHRUG_DAMAGE = 100.0F;
@@ -186,6 +204,8 @@ public class Entropy extends EntropyMonster {
     private static final EntityDataAccessor<Vector3fc> DATA_BEAM = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.VECTOR3);
     /** How far the beam reaches before a block stops it; 0 when it's not shining. */
     private static final EntityDataAccessor<Float> DATA_BEAM_LENGTH = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.FLOAT);
+    /** How far it runs on along the floor from there; 0 if it isn't the floor that stops it. */
+    private static final EntityDataAccessor<Float> DATA_BEAM_RUN = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.FLOAT);
     /** The weapon it's turning on the fight, during {@link #MAJOR}. */
     private static final EntityDataAccessor<Integer> DATA_WEAPON = SynchedEntityData.defineId(Entropy.class, EntityDataSerializers.INT);
     /** Whether its crystals shield it (in the Fold). */
@@ -206,7 +226,10 @@ public class Entropy extends EntropyMonster {
     private Vec3 handAt = Vec3.ZERO;
     private int handPhase;
     private @Nullable LivingEntity held;
-    private float beamYaw, beamPitch, beamSweep;
+    /** The middle of the beam's sweep, which way it goes first (1 or -1), and where it pointed last tick. */
+    private float beamYaw, beamPitch, beamSweep, beamWas;
+    /** The tower it's punching ({@link FoldArena#towerTop}). */
+    private int punched;
     /** How many of its nine weapons it has used: one more each tenth of its body lost ({@link #weaponAt}). */
     private int majorsDone;
     /** The weapon it's fighting with, from its warning until its danger has passed; and ticks until it may use the next. */
@@ -257,6 +280,7 @@ public class Entropy extends EntropyMonster {
         entityData.define(DATA_HAND, new Vector3f());
         entityData.define(DATA_BEAM, new Vector3f(0.0F, 0.0F, 1.0F));
         entityData.define(DATA_BEAM_LENGTH, 0.0F);
+        entityData.define(DATA_BEAM_RUN, 0.0F);
         entityData.define(DATA_WEAPON, 0);
         entityData.define(DATA_SHIELDED, false);
     }
@@ -303,6 +327,11 @@ public class Entropy extends EntropyMonster {
 
     public float getBeamLength() {
         return entityData.get(DATA_BEAM_LENGTH);
+    }
+
+    /** How far the beam runs on along the floor, {@link #BEAM_RUN_HEIGHT} over where it struck it; 0 if it doesn't. */
+    public float getBeamRun() {
+        return entityData.get(DATA_BEAM_RUN);
     }
 
     /** The weapon it's turning on the fight, during {@link #MAJOR}. */
@@ -825,8 +854,15 @@ public class Entropy extends EntropyMonster {
                 held = null;
                 playSound(SoundEvents.CHAIN_BREAK, 3.0F, 0.5F);
             }
+            case PUNCH -> {
+                handAt = inWorld(HAND_REST.add(HAND_MIDDLE));
+                handPhase = REACHING;
+                punched = campedTower();
+                playSound(SoundEvents.RAVAGER_ROAR, 3.0F, 0.6F);
+                playSound(SoundEvents.CHAIN_BREAK, 3.0F, 0.5F);
+            }
             case BEAM -> {
-                aimBeam(target, 360.0F);
+                aimBeam(target, 360.0F, 360.0F);
                 beamSweep = random.nextBoolean() ? 1.0F : -1.0F;
                 playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3.0F, 0.6F);
             }
@@ -847,6 +883,7 @@ public class Entropy extends EntropyMonster {
             case HAND -> Math.round(HAND_COOLDOWN * tempo);
             case BEAM -> Math.round(BEAM_COOLDOWN * tempo);
             case SHRUG -> Math.round(SHRUG_COOLDOWN * tempo);
+            case PUNCH -> Math.round(PUNCH_COOLDOWN * tempo);
             case CALL -> CALL_COOLDOWN[stage() - 1];
             default -> 0;
         };
@@ -857,6 +894,7 @@ public class Entropy extends EntropyMonster {
         entityData.set(DATA_ATTACK_TICK, 0);
         entityData.set(DATA_HAND_OUT, false);
         entityData.set(DATA_BEAM_LENGTH, 0.0F);
+        entityData.set(DATA_BEAM_RUN, 0.0F);
     }
 
     private void tickAttack(ServerLevel level) {
@@ -880,6 +918,7 @@ public class Entropy extends EntropyMonster {
                 }
             }
             case HAND -> tickHand(level, tick, target);
+            case PUNCH -> tickPunch(level, tick);
             case BEAM -> tickBeam(level, tick, target);
             case CALL -> {
                 if (tick == CALL_WINDUP && target != null) call(level, target);
@@ -1017,7 +1056,7 @@ public class Entropy extends EntropyMonster {
     private void throwStone(ServerLevel level, int i, @Nullable LivingEntity target) {
         LivingEntity aim = target;
         if (i % 2 == 1) {
-            List<Player> others = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(BEAM_RANGE),
+            List<Player> others = level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(FIGHT_RANGE),
                     p -> p != target && p.isAlive() && !p.isSpectator() && !p.isCreative());
             if (!others.isEmpty()) aim = others.get(random.nextInt(others.size()));
         }
@@ -1087,8 +1126,77 @@ public class Entropy extends EntropyMonster {
             endAttack();
             return;
         }
+        showHand();
+    }
+
+    /** Tells clients where the hand is. */
+    private void showHand() {
         Vec3 offset = handAt.subtract(position());
         entityData.set(DATA_HAND, new Vector3f((float) offset.x, (float) offset.y, (float) offset.z));
+    }
+
+    /** The tower in its arena that a player has camped on top of; -1 if there's none, or it's not in its arena. */
+    private int campedTower() {
+        return level() instanceof ServerLevel level && FoldArena.in(level) instanceof FoldArena arena && arena.owns(this)
+                ? arena.campedTower(level) : -1;
+    }
+
+    /** The tower punch: the hand flies out to the tower as a fist, strikes it just under its top, and comes back. */
+    private void tickPunch(ServerLevel level, int tick) {
+        FoldArena arena = FoldArena.in(level);
+        if (arena == null || punched < 0 || tick > 200) {
+            endAttack();
+            return;
+        }
+        Vec3 top = FoldArena.towerTop(punched);
+        getLookControl().setLookAt(top.x, top.y, top.z, 30.0F, 30.0F);
+        if (tick < HAND_WINDUP) return;
+        entityData.set(DATA_HAND_OUT, true);
+        if (handPhase == REACHING) {
+            Vec3 near = position().subtract(top).multiply(1.0, 0.0, 1.0);
+            near = near.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : near.normalize();
+            Vec3 to = top.add(near.scale(PUNCH_OUT)).subtract(0.0, PUNCH_UNDER, 0.0);
+            handAt = step(handAt, to, PUNCH_SPEED);
+            if (handAt.distanceTo(to) < 0.1) {
+                shakeOff(level, arena, to, top);
+                handPhase = RETURNING;
+            }
+        } else {
+            Vec3 rest = inWorld(HAND_REST.add(HAND_MIDDLE));
+            handAt = step(handAt, rest, PUNCH_SPEED);
+            if (handAt.distanceTo(rest) < 1.0) {
+                endAttack();
+                return;
+            }
+        }
+        showHand();
+    }
+
+    /**
+     * The fist strikes the tower at {@code at}: it shakes, and everyone on its {@code top} is hurt and thrown off it, out
+     * from its middle. They can't fly for a moment, or they'd be straight back up; the fall doesn't hurt them.
+     */
+    private void shakeOff(ServerLevel level, FoldArena arena, Vec3 at, Vec3 top) {
+        arena.shakeTower(level, punched);
+        for (ServerPlayer player : arena.onTower(level, punched)) {
+            player.hurtServer(level, damageSources().mobAttack(this), PUNCH_DAMAGE);
+            if (!player.isAlive()) continue;
+            Vec3 out = player.position().subtract(top).multiply(1.0, 0.0, 1.0);
+            // Right in the middle, they go the way the fist was going.
+            if (out.lengthSqr() < 0.04) out = top.subtract(at).multiply(1.0, 0.0, 1.0);
+            player.addEffect(new MobEffectInstance(ModEffects.GROUNDED, PUNCH_HOLD, 0, true, false, true), this);
+            Grounding.cushion(player, PUNCH_HOLD + 100);
+            EternalShield.thrown(player);
+            // Up more than a block at once, or the battlements round the top would hold some of them.
+            player.setDeltaMovement(out.normalize().scale(1.2).add(0.0, 1.05, 0.0));
+            player.hurtMarked = true;
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.entropy.shaken_off"));
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, true, at.x, at.y, at.z, 1, 0.0, 0.0, 0.0, 0.0);
+        level.sendParticles(RIFT, true, true, at.x, at.y, at.z, 60, 1.5, 1.5, 1.5, 0.0);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 5.0F, 0.5F);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.HOSTILE, 5.0F, 0.5F);
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 4.0F, 0.5F);
     }
 
     private static Vec3 step(Vec3 from, Vec3 to, double speed) {
@@ -1096,22 +1204,23 @@ public class Entropy extends EntropyMonster {
         return d.length() <= speed ? to : from.add(d.normalize().scale(speed));
     }
 
-    /** Points the beam at {@code target}, turning at most {@code pitchRate} degrees up or down. */
-    private void aimBeam(LivingEntity target, float pitchRate) {
+    /** Points the middle of the beam's sweep at {@code target}, turning at most this many degrees round, and up or down. */
+    private void aimBeam(LivingEntity target, float yawRate, float pitchRate) {
         Vec3 d = target.getBoundingBox().getCenter().subtract(inWorld(CHEST));
-        beamYaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;
+        float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;
+        beamYaw += Mth.clamp(Mth.wrapDegrees(yaw - beamYaw), -yawRate, yawRate);
         float pitch = (float) -(Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG);
         beamPitch += Mth.clamp(pitch - beamPitch, -pitchRate, pitchRate);
     }
 
-    /** The beam: light gathers in its chest, then sweeps across its target, stopped only by blocks. */
+    /** The beam: light gathers in its chest, then sweeps across its target and back, stopped only by blocks. */
     private void tickBeam(ServerLevel level, int tick, @Nullable LivingEntity target) {
         Vec3 chest = inWorld(CHEST);
         if (tick < BEAM_WINDUP) {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, chest.x, chest.y, chest.z, 6, 1.5, 1.5, 1.5, 0.0);
             if (tick < BEAM_WINDUP - BEAM_SIGHT) {
                 if (target != null) {
-                    aimBeam(target, 360.0F);
+                    aimBeam(target, 360.0F, 360.0F);
                     getLookControl().setLookAt(target, 30.0F, 30.0F);
                 }
                 return;
@@ -1119,7 +1228,8 @@ public class Entropy extends EntropyMonster {
             // Turns to where the sweep starts, and a thin line of light shows the way it will come.
             float start = beamYaw - beamSweep * BEAM_ARC / 2.0F;
             face(Mth.approachDegrees(yBodyRot, start, 10.0F));
-            shine(level, inWorld(CHEST), Vec3.directionFromRotation(beamPitch, start));
+            beamWas = start;
+            shine(trace(level, inWorld(CHEST), beamPitch, start));
             return;
         }
         if (tick >= BEAM_TIME) {
@@ -1127,40 +1237,75 @@ public class Entropy extends EntropyMonster {
             return;
         }
         if (tick == BEAM_WINDUP) playSound(SoundEvents.BEACON_ACTIVATE, 3.0F, 0.5F);
-        if (target != null) {
-            float yaw = beamYaw;
-            aimBeam(target, BEAM_PITCH_RATE);
-            beamYaw = yaw;
-        }
+        if (target != null) aimBeam(target, BEAM_YAW_RATE, BEAM_PITCH_RATE);
+        // Over, from one end of the sweep to the other, and back.
         float swept = (tick - BEAM_WINDUP) / (float) BEAM_SWEEP;
-        float yaw = beamYaw + beamSweep * (swept - 0.5F) * BEAM_ARC;
+        float yaw = beamYaw + beamSweep * ((swept > 1.0F ? 2.0F - swept : swept) - 0.5F) * BEAM_ARC;
         face(yaw);
         chest = inWorld(CHEST);
-        Vec3 dir = Vec3.directionFromRotation(beamPitch, yaw);
-        BlockHitResult hit = shine(level, chest, dir);
-        Vec3 end = hit.getLocation();
-        double length = end.distanceTo(chest);
-        AABB area = new AABB(chest, end).inflate(BEAM_REACH + 1.0);
-        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive() && !(e instanceof EntropyMonster))) {
+        Ray[] rays = new Ray[BEAM_TRACES];
+        AABB area = new AABB(chest, chest);
+        for (int i = 0; i < BEAM_TRACES; i++) {
+            rays[i] = trace(level, chest, beamPitch, Mth.rotLerp((i + 1) / (float) BEAM_TRACES, beamWas, yaw));
+            area = area.minmax(new AABB(chest, rays[i].end())).minmax(new AABB(rays[i].end(), rays[i].last()));
+        }
+        beamWas = yaw;
+        Ray ray = rays[BEAM_TRACES - 1];
+        shine(ray);
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, area.inflate(BEAM_REACH + 1.0),
+                e -> e.isAlive() && !(e instanceof EntropyMonster))) {
             Vec3 c = victim.getBoundingBox().getCenter();
-            double along = Mth.clamp(c.subtract(chest).dot(dir), 0.0, length);
-            if (c.distanceTo(chest.add(dir.scale(along))) <= BEAM_REACH + victim.getBbWidth() / 2) {
+            for (Ray r : rays) {
+                if (r.distanceTo(c) > BEAM_REACH + victim.getBbWidth() / 2) continue;
                 victim.hurtServer(level, damageSources().mobAttack(this), BEAM_DAMAGE);
+                break;
             }
         }
-        if (hit.getType() != HitResult.Type.MISS) {
-            level.sendParticles(RIFT, end.x, end.y, end.z, 4, 0.3, 0.3, 0.3, 0.0);
-            if (tick % 3 == 0) level.sendParticles(ParticleTypes.LARGE_SMOKE, end.x, end.y, end.z, 1, 0.2, 0.2, 0.2, 0.0);
+        if (ray.stopped()) {
+            Vec3 last = ray.last();
+            level.sendParticles(RIFT, last.x, last.y, last.z, 4, 0.3, 0.3, 0.3, 0.0);
+            if (tick % 3 == 0) level.sendParticles(ParticleTypes.LARGE_SMOKE, last.x, last.y, last.z, 1, 0.2, 0.2, 0.2, 0.0);
         }
+        if (ray.runs()) level.sendParticles(RIFT, ray.end().x, ray.end().y + 0.2, ray.end().z, 4, 0.4, 0.2, 0.4, 0.0);
         if (tick % 10 == 0) playSound(SoundEvents.BEACON_AMBIENT, 3.0F, 0.5F);
     }
 
-    /** Shines the beam from {@code chest} along {@code dir} until a block stops it, for clients to draw. */
-    private BlockHitResult shine(ServerLevel level, Vec3 chest, Vec3 dir) {
+    /**
+     * Where the beam goes: from its chest to the first block in its way; and if that's the floor, on along it (from just
+     * over it) to the next, so it crosses the arena at someone on the ground too.
+     */
+    private record Ray(Vec3 chest, Vec3 end, Vec3 last, boolean runs, boolean stopped) {
+        double distanceTo(Vec3 point) {
+            double first = fromLine(point, chest, end);
+            return runs ? Math.min(first, fromLine(point, end.add(0.0, BEAM_RUN_HEIGHT, 0.0), last)) : first;
+        }
+
+        private static double fromLine(Vec3 point, Vec3 a, Vec3 b) {
+            Vec3 line = b.subtract(a);
+            double along = line.lengthSqr() < 1.0E-6 ? 0.0 : Mth.clamp(point.subtract(a).dot(line) / line.lengthSqr(), 0.0, 1.0);
+            return point.distanceTo(a.add(line.scale(along)));
+        }
+    }
+
+    private Ray trace(ServerLevel level, Vec3 chest, float pitch, float yaw) {
+        Vec3 dir = Vec3.directionFromRotation(pitch, yaw);
         BlockHitResult hit = level.clip(new ClipContext(chest, chest.add(dir.scale(BEAM_RANGE)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        Vec3 end = hit.getLocation();
+        if (hit.getType() == HitResult.Type.MISS || hit.getDirection() != Direction.UP) {
+            return new Ray(chest, end, end, false, hit.getType() != HitResult.Type.MISS);
+        }
+        Vec3 from = end.add(0.0, BEAM_RUN_HEIGHT, 0.0);
+        Vec3 on = Vec3.directionFromRotation(0.0F, yaw).scale(BEAM_RANGE - end.distanceTo(chest));
+        BlockHitResult run = level.clip(new ClipContext(from, from.add(on), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+        return new Ray(chest, end, run.getLocation(), true, run.getType() != HitResult.Type.MISS);
+    }
+
+    /** Shows clients the beam, for them to draw. */
+    private void shine(Ray ray) {
+        Vec3 dir = ray.end().subtract(ray.chest()).normalize();
         entityData.set(DATA_BEAM, new Vector3f((float) dir.x, (float) dir.y, (float) dir.z));
-        entityData.set(DATA_BEAM_LENGTH, (float) hit.getLocation().distanceTo(chest));
-        return hit;
+        entityData.set(DATA_BEAM_LENGTH, (float) ray.end().distanceTo(ray.chest()));
+        entityData.set(DATA_BEAM_RUN, ray.runs() ? (float) ray.last().distanceTo(ray.end().add(0.0, BEAM_RUN_HEIGHT, 0.0)) : 0.0F);
     }
 
     private void face(float yaw) {
@@ -1169,9 +1314,13 @@ public class Entropy extends EntropyMonster {
         yHeadRot = yaw;
     }
 
-    /** The most Resonators near it at once: one for each player fighting it, or two against one alone in its last third. */
+    /**
+     * The most Resonators near it at once: against a team one for each player and one more, two in its last third; against
+     * one player alone, one, and two in its last third.
+     */
     private int mostResonators() {
-        return Math.max(RESONATORS[stage() - 1], Math.min(TEAM_RESONATORS, prey().size()));
+        int players = prey().size();
+        return players < 2 ? RESONATORS[stage() - 1] : Math.min(TEAM_RESONATORS, players) + TEAM_MORE[stage() - 1];
     }
 
     /** Its constructs near it, alive. */
@@ -1297,6 +1446,7 @@ public class Entropy extends EntropyMonster {
                     new AABB(position(), position()).inflate(SHRUG_RADIUS).move(0.0, SHRUG_HEIGHT, 0.0), Entropy.this::hugging).isEmpty()) {
                 return SHRUG;
             }
+            if (cooldowns[PUNCH] <= 0 && campedTower() >= 0) return PUNCH;
             if (cooldowns[CALL] <= 0 && shortOfConstructs(level)) return CALL;
             double dx = target.getX() - getX(), dz = target.getZ() - getZ(), dy = target.getY() - getY();
             double reach = SLAM_AHEAD + SLAM_RADIUS - 0.5;

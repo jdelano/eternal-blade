@@ -34,6 +34,7 @@ import org.jspecify.annotations.Nullable;
 public class Grounding extends MobEffect {
     /** Players who come down unhurt, each until a game time. Not saved. */
     private static final Map<UUID, Long> CUSHIONED = new HashMap<>();
+    private static final int LONGEST = 1200;
 
     public Grounding() {
         super(MobEffectCategory.HARMFUL, 0x9C8BB8);
@@ -45,9 +46,11 @@ public class Grounding extends MobEffect {
         return entity instanceof LivingEntity living && living.hasEffect(ModEffects.GROUNDED);
     }
 
-    /** No fall hurts {@code player} for {@code ticks}. */
+    /** No fall hurts {@code player} for {@code ticks}, or longer if they already have longer. */
     static void cushion(Player player, int ticks) {
-        CUSHIONED.put(player.getUUID(), player.level().getGameTime() + ticks);
+        long now = player.level().getGameTime();
+        // One further off than any cushion lasts is left from another world, whose clock was ahead of this one's.
+        CUSHIONED.merge(player.getUUID(), now + ticks, (had, until) -> had > now + LONGEST ? until : Math.max(had, until));
     }
 
     /** The fall that's coming is meant to hurt: the Shockwave has thrown them, without the Relic that stops it. */

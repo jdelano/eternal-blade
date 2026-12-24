@@ -458,6 +458,7 @@ lang.update({
     f"death.attack.{NS}.verdict.player": "%1$s was judged by %2$s",
     f"message.{NS}.entropy.grounded": "You can't fly! %s",
     f"message.{NS}.entropy.holds": "Its body holds together until its next weapon strikes.",
+    f"message.{NS}.entropy.shaken_off": "Entropy shakes you off the tower!",
     f"message.{NS}.locket_verdict": "Your Last Breath Locket answers the Verdict. It needs 10 minutes to recover.",
 })
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.
@@ -569,6 +570,7 @@ lang.update({
     f"message.{NS}.fold.shield_down": "All four crystals are out. Entropy's shield is down!",
     f"message.{NS}.fold.relit": "Too slow: the crystals light again, and Entropy's shield is whole.",
     f"message.{NS}.fold.recharge": "Entropy draws on the crystals: they light again, and its shield is back!",
+    f"message.{NS}.fold.tower_hot": "The tower's top is about to burn. Get off it!",
     f"hud.{NS}.fold_window": "%1$s of 4 crystals lit: %2$s s",
     f"hud.{NS}.locket_ready": "Ready",
 })

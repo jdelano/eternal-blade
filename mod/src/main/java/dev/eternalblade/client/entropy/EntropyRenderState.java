@@ -18,6 +18,8 @@ public class EntropyRenderState extends LivingEntityRenderState {
     public Vec3 beamDirection = new Vec3(0.0, 0.0, 1.0);
     /** How far the beam reaches; 0 when it isn't shining. */
     public float beamLength;
+    /** How far it runs on along the floor from there; 0 if it doesn't. */
+    public float beamRun;
     /** Whether its crystals shield it, in the Fold. */
     public boolean shielded;
     /** Ticks into the finishing move it's falling to (fold.Finisher), partial ticks included; -1 if it isn't. */

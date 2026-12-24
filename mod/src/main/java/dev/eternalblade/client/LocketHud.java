@@ -1,7 +1,6 @@
 package dev.eternalblade.client;
 
 import dev.eternalblade.EternalBlade;
-import dev.eternalblade.fold.Fold;
 import dev.eternalblade.relic.Relic;
 import dev.eternalblade.relic.RelicEvents;
 import dev.eternalblade.relic.Relics;
@@ -26,17 +25,17 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /**
- * The Last Breath Locket's timer on the screen (John's call): once it has saved its wearer, a gold bar just over the food
- * fills back up over its 10 minutes, with the Locket and the time left beside it. It shows whether they have it on or
- * not, since the time runs on through a death. Once it's full it chimes and says "Ready" for a few seconds; in the
- * Fold, where the Verdict is coming, it goes on saying so to anyone who has it (or the Crown) on.
+ * The Last Breath Locket on the screen (John's call): a gold bar just over the food for anyone who has it (or the Crown)
+ * on, full and saying "Ready" while it will save them, so they always know whether they're protected. Once it has, the
+ * bar fills back up over its 10 minutes, with the time left beside it, and it chimes when it's full. While that runs it
+ * shows whether they have it on or not, since the time runs on through a death.
  */
 @EventBusSubscriber(modid = EternalBlade.MODID, value = Dist.CLIENT)
 public final class LocketHud {
-    private static final int GOLD = 0xFFE8B838, READY = 0xFF8CF08C, READY_TIME = 100;
+    private static final int GOLD = 0xFFE8B838, READY = 0xFF8CF08C;
     private static final Identifier LOCKET = EternalBlade.id("hud/locket");
-    /** Ticks left at the last tick, and ticks it goes on saying it's ready. */
-    private static int before, ready;
+    /** Ticks left at the last tick. */
+    private static int before;
 
     private LocketHud() {}
 
@@ -50,10 +49,8 @@ public final class LocketHud {
     public static void onClientTick(ClientTickEvent.Post event) {
         Player player = Minecraft.getInstance().player;
         int left = player == null ? 0 : RelicEvents.locketLeft(player);
-        if (ready > 0) ready--;
         // Only once it has run down: just after a respawn it's 0 for a moment, until the server has sent it.
         if (player != null && left == 0 && before > 0 && before <= 40 && wears(player)) {
-            ready = READY_TIME;
             player.level().playLocalSound(player, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0F, 1.2F);
         }
         before = left;
@@ -68,7 +65,7 @@ public final class LocketHud {
         Player player = mc.player;
         if (player == null || mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
         int left = RelicEvents.locketLeft(player);
-        if (left == 0 && ready == 0 && !(Fold.is(player.level()) && wears(player))) return;
+        if (left == 0 && !wears(player)) return;
         Gui gui = mc.gui;
         int x = graphics.guiWidth() / 2 + 91 - ShieldHud.WIDTH;
         int top = graphics.guiHeight() - gui.rightHeight + 1;

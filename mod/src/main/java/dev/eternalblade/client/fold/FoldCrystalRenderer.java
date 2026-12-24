@@ -36,6 +36,8 @@ public class FoldCrystalRenderer extends EntityRenderer<FoldCrystal, FoldCrystal
         boolean lit;
         /** Where Entropy's chest is, from the crystal, while it beams into it. */
         @Nullable Vec3 beamTo;
+        /** How far it rattles as its tower shakes, in blocks, and where in the rattle it is. */
+        float rattle, rattling;
     }
 
     public FoldCrystalRenderer(EntityRendererProvider.Context context) {
@@ -56,6 +58,8 @@ public class FoldCrystalRenderer extends EntityRenderer<FoldCrystal, FoldCrystal
         state.ageInTicks = Mth.lerp(partialTicks, entity.spinO, entity.spin);
         state.showsBottom = false;
         state.lit = entity.isLit();
+        state.rattling = Math.max(0.0F, entity.shake - partialTicks);
+        state.rattle = 0.4F * state.rattling / FoldCrystal.SHAKE_TIME;
         Entity target = entity.beamTarget();
         if (target instanceof Entropy entropy) {
             Vec3 chest = entropy.getPosition(partialTicks)
@@ -69,6 +73,7 @@ public class FoldCrystalRenderer extends EntityRenderer<FoldCrystal, FoldCrystal
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
         poseStack.pushPose();
+        poseStack.translate(Mth.sin(state.rattling * 2.9F) * state.rattle, 0.0F, Mth.cos(state.rattling * 2.3F) * state.rattle);
         poseStack.scale(2.0F, 2.0F, 2.0F);
         poseStack.translate(0.0F, -0.5F, 0.0F);
         collector.submitModel(model, state, poseStack, state.lit ? LIT : DARK, state.lit ? LightCoordsUtil.FULL_BRIGHT : state.lightCoords,

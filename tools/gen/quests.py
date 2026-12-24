@@ -2747,7 +2747,9 @@ c.q("fold", 15, 0, "The Fold", [
 c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more. The more of you there are, the stronger it is.",
     "",
-    "The Crown keeps you safe from what its weapons do to anyone else, but not from standing in their way. Each time one strikes, nobody can fly until it's over (the fall won't hurt), and the ground shows you where not to be: red is about to hurt, pale light is safe. Entropy goes on fighting meanwhile, and so do its Resonators, one for each of you. Break yours before you go back to swinging at the big one.",
+    "Don't stay up on a tower: its top burns anyone who lingers there, and Entropy will punch the tower to shake you off. The beam from its chest crosses the whole arena and then sweeps back, so put a tower between you and it.",
+    "",
+    "The Crown keeps you safe from what its weapons do to anyone else, but not from standing in their way. Each time one strikes, nobody can fly until it's over (the fall won't hurt), and the ground shows you where not to be: red is about to hurt, pale light is safe. Entropy goes on fighting meanwhile, and so do its Resonators, at least one for each of you. Break yours before you go back to swinging at the big one.",
     "",
     "The last weapon, the Verdict, strikes when it has a tenth of its health left. It kills everyone, however full their shield, and only the Crown's Last Breath Locket brings you back. If yours has already saved you, stop short of that last tenth and stay alive until the gold bar over your food says it's ready.",
     "",

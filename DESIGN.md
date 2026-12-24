@@ -1411,10 +1411,10 @@ went from one weapon to the next and hardly made its own attacks. Now:
 | Players in the Fold | Its body | Its rests and cooldowns | Resonators at once |
 |---|---|---|---|
 | 1 | 1,000,000 | as below | 1, 2 in its last third |
-| 2 | 1,500,000 | nine-tenths | 2 |
-| 3 | 2,000,000 | four-fifths | 3 |
-| 4 | 2,500,000 | seven-tenths | 4 |
-| Each one more, to 7 | 500,000 more, to 4,000,000 | seven-tenths | one more, to 6 |
+| 2 | 1,500,000 | nine-tenths | 3, 4 in its last third |
+| 3 | 2,000,000 | four-fifths | 4, 5 in its last third |
+| 4 | 2,500,000 | seven-tenths | 5, 6 in its last third |
+| Each one more, to 7 | 500,000 more, to 4,000,000 | seven-tenths | one more, to 7, 8 in its last third |
 
 - Its body goes by the most players in the Fold at once during the fight: it grows as they come in, keeping the share
   that's left, and doesn't shrink when one dies. Its rests and constructs go by who's alive near it now.
@@ -1433,14 +1433,31 @@ Resonator for each player, and a call finally knows who's flying (it asked the h
 arena's ceiling of barriers, so nobody ever was, and the zombies it sent couldn't reach them). What to turn next, in
 order: its own hits half again as hard, with two of its attacks at once on different players (John thinks it might be
 right, once he's felt the Resonators); the shield not refilling for five seconds after a hit; half again as much body.
-If it's too hard, start with `RESONATORS` and `MOST_OTHERS` in `entropy/Entropy.java`.
+If it's too hard, start with `RESONATORS`, `TEAM_MORE` and `MOST_OTHERS` in `entropy/Entropy.java`.
+
+*Built in 0.3.4, not yet seen in game: no camping, and a longer beam*, after another win by the four of them ("getting closer to
+what we want"):
+
+- **The towers' tops burn** (`fold/TowerTops.java`). Nothing on foot, nor the hand, could reach anyone up there. A second on a
+  top, or within five blocks over it, and it glows red with a warning; after two it burns, 50 every half second and 25 more
+  for each second longer, to 200, so a full shield lasts about five seconds. The heat goes down twice as fast as it goes
+  up once they're off, so hopping on and off doesn't start it over. Two seconds is plenty to put a crystal out.
+- **The tower punch** (one of his sons' idea): once someone has camped for a second, the broken hand flies out as a fist and
+  strikes the tower under them. The tower shakes (its crystal rattles and dust pours down its sides) but never breaks, or
+  the crystals would have nothing to stand on, and everyone on it is thrown off and can't fly for two and a half seconds.
+- **The beam** crosses the whole arena, and back, for twice the damage (see the table of its attacks).
+- **One more Resonator** at once against a team, two more in its last third.
 
 *Built in 0.3.2: the Locket keeps to its 10 minutes* (`relic/RelicEvents.java`), John's call. The Verdict used to be let off:
 the Locket answered it whatever its cooldown, so one of his sons was saved twice in a fight and took it for a glitch. Now
 it counts like any other blow, and whoever's Locket has been spent before the last tenth has to stay alive until it's
 ready before the team brings the Verdict on. Dying doesn't reset the 10 minutes either; they run on in the world's time
 (`ModAttachments.LOCKET_READY`), through death, logging out and other dimensions. A gold bar over the food shows them
-running, with the time left beside it (`client/LocketHud.java`), and in the Fold it goes on saying when it's ready.
+running, with the time left beside it (`client/LocketHud.java`). Since 0.3.4 it shows all the time to anyone who has the
+Locket or the Crown on, full and "Ready" while it will save them, so they always know (John's ask). It used to say "Ready"
+too early after a grave's key: Corail Tombstone teleports between dimensions with code of its own, which starts the
+player over in their own game without sending them their data again, as the game's own teleport does. The server never lost
+the 10 minutes, so nobody was saved early; now it sends them again after any change of dimension.
 
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
 `client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
@@ -1482,7 +1499,8 @@ It fights with one attack at a time, a second's breath between them, each on its
 | **The slam** | When its target is in front of it and near the ground, it raises the great arm for a second, rearing back, and slams it down three blocks ahead: everything within four and a half blocks is hurt and thrown. Every 3 seconds at most. | 200 | 29 |
 | **The barrage** | The circling stones spin faster, then fly off one after another, a fifth of a second apart, the even ones at its target and the odd ones at whoever else is near. Each turns after its target for two and a half seconds, then flies straight. The Arc Blade cuts them out of the air, and a punch knocks one back like a ghast's fireball. The stones take six seconds to form again. Every 8 seconds at most. | 120 a stone | 9 a stone |
 | **The hand** | The broken hand flies out on its beam, fingers first, up to 28 blocks. If it catches someone, it drags them back and lets go right in front of the great arm, and the slam comes next. A player's hit on the hand breaks its grip. Every 10 seconds at most. | 150 | 11 |
-| **The beam** | Light gathers in the crack in its chest for three-quarters of a second; then it turns to where the sweep starts, a thin line of light showing the way for another three-quarters of a second, and a beam pours out and sweeps 100 degrees across its target in two and a half seconds, 48 blocks long, following them up and down. Blocks stop it: fly over or under it, or get behind something. Every 15 seconds at most. | 100 every half second in it | 7 |
+| **The beam** | Light gathers in the crack in its chest for three-quarters of a second; then it turns to where the sweep starts, a thin line of light showing the way for another three-quarters of a second, and a beam pours out and sweeps 120 degrees across its target and back again, five seconds in all, following them round slowly and up and down faster. It reaches past the far corner of the arena (128 blocks), and where it strikes the floor it runs on along it to the next thing in its way, so it crosses the arena at someone on the ground too. Blocks stop it: fly over or under it, or get behind a tower. Every 15 seconds at most. | 200 every half second in it | 29 |
+| **The tower punch** | When someone has been on top of one of the arena's towers for a second, the hand flies out to it as a fist, however far, and strikes it just under its top: everyone up there is hurt, thrown off and held from flying for two and a half seconds, and the fall doesn't hurt. Nothing breaks. Every 7 seconds at most. | 150 | 11 |
 | **The shrug** | When someone is at its body, off the ground (circling its head, say), it hunches for half a second and throws off a burst: everything within eight blocks of its middle is hurt and thrown far off. Every 5 seconds at most. | 100 | 7 |
 | **The call** | It throws its head and arm up and calls its constructs through rifts six to twelve blocks from its target, more as it breaks (below). | | |
 
@@ -1496,9 +1514,9 @@ four-fifths as long, in the last three-fifths. And it calls more of its construc
 
 | Stage | Calls every | Each call brings | Most near it at once |
 |---|---|---|---|
-| First (1,000,000 to 667,000) | 25 seconds | Resonators, back up to one for each player, and two others | 3 besides the Resonators |
+| First (1,000,000 to 667,000) | 25 seconds | Resonators, back up to one for each player and one more against a team, and two others | 3 besides the Resonators |
 | Second | 20 seconds | the same | 4 |
-| Last (below 333,000) | 20 seconds | the same (two against a player alone), and three others | 6 |
+| Last (below 333,000) | 20 seconds | the same, with one Resonator more, and three others | 6 |
 
 Resonators go first to the players none is after. For a player more than four blocks above the ground, the others are
 Blazes: zombies and skeletons can't reach a flier. Against a team it rests less (see the table above).
@@ -2178,7 +2196,7 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
    what each chapter's pool holds, in play testing.
 8. **The Eternium Furnace:** built (see [The Eternium Furnace](#the-eternium-furnace)). Its recipe is a draft:
    five Eternium Ingots round a Netherite Furnace in the Eternal Forge.
-9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, shrug and call) and its nine weapons: their
+9. **Tuning Entropy's own attacks** (the slam, barrage, hand, beam, tower punch, shrug and call) and its nine weapons: their
    damage, cooldowns, durations and speeds, and how many constructs it calls, in play testing.
 10. **Where Entropy's creatures appear,** and how many: the Breach, the Fold, and anywhere else (the Archive?).
 

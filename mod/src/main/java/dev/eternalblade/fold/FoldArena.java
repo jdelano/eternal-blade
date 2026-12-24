@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
@@ -49,6 +51,8 @@ import org.jspecify.annotations.Nullable;
  * ({@link #WINDOW}); if any crystal is still lit when it closes, all four light again. Once all four are out the shield
  * falls. When Entropy is down to half its body, it draws on the crystals: they all light again and its shield comes
  * back, once. Its body stops at half until then, so no hit carries it past that point.
+ *
+ * <p>While Entropy stands, the towers' tops burn anyone who stays on them ({@link TowerTops}).
  *
  * <p>Every player in the Fold gets the state for the window's bar (see {@link FoldNet.State}).
  *
@@ -98,6 +102,7 @@ public final class FoldArena extends SavedData {
     private final Set<UUID> charted = new LinkedHashSet<>();
     /** Game time until which the finishing move plays ({@link Finisher}): no one in the Fold comes to harm. Not saved. */
     private long finisherUntil;
+    private final TowerTops tops = new TowerTops();
 
     private static final Codec<FoldArena> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("built", 0).forGetter(a -> a.built),
@@ -277,6 +282,7 @@ public final class FoldArena extends SavedData {
         recharged = false;
         defeated = false;
         strikers.clear();
+        tops.clear();
         for (int i = 0; i < CRYSTALS; i++) {
             FoldCrystal crystal = new FoldCrystal(level, i, generation, FoldBuilder.crystalAt(i));
             level.addFreshEntity(crystal);
@@ -350,6 +356,28 @@ public final class FoldArena extends SavedData {
         return Math.min(Math.min(at.x, FoldBuilder.SIZE - at.x), Math.min(at.z, FoldBuilder.SIZE - at.z));
     }
 
+    /** The tower a player has camped on top of the longest, a second at least; -1 if no one has. */
+    public int campedTower(ServerLevel level) {
+        return tops.camped(level);
+    }
+
+    /** The players on tower {@code tower}'s top. */
+    public List<ServerPlayer> onTower(ServerLevel level, int tower) {
+        return tops.on(level, tower);
+    }
+
+    /** The middle of tower {@code tower}'s top. */
+    public static Vec3 towerTop(int tower) {
+        return FoldBuilder.towerTop(tower);
+    }
+
+    /** Tower {@code tower} shakes: its crystal rattles and dust pours down its sides, but nothing breaks it. */
+    public void shakeTower(ServerLevel level, int tower) {
+        for (FoldCrystal crystal : level.getEntitiesOfClass(FoldCrystal.class, new AABB(BlockPos.containing(towerTop(tower))).inflate(4.0))) {
+            level.broadcastEntityEvent(crystal, FoldCrystal.SHAKE);
+        }
+    }
+
     /** {@code player} hit the arena's Entropy with the Blade: they get a Core when it falls. */
     public void struck(Entropy e, ServerPlayer player) {
         if (owns(e) && !defeated && strikers.add(player.getUUID())) setDirty();
@@ -360,7 +388,10 @@ public final class FoldArena extends SavedData {
         if (built == 0 || level.players().isEmpty()) return;
         long now = level.getGameTime();
         Entropy e = entropy(level);
-        if (!defeated && e != null && e.isAlive()) e.facing(level.getPlayers(p -> !p.isSpectator()).size());
+        if (!defeated && e != null && e.isAlive()) {
+            e.facing(level.getPlayers(p -> !p.isSpectator()).size());
+            tops.tick(level, e);
+        }
         if (!defeated && !recharged && e != null && e.isAlive() && e.getBody() <= e.getMaxBody() / 2.0F) {
             recharged = true;
             relight(level, Component.translatable("message.eternalblade.fold.recharge"));

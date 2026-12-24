@@ -46,6 +46,7 @@ public final class RelicEvents {
         bus.addListener(RelicEvents::onDeath);
         bus.addListener((PlayerEvent.PlayerLoggedInEvent event) -> showLocketCooldown(event.getEntity()));
         bus.addListener((PlayerEvent.PlayerRespawnEvent event) -> showLocketCooldown(event.getEntity()));
+        bus.addListener(RelicEvents::onChangedDimension);
         bus.addListener(RelicEvents::onGameEvent);
         bus.addListener(RelicEvents::onStruckByLightning);
         bus.addListener(RelicEvents::onBreakSpeed);
@@ -112,7 +113,17 @@ public final class RelicEvents {
         return left <= 0 || left > LOCKET_COOLDOWN ? 0 : (int) left;
     }
 
-    /** The cooldown sweep over the Locket's icon, which the game forgets when a player dies or logs out. */
+    /**
+     * A player's game starts its player over in another dimension, so it has to be told the Locket's timer again. The
+     * game's own teleport does that, but Corail Tombstone's (a grave's key) does without it, and the Locket looked ready
+     * to someone back at their grave when it wasn't.
+     */
+    private static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        event.getEntity().syncData(ModAttachments.LOCKET_READY);
+        showLocketCooldown(event.getEntity());
+    }
+
+    /** The cooldown sweep over the Locket's icon, which the game forgets when a player dies, logs out or changes dimension. */
     private static void showLocketCooldown(Player player) {
         int left = locketLeft(player);
         if (left > 0) player.getCooldowns().addCooldown(new ItemStack(Relic.LAST_BREATH_LOCKET.item()), left);
