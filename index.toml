@@ -94,7 +94,7 @@ hash = "a5c06cdb10a21761bd5dcc92a53908a34d4c63f825e3d192c2ad339b6ec6ebe0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_root_and_rot.json5"
-hash = "ff430cd1675401cd5df92de69c3fecd7436a16b5b916da2f60be2597731f4605"
+hash = "a06cb9e7cec953a50a60ecdf6dd07bf9cd7dfb5b97375d9022802d95ec623bad"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_shrouded_manor.json5"
@@ -158,7 +158,7 @@ hash = "4a4bac5d961a8b33ef6a0b88f567173e63f6d9e24d14f66128ac8b26d26f962c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "63e8a328abed583d0c887dc663207c44f49d66a85281b1cb34e26e4eaf97def0"
+hash = "c50e94b3ead3083b5ed3157d68b442a24691ea0e1e2d00bbdc837993264547fe"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"

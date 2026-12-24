@@ -558,7 +558,7 @@
 			id: "3455E4EEE7BF493B",
 			x: 19.25,
 			y: -1.5,
-			dependencies: ["566F268D7E82E936"],
+			dependencies: ["566F268D7E82E936", "0804A90E0AB59B13"],
 			icon: {
 				id: "undergarden:dreadrock",
 				count: 1
@@ -996,6 +996,14 @@
 					id: "67EBDF9B697D19FF",
 					type: "xp_levels",
 					xp_levels: 3
+				},
+				{
+					id: "41AA4FDA1940DA27",
+					type: "item",
+					item: {
+						id: "undergarden:forgotten_upgrade_smithing_template",
+						count: 1
+					}
 				}
 			]
 		},
@@ -1044,9 +1052,9 @@
 		},
 		{
 			id: "17F83FE9919DF841",
-			x: 26.5,
-			y: 7,
-			dependencies: ["5B8BA1F49F668EEC"],
+			x: 18.5,
+			y: 6,
+			dependencies: ["4E0E8AC7296A27C5"],
 			icon: {
 				id: "undergarden:forgotten_ingot",
 				count: 1
@@ -1082,6 +1090,48 @@
 					id: "31F5B9D01BEFCF86",
 					type: "xp_levels",
 					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "0804A90E0AB59B13",
+			x: 18.5,
+			y: 3,
+			dependencies: ["4E0E8AC7296A27C5"],
+			tasks: [
+				{
+					id: "612DEB4C53CE6E77",
+					type: "item",
+					item: {
+						id: "undergarden:forgotten_pickaxe",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "11273D1DDAC6F21B",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "46CD496388B5D65B",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "3FBDA437EC426F13",
+					type: "xp_levels",
+					xp_levels: 3
 				}
 			]
 		},
@@ -1893,7 +1943,7 @@
 			id: "3EF19D896DF821A4",
 			x: 28.75,
 			y: 7,
-			dependencies: ["17F83FE9919DF841"],
+			dependencies: ["5B8BA1F49F668EEC"],
 			tasks: [
 				{
 					id: "60EF36BBC4521190",
@@ -2225,8 +2275,8 @@
 		},
 		{
 			id: "45B70D1429A1FA1F",
-			x: 19,
-			y: 2.75,
+			x: 20.5,
+			y: 3.25,
 			dependencies: ["44A57F6F3CE1BF5C"],
 			optional: true,
 			tasks: [

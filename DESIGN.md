@@ -643,9 +643,15 @@ pickaxe before it, which takes the upper stick's place in the handle, with the l
 | Eternium | Forged from a dragonsteel pickaxe of any element (see [The Eternium tools](#the-eternium-tools)) |
 
 Chapter 2's Cloggrum Pickaxe and Utherium Pickaxe quests are on the main path now, since the diamond pickaxe (and so
-obsidian and the Nether) waits for them. Outside the line, and left as their mods have them: the golden pickaxe, Ice
-and Fire's silver and dragonbone pickaxes, Applied Energistics 2's quartz and fluix pickaxes, Stellaris's titanium one
-and Mystical Agriculture's Awakened Supremium.
+obsidian and the Nether) waits for them. So is the Forgotten Pickaxe quest, which The Depths waits for: dreadrock and
+rogdorium ore drop only for a forgotten or utherium pickaxe, and utherium takes rogdorium, so the forgotten one has to
+come first. It opens with The Catacombs, whose quest gives each player a Forgotten Tool Upgrade template, as only about
+one catacomb chest in four has one. The Forgotten Guardian's quest opens there too: FTB Quests doesn't count a kill made
+before its quest opens, and a catacomb has only one Guardian.
+
+Outside the line, and left as their mods have them: the golden pickaxe, Ice and Fire's silver and dragonbone pickaxes,
+Applied Energistics 2's quartz and fluix pickaxes, Stellaris's titanium one and Mystical Agriculture's Awakened
+Supremium.
 
 ### Breathing on the Moon
 
@@ -889,8 +895,9 @@ pellet, a charged pearl farm, sculk by a mob farm), so a player who builds them 
 square. But each one stands on its own reason (sea lanterns, Eyes of Ender, shulker boxes, experience) and never names
 the Codex or the Blend. Where it can, it hangs off the quest where the item first comes up rather than the vault, so it
 doesn't read as the vault's reward. The one exception is chapter 2's Forgotten Seeds, which John put on the main line
-before the vault, so they don't get forgotten: Resource Seeds, Cloggrum Seeds, the Forgotten Guardian, Forgotten
-Seeds, then the vault.
+before the vault, so they don't get forgotten: Resource Seeds, Cloggrum Seeds, Forgotten Seeds, then the vault. The
+Forgotten Guardian, whose nuggets the seeds take, was on that line too, but it has to come earlier
+(see [The pickaxe chain](#the-pickaxe-chain)).
 
 Every component is something a chapter teaches players to produce, so the Blend can be automated, not just
 scavenged. The companion mod's recipe:
@@ -914,7 +921,7 @@ Mystical Agriculture's plugin API): Forgotten Seeds are a Prosperity Seed Base w
 Forgotten Nuggets on the Infusion Altar, and eight Forgotten Essence in a ring make four nuggets, a nugget for every two
 essence, as each Blend takes one. Mystical Agriculture makes the crop, the seeds, the essence and the seeds' recipe
 itself, and draws them with its blank models tinted in the nuggets' teal; the essence's recipe is in
-`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes after the Forgotten Guardian, and the vault waits for
+`tools/gen/gen_data.py`. Chapter 2's Forgotten Seeds quest comes after Cloggrum Seeds, and the vault waits for
 it. It replaced the Gloomgourd,
 which grows wild all over the Undergarden.
 

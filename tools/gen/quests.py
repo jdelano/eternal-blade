@@ -510,8 +510,9 @@ ch.append(c)
 # Then the Catalyst lights the portal, and from the Undergarden lanes run right. Cloggrum along the top, to cloggrum
 # armor and on to utherium armor, which Petra's vault waits for. Utherium below it: clusters from the ore, then down into
 # the Depths for dreadrock and rogdorium, the Infuser, and purified crystals. The Censer's own parts below that: regalium
-# and ditchbulb paste. The catacombs and the Schematic run under them to the Censer. Along the very bottom, the seeds:
-# resource seeds to Cloggrum Seeds (which the Censer takes), the Forgotten Guardian and Forgotten Seeds, into the vault.
+# and ditchbulb paste. The catacombs run under them, to the Schematic and on to the Censer, with the Forgotten Pickaxe
+# above it (the Depths wait for that) and the Forgotten Guardian below. Along the very bottom, the seeds: resource seeds
+# to Cloggrum Seeds (which the Censer takes) and Forgotten Seeds, into the vault.
 # The Censer's Energy Tablet needs no line of its own: the jetpack, and so the whole Undergarden, already waits for one.
 c = chapter(2, "chapter_2_root_and_rot", "Root and Rot", "Petra Quill's vault, deep in the Undergarden's rot.", EB + "purity_censer")
 opening(c, 2, "chapter_1_salt_and_iron/vault", "Petra Quill", [
@@ -557,7 +558,7 @@ c.q("utherium_armor", 26.25, -3, "Utherium Armor", [
     [item("undergarden:utherium_helmet"), item("undergarden:utherium_chestplate"), item("undergarden:utherium_leggings"), item("undergarden:utherium_boots")],
     deps=["cloggrum_armor", "utherium"], rewards=[levels(3)])
 c.q("utherium_pickaxe", 26.25, -6, "Utherium Pickaxe", [
-    "Three Utherium Crystals over your cloggrum pickaxe, or over a forgotten one, a stick under it. The diamond pickaxe is made from this one."],
+    "Three Utherium Crystals over your forgotten pickaxe, or over a cloggrum one, a stick under it. The diamond pickaxe is made from this one."],
     [item("undergarden:utherium_pickaxe")], deps=["utherium_sword"], rewards=[levels(2)])
 c.q("utherium_sword", 26.25, -4.5, "Utherium Sword", [
     "Two Utherium Crystals over the cloggrum sword, or over a forgotten one. Utherium cuts deepest into rotspawn, so carry it into the rot."],
@@ -568,10 +569,10 @@ c.q("utheric", 17.5, -1.5, "Utherium Ore", [
     "Red crystal glints in the depthrock: utherium ore. It drops Utheric Clusters, which are no use until they're purified."],
     [item("undergarden:utheric_cluster", 4)], deps=["undergarden"], rewards=[levels(1)])
 c.q("depths", 19.25, -1.5, "The Depths", [
-    "Purifying takes rogdorium, and rogdorium lies below the Undergarden's floor. Dig down through the dreadrock at the bottom of the world into the Depths.",
+    "Purifying takes rogdorium, and rogdorium lies below the Undergarden's floor. Dig down through the dreadrock at the bottom of the world into the Depths, and take your forgotten pickaxe: a lesser one breaks dreadrock and its ores, but gets nothing from them.",
     "",
     "The rotspawn are thickest there, their hits spread the Utheric Infection, and the air itself carries it: it builds the longer you stay, and once it builds far enough it starts to hurt. Get what you need and get out. The Infuser takes six dreadrock."],
-    [item("undergarden:dreadrock", 6)], deps=["utheric"], rewards=[levels(2)], icon="undergarden:dreadrock")
+    [item("undergarden:dreadrock", 6)], deps=["utheric", "forgotten_pickaxe"], rewards=[levels(2)], icon="undergarden:dreadrock")
 c.q("rogdorium", 21, -1.5, "Rogdorium", ["Rogdorium ore grows in the Depths' dreadrock. Each crystal purifies one cluster, and the Infuser takes one more."],
     [item("undergarden:rogdorium", 4)], deps=["depths"], rewards=[levels(2)])
 c.q("infuser", 22.75, -1.5, "The Infuser", [
@@ -592,9 +593,9 @@ c.q("paste", 17.5, 1.5, "Ditchbulb Paste", [
     [item("undergarden:ditchbulb_paste", 2)], deps=["undergarden"], rewards=[levels(1)])
 
 # The seeds run along the bottom to the vault (John's layout): Mystical Agriculture's first resource seeds, then the
-# pack's own Cloggrum Seeds, which the Censer takes two of, the Forgotten Guardian, and Forgotten Seeds grown from its
-# nuggets, which the vault waits for. Cloggrum comes before the seeds in play, as they take cloggrum ingots, and the
-# catacombs before the Guardian, but lines from either would cross the whole Undergarden.
+# pack's own Cloggrum Seeds, which the Censer takes two of, and Forgotten Seeds, which the vault waits for. Cloggrum
+# comes before the seeds in play, as they take cloggrum ingots, and the Forgotten Guardian before Forgotten Seeds, which
+# take its nuggets, but lines from either would cross the whole Undergarden.
 c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
     "Cloggrum grows too. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four cloggrum ingots on the pedestals, makes Cloggrum Seeds: a first-tier crop, planted and grown like the others. Eight Cloggrum Essence make six cloggrum ingots.",
     "",
@@ -615,11 +616,20 @@ c.q("catacombs", 16.5, 4.5, "The Catacombs", [
     icon="undergarden:cracked_depthrock_bricks")
 c.q("schematic", 18.5, 4.5, "The Censer's Schematic", ["Petra's plans are in one of the catacombs' chests. About half of them hold it; search them all."],
     [item(EB + "schematic_purity_censer")], deps=["catacombs"], rewards=[levels(3)], shape="diamond")
-c.q("guardian", 26.5, 7, "The Forgotten Guardian", [
+# The Guardian and the forgotten pickaxe open with the catacombs. The Guardian's quest can't wait for anything else: FTB
+# Quests doesn't count a kill made before its quest opens, and a catacomb has only one Guardian. The pickaxe comes before
+# the Depths, as dreadrock and rogdorium ore drop only for a forgotten or utherium pickaxe, and utherium takes rogdorium.
+# It takes a cloggrum pickaxe too, but a line from that would cross half the Undergarden's quests.
+c.q("guardian", 18.5, 6, "The Forgotten Guardian", [
     "A hulking guardian keeps watch in one of the catacombs' tunnels, and hits hard. It drops Forgotten Nuggets; nine make a Forgotten Ingot.",
     "",
-    "At a smithing table, a Forgotten Tool Upgrade template and a Forgotten Ingot turn a cloggrum sword, axe, battleaxe, pickaxe, shovel, hoe or spear into its forgotten version. About one catacomb chest in four holds a template, and seven diamonds around a template and a depthrock make two. A forgotten sword still goes on to utherium, as a cloggrum one does."],
-    [kill("undergarden:forgotten_guardian")], deps=["cloggrum_seeds"], rewards=[levels(5)], icon="undergarden:forgotten_ingot")
+    "At a smithing table, a Forgotten Tool Upgrade template and a Forgotten Ingot turn a cloggrum sword, axe, battleaxe, pickaxe, shovel, hoe or spear into its forgotten version. The Catacombs quest gives you a template, about one catacomb chest in four holds another, and seven diamonds around a template and a depthrock make two. A forgotten sword still goes on to utherium, as a cloggrum one does."],
+    [kill("undergarden:forgotten_guardian")], deps=["catacombs"], rewards=[levels(5)], icon="undergarden:forgotten_ingot")
+c.q("forgotten_pickaxe", 18.5, 3, "Forgotten Pickaxe", [
+    "The Depths are dreadrock, and only a forgotten or utherium pickaxe gets anything from it. Utherium takes rogdorium, which lies in that same dreadrock, so the forgotten pickaxe comes first.",
+    "",
+    "The Forgotten Guardian in the catacombs drops Forgotten Nuggets, and nine make a Forgotten Ingot. At a smithing table, put the ingot with your cloggrum pickaxe and a Forgotten Tool Upgrade template, like the one The Catacombs quest gives you."],
+    [item("undergarden:forgotten_pickaxe")], deps=["catacombs"], rewards=[levels(3)])
 
 # Mekanism: storing power, a column in from the journal so its line down to Mystical Agriculture passes clear
 c.q("alloy", 1.75, 3.25, "Infused Alloy", [
@@ -714,7 +724,7 @@ c.q("forgotten_seeds", 28.75, 7, "Forgotten Seeds", [
     "Forgotten metal upgrades cloggrum tools, and you'll find more uses for it before long. The Forgotten Guardian drops its nuggets and the catacombs' chests hold a few, but there's one Guardian to a catacomb, and it doesn't come back.",
     "",
     "So grow them. A Prosperity Seed Base on the Infusion Altar, with four Inferium Essence and four Forgotten Nuggets on the pedestals, makes Forgotten Seeds. Plant them on farmland like any resource seed: eight Forgotten Essence in a ring make four nuggets."],
-    [item("mysticalagriculture:forgotten_seeds")], deps=["guardian"], rewards=[levels(3)])
+    [item("mysticalagriculture:forgotten_seeds")], deps=["cloggrum_seeds"], rewards=[levels(3)])
 # Mystical Agriculture's start, along the bottom (John's layout): the ores to inferium seeds and an essence farm, and the
 # seed base to the Infusion Altar, which meet in the first resource seeds, and those lead on to Cloggrum Seeds by the
 # Censer. The armor it leads to comes in chapter 5.
@@ -742,7 +752,7 @@ c.q("altar", 5.25, 7.75, "The Infusion Altar", [
 c.q("first_seeds", 7, 7, "Resource Seeds", [
     "A first-tier seed is a Prosperity Seed Base on the altar, with four Inferium Essence and four of what it grows on the pedestals: logs for wood seeds, stone for stone seeds. Dirt, ice and deepslate seeds are made the same way. Plant them on farmland, as the inferium seeds are."],
     [item("mysticalagriculture:wood_seeds"), item("mysticalagriculture:stone_seeds")], deps=["farm", "altar"], rewards=[levels(3)])
-c.q("gloomgourds", 19, 2.75, "Gloomgourds", [
+c.q("gloomgourds", 20.5, 3.25, "Gloomgourds", [
     "Gloomgourds grow wild across the Undergarden, and one crafts into four seeds. Plant them on farmland like pumpkins, with room beside the stem for the gourd."],
     [item("undergarden:gloomgourd", 64)], deps=["paste"], optional=True, rewards=[levels(5)])
 # Pipez, for moving items, fluids and power. Optional.
@@ -3028,6 +3038,11 @@ TABLES = [
 # Each quest's rewards: something that helps with what comes next (usually a little more of what the quest asked for, or
 # the next thing you'll want), Meridian Marks, and the experience levels set where the quest is written.
 # key: (marks, gift, ...); a gift is an item id, or (id, count) or (id, count, components).
+# Gifts added since the pack's release go in ADDED_GIFTS, after a quest's other rewards: reward IDs go by position, so
+# anywhere else a new one would take the ID of one that players in a running world have already claimed.
+ADDED_GIFTS = {
+    ("chapter_2_root_and_rot", "catacombs"): ["undergarden:forgotten_upgrade_smithing_template"],
+}
 REWARDS = {
     "prologue": {
         "copper_sword": (2, ("minecraft:copper_ingot", 4)), "copper_pickaxe": (1, ("minecraft:torch", 8)), "bow": (1, ("minecraft:arrow", 16)),
@@ -3106,7 +3121,7 @@ REWARDS = {
         "infuser": (3, ("undergarden:utheric_cluster", 4)), "utherium": (3, ("undergarden:rogdorium", 4)),
         "underbeans": (2, ("undergarden:rogdorium_infused_underbeans", 4)),
         "regalium": (3, ("minecraft:gold_ingot", 3)), "paste": (2, ("undergarden:ditchbulb_paste", 2)),
-        "catacombs": (5, potion("healing", 2)), "schematic": (5, ("undergarden:cloggrum_ingot", 2)), "guardian": (5, ("undergarden:forgotten_nugget", 4)),
+        "catacombs": (5, potion("healing", 2)), "forgotten_pickaxe": (3, ("minecraft:torch", 32)), "schematic": (5, ("undergarden:cloggrum_ingot", 2)), "guardian": (5, ("undergarden:forgotten_nugget", 4)),
         "energy_tablet": (2, ("minecraft:gold_ingot", 3)), "energy_cube": (3, ("mekanism:basic_universal_cable", 8)),
         "wind": (2, ("mekanism:ingot_osmium", 3)),
         "relic": (20, ("minecraft:golden_apple", 2)), "vault": (25,), "gloomgourds": (5, ("minecraft:bone_meal", 16)),
@@ -3321,7 +3336,8 @@ def pay_out():
             marks, *gifts = table[q["key"]]
             extra = [give(g) if isinstance(g, str) else give(*g) for g in gifts] + [give(COIN, marks)]
             xp = [r for r in q["rewards"] if r[0]["type"] == "xp_levels"]
-            q["rewards"] = [r for r in q["rewards"] if r[0]["type"] != "xp_levels"] + extra + xp
+            added = [give(g) if isinstance(g, str) else give(*g) for g in ADDED_GIFTS.get((c.key, q["key"]), [])]
+            q["rewards"] = [r for r in q["rewards"] if r[0]["type"] != "xp_levels"] + extra + xp + added
             total += marks
     return total
 
@@ -3382,9 +3398,10 @@ with open(os.path.join(qdir, "lang/en_us/file.json5"), "w") as f:
 EVERYDAY = {"minecraft:apple", "minecraft:paper", "minecraft:book", "minecraft:bucket", "#minecraft:boats", "minecraft:melon_slice",
             "minecraft:glistering_melon_slice", "minecraft:golden_carrot", "minecraft:potion", "minecraft:flint_and_steel"}
 # Things found only in chests (or, for the elytra, a frame Lootr can turn into one). A chest holds back anything on these
-# lists until the player has held one (story/Unlocks in the mod), so on them nobody could ever get their first.
+# lists until the player has held one (story/Unlocks in the mod), so on them nobody could ever get their first. The
+# forgotten pickaxe can be made, but the Undergarden's depleted mines give one to whoever hasn't yet, so it's left out too.
 CHEST_ONLY = {"minecraft:heart_of_the_sea", "minecraft:netherite_upgrade_smithing_template", "minecraft:elytra",
-              "minecraft:ward_armor_trim_smithing_template"}
+              "minecraft:ward_armor_trim_smithing_template", "undergarden:forgotten_pickaxe"}
 # Things no quest asks for that the Exchange also keeps back (see its offers).
 LATER_FINDS = {5: ["minecraft:enchanted_golden_apple"]}
 def story_chapter(c):
