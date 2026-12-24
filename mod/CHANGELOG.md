@@ -4,6 +4,15 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 0.3.3 (Alpha)
+
+**Changes**
+
+- The towers in the Outer Fold have floors of sandy gold tiles, softly lit, so each one stands out from the dark walls and
+  the steps up to it.
+- Their steps are real stairs now, so you can walk up without jumping.
+- Towers you've already found get both the next time you go near them. Their chests stay as you left them.
+
 ## 0.3.2 (Alpha)
 
 **New**

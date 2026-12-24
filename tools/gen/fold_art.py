@@ -3,6 +3,8 @@ violet cracks, here as the blocks the arena is built of, and the light of the fi
 
 - Fold Stone: rough dark stone; its cracks are a second, see-through texture the model lights at full brightness.
 - Fold Stone Bricks: the same stone cut into blocks, glowing in a few of its joints.
+- Fold Tiles: the towers' floors. Sandy gold tiles, two shades in a check, with glowing gold studs where they meet: the one
+  warm, light thing among all that violet. The model lights the tiles a little too, or the violet sky would turn them pink.
 - Fold Rift: the stone split wide open, cracks of light from its middle to each edge.
 - Sealed Eternium Frame: an Eternium block (eternium_art.py) with a violet seal round its edge.
 - The Fold Gate's Eternium Frame and Controller: the Eternium block's rim round a dark recess, a pale blue seam inside
@@ -108,6 +110,34 @@ def fold_bricks(rng):
                     gp[x, y] = VIOLET[2 + (x + y) % 2] + (255,)
             elif y % 4 == 0 or sx % 8 == 0:
                 bp[x, y] = tone(bp[x, y], 1.18)  # the top and left edges of each block catch the light
+    return base, glow
+
+
+# Yellower than they look in the Outer Fold, whose violet light takes some of it away.
+SAND = ((182, 156, 92), (206, 180, 112), (224, 200, 134), (240, 222, 164))
+GOLD = ((112, 78, 34), (244, 178, 66), (255, 226, 140))
+
+
+def fold_tiles(rng):
+    """Four tiles to a block, their edges catching the light, bronze joints between and a gold stud on every other crossing."""
+    base, glow = clear(), clear()
+    bp, gp = base.load(), glow.load()
+    for y in range(N):
+        for x in range(N):
+            tx, ty = x % 8, y % 8
+            if tx == 7 or ty == 7:
+                bp[x, y] = tone(GOLD[0], 0.82 + rng.uniform(-0.05, 0.05))
+                continue
+            t = 2 if (x // 8 + y // 8) % 2 else 1
+            if tx == 0 or ty == 0: t += 1
+            elif tx == 6 or ty == 6: t -= 1
+            bp[x, y] = tone(SAND[max(0, min(3, t))], 1 + rng.uniform(-0.035, 0.035))
+    for cx, cy in ((7, 7), (15, 15)):
+        for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = ((cx + dx) % N, (cy + dy) % N)
+            c = GOLD[1 if dx or dy else 2]
+            bp[q] = c + (255,)
+            gp[q] = c + (255,)
     return base, glow
 
 
@@ -379,6 +409,9 @@ def draw(root):
         base, glow = make(rng)
         base.save(os.path.join(root, f"block/{name}.png"))
         glow.save(os.path.join(root, f"block/{name}_glow.png"))
+    base, glow = fold_tiles(random.Random(1111))
+    base.save(os.path.join(root, "block/fold_tiles.png"))
+    glow.save(os.path.join(root, "block/fold_tiles_glow.png"))
     sealed_frame(root).save(os.path.join(root, "block/sealed_eternium_frame.png"))
     gate_block(FRAME_RECESS).save(os.path.join(root, "block/eternium_frame.png"))
     controller, lit = gate_block(CONTROLLER_RECESS, CONTROLLER_GLOW)

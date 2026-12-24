@@ -1644,6 +1644,12 @@ empty space round it. *Built, not yet seen in game* (`fold/OuterFold.java`, `Out
 - **Falling:** whoever falls out of the bottom is put back on the landing, unhurt, with everything they carry.
 - **The ground:** islands and ruins are Fold Stone and its bricks, which can't be broken, so the ruins can't be mined for
   their frames. Players bring their own blocks, or fly.
+- **The towers' floors and stairs** (John's ask, built in 0.3.3, not yet seen in game): the spire, the citadel's keep, the
+  gatehouse and the small tower have floors of **Fold Tiles**, sandy gold against all the violet, and their steps are stairs.
+  The generator checks that every floor can be walked to without a jump. The tiles' model lights them a little
+  (`TILES_LIT` in `gen_data.py`), because the violet sky turns anything pale pink. Neither block can be broken. Ruins that
+  were already there get theirs as they load (`OuterFold.touchUp`), which only ever swaps the Fold's own stone, so
+  a redrawn ruin has to keep its size and its blocks where they were.
 - **The ruins,** eight of them in three kinds, about one every nine chunks each way; one with no island near it hangs in the
   void on ground of its own. Lootr gives each player their own chests:
 

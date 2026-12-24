@@ -4,8 +4,12 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.entropy.EntropyMonster;
 import dev.eternalblade.mixin.world.BaseSpawnerAccessor;
 import dev.eternalblade.registry.ModAttachments;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.Registries;
@@ -17,10 +21,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -36,6 +46,8 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>The large ruins have spawners besides their guards ({@link #onSpawnerMob}), until players break them.
  *
+ * <p>Ruins built before their towers had tiled floors and stairs get them the next time they load ({@link #touchUp}).
+ *
  * <p>Whoever falls out of the bottom lands back at the landing, unhurt.
  */
 public final class OuterFold {
@@ -48,6 +60,9 @@ public final class OuterFold {
     private static final double ABOUT = 48.0;
     /** How long a spawner waits before it tries again when there are enough about, in ticks. */
     private static final int WAIT = 200;
+
+    /** Chunks with some of a ruin in them that have loaded, and might have been built before the ruin was last redrawn. */
+    private static final Queue<ChunkPos> TO_TOUCH_UP = new ConcurrentLinkedQueue<>();
 
     private OuterFold() {}
 
@@ -109,8 +124,37 @@ public final class OuterFold {
         if (event.getSpawner() != null) ((BaseSpawnerAccessor) event.getSpawner()).eternalblade$setSpawnDelay(WAIT);
     }
 
+    /** Notes a chunk with some of a ruin in it as it loads: chunk loading isn't the moment to touch the world, so it waits. */
+    static void onChunkLoad(ChunkEvent.Load event) {
+        if (event.isNewChunk() || !(event.getLevel() instanceof ServerLevel level) || !is(level)) return;
+        for (Map.Entry<Structure, LongSet> ruins : event.getChunk().getAllReferences().entrySet()) {
+            if (ruins.getKey() instanceof OuterRuin && !ruins.getValue().isEmpty()) {
+                TO_TOUCH_UP.add(event.getChunk().getPos());
+                return;
+            }
+        }
+    }
+
+    static void onServerStopped(ServerStoppedEvent event) {
+        TO_TOUCH_UP.clear();
+    }
+
+    /** Brings the ruins in the chunks that have loaded up to date, a chunk a tick ({@link OuterRuin.Piece#touchUp}). */
+    private static void touchUp(ServerLevel level) {
+        ChunkPos chunk = TO_TOUCH_UP.poll();
+        if (chunk == null || level.getChunkSource().getChunkNow(chunk.x(), chunk.z()) == null) return;
+        for (StructureStart start : level.structureManager().startsForStructure(chunk, structure -> structure instanceof OuterRuin)) {
+            for (StructurePiece piece : start.getPieces()) {
+                if (!(piece instanceof OuterRuin.Piece ruin)) continue;
+                int changed = ruin.touchUp(level, chunk);
+                if (changed > 0) EternalBlade.LOGGER.info("Tiled the floors and laid the stairs of an older ruin in the Outer Fold, in chunk {}: {} blocks", chunk, changed);
+            }
+        }
+    }
+
     /** Catches whoever has fallen out of the bottom, and puts them back on the landing. */
     static void tick(ServerLevel level) {
+        touchUp(level);
         int floor = level.getMinY() - CATCH;
         for (ServerPlayer player : List.copyOf(level.players())) {
             if (player.getY() >= floor || player.isSpectator() || !player.isAlive()) continue;

@@ -81,10 +81,21 @@ def noise_settings():
 
 # --- The ruins, drawn on a canvas. y 0 is the ground's top layer; x and z are measured from the middle.
 S, B, R, F = ("eternalblade:fold_stone", "eternalblade:fold_bricks", "eternalblade:fold_rift", "eternalblade:sealed_eternium_frame")
+# The floors of the towers: sandy gold tiles, so each one stands out from the dark walls and the stair up to it.
+T = "eternalblade:fold_tiles"
+STAIRS = "eternalblade:fold_brick_stairs"
 AIR = None
 AMETHYST = "minecraft:amethyst_block"
 CLUSTER = ("minecraft:amethyst_cluster", {"facing": "up", "waterlogged": "false"})
 ROD = ("minecraft:end_rod", {"facing": "up"})
+# The four ways a stair can climb, each the next one clockwise: x grows to the east, z to the south.
+WAYS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
+CLOCKWISE = {"north": "east", "east": "south", "south": "west", "west": "north"}
+COUNTER = {b: a for a, b in CLOCKWISE.items()}
+
+
+def is_stair(block):
+    return isinstance(block, tuple) and block[0] == STAIRS
 
 
 class Ruin:
@@ -92,7 +103,7 @@ class Ruin:
 
     def __init__(self, name, radius, seed):
         self.name, self.radius, self.random = name, radius, random.Random(seed)
-        self.blocks, self.nbt, self.guards = {}, {}, []
+        self.blocks, self.nbt, self.guards, self.climbs = {}, {}, [], []
         self.ground()
 
     def set(self, x, y, z, block):
@@ -142,6 +153,47 @@ class Ruin:
             self.set(x, y + h, z, B)
         if cap:
             self.set(x, y + height, z, cap)
+
+    def stair(self, x, y, z, way):
+        """Turns the cut stone at (x, y, z) into a stair that climbs {@code way}. It only ever replaces a block that's
+        there: a ruin drawn before there were stairs gets them in place (OuterRuin.Piece.touchUp)."""
+        assert self.blocks.get((x, y, z)) in (B, T), (self.name, x, y, z, self.blocks.get((x, y, z)))
+        self.set(x, y, z, (STAIRS, {"facing": way, "half": "bottom", "shape": "straight", "waterlogged": "false"}))
+
+    def climb(self, steps, way):
+        """Makes a flight of {@code steps} walkable: each of them with the step before it a block down behind it becomes
+        a stair. {@code way} gives the way the flight runs at (x, z), as a unit vector; round a bend a step has lower
+        ones on two sides, and faces whichever is more nearly behind it."""
+        top = [(x, y, z) for x, y, z in steps if (x, y + 1, z) not in self.blocks]
+        turn = {}
+        for x, y, z in top:
+            ux, uz = way(x, z)
+            behind = [(ux * dx + uz * dz, name) for name, (dx, dz) in WAYS.items()
+                      if (x - dx, y - 1, z - dz) in self.blocks and (x - dx, y, z - dz) not in self.blocks]
+            if behind and max(behind)[0] > 0.3:
+                turn[(x, y, z)] = max(behind)[1]
+        for at, name in turn.items():
+            self.stair(*at, name)
+
+    def join_stairs(self):
+        """Gives each stair the shape the game would, from the stairs before and behind it (StairBlock.getStairsShape)."""
+        def facing(x, y, z):
+            block = self.blocks.get((x, y, z))
+            return block[1]["facing"] if is_stair(block) else None
+        for (x, y, z), block in list(self.blocks.items()):
+            if not is_stair(block):
+                continue
+            way, shape = block[1]["facing"], "straight"
+            dx, dz = WAYS[way]
+            def free(side):
+                return facing(x + WAYS[side][0], y, z + WAYS[side][1]) != way
+            across = (CLOCKWISE[way], COUNTER[way])
+            behind, front = facing(x + dx, y, z + dz), facing(x - dx, y, z - dz)
+            if behind in across and free(COUNTER[COUNTER[behind]]):
+                shape = "outer_left" if behind == COUNTER[way] else "outer_right"
+            elif front in across and free(front):
+                shape = "inner_left" if front == COUNTER[way] else "inner_right"
+            self.blocks[(x, y, z)] = (STAIRS, {**block[1], "shape": shape})
 
     def chest(self, x, y, z, facing, loot):
         self.set(x, y, z, ("minecraft:chest", {"facing": facing, "type": "single", "waterlogged": "false"}))
@@ -232,6 +284,58 @@ class Ruin:
             assert any(abs(wx - x) + abs(wz - z) <= 2 and -1 <= wy - y <= 1 for wx, wy, wz in walked), \
                 f"{self.name}: nobody can walk to the chest at {(x, y, z)}"
 
+        strolled = self.stroll() if self.climbs else ()
+        for x, y, z in self.climbs:
+            assert (x * 4 + 2, y * 2, z * 4 + 2) in strolled, f"{self.name}: getting to {(x, y, z)} takes a jump"
+
+    def stroll(self):
+        """Everywhere a player can walk from the rim without jumping, in quarters of a block across and halves up: they
+        step up half a block, and need the room they stand in, 0.6 wide and 1.8 tall."""
+        def solid(hx, h, hz):  # whether the half block there is filled
+            block = self.blocks.get((hx // 2, h // 2, hz // 2))
+            if block is None:
+                return False
+            if not isinstance(block, tuple):
+                return True
+            if block[0] != STAIRS:
+                return block[0] not in ("eternalblade:fold_portal", "minecraft:amethyst_cluster")
+            if h % 2 == 0:
+                return True
+            way, shape = block[1]["facing"], block[1]["shape"]
+            def high(name):  # the half of the stair toward that side
+                dx, dz = WAYS[name]
+                return (hx % 2 == (dx > 0)) if dx else (hz % 2 == (dz > 0))
+            if shape == "straight":
+                return high(way)
+            side = high(COUNTER[way] if shape.endswith("left") else CLOCKWISE[way])
+            return high(way) and side if shape.startswith("outer") else high(way) or side
+        def under(qx, qz):  # the half blocks across that a player at that quarter stands over
+            return [(hx, hz) for hx in range((qx * 5 - 6) // 10, (qx * 5 + 5) // 10 + 1) for hz in range((qz * 5 - 6) // 10, (qz * 5 + 5) // 10 + 1)]
+        def room(at, h, top):
+            return not any(solid(hx, i, hz) for hx, hz in at for i in range(h, top))
+        spots = [(x * 4 + 2, 2, z * 4 + 2) for x, y, z in self.blocks if y == 0 and math.hypot(x, z) > self.radius - 3 and (x, 1, z) not in self.blocks]
+        spots = [(qx, h, qz) for qx, h, qz in spots if room(under(qx, qz), h, h + 4)]
+        seen, reach, floor = set(spots), self.radius * 4 + 4, -self.depth() * 2
+        while spots:
+            qx, h, qz = spots.pop()
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                x, z = qx + dx, qz + dz
+                at = under(x, z)
+                if abs(x) > reach or abs(z) > reach:
+                    continue
+                if room(at, h, h + 4):
+                    to = h
+                    while to > floor and room(at, to - 1, to):
+                        to -= 1
+                elif room(at, h + 1, h + 5) and room(under(qx, qz), h + 1, h + 5):
+                    to = h + 1
+                else:
+                    continue
+                if to > floor and (x, to, z) not in seen:
+                    seen.add((x, to, z))
+                    spots.append((x, to, z))
+        return seen
+
     def walk(self):
         """Everywhere a player on foot can stand, coming in from the rim: a block up at a jump, up to three down."""
         def free(x, y, z):
@@ -274,6 +378,7 @@ def small_tower():
     """The stump of a watchtower: a door, a few steps up the inside, the chest on what's left of its floor."""
     c = Ruin("small_tower", 8, 23)
     c.box(-3, 0, -3, 3, 0, 3, B)
+    c.box(-2, 0, -2, 2, 0, 2, T)
     for y in range(1, 9):
         for i in range(-3, 4):
             for x, z in ((i, -3), (i, 3), (-3, i), (3, i)):
@@ -283,8 +388,10 @@ def small_tower():
     # Steps along the west and north walls, up to a half floor over the east side.
     for i, (x, z) in enumerate(((-2, 1), (-2, 0), (-2, -1), (-2, -2))):
         c.box(x, 1, z, x, 1 + i, z, B)
-    c.box(-1, 4, -2, 2, 4, -1, B)
-    c.box(1, 4, -2, 2, 4, 2, B)
+        c.stair(x, 1 + i, z, "north")
+    c.box(-1, 4, -2, 2, 4, -1, T)
+    c.box(1, 4, -2, 2, 4, 2, T)
+    c.climbs.append((1, 5, 0))
     c.chest(2, 5, 1, "west", "outer_ruin_small")
     c.set(2, 5, -2, CLUSTER)
     c.crumble(5, 8, 0.85)
@@ -380,6 +487,7 @@ def mid_gatehouse():
     for side in (-1, 1):
         x0, x1 = sorted((side * 3, side * 9))
         c.box(x0, 0, -3, x1, 0, 3, B)
+        c.box(side * 4, 0, -2, side * 8, 0, 2, T)
         for y in range(1, 13):
             for x in range(x0, x1 + 1):
                 for z in range(-3, 4):
@@ -390,10 +498,15 @@ def mid_gatehouse():
         steps = [(8, 2), (8, 1), (8, 0), (8, -1), (8, -2), (7, -2), (6, -2)]
         for i, (x, z) in enumerate(steps):
             c.box(side * x, 1, z, side * x, 1 + i, z, B)
-        c.box(side * 4, 7, -2, side * 5, 7, 2, B)
+            # The first is stepped onto from beside it, off the tower's floor; a flight only climbs the way it faces.
+            c.stair(side * x, 1 + i, z, ("east" if side > 0 else "west") if i == 0 else "north" if x == 8 else "west" if side > 0 else "east")
+        c.box(side * 4, 7, -2, side * 5, 7, 2, T)
+        c.climbs.append((side * 4, 8, 0))
         c.box(side * 3, 8, -1, side * 3, 10, 1, AIR)
     c.box(-3, 6, -2, 3, 7, 2, B)
     c.box(-2, 6, -1, 2, 6, 1, B)
+    c.box(-3, 7, -1, 3, 7, 1, T)
+    c.climbs.append((1, 8, 0))
     for x in range(-2, 3, 2):
         c.set(x, 8, -2, B); c.set(x, 8, 2, B)
     c.set(0, 7, 0, R)
@@ -428,19 +541,25 @@ def large_citadel():
         c.set(tx, height + 1, tz, R)
     # The keep: two floors and a roof, steps from the court up its south face, and from each floor to the next inside.
     c.box(-7, 0, -9, 7, 0, 5, B)
+    c.box(-6, 0, -8, 6, 0, 4, T)
     for y in range(1, 15):
         for x in range(-7, 8):
             for z in range(-9, 6):
                 if x in (-7, 7) or z in (-9, 5):
                     c.set(x, y, z, R if y in (6, 12) and (abs(x) == 7 and z in (-9, 5) or x == 0) else B)
     for y in (7, 14):
-        c.box(-6, y, -8, 6, y, 4, B)
+        c.box(-6, y, -8, 6, y, 4, T)
     c.box(-1, 1, 5, 1, 3, 5, AIR)
     # Steps along a wall, turning along the north one, the floor over them open: up the west side, then up the east.
     for level, side in ((0, -1), (7, 1)):
         c.box(side * 6, level + 7, -8, side * 5, level + 7, 4, AIR)
         for i, z in enumerate((3, 1, -1, -3, -5, -7)):
             c.box(side * 6, level + 1, z, side * 5, level + 1 + i, z - 1, B)
+            for x in (5, 6):
+                c.stair(side * x, level + 1 + i, z, "north")
+        for z in (-8, -7):  # and off the last step onto the floor
+            c.stair(side * 4, level + 7, z, "east" if side < 0 else "west")
+        c.climbs.append((0, level + 8, 0))
     for x in (-7, 7):
         for z in (-9, 5):
             c.box(x, 15, z, x, 17, z, B); c.set(x, 18, z, R)
@@ -472,6 +591,7 @@ def large_spire():
     top = 33
     c.disc(0, 14.4, B, inner=12.6)
     c.disc(0, 10.4, B)
+    c.disc(0, 7.9, T)
     for y in range(1, top + 1):
         outer = 9.4 if y > 3 else 10.4
         c.disc(y, outer, R if y % 11 == 6 else B, inner=7.9)
@@ -481,9 +601,8 @@ def large_spire():
             c.set(round(math.cos(a) * 10.6), y, round(math.sin(a) * 10.6), B)
     # The stair: a step up every three blocks along the wall, eleven to a turn; each floor is open over it.
     for floor in (11, 22, top):
-        c.disc(floor, 5.0 if floor < top else 7.9, B)
-        c.disc(floor, 5.0 if floor < top else 7.9, S, inner=3.0)
-    steps = 33
+        c.disc(floor, 5.0 if floor < top else 7.9, T)
+    steps, flight = 33, set()
     for i in range(steps * 8):
         t = i / 8.0
         a = math.pi / 2 + 0.35 + t / 11.0 * 2 * math.pi
@@ -492,10 +611,14 @@ def large_spire():
             x, z = round(math.cos(a) * r), round(math.sin(a) * r)
             if 4.95 < math.hypot(x, z) <= 7.95:
                 if y <= top:
-                    c.set(x, y, z, B)
+                    # The step level with a floor is a landing, and tiled like it.
+                    c.set(x, y, z, T if y in (11, 22, top) else B)
+                    flight.add((x, y, z))
                 for clear in range(1, 4):
                     if y + clear <= top and c.blocks.get((x, y + clear, z)) not in (None,) and y + clear in (11, 22, top):
                         c.set(x, y + clear, z, AIR)
+    c.climb(flight, lambda x, z: (-z / math.hypot(x, z), x / math.hypot(x, z)))
+    c.climbs += [(3, 12, 0), (3, 23, 0), (3, top + 1, 0)]
     # Landings, so each floor can be stepped onto from the stair.
     c.box(-1, 1, 8, 1, 3, 11, AIR)
     for y in (6, 17, 28):
@@ -535,6 +658,7 @@ def ruins():
             "large": [large_citadel(), large_spire()]}
     for kind in made.values():
         for ruin in kind:
+            ruin.join_stairs()
             ruin.check()
     return made
 

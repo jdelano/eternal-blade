@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSeriali
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 /**
@@ -163,6 +165,27 @@ public final class OuterRuin extends Structure {
                                 BoundingBox chunkBox, ChunkPos chunk, BlockPos reference) {
             clearRock(level, chunkBox);
             super.postProcess(level, structures, generator, random, chunkBox, chunk, reference);
+        }
+
+        /**
+         * Brings the part of an older ruin in {@code chunk} up to date with how it's drawn now: its floors tiled and its
+         * steps made stairs. Only the cut stone and the bare stone they took the place of are changed, and since nobody
+         * can break those, everything else is as its players left it. Returns how many blocks it changed.
+         */
+        int touchUp(ServerLevel level, ChunkPos chunk) {
+            BoundingBox box = getBoundingBox();
+            StructurePlaceSettings within = settings(level.getStructureManager(), makeTemplateLocation(), placeSettings.getRotation())
+                    .setBoundingBox(new BoundingBox(chunk.getMinBlockX(), box.minY(), chunk.getMinBlockZ(), chunk.getMaxBlockX(), box.maxY(), chunk.getMaxBlockZ()));
+            int changed = 0;
+            for (Block block : List.of(ModBlocks.FOLD_TILES.get(), ModBlocks.FOLD_BRICK_STAIRS.get())) {
+                for (StructureTemplate.StructureBlockInfo drawn : template.filterBlocks(templatePosition, within, block)) {
+                    BlockState old = level.getBlockState(drawn.pos());
+                    if (!old.is(ModBlocks.FOLD_BRICKS.get()) && !old.is(ModBlocks.FOLD_STONE.get())) continue;
+                    level.setBlock(drawn.pos(), drawn.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+                    changed++;
+                }
+            }
+            return changed;
         }
 
         /** Cuts away the island's own rock over the ruin's ground, in a dome, so none of it stands in the ruin. */

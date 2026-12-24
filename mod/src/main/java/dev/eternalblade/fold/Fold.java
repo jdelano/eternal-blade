@@ -94,6 +94,8 @@ public final class Fold {
         bus.addListener(Fold::onLoggedIn);
         bus.addListener(Fold::onTravel);
         bus.addListener(OuterFold::onSpawnerMob);
+        bus.addListener(OuterFold::onChunkLoad);
+        bus.addListener(OuterFold::onServerStopped);
         bus.addListener(Fold::onPlace);
         bus.addListener(Fold::onIncomingDamage);
     }

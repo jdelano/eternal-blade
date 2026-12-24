@@ -555,6 +555,8 @@ lang.update({
     f"dimension.{NS}.outer_fold": "The Outer Fold",
     f"block.{NS}.fold_stone": "Fold Stone",
     f"block.{NS}.fold_bricks": "Fold Stone Bricks",
+    f"block.{NS}.fold_brick_stairs": "Fold Stone Brick Stairs",
+    f"block.{NS}.fold_tiles": "Fold Tiles",
     f"block.{NS}.fold_rift": "Fold Rift",
     f"block.{NS}.sealed_eternium_frame": "Sealed Eternium Frame",
     f"block.{NS}.fold_portal": "Fold Gate Field",
@@ -1227,7 +1229,7 @@ chest_table("outer_ruin_stores", [some(INGOT, 1, 2), {"rolls": {"type": "minecra
 # --- Block tags
 VAULT = [f"{NS}:meridian_stone", f"{NS}:meridian_bricks", f"{NS}:star_door", f"{NS}:reactor_core"] + [f"{NS}:vault_door_{i}" for i in range(1, 10)] \
     + [f"{NS}:waygate_frame", f"{NS}:waygate_socket", f"{NS}:waygate_portal", f"{NS}:maelstrom_hull", f"{NS}:maelstrom_heart", f"{NS}:heart_pedestal", f"{NS}:archive_lock", f"{NS}:meridian_hatch"] \
-    + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
+    + [f"{NS}:{b}" for b in ("fold_stone", "fold_bricks", "fold_brick_stairs", "fold_tiles", "fold_rift", "sealed_eternium_frame", "fold_portal", "stasis_field")]
 METAL = [f"{NS}:eternium_block", f"{NS}:compressed_eternium_block", f"{NS}:nether_star_block", f"{NS}:compressed_nether_star_block"]
 FORGE_BLOCKS = [f"{NS}:{b}" for b in ("eternal_forge", "relic_mount", "forge_casing", "forge_power_port", "forge_interface")]
 GATE_BLOCKS = [f"{NS}:eternium_frame", f"{NS}:fold_gate_controller", f"{NS}:breach_stabilizer"]
@@ -1589,10 +1591,12 @@ write(f"assets/{NS}/models/block/waygate_portal.json", {"ambientocclusion": Fals
 # The Maelstrom's hull: dark plates, and over them its cracks, glowing (a second, emissive layer of the same cube).
 # The heart glows through its plates the same way.
 SIDES = ("down", "up", "north", "south", "west", "east")
-def glowing_cube(name, base, glow, item=True):
+def glowing_cube(name, base, glow, item=True, lit=0):
+    """A cube with a second layer drawn over it at full brightness; {@code lit} is the least light the first is drawn with."""
     write(f"assets/{NS}/models/block/{name}.json", {"parent": "minecraft:block/block",
           "textures": {"particle": f"{NS}:block/{base}", "base": f"{NS}:block/{base}", "glow": f"{NS}:block/{glow}"},
-          "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#base", "cullface": d} for d in SIDES}},
+          "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], **({"light_emission": lit} if lit else {}),
+                        "faces": {d: {"texture": "#base", "cullface": d} for d in SIDES}},
                        {"from": [0, 0, 0], "to": [16, 16, 16], "light_emission": 15, "shade": False,
                         "faces": {d: {"texture": "#glow", "cullface": d} for d in SIDES}}]})
     write(f"assets/{NS}/blockstates/{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
@@ -1694,6 +1698,42 @@ write(f"assets/{NS}/blockstates/waygate_portal.json", {"variants": {"axis=x": {"
 glowing_cube("fold_stone", "fold_stone", "fold_stone_glow")
 glowing_cube("fold_bricks", "fold_bricks", "fold_bricks_glow")
 glowing_cube("fold_rift", "fold_rift", "fold_rift_glow")
+TILES_LIT = 11  # enough that their own color shows; the light they give the room is less (ModBlocks.FOLD_TILES)
+glowing_cube("fold_tiles", "fold_tiles", "fold_tiles_glow", lit=TILES_LIT)
+# The bricks' stairs: the game's three stair shapes, each drawn twice, the second time with the light in the joints.
+STAIR_BOXES = {"stairs": [((8, 8, 0), (16, 16, 16))], "inner_stairs": [((8, 8, 0), (16, 16, 16)), ((0, 8, 8), (8, 16, 16))],
+               "outer_stairs": [((8, 8, 8), (16, 16, 16))]}
+def stair_model(shape):
+    def part(low, high, texture, **more):
+        (x0, y0, z0), (x1, y1, z1) = low, high
+        uv = {"down": [x0, 16 - z1, x1, 16 - z0], "up": [x0, z0, x1, z1], "north": [16 - x1, 16 - y1, 16 - x0, 16 - y0],
+              "south": [x0, 16 - y1, x1, 16 - y0], "west": [z0, 16 - y1, z1, 16 - y0], "east": [16 - z1, 16 - y1, 16 - z0, 16 - y0]}
+        edge = {"down": y0 == 0, "up": y1 == 16, "north": z0 == 0, "south": z1 == 16, "west": x0 == 0, "east": x1 == 16}
+        return {"from": list(low), "to": list(high), **more, "faces": {
+            d: {"uv": uv[d], "texture": texture, **({"cullface": d} if edge[d] else {})} for d in SIDES if (d != "down" or y0 == 0) and (d != "east" or y0 == 0 or x1 == 16)}}
+    boxes = [((0, 0, 0), (16, 8, 16))] + STAIR_BOXES[shape]
+    return {"parent": f"minecraft:block/{shape}", "textures": {
+        "particle": f"{NS}:block/fold_bricks", "base": f"{NS}:block/fold_bricks", "glow": f"{NS}:block/fold_bricks_glow"},
+        "elements": [part(*b, "#base") for b in boxes] + [part(*b, "#glow", light_emission=15, shade=False) for b in boxes]}
+for shape, suffix in (("stairs", ""), ("inner_stairs", "_inner"), ("outer_stairs", "_outer")):
+    write(f"assets/{NS}/models/block/fold_brick_stairs{suffix}.json", stair_model(shape))
+def stair_variant(facing, half, shape):
+    """The model's turn for a stair, as the game's own stairs' blockstates have it: drawn climbing east, its corner to the right."""
+    y = ("east", "south", "west", "north").index(facing) * 90
+    if half == "bottom":
+        y += 270 if shape.endswith("left") else 0
+    else:
+        y += 90 if shape.endswith("right") else 0
+    kind = shape.split("_")[0]
+    out = {"model": f"{NS}:block/fold_brick_stairs" + ("" if kind == "straight" else f"_{kind}")}
+    if half == "top": out["x"] = 180
+    if y % 360: out["y"] = y % 360
+    if len(out) > 1: out["uvlock"] = True
+    return out
+write(f"assets/{NS}/blockstates/fold_brick_stairs.json", {"variants": {
+    f"facing={f},half={h},shape={s}": stair_variant(f, h, s) for f in ("east", "north", "south", "west") for h in ("bottom", "top")
+    for s in ("inner_left", "inner_right", "outer_left", "outer_right", "straight")}})
+item_def("fold_brick_stairs", f"{NS}:block/fold_brick_stairs")
 # The stone and the rift are turned at random, block by block, so a floor of them doesn't repeat in rows.
 for b in ("fold_stone", "fold_rift"):
     write(f"assets/{NS}/blockstates/{b}.json", {"variants": {"": [{"model": f"{NS}:block/{b}", **({"x": x} if x else {}), **({"y": y} if y else {})}

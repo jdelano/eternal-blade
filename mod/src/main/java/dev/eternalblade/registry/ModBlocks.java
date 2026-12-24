@@ -30,6 +30,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -118,6 +119,13 @@ public final class ModBlocks {
     /** The same stone cut into blocks: the Fold's towers and ruins. */
     public static final DeferredBlock<Block> FOLD_BRICKS = BLOCKS.registerSimpleBlock("fold_bricks",
             () -> unbreakable().mapColor(MapColor.COLOR_BLACK));
+    /** Stairs of the same blocks, up the Outer Fold's towers. */
+    public static final DeferredBlock<StairBlock> FOLD_BRICK_STAIRS = BLOCKS.registerBlock("fold_brick_stairs",
+            properties -> new StairBlock(FOLD_BRICKS.get().defaultBlockState(), properties),
+            () -> unbreakable().mapColor(MapColor.COLOR_BLACK));
+    /** Sandy gold tiles with glowing studs: the floors of the Outer Fold's towers, easy to tell from their dark walls. */
+    public static final DeferredBlock<Block> FOLD_TILES = BLOCKS.registerSimpleBlock("fold_tiles",
+            () -> unbreakable().mapColor(MapColor.SAND).lightLevel(state -> 7));
     /** The stone split wide open, its light pouring out. */
     public static final DeferredBlock<Block> FOLD_RIFT = BLOCKS.registerSimpleBlock("fold_rift",
             () -> unbreakable().mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 9).sound(SoundType.DEEPSLATE));
