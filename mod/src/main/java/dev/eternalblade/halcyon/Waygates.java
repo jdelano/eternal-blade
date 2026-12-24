@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.site.DigSites;
+import dev.eternalblade.world.Builds;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -162,7 +163,7 @@ public final class Waygates extends SavedData {
         }
         BlockPos origin = site(level, near);
         WaygateRing ring = WaygateRing.at(level, origin, Direction.Plane.HORIZONTAL.getRandomDirection(random));
-        ring.build(false, random);
+        Builds.run(level, "Halcyon's Waygate", origin, "Players still arrive there, but its ring may be broken.", () -> ring.build(false, random));
         halcyon = new Gate(level.dimension(), origin, ring.back(), true);
         setDirty();
         Towns.foundCapital(level, ring, random);
@@ -195,11 +196,9 @@ public final class Waygates extends SavedData {
         BlockPos pos = home.origin();
         if (level == null || !level.hasChunksAt(pos.getX() - REACH, pos.getZ() - REACH, pos.getX() + REACH, pos.getZ() + REACH)) return;
         BlockPos origin = site(level, pos);
-        try {
-            WaygateRing.at(level, origin, home.back()).build(true, level.getRandom());
+        if (Builds.run(level, "the ruined Waygate", origin, "/eternalblade waygate here builds it where you stand.",
+                () -> WaygateRing.at(level, origin, home.back()).build(true, level.getRandom()))) {
             EternalBlade.LOGGER.info("Built the ruined Waygate at {}", origin.toShortString());
-        } catch (RuntimeException e) {
-            EternalBlade.LOGGER.error("Couldn't build the ruined Waygate at {}", origin.toShortString(), e);
         }
         data.home = new Gate(home.dimension(), origin, home.back(), true);
         data.setDirty();

@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.halcyon.Halcyon;
 import dev.eternalblade.map.MapPreviews;
+import dev.eternalblade.world.Builds;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -232,16 +233,16 @@ public final class DigSites extends SavedData {
             BlockPos pos = site.pos();
             int reach = RADIUS + 24; // the site may move up to 24 blocks, off water or out of a structure
             if (level == null || !level.hasChunksAt(pos.getX() - reach, pos.getZ() - reach, pos.getX() + reach, pos.getZ() + reach)) continue;
-            BlockPos built = build(level, pos);
-            data.sites.set(i, new Site(site.dimension(), built, true));
+            BlockPos center = spot(level, pos);
+            boolean built = Builds.run(level, "the dig site", center, "/eternalblade dig_site gives you a map to another.", () -> build(level, center));
+            data.sites.set(i, new Site(site.dimension(), center, true));
             data.setDirty();
-            EternalBlade.LOGGER.info("Built the dig site at {}", built.toShortString());
+            if (built) EternalBlade.LOGGER.info("Built the dig site at {}", center.toShortString());
         }
     }
 
-    /** Builds the site at or near pos (moving off water and out of other structures if need be); returns where. */
-    private static BlockPos build(ServerLevel level, BlockPos near) {
-        BlockPos center = spot(level, near);
+    /** Builds the site, its middle at center (the ground there: see {@link #spot}). */
+    private static void build(ServerLevel level, BlockPos center) {
         RandomSource random = level.getRandom();
         int floor = center.getY();
         boolean sandy = level.getBlockState(center).is(BlockTags.SAND);
@@ -293,7 +294,6 @@ public final class DigSites extends SavedData {
         supportBelow(level, hay, fill);
         set(level, hay, Blocks.HAY_BLOCK.defaultBlockState());
         set(level, hay.above(), Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.SIGNAL_FIRE, true));
-        return center;
     }
 
     /** Where to build: the ground at pos, or the first nearby spot that's dry and outside any structure. */

@@ -4,6 +4,29 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 1.0.0
+
+The first full release: the whole story of The Eternal Blade, from the first journal to what's past the last boss.
+
+**Changes**
+
+- Every team on a server can have its own Heart of the Engine now, and a lost one can be replaced. Once the heart has been
+  taken from the wreck, wear the Stormeye Anchor and right-click the pedestal outside the vault below: a heart comes to you
+  if you've never had one, or if the pedestal is still empty.
+- Petra's Compass no longer leads to a spot that had no room for a vault. If you're carrying one when that turns out to be
+  so, it swings around to the next nearest vault. Once the vault is built, it points right to the door.
+
+**Fixes**
+
+- Losing your connection or crashing during the finishing move on the last boss no longer leaves you floating when you come
+  back. If you're already stuck that way, joining the world again fixes it.
+- Closing the world just as the last boss falls no longer loses its rewards: they come when you're back in the arena.
+- If you're dead when the last boss falls for the first time, you get its trophy when you respawn.
+- The boss fight's protection from falls no longer carries over into another world you open without restarting the game.
+- If something goes wrong while one of the story's places is being built, the game tries again. If it still can't, it tells
+  the world's operators and, where there is one, the command that helps, instead of leaving it half built without a word.
+- The same kind of error can't crash the world any more at the first dig site, the Waygate in Halcyon or its capital.
+
 ## 0.3.4 (Alpha)
 
 **The last boss**

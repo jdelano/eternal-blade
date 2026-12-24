@@ -6,13 +6,18 @@ import dev.eternalblade.EternalBlade;
 import dev.eternalblade.registry.ModItems;
 import dev.eternalblade.site.DigSites;
 import dev.eternalblade.vault.MaelstromVault;
+import dev.eternalblade.world.Builds;
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -62,9 +67,10 @@ public final class Maelstrom extends SavedData {
             BlockPos.CODEC.optionalFieldOf("door").forGetter(data -> Optional.ofNullable(data.door)),
             Codec.BOOL.optionalFieldOf("pedestal", false).forGetter(data -> data.pedestal),
             Codec.BOOL.optionalFieldOf("heart_taken", false).forGetter(data -> data.heartTaken),
-            Codec.LONG.optionalFieldOf("still_at", -1L).forGetter(data -> data.stillAt)
-    ).apply(instance, (eye, phase, storms, door, pedestal, heartTaken, stillAt) ->
-            new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null), pedestal, heartTaken, stillAt)));
+            Codec.LONG.optionalFieldOf("still_at", -1L).forGetter(data -> data.stillAt),
+            UUIDUtil.CODEC.listOf().optionalFieldOf("takers", List.of()).forGetter(data -> List.copyOf(data.takers))
+    ).apply(instance, (eye, phase, storms, door, pedestal, heartTaken, stillAt, takers) ->
+            new Maelstrom(eye.orElse(null), phase, storms, door.orElse(null), pedestal, heartTaken, stillAt, takers)));
     private static final SavedDataType<Maelstrom> TYPE = new SavedDataType<>(EternalBlade.id("maelstrom"), Maelstrom::new, CODEC);
 
     private @Nullable BlockPos eye;
@@ -76,13 +82,15 @@ public final class Maelstrom extends SavedData {
     /** Whether the heart has been taken; and the game time the storms left in Halcyon die then, or -1. */
     private boolean heartTaken;
     private long stillAt;
+    /** The players who have had a heart: from the hull, or since then from the pedestal ({@link #mayCallHeart}). */
+    private final Set<UUID> takers = new LinkedHashSet<>();
 
     private Maelstrom() {
-        this(null, CHOSEN, false, null, false, false, -1L);
+        this(null, CHOSEN, false, null, false, false, -1L, List.of());
     }
 
     private Maelstrom(@Nullable BlockPos eye, String phase, boolean storms, @Nullable BlockPos door, boolean pedestal, boolean heartTaken,
-                      long stillAt) {
+                      long stillAt, List<UUID> takers) {
         this.eye = eye;
         this.phase = phase;
         this.storms = storms;
@@ -90,6 +98,7 @@ public final class Maelstrom extends SavedData {
         this.pedestal = pedestal;
         this.heartTaken = heartTaken;
         this.stillAt = stillAt;
+        this.takers.addAll(takers);
     }
 
     private static Maelstrom get(MinecraftServer server) {
@@ -146,6 +155,27 @@ public final class Maelstrom extends SavedData {
     }
 
     // --- The heart taken
+
+    /**
+     * Whether {@code player} can call a Heart of the Engine to them from the pedestal outside the vault. There's only one
+     * in the hull, so once it's been taken, a player who's never had one (another team, on a server) can have their own;
+     * and while the pedestal stands empty anyone can, in case it's been lost.
+     */
+    public static boolean mayCallHeart(ServerPlayer player, boolean pedestalEmpty) {
+        Maelstrom data = get(player.level().getServer());
+        return data.heartTaken && (pedestalEmpty || !data.takers.contains(player.getUUID()));
+    }
+
+    /** Whether the heart has been taken out of the hull. */
+    public static boolean isHeartTaken(MinecraftServer server) {
+        return get(server).heartTaken;
+    }
+
+    /** {@code player} has a heart of their own. */
+    public static void hasHeart(ServerPlayer player) {
+        Maelstrom data = get(player.level().getServer());
+        if (data.takers.add(player.getUUID())) data.setDirty();
+    }
 
     /**
      * The heart has been torn out of the engine: Halcyon's storms die with it, so the long way home is safe. Its
@@ -228,15 +258,13 @@ public final class Maelstrom extends SavedData {
     private void build(ServerLevel level, BlockPos center) {
         long start = System.nanoTime();
         MaelstromBuilder builder = new MaelstromBuilder(level, center, level.getRandom());
-        try {
-            door = builder.build();
-        } catch (RuntimeException e) {
-            EternalBlade.LOGGER.error("Couldn't build the Maelstrom at {}", center.toShortString(), e);
-        }
+        door = null;
+        Builds.run(level, "the Maelstrom", center, "/eternalblade maelstrom here builds it where you stand in Halcyon.", () -> door = builder.build());
         eye = builder.eye();
         phase = BUILT;
         pedestal = true;
         heartTaken = false;
+        takers.clear();
         setDirty();
         EternalBlade.LOGGER.info("Built the Maelstrom at {}, its vault's door at {} ({} ms)", eye.toShortString(),
                 door == null ? "nowhere" : door.toShortString(), (System.nanoTime() - start) / 1_000_000);

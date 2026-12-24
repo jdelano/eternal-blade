@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.world.Builds;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -207,20 +208,19 @@ public final class VaultSites extends SavedData {
             ServerLevel level = server.getLevel(site.dimension());
             if (level == null || !level.hasChunksAt(site.min().getX(), site.min().getZ(), site.max().getX(), site.max().getZ())) continue;
             long start = System.nanoTime();
-            BlockPos door = null;
-            try {
-                door = build(level, site);
-            } catch (RuntimeException e) {
-                EternalBlade.LOGGER.error("Couldn't build the {} vault at {}", site.kind().id(), site.anchor().toShortString(), e);
-            }
+            BlockPos[] built = {null};
+            boolean worked = Builds.run(level, "the " + site.kind().id() + " vault", site.anchor(),
+                    "/eternalblade vault here " + site.kind().id() + " builds one where you stand.", () -> built[0] = build(level, site));
+            BlockPos door = built[0];
             sites.set(i, new Site(site.kind(), site.dimension(), site.host(), site.anchor(), site.min(), site.max(), true, Optional.ofNullable(door)));
             setDirty();
             if (door != null) {
                 EternalBlade.LOGGER.info("Built the {} vault in {}, its door at {} ({} ms)", site.kind().id(),
                         site.dimension().identifier(), door.toShortString(), (System.nanoTime() - start) / 1_000_000);
-            } else {
+            } else if (worked) {
                 EternalBlade.LOGGER.info("Found no room for the {} vault at {}", site.kind().id(), site.anchor().toShortString());
             }
+            if (site.kind() == VaultKind.ROT) turnCompasses(level, site.anchor(), door);
             return;
         }
     }
@@ -279,7 +279,7 @@ public final class VaultSites extends SavedData {
                 continue;
             }
             ItemStack compass = new ItemStack(Items.COMPASS);
-            compass.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(RotVault.UNDERGARDEN, target)), false));
+            compass.set(DataComponents.LODESTONE_TRACKER, pointingTo(target));
             // A compass with a target names itself "Lodestone Compass" over its item name, so this is its custom name.
             compass.set(DataComponents.CUSTOM_NAME, Component.translatable("item.eternalblade.rot_compass").withStyle(style -> style.withItalic(false)));
             compass.set(DataComponents.LORE, new ItemLore(List.of(hint("item.eternalblade.rot_compass.hint1"), hint("item.eternalblade.rot_compass.hint2"))));
@@ -287,6 +287,31 @@ public final class VaultSites extends SavedData {
             given++;
         }
         return given;
+    }
+
+    private static LodestoneTracker pointingTo(BlockPos target) {
+        return new LodestoneTracker(Optional.of(GlobalPos.of(RotVault.UNDERGARDEN, target)), false);
+    }
+
+    /**
+     * The vault near {@code anchor} has been built, or there was no room for it ({@code door} is null): every Petra's
+     * Compass a player is carrying to it turns to its door, or to the next nearest vault.
+     */
+    private void turnCompasses(ServerLevel level, BlockPos anchor, @Nullable BlockPos door) {
+        LodestoneTracker old = pointingTo(anchor);
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            BlockPos target = door;
+            for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
+                ItemStack stack = player.getInventory().getItem(slot);
+                if (!stack.is(Items.COMPASS) || !old.equals(stack.get(DataComponents.LODESTONE_TRACKER))) continue;
+                if (target == null) {
+                    target = nearestRotVault(level, inUndergarden(player, level));
+                    if (target == null) break;
+                    player.sendSystemMessage(Component.translatable("message.eternalblade.rot_compass.turned"));
+                }
+                stack.set(DataComponents.LODESTONE_TRACKER, pointingTo(target));
+            }
+        }
     }
 
     private static Component hint(String key) {
@@ -303,7 +328,8 @@ public final class VaultSites extends SavedData {
     /**
      * The Petra vault nearest pos, across: its door if it's built, or else the spot in the Infected Depths it'll be built
      * near (within 32 blocks). That region is noted as a vault site if it wasn't, so it's built once a player comes near.
-     * Null if no region within {@link #COMPASS_RANGE} has any Infected Depths.
+     * Regions whose vault there was no room for are passed over. Null if no other region within {@link #COMPASS_RANGE} has
+     * any Infected Depths.
      */
     private @Nullable BlockPos nearestRotVault(ServerLevel level, BlockPos pos) {
         int regionX = Math.floorDiv(pos.getX() >> 4, RotVault.REGION);
@@ -311,6 +337,10 @@ public final class VaultSites extends SavedData {
         BlockPos best = null;
         double bestDistance = Double.MAX_VALUE;
         int foundRing = -1;
+        Set<BlockPos> noRoom = new HashSet<>();
+        for (Site site : sites) {
+            if (site.kind() == VaultKind.ROT && site.built() && site.door().isEmpty()) noRoom.add(site.anchor());
+        }
         for (int ring = 0; ring <= COMPASS_RANGE; ring++) {
             // A spot in the next ring out can still be nearer than one found in this ring, but none two rings out can.
             if (foundRing >= 0 && ring > foundRing + 1) break;
@@ -318,7 +348,7 @@ public final class VaultSites extends SavedData {
                 for (int dz = -ring; dz <= ring; dz++) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
                     BlockPos anchor = RotVault.anchor(level, regionX + dx, regionZ + dz);
-                    if (anchor == null) continue;
+                    if (anchor == null || noRoom.contains(anchor)) continue;
                     double distance = Math.pow(anchor.getX() - pos.getX(), 2) + Math.pow(anchor.getZ() - pos.getZ(), 2);
                     if (distance < bestDistance) {
                         best = anchor;

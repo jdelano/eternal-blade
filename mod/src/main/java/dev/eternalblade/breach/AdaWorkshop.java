@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.block.MeridianHatchBlock;
 import dev.eternalblade.site.DigSites;
+import dev.eternalblade.world.Builds;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -149,11 +150,9 @@ public final class AdaWorkshop extends SavedData {
     private static Site build(ServerLevel level, BlockPos near, Direction back) {
         int floor = WorkshopBuilder.floor(level, near, back);
         BlockPos pad = new BlockPos(near.getX(), floor, near.getZ());
-        try {
-            WorkshopBuilder.build(level, pad, back, level.getRandom());
+        if (Builds.run(level, "Ada's workshop", pad, "/eternalblade workshop here builds it where you stand on the Moon.",
+                () -> WorkshopBuilder.build(level, pad, back, level.getRandom()))) {
             EternalBlade.LOGGER.info("Built Ada's workshop on the Moon, its pad at {}", pad.toShortString());
-        } catch (RuntimeException e) {
-            EternalBlade.LOGGER.error("Couldn't build Ada's workshop at {}", pad.toShortString(), e);
         }
         return new Site(pad, back, true);
     }

@@ -317,6 +317,9 @@ The Maelstrom, as built (the dark, cracked cube in the loading screen's corner, 
     Maelstrom's storms again.
 - **The heart item.** There's one, and it never despawns or burns. If it's lost, an operator can give another with
   `/eternalblade maelstrom heart`.
+- **A heart for everyone** (1.0.0, not yet seen in game). The hull holds only one, so once it's been taken, a player wearing
+  the Anchor can call one to them by right-clicking the pedestal outside the vault: if they've never had one (another
+  team, on a server), or while the pedestal stands empty (the first was lost). `Maelstrom.mayCallHeart` decides.
 - **Ilse Marrow's vault.** Stairs at the crater's middle, between two Meridian pillars, lead down to it. Its
   antechamber is a hall of tuff and weathered copper lit by copper bulbs, and the vault walls are copper.
   - The **Heart Pedestal** stands in the middle of the hall, under its lantern, and a sign by the door says what it's
@@ -1447,6 +1450,12 @@ what we want"):
   the crystals would have nothing to stand on, and everyone on it is thrown off and can't fly for two and a half seconds.
 - **The beam** crosses the whole arena, and back, for twice the damage (see the table of its attacks).
 - **One more Resonator** at once against a team, two more in its last third.
+
+*Built in 1.0.0, not yet seen in game: nothing owed is lost.* The arena's save says who's owed the trophy as well as who's
+owed Cores (`FoldArena.trophyOwed`), so a player who's dead or gone at the first fall gets it when they're back. If the world
+closes between the killing blow and the Blade going in, the arena gives the rewards the next time someone's in it
+(`FoldArena.rewardDue`). The story's structures are all built through `world/Builds`, which tries three times, then tells the
+operators which command helps, so an error in one never crashes the world.
 
 *Built in 0.3.2: the Locket keeps to its 10 minutes* (`relic/RelicEvents.java`), John's call. The Verdict used to be let off:
 the Locket answered it whatever its cooldown, so one of his sons was saved twice in a fight and took it for a glitch. Now

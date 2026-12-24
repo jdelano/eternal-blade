@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.site.DigSites;
+import dev.eternalblade.world.Builds;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -131,9 +132,11 @@ public final class Towns extends SavedData {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) data.examine(level, regionX + dx, regionZ + dz);
         }
-        new TownBuilder(level, center, random).buildCapital(capital.name(), ring, data.signposted(center));
         data.setDirty();
-        EternalBlade.LOGGER.info("Built Halcyon's capital, {}, round the Waygate ({} ms)", capital.name(), (System.nanoTime() - start) / 1_000_000);
+        if (Builds.run(level, "Halcyon's capital", center, "The rest of Halcyon doesn't need it.",
+                () -> new TownBuilder(level, center, random).buildCapital(capital.name(), ring, data.signposted(center)))) {
+            EternalBlade.LOGGER.info("Built Halcyon's capital, {}, round the Waygate ({} ms)", capital.name(), (System.nanoTime() - start) / 1_000_000);
+        }
     }
 
     /**
@@ -227,12 +230,10 @@ public final class Towns extends SavedData {
     private static BlockPos build(ServerLevel level, Town town) {
         long start = System.nanoTime();
         BlockPos center = Halcyon.groundAt(level, town.center().getX(), town.center().getZ());
-        try {
-            new TownBuilder(level, center, level.getRandom()).buildTown(town.name());
+        if (Builds.run(level, "the town of " + town.name(), center, "/eternalblade town here builds one where you stand.",
+                () -> new TownBuilder(level, center, level.getRandom()).buildTown(town.name()))) {
             EternalBlade.LOGGER.info("Built the ruined town of {} at {} ({} ms)", town.name(), center.toShortString(),
                     (System.nanoTime() - start) / 1_000_000);
-        } catch (RuntimeException e) {
-            EternalBlade.LOGGER.error("Couldn't build the town of {} at {}", town.name(), center.toShortString(), e);
         }
         return center;
     }

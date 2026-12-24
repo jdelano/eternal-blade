@@ -1,6 +1,7 @@
 package dev.eternalblade.fold;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.entropy.Entropy;
@@ -62,8 +63,9 @@ import org.jspecify.annotations.Nullable;
  * page comes with it, once they're out of the Fold after her. All that happens once; the cell stays open and empty.
  *
  * <p>Every time Entropy falls, each player who hit it with the Blade in that fight gets one of its Cores (a player who
- * isn't on, or is dead, gets theirs when they next come on or respawn). With the first of them comes the way out past
- * the arena's wall, the Outer Fold Coordinates ({@link OuterFold}). Once Ada is out, it can be fought again: the surge that opens a Fold
+ * isn't on, or is dead, gets theirs when they next come on or respawn, and so with the trophy). With the first of them
+ * comes the way out past the arena's wall, the Outer Fold Coordinates ({@link OuterFold}). Once Ada is out, it can be
+ * fought again: the surge that opens a Fold
  * Gate pulls its pieces back together ({@link #reform}). If that Gate collapses with no one left fighting, it falls
  * apart again, with no Cores ({@link #fallApart}).
  */
@@ -100,9 +102,21 @@ public final class FoldArena extends SavedData {
     private final Map<UUID, Integer> coresOwed = new LinkedHashMap<>();
     /** The players Entropy has left the Outer Fold Coordinates: it does once for each, with their first Core. */
     private final Set<UUID> charted = new LinkedHashSet<>();
+    /** The players owed the trophy: everyone here for the first fall, until they're on and alive to be given it. */
+    private final Set<UUID> trophyOwed = new LinkedHashSet<>();
     /** Game time until which the finishing move plays ({@link Finisher}): no one in the Fold comes to harm. Not saved. */
     private long finisherUntil;
     private final TowerTops tops = new TowerTops();
+
+    /** What's owed for Entropy's falls, saved among the arena's own fields (a codec takes only sixteen at once). */
+    private record Rewards(List<UUID> strikers, Map<UUID, Integer> coresOwed, List<UUID> charted, List<UUID> trophyOwed) {
+        static final MapCodec<Rewards> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                UUIDUtil.CODEC.listOf().optionalFieldOf("strikers", List.of()).forGetter(Rewards::strikers),
+                Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("cores_owed", Map.of()).forGetter(Rewards::coresOwed),
+                UUIDUtil.CODEC.listOf().optionalFieldOf("charted", List.of()).forGetter(Rewards::charted),
+                UUIDUtil.CODEC.listOf().optionalFieldOf("trophy_owed", List.of()).forGetter(Rewards::trophyOwed)
+        ).apply(instance, Rewards::new));
+    }
 
     private static final Codec<FoldArena> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("built", 0).forGetter(a -> a.built),
@@ -118,9 +132,7 @@ public final class FoldArena extends SavedData {
             UUIDUtil.CODEC.optionalFieldOf("ada").forGetter(a -> Optional.ofNullable(a.ada)),
             Codec.INT.optionalFieldOf("ada_generation", 0).forGetter(a -> a.adaGeneration),
             UUIDUtil.CODEC.listOf().optionalFieldOf("owed", List.of()).forGetter(a -> List.copyOf(a.owed)),
-            UUIDUtil.CODEC.listOf().optionalFieldOf("strikers", List.of()).forGetter(a -> List.copyOf(a.strikers)),
-            Codec.unboundedMap(UUIDUtil.STRING_CODEC, Codec.INT).optionalFieldOf("cores_owed", Map.of()).forGetter(a -> Map.copyOf(a.coresOwed)),
-            UUIDUtil.CODEC.listOf().optionalFieldOf("charted", List.of()).forGetter(a -> List.copyOf(a.charted))
+            Rewards.CODEC.forGetter(a -> new Rewards(List.copyOf(a.strikers), Map.copyOf(a.coresOwed), List.copyOf(a.charted), List.copyOf(a.trophyOwed)))
     ).apply(instance, FoldArena::new));
     private static final SavedDataType<FoldArena> TYPE = new SavedDataType<>(EternalBlade.id("fold_arena"), FoldArena::new, CODEC);
 
@@ -129,7 +141,7 @@ public final class FoldArena extends SavedData {
 
     private FoldArena(int built, int generation, Optional<UUID> entropy, int lit, long windowEnd, int windowLength, boolean recharged,
                       boolean defeated, boolean won, int cell, Optional<UUID> ada, int adaGeneration, List<UUID> owed,
-                      List<UUID> strikers, Map<UUID, Integer> coresOwed, List<UUID> charted) {
+                      Rewards rewards) {
         this.built = built;
         this.generation = generation;
         this.entropy = entropy.orElse(null);
@@ -143,9 +155,10 @@ public final class FoldArena extends SavedData {
         this.ada = ada.orElse(null);
         this.adaGeneration = adaGeneration;
         this.owed.addAll(owed);
-        this.strikers.addAll(strikers);
-        this.coresOwed.putAll(coresOwed);
-        this.charted.addAll(charted);
+        this.strikers.addAll(rewards.strikers());
+        this.coresOwed.putAll(rewards.coresOwed());
+        this.charted.addAll(rewards.charted());
+        this.trophyOwed.addAll(rewards.trophyOwed());
     }
 
     /** The Fold's arena; {@code level} must be the Fold. */
@@ -211,6 +224,7 @@ public final class FoldArena extends SavedData {
      * where it is, as it will for a rematch.
      */
     void reset(ServerLevel level) {
+        if (rewardDue()) reward(level);
         FoldBuilder.build(level, cell != SEALED);
         built = FoldBuilder.LAYOUT;
         List<Entity> old = new ArrayList<>();
@@ -268,6 +282,9 @@ public final class FoldArena extends SavedData {
     void resetStory(ServerLevel level) {
         cell = SEALED;
         won = false;
+        // Nothing's due for a fall that never was.
+        defeated = false;
+        trophyOwed.clear();
         owed.clear();
         charted.clear();
         reset(level);
@@ -387,6 +404,8 @@ public final class FoldArena extends SavedData {
     void tick(ServerLevel level) {
         if (built == 0 || level.players().isEmpty()) return;
         long now = level.getGameTime();
+        // The world closed in the middle of the finishing move, before the Blade went in: what it gives comes now.
+        if (rewardDue() && !inFinisher(level)) reward(level);
         Entropy e = entropy(level);
         if (!defeated && e != null && e.isAlive()) {
             e.facing(level.getPlayers(p -> !p.isSpectator()).size());
@@ -428,31 +447,35 @@ public final class FoldArena extends SavedData {
         defeated = true;
         lit = 0;
         windowEnd = 0;
+        if (!won) oweTrophy(level);
         setDirty();
         sendState(level);
         if (rewardNow) reward(level);
     }
 
+    /** Whether Entropy has fallen and what that gives hasn't been given: {@link #reward} leaves neither of these. */
+    private boolean rewardDue() {
+        return defeated && (!won || !strikers.isEmpty());
+    }
+
+    private void oweTrophy(ServerLevel level) {
+        for (ServerPlayer player : level.getPlayers(p -> !p.isSpectator())) trophyOwed.add(player.getUUID());
+    }
+
     /**
      * What Entropy's fall gives: everyone who hit it with the Blade gets a Core. The first time, everyone here gets its
-     * trophy; and while Ada's cell is sealed, it will take its key now.
+     * trophy; and while Ada's cell is sealed, it will take its key now. Anyone who isn't on, or is dead, gets theirs when
+     * they're back ({@link #deliverRewards}).
      */
     public void reward(ServerLevel level) {
-        for (UUID id : strikers) {
-            ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
-            // What a dead player is given goes with the body when they respawn.
-            if (player != null && player.isAlive()) giveCores(player, 1);
-            else coresOwed.merge(id, 1, Integer::sum);
-        }
+        for (UUID id : strikers) coresOwed.merge(id, 1, Integer::sum);
         strikers.clear();
         if (!won) {
             won = true;
-            ItemStack trophy = entropyTrophy();
-            if (!trophy.isEmpty()) {
-                for (ServerPlayer player : level.getPlayers(p -> !p.isSpectator())) give(player, trophy.copy());
-            }
+            oweTrophy(level);
         }
         setDirty();
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) deliverRewards(player);
         if (cell == SEALED) {
             Vec3 at = FoldBuilder.ADA_AT.add(0.0, 1.0, 0.0);
             level.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 60, 1.5, 1.5, 1.5, 0.05);
@@ -531,13 +554,23 @@ public final class FoldArena extends SavedData {
         PacketDistributor.sendToPlayer(player, FoldNet.Ending.INSTANCE);
     }
 
-    /** Gives {@code player} any Cores they're owed from a fall they weren't on, or alive, for. */
-    void deliverCores(ServerPlayer player) {
+    /**
+     * Gives {@code player} any Cores, and the trophy, they're owed. A dead player's wait until they respawn: what they're
+     * given before goes with the body.
+     */
+    void deliverRewards(ServerPlayer player) {
         if (!player.isAlive()) return;
         Integer cores = coresOwed.remove(player.getUUID());
-        if (cores == null) return;
-        setDirty();
-        giveCores(player, cores);
+        if (cores != null) {
+            setDirty();
+            giveCores(player, cores);
+        }
+        // Not between the killing blow and the Blade going in.
+        if (won && trophyOwed.remove(player.getUUID())) {
+            setDirty();
+            ItemStack trophy = entropyTrophy();
+            if (!trophy.isEmpty()) give(player, trophy);
+        }
     }
 
     /** Gives a player their Cores and, with the first they're ever given, the way to the Outer Fold. */
@@ -612,6 +645,7 @@ public final class FoldArena extends SavedData {
                 + ", Ada's cell " + (cell == SEALED ? "sealed" : cell == OPEN ? "open, Ada on her way out" : "empty")
                 + ", owed the ending " + owed.size()
                 + ", Blade hits from " + strikers.size() + " player(s), Cores owed " + coresOwed.values().stream().mapToInt(Integer::intValue).sum()
+                + ", trophies owed " + trophyOwed.size()
                 + ", Entropy " + (e == null ? (entropy == null ? "none" : "not loaded") : (int) e.getBody() + "/" + (int) e.getMaxBody());
     }
 }

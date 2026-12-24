@@ -20,6 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -34,7 +35,6 @@ import org.jspecify.annotations.Nullable;
 public class Grounding extends MobEffect {
     /** Players who come down unhurt, each until a game time. Not saved. */
     private static final Map<UUID, Long> CUSHIONED = new HashMap<>();
-    private static final int LONGEST = 1200;
 
     public Grounding() {
         super(MobEffectCategory.HARMFUL, 0x9C8BB8);
@@ -49,8 +49,17 @@ public class Grounding extends MobEffect {
     /** No fall hurts {@code player} for {@code ticks}, or longer if they already have longer. */
     static void cushion(Player player, int ticks) {
         long now = player.level().getGameTime();
-        // One further off than any cushion lasts is left from another world, whose clock was ahead of this one's.
-        CUSHIONED.merge(player.getUUID(), now + ticks, (had, until) -> had > now + LONGEST ? until : Math.max(had, until));
+        CUSHIONED.merge(player.getUUID(), now + ticks, Math::max);
+    }
+
+    /**
+     * {@code player} has come into the game. If they left it in the middle of a finishing move, which holds its hero up
+     * ({@link Entropy}), they were saved with nothing pulling them down: they fall as anyone does again, and unhurt.
+     */
+    public static void letDown(Player player) {
+        if (!player.isNoGravity()) return;
+        player.setNoGravity(false);
+        cushion(player, 100);
     }
 
     /** The fall that's coming is meant to hurt: the Shockwave has thrown them, without the Relic that stops it. */
@@ -80,6 +89,12 @@ public class Grounding extends MobEffect {
             if (until == null) return;
             if (player.level().getGameTime() <= until) event.setCanceled(true);
             else CUSHIONED.remove(player.getUUID());
+        }
+
+        /** The times are on this world's clock: they mean nothing in the next one opened. */
+        @SubscribeEvent
+        public static void onServerStopped(ServerStoppedEvent event) {
+            CUSHIONED.clear();
         }
     }
 }

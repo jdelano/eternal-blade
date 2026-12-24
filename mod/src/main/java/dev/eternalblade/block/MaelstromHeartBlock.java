@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -79,6 +80,7 @@ public class MaelstromHeartBlock extends BaseEntityBlock {
         player.sendOverlayMessage(Component.translatable("message.eternalblade.maelstrom_heart_taken"));
         MaelstromCollapse.start(server, pos);
         Maelstrom.heartTaken(server);
+        if (player instanceof ServerPlayer taker) Maelstrom.hasHeart(taker);
         return InteractionResult.SUCCESS;
     }
 }

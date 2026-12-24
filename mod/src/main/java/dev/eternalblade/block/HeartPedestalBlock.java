@@ -1,11 +1,15 @@
 package dev.eternalblade.block;
 
 import com.mojang.serialization.MapCodec;
+import dev.eternalblade.halcyon.Maelstrom;
 import dev.eternalblade.registry.ModItems;
+import dev.eternalblade.relic.Relic;
+import dev.eternalblade.relic.Relics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -27,6 +31,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The pedestal in the hall outside Ilse Marrow's vault, where the Heart of the Engine goes. Until the heart is set on
  * it, the vault door won't open, Stormeye Anchor or no (see {@link VaultDoorBlock}). Once set, the heart stays.
+ *
+ * <p>The hull holds only one heart, so a player wearing the Anchor can call one to them here once that's been taken: if
+ * it's been lost, or if they've never had one ({@link Maelstrom#mayCallHeart}).
  */
 public class HeartPedestalBlock extends Block implements VaultLock {
     public static final MapCodec<HeartPedestalBlock> CODEC = simpleCodec(HeartPedestalBlock::new);
@@ -85,11 +92,29 @@ public class HeartPedestalBlock extends Block implements VaultLock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) {
-            player.sendOverlayMessage(Component.translatable(state.getValue(HEART) ? "message.eternalblade.heart_pedestal_full"
-                    : "message.eternalblade.heart_pedestal_empty"));
+        if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer caller)) return InteractionResult.SUCCESS;
+        boolean full = state.getValue(HEART), carried = player.getInventory().contains(stack -> stack.is(ModItems.ENGINE_HEART.get()));
+        if (!carried && Relics.isWearing(player, Relic.STORMEYE_ANCHOR) && Maelstrom.mayCallHeart(caller, !full)) {
+            callHeart(server, pos, caller);
+        } else if (full) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.heart_pedestal_full"));
+        } else if (!carried && Maelstrom.isHeartTaken(server.getServer())) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.heart_pedestal_lost",
+                    Component.translatable(Relic.STORMEYE_ANCHOR.item().getDescriptionId())));
+        } else {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade.heart_pedestal_empty"));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private static void callHeart(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        ItemStack heart = new ItemStack(ModItems.ENGINE_HEART.get());
+        if (!player.getInventory().add(heart)) player.drop(heart, false);
+        Maelstrom.hasHeart(player);
+        level.playSound(null, pos, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.5f, 0.6f);
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 60, 0.4, 0.4, 0.4, 0.05);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.2);
+        player.sendOverlayMessage(Component.translatable("message.eternalblade.heart_called"));
     }
 
     @Override
