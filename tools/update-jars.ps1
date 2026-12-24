@@ -1,17 +1,18 @@
 # Puts the newest Iron Vault, Storms and Eternal Blade Core jars into the pack on a Windows PC, straight from the
-# "downloads" branch of each one's GitHub repository. For players' PCs: it needs no git, Java or GitHub account.
+# "downloads" branch of each one's GitHub repository, and the pack's loading screen from this repository's main branch.
+# For players' PCs: it needs no git, Java or GitHub account.
 #
 # The first time, paste this into PowerShell:
 #
 #   irm https://raw.githubusercontent.com/jdelano/eternal-blade/main/tools/update-jars.ps1 | iex
 #
-# That updates the jars and leaves an "Update Eternal Blade" icon on the desktop, which does it again when it's
+# That updates the pack and leaves an "Update Eternal Blade" icon on the desktop, which does it again when it's
 # double-clicked. Close Minecraft first.
 #
-# A jar is replaced when GitHub's copy differs, even under the same version number. Every download is checked before any
-# file in the pack changes, and the jars it replaces go to the pack's mods-removed folder, not the trash. It touches
-# nothing else: when the pack's other mods change, they still have to be copied over (update-profile.sh does it all, on
-# a PC that has this repository).
+# A file is replaced when GitHub's copy differs, even under the same version number. Every download is checked before any
+# file in the pack changes, and the files it replaces go to the pack's mods-removed folder, not the trash. It touches
+# nothing else: when the pack's other mods or settings change, they still have to be copied over (update-profile.sh does
+# it all, on a PC that has this repository).
 #
 # Written for the PowerShell 5.1 that comes with Windows. Keep this file plain ASCII: 5.1 misreads anything else.
 
@@ -28,6 +29,9 @@
         @{ Repo = 'storms'; Prefix = 'storms-'; Name = 'Storms' },
         @{ Repo = 'eternal-blade'; Prefix = 'eternalblade-'; Name = 'Eternal Blade Core' }
     )
+    # The folder in the pack with the loading screen: its picture, which the title screen and the world loading screens show
+    # too, and the theme that says how to draw it.
+    $loadingFolder = 'config/fml'
     $source = "https://raw.githubusercontent.com/$owner/eternal-blade/main/tools"
     $appFolder = [IO.Path]::Combine([Environment]::GetFolderPath('LocalApplicationData'), 'Eternal Blade Updater')
     $script = [IO.Path]::Combine($appFolder, 'update-jars.ps1')
@@ -73,13 +77,23 @@
         return $best
     }
 
-    # Downloads a jar and checks it's the one GitHub listed. The ordinary address can lag a few minutes behind a jar that
-    # was just replaced, so if it does, this asks for the exact file by its ID.
-    function Save-Jar($mod, $jar, [string]$to) {
-        Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/$owner/$($mod.Repo)/downloads/$($jar.path)" -OutFile $to
-        if ((Get-BlobId $to) -eq $jar.sha) { return }
-        Invoke-WebRequest -UseBasicParsing -Uri "https://api.github.com/repos/$owner/$($mod.Repo)/git/blobs/$($jar.sha)" -Headers @{ Accept = 'application/vnd.github.raw' } -OutFile $to
-        if ((Get-BlobId $to) -ne $jar.sha) { throw "$($jar.path) didn't download properly, so nothing was changed. Try again in a few minutes." }
+    # The loading screen's files on GitHub: the name, path and ID of each.
+    function Get-LoadingScreen {
+        try {
+            $list = Invoke-RestMethod -UseBasicParsing -Uri "https://api.github.com/repos/$owner/eternal-blade/contents/${loadingFolder}?ref=main"
+        } catch {
+            throw "Couldn't get the loading screen from GitHub, so nothing was changed. Try again in an hour. ($($_.Exception.Message))"
+        }
+        return @($list | ForEach-Object { $_ } | Where-Object { $_.type -eq 'file' })
+    }
+
+    # Downloads a file from a branch and checks it's the one GitHub listed, by its ID. The ordinary address can lag a few
+    # minutes behind a file that was just replaced, so if it does, this asks for the exact file by its ID.
+    function Save-File([string]$repo, [string]$branch, [string]$path, [string]$id, [string]$to) {
+        Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/$owner/$repo/$branch/$path" -OutFile $to
+        if ((Get-BlobId $to) -eq $id) { return }
+        Invoke-WebRequest -UseBasicParsing -Uri "https://api.github.com/repos/$owner/$repo/git/blobs/$id" -Headers @{ Accept = 'application/vnd.github.raw' } -OutFile $to
+        if ((Get-BlobId $to) -ne $id) { throw "$path didn't download properly, so nothing was changed. Try again in a few minutes." }
     }
 
     # The jars of one of the mods that a mods folder holds now.
@@ -160,9 +174,25 @@
                 }
                 Write-Host "  Downloading $($jar.path)..."
                 $new = [IO.Path]::Combine($temp, $jar.path)
-                Save-Jar $mod $jar $new
-                $changes += @{ Mod = $mod; Name = $jar.path; New = $new; Old = $old }
+                Save-File $mod.Repo 'downloads' $jar.path $jar.sha $new
+                $changes += @{ What = $mod.Name; Name = $jar.path; New = $new; Old = $old; Folder = $modsFolder }
             }
+            $folder = [IO.Path]::Combine($packFolder, $loadingFolder.Replace('/', [string][IO.Path]::DirectorySeparatorChar))
+            $current = $true
+            foreach ($file in Get-LoadingScreen) {
+                $have = [IO.Path]::Combine($folder, $file.name)
+                $old = @()
+                if ([IO.File]::Exists($have)) {
+                    if ((Get-BlobId $have) -eq $file.sha) { continue }
+                    $old = @(Get-Item -LiteralPath $have)
+                }
+                $current = $false
+                Write-Host "  Downloading $($file.name)..."
+                $new = [IO.Path]::Combine($temp, $file.name)
+                Save-File 'eternal-blade' 'main' $file.path $file.sha $new
+                $changes += @{ What = 'Loading screen'; Name = $file.name; New = $new; Old = $old; Folder = $folder }
+            }
+            if ($current) { Write-Host '  The loading screen is up to date' }
             if ($changes.Count -eq 0) { return }
             foreach ($change in $changes) {
                 foreach ($file in $change.Old) {
@@ -175,11 +205,12 @@
                     [void][IO.Directory]::CreateDirectory($removed)
                     [IO.File]::Move($file.FullName, [IO.Path]::Combine($removed, $file.Name))
                 }
-                [IO.File]::Copy($change.New, [IO.Path]::Combine($modsFolder, $change.Name))
+                [void][IO.Directory]::CreateDirectory($change.Folder)
+                [IO.File]::Copy($change.New, [IO.Path]::Combine($change.Folder, $change.Name))
                 $was = ($change.Old | ForEach-Object { $_.Name }) -join ', '
-                if ($was -eq $change.Name) { $was = 'an earlier build of it' }
-                if ($was) { Write-Host "  $($change.Mod.Name): $($change.Name) (was $was)" -ForegroundColor Green }
-                else { Write-Host "  $($change.Mod.Name): $($change.Name)" -ForegroundColor Green }
+                if ($was -eq $change.Name) { $was = 'an earlier version of it' }
+                if ($was) { Write-Host "  $($change.What): $($change.Name) (was $was)" -ForegroundColor Green }
+                else { Write-Host "  $($change.What): $($change.Name)" -ForegroundColor Green }
             }
         } finally {
             [IO.Directory]::Delete($temp, $true)
@@ -199,7 +230,7 @@
         $link.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$script`""
         $link.IconLocation = "$icon,0"
         $link.WorkingDirectory = $appFolder
-        $link.Description = 'Gets the newest Iron Vault, Storms and Eternal Blade Core jars'
+        $link.Description = 'Gets the newest Iron Vault, Storms and Eternal Blade Core jars, and the loading screen'
         $link.Save()
         Write-Host 'From now on, double-click "Update Eternal Blade" on the desktop to do this again.'
     }
