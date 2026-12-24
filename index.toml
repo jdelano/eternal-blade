@@ -373,6 +373,22 @@ file = "kubegroovy/data/eternalblade/recipe/energizing/charged_ender_pearl.json"
 hash = "16f763089eeabbbaed405365d0584aceaf13c9916b3a20c7969152cc2d49f230"
 
 [[files]]
+file = "kubegroovy/data/eternalblade/recipe/planter/cloggrum_seeds.json"
+hash = "1050166a57bdd63a3324eb931683a56193beb73ef1974288fcc0be545e519f23"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/recipe/planter/desh_seeds.json"
+hash = "224b5b2a873a6acb655db9cba4ccd8ed334ad5a48446dcdd7aae4fb3c3567879"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/recipe/planter/forgotten_seeds.json"
+hash = "5e03fc9ded16979032e34a1505a2ef741c1db0e2682aa1848af73c8b991946ca"
+
+[[files]]
+file = "kubegroovy/data/eternalblade/recipe/planter/utheric_seeds.json"
+hash = "c49f186462c58273e9de73920c555319a402a08edac7c3e79761b271bfc7ace7"
+
+[[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/1.json"
 hash = "923547bc16554d46fcb5349779d14272ef3c84871424087d5e58a000163e8419"
 

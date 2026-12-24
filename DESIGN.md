@@ -2146,6 +2146,11 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   four accelerators around it; only fertilizer, which is used up, goes past that. The yield modules keep Agritech's
   numbers. The Composter takes the same speed modules, so its base time drops from 600 ticks to 216, and it's never slower
   than it was.
+
+  **The pack's own crops grow in planters too.** A planter needs a recipe for each seed, and Agritech has one for every
+  Mystical Agriculture crop but the companion mod's four, so the pack adds them, the same shape as Agritech's
+  (`kubegroovy/data/eternalblade/recipe/planter/`): cloggrum and forgotten on any farmland, utheric on Prudentium
+  Farmland or better, desh on Imperium or better. A new crop in `EternalBladeCrops` needs one as well.
 - [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
   Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
   jetpack's charging step (John's call).
