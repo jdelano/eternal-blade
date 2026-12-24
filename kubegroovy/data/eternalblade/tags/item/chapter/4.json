@@ -125,10 +125,6 @@
       "required": false
     },
     {
-      "id": "minecraft:netherite_upgrade_smithing_template",
-      "required": false
-    },
-    {
       "id": "minecraft:quartz",
       "required": false
     },

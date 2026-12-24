@@ -63,10 +63,6 @@
     {
       "id": "minecraft:tinted_glass",
       "required": false
-    },
-    {
-      "id": "minecraft:ward_armor_trim_smithing_template",
-      "required": false
     }
   ]
 }

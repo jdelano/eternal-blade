@@ -150,7 +150,7 @@ hash = "6ff358fd8bdcb80ba549c9bac767086c289019ed9ea393a644daa12c8ad62fdc"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_1_salt_and_iron.json5"
-hash = "b63e51655759d12261a91cde70ae8382c2bef835c3f2f3a087981e31c33e72fa"
+hash = "4a4bac5d961a8b33ef6a0b88f567173e63f6d9e24d14f66128ac8b26d26f962c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
@@ -362,7 +362,7 @@ hash = "16f763089eeabbbaed405365d0584aceaf13c9916b3a20c7969152cc2d49f230"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/1.json"
-hash = "36d7d71d0b00db8720cedf4faaa98d63752cf032d26a0ee47ac0c6b49f2ca392"
+hash = "923547bc16554d46fcb5349779d14272ef3c84871424087d5e58a000163e8419"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/10.json"
@@ -378,11 +378,11 @@ hash = "fd043a1efa319c0ade328c325289c3a1598a0d5757635c971c882805a4f52619"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/4.json"
-hash = "0365f3f8a894b814a1e2078cf0c70a1334647d836985b35622b0bebced1f9e25"
+hash = "a0628cc0be3e241fdae629fb93053bc23f2bd24d0af56cc506713dd219095995"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/5.json"
-hash = "3c559bebc99858127ef0092119a2ad4b1bed224b4b51808c7b1aac9c836832d8"
+hash = "adf412e32f34291060cb6603a5921800e959f94fb4952e9427d826e21831bc55"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/6.json"
@@ -398,7 +398,7 @@ hash = "262f16a398fc2c22d29fbdec52deca72e33d9a00994fcc464c1d52218ac6aeec"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/chapter/9.json"
-hash = "76f491ce94fdbede4a75acf8fece9ffb0b2aec49258e2e67368aa758fa66f5dd"
+hash = "659ef0814310888a17bebf712cdf3255c421e6e4c18cfe40649c49067cb6f18e"
 
 [[files]]
 file = "kubegroovy/data/eternalblade/tags/item/not_in_loot.json"

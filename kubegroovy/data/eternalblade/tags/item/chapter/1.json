@@ -129,10 +129,6 @@
       "required": false
     },
     {
-      "id": "minecraft:heart_of_the_sea",
-      "required": false
-    },
-    {
       "id": "minecraft:iron_boots",
       "required": false
     },

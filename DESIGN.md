@@ -1943,9 +1943,11 @@ from the same list of mods.
   chest until the player has held one of their own, however they came by it (`story/Unlocks`: every two seconds the
   mod looks over each player's inventory and remembers anything new; per player, since Lootr's copies are, so a
   teammate handing one over unlocks it). Made up the same way, but each make-up roll keeps only what they may have:
-  three tries at their chapter's pool, then one at each earlier chapter's. A player who had got this far before the
-  mod kept count starts with everything from the chapters before theirs. `/eternalblade unlocks` shows how much a
-  player has unlocked and `unlocks reset` forgets it, for testing.
+  three tries at their chapter's pool, then one at each earlier chapter's. What's found only in chests is left off the
+  lists, or nobody could ever get their first (`CHEST_ONLY` in `tools/gen/quests.py`: the Heart of the Sea, the
+  Netherite Upgrade template, the elytra and the Ward trim; a new quest that asks for such a thing adds it there).
+  A player who had got this far before the mod kept count starts with everything from the chapters before theirs.
+  `/eternalblade unlocks` shows how much a player has unlocked and `unlocks reset` forgets it, for testing.
   **Nothing from another world** (John's call): something found in only one dimension is taken out of a chest in any
   other and made up the same way, and the chapter pools roll it only where it's at home (a `location_check` on its
   entry), so an Overworld chest never gives chapter 2's cloggrum, chapter 4's blaze rods or chapter 8's desh. The lists
