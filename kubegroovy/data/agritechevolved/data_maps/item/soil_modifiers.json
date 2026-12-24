@@ -1,7 +1,10 @@
 {
   "values": {
-    "mysticalagradditions:insanium_farmland": {
-      "growth_modifier": 6.4
-    }
+    "mysticalagriculture:inferium_farmland": { "growth_modifier": 0.667 },
+    "mysticalagriculture:prudentium_farmland": { "growth_modifier": 0.833 },
+    "mysticalagriculture:tertium_farmland": { "growth_modifier": 1.05 },
+    "mysticalagriculture:imperium_farmland": { "growth_modifier": 1.333 },
+    "mysticalagriculture:supremium_farmland": { "growth_modifier": 1.667 },
+    "mysticalagradditions:insanium_farmland": { "growth_modifier": 2.13 }
   }
 }

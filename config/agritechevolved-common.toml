@@ -1,0 +1,9 @@
+# Only the settings the pack changes. NeoForge fills in every other setting with Agritech: Evolved's default.
+[machines]
+
+	#Advanced Planter Configuration
+	[machines.advanced_planter]
+		#Base processing time for basic planters (ticks). Default: 1200
+		base_processing_time = 400
+		#Base processing time for the Advanced Planter (ticks). Default: 600
+		advanced_base_processing_time = 200

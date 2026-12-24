@@ -5,6 +5,10 @@ file = "config/Mekanism/general.toml"
 hash = "33ae35e70f773961c2dc28ce3053ca4b1ef4183ff5c438d63a8a0fb265a75124"
 
 [[files]]
+file = "config/agritechevolved-common.toml"
+hash = "a07837bf0dcbcb4659de7462cce18592a3af43da6900e222d751530037e4b4a7"
+
+[[files]]
 file = "config/constructionstick-startup.toml"
 hash = "1c9c29ee6a39a9634e10a7996d8c60bcbb371178cc8037aa711aaa394e5937d4"
 
@@ -166,7 +170,7 @@ hash = "440c8821be1d7a777967f844ee14aeafa1b14b911a0bd270b16e68178d06ece7"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_5_wyrms_hoard.json5"
-hash = "e2bee8dd22c49cc5015d45206ba609d7f982434961cbff82df0b820b225db6d1"
+hash = "a0c38eae3c434871883a7686b4a099d47dfd4a42930f4204207ca618ba9240a0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_6_half_life.json5"
@@ -310,7 +314,7 @@ hash = "a60e5ecd4c23f9d823af0ae3f9410346d32289a16c443f200224301d310ec323"
 
 [[files]]
 file = "kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json"
-hash = "d8bd120b999c0aa026f3c1355ec2453179edbc332b3fc4fe38fe30c589e341c4"
+hash = "1b9f4e4d2b24ea0c082652a82a5ee724f156e5020608609a5b665f361448feb7"
 
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"

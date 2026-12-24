@@ -2119,13 +2119,17 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   and each crystal is the next tier's essence and Prosperity Shards round the one before, from the Inferium Crystal
   (round an Inferium Gemstone) to the Supremium Crystal, and the Master Infusion Crystal round that with Insanium
   Essence. So the quest book's crystal step is the Inferium Crystal, and each essence quest says which crystal it takes.
-  **Planters on insanium farmland keep pace with the accelerated farm** (John's call), and only on that: a harvest every
-  9.4 seconds in a basic planter. That's 1,200 ticks over the soil's `growth_modifier`: 6.4, set in
-  `kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json` (Agritech's own is 1.75, for 34 seconds). It
-  matches one crop of chapter 5's farm: each of the three or four accelerators beside it gives it a random tick every 10
-  ticks, one random tick in eight grows it a stage when the whole farm is one kind of crop, and the pylon harvests every
-  60 ticks. An Advanced Planter starts at half the time, and its modules multiply that. The cruxes, the soil for nether
-  star and dragon egg seeds, keep Agritech's own speed.
+  **Planters are quick, and quicker with every tier of farmland** (John's call: no grind, and a steady climb from
+  inferium to insanium). A basic planter harvests every 40 seconds on plain farmland (Agritech's own time is 120), 30 on
+  inferium, 24 on prudentium, 19 on tertium, 15 on imperium, 12 on supremium and 9.4 on insanium; an Advanced Planter
+  takes half that, before its modules. The top matches one crop of chapter 5's accelerated farm: each of the three or
+  four accelerators beside it gives it a random tick every 10 ticks, one random tick in eight grows it a stage when the
+  whole farm is one kind of crop, and the pylon harvests every 60 ticks. The time is a base over the soil's
+  `growth_modifier`: `config/agritechevolved-common.toml` sets the base to 400 ticks, and 200 for the Advanced Planter
+  (default 1,200 and 600), which speeds up every soil, and
+  `kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json` sets the essence farmlands' numbers. Other soils
+  keep Agritech's: Mulch comes to 20 seconds, Infused Farmland to 13, and the cruxes for nether star and dragon egg
+  seeds to 11.
 - [x] Building Gadgets, Charging Gadgets. *Built:* Building Gadgets, then Copy and Paste, optional, in chapter 3 off
   Diamonds!; A Charging Station in chapter 2, a third way (beside the Wind Generator and the Energy Cube) to the
   jetpack's charging step (John's call).
