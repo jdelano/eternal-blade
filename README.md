@@ -265,7 +265,7 @@ mod has changed it goes up to CurseForge first and the pack follows once CurseFo
    --file-id <id>`, the number at the end of the file's page address: CurseForge's search doesn't find the project by
    name.) Then run the dependency check.
 2. Set `version` in `pack.toml`.
-3. Commit, then tag the commit (`git tag v0.1.0`) and push the tag.
+3. Commit, then tag the commit (`git tag v1.0.0`) and push the tag.
 4. The **Release** workflow builds the CurseForge zip and attaches it to a GitHub release.
 5. Upload that zip to the pack's CurseForge project, saying in its changelog which Eternal Blade Core it uses.
 

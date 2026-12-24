@@ -1,13 +1,13 @@
 name = "Eternal Blade Core"
-filename = "eternalblade-0.2.0.jar"
+filename = "eternalblade-1.0.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "15eeb4ebf015cc922abd99d875bfae4b970bdb1a"
+hash = "51c9576a384abd8a8c68a5458f3b6d864144af48"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10342634
+file-id = 10567279
 project-id = 1871464
