@@ -178,7 +178,7 @@ hash = "71d880fe5235063f21c3b5aab4bd1edb0db88845fd5d8d0a555db3c9544f3708"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_7_halcyon.json5"
-hash = "f51d46f08550714d169caa55133f206f9ca870c560b5f2ac43ff7364cd07d222"
+hash = "bcd46c24599241e7795c19e49f7c7bf1939c358a2a08359c4731eaa0a11ffbeb"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_8_beyond_the_sky.json5"
@@ -314,7 +314,7 @@ hash = "a60e5ecd4c23f9d823af0ae3f9410346d32289a16c443f200224301d310ec323"
 
 [[files]]
 file = "kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json"
-hash = "1b9f4e4d2b24ea0c082652a82a5ee724f156e5020608609a5b665f361448feb7"
+hash = "4473933d946979d72d94df3c8a5293221a94d4b1612a8ea60be753c88a36912e"
 
 [[files]]
 file = "kubegroovy/data/c/tags/item/hidden_from_recipe_viewers.json"

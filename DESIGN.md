@@ -2121,10 +2121,11 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
   Essence. So the quest book's crystal step is the Inferium Crystal, and each essence quest says which crystal it takes.
   **Planters are quick, and quicker with every tier of farmland** (John's call: no grind, and a steady climb from
   inferium to insanium). A basic planter harvests every 40 seconds on plain farmland (Agritech's own time is 120), 30 on
-  inferium, 24 on prudentium, 19 on tertium, 15 on imperium, 12 on supremium and 9.4 on insanium; an Advanced Planter
-  takes half that, before its modules. The top matches one crop of chapter 5's accelerated farm: each of the three or
-  four accelerators beside it gives it a random tick every 10 ticks, one random tick in eight grows it a stage when the
-  whole farm is one kind of crop, and the pylon harvests every 60 ticks. The time is a base over the soil's
+  inferium, 20 on prudentium, 13 on tertium, 8.5 on imperium, 5.5 on supremium and 3.5 on insanium; an Advanced Planter
+  takes half that, before its modules. The top matches a crop with four Growth Accelerators around it: each gives it a
+  random tick every 10 ticks, and one random tick in four grows it a stage (3.4 seconds in all), or one in eight when a
+  crop at its corners is the same kind (7 seconds). Chapter 5's accelerated farm, all one crop, averages 9.4 a harvest,
+  with three accelerators at the edges and the pylon coming every 60 ticks. The time is a base over the soil's
   `growth_modifier`: `config/agritechevolved-common.toml` sets the base to 400 ticks, and 200 for the Advanced Planter
   (default 1,200 and 600), which speeds up every soil, and
   `kubegroovy/data/agritechevolved/data_maps/item/soil_modifiers.json` sets the essence farmlands' numbers. Other soils

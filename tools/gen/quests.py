@@ -2203,7 +2203,7 @@ c.q("master_crystal", *P["master_crystal"], "Master Infusion Crystal", [
     [item("mysticalagriculture:master_infusion_crystal")], deps=["supremium"], optional=True, rewards=[levels(3)])
 # Mystical Agradditions' sixth tier. Optional.
 c.q("insanium", 7, 1.5, "Insanium", [
-    "Mystical Agradditions adds a sixth tier. Four Supremium Essence round a Supremium Crystal (Supremium Essence and Prosperity Shards round the Imperium Crystal) make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all: put it in a planter, and the planter keeps pace with a crop in the accelerated farm. Its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
+    "Mystical Agradditions adds a sixth tier. Four Supremium Essence round a Supremium Crystal (Supremium Essence and Prosperity Shards round the Imperium Crystal) make Insanium Essence, and two of it with a Prosperity Ingot an Insanium Ingot. Insanium Farmland grows the most of all: put it in a planter, and a crop grows as fast as one with four Growth Accelerators around it. Its cruxes, set under the farmland, let special seeds grow nether stars, dragon eggs and more."],
     [item("mysticalagradditions:insanium_essence", 16)], deps=["supremium"], optional=True, rewards=[levels(2)])
 ch.append(c)
 
