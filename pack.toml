@@ -1,12 +1,12 @@
 name = "The Eternal Blade"
 author = "jdelano"
-version = "1.0.1"
+version = "1.0.2"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "fa3c8bd86ae0a725e4a078282c80aafbf05e08ebfa32d1dad6e697759baef295"
+hash = "f38e1408416c17c648cd5885c4e05d4937a3d3752e5060e528187aaadb6c474e"
 
 [versions]
 minecraft = "26.1.2"
