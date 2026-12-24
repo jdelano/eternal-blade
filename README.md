@@ -15,6 +15,7 @@ only the jars: the source is on `main`, and each version's full notes are in
 
 | Version | Minecraft | NeoForge | What's new | Jar |
 |---|---|---|---|---|
+| 1.0.0 | 26.1.2 | 26.1.2.130 | The first full release: boss rewards can't be lost, every team can have its own Engine Heart, and fixes | [eternalblade-1.0.0.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-1.0.0.jar) |
 | 0.3.4 | 26.1.2 | 26.1.2.130 | Entropy shakes campers off the towers, its beam crosses the arena, and the Locket's bar always shows | [eternalblade-0.3.4.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.4.jar) |
 | 0.3.3 | 26.1.2 | 26.1.2.130 | The Outer Fold's towers have gold tiled floors and real stairs | [eternalblade-0.3.3.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.3.jar) |
 | 0.3.2 | 26.1.2 | 26.1.2.130 | A timer on screen for the Last Breath Locket, which keeps to its 10 minutes, a clearer shield bar, and harder great attacks | [eternalblade-0.3.2.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.2.jar) |
