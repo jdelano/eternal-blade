@@ -15,6 +15,7 @@ only the jars: the source is on `main`, and each version's full notes are in
 
 | Version | Minecraft | NeoForge | What's new | Jar |
 |---|---|---|---|---|
+| 0.3.3 | 26.1.2 | 26.1.2.130 | The Outer Fold's towers have gold tiled floors and real stairs | [eternalblade-0.3.3.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.3.jar) |
 | 0.3.2 | 26.1.2 | 26.1.2.130 | A timer on screen for the Last Breath Locket, which keeps to its 10 minutes, a clearer shield bar, and harder great attacks | [eternalblade-0.3.2.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.2.jar) |
 | 0.3.1 | 26.1.2 | 26.1.2.130 | The last boss's great attacks have to be dodged on foot, more Resonators, and the Eternal Crown keeps out all radiation | [eternalblade-0.3.1.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.1.jar) |
 | 0.3.0 | 26.1.2 | 26.1.2.130 | The Outer Fold: islands and ruins to explore after the story, whose chests hold shards of Entropy's Core, with spawners in the largest. Halcyon's Waygate goes one way, and falls apart without its core. Includes everything in 0.2.2 | [eternalblade-0.3.0.jar](https://github.com/jdelano/eternal-blade/raw/downloads/eternalblade-0.3.0.jar) |
