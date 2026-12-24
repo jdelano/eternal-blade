@@ -340,6 +340,11 @@ public final class FoldArena extends SavedData {
                 Mth.clamp(at.z, 2.0, FoldBuilder.SIZE - 2.0));
     }
 
+    /** The middle of the arena's floor, where Entropy waits. */
+    public static Vec3 middle() {
+        return FoldBuilder.ENTROPY_AT;
+    }
+
     /** How far {@code at} is from the arena's nearest wall, along the ground; less than 0 outside it. */
     public static double roomAt(Vec3 at) {
         return Math.min(Math.min(at.x, FoldBuilder.SIZE - at.x), Math.min(at.z, FoldBuilder.SIZE - at.z));

@@ -21,7 +21,8 @@ import org.jspecify.annotations.Nullable;
  * Oren Vask's bunker, under the bottom of a Dungeon Crawl dungeon. A ladder from the dungeon's lowest floor drops into
  * a concrete entry room; a corridor runs past a lab (where the Leadheart Filter's Schematic is) and a bunk room to a
  * sealed door that only a Nether Star opens. Past it is the reactor hall, its core still running and still hot, and at
- * the far end of the hall, the vault.
+ * the far end of the hall, the vault. The hall is sealed as the vault is, in Meridian bricks nothing breaks, so no one
+ * digs around the star door (John's son did).
  *
  * <p>Laid out along +z: the entry room (z -33 to -26), the corridor (-26 to -17) with the lab to its left and the bunk
  * room to its right, the hall (-17 to 0), the vault (0 to 10).
@@ -62,12 +63,16 @@ final class BunkerVault {
         BlockState iron = Blocks.IRON_BLOCK.defaultBlockState();
         BlockState web = Blocks.COBWEB.defaultBlockState();
 
-        // The rooms, the hall first: the corridor and side rooms share its walls and each other's.
+        // The rooms, the hall first: the corridor and side rooms share its walls and each other's. Its shell goes in before it.
+        c.room(-5, 0, -17, 15, 11, 1, ModBlocks.MERIDIAN_BRICKS.get().defaultBlockState(), ModBlocks.MERIDIAN_STONE.get().defaultBlockState(),
+                ModBlocks.MERIDIAN_STONE.get().defaultBlockState());
         c.room(-4, 1, -17, 14, 10, 0, wall, floor, ceiling);
         c.room(1, 1, -33, 9, 6, -26, wall, floor, ceiling);
         c.room(-5, 1, -26, 3, 5, -18, wall, floor, ceiling);
         c.room(7, 1, -26, 15, 5, -18, wall, floor, ceiling);
         c.room(3, 1, -26, 7, 5, -17, wall, floor, ceiling);
+        // The hall's front wall, which the star door stands in, is part of the shell.
+        c.fill(-5, 0, -17, 15, 11, -17, ModBlocks.MERIDIAN_BRICKS.get().defaultBlockState());
         c.fill(4, 2, -26, 6, 4, -26, Rooms.AIR);
         c.fill(3, 2, -22, 3, 3, -22, Rooms.AIR);
         c.fill(7, 2, -22, 7, 3, -22, Rooms.AIR);

@@ -4,6 +4,28 @@ What changed in each version, newest first. Each entry is written to paste into 
 to CurseForge (set the box to Markdown). Entries say what changed for players and keep the story's secrets. Changes
 since the last release collect under "Unreleased", which becomes the next version's heading when it's released.
 
+## 0.3.1 (Alpha)
+
+**The last boss**
+
+- Its great attacks now have to be dodged, whatever you're wearing. From the warning until each one is over, nobody can
+  fly (the fall won't hurt you), and for about eight seconds the ground shows where not to be: red marks are about to
+  hurt, pale light is safe. Jump the Shockwave's rings, find a lane through the Flood, keep off the Inferno's squares.
+  The boss goes on fighting meanwhile.
+- It calls a Resonator for every player fighting it, and keeps calling them back.
+- It sends the right constructs after players who fly. It could never tell that they were flying.
+- It gives you a few seconds to fly again between one great attack and the next, and says so while its body holds out for
+  the next one.
+- After a paralysis wears off, nothing can paralyze you again for four seconds (was two), and nothing tries while you have
+  a great attack to dodge.
+
+**Fixes**
+
+- The Eternal Crown keeps out all of Mekanism's radiation, as the Leadheart Filter does. It kept off the sickness, but
+  the dose still built up and ate your hunger.
+- The hall behind the bunker's star door is sealed all round, so nobody can dig past the door. This is for bunkers that
+  haven't been found yet: one that's already there stays as it is.
+
 ## 0.3.0 (Alpha)
 
 **New**

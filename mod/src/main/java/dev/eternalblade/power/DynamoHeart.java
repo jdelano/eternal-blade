@@ -2,6 +2,7 @@ package dev.eternalblade.power;
 
 import dev.eternalblade.EternalBlade;
 import dev.eternalblade.armor.EternalShield;
+import dev.eternalblade.registry.ModEffects;
 import dev.eternalblade.relic.Relic;
 import dev.eternalblade.relic.Relics;
 import java.util.Collection;
@@ -52,7 +53,7 @@ public final class DynamoHeart {
         if (spare <= 0) return;
         // The shield first.
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (EternalShield.isChestplate(chest)) {
+        if (EternalShield.isChestplate(chest) && !player.hasEffect(ModEffects.DRAINED)) {
             long fe = EternalShield.charge(chest);
             long put = Math.min(Math.min(spare, EternalShield.RECHARGE_PER_TICK), EternalShield.CAPACITY - fe);
             if (put > 0) {

@@ -2745,6 +2745,8 @@ c.q("fold", 15, 0, "The Fold", [
 c.q("entropy", 17.5, 0, "Entropy", [
     "Step into the arena. Entropy cycles through all nine of its weapons as its health drops, and four crystals on the towers shield it: put them all out within the window, or they light again. At half its health it lights them once more. The more of you there are, the stronger it is.",
     "",
+    "The Crown keeps you safe from what its weapons do to anyone else, but not from standing in their way. Each time one strikes, nobody can fly until it's over (the fall won't hurt), and the ground shows you where not to be: red is about to hurt, pale light is safe. Entropy goes on fighting meanwhile, and so do its Resonators, one for each of you. Break yours before you go back to swinging at the big one.",
+    "",
     "When it falls, each player who hit it with the Blade gets one of its Cores."],
     [item(EB + "entropys_core")], deps=["fold"], rewards=[levels(30)], shape="hexagon", size=3)
 c.q("ada", 20.5, 0, "Ada Vane", [
@@ -2811,9 +2813,9 @@ EPILOGUE_INNER = [  # (key, title, what it's made from and what it does, task it
      "quarryplus:creative_generator", None),
 ]
 EPILOGUE_OUTER = [
-    ("fluid_tank", "Creative Fluid Tank", "Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it.",
+    ("fluid_tank", "Creative Fluid Tank", "Mekanism's, from an Ultimate Fluid Tank. Put a bucket of any fluid in its slot, and it holds an endless supply of it. Pipes can't set it: whatever they pour into an empty one is gone.",
      "mekanism:creative_fluid_tank", None),
-    ("chemical_tank", "Creative Chemical Tank", "Mekanism's, from an Ultimate Chemical Tank. Fill it from its slot with any chemical, antimatter included, and it never runs out.",
+    ("chemical_tank", "Creative Chemical Tank", "Mekanism's, from an Ultimate Chemical Tank. Pipes can't set it: whatever they pour into an empty one is gone. Put any chemical, antimatter included, in an ordinary Chemical Tank, and put that in the Creative Tank's lower slot, the one marked with a minus. From then on it's full of that chemical and never runs out.",
      "mekanism:creative_chemical_tank", None),
     ("power_card", "Infinite Power Card", "MFFS's, from a Fortron Capacitor. In a capacitor's slot, it gives a force field all the power it wants.",
      "mffs:infinite_power_card", None),

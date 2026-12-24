@@ -1405,13 +1405,13 @@ Whatever the team's size, it can only be hurt twice a second (the moment's grace
 seconds of steady hitting; and each weapon stops it for four seconds, about as long as the next 100,000 took to cut, so it
 went from one weapon to the next and hardly made its own attacks. Now:
 
-| Players in the Fold | Its body | Its rests and cooldowns | More constructs, a call and at once |
+| Players in the Fold | Its body | Its rests and cooldowns | Resonators at once |
 |---|---|---|---|
-| 1 | 1,000,000 | as below | 0 |
-| 2 | 1,500,000 | nine-tenths | 1 |
-| 3 | 2,000,000 | four-fifths | 2 |
-| 4 | 2,500,000 | seven-tenths | 3 |
-| Each one more, to 7 | 500,000 more, to 4,000,000 | seven-tenths | 3 |
+| 1 | 1,000,000 | as below | 1, 2 in its last third |
+| 2 | 1,500,000 | nine-tenths | 2 |
+| 3 | 2,000,000 | four-fifths | 3 |
+| 4 | 2,500,000 | seven-tenths | 4 |
+| Each one more, to 7 | 500,000 more, to 4,000,000 | seven-tenths | one more, to 6 |
 
 - Its body goes by the most players in the Fold at once during the fight: it grows as they come in, keeping the share
   that's left, and doesn't shrink when one dies. Its rests and constructs go by who's alive near it now.
@@ -1420,7 +1420,17 @@ went from one weapon to the next and hardly made its own attacks. Now:
 - Past 1,000,000, AttributeFix's cap, Jade shows its health as a share of a million; `/eternalblade fold info` shows its
   real body.
 
-Its hits are no harder. If it's still too easy, raise those next; if it's too hard, start with the body each player adds.
+Its hits are no harder.
+
+*Built in 0.3.1: weapons that bite* (`entropy/GreatAttack.java`), after the four of them beat it again at its full size and still
+found it easy. With the Crown on, the nine weapons did nothing to anyone, and each stopped Entropy's own attacks for four
+seconds, so they were rests; and one Resonator among four players left them free to hover in one place swinging Arc
+Blades. So each weapon is now a danger to dodge on foot (see [The great attacks](#the-great-attacks)), there's a
+Resonator for each player, and a call finally knows who's flying (it asked the height map, whose top in the Fold is the
+arena's ceiling of barriers, so nobody ever was, and the zombies it sent couldn't reach them). What to turn next, in
+order: its own hits half again as hard, with two of its attacks at once on different players (John thinks it might be
+right, once he's felt the Resonators); the shield not refilling for five seconds after a hit; half again as much body.
+If it's too hard, start with `RESONATORS` and `MOST_OTHERS` in `entropy/Entropy.java`.
 
 *Built so far: Ada* (`fold/Ada.java`, `FoldArena.java`; her ending in `client/fold/EndingScreen.java`; her model in
 `client/fold/AdaModel.java`, her texture in `tools/gen/ada_art.py`). A skin alone left her looking like any player in a
@@ -1476,13 +1486,12 @@ four-fifths as long, in the last three-fifths. And it calls more of its construc
 
 | Stage | Calls every | Each call brings | Most near it at once |
 |---|---|---|---|
-| First (1,000,000 to 667,000) | 25 seconds | a Resonator and two others | 6 |
-| Second | 20 seconds | a Resonator and three others | 9 |
-| Last (below 333,000) | 15 seconds | two Resonators and four others | 12 |
+| First (1,000,000 to 667,000) | 25 seconds | Resonators, back up to one for each player, and two others | 3 besides the Resonators |
+| Second | 20 seconds | the same | 4 |
+| Last (below 333,000) | 20 seconds | the same (two against a player alone), and three others | 6 |
 
-When its target flies more than four blocks above the ground, a call brings one more Resonator and one fewer of
-the others, and those others are all Blazes: zombies and skeletons can't reach a flier. Against a
-team it rests less and calls more (see the table above).
+Resonators go first to the players none is after. For a player more than four blocks above the ground, the others are
+Blazes: zombies and skeletons can't reach a flier. Against a team it rests less (see the table above).
 
 ### The nine weapons
 
@@ -1516,6 +1525,40 @@ big the fight is, and the server sends only the start.
 
 All the numbers are first guesses. The table's bodies are for a player alone; a team's weapons spread out with its bigger
 body.
+
+### The great attacks
+
+Each weapon is also a danger to everyone fighting, Crown or not (`entropy/GreatAttack.java`; where each one is comes from
+`entropy/Hazards.java`, which the server hits by and `client/fold/HazardClient.java` draws by). The hits are Entropy's
+own, so no Relic stops them, and the shield takes them.
+
+**No one flies** from the warning until it's over, eleven or twelve seconds in all (John's call: with creative flight
+there's nothing on the ground to dodge). The Grounded effect (`entropy/Grounding.java`) turns off creative flight
+whatever gives it, and jetpacks and elytra give out too. The fall it causes hurts no one, nor does any other until five
+seconds after it's over; only the Shockwave's throw still does, to someone without the Gyroscope. Players in creative
+mode are left alone. The strike comes three seconds after the warning, as before, so there's time to come down.
+
+Then the danger, for about eight seconds, while Entropy goes on with its own attacks. The colors mean the same in all of
+them: red is about to hurt, pale light is safe, and the weapon's own color is the harm itself. The weapon's cloud thins
+while it lasts, and a line over the hotbar says how to dodge it.
+
+| Weapon | The danger | Damage |
+|---|---|---|
+| **The Flood** | Two waves cross the arena, the second at right angles to the first, too tall to jump. Lanes seven blocks wide, one every twenty, lead through each, and show a second and a half before it sets off. | 150, and swept along |
+| **The Blight** | Five times, a patch of rot seven blocks across spreads where each player stands, bites after a second and stays till the end. | 25 twice a second in it |
+| **The Inferno** | The floor is a checkerboard of six-block squares. Four times, every other square is marked for a second and a half and then burns, turn about. | 120 |
+| **The Shockwave** | Four rings roll out along the ground from Entropy, a second and a half apart: jump them. | 120, and thrown a little |
+| **The Fallout** | Twice, the air turns to poison for two seconds everywhere but in pale circles eight blocks across, one a short run from each player, which show two and a half seconds before. | 40 twice a second outside them |
+| **The Tempest** | Six times, lightning strikes where each player stood a second before (and in at least three places). | 120 |
+| **The Siphon** | No shield refills (the Drained effect), and it drinks from anyone within 18 blocks that it can see: get away, or behind a tower. | 25 twice a second |
+| **The Blackout** | Four arms of dark, low along the ground, turn round where Entropy stood: jump them. | 120 |
+| **The Verdict** | Nothing to dodge: it empties the shield, which is enough. | as above |
+
+Its body still holds at the next tenth until the next weapon has struck, and says so to whoever hits it then. The next
+one's warning waits two seconds after the last danger's end, and a second more for each player past the first, up to
+three, so there's always some time to fly. Resonators and Blazes throw no arcs at a grounded player, since a paralysis
+there couldn't be dodged. The finishing move, a reset or Entropy's fall cuts a danger short; one isn't saved with the
+world.
 
 ### The finishing move
 
@@ -1636,7 +1679,7 @@ one another, and none turns on another. All the numbers are first guesses.
 item. A player's movement keys and clicks are dropped by their own game, and the server refuses what those would do
 anyway. A shield that blocks the arc blocks the paralysis too, and so does anything that keeps the hit from landing.
 The Eternal Armor's shield doesn't: a hit it soaks still lands. An arc punched back, as a ghast's fireball can be, paralyzes what it hits next,
-a Resonator included. Paralysis can't be stacked: an arc that lands while it lasts doesn't add to it, and for two
+a Resonator included. Paralysis can't be stacked: an arc that lands while it lasts doesn't add to it, and for four
 seconds after it wears off nothing can paralyze that player again, so a crowd of Resonators and Blazes can't keep
 someone frozen.
 
@@ -1934,8 +1977,10 @@ from the same list of mods.
     (`compat/mekanism/ReactorCores`, kept in a list saved with the world). A Hazmat suit, the Radiation Shielding
     augment or the Filter keeps it out. All three give Mekanism's full radiation
     shielding, so no dose builds up: the Filter's from its Curios slot (`compat/mekanism/Radiation`), since blocking
-    only radiation's damage still let the dose drain hunger fast beside the core (John found this in game). The vault
-    is at the hall's far end.
+    only radiation's damage still let the dose drain hunger fast beside the core (John found this in game), and the
+    Eternal Crown's the same way (his son found that one). The hall is sealed in Meridian bricks all round, like a
+    vault, so no one digs past the star door (0.3.1; one built before that has plain concrete walls). The vault is at the
+    hall's far end.
   - **Dov Arkell (ancient city):** deepslate stairs from the city's floor, near the middle, down to a reading room of
     shelves the sculk has got into, with two shriekers that can still call the Warden, two sensors and candles. Under the room's first lantern
     stands Dov's sculk lock (`block/ArchiveLockBlock`, John's idea): until a Warden Tendril is set in it, the vault door

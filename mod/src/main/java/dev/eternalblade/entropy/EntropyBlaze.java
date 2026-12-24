@@ -220,7 +220,9 @@ public class EntropyBlaze extends EntropyMonster {
                 }
                 return;
             }
-            if (--arcCooldown <= 0) {
+            // Never at a player Entropy is holding to the ground, who has a great attack to dodge.
+            if (arcCooldown > 0) arcCooldown--;
+            if (arcCooldown <= 0 && !Grounding.holds(target)) {
                 arcCooldown = ARC_COOLDOWN + blaze.getRandom().nextInt(40);
                 arcWindup = ARC_WINDUP;
                 blaze.playSound(SoundEvents.BEACON_POWER_SELECT, 1.0F, 1.8F);

@@ -44,7 +44,7 @@ public class Paralysis extends MobEffect {
          * Ticks after a paralysis ends before another can take hold, and while one lasts, another arc doesn't stretch
          * it: arcs from several constructs (the Resonators' and the Blazes') can't chain it.
          */
-        public static final int GRACE = 40;
+        public static final int GRACE = 80;
         private static final String GRACE_UNTIL = "eternalblade:paralysis_grace";
 
         private Events() {}

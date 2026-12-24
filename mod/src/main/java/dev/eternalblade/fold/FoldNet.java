@@ -12,8 +12,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
  * What the server tells players' games about the Fold's fight: the crystals and the window, for the bar over the
- * hotbar (client.fold.FoldHud), Entropy's weapon clouds (client.fold.WeaponClouds), when to play the ending
- * (client.fold.EndingScreen), and the finishing move (client.fold.FinisherClient). Clients handle them; servers only send them.
+ * hotbar (client.fold.FoldHud), Entropy's weapon clouds (client.fold.WeaponClouds) and the dangers of its great attacks
+ * (client.fold.HazardClient), when to play the ending (client.fold.EndingScreen), and the finishing move (client.fold.FinisherClient). Clients handle them; servers only send them.
  */
 public final class FoldNet {
     private FoldNet() {}
@@ -43,6 +43,37 @@ public final class FoldNet {
 
         @Override
         public Type<Cloud> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * One of Entropy's great attacks has struck, for players' games to draw the danger they can dodge (entropy.Hazards):
+     * the weapon's ordinal in EntropyWeapon, Entropy's entity id, the middle it spreads from, the seed and the game time it
+     * struck. {@link #OVER} ends it.
+     */
+    public record Hazard(int weapon, int entropy, Vec3 middle, int seed, long start) implements CustomPacketPayload {
+        public static final Hazard OVER = new Hazard(-1, 0, Vec3.ZERO, 0, 0L);
+        public static final Type<Hazard> TYPE = new Type<>(EternalBlade.id("hazard"));
+        public static final StreamCodec<ByteBuf, Hazard> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Hazard::weapon, ByteBufCodecs.VAR_INT, Hazard::entropy, Vec3.STREAM_CODEC, Hazard::middle,
+                ByteBufCodecs.VAR_INT, Hazard::seed, ByteBufCodecs.VAR_LONG, Hazard::start, Hazard::new);
+
+        @Override
+        public Type<Hazard> type() {
+            return TYPE;
+        }
+    }
+
+    /** A circle on the ground in the great attack under way: shown from {@code start}, live from {@code from} to {@code until}, in game time. */
+    public record HazardCircle(Vec3 at, float radius, long start, long from, long until) implements CustomPacketPayload {
+        public static final Type<HazardCircle> TYPE = new Type<>(EternalBlade.id("hazard_circle"));
+        public static final StreamCodec<ByteBuf, HazardCircle> STREAM_CODEC = StreamCodec.composite(
+                Vec3.STREAM_CODEC, HazardCircle::at, ByteBufCodecs.FLOAT, HazardCircle::radius, ByteBufCodecs.VAR_LONG, HazardCircle::start,
+                ByteBufCodecs.VAR_LONG, HazardCircle::from, ByteBufCodecs.VAR_LONG, HazardCircle::until, HazardCircle::new);
+
+        @Override
+        public Type<HazardCircle> type() {
             return TYPE;
         }
     }
@@ -84,6 +115,8 @@ public final class FoldNet {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(State.TYPE, State.STREAM_CODEC);
         registrar.playToClient(Cloud.TYPE, Cloud.STREAM_CODEC);
+        registrar.playToClient(Hazard.TYPE, Hazard.STREAM_CODEC);
+        registrar.playToClient(HazardCircle.TYPE, HazardCircle.STREAM_CODEC);
         registrar.playToClient(Ending.TYPE, Ending.STREAM_CODEC);
         registrar.playToClient(FinishingMove.TYPE, FinishingMove.STREAM_CODEC);
     }

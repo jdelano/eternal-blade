@@ -330,6 +330,9 @@ lang[f"entity.{NS}.entropy_bolt"] = "Entropy Bolt"
 lang[f"entity.{NS}.resonant_arc"] = "Resonant Arc"
 lang[f"entity.{NS}.entropy_stone"] = "Entropy Stone"
 lang[f"effect.{NS}.paralysis"] = "Paralysis"
+# Entropy's great attacks (entropy/GreatAttack): no flying while one lasts, and no shield refills in the Siphon.
+lang[f"effect.{NS}.grounded"] = "Grounded"
+lang[f"effect.{NS}.drained"] = "Drained"
 # The Eternal Armor (armor/): a full set takes every hit on the chestplate's shield first, in every dimension, and
 # armor takes what the shield can't cover. The Crown alone gives every Relic's perk (relic/CrownPerks), everywhere, the Dynamo Heart's included.
 # Each piece is a MekaSuit underneath (armor/EternalMekaSuit): it takes the MekaSuit's modules at the Modification Station.
@@ -424,10 +427,23 @@ WEAPONS = [  # id, title, warning, what the Relic says when it spares you
      "Your Lumen Lens sees through the dark."),
     ("verdict", "The Verdict", "It passes judgment on you all. Only the Last Breath Locket brings you back.", None),
 ]
+# How to dodge what each does to everyone, Relics or not (entropy/GreatAttack), over the hotbar.
+DODGE = {
+    "flood": "Waves are coming. Stand in a pale lane.",
+    "blight": "Rot grows where you stand. Keep moving.",
+    "inferno": "The red squares are about to burn. Step off them.",
+    "shockwave": "Rings roll along the ground. Jump them.",
+    "fallout": "The air is turning. Get inside a pale circle.",
+    "tempest": "Lightning strikes the red circles. Don't stand still.",
+    "siphon": "Shields won't refill. Get away from it, or behind a tower.",
+    "blackout": "Arms of dark sweep the ground. Jump them.",
+    "verdict": "Nothing dodges this one.",
+}
 for wid, title, warning, spared in WEAPONS:
     lang[f"weapon.{NS}.{wid}"] = title
     lang[f"weapon.{NS}.{wid}.warning"] = warning
     if spared: lang[f"weapon.{NS}.{wid}.spared"] = spared
+    lang[f"weapon.{NS}.{wid}.dodge"] = DODGE[wid]
     if wid not in ("shockwave", "verdict"): lang[f"effect.{NS}.{wid}"] = title[4:]
 lang.update({
     f"death.attack.{NS}.blight": "%1$s rotted away",
@@ -440,6 +456,8 @@ lang.update({
     f"death.attack.{NS}.shockwave.player": "%1$s was thrown to the sky by %2$s",
     f"death.attack.{NS}.verdict": "%1$s was judged by %2$s",
     f"death.attack.{NS}.verdict.player": "%1$s was judged by %2$s",
+    f"message.{NS}.entropy.grounded": "You can't fly! %s",
+    f"message.{NS}.entropy.holds": "Its body holds together until its next weapon strikes.",
     f"message.{NS}.locket_verdict": "Your Last Breath Locket answers the Verdict. You live.",
 })
 # The Space Modules (compat/mekanism/SpaceModule): Mekanism names a module item after its module.

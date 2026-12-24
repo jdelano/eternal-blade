@@ -1,10 +1,12 @@
 package dev.eternalblade.registry;
 
 import dev.eternalblade.EternalBlade;
+import dev.eternalblade.entropy.Grounding;
 import dev.eternalblade.entropy.Paralysis;
 import dev.eternalblade.entropy.WeaponEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -20,6 +22,12 @@ public final class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> TEMPEST = EFFECTS.register("tempest", WeaponEffect::tempest);
     public static final DeferredHolder<MobEffect, MobEffect> SIPHON = EFFECTS.register("siphon", WeaponEffect::siphon);
     public static final DeferredHolder<MobEffect, MobEffect> BLACKOUT = EFFECTS.register("blackout", WeaponEffect::blackout);
+
+    // What its great attacks do to everyone, Relics or not (entropy/GreatAttack): no flying, and, in the Siphon, a shield that
+    // doesn't refill (power/DynamoHeart).
+    public static final DeferredHolder<MobEffect, Grounding> GROUNDED = EFFECTS.register("grounded", Grounding::new);
+    public static final DeferredHolder<MobEffect, MobEffect> DRAINED = EFFECTS.register("drained",
+            () -> new MobEffect(MobEffectCategory.HARMFUL, 0xE8C040) {});
 
     private ModEffects() {}
 }

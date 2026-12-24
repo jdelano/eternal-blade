@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "compat.fluxnetworks.FluxControllerHandlerMixin",
+    "compat.ironjetpacks.JetpackUtilsMixin",
+    "compat.mekanism.CommonJetpackMixin",
     "compat.mekanism.ItemMekaSuitArmorAccessor",
     "compat.cucumber.ShapedTransferDamageRecipeMixin",
     "compat.mekanism.ModuleHelperMixin",
@@ -20,6 +22,7 @@
     "entity.LivingEntityLavaMixin",
     "entity.LivingEntityShieldMixin",
     "entity.LivingEntityTotemMixin",
+    "entity.PlayerGlideMixin",
     "inventory.GrindstoneBookSlotMixin",
     "map.ExplorationMapFunctionMixin",
     "recipe.SmithingTransformRecipeMixin",
@@ -34,6 +37,7 @@
     "client.ScreenPanoramaMixin",
     "compat.ftblibrary.EntityIconLoaderMixin",
     "compat.hostilenetworks.LootFabScreenMixin",
+    "compat.mekanism.ClientJetpackMixin",
     "compat.mekanism.RenderTickHandlerMixin",
     "compat.undergarden.UGJEIPluginMixin"
   ],

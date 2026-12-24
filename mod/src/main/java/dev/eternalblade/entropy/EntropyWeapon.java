@@ -32,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
  * then strikes every player in the fight and the mobs near it ({@link #strike}). A player wearing the Relic that counters
  * it, or the Eternal Crown (which holds every Relic's perk), is spared and told so; anyone else takes it. The Verdict
  * spares no one: it kills, and the Last Breath Locket brings its wearer back (RelicEvents).
+ *
+ * <p>What each does to everyone, spared or not, is {@link GreatAttack}'s: a danger to dodge.
  */
 public enum EntropyWeapon {
     FLOOD(Relic.TIDEWALKERS_ASTROLABE, 0x3F76E4),
@@ -154,6 +156,8 @@ public enum EntropyWeapon {
             player.onUpdateAbilities();
         }
         EternalShield.thrown(victim);
+        // Entropy's great attacks bring everyone down unhurt, but not from this.
+        Grounding.uncushion(victim);
         victim.setDeltaMovement(away.scale(1.5).add(0.0, 2.0, 0.0));
         victim.hurtMarked = true;
     }

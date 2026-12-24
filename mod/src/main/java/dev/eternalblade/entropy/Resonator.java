@@ -33,7 +33,8 @@ import net.minecraft.world.phys.Vec3;
  * The Entropy Resonator: a stone-and-copper construct with a jet pack, and two tuning forks rising from its shoulders.
  * It flies after its target at about {@link #CHASE_SPEED} blocks a second, faster than creative flight but slower
  * than sprint-flying, and punches when it catches up. Every {@link #ARC_COOLDOWN} ticks the forks hum for
- * {@link #ARC_WINDUP} ticks, crackling, and it throws a {@link ResonantArc} that paralyzes what it hits.
+ * {@link #ARC_WINDUP} ticks, crackling, and it throws a {@link ResonantArc} that paralyzes what it hits; but not at a
+ * player Entropy is holding to the ground ({@link Grounding}), who has a great attack to dodge.
  */
 public class Resonator extends EntropyMonster {
     /** The damage its body takes before it falls (see EntropyMonster); an Eternal Blade hit is 10,000. */
@@ -268,7 +269,7 @@ public class Resonator extends EntropyMonster {
                 swing(InteractionHand.MAIN_HAND);
                 doHurtTarget(getServerLevel(Resonator.this), target);
                 punchCooldown = PUNCH_COOLDOWN;
-            } else if (seen && arcCooldown <= 0 && distance > 4.0 && distance < 32.0) {
+            } else if (seen && arcCooldown <= 0 && distance > 4.0 && distance < 32.0 && !Grounding.holds(target)) {
                 windup = ARC_WINDUP;
                 setCharging(true);
                 playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 2.0F, 0.6F);

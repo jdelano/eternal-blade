@@ -618,7 +618,14 @@ def _eye(x, y):
     pupil = math.hypot(x, y) < 0.22
     slash = abs(x + y) < 0.12 and abs(x) < 0.85
     return (lid and not pupil) or slash
-EFFECT_ICONS = {"flood": (_drop, (63, 118, 228)), "blight": (_blot, (122, 154, 46)), "inferno": (_flame, (255, 106, 0)),
+def _grounded(x, y):  # an arrow pressing down on the ground
+    shaft = abs(x) < 0.2 and -0.9 < y < 0.05
+    head = 0.0 <= y < 0.6 and abs(x) < 0.68 * (0.6 - y) / 0.6
+    return shaft or head or (0.68 < y < 0.92 and abs(x) < 0.88)
+def _drained(x, y):  # a shield, empty from the middle up
+    def shield(s): return abs(x) < 0.78 * s and -0.85 * s < y and (y < 0.05 or math.hypot(x / (0.78 * s), (y - 0.05) / (0.9 * s)) < 1)
+    return shield(1.0) and (not shield(0.68) or y > 0.35)
+EFFECT_ICONS = {"grounded": (_grounded, (176, 160, 208)), "drained": (_drained, (232, 192, 64)), "flood": (_drop, (63, 118, 228)), "blight": (_blot, (122, 154, 46)), "inferno": (_flame, (255, 106, 0)),
                 "fallout": (_trefoil, (154, 209, 59)), "tempest": (_bolt, (127, 178, 217)), "siphon": (_heart, (232, 192, 64)),
                 "blackout": (_eye, (107, 91, 168))}
 

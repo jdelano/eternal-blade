@@ -49,6 +49,8 @@ final class WeaponClouds {
         left--;
         // It gathers over half a second and thins out over its last two.
         float strength = Math.min(1.0F, left / 40.0F) * Math.min(1.0F, (total - left) / 10.0F);
+        // While there's a danger to dodge, its marks have to show through.
+        if (HazardClient.active()) strength *= 0.25F;
         RandomSource random = mc.level.getRandom();
         Vec3 c = mc.player.position();
         int motes = Mth.floor(MOTES * strength + random.nextFloat());
