@@ -606,7 +606,9 @@ c.q("cloggrum_seeds", 24.5, 7, "Cloggrum Seeds", [
 c.q("utheric_seeds", 24.5, 8.5, "Utheric Seeds", [
     "Utherium grows too, a tier above cloggrum. Its seeds take Prudentium Essence, made with an Inferium Crystal: an Inferium Gemstone (a Prosperity Gemstone and two Inferium Essence) with Prosperity Shards on its sides and Inferium Essence in its corners. Four Inferium Essence around the crystal make a Prudentium Essence, and it lasts for 256 of them.",
     "",
-    "A Prosperity Seed Base on the Infusion Altar, with four Prudentium Essence and four Utheric Clusters on the pedestals, makes Utheric Seeds. Eight Utheric Essence in a ring make six Utheric Clusters, still to be purified in the Infuser."],
+    "A Prosperity Seed Base on the Infusion Altar, with four Prudentium Essence and four Utheric Clusters on the pedestals, makes Utheric Seeds. Eight Utheric Essence in a ring make six Utheric Clusters, still to be purified in the Infuser.",
+    "",
+    "To grow them in a planter, use Prudentium Farmland or better: right-click the planter with a Prudentium Essence to upgrade the farmland inside."],
     [item("mysticalagriculture:utheric_seeds")], deps=["cloggrum_seeds"], optional=True, rewards=[levels(2)])
 
 # The catacombs
