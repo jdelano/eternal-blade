@@ -38,3 +38,17 @@ vanilla_button {
   instance_identifier = minecraft_splash_widget
   is_hidden = true
 }
+
+element {
+  element_type = text_v2
+  instance_identifier = eternal_blade_pack_version
+  source_mode = direct
+  source = The Eternal Blade 1.0.2
+  interactable = false
+  auto_line_wrapping = false
+  anchor_point = top-left
+  x = 2
+  y = 2
+  width = 200
+  height = 24
+}

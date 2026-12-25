@@ -9,6 +9,10 @@ file = "config/agritechevolved-common.toml"
 hash = "3cb5af961249e649a3997facf97f2b4af7318e024c056cc588391fd0828f8335"
 
 [[files]]
+file = "config/bcc-common.json"
+hash = "0bb32ae8b6b196b1c98821018e01b994c6959ea43a9bac419c1e30670062f78b"
+
+[[files]]
 file = "config/constructionstick-startup.toml"
 hash = "1c9c29ee6a39a9634e10a7996d8c60bcbb371178cc8037aa711aaa394e5937d4"
 
@@ -62,7 +66,7 @@ hash = "063032e06b8710a7e4fc0eba79be9eb07564ac9a1b61709d40dbf5ffb6c6af97"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
-hash = "9026fbaa823ae12722d7859af5931545bb61de9e229930cdb9061eef6481bb32"
+hash = "b3211a9aef8e213fa0658d2a76a746c24481b3a035a7b2d10d1f10f2cab0d60b"
 
 [[files]]
 file = "config/fancymenu/options.txt"

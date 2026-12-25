@@ -22,8 +22,9 @@ config/          mod configs, including FTB Quests (config/ftbquests/quests)
 kubegroovy/      scripts (KubeGroovy is the scripting mod on 26.1.2); kubegroovy/data/ overrides
                  mods' data files, such as recipes the pack turns off (see MODS.md)
 mod/             the companion mod's source (see "The companion mod" below); not part of the pack's files
-tools/           check_deps.py (see "Checking that the mods work together"), and gen/, which wrote the quests and
-                 the companion mod's data (see "Generated files"); not part of the pack's files
+tools/           check_deps.py (see "Checking that the mods work together"), set_version.py (see "Releasing"),
+                 and gen/, which wrote the quests and the companion mod's data (see "Generated files"); not part
+                 of the pack's files
 update-profile.sh  brings an imported CurseForge profile up to date (see "Testing in the CurseForge app")
 ```
 
@@ -264,7 +265,8 @@ mod has changed it goes up to CurseForge first and the pack follows once CurseFo
    `mods/eternal-blade-core.pw.toml` names the new jar. (To pick a file by hand, `packwiz cf add --addon-id 1871464
    --file-id <id>`, the number at the end of the file's page address: CurseForge's search doesn't find the project by
    name.) Then run the dependency check.
-2. Set `version` in `pack.toml`.
+2. Run `python3 tools/set_version.py 1.0.3` with the new version, then `packwiz refresh`. It sets `version` in `pack.toml`,
+   the version on the title screen and the one in crash reports. With no version, it checks that the three agree.
 3. Commit, then tag the commit (`git tag v1.0.0`) and push the tag.
 4. The **Release** workflow builds the CurseForge zip and attaches it to a GitHub release.
 5. Upload that zip to the pack's CurseForge project, saying in its changelog which Eternal Blade Core it uses.
