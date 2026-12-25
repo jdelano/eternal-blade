@@ -109,7 +109,7 @@ Creative flight arrives in the middle of chapter 5, for the dragon fight, and st
 upgraded MekaSuit is a second way to get it.
 
 Iron Vault grows with the story: a Vault Chest in the prologue, a first powered network, Pattern Providers and
-autocrafting driving Mekanism in chapter 1, a Wireless Terminal in chapter 4, a cross-dimension Advanced Wireless link
+autocrafting driving Mekanism in chapter 1 (and, if they like, an FE Card powering it), a Wireless Terminal in chapter 4, a cross-dimension Advanced Wireless link
 in chapter 8, the Advanced Autocrafter in chapter 9, and in the finale the Eternium Blend, and the Eternal Forge
 turning Blends into ingots through its Interface (see [Automating the Forge](#automating-the-forge)).
 

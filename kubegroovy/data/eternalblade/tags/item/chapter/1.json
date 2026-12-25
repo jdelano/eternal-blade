@@ -53,7 +53,15 @@
       "required": false
     },
     {
+      "id": "ironvault:copper_energy_disk",
+      "required": false
+    },
+    {
       "id": "ironvault:disk_drive",
+      "required": false
+    },
+    {
+      "id": "ironvault:energy_card",
       "required": false
     },
     {

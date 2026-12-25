@@ -25,6 +25,8 @@
 	"quest.36C15C5456245E83.title": "Hotter Fires",
 	"quest.36C500379B6B4A63.quest_desc": ["Guardians drop prismarine crystals and shards, and the monument is full of them. A guardian farm there keeps them coming, for sea lanterns, prismarine blocks and conduits."],
 	"quest.36C500379B6B4A63.title": "Prismarine",
+	"quest.38CCE805B1AE71F6.quest_desc": ["The network can power your machines too. An FE Disk stores power: an FE Disk Housing (seven copper, a glass pane and a block of redstone) with a Storage Chip in it. The copper one holds a million FE. Put it in your Disk Drive.", "", "Then make an FE Card (a Vault Circuit, two copper, four redstone and two redstone torches) and sneak and right-click the Pattern Provider on your Enrichment Chamber with it. The provider now powers the chamber from the disk, so the chamber needs no generator or cable of its own.", "", "Generators fill the Power Cells first, and the disk only charges once those are full. A chamber uses 20 FE a tick while it works, all that one Coal Generator makes, so add another generator or two."],
+	"quest.38CCE805B1AE71F6.title": "Power from the Network",
 	"quest.3941B9036DDD7C14.quest_desc": ["Underwater Village scatters the ruins of a drowned town across the ocean floor: gates, fountains, broken houses, a library, a shrine, temples and towers. Bring the water breathing potions, and a light."],
 	"quest.3941B9036DDD7C14.title": "A Sunken Village",
 	"quest.3D9C2C6AE37DDA55.quest_desc": ["Iron in the corners, a furnace above and below an osmium ingot, redstone on either side.", "", "The infuser soaks metals in carbon, redstone and more: steel, circuits and alloys all start here. It runs on power, so it needs a generator."],

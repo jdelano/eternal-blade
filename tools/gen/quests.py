@@ -291,7 +291,7 @@ def vault_quest(c, n, x, y, title, desc, task, deps, built=True):
 # armor high above), the pickaxe, redstone, then the Astrolabe's instruments (John's call): gold to the clock on the
 # row, amethyst to the spyglass on a track just under it, meeting at the compass (the Explorer's Compass above it); then
 # Iron Vault's network and a choice of three ways to power it, and its patterns after the network, three ways round to
-# letting it craft, which the Astrolabe waits for (it takes a Blank Pattern). The sea runs along the very top from the
+# letting it craft, which the Astrolabe waits for (it takes a Blank Pattern), with the FE Card, optional, under that. The sea runs along the very top from the
 # journal: a boat, then shipwreck to buried treasure and warm ocean ruins to the Schematic, with the sunken village above
 # the boat. The iron pickaxe opens Mekanism below the middle row: osmium first (the infuser and the generator both need it),
 # then power, then the infuser's products (steel and circuits; its alloy is chapter 2's); steel casing plus circuits
@@ -481,6 +481,14 @@ c.q("automate", 22.75, 0, "Let the Network Do It", [
     "",
     "Now ask any Terminal for iron dust: the network sends the ore in and brings the dust back. Add a smelting pattern in a provider on a furnace, and you can ask for ingots straight from raw ore."],
     [check("My network enriches ore")], deps=["pattern_terminal", "provider", "autocrafter"], rewards=[levels(3)], icon="ironvault:pattern_provider")
+c.q("fe_card", 22.75, 1.5, "Power from the Network", [
+    "The network can power your machines too. An FE Disk stores power: an FE Disk Housing (seven copper, a glass pane and a block of redstone) with a Storage Chip in it. The copper one holds a million FE. Put it in your Disk Drive.",
+    "",
+    "Then make an FE Card (a Vault Circuit, two copper, four redstone and two redstone torches) and sneak and right-click the Pattern Provider on your Enrichment Chamber with it. The provider now powers the chamber from the disk, so the chamber needs no generator or cable of its own.",
+    "",
+    "Generators fill the Power Cells first, and the disk only charges once those are full. A chamber uses 20 FE a tick while it works, all that one Coal Generator makes, so add another generator or two."],
+    [item("ironvault:copper_energy_disk"), item("ironvault:energy_card")], deps=["automate"], optional=True, rewards=[levels(2)],
+    icon="ironvault:energy_card")
 
 relic_quest(c, "tidewalkers_astrolabe", "Tidewalker's Astrolabe", 29.25, 0, [
     "Craft the Astrolabe from its Schematic, the Heart of the Sea, a compass, a clock, a spyglass, a steel ingot, a ferrite ingot, a Blank Pattern and a Vault Circuit.",
@@ -3095,7 +3103,7 @@ REWARDS = {
         "enriched_carbon": (2, ("mekanism:enriched_carbon", 8)),
         "blank_patterns": (2, ("minecraft:paper", 16)), "pattern_terminal": (3, ("ironvault:blank_pattern", 4)),
         "provider": (3, "minecraft:hopper"), "autocrafter": (3, ("ironvault:cable", 8)),
-        "automate": (5, ("ironvault:blank_pattern", 8)),
+        "automate": (5, ("ironvault:blank_pattern", 8)), "fe_card": (3, "ironvault:energy_card"),
         "relic": (20, ("minecraft:sea_lantern", 4)), "vault": (25,), "guardian_farm": (5, ("minecraft:sponge", 4)),
         "iron_armor": (4, potion("water_breathing", 2)),
     },

@@ -2195,6 +2195,61 @@
 			]
 		},
 		{
+			id: "38CCE805B1AE71F6",
+			x: 22.75,
+			y: 1.5,
+			dependencies: ["62959F291A43DA23"],
+			optional: true,
+			icon: {
+				id: "ironvault:energy_card",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6DFF249400B1B862",
+					type: "item",
+					item: {
+						id: "ironvault:copper_energy_disk",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "60307EE8CA30A577",
+					type: "item",
+					item: {
+						id: "ironvault:energy_card",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4032CA003AD1E64D",
+					type: "item",
+					item: {
+						id: "ironvault:energy_card",
+						count: 1
+					}
+				},
+				{
+					id: "5C2645DE690B6D0C",
+					type: "item",
+					item: {
+						id: "eternalblade:coin",
+						count: 1
+					},
+					count: 3
+				},
+				{
+					id: "52E103D75B781391",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
 			id: "612DA12C0B265BB7",
 			x: 29.25,
 			y: 0,
