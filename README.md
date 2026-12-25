@@ -137,8 +137,8 @@ irm https://raw.githubusercontent.com/jdelano/eternal-blade/main/tools/update-ja
 
 It puts the newest Iron Vault, Storms and Eternal Blade Core jars from the three `downloads` branches into the pack, with the
 loading screen (`config/fml/` on `main`), and an **Update Eternal Blade** icon on the desktop: double-click that from then
-on. It needs no git, Java or GitHub account. It finds the CurseForge profile that has Eternal Blade Core in it, or asks for
-its folder, and moves the files it replaces to the profile's `mods-removed/` folder. Quests, recipes and server settings
+on. It needs no git, Java or GitHub account. It finds the CurseForge profile that has Eternal Blade Core in it, asks which
+one if there are several, or asks for the folder if it finds none, and moves the files it replaces to the profile's `mods-removed/` folder. Quests, recipes and server settings
 come from the host's PC, so nothing else is needed, unless the pack's other mods changed: those jars still have to be
 copied over. The icon updates its own script last, so a change to the script itself takes effect the time after.
 

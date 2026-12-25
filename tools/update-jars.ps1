@@ -7,7 +7,7 @@
 #   irm https://raw.githubusercontent.com/jdelano/eternal-blade/main/tools/update-jars.ps1 | iex
 #
 # That updates the pack and leaves an "Update Eternal Blade" icon on the desktop, which does it again when it's
-# double-clicked. Close Minecraft first.
+# double-clicked. Close Minecraft first. With more than one install of the pack, it asks which to update every time.
 #
 # A file is replaced when GitHub's copy differs, even under the same version number. Every download is checked before any
 # file in the pack changes, and the files it replaces go to the pack's mods-removed folder, not the trash. It touches
@@ -111,28 +111,39 @@
         return $null
     }
 
-    # The pack's mods folder: the one used last time, or the CurseForge profile that has Eternal Blade Core in it. Asks
-    # if there's none, or more than one.
+    # When the pack with this mods folder was last played, going by its game log.
+    function Get-LastPlayed([string]$modsFolder) {
+        $log = [IO.Path]::Combine([IO.Path]::GetDirectoryName($modsFolder), 'logs', 'latest.log')
+        if (-not [IO.File]::Exists($log)) { return 'never played' }
+        return 'last played ' + [IO.File]::GetLastWriteTime($log).ToString('yyyy-MM-dd HH:mm')
+    }
+
+    # The pack's mods folder: that of the CurseForge profile that has Eternal Blade Core in it. Looks again every time, as
+    # a new install of the pack is a new profile beside the old one. Asks if there's none, or more than one. The folder
+    # used last time only says where else to look, for a CurseForge that keeps its profiles somewhere unusual.
     function Find-ModsFolder {
-        if ([IO.File]::Exists($remembered)) {
-            $known = Resolve-ModsFolder ([IO.File]::ReadAllText($remembered))
-            if ($known) { return $known }
-        }
+        $places = @($HOME, [Environment]::GetFolderPath('MyDocuments'), [IO.Path]::Combine($HOME, 'Documents')) |
+            Where-Object { $_ } | ForEach-Object { [IO.Path]::Combine($_, 'curseforge', 'minecraft', 'Instances') }
+        $known = $null
+        if ([IO.File]::Exists($remembered)) { $known = Resolve-ModsFolder ([IO.File]::ReadAllText($remembered)) }
+        if ($known) { $places = @($places) + [IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName($known)) }
         $found = @()
-        foreach ($root in @($HOME, [Environment]::GetFolderPath('MyDocuments'), [IO.Path]::Combine($HOME, 'Documents')) | Select-Object -Unique) {
-            $instances = [IO.Path]::Combine($root, 'curseforge', 'minecraft', 'Instances')
-            if (-not [IO.Directory]::Exists($instances)) { continue }
+        foreach ($instances in $places | Select-Object -Unique) {
+            if (-not $instances -or -not [IO.Directory]::Exists($instances)) { continue }
             foreach ($pack in [IO.Directory]::GetDirectories($instances)) {
                 $folder = [IO.Path]::Combine($pack, 'mods')
                 if ([IO.Directory]::Exists($folder) -and (Get-Installed $folder $mods[2]).Count -gt 0 -and $found -notcontains $folder) { $found += $folder }
             }
         }
+        if ($found.Count -eq 0 -and $known) { return $known }
         if ($found.Count -eq 1) { return $found[0] }
         if ($found.Count -gt 1) {
-            Write-Host 'More than one pack here has Eternal Blade Core in it:'
-            for ($i = 0; $i -lt $found.Count; $i++) { Write-Host "  $($i + 1). $([IO.Path]::GetFileName([IO.Path]::GetDirectoryName($found[$i])))" }
+            Write-Host "There's more than one Eternal Blade install here:"
+            for ($i = 0; $i -lt $found.Count; $i++) {
+                Write-Host "  $($i + 1). $([IO.Path]::GetFileName([IO.Path]::GetDirectoryName($found[$i]))) ($(Get-LastPlayed $found[$i]))"
+            }
             while ($true) {
-                $answer = "$(Read-Host 'Type the number of the one you play')".Trim()
+                $answer = "$(Read-Host 'Type the number of the one to update')".Trim()
                 if ($answer -match '^\d{1,3}$' -and [int]$answer -ge 1 -and [int]$answer -le $found.Count) { return $found[[int]$answer - 1] }
             }
         }
