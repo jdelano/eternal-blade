@@ -10,7 +10,7 @@ hash = "3cb5af961249e649a3997facf97f2b4af7318e024c056cc588391fd0828f8335"
 
 [[files]]
 file = "config/bcc-common.json"
-hash = "0bb32ae8b6b196b1c98821018e01b994c6959ea43a9bac419c1e30670062f78b"
+hash = "b3a01095e8201836f612086fc80c516f1a026b1262b39e337154cbd47a5e15aa"
 
 [[files]]
 file = "config/constructionstick-startup.toml"
@@ -66,7 +66,7 @@ hash = "063032e06b8710a7e4fc0eba79be9eb07564ac9a1b61709d40dbf5ffb6c6af97"
 
 [[files]]
 file = "config/fancymenu/customization/eternal_blade_title_screen.txt"
-hash = "b3211a9aef8e213fa0658d2a76a746c24481b3a035a7b2d10d1f10f2cab0d60b"
+hash = "9fa6b0f8877cd81e1edf1b672de9bf55190aec971248e34a2474d1127b3d2187"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -1413,7 +1413,7 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "19ab99eae557a7a268c55d0fd37369c80ef17734a2b5d309c6e62566e1c645f7"
+hash = "e08f53ebd92843581baa7b04321aa63059e0d5af0c0e2c8c8ef8369a9b98b5ac"
 metafile = true
 
 [[files]]

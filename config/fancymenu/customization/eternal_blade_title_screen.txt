@@ -43,7 +43,7 @@ element {
   element_type = text_v2
   instance_identifier = eternal_blade_pack_version
   source_mode = direct
-  source = The Eternal Blade 1.0.2
+  source = The Eternal Blade 1.0.3
   interactable = false
   auto_line_wrapping = false
   anchor_point = top-left
