@@ -121,9 +121,10 @@ pack lists, so a build newer than the last CurseForge release gets in). It keeps
 downloads the mods and shader packs that changed (from CurseForge's download server, checking each file's hash),
 moves mods that left the pack, and older copies of the three mods above, into the profile's `mods-removed/` folder,
 and copies the pack's configs and scripts. A config you changed in game stays
-until the pack changes that same file. Mods you disabled in CurseForge stay disabled. It expects the profile at
-`~/Documents/curseforge/minecraft/Instances/The Eternal Blade`; give another folder as an argument, and see
-`./update-profile.sh --help` for the options. When `pack.toml` changes the Minecraft or NeoForge version, import
+until the pack changes that same file. Mods you disabled in CurseForge stay disabled. It finds the
+profile by the companion mod in it, whatever the profile is called, asks which one if you have several, and says which
+one it's updating. You can also give the profile's folder as an argument; see `./update-profile.sh --help` for the
+options. When `pack.toml` changes the Minecraft or NeoForge version, import
 again instead: the script warns you.
 
 ## Updating the other players' PCs

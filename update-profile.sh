@@ -4,8 +4,10 @@
 #
 #   ./update-profile.sh [--no-pull] [--no-build] [profile folder]
 #
-# The profile folder defaults to ~/Documents/curseforge/minecraft/Instances/The Eternal Blade, or on
-# Windows (run it in Git Bash) to ~/curseforge/minecraft/Instances/The Eternal Blade.
+# With no folder given, it looks through CurseForge's profiles for ones with the companion mod, whatever
+# they're called, and asks which to update if there's more than one. They're in
+# ~/Documents/curseforge/minecraft/Instances, or on Windows (run it in Git Bash) in
+# ~/curseforge/minecraft/Instances.
 # Close the game first. The script:
 #   1. pulls the latest pack with git, and fetches the downloads branch of Iron Vault and Storms
 #      (skip both with --no-pull; it then uses what it fetched last time)
@@ -72,15 +74,43 @@ for arg in "$@"; do
     esac
 done
 if [ -z "$profile" ]; then
-    # CurseForge keeps profiles under Documents on a Mac and directly under the home folder on Windows.
-    profile="$HOME/Documents/curseforge/minecraft/Instances/The Eternal Blade"
-    windows="$HOME/curseforge/minecraft/Instances/The Eternal Blade"
-    [ ! -d "$profile" ] && [ -d "$windows" ] && profile=$windows
+    # CurseForge keeps profiles under Documents on a Mac and directly under the home folder on Windows. A second
+    # install of the pack gets a folder of another name, so go by the companion mod's jar, not the folder's name.
+    profiles=() count=0
+    for dir in "$HOME/Documents/curseforge/minecraft/Instances"/*/ "$HOME/curseforge/minecraft/Instances"/*/; do
+        dir=${dir%/}
+        for jar in "$dir"/mods/eternalblade-*.jar "$dir"/mods/eternalblade-*.jar.disabled; do
+            if [ -e "$jar" ]; then
+                profiles[count]=$dir
+                count=$((count + 1))
+                break
+            fi
+        done
+    done
+    if [ "$count" = 0 ]; then
+        die "no Eternal Blade profile found in CurseForge's folder. Import the pack in CurseForge first, or give the profile's folder: ./update-profile.sh \"<folder>\""
+    elif [ "$count" = 1 ]; then
+        profile=${profiles[0]}
+    else
+        echo "There's more than one Eternal Blade profile:"
+        for ((i = 0; i < count; i++)); do
+            played=$(date -r "${profiles[i]}/logs/latest.log" '+last played %Y-%m-%d %H:%M' 2>/dev/null || echo "never played")
+            echo "  $((i + 1)). $(basename "${profiles[i]}") ($played)"
+        done
+        [ -t 0 ] || die "give the folder of the one to update: ./update-profile.sh \"${profiles[0]}\""
+        read -r -p "Which one should be updated? [1-$count] " choice || choice=
+        case "$choice" in
+            ""|*[!0-9]*) die "that isn't one of the numbers, so nothing was changed." ;;
+        esac
+        [ "$choice" -ge 1 ] && [ "$choice" -le "$count" ] || die "that isn't one of the numbers, so nothing was changed."
+        profile=${profiles[10#$choice - 1]}
+    fi
 fi
 repo=$(cd "$(dirname "$0")" && pwd)
 cd "$repo"
 
 [ -d "$profile/mods" ] || die "no profile at \"$profile\" (it has no mods folder). Import the pack in CurseForge first, or give the profile's folder."
+echo "Updating the profile in $profile"
 
 if [ "$pull" = 1 ]; then
     echo "Pulling the latest pack..."
