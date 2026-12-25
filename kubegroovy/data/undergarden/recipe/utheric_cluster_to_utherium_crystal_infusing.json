@@ -1,0 +1,11 @@
+{
+  "type": "undergarden:infuser_conversion",
+  "category": "purifying",
+  "experience": 1.0,
+  "input": "undergarden:utheric_cluster",
+  "result": {
+    "id": "undergarden:utherium_crystal",
+    "count": 4
+  },
+  "slot_type": "rogdorium"
+}

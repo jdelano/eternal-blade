@@ -573,16 +573,16 @@ c.q("depths", 19.25, -1.5, "The Depths", [
     "",
     "The rotspawn are thickest there, their hits spread the Utheric Infection, and the air itself carries it: it builds the longer you stay, and once it builds far enough it starts to hurt. Get what you need and get out. The Infuser takes six dreadrock."],
     [item("undergarden:dreadrock", 6)], deps=["utheric", "forgotten_pickaxe"], rewards=[levels(2)], icon="undergarden:dreadrock")
-c.q("rogdorium", 21, -1.5, "Rogdorium", ["Rogdorium ore grows in the Depths' dreadrock. Each crystal purifies one cluster, and the Infuser takes one more."],
+c.q("rogdorium", 21, -1.5, "Rogdorium", ["Rogdorium ore grows in the Depths' dreadrock. One crystal makes four Utherium Crystals in the Infuser, and building the Infuser takes one more."],
     [item("undergarden:rogdorium", 4)], deps=["depths"], rewards=[levels(2)])
 c.q("infuser", 22.75, -1.5, "The Infuser", [
     "A Utheric Cluster, six dreadrock and a rogdorium, in a U. It has two fuel slots, one for rogdorium and one for utherium: rogdorium purifies what goes in, and utherium corrupts it."],
     [item("undergarden:infuser")], deps=["rogdorium"], rewards=[levels(2)])
 c.q("utherium", 24.5, -1.5, "Utherium Crystals", [
-    "With rogdorium in its fuel slot, the Infuser purifies each Utheric Cluster into a Utherium Crystal. A full set of armor takes 24, and the Censer two."],
+    "With rogdorium in its fuel slot, the Infuser purifies each Utheric Cluster into four Utherium Crystals, and uses up one rogdorium each time. A full set of armor takes 24, and the Censer two."],
     [item("undergarden:utherium_crystal", 4)], deps=["infuser"], rewards=[levels(2)])
 c.q("underbeans", 24.5, 0, "Purified Beans", [
-    "Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, and eating one clears the Utheric Infection, even on a full stomach. Carry some until the Censer is done."],
+    "Underbeans grow on bushes all over the Undergarden. Purify them in the Infuser with rogdorium, each into four, and eating one clears the Utheric Infection, even on a full stomach. Carry some until the Censer is done."],
     [item("undergarden:rogdorium_infused_underbeans", 4)], deps=["infuser"], optional=True, rewards=[levels(1)])
 
 # The Censer's parts

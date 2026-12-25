@@ -162,7 +162,7 @@ hash = "4a4bac5d961a8b33ef6a0b88f567173e63f6d9e24d14f66128ac8b26d26f962c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_2_root_and_rot.json5"
-hash = "26326cac6a3df8d453dab328d866e28044bc947a596d0ab97226c9756f455474"
+hash = "0c869d6b0c1b6d771ce214395c75e99fbd218a6f9b41f5f93567d390758a8b72"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/chapter_3_shrouded_manor.json5"
@@ -889,6 +889,10 @@ file = "kubegroovy/data/undergarden/recipe/raw_froststeel_from_block.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
 [[files]]
+file = "kubegroovy/data/undergarden/recipe/rogdorium_infused_underbeans.json"
+hash = "5ecede5416fa3b70a86569ef93df72c56f4c25a3877bfbfb31492a3582f47e36"
+
+[[files]]
 file = "kubegroovy/data/undergarden/recipe/smelt_froststeel_item.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 
@@ -899,6 +903,10 @@ hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/smelt_shiverstone_froststeel_ore.json"
 hash = "778aec8bf34507b37d34192ea0b1b55f85ff35c6766e6622df13cd42cd82dba1"
+
+[[files]]
+file = "kubegroovy/data/undergarden/recipe/utheric_cluster_to_utherium_crystal_infusing.json"
+hash = "08a5769ab2c03b6855118c1562bce9c13c687c754c5e7851281bf0ab4856c162"
 
 [[files]]
 file = "kubegroovy/data/undergarden/recipe/utherium_boots.json"

@@ -710,7 +710,7 @@ together:
 The Undergarden's infection fills a bar of 20 in the Depths (about six minutes, two and a half in the Infected Depths,
 and rotspawn hits add to it) and falls by one every 20 seconds elsewhere. As The Undergarden ships its cures, eating a
 plain Rogdorium crystal clears the bar, while a Rogdorium Infused Underbean, which costs an underbean and a rogdorium's
-worth of the Infuser's fuel, takes off 0.7. John's call: the bean is the cure. The companion mod
+worth of the Infuser's fuel, takes off 0.7. John's call: the bean is the cure, and the pack makes four at a time. The companion mod
 (`compat/undergarden/InfectionCures`) makes one bean clear the bar, edible even on a full stomach, and takes the
 Rogdorium crystal and nugget off the menu (and their "Soothes Utheric Infection" line with it). A Rogdoric Gronglet
 still clears it, and rogdorium-infused armor still slows it. The Purity Censer ends it.
@@ -2157,7 +2157,9 @@ Croptopia, Cooking for Blockheads, Spice of Life, Integrated Tunnels, Curios, FT
 - [x] A utheric crop (John's call): the Utheric Cluster, utherium's raw ore, as a tier 2 Mystical Agriculture crop from
   the same plugin, a step above cloggrum. Its seeds are a Prosperity Seed Base with four Prudentium Essence and four
   Utheric Clusters; eight Utheric Essence make six clusters, which still go through the Infuser with rogdorium, so the
-  crop saves the mining, not the purifying. Its quest, Utheric Seeds, is optional, below Cloggrum Seeds in chapter 2.
+  crop saves the mining, not the purifying. (The Infuser makes four crystals from a cluster and a rogdorium, not one:
+  John's call, as armor, sword, pickaxe and Censer took 31 rogdorium a player. Its fuel use, one item each time, is in
+  the mod's code, but the yield is a recipe.) Its quest, Utheric Seeds, is optional, below Cloggrum Seeds in chapter 2.
 - [x] A desh crop (John's call): Stellaris's Moon metal as a tier 4 Mystical Agriculture crop, from the same plugin. Its seeds take desh blocks, not ingots (John's call too), so a good haul from the Moon comes first: a Prosperity Seed Base with four Imperium Essence and four desh blocks. Eight Desh Essence make four desh ingots, as gold's do. Its quest, Desh Seeds, is optional, off Desh in chapter 8.
 - [x] Iron Jetpacks: flight that runs on power, for the Undergarden's cliffs and chasms (chapter 2) and a way to the
   dragon roost (chapter 5). *Built:* a Copper Jetpack and an Iron Jetpack in chapter 2 (John's call: the Undergarden
